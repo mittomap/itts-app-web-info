@@ -12,12 +12,12 @@
       màu nhấn, hình SVG các biểu cảm), bộ line icon.
    2. Chụp lại ảnh app vào assets/img/app/may-tinh và assets/img/app/dien-thoai (.webp).
 
-   Cần: Node 18+, gói playwright có Chromium, Python 3 + Pillow (đổi ảnh sang webp).
+   Cần: Node 18+, gói playwright có Chromium.
    ========================================================= */
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
-const { execFileSync } = require('child_process');
+const { execFileSync } = require('child_process'); /* chỉ dùng để đọc mã commit của app */
 
 const APP = path.resolve(process.argv[2] || '../ITTs-Appweb');
 const ROOT = path.resolve(__dirname, '..');
@@ -117,19 +117,22 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       }
       await ctx.close();
     }
-    /* Đổi sang webp: máy tính rộng 1600px, điện thoại 780px */
-    execFileSync('python3', ['-I', '-c', `
-import os,sys
-from PIL import Image
-tmp,root=sys.argv[1],sys.argv[2]
-for f in sorted(os.listdir(tmp)):
-    mode,name=f[:-4].split('__',1)
-    w=1600 if mode=='may-tinh' else 780
-    im=Image.open(os.path.join(tmp,f)).convert('RGB')
-    if im.width!=w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
-    os.makedirs(os.path.join(root,'assets/img/app',mode),exist_ok=True)
-    im.save(os.path.join(root,'assets/img/app',mode,name+'.webp'),'WEBP',quality=80,method=4)
-`, tmp, ROOT]);
+    /* Đổi sang webp bằng chính Chromium (không cần Python): máy tính rộng 1600px, điện thoại 780px */
+    const conv = await browser.newPage();
+    for (const f of fs.readdirSync(tmp).sort()) {
+      const [mode, name] = f.slice(0, -4).split('__');
+      const w = mode === 'may-tinh' ? 1600 : 780;
+      const src = 'data:image/png;base64,' + fs.readFileSync(path.join(tmp, f)).toString('base64');
+      const b64 = await conv.evaluate(async ([src, w]) => {
+        const im = new Image(); im.src = src; await im.decode();
+        const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h);
+        return c.toDataURL('image/webp', 0.8).split(',')[1];
+      }, [src, w]);
+      fs.mkdirSync(path.join(ROOT, 'assets/img/app', mode), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, 'assets/img/app', mode, name + '.webp'), Buffer.from(b64, 'base64'));
+    }
+    await conv.close();
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log('Đã chụp lại', SHOTS.length * 2, 'ảnh vào assets/img/app/');
   }

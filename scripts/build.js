@@ -20,7 +20,7 @@ const CT = D.contact || {};
 const hotline = String(CT.hotline || '').replace(/\D/g, '');
 const hotlineText = hotline.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
 const zalo = C.zalo.replace('{hotline}', hotline);
-const site = C.siteUrl.replace(/\/?$/, '/');
+const site = (C.domain ? 'https://' + C.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : C.githubPagesUrl).replace(/\/?$/, '/');
 
 /* ---------- Line icon: dùng bộ icon của app (nét 2, màu theo chữ) + vài icon riêng cùng kiểu ---------- */
 const extra = {
@@ -384,3 +384,6 @@ out('404.html', notFound());
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', '1.0'], ['vstep/', '0.9'], ['aptis/', '0.9'], ['chinh-sach-bao-mat/', '0.3']].map(([u, p]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`);
 out('.nojekyll', '');
+/* CNAME cho tên miền riêng (GitHub Pages) */
+if (C.domain) out('CNAME', C.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') + '\n'); else if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.unlinkSync(path.join(ROOT, 'CNAME'));
+console.log('Địa chỉ web:', site);

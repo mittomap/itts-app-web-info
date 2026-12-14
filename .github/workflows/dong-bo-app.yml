@@ -54,12 +54,11 @@ jobs:
           elif [ "$NEW" != "$OLD" ] || [ "${{ inputs.chup_lai }}" = "true" ]; then echo "mode=sync" >> $GITHUB_OUTPUT
           else echo "mode=build" >> $GITHUB_OUTPUT; fi
 
-      - name: Cài Playwright và Pillow
+      - name: Cài Playwright
         if: steps.check.outputs.mode == 'sync'
         run: |
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
-          python3 -m pip install --quiet pillow
 
       - name: Lấy dữ liệu, chụp ảnh từ app
         if: steps.check.outputs.mode == 'sync'

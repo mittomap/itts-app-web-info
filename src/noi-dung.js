@@ -10,9 +10,11 @@
    - Không dùng logo của đơn vị tổ chức thi.
    ========================================================= */
 module.exports = {
-  /* Địa chỉ gốc của website (dùng cho thẻ canonical, sitemap, ảnh chia sẻ).
-     Đổi khi có tên miền riêng, ví dụ 'https://app.ieltsthetutors.edu.vn/' */
-  siteUrl: 'https://mittomap.github.io/itts-app-web-info/',
+  /* TÊN MIỀN RIÊNG: điền đúng một chỗ này, ví dụ 'thetutors.edu.vn' hoặc 'app.thetutors.edu.vn' (không có https://),
+     rồi build lại. Canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc và file CNAME tự đổi theo.
+     Để trống = chạy trên địa chỉ GitHub Pages bên dưới. Các bước trỏ tên miền: README, mục Tên miền riêng. */
+  domain: '',
+  githubPagesUrl: 'https://mittomap.github.io/itts-app-web-info/',
   siteName: 'App ITTs · The Tutors',
 
   /* Đường dẫn app học. Nút "Học thử" mở đúng khóa trong app. */

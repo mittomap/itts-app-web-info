@@ -27,7 +27,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 
 **Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này và đăng lên Pages. Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
 
-**Chạy tay trên máy** (cần Node 18+, Python 3 + Pillow, Playwright có Chromium), đặt hai repo cạnh nhau:
+**Chạy tay trên máy** (cần Node 18+ và Playwright có Chromium), đặt hai repo cạnh nhau:
 
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
@@ -44,7 +44,7 @@ Khi app thêm màn hình hay tính năng đáng khoe: thêm dòng vào `SHOTS` t
 |---|---|
 | Giá, khóa, liên hệ, bé, cấu trúc đề | **Sửa trong admin app**, web tự theo (không sửa ở đây) |
 | Lời giới thiệu từng khóa, quyền lợi từng gói, ghi chú học phí, hỏi đáp | `src/noi-dung.js` |
-| Đường dẫn app, tên miền web, link Zalo | `src/noi-dung.js` (`appUrl`, `siteUrl`, `zalo`) |
+| Đường dẫn app, tên miền web, link Zalo | `src/noi-dung.js` (`appUrl`, `domain`, `zalo`) |
 | Mã quảng cáo (GA4, Google Ads, Meta Pixel, TikTok Pixel) | `src/noi-dung.js` › `analytics` |
 | Bố cục, chữ các khối tính năng | `scripts/build.js` |
 | Màu, khoảng cách | `assets/css/site.css` (giữ đúng bộ màu app) |
@@ -78,6 +78,19 @@ Rút ra từ bản đánh giá landing cũ:
 
 Việc cần làm để SEO tốt hơn:
 
-1. **Gắn tên miền riêng** (ví dụ `app.ieltsthetutors.edu.vn`): thêm file `CNAME` chứa tên miền vào gốc repo, trỏ DNS CNAME về `mittomap.github.io`, bật “Enforce HTTPS” trong Settings › Pages, rồi đổi `siteUrl` trong `src/noi-dung.js` và build lại. Trên địa chỉ `github.io/itts-app-web-info/` hiện tại, `robots.txt` không nằm ở gốc tên miền nên Google bỏ qua; với tên miền riêng thì có hiệu lực.
+1. **Gắn tên miền riêng** (dự kiến `thetutors.edu.vn`), xem mục dưới. Trên địa chỉ `github.io/itts-app-web-info/` hiện tại, `robots.txt` không nằm ở gốc tên miền nên Google bỏ qua; có tên miền riêng thì có hiệu lực.
 2. Thêm trang vào **Google Search Console**, gửi `sitemap.xml`.
 3. Khi chạy quảng cáo có gắn mã đo lường, kiểm tra lại mục 1 của Chính sách bảo mật (trang tự ghi tên công cụ đang dùng).
+
+## Tên miền riêng
+
+Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạy ở địa chỉ GitHub Pages. Đổi sang tên miền chỉ sửa **một chỗ**: `domain` trong `src/noi-dung.js`.
+
+1. **Trỏ DNS** ở nơi quản lý tên miền (nhà đăng ký .edu.vn):
+   - Dùng tên miền gốc `thetutors.edu.vn`: tạo 4 bản ghi **A** trỏ về `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (và nếu có IPv6, 4 bản ghi **AAAA** `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`). Thêm bản ghi **CNAME** `www` → `mittomap.github.io`.
+   - Hoặc dùng tên miền con, ví dụ `app.thetutors.edu.vn`: một bản ghi **CNAME** `app` → `mittomap.github.io`.
+   - Nếu tên miền gốc đang chạy website khác thì không sửa bản ghi A, dùng tên miền con.
+2. **Khai báo trên GitHub:** repo › Settings › Pages › Custom domain, nhập tên miền, bấm Save, đợi kiểm tra DNS xong thì tick **Enforce HTTPS**. Nên xác minh tên miền ở Settings của tài khoản › Pages › Verified domains để không ai khác dùng được.
+3. **Sửa cấu hình:** điền `domain: 'thetutors.edu.vn'` trong `src/noi-dung.js` rồi đẩy lên main. Workflow tự build lại: canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc đổi sang tên miền mới và tạo file `CNAME`.
+4. **Google:** thêm tên miền vào Search Console (xác minh bằng bản ghi TXT), gửi `https://thetutors.edu.vn/sitemap.xml`. Địa chỉ github.io cũ tự chuyển hướng 301 sang tên miền mới nên không mất link đã chia sẻ.
+5. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
