@@ -474,4 +474,4 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .ld-done p{color:var(--mute);max-width:340px}
 .end .contact{margin-top:20px}
 .ld-msg{white-space:pre-wrap;text-align:left;font-size:13px;background:var(--soft2);border:1px dashed var(--line2);border-radius:10px;padding:10px 12px;max-height:160px;overflow:auto;user-select:all;width:100%;max-width:380px}
-@media (max-width:860px){.end{row-gap:12px}.end>div:first-child{display:contents}.end>div:first-child>*{order:0}.end .ldf{order:1;margin:10px 0 8px}.end .contact,.end>div:first-child>p:last-child{order:2}.end .contact{margin-top:8px}}
+@media (max-width:860px){.end{row-gap:12px}.end>div:first-child{display:contents}.end>div:first-child>*{order:0}.end .ldf{order:1;margin:10px 0 8px}.end>div:first-child>.contact,.end>div:first-child>p:last-child{order:2}.end .contact{margin-top:8px}}
