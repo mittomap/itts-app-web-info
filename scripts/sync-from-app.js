@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+/* =========================================================
+   Đồng bộ website với app: đọc dữ liệu thật và chụp lại ảnh màn hình từ app.
+
+   Cách chạy:
+     node scripts/sync-from-app.js <thư mục repo ITTs-Appweb>
+     node scripts/build.js
+
+   Script mở app bằng Chromium (Playwright) trên một máy chủ tĩnh tạm, rồi:
+   1. Ghi src/app-data.json: khóa học và số buổi, cấu trúc đề, số đề luyện tập / thi thử,
+      bảng giá gói App, thông tin liên hệ, ba bé đồng hành (tên, tính cách, câu thoại,
+      màu nhấn, hình SVG các biểu cảm), bộ line icon.
+   2. Chụp lại ảnh app vào assets/img/app/may-tinh và assets/img/app/dien-thoai (.webp).
+
+   Cần: Node 18+, gói playwright có Chromium, Python 3 + Pillow (đổi ảnh sang webp).
+   ========================================================= */
+const path = require('path');
+const fs = require('fs');
+const http = require('http');
+const { execFileSync } = require('child_process');
+
+const APP = path.resolve(process.argv[2] || '../ITTs-Appweb');
+const ROOT = path.resolve(__dirname, '..');
+const ONLY_DATA = process.argv.includes('--chi-du-lieu');
+if (!fs.existsSync(path.join(APP, 'index.html'))) { console.error('Không thấy app ở', APP); process.exit(1); }
+
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (e) { console.error('Cần cài playwright: npm i playwright && npx playwright install chromium'); process.exit(1); }
+
+/* Máy chủ tĩnh tối giản cho thư mục app */
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const server = http.createServer((req, res) => {
+  const u = decodeURIComponent(req.url.split('?')[0]);
+  const f = path.join(APP, u === '/' ? 'index.html' : u);
+  if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+
+/* Ảnh cần chụp: [tên file, đường dẫn trong app, thao tác thêm] */
+const SHOTS = [
+  ['trang-chu', '#/'],
+  ['buoi-hoc', '#/khoa-hoc/vstep-b1/buoi-5/phan-1'],
+  ['danh-hieu', '#/khoa-hoc/vstep-b1/buoi-4/phan-1'],
+  ['doc-hieu', '#/luyen-tap/doc/de-4/khong-bam-gio', 'doc'],
+  ['lo-trinh', '#/lo-trinh'],
+  ['so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai'],
+  ['thi-thu-vstep', '#/thi-thu'],
+  ['thi-thu-aptis', '#/thi-thu', 'aptis'],
+  ['luyen-tap-vstep', '#/luyen-tap'],
+  ['luyen-tap-aptis', '#/luyen-tap', 'aptis']
+];
+/* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!important}';
+
+(async () => {
+  await new Promise((r) => server.listen(0, r));
+  const base = `http://127.0.0.1:${server.address().port}/index.html`;
+  const browser = await chromium.launch();
+
+  /* ---------- 1. Dữ liệu ---------- */
+  const page = await browser.newPage();
+  await page.goto(base + '#/'); await page.waitForTimeout(1200);
+  const data = await page.evaluate(() => {
+    const A = window.App;
+    const syl = (id) => (A.SYLLABUS && A.SYLLABUS[id] || []).length;
+    const courses = A.COURSES.map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, sessions: syl(c.id) || c.sessions, mins: A.lessonMins ? A.lessonMins(c.id) : 45 }));
+    const count = (list) => list.reduce((m, t) => { const e = A.examOf(t); m[e] = (m[e] || 0) + 1; return m; }, {});
+    const mockExam = (m) => (m.exam || 'VSTEP');
+    const mocks = (A.MOCKS || []).reduce((m, t) => { const e = mockExam(t); m[e] = (m[e] || 0) + 1; return m; }, {});
+    const buddies = ['cam', 'dao', 'dau'].map((id) => {
+      const B = A.BUDDIES[id]; const art = {};
+      ['hi', 'ok', 'win', 'think', 'combo', 'sad'].forEach((m) => { art[m] = A.buddyArt(m, 56, id); });
+      return { id, name: B.name, style: B.style, desc: B.desc, pitch: B.pitch, hi: B.lines.hi[0], ok: B.lines.ok[0], no: B.lines.no[0], accent: A.accentSet(B.accent || B.color), art };
+    });
+    const icons = {}; Object.keys(A.icon).forEach((k) => { try { icons[k] = A.icon[k](24).replace(/ width="24" height="24"/, ''); } catch (e) { /* bỏ qua */ } });
+    const fmt = (L) => (L || []).map((r) => ({ skill: r.skill, time: r.time, parts: r.parts, what: r.what }));
+    return {
+      syncedAt: new Date().toISOString(),
+      appVersion: A.VERSION || '',
+      courses, practice: count(A.PRACTICE), mocks,
+      formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
+      plans: (A.APP_PLANS || []).filter((p) => !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
+      contact: A.CONTACT, buddies, brandAccent: A.accentSet('#E11D2A'), icons
+    };
+  });
+  try { data.appCommit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { data.appCommit = ''; }
+  /* Họa tiết nền khung chào của từng bé: lấy nguyên từ CSS app */
+  data.patterns = {};
+  const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
+  for (const m of appCss.matchAll(/html\[data-bd=(\w+)\]\{--bdm:(url\("[^"]+"\))\}/g)) data.patterns[m[1]] = m[2];
+  fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
+  console.log('Đã ghi src/app-data.json:', data.courses.length, 'khóa,', Object.entries(data.practice).map((x) => x.join(' ')).join(', '), 'đề luyện');
+  await page.close();
+
+  /* ---------- 2. Ảnh chụp ---------- */
+  if (!ONLY_DATA) {
+    const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'itts-shot-'));
+    for (const mode of ['may-tinh', 'dien-thoai']) {
+      const mob = mode === 'dien-thoai';
+      const ctx = await browser.newContext(mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 });
+      const p = await ctx.newPage();
+      await p.goto(base + '#/'); await p.waitForTimeout(800);
+      for (const [name, route, act] of SHOTS) {
+        await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300);
+        await p.addStyleTag({ content: HIDE });
+        try {
+          if (act === 'aptis') await p.locator('[data-ex=APTIS], button:has-text("APTIS")').first().click();
+          if (act === 'doc') {
+            if (mob) await p.getByText('Câu hỏi').first().click();
+            await p.getByText('It almost doubled.').click();
+            if (mob) { await p.waitForTimeout(400); await p.getByRole('button', { name: /Đoạn 2/ }).first().click(); }
+          }
+        } catch (e) { console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
+        await p.waitForTimeout(700);
+        await p.screenshot({ path: path.join(tmp, `${mode}__${name}.png`) });
+      }
+      await ctx.close();
+    }
+    /* Đổi sang webp: máy tính rộng 1600px, điện thoại 780px */
+    execFileSync('python3', ['-I', '-c', `
+import os,sys
+from PIL import Image
+tmp,root=sys.argv[1],sys.argv[2]
+for f in sorted(os.listdir(tmp)):
+    mode,name=f[:-4].split('__',1)
+    w=1600 if mode=='may-tinh' else 780
+    im=Image.open(os.path.join(tmp,f)).convert('RGB')
+    if im.width!=w: im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
+    os.makedirs(os.path.join(root,'assets/img/app',mode),exist_ok=True)
+    im.save(os.path.join(root,'assets/img/app',mode,name+'.webp'),'WEBP',quality=80,method=4)
+`, tmp, ROOT]);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    console.log('Đã chụp lại', SHOTS.length * 2, 'ảnh vào assets/img/app/');
+  }
+  await browser.close(); server.close();
+})().catch((e) => { console.error(e); process.exit(1); });

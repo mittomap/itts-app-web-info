@@ -1,0 +1,10 @@
+{
+  "name": "itts-app-web-info",
+  "private": true,
+  "description": "Website giới thiệu app học tiếng Anh ITTs (The Tutors) cho khóa VSTEP và APTIS",
+  "scripts": {
+    "dong-bo": "node scripts/sync-from-app.js ../ITTs-Appweb && node scripts/og-image.js && node scripts/build.js",
+    "build": "node scripts/build.js",
+    "xem": "python3 -m http.server 8000"
+  }
+}

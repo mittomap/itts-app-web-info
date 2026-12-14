@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mittomap.github.io/itts-app-web-info/sitemap.xml

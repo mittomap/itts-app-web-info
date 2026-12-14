@@ -1,0 +1,95 @@
+# Đồng bộ website với app: mỗi sáng (8:00 giờ Việt Nam) xem nhánh main của ITTs-Appweb (bản anh đã chốt)
+# có commit mới không; có thì lấy lại dữ liệu, chụp lại ảnh, dựng lại trang và đẩy lên main.
+# Bấm "Run workflow" trong tab Actions để đồng bộ ngay. Đẩy gì lên main thì dựng lại trang và đăng lên GitHub Pages.
+# Cần: Settings › Pages › Source = GitHub Actions.
+name: Đồng bộ với app
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      chup_lai:
+        description: 'Chụp lại ảnh dù app không đổi'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dong-bo
+  cancel-in-progress: false
+
+jobs:
+  dong-bo:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: mittomap/ITTs-Appweb
+          ref: main
+          path: _app
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Xem app có đổi không
+        id: check
+        run: |
+          NEW=$(git -C _app rev-parse HEAD)
+          OLD=$(node -e "try{console.log(require('./src/app-data.json').appCommit||'')}catch(e){console.log('')}")
+          echo "App main: $NEW (lần trước: $OLD)"
+          if [ "${{ github.event_name }}" = "push" ]; then echo "mode=build" >> $GITHUB_OUTPUT
+          elif [ "$NEW" != "$OLD" ] || [ "${{ inputs.chup_lai }}" = "true" ]; then echo "mode=sync" >> $GITHUB_OUTPUT
+          else echo "mode=build" >> $GITHUB_OUTPUT; fi
+
+      - name: Cài Playwright và Pillow
+        if: steps.check.outputs.mode == 'sync'
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          python3 -m pip install --quiet pillow
+
+      - name: Lấy dữ liệu, chụp ảnh từ app
+        if: steps.check.outputs.mode == 'sync'
+        run: |
+          node scripts/sync-from-app.js _app
+          node scripts/og-image.js
+
+      - name: Dựng trang
+        run: node scripts/build.js
+
+      - name: Lưu bản đồng bộ vào main
+        if: steps.check.outputs.mode == 'sync'
+        run: |
+          rm -rf _app
+          git config user.name "itts-dong-bo"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Không có gì thay đổi"; exit 0; fi
+          git commit -m "Đồng bộ với app ($(date -u +%F))"
+          git push
+
+      - name: Gom file trang web
+        run: |
+          rm -rf _app _site && mkdir _site
+          cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets vstep aptis chinh-sach-bao-mat _site/
+          [ -f CNAME ] && cp CNAME _site/ || true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v4
+        id: deploy
