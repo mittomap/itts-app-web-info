@@ -23,7 +23,11 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`) |
 | Bộ line icon | `A.icon` |
-| 12 ảnh máy tính + 12 ảnh điện thoại | chụp thật từ app (tài khoản mẫu), ẩn nút sửa trực tiếp và link quản trị |
+| 10 ảnh máy tính + 10 ảnh điện thoại | chụp thật từ app (tài khoản mẫu), ẩn nút sửa trực tiếp và link quản trị |
+| 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
+| Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
+| 12 dạng câu hỏi, 6 module mua thêm, danh hiệu | `A.qt.LIST`, `A.MODULES`, `A.COURSE_TITLES` |
+| Bảng quy đổi điểm VSTEP, điểm XP mỗi câu | `A.VSTEP_LEVELS`, `A.xpRule` (admin › Cài đặt app) |
 
 **Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này và đăng lên Pages. Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
 
@@ -32,11 +36,36 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
 node scripts/og-image.js                         # ảnh chia sẻ 1200x630 cho Facebook, Zalo
+node scripts/record-clips.js ../ITTs-Appweb     # quay lại 4 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
 node scripts/build.js                            # dựng các trang HTML, sitemap, robots
 python3 -m http.server 8000                      # xem thử ở http://localhost:8000
 ```
 
 Khi app thêm màn hình hay tính năng đáng khoe: thêm dòng vào `SHOTS` trong `scripts/sync-from-app.js` và thêm khối giới thiệu trong `scripts/build.js`.
+
+## Phần tương tác trên trang
+
+Website vẫn là web tĩnh (không có máy chủ), mọi tính năng dưới đây chạy ngay trên trình duyệt người xem (`assets/js/site.js`):
+
+- **Xem app chạy**: clip quay thật, tự chạy khi cuộn tới, xem hết một clip tự sang tab sau. Máy bật giảm chuyển động thì không tự chạy.
+- **Làm thử**: bài đọc thật của app, chấm đúng sai, tô sáng đoạn chứa đáp án, bé đồng hành nói và giải thích, cộng XP như app.
+- **Lập lộ trình thử**: chọn kỳ thi, trình độ, bậc cần đạt, ngày thi, phút học mỗi ngày; tính khóa nên học, số buổi, số tuần, kịp hay không và học phí tham khảo từ đúng số buổi, giá gói của app.
+- **Quy đổi điểm VSTEP** (trang VSTEP): trung bình 4 kỹ năng làm tròn 0,5, xếp bậc theo bảng Quy đổi điểm của app.
+- **Form Đăng ký tư vấn** (cuối mỗi trang): kiểm tra họ tên, số điện thoại; nút "Gửi lộ trình này" điền sẵn kết quả lập lộ trình vào ghi chú.
+- Chọn bé đồng hành đổi màu nhấn, hình và câu thoại của bé trên cả trang.
+
+## Form đăng ký tư vấn
+
+Chưa cấu hình gì thì form vẫn dùng được: bấm Gửi là trang chép sẵn nội dung đăng ký và mở Zalo của trung tâm để người học dán và gửi.
+
+Muốn nhận thẳng vào **Google Sheet** (miễn phí):
+
+1. Tạo Google Sheet mới bằng tài khoản của trung tâm.
+2. **Tiện ích mở rộng › Apps Script**, xóa mã mẫu, dán toàn bộ `scripts/google-apps-script.gs`, bấm Lưu. Muốn nhận email báo mỗi lượt đăng ký thì điền `NOTIFY_EMAIL`.
+3. **Triển khai › Tùy chọn triển khai mới › Ứng dụng web**. Thực thi với tư cách: *Tôi*. Người có quyền truy cập: *Bất kỳ ai*. Bấm Triển khai và cấp quyền.
+4. Chép đường dẫn kết thúc bằng `/exec` vào `leadForm.endpoint` trong `src/noi-dung.js`, đẩy lên `main`. Chính sách bảo mật tự đổi câu chữ cho đúng.
+
+Dùng Formspree hay dịch vụ nhận form khác cũng được: dán đường dẫn nhận form vào `leadForm.endpoint`. Khi đã gắn mã quảng cáo, mỗi lượt gửi form ghi sự kiện `generate_lead` (Google), `Lead` (Meta), `SubmitForm` (TikTok).
 
 ## Sửa nội dung
 

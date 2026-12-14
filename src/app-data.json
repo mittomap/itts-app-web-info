@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-14T09:24:34.249Z",
+ "syncedAt": "2026-12-14T09:30:25.244Z",
  "appVersion": "",
  "courses": [
   {
@@ -176,6 +176,44 @@
    "hi": "Hế lô! Cam đây, học xíu rồi đi ăn vặt nha!",
    "ok": "Đỉnh nóc, kịch trần!",
    "no": "Ối dồi ôi, trật lất!",
+   "lines": {
+    "hi": [
+     "Hế lô! Cam đây, học xíu rồi đi ăn vặt nha!",
+     "Ủa bạn tới rồi hả? Cam chờ nãy giờ mỏi cả cuống!"
+    ],
+    "ok": [
+     "Đỉnh nóc, kịch trần!",
+     "Chuẩn không cần chỉnh!",
+     "Ghê chưa, ghê chưa!",
+     "Đúng rồi, thưởng bạn một múi cam!",
+     "Não hôm nay chạy bằng vitamin C hả?"
+    ],
+    "no": [
+     "Ối dồi ôi, trật lất!",
+     "Toang nhẹ rồi bạn ơi",
+     "Sai mà vẫn duyên ghê",
+     "Não vừa đi uống trà sữa",
+     "Suýt đúng… xa lắm"
+    ],
+    "combo": [
+     "Combo x{n}! Đang cháy, ai cản nổi!",
+     "Combo x{n}! Cam phải đeo kính râm vì bạn chói quá!"
+    ],
+    "tease": [
+     "Học xong bài này thì crush mới thấy bạn tỏa sáng.",
+     "Không sao, Cam cũng từng sai… hôm qua.",
+     "Sai một lần cho nhớ, sai hai lần là Cam chọc đó.",
+     "Bình tĩnh, câu sau gỡ lại liền.",
+     "Ghi chú cái này vô, thi hay ra lắm đó."
+    ],
+    "think": [
+     "Câu này dễ như ăn cam, làm liền!",
+     "Suy nghĩ kỹ nha, đừng chọn bừa như chọn người yêu.",
+     "Cam tin bạn, nhưng Cam vẫn hơi run.",
+     "Đọc kỹ đề, đừng để đề nó lừa nha.",
+     "Làm đúng câu này Cam thưởng một múi!"
+    ]
+   },
    "accent": {
     "ac": "#C2410C",
     "acD": "#923109",
@@ -203,6 +241,44 @@
    "hi": "Chào bạn yêu! Hôm nay mình học cùng nhau nha.",
    "ok": "Đúng rồi, cho bạn một bông hoa!",
    "no": "Không sao đâu, mình cùng xem lại nha",
+   "lines": {
+    "hi": [
+     "Chào bạn yêu! Hôm nay mình học cùng nhau nha.",
+     "Đào nhớ bạn quá, vào học thôi nè!"
+    ],
+    "ok": [
+     "Đúng rồi, cho bạn một bông hoa!",
+     "Giỏi quá đi, Đào thương ghê!",
+     "Bạn làm Đào vui cả ngày luôn.",
+     "Chuẩn rồi nè, tuyệt vời!",
+     "Đúng rồi, bạn tiến bộ quá trời!"
+    ],
+    "no": [
+     "Không sao đâu, mình cùng xem lại nha",
+     "Sai một chút thôi, đừng buồn nhé",
+     "Tiếc ghê, suýt nữa là đúng rồi",
+     "Không sao, sai mới nhớ lâu nè",
+     "Lần sau chắc chắn đúng, Đào tin bạn"
+    ],
+    "combo": [
+     "Combo x{n}! Đào muốn xỉu vì bạn giỏi quá",
+     "Combo x{n}! Bạn là ngôi sao sáng nhất lớp luôn!"
+    ],
+    "tease": [
+     "Sai là để học, bạn đang làm rất tốt rồi.",
+     "Đọc lại giải thích nha, lần sau là nhớ liền.",
+     "Mỗi lỗi sai là một bước tiến đó bạn.",
+     "Hít thở sâu, mình làm câu tiếp nhé.",
+     "Đào vẫn tin bạn nhiều lắm."
+    ],
+    "think": [
+     "Bình tĩnh nha, Đào tin bạn làm được mà.",
+     "Từ từ đọc kỹ nhé, không cần vội đâu.",
+     "Câu này bạn học rồi đó, nhớ lại xíu nha.",
+     "Cố lên, Đào ở đây cổ vũ bạn nè.",
+     "Làm sai cũng không sao, cứ thử nhé."
+    ]
+   },
    "accent": {
     "ac": "#BE2366",
     "acD": "#8F1A4D",
@@ -230,6 +306,44 @@
    "hi": "Tới rồi đó hả? Vô học lẹ, đừng lướt điện thoại nữa.",
    "ok": "Được đấy, không tệ chút nào!",
    "no": "Ôi drama, ôi trái tim mong manh",
+   "lines": {
+    "hi": [
+     "Tới rồi đó hả? Vô học lẹ, đừng lướt điện thoại nữa.",
+     "Hôm qua bỏ học đúng không? Dâu biết hết đó."
+    ],
+    "ok": [
+     "Được đấy, không tệ chút nào!",
+     "Đúng rồi! Thấy chưa, chịu khó là làm được.",
+     "Ờ, giỏi đó. Giữ phong độ nha.",
+     "Chuẩn luôn! Dâu biết bạn làm được mà.",
+     "Đúng rồi đó, Dâu hơi bất ngờ nha!"
+    ],
+    "no": [
+     "Ôi drama, ôi trái tim mong manh",
+     "Sai nữa hả? Dâu xỉu ngang",
+     "Câu này mà cũng sai được luôn",
+     "Đọc đề bằng mắt hay bằng niềm tin vậy?",
+     "Thôi xong, mất tim rồi đó"
+    ],
+    "combo": [
+     "Combo x{n}! Thôi được, Dâu công nhận bạn giỏi.",
+     "Combo x{n}! Ờ… cũng ra gì đó."
+    ],
+    "tease": [
+     "Muốn crush để ý thì làm 10 điểm đi rồi nói.",
+     "Lần sau sai nữa là Dâu không thèm nói chuyện đâu.",
+     "Đọc giải thích cho kỹ vào, đừng lướt.",
+     "Học bài kiểu này thì thi rớt là cái chắc.",
+     "Ghi vô sổ đi, đừng để Dâu nhắc lần hai."
+    ],
+    "think": [
+     "Câu này dễ, đừng làm Dâu thất vọng.",
+     "Đọc kỹ vào, Dâu đang nhìn đó.",
+     "Chọn bừa là Dâu biết liền nha.",
+     "Câu này mà sai thì Dâu giận.",
+     "Tập trung! Điện thoại để xuống."
+    ]
+   },
    "accent": {
     "ac": "#D0182F",
     "acD": "#9C1223",
@@ -249,6 +363,283 @@
    }
   }
  ],
+ "modules": [
+  {
+   "id": "vocab",
+   "name": "Bộ sưu tập từ vựng",
+   "desc": "Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.",
+   "price": 300000,
+   "trial": 3,
+   "unit": "topic",
+   "color": "#C2410C",
+   "tint": "#FFF1E4"
+  },
+  {
+   "id": "type",
+   "name": "Luyện gõ nhanh",
+   "desc": "Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.",
+   "price": 300000,
+   "trial": 3,
+   "unit": "bài",
+   "color": "#1D4ED8",
+   "tint": "#E8F0FE"
+  },
+  {
+   "id": "dict",
+   "name": "Nghe chép chính tả",
+   "desc": "Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.",
+   "price": 300000,
+   "trial": 3,
+   "unit": "bài",
+   "color": "#9333EA",
+   "tint": "#F3E8FF"
+  },
+  {
+   "id": "pic",
+   "name": "Nhìn tranh gõ từ vựng",
+   "desc": "Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.",
+   "price": 300000,
+   "trial": 2,
+   "unit": "bài",
+   "color": "#0F766E",
+   "tint": "#E0F5F2"
+  },
+  {
+   "id": "shadow",
+   "name": "Shadowing",
+   "desc": "Nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so. Luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.",
+   "price": 300000,
+   "trial": 2,
+   "unit": "bài",
+   "color": "#BE185D",
+   "tint": "#FDECF4"
+  },
+  {
+   "id": "phrase",
+   "name": "Câu mẫu Writing",
+   "desc": "Kho cụm câu mở bài, chuyển ý, kết luận cho thư và bài luận VSTEP, APTIS. Kèm bài tập ghép câu để nhớ lâu.",
+   "price": 300000,
+   "trial": 2,
+   "unit": "nhóm",
+   "color": "#4338CA",
+   "tint": "#EEF0FF"
+  }
+ ],
+ "moduleDiscount": "10%",
+ "templates": [
+  {
+   "code": "MULTIPLE_CHOICE",
+   "name": "Trắc nghiệm",
+   "phase": 1,
+   "desc": "Một câu hỏi (chữ, đoạn nghe hoặc hình), 2–4 phương án, một đáp án đúng."
+  },
+  {
+   "code": "MULTI_SELECT",
+   "name": "Chọn nhiều đáp án",
+   "phase": 1,
+   "desc": "Như trắc nghiệm nhưng có từ 2 đáp án đúng, học viên phải chọn đủ và không chọn thừa."
+  },
+  {
+   "code": "TRUE_FALSE",
+   "name": "Đúng / Sai",
+   "phase": 1,
+   "desc": "Ngữ cảnh (câu hoặc đoạn nghe) và một mệnh đề. Học viên chọn True (Đúng) hoặc False (Sai)."
+  },
+  {
+   "code": "FILL_BLANK",
+   "name": "Điền vào chỗ trống",
+   "phase": 1,
+   "desc": "Câu có chỗ trống {{1}}. Có từ gây nhiễu thì học viên bấm chọn ô chữ, không có thì gõ."
+  },
+  {
+   "code": "MATCHING",
+   "name": "Nối cặp",
+   "phase": 1,
+   "desc": "4–6 cặp vế trái – vế phải (chữ, hình hoặc đoạn nghe)."
+  },
+  {
+   "code": "REORDER",
+   "name": "Sắp xếp câu",
+   "phase": 1,
+   "desc": "Các ô chữ theo đúng thứ tự, có thể thêm ô gây nhiễu."
+  },
+  {
+   "code": "OPEN_ENDED",
+   "name": "Tự luận ngắn",
+   "phase": 1,
+   "desc": "Học viên gõ câu trả lời (dịch câu, trả lời ngắn). Một đáp án chuẩn và các cách viết khác vẫn tính đúng."
+  },
+  {
+   "code": "PASSAGE",
+   "name": "Bài đọc / nghe",
+   "phase": 2,
+   "desc": "Một đoạn văn hoặc đoạn nghe gốc kèm nhiều câu hỏi con (trắc nghiệm, đúng/sai, điền từ…), không phải nhập lại đề bài."
+  },
+  {
+   "code": "DROPDOWN",
+   "name": "Chọn từ thả xuống",
+   "phase": 2,
+   "desc": "Câu có ô thả xuống {{1}}, mỗi ô một danh sách lựa chọn."
+  },
+  {
+   "code": "HOT_TEXT",
+   "name": "Chạm chọn từ",
+   "phase": 2,
+   "desc": "Đoạn chữ, học viên chạm vào từ hoặc cụm từ đúng yêu cầu (ví dụ từ sai ngữ pháp)."
+  },
+  {
+   "code": "CATEGORIZE",
+   "name": "Phân loại",
+   "phase": 2,
+   "desc": "Các cột nhóm và thẻ từ. Học viên xếp mỗi thẻ vào đúng nhóm."
+  },
+  {
+   "code": "AUDIO_RESPONSE",
+   "name": "Đọc to",
+   "phase": 2,
+   "desc": "Câu mẫu có giọng đọc mẫu. Học viên thu âm, app nhận giọng nói và chấm theo câu chuẩn."
+  }
+ ],
+ "titles": [
+  {
+   "id": "tan-binh",
+   "title": "Tân Binh Xuất Kích",
+   "desc": "Buổi học đầu tiên xong rồi! Hành trình vạn dặm bắt đầu từ một cú bấm.",
+   "pic": "🐣",
+   "color": "#FFE08A",
+   "exam": ""
+  },
+  {
+   "id": "muoi-buoi",
+   "title": "Mười Buổi Bất Bại",
+   "desc": "Mười buổi rồi đó! Học đã thành nếp, giữ lửa đều tay nhé.",
+   "pic": "🔥",
+   "color": "#FFC9A8",
+   "exam": ""
+  },
+  {
+   "id": "nua-duong",
+   "title": "Nửa Đường Không Quay Đầu",
+   "desc": "Qua nửa khóa rồi. Giờ quay lại còn xa hơn đi tiếp!",
+   "pic": "🏃",
+   "color": "#BDE7FF",
+   "exam": ""
+  },
+  {
+   "id": "ve-dich",
+   "title": "Tốt Nghiệp Hạng Chăm",
+   "desc": "Hoàn thành trọn một khóa. Chăm cỡ này thì phòng thi cũng phải nể!",
+   "pic": "🎓",
+   "color": "#C8F0D5",
+   "exam": ""
+  },
+  {
+   "id": "chien-than-vstep",
+   "title": "Chiến Thần VSTEP",
+   "desc": "Phá đảo trọn một khóa VSTEP. Phòng thi ơi, đợi đấy!",
+   "pic": "⚔️",
+   "color": "#FFD1D4",
+   "exam": "VSTEP"
+  },
+  {
+   "id": "phu-thuy-aptis",
+   "title": "Phù Thủy APTIS",
+   "desc": "Xong trọn một khóa APTIS. Bốn kỹ năng, một cây đũa phép!",
+   "pic": "🧙",
+   "color": "#E2D4FF",
+   "exam": "APTIS"
+  },
+  {
+   "id": "hoc-ba",
+   "title": "Học Bá Không Rớt Mic",
+   "desc": "Xong khóa với trung bình từ 90% câu đúng. Đỉnh của chóp!",
+   "pic": "🎤",
+   "color": "#FFE3F1",
+   "exam": ""
+  },
+  {
+   "id": "pha-de",
+   "title": "Thánh Phá Đề",
+   "desc": "Đạt từ 6/10 ở một đề thi thử. Đề khó mấy cũng xử gọn!",
+   "pic": "💥",
+   "color": "#FFF1B8",
+   "exam": ""
+  },
+  {
+   "id": "suu-tam",
+   "title": "Nhà Sưu Tầm Khóa Học",
+   "desc": "Hai khóa về đích. Kệ sách nhà bạn bắt đầu ghen tị rồi.",
+   "pic": "📚",
+   "color": "#D6ECFF",
+   "exam": ""
+  },
+  {
+   "id": "huyen-thoai",
+   "title": "Huyền Thoại Bảng Vàng",
+   "desc": "Ba khóa trọn vẹn. Tên bạn xứng đáng được khắc lên bảng vàng!",
+   "pic": "🏆",
+   "color": "#FFE6A3",
+   "exam": ""
+  }
+ ],
+ "demo": {
+  "id": "reading-4",
+  "title": "Street food goes online",
+  "paras": [
+   "For decades, street food stalls have been part of daily life in Vietnam. Office workers stop for a bowl of noodles on the way to work, and students gather around small plastic tables after class.",
+   "Recently, many stall owners have started selling through delivery apps. Mrs Hoa, who sells broken rice near a hospital in Hanoi, says her income has almost doubled. “I used to serve only people who walked past. Now customers from the other side of the city can order my food,” she explains.",
+   "The change has not been easy for everyone. Older sellers often struggle with smartphones, and the apps take a commission of up to twenty-five percent on every order. Some owners have raised their prices to cover this cost.",
+   "Food experts believe that online orders will keep growing, but they also warn that something may be lost. Eating on the street, they say, is not just about the food; it is about sharing space and conversation with strangers."
+  ],
+  "qs": [
+   {
+    "p": "What is the passage mainly about?",
+    "opts": [
+     "How to cook broken rice",
+     "Food safety on the street",
+     "The history of plastic tables",
+     "Street food sellers moving to delivery apps"
+    ],
+    "a": 3,
+    "ex": "Cả bài nói về việc người bán hàng rong chuyển sang bán qua ứng dụng giao hàng, cùng lợi ích và khó khăn.",
+    "type": "Ý chính",
+    "tip": "Đọc câu đầu mỗi đoạn trước. Đáp án đúng bao quát cả bài, không chỉ một đoạn.",
+    "para": []
+   },
+   {
+    "p": "What happened to Mrs Hoa’s income?",
+    "opts": [
+     "It almost doubled.",
+     "It fell slightly.",
+     "It stayed the same.",
+     "It tripled."
+    ],
+    "a": 0,
+    "ex": "“her income has almost doubled”.",
+    "type": "Chi tiết",
+    "tip": "Gạch từ khóa trong câu hỏi, dò tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
+    "para": [
+     1
+    ]
+   },
+   {
+    "p": "How much commission can the apps take?",
+    "opts": [
+     "Up to 5%",
+     "Up to 25%",
+     "Up to 15%",
+     "Up to 50%"
+    ],
+    "a": 1,
+    "ex": "“a commission of up to twenty-five percent on every order”.",
+    "type": "Chi tiết",
+    "tip": "Gạch từ khóa trong câu hỏi, dò tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
+    "para": [
+     2
+    ]
+   }
+  ]
+ },
  "brandAccent": {
   "ac": "#E11D2A",
   "acD": "#A91620",
@@ -314,5 +705,31 @@
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
   "dau": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23D0182F' opacity='.38'%3E%3Cellipse cx='14' cy='14' rx='2' ry='3.2'/%3E%3Cellipse cx='46' cy='40' rx='2' ry='3.2'/%3E%3C/g%3E%3Cpath d='M40 12l4 3 4-3' fill='none' stroke='%232F9E44' stroke-width='2' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E\")"
+ },
+ "vstepLevels": [
+  {
+   "band": "Dưới 4.0",
+   "level": "Không xét",
+   "note": "Chưa đạt B1"
+  },
+  {
+   "band": "4.0 – 5.5",
+   "level": "B1",
+   "note": "Giao tiếp các tình huống quen thuộc"
+  },
+  {
+   "band": "6.0 – 8.0",
+   "level": "B2",
+   "note": "Trình bày, lập luận rõ ràng"
+  },
+  {
+   "band": "8.5 – 10",
+   "level": "C1",
+   "note": "Sử dụng linh hoạt, hiệu quả"
+  }
+ ],
+ "xp": {
+  "practiceQ": 5,
+  "combo": 5
  }
 }

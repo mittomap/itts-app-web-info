@@ -71,7 +71,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
     const buddies = ['cam', 'dao', 'dau'].map((id) => {
       const B = A.BUDDIES[id]; const art = {};
       ['hi', 'ok', 'win', 'think', 'combo', 'sad'].forEach((m) => { art[m] = A.buddyArt(m, 56, id); });
-      return { id, name: B.name, style: B.style, desc: B.desc, pitch: B.pitch, hi: B.lines.hi[0], ok: B.lines.ok[0], no: B.lines.no[0], accent: A.accentSet(B.accent || B.color), art };
+      return { id, name: B.name, style: B.style, desc: B.desc, pitch: B.pitch, hi: B.lines.hi[0], ok: B.lines.ok[0], no: B.lines.no[0], lines: { hi: B.lines.hi, ok: B.lines.ok, no: B.lines.no, combo: B.lines.combo, tease: B.lines.tease, think: B.lines.think }, accent: A.accentSet(B.accent || B.color), art };
     });
     const icons = {}; Object.keys(A.icon).forEach((k) => { try { icons[k] = A.icon[k](24).replace(/ width="24" height="24"/, ''); } catch (e) { /* bỏ qua */ } });
     const fmt = (L) => (L || []).map((r) => ({ skill: r.skill, time: r.time, parts: r.parts, what: r.what }));
@@ -80,8 +80,19 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       appVersion: A.VERSION || '',
       courses, practice: count(A.PRACTICE), mocks,
       formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
+      xp: A.xpRule ? { practiceQ: A.xpRule('practiceQ'), combo: A.xpRule('combo') } : { practiceQ: 5, combo: 5 },
+      vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
       plans: (A.APP_PLANS || []).filter((p) => !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
-      contact: A.CONTACT, buddies, brandAccent: A.accentSet('#E11D2A'), icons
+      contact: A.CONTACT, buddies,
+      /* Module mua thêm (admin › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin › Danh hiệu) */
+      modules: Object.values(A.MODULES || {}).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
+      moduleDiscount: '10%', 
+      templates: ((A.qt && A.qt.LIST) || []).map((t) => ({ code: t.code, name: t.name, phase: t.phase, desc: t.desc })),
+      titles: (A.COURSE_TITLES || []).filter((t) => t.on !== false).map((t) => ({ id: t.id, title: t.title, desc: t.desc, pic: t.pic, color: t.color, exam: t.exam })),
+      /* Câu làm thử trên web: lấy nguyên bài đọc 'reading-4' của app (đổi mã ở đây nếu muốn bài khác) */
+      demo: (() => { const t = (A.PRACTICE || []).find((x) => x.id === 'reading-4') || (A.PRACTICE || []).find((x) => x.skill === 'reading' && x.passage); if (!t) return null;
+        const paras = t.passage.text;
+        return { id: t.id, title: t.passage.title, paras, qs: t.qs.slice(0, 3).map((q) => { let para = null; try { para = A.rl.paras(paras, { para: q.para, q: q.p, ex: q.ex }); } catch (e) { /* tự nhận không được */ } const ty = (A.QTYPES || {})[q.t] || {}; return { p: q.p, opts: q.opts, a: q.a, ex: q.ex, type: ty.name || '', tip: ty.tip || '', para }; }) }; })(), brandAccent: A.accentSet('#E11D2A'), icons
     };
   });
   try { data.appCommit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { data.appCommit = ''; }

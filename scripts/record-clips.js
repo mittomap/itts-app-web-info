@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+/* =========================================================
+   Quay clip ngắn thao tác thật trong app (ngón tay chạm, thẻ lật, bé phản ứng) để web chạy như video.
+   Cách chạy: node scripts/record-clips.js <thư mục repo ITTs-Appweb>
+   Cần: playwright (Chromium) và ffmpeg. Ra: assets/video/<tên>.mp4 + ảnh chờ assets/video/<tên>.webp
+   Chụp từng khung bằng ảnh chụp màn hình, ghi thời điểm, rồi ffmpeg ghép đúng nhịp (không dùng quay video
+   của trình duyệt vì mờ). Mỗi clip vài giây, chạy lặp, không tiếng.
+   ========================================================= */
+const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const http = require('http');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
+
+const APP = path.resolve(process.argv[2] || '../ITTs-Appweb');
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'assets/video');
+const ONLY = process.argv[3];
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const server = http.createServer((req, res) => {
+  const u = decodeURIComponent(req.url.split('?')[0]);
+  const f = path.join(APP, u === '/' ? 'index.html' : u);
+  if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!important}';
+/* Ngón tay ảo: chấm tròn đi tới chỗ bấm, có gợn sóng khi chạm */
+const FINGER = `#tf{position:fixed;z-index:99999;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(18,21,28,.28);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;transition:left .45s cubic-bezier(.3,.7,.4,1),top .45s cubic-bezier(.3,.7,.4,1),transform .12s;left:70%;top:110%}
+#tf.dn{transform:scale(.78)}#tf i{position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(255,255,255,.95);opacity:0}
+#tf.dn i{animation:tfr .5s ease-out}@keyframes tfr{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}`;
+
+/* Kịch bản từng clip. ctx: { mob, route }, steps(p, rec) chạy các bước, rec.hold(ms) giữ khung. */
+const CLIPS = {
+  'hoc-buoi-dien-thoai': {
+    mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1',
+    async steps(p, r) {
+      await r.hold(900);
+      await r.tapText('button', 'Đã hiểu').catch(() => {});
+      await r.hold(500);
+      const n = await p.locator('.fc').count();
+      for (let i = 0; i < Math.min(n, 4); i++) { await r.tap(p.locator('.fc').nth(i)); await r.hold(i < 2 ? 1100 : 600); }
+      for (let i = 4; i < n; i++) await p.locator('.fc').nth(i).click().catch(() => {});
+      await r.hold(300);
+      await r.tap(p.locator('[data-act=check]').first()).catch(() => {});
+      await r.hold(1600);
+    }
+  },
+  'hoc-buoi-may-tinh': {
+    mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1',
+    async steps(p, r) {
+      await r.hold(800);
+      await r.tapText('button', 'Đã hiểu').catch(() => {});
+      await r.hold(400);
+      const n = await p.locator('.fc').count();
+      for (let i = 0; i < n; i++) { await r.tap(p.locator('.fc').nth(i)); await r.hold(i < 3 ? 900 : 450); }
+      await r.tap(p.locator('[data-act=check]').first()).catch(() => {});
+      await r.hold(1800);
+    }
+  },
+  'doc-hieu-may-tinh': {
+    mob: false, route: '#/luyen-tap/doc/de-4/khong-bam-gio',
+    async steps(p, r) {
+      await r.hold(800);
+      await r.tap(p.getByText('Street food sellers moving to delivery apps'));
+      await r.hold(1500);
+      await r.tap(p.getByText('It almost doubled.'));
+      await r.hold(1600);
+      await r.scroll(420);
+      await r.tap(p.getByText('Up to 25%'));
+      await r.hold(1800);
+    }
+  },
+  'so-cau-sai-dien-thoai': {
+    mob: true, route: '#/khoa-hoc/vstep-b1/so-cau-sai',
+    async steps(p, r) {
+      await r.hold(900);
+      await r.scroll(330);
+      await r.hold(700);
+      await r.tapText('button', 'Đã xong').catch(() => {});
+      await r.hold(1200);
+      await r.tapText('button', 'Còn sai').catch(() => {});
+      await r.hold(900);
+      await r.tapText('button', 'Làm lại câu này').catch(() => {});
+      await r.hold(1800);
+    }
+  }
+};
+
+(async () => {
+  try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); } catch (e) { console.error('Cần ffmpeg để ghép clip'); process.exit(1); }
+  await new Promise((r) => server.listen(0, r));
+  const base = `http://127.0.0.1:${server.address().port}/index.html`;
+  const browser = await chromium.launch();
+  fs.mkdirSync(OUT, { recursive: true });
+  for (const [name, C] of Object.entries(CLIPS)) {
+    if (ONLY && ONLY !== name) continue;
+    const ctx = await browser.newContext(C.mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+    const p = await ctx.newPage();
+    await p.goto(base + '#/'); await p.waitForTimeout(700);
+    await p.goto('about:blank'); await p.goto(base + C.route); await p.waitForTimeout(1300);
+    await p.addStyleTag({ content: HIDE + FINGER });
+    await p.evaluate(() => { const f = document.createElement('div'); f.id = 'tf'; f.innerHTML = '<i></i>'; document.body.appendChild(f); });
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clip-'));
+    const frames = []; let t0 = Date.now();
+    const shot = async () => { const f = path.join(dir, String(frames.length).padStart(4, '0') + '.jpg'); await p.screenshot({ path: f, type: 'jpeg', quality: 88 }); frames.push([f, Date.now()]); };
+    const r = {
+      async hold(ms) { const end = Date.now() + ms; do { await shot(); } while (Date.now() < end); },
+      async moveTo(loc) {
+        await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox(); if (!b) throw new Error('không thấy');
+        await p.evaluate(([x, y]) => { const f = document.getElementById('tf'); f.style.left = x + 'px'; f.style.top = y + 'px'; }, [b.x + b.width / 2, b.y + b.height / 2]);
+        await r.hold(500);
+      },
+      async tap(loc) {
+        loc = loc.first(); await r.moveTo(loc);
+        await p.evaluate(() => { const f = document.getElementById('tf'); f.classList.remove('dn'); void f.offsetWidth; f.classList.add('dn'); });
+        await r.hold(120); await loc.click(); await p.evaluate(() => document.getElementById('tf').classList.remove('dn'));
+        await r.hold(150);
+      },
+      async tapText(sel, text) { const loc = p.locator(sel, { hasText: text }); if (!(await loc.count())) throw new Error('không thấy ' + text); await r.tap(loc); },
+      async scroll(dy) { for (let i = 0; i < 8; i++) { await p.evaluate((d) => { (document.querySelector('.rl-q, .exam .stack') && window.innerWidth > 900 ? document.scrollingElement : document.scrollingElement).scrollBy(0, d); }, dy / 8); await shot(); } }
+    };
+    try { await C.steps(p, r); } catch (e) { console.warn('  ' + name + ': ' + e.message); }
+    /* Ghép theo đúng thời gian thật giữa các khung */
+    const list = frames.map(([f, t], i) => `file '${f}'\nduration ${(((frames[i + 1] || [0, t + 80])[1] - t) / 1000).toFixed(3)}`).join('\n') + `\nfile '${frames[frames.length - 1][0]}'\n`;
+    fs.writeFileSync(path.join(dir, 'list.txt'), list);
+    const W = C.mob ? 584 : 1280;
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-vf', `scale=${W}:-2:flags=lanczos,fps=24,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', C.mob ? '27' : '29', '-movflags', '+faststart', '-an', path.join(OUT, name + '.mp4')]);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', frames[0][0], '-vf', `scale=${W}:-2`, '-quality', '78', path.join(OUT, name + '.webp')]);
+    const kb = Math.round(fs.statSync(path.join(OUT, name + '.mp4')).size / 1024);
+    console.log(`  assets/video/${name}.mp4  ${frames.length} khung, ${((frames[frames.length - 1][1] - t0) / 1000).toFixed(1)} giây, ${kb} KB`);
+    fs.rmSync(dir, { recursive: true, force: true });
+    await ctx.close();
+  }
+  await browser.close(); server.close();
+})().catch((e) => { console.error(e); process.exit(1); });

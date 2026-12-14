@@ -67,7 +67,7 @@ const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.co
 const appLink = (hash = '#/') => C.appUrl + hash;
 
 /* ---------- Khung trang ---------- */
-const NAV = [['', 'Trang chủ', 'home'], ['vstep/', 'Ôn thi VSTEP', 'vstep'], ['aptis/', 'Luyện thi APTIS', 'aptis'], ['#hoc-phi', 'Học phí', null], ['#hoi-dap', 'Hỏi đáp', null]];
+const NAV = [['vstep/', 'Ôn thi VSTEP', 'vstep'], ['aptis/', 'Luyện thi APTIS', 'aptis'], ['#lap-lo-trinh', 'Lập lộ trình', null], ['#hoc-phi', 'Học phí', null], ['#hoi-dap', 'Hỏi đáp', null]];
 const analytics = () => {
   const A = C.analytics || {}; let s = '';
   const gtagIds = [A.ga4, A.googleAds].filter(Boolean);
@@ -86,13 +86,14 @@ function layout({ pre, slug, title, desc, body, ld = [], navKey, ogImg = 'og-tra
   const url = site + slug;
   const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: C.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...ld] };
   const navHtml = (cls) => NAV.map(([href, label, key]) => {
-    const h = href.startsWith('#') ? (navKey === 'home' ? href : pre + href) : (pre + href || './');
+    const h = href.startsWith('#') ? (['home', 'vstep', 'aptis'].includes(navKey) ? href : pre + href) : (pre + href || './');
     return `<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}>${label}</a>`;
   }).join('');
   return `<!DOCTYPE html>
 <html lang="vi" data-bd="${DEF}">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className+=' js'</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -124,7 +125,7 @@ ${analytics()}
 <a class="skip" href="#noi-dung">Bỏ qua menu</a>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors" style="width:110px"></a>
+    <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors"></a>
     <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
     <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
     <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="Nhắn Zalo tư vấn">${ic('chat', 18)}<span class="t">Nhắn Zalo tư vấn</span></a>
@@ -137,7 +138,7 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors" style="width:110px" loading="lazy">
+        <img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
         <p class="muted">App tự học tiếng Anh của ${esc(CT.brand)}, dành cho người ôn thi VSTEP và APTIS. Học trên trình duyệt máy tính và điện thoại.</p>
       </div>
       <div><h2>Khóa học</h2><ul><li><a href="${pre}vstep/">Ôn thi VSTEP A2, B1, B2</a></li><li><a href="${pre}aptis/">Luyện thi APTIS A2, B1, B2</a></li><li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">Học phí</a></li><li><a href="${appLink()}" data-track="app" rel="noopener">Mở app học</a></li></ul></div>
@@ -157,47 +158,119 @@ ${body}
 }
 
 /* ---------- Khối dùng chung ---------- */
-const sec = (id, eyebrow, h2, p, inner, center) => `<section class="sec"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${center ? ' c' : ''}"><div class="eyebrow">${eyebrow}</div><h2>${h2}</h2>${p ? `<p>${p}</p>` : ''}</div>${inner}</div></section>`;
+const sec = (id, eyebrow, h2, p, inner, center, cls) => `<section class="sec${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${center ? ' c' : ''} rv"><div class="eyebrow">${eyebrow}</div><h2>${h2}</h2>${p ? `<p>${p}</p>` : ''}</div>${inner}</div></section>`;
 const checks = (L) => `<ul>${L.map((t) => `<li>${ic('check')}<span>${t}</span></li>`).join('')}</ul>`;
-const say = (id, mood, text) => `<div class="say">${art(id, mood)}<p class="bd-bub"><b>${esc(BUD[id].name)}:</b> ${esc(text)}</p></div>`;
-const feat = ({ eyebrow, h3, p, items, pic, rev, sayLine }) => `<div class="feat${rev ? ' rev' : ''}"><div class="txt"><div class="eyebrow">${eyebrow}</div><h3>${h3}</h3><p>${p}</p>${items ? checks(items) : ''}${sayLine || ''}</div><div class="pic${pic.includes('class="phone"') ? ' ph' : ''}">${pic}</div></div>`;
+const say = (id, mood, text) => `<div class="say">${art(id, mood)}<p class="bd-bub"><b data-bdname>${esc(BUD[id].name)}:</b> ${esc(text)}</p></div>`;
+const line = (k, i = 0) => { const L = (BUD[DEF].lines || {})[k] || [BUD[DEF][k] || BUD[DEF].hi]; return String(L[i % L.length]).replace('{n}', '4'); };
 
-const statsBar = (s, ex) => `<div class="stats card" role="list">
-  <div class="stat" role="listitem"><b>${s.courses}</b><span>khóa ${ex || 'VSTEP và APTIS'}</span></div>
-  <div class="stat" role="listitem"><b>${s.sessions}</b><span>buổi học, mỗi buổi khoảng ${mins} phút</span></div>
-  <div class="stat" role="listitem"><b>${s.practice}</b><span>đề luyện theo kỹ năng</span></div>
-  <div class="stat" role="listitem"><b>${s.mocks}</b><span>đề thi thử đủ kỹ năng</span></div>
+/* Video quay thật trong app (scripts/record-clips.js); không có file thì dùng ảnh chụp */
+const hasClip = (name) => fs.existsSync(path.join(ROOT, 'assets/video', name + '.mp4'));
+const clip = (pre, name, alt) => `<video class="clip" muted loop playsinline preload="none" poster="${pre}assets/video/${name}.webp?v=${V}" aria-label="${esc(alt)}" data-clip><source src="${pre}assets/video/${name}.mp4?v=${V}" type="video/mp4"></video>`;
+const phoneV = (pre, name, alt, fallback) => hasClip(name) ? `<div class="phone">${clip(pre, name, alt)}</div>` : phone(pre, fallback, alt);
+const laptopV = (pre, name, alt, fallback) => hasClip(name) ? `<div class="laptop">${clip(pre, name, alt)}</div>` : laptop(pre, fallback, alt);
+
+/* Khung nền có họa tiết theo bé + chú thích nổi quanh thiết bị (hết khoảng trắng hai bên điện thoại) */
+const callout = (pos, html, cls = '') => `<div class="co co-${pos}${cls ? ' ' + cls : ''}" aria-hidden="true">${html}</div>`;
+const coSay = (pos, mood, k, i) => callout(pos, `${art(DEF, mood)}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-line="${k}:${i}">${esc(line(k, i))}</span></span>`, 'co-say');
+const coChip = (pos, icon, text, tone = '') => callout(pos, `<span class="ico ${tone}">${ic(icon, 18)}</span><span>${text}</span>`, 'co-chip');
+const stage = (inner, cos = '', kind = 'ph') => `<div class="stage stage-${kind} rv">${inner}${cos}</div>`;
+
+const feat = ({ id, eyebrow, h3, p, items, pic, rev, extra = '' }) => `<div class="feat${rev ? ' rev' : ''}"${id ? ` id="${id}"` : ''}><div class="txt rv"><div class="eyebrow">${eyebrow}</div><h3>${h3}</h3><p>${p}</p>${items ? checks(items) : ''}${extra}</div><div class="pic">${pic}</div></div>`;
+
+const statsBar = (s, ex) => `<div class="stats card rv" role="list">
+  <div class="stat" role="listitem"><b data-count="${s.courses}">${s.courses}</b><span>khóa ${ex || 'VSTEP và APTIS'}</span></div>
+  <div class="stat" role="listitem"><b data-count="${s.sessions}">${s.sessions}</b><span>buổi học, mỗi buổi khoảng ${mins} phút</span></div>
+  <div class="stat" role="listitem"><b data-count="${s.practice}">${s.practice}</b><span>đề luyện theo kỹ năng</span></div>
+  <div class="stat" role="listitem"><b data-count="${s.mocks}">${s.mocks}</b><span>đề thi thử đủ kỹ năng</span></div>
 </div>`;
 
+/* Vấn đề người tự ôn hay gặp, và app giải quyết bằng gì (chỉ nói tính năng có thật) */
+const PAINS = [
+  ['target', '', 'Không biết bắt đầu từ đâu', 'Chọn khóa theo trình độ, nhập ngày thi. App xếp sẵn việc từng ngày: hôm nay học buổi nào, luyện đề gì.', '#lo-trinh'],
+  ['redo', 'b', 'Học trước quên sau, sai mãi một lỗi', 'Câu sai tự vào Sổ câu sai. Luyện nhanh 5 phút mỗi ngày chọn đúng dạng câu bạn còn yếu.', '#so-cau-sai'],
+  ['flameO', 'a', 'Tự học một mình dễ bỏ dở', 'Bé đồng hành nhắc học, chuỗi ngày học, điểm XP, danh hiệu. Mỗi buổi chia nhỏ, học như chơi game.', '#be-dong-hanh'],
+  ['timer', 'g', 'Không quen áp lực phòng thi', 'Đề luyện và thi thử đúng cấu trúc, có đồng hồ từng phần, xong bài biết câu nào tốn thời gian.', '#thi-thu']
+];
+const painBlock = () => `<div class="grid g4 pains">${PAINS.map(([i, c, h, p, href], k) => `<a class="pain card rv" style="--d:${k * 70}ms" href="${href}"><span class="ico ${c}">${ic(i)}</span><h3>${h}</h3><p>${p}</p><span class="go">Xem cách app làm ${ic('arrow', 16)}</span></a>`).join('')}</div>`;
+
+/* Xem app chạy: 3 clip quay thật, bấm tab để đổi (giống thanh chọn .sh-seg của app) */
+const DEMOS = (ex) => [
+  { k: 'hoc', icon: 'book', t: 'Học một buổi', d: 'Lật thẻ từ, đoán nghĩa, xong là có điểm XP và bé khen.', dev: 'laptop', clip: 'hoc-buoi-may-tinh', mClip: 'hoc-buoi-dien-thoai', still: 'buoi-hoc' },
+  { k: 'doc', icon: 'read', t: 'Đọc hiểu có gợi ý', d: 'Chọn đáp án, đoạn chứa đáp án sáng lên, bé giải thích vì sao.', dev: 'laptop', clip: 'doc-hieu-may-tinh', still: 'doc-hieu' },
+  { k: 'sai', icon: 'redo', t: 'Ôn câu sai trên điện thoại', d: 'Lọc câu còn sai, bấm Làm lại là vào đúng câu đó trong buổi học.', dev: 'phone', clip: 'so-cau-sai-dien-thoai', still: 'so-cau-sai' }
+];
+const demoBlock = (pre, ex) => {
+  const L = DEMOS(ex);
+  return `<div class="demo rv" data-demo>
+  <div class="demo-tabs" role="tablist" aria-label="Chọn đoạn xem">${L.map((x, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="demo-${x.k}" id="tab-${x.k}" data-tab="${x.k}"><span class="ico ${['', 'p', 'b'][i]}">${ic(x.icon)}</span><span><b>${x.t}</b><small>${x.d}</small></span><i class="bar"></i></button>`).join('')}</div>
+  <div class="demo-stage stage stage-lg">${L.map((x, i) => `<div class="demo-pane dev-${x.dev}" role="tabpanel" id="demo-${x.k}" aria-labelledby="tab-${x.k}"${i ? ' hidden' : ''}>${x.dev === 'phone' ? phoneV(pre, x.clip, x.t + ' trong app', x.still) : x.mClip && hasClip(x.mClip) ? `<div class="only-d">${laptopV(pre, x.clip, x.t + ' trong app', x.still)}</div><div class="only-m">${phoneV(pre, x.mClip, x.t + ' trên điện thoại', x.still)}</div>` : laptopV(pre, x.clip, x.t + ' trong app', x.still)}</div>`).join('')}
+    ${coSay('tl', 'ok', 'ok', 1)}
+  </div>
+</div>`;
+};
+
+/* Làm thử ngay trên web: bài đọc thật của app, chấm và tô đoạn như trong app */
+const tryBlock = () => {
+  const T = D.demo; if (!T) return '';
+  const L = 'ABCD';
+  return `<div class="try card rv" data-try data-xp-q="${(D.xp || {}).practiceQ || 5}" data-xp-combo="${(D.xp || {}).combo || 5}">
+  <div class="try-pass" aria-label="Bài đọc"><div class="eyebrow">Bài đọc · VSTEP</div><h3>${esc(T.title)}</h3>${T.paras.map((t, i) => `<p data-para="${i}"><b>${i + 1}</b> ${esc(t)}</p>`).join('')}</div>
+  <div class="try-q">
+    <div class="try-top"><div class="try-nav" aria-label="Số câu">${T.qs.map((q, i) => `<span data-n="${i}"${i ? '' : ' class="cur"'}>${i + 1}</span>`).join('')}</div><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
+    ${T.qs.map((q, i) => `<fieldset class="try-item" data-i="${i}" data-a="${q.a}" data-para='${JSON.stringify(q.para == null ? null : q.para)}'${i ? ' hidden' : ''}>
+      <legend><span class="tag ac">${esc(q.type || 'Câu hỏi')}</span><b>${i + 1}. ${esc(q.p)}</b></legend>
+      ${q.opts.map((o, k) => `<button type="button" class="opt" data-k="${k}"><span class="key">${L[k]}</span>${esc(o)}</button>`).join('')}
+      <div class="try-fb" hidden><p class="ok-l">${ic('check', 16)} <span>Chính xác: ${L[q.a]}</span></p><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div>${q.tip ? `<p class="tip">${ic('bulb', 16)}<span><b>${esc(q.type)}:</b> ${esc(q.tip)}</span></p>` : ''}<button type="button" class="btn btn-sm b-r" data-next>${i < T.qs.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả'} ${ic('next', 16)}</button></div>
+    </fieldset>`).join('')}
+    <div class="try-end" hidden>${art(DEF, 'win')}<h3>Xong <span data-score></span>/${T.qs.length} câu!</h3><p class="muted">Trong app còn ${ST.VSTEP.practice + ST.APTIS.practice} đề luyện như vậy, cùng buổi học, thi thử và sổ câu sai.</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}Nhắn Zalo đăng ký</a><button type="button" class="btn b-o" data-again>Làm lại</button></div></div>
+  </div>
+  <script type="application/json" data-try-ex>${JSON.stringify(T.qs.map((q) => q.ex)).replace(/</g, '\\u003c')}</script>
+</div>`;
+};
+
 const LESSON_STEPS = [['Vocabulary', 'Đoán nghĩa từ qua câu ví dụ, lật thẻ để kiểm tra'], ['Noticing', 'Tự tìm ra quy tắc từ ví dụ trước khi học'], ['Grammar', 'Bảng ngữ pháp và lỗi người Việt hay mắc'], ['Practice', 'Trắc nghiệm, điền từ, nối cặp, sắp xếp câu'], ['Phần thi', 'Làm đúng dạng câu của kỳ thi, kèm mẹo làm bài']];
-const lessonBlock = (pre, ex) => `<ol class="steps">${LESSON_STEPS.map(([b, s], i) => `<li class="card"><span class="n">Phần ${i + 1}</span><b>${i === 4 ? (ex || 'VSTEP / APTIS') : b}</b><span>${s}</span></li>`).join('')}</ol>
-${feat({ eyebrow: 'Mỗi trang một việc', h3: 'Học từng bước ngắn, sai đâu biết ngay đó', p: 'Mỗi buổi chia thành nhiều hoạt động ngắn, làm lần lượt như chơi game: có thanh tiến độ, combo, 5 tim. Cuối buổi có đáp án giải thích và phần tự đánh giá.', items: ['Đúng sai hiện ngay, kèm giải thích bằng tiếng Việt', 'Sổ từ vựng và sổ ngữ pháp của buổi mở ngay bên cạnh', 'Học xong phần trước thì app gợi ý phần tiếp theo, đã mua khóa thì mở buổi nào cũng được'], pic: laptop(pre, 'buoi-hoc', 'Màn hình buổi học trong app ITTs: thẻ từ vựng, mục lục buổi, bé đồng hành') })}`;
+const stepsBlock = (ex) => `<ol class="steps">${LESSON_STEPS.map(([b, s], i) => `<li class="card rv" style="--d:${i * 60}ms"><span class="n">Phần ${i + 1}</span><b>${i === 4 ? (ex || 'VSTEP / APTIS') : b}</b><span>${s}</span></li>`).join('')}</ol>`;
 
 const FEATS = (pre, ex) => {
   const isA = ex === 'APTIS';
   return [
-    { eyebrow: 'Đọc và Nghe', h3: 'Bấm câu hỏi, đoạn chứa đáp án sáng lên', p: 'Khi luyện không bấm giờ, chọn đáp án xong là app tô sáng đoạn văn hoặc lời thoại có đáp án, để bạn hiểu vì sao đúng, vì sao sai.', items: ['Bài đọc bên trái, câu hỏi bên phải như đề thật; điện thoại chia hai tab', 'Thanh số câu: biết câu nào đã làm, câu nào đánh dấu xem lại', 'Khi thi thử thì tắt hẳn gợi ý, chỉ bật lại lúc xem lại bài'], pic: phone(pre, 'doc-hieu', 'Bài đọc trên điện thoại, đoạn chứa đáp án được tô vàng'), rev: true },
-    { eyebrow: 'Sổ câu sai', h3: 'Câu nào sai, app gom lại cho bạn ôn', p: 'Mọi câu sai trong buổi học, đề luyện và thi thử tự vào Sổ câu sai, kèm câu bạn đã chọn, đáp án đúng và giải thích.', items: ['Lọc theo buổi, kỹ năng, dạng câu', 'Làm lại đúng thì câu tự chuyển sang Đã xong', 'Luyện nhanh 5 phút mỗi ngày từ chính dạng câu bạn yếu'], pic: phone(pre, 'so-cau-sai', 'Sổ câu sai trên điện thoại: câu đã chọn, đáp án đúng, nút làm lại') },
-    { eyebrow: 'Lộ trình đến ngày thi', h3: 'Nhập ngày thi, app chia việc cho từng ngày', p: 'Chọn ngày thi, số phút học mỗi ngày và những ngày rảnh trong tuần. App xếp buổi học, đề luyện kỹ năng yếu và thi thử vào từng ngày; việc chưa xong tự dồn sang hôm sau.', items: ['Biết trước mình có kịp ngày thi không, thiếu bao nhiêu giờ', 'Thời lượng buổi tự chỉnh theo nhịp học thật của bạn', isA ? 'Bé đồng hành nhắc khi bạn làm vội hay chậm bất thường' : `Bé đồng hành ước tỷ lệ đậu bậc mục tiêu từ điểm làm đề, tiến độ và độ đều đặn (ước tính để tham khảo, không phải cam kết)`], pic: laptop(pre, 'lo-trinh', 'Lộ trình đến ngày thi: việc hôm nay, 7 ngày tới, cảnh báo nếu chậm'), rev: true },
-    { eyebrow: 'Thi thử', h3: isA ? 'Thi thử APTIS đủ 5 phần như ngày thi' : 'Thi thử VSTEP đủ 4 kỹ năng, quy đổi điểm', p: isA ? 'Đề thi thử đi đúng thứ tự Core, Đọc, Nghe, Viết, Nói, đồng hồ từng phần. Nói có đồng hồ chuẩn bị và nói, câu mẫu hiện sau khi nộp.' : 'Đề thi thử theo đúng cấu trúc VSTEP: Nghe nghe một lần, đồng hồ từng phần, nộp phần nào là khóa phần đó. Xong bài có điểm quy đổi và nhận xét thời gian làm từng câu.', items: ['Màn chờ trước giờ làm, đồng hồ chỉ chạy khi bấm Bắt đầu', 'Lỡ tải lại trang vẫn giữ bài và giữ đúng giờ', 'Chỉ ra câu tốn thời gian, câu làm vội rồi sai'], pic: laptop(pre, isA ? 'thi-thu-aptis' : 'thi-thu-vstep', isA ? 'Trang thi thử APTIS với bảng cấu trúc đề 5 phần' : 'Trang thi thử VSTEP với bảng cấu trúc đề 4 kỹ năng') },
-    { eyebrow: 'Học như chơi', h3: 'Tim, combo, chuỗi ngày học và danh hiệu', p: 'Mỗi câu đúng cộng điểm XP, làm đúng liên tiếp lên combo, giữ chuỗi ngày học có khiên bảo vệ. Hoàn thành phần, buổi, khóa là nhận danh hiệu để khoe.', items: ['Mục tiêu XP mỗi ngày tự chọn', 'Danh hiệu cuối mỗi phần theo tỉ lệ đúng', 'Bảng tiến độ theo khóa và theo kỹ năng'], pic: phone(pre, 'danh-hieu', 'Màn hoàn thành phần học với danh hiệu mới, điểm XP và combo'), rev: true }
+    { id: 'buoi-hoc', eyebrow: 'Mỗi trang một việc', h3: 'Học từng bước ngắn, sai đâu biết ngay đó', p: 'Mỗi buổi chia thành nhiều hoạt động ngắn, làm lần lượt như chơi game: có thanh tiến độ, combo, 5 tim. Cuối buổi có đáp án giải thích và phần tự đánh giá.', items: ['Đúng sai hiện ngay, kèm giải thích bằng tiếng Việt', 'Sổ từ vựng và sổ ngữ pháp của buổi mở ngay bên cạnh', 'Đã mua khóa thì mở buổi nào cũng được, app chỉ gợi ý thứ tự'],
+      pic: stage(phoneV(pre, 'hoc-buoi-dien-thoai', 'Học một buổi trên điện thoại: lật thẻ từ vựng', 'buoi-hoc'), coChip('tr', 'bolt', '<b>+5 XP</b> xem hết thẻ', 'a') + coChip('bl', 'cards', 'Flashcard · Đúng / Sai · Nối cặp · Đọc to…', 'p') + coSay('ml', 'think', 'think', 3)) },
+    { id: 'so-cau-sai', eyebrow: 'Sổ câu sai', h3: 'Câu nào sai, app gom lại cho bạn ôn', p: 'Mọi câu sai trong buổi học, đề luyện và thi thử tự vào Sổ câu sai, kèm câu bạn đã chọn, đáp án đúng và giải thích.', items: ['Lọc theo buổi, kỹ năng, dạng câu', 'Làm lại đúng thì câu tự chuyển sang Đã xong', 'Luyện nhanh 5 phút mỗi ngày từ chính dạng câu bạn yếu'], rev: true,
+      pic: stage(phone(pre, 'so-cau-sai', 'Sổ câu sai trên điện thoại: câu đã chọn, đáp án đúng, nút làm lại'), coChip('tl', 'redo', '<b>Còn sai 1</b> · Đã xong 9', 'b') + coChip('br', 'check', 'Làm lại đúng là <b>xong</b>', 'g') + coSay('mr', 'think', 'tease', 4)) },
+    { id: 'lo-trinh', eyebrow: 'Lộ trình đến ngày thi', h3: 'Nhập ngày thi, app chia việc cho từng ngày', p: 'Chọn ngày thi, số phút học mỗi ngày và những ngày rảnh trong tuần. App xếp buổi học, đề luyện kỹ năng yếu và thi thử vào từng ngày; việc chưa xong tự dồn sang hôm sau.', items: ['Biết trước mình có kịp ngày thi không, thiếu bao nhiêu giờ', 'Thời lượng buổi tự chỉnh theo nhịp học thật của bạn', isA ? 'Bé đồng hành nhắc khi bạn làm vội hay chậm bất thường' : 'Bé đồng hành ước tỷ lệ đậu bậc mục tiêu từ điểm làm đề, tiến độ và độ đều đặn (ước tính để tham khảo, không phải cam kết)'],
+      pic: stage(laptop(pre, 'lo-trinh', 'Lộ trình đến ngày thi: việc hôm nay, 7 ngày tới, cảnh báo nếu chậm'), coChip('tl', 'clock', '<b>45</b> ngày đến kỳ thi', '') + coChip('br', 'check', 'Việc hôm nay <b>0/2</b>', 'g'), 'lap') },
+    { id: 'thi-thu', eyebrow: 'Thi thử', h3: isA ? 'Thi thử APTIS đủ 5 phần như ngày thi' : 'Thi thử VSTEP đủ 4 kỹ năng, quy đổi điểm', p: isA ? 'Đề thi thử đi đúng thứ tự Core, Đọc, Nghe, Viết, Nói, đồng hồ từng phần. Nói có đồng hồ chuẩn bị và nói, câu mẫu hiện sau khi nộp.' : 'Đề thi thử theo đúng cấu trúc VSTEP: Nghe nghe một lần, đồng hồ từng phần, nộp phần nào là khóa phần đó. Xong bài có điểm quy đổi và nhận xét thời gian làm từng câu.', items: ['Màn chờ trước giờ làm, đồng hồ chỉ chạy khi bấm Bắt đầu', 'Lỡ tải lại trang vẫn giữ bài và giữ đúng giờ', 'Chỉ ra câu tốn thời gian, câu làm vội rồi sai'], rev: true,
+      pic: stage(laptop(pre, isA ? 'thi-thu-aptis' : 'thi-thu-vstep', isA ? 'Trang thi thử APTIS với bảng cấu trúc đề 5 phần' : 'Trang thi thử VSTEP với bảng cấu trúc đề 4 kỹ năng'), coChip('tr', 'timer', 'Đồng hồ <b>từng phần</b>', 'g') + coChip('bl', 'shield', 'Tải lại trang <b>không mất giờ</b>', 'b'), 'lap') },
+    { id: 'hoc-nhu-choi', eyebrow: 'Học như chơi', h3: 'Tim, combo, chuỗi ngày học và danh hiệu', p: 'Mỗi câu đúng cộng điểm XP, làm đúng liên tiếp lên combo, giữ chuỗi ngày học có khiên bảo vệ. Hoàn thành phần, buổi, khóa là nhận danh hiệu để khoe.', items: ['Mục tiêu XP mỗi ngày tự chọn', `${(D.titles || []).length} danh hiệu sưu tầm, nhận xong tạo ảnh chia sẻ lên mạng`, 'Bảng tiến độ theo khóa và theo kỹ năng'],
+      extra: `<div class="titles">${(D.titles || []).slice(0, 6).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>`,
+      pic: stage(phone(pre, 'danh-hieu', 'Màn hoàn thành phần học với danh hiệu mới, điểm XP và combo'), coChip('tl', 'flame', '<b>12</b> ngày liên tiếp', 'a') + coChip('br', 'award', 'Danh hiệu mới!', '') + coSay('ml', 'combo', 'combo', 0)) }
   ].map(feat).join('');
 };
 
-const MINIS = (ex) => [
+const MINIS = () => [
   ['bolt', 'a', 'Luyện nhanh 5 phút', 'Năm câu chọn theo dạng câu bạn còn yếu, làm xong là giữ chuỗi ngày học.'],
   ['chart', 'b', 'Biết mình yếu dạng nào', 'Thống kê đúng sai theo dạng câu: ý chính, chi tiết, suy luận, từ trong ngữ cảnh…'],
-  ['cards', 'p', 'Flashcard và Sổ tay', 'Thẻ từ lật xem nghĩa trong buổi, sổ từ và sổ ngữ pháp để ôn lại.'],
   ['timer', 'g', 'Bấm giờ hoặc không', 'Mới học thì làm thong thả, xem giải thích từng câu; quen rồi thì bật đồng hồ như thi thật.'],
   ['pen', '', 'Viết có tiêu chí, bài mẫu', 'Đếm từ, gợi ý bố cục, tiêu chí chấm và bài mẫu để tự so sánh.'],
   ['mic', 'b', 'Nói có ghi âm', 'Đồng hồ chuẩn bị và nói, nghe lại giọng mình, có câu trả lời mẫu.'],
   ['headphones', 'p', 'Chỉnh tốc độ nghe', 'Nghe chậm 0.5×, 0.75× khi luyện; vào bài thi thì về tốc độ chuẩn.'],
+  ['guide', 'g', 'Có người dẫn đường', 'Lần đầu vào app có tour hướng dẫn từng trang, bấm dấu hỏi để xem lại; có Sổ tay hướng dẫn bằng ảnh.'],
   ['flag', 'a', 'Báo câu chưa đúng', 'Thấy đáp án, chính tả hay âm thanh có vấn đề thì bấm cờ báo cho trung tâm sửa.']
-].map(([i, c, h, p]) => `<div class="mini card"><span class="ico ${c}">${ic(i)}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+].map(([i, c, h, p], k) => `<div class="mini card rv" style="--d:${(k % 4) * 60}ms"><span class="ico ${c}">${ic(i)}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* 12 dạng câu hỏi của app (Question template) */
+const TPL_ICON = { MULTIPLE_CHOICE: 'check', MULTI_SELECT: 'grid', TRUE_FALSE: 'circle', FILL_BLANK: 'pen', MATCHING: 'share', REORDER: 'redo', OPEN_ENDED: 'quote', PASSAGE: 'read', DROPDOWN: 'next', HOT_TEXT: 'sparkle', CATEGORIZE: 'cards', AUDIO_RESPONSE: 'mic' };
+const tplBlock = () => `<div class="tpls">${(D.templates || []).map((t, k) => `<div class="tpl card rv${t.code === 'AUDIO_RESPONSE' ? ' hot' : ''}" style="--d:${(k % 6) * 40}ms"><span class="ico ${['', 'b', 'p', 'g', 'a'][k % 5]}">${ic(TPL_ICON[t.code] || 'check', 18)}</span><div><b>${esc(t.name)}</b><small>${esc(t.desc.replace(/\{\{1\}\}/g, '___').replace(/Học viên/g, 'Bạn').replace(/học viên/g, 'bạn'))}</small></div></div>`).join('')}</div>`;
+
+/* Module mua thêm (giá và số bài dùng thử lấy từ app) */
+const MOD_ICON = { vocab: 'image', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' };
+const modBlock = () => `<div class="grid g3 mods">${(D.modules || []).map((m, k) => `<div class="mod card rv" style="--d:${(k % 3) * 60}ms;--mc:${esc(m.color)};--mt:${esc(m.tint)}"><span class="ico">${ic(MOD_ICON[m.id] || 'grid')}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="mod-f"><span class="tag g">Dùng thử ${m.trial} ${esc(m.unit === 'topic' ? 'topic' : 'bài')} đầu</span><b>${vnd(m.price)}</b></div></div>`).join('')}</div>
+<p class="note rv">${ic('bulb')}<span>Mua một lần, dùng không giới hạn thời gian khi bạn còn ít nhất một khóa còn hạn. Mua từ 2 module giảm ${esc(D.moduleDiscount || '10%')} tổng.</span></p>`;
 
 const buddyBlock = () => {
   const b = BUD[DEF];
-  return `<div class="buddy card" data-buddy>
+  return `<div class="buddy card rv" data-buddy>
   <div class="big">${art(DEF, 'hi')}</div>
   <div>
     <div class="sh-seg" role="radiogroup" aria-label="Chọn bé đồng hành">${D.buddies.map((x) => `<button type="button" role="radio" aria-checked="${x.id === DEF}" data-bd="${x.id}">${art(x.id, 'hi')}<span>${esc(x.name)}<small>${esc(x.style)}</small></span></button>`).join('')}</div>
@@ -211,10 +284,10 @@ const buddyBlock = () => {
     <p class="muted" style="font-size:14px">Chọn bé nào thì màu của app đổi theo bé đó, như trang này vừa đổi. Đổi bé, đổi tên bé lúc nào cũng được.</p>
   </div>
 </div>
-<script type="application/json" id="bd-data">${JSON.stringify(Object.fromEntries(D.buddies.map((x) => [x.id, { name: x.name, style: x.style, desc: x.desc, hi: x.hi, ok: x.ok, no: x.no, art: art(x.id, 'hi'), win: art(x.id, 'win') }]))).replace(/</g, '\\u003c')}</script>`;
+<script type="application/json" id="bd-data">${JSON.stringify(Object.fromEntries(D.buddies.map((x) => [x.id, { name: x.name, style: x.style, desc: x.desc, hi: x.hi, ok: x.ok, no: x.no, lines: x.lines, arts: Object.fromEntries(['hi', 'ok', 'win', 'think', 'combo', 'sad'].map((m) => [m, art(x.id, m)])) }]))).replace(/</g, '\\u003c')}</script>`;
 };
 
-const plansBlock = (ex) => `<div class="grid g2" style="max-width:900px;margin:0 auto">${D.plans.map((p) => `<div class="plan card${p.months === C.bestPlanMonths ? ' best' : ''}">
+const plansBlock = () => `<div class="grid g2 plans">${D.plans.map((p) => `<div class="plan card rv${p.months === C.bestPlanMonths ? ' best' : ''}">
   ${p.months === C.bestPlanMonths ? '<span class="tag ac">Tiết kiệm hơn</span>' : ''}
   <h3>Gói ${esc(p.name)}</h3>
   <div class="price">${vnd(p.price)} <small>/ khóa</small></div>
@@ -222,32 +295,30 @@ const plansBlock = (ex) => `<div class="grid g2" style="max-width:900px;margin:0
   ${checks(C.planItems[p.months] || [])}
   <a class="btn ${p.months === C.bestPlanMonths ? 'b-f' : 'b-r'}" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}Nhắn Zalo đăng ký</a>
 </div>`).join('')}</div>
-<p class="note" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span>${esc(C.planNote)}</span></p>`;
+<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span>${esc(C.planNote)} Module mua thêm: ${vnd((D.modules[0] || {}).price || 300000)} mỗi module, <a href="#module">xem bên trên</a>.</span></p>`;
 
-const faqBlock = (list) => `<div class="faq">${list.map((f) => `<details class="card"><summary>${esc(f.q)}${ic('next')}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
+const faqBlock = (list) => `<div class="faq">${list.map((f) => `<details class="card rv"><summary>${esc(f.q)}${ic('next')}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
 const faqLd = (list) => ({ '@type': 'FAQPage', mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 
-const endBlock = (pre, ex, appHash) => `<section class="sec" id="lien-he"><div class="wrap"><div class="end card">
+const endBlock = (pre, ex, appHash) => `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
   <div>
     <div class="eyebrow">Bắt đầu học</div>
-    <h2>Chưa biết chọn khóa nào? Nhắn trung tâm một câu.</h2>
+    <h2>Chưa biết chọn khóa nào? Để trung tâm gọi lại.</h2>
     <p class="muted">Cho tư vấn viên biết bạn thi ${ex || 'VSTEP hay APTIS'}, cần bậc nào và còn bao lâu đến ngày thi. Trung tâm sẽ gợi ý khóa vừa sức và hướng dẫn đăng ký.</p>
-    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}Nhắn Zalo tư vấn</a><a class="btn b-o" href="tel:${hotline}" data-track="call">${ic('phone', 18)}Gọi ${hotlineText}</a></div>
-    <p style="margin-top:14px;font-size:14.5px"><a href="${appLink(appHash)}" data-track="app" rel="noopener">Hoặc mở app xem thử trước ${ic('ext', 14)}</a></p>
-    ${say(DEF, 'ok', 'Cứ nhắn hỏi kỹ rồi hẵng quyết, không ai bắt mua liền đâu!')}
-  </div>
-  <div>
-    <ul class="contact">
-      <li><span class="ico">${ic('phone')}</span><div><b>Hotline, Zalo</b><a href="tel:${hotline}" data-track="call">${hotlineText}</a></div></li>
+    ${say(DEF, 'ok', 'Cứ hỏi kỹ rồi hẵng quyết, không ai bắt mua liền đâu!')}
+    <ul class="contact" id="lien-he">
+      <li><span class="ico">${ic('phone')}</span><div><b>Hotline, Zalo</b><a href="tel:${hotline}" data-track="call">${hotlineText}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">Nhắn Zalo</a></div></li>
       <li><span class="ico">${ic('mail')}</span><div><b>Email</b><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></div></li>
       <li><span class="ico">${ic('pin')}</span><div><b>${(CT.branches || []).length} cơ sở tại TP. Hồ Chí Minh</b><ul class="branches">${(CT.branches || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div></li>
     </ul>
+    <p style="margin-top:14px;font-size:14.5px"><a href="${appLink(appHash)}" data-track="app" rel="noopener">Hoặc mở app xem thử trước ${ic('ext', 14)}</a></p>
   </div>
+  ${leadBlock(pre, ex)}
 </div></div></section>`;
 
-const courseCards = (pre, ex) => `<div class="grid g4">${byExam(ex).map((c) => {
+const courseCards = (pre, ex) => `<div class="grid g4">${byExam(ex).map((c, k) => {
   const m = (C.courses[ex] || []).find((x) => x.id === c.id) || {};
-  return `<article class="course card${m.main ? ' main' : ''}">
+  return `<article class="course card rv${m.main ? ' main' : ''}" style="--d:${k * 60}ms">
   <div class="lv"><span class="badge"><span><small>${c.id.endsWith('-ld') ? 'MỤC TIÊU' : 'ĐẦU RA'}</small>${esc(c.id.endsWith('-ld') ? 'Đề' : c.target)}</span></span><div><h3>${esc(c.name)}</h3><span class="muted" style="font-size:13.5px">${esc(m.out || '')}</span></div></div>
   <div class="meta"><span class="tag">${c.sessions} buổi</span><span class="tag">~${c.mins || 45} phút/buổi</span></div>
   <p>${esc(m.desc || '')}</p>
@@ -255,7 +326,7 @@ const courseCards = (pre, ex) => `<div class="grid g4">${byExam(ex).map((c) => {
 </article>`;
 }).join('')}</div>`;
 
-const fmtTable = (ex) => `<div class="card fmt-wrap"><table class="fmt"><caption class="vh">Cấu trúc đề ${ex}</caption><thead><tr><th scope="col">Kỹ năng</th><th scope="col">Thời gian</th><th scope="col">Số phần / câu</th><th scope="col">Nội dung</th></tr></thead><tbody>${(D.formats[ex] || []).map((r, i) => `<tr><td><span><span class="ico ${['b', 'p', 'a', 'g', ''][i % 5]}">${ic(C.skillIcons[r.skill] || 'book')}</span>${esc(C.skillNames[r.skill] || r.skill)}</span></td><td data-l="Thời gian">${esc(r.time)}</td><td data-l="Số phần / câu">${esc(r.parts)}</td><td>${esc(r.what)}</td></tr>`).join('')}</tbody></table></div>`;
+const fmtTable = (ex) => `<div class="card fmt-wrap rv"><table class="fmt"><caption class="vh">Cấu trúc đề ${ex}</caption><thead><tr><th scope="col">Kỹ năng</th><th scope="col">Thời gian</th><th scope="col">Số phần / câu</th><th scope="col">Nội dung</th></tr></thead><tbody>${(D.formats[ex] || []).map((r, i) => `<tr><td><span><span class="ico ${['b', 'p', 'a', 'g', ''][i % 5]}">${ic(C.skillIcons[r.skill] || 'book')}</span>${esc(C.skillNames[r.skill] || r.skill)}</span></td><td data-l="Thời gian">${esc(r.time)}</td><td data-l="Số phần / câu">${esc(r.parts)}</td><td>${esc(r.what)}</td></tr>`).join('')}</tbody></table></div>`;
 
 const courseLd = (ex) => ({ '@type': 'ItemList', name: `Khóa ${ex} trên app ITTs`, itemListElement: byExam(ex).map((c, i) => {
   const m = (C.courses[ex] || []).find((x) => x.id === c.id) || {};
@@ -263,32 +334,95 @@ const courseLd = (ex) => ({ '@type': 'ItemList', name: `Khóa ${ex} trên app IT
 }) });
 const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 
+/* ---------- Công cụ chạy ngay trên trang (không cần máy chủ) ---------- */
+/* Lập lộ trình thử: chọn kỳ thi, trình độ, mục tiêu, ngày thi; tính từ đúng số buổi và thời lượng khóa trong app */
+const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), app: C.appUrl }).replace(/</g, '\\u003c');
+const seg = (name, label, opts, cur) => `<div class="field"><span class="lbl" id="lb-${name}">${label}</span><div class="sh-seg sm" role="radiogroup" aria-labelledby="lb-${name}">${opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-v="${v}" data-k="${name}">${t}</button>`).join('')}</div></div>`;
+const plannerBlock = (ex) => `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
+  <form class="pl-in" onsubmit="return false" aria-label="Thông tin để lập lộ trình">
+    ${ex ? '' : seg('ex', 'Kỳ thi', [['VSTEP', 'VSTEP'], ['APTIS', 'APTIS']], 'VSTEP')}
+    ${seg('now', 'Trình độ hiện tại', [['0', 'Mới bắt đầu'], ['A2', 'Khoảng A2'], ['B1', 'Khoảng B1']], 'A2')}
+    ${seg('goal', 'Bậc cần đạt', [['B1', 'B1'], ['B2', 'B2']], 'B1')}
+    <div class="row2">
+      <div class="field"><label for="pl-date">Ngày thi</label><input id="pl-date" type="date" data-k="date"><small class="muted">Chưa có thì bỏ trống.</small></div>
+      <div class="field"><label for="pl-min">Học mỗi ngày</label><select id="pl-min" data-k="min"><option value="20">20 phút</option><option value="30">30 phút</option><option value="45" selected>45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option></select></div>
+      <div class="field"><label for="pl-days">Số ngày mỗi tuần</label><select id="pl-days" data-k="days"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+    </div>
+  </form>
+  <div class="pl-out" aria-live="polite">
+    <div class="pl-say say">${art(DEF, 'think')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-pl="say">Chọn thông tin bên trái, mình tính lộ trình liền.</span></p></div>
+    <ol class="pl-path" data-pl="path"></ol>
+    <div class="pl-num"><div><b data-pl="sessions">0</b><span>buổi học</span></div><div><b data-pl="weeks">0</b><span>tuần với nhịp này</span></div><div><b data-pl="left">–</b><span>tuần đến ngày thi</span></div></div>
+    <p class="pl-verdict" data-pl="verdict" hidden></p>
+    <p class="muted pl-note">Ước tính từ số buổi và thời lượng thật của khóa trong app. Vào app nhập ngày thi, lộ trình sẽ chia việc cụ thể cho từng ngày và tự chỉnh theo nhịp học của bạn.</p>
+    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta">${ic('chat', 18)}Gửi lộ trình này để được tư vấn</a></div>
+  </div>
+  <script type="application/json" data-plan-data>${planData()}</script>
+</div>`;
+
+/* Quy đổi điểm VSTEP: trung bình 4 kỹ năng, làm tròn đến 0,5; xếp bậc theo bảng Quy đổi điểm của app */
+const scoreBlock = () => `<div class="score card rv" data-score-calc>
+  <div class="sc-in">${['listening', 'reading', 'writing', 'speaking'].map((k) => `<div class="field"><label for="sc-${k}"><span class="ico ${{ listening: 'b', reading: 'p', writing: 'a', speaking: 'g' }[k]}">${ic(C.skillIcons[k] || 'book', 16)}</span>${esc(C.skillNames[k] || k)}</label><input id="sc-${k}" type="number" inputmode="decimal" min="0" max="10" step="0.5" placeholder="0 – 10" data-sk="${k}"></div>`).join('')}</div>
+  <div class="sc-out" aria-live="polite"><span class="muted">Điểm trung bình</span><b data-sc="avg">–</b><span class="tag ac" data-sc="lv">Nhập điểm 4 kỹ năng</span><p class="muted" data-sc="note"></p></div>
+  <table class="sc-tab"><caption class="vh">Bảng quy đổi điểm VSTEP</caption><thead><tr><th scope="col">Điểm trung bình</th><th scope="col">Bậc</th><th scope="col">Mô tả</th></tr></thead><tbody>${(D.vstepLevels || []).map((r) => `<tr data-band="${esc(r.band)}" data-lv="${esc(r.level)}"><td>${esc(r.band)}</td><td><b>${esc(r.level)}</b></td><td>${esc(r.note)}</td></tr>`).join('')}</tbody></table>
+  <p class="muted sc-foot">Điểm VSTEP bậc 3–5 là trung bình 4 kỹ năng (mỗi kỹ năng thang 10), làm tròn đến 0,5. Bảng trên giống bảng trong app; kết quả chính thức do đơn vị tổ chức thi công bố.</p>
+</div>`;
+
+/* Form đăng ký tư vấn: gửi về Google Sheet/Formspree nếu đã cấu hình, chưa cấu hình thì chép nội dung và mở Zalo */
+const leadBlock = (pre, ex) => `<form class="ldf card" data-lead${C.leadForm && C.leadForm.endpoint ? ` data-endpoint="${esc(C.leadForm.endpoint)}"` : ''} novalidate>
+  <h3>Đăng ký tư vấn</h3>
+  <p class="muted">Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa. Không mất phí.</p>
+  <div class="field"><label for="ld-name">Họ và tên</label><input id="ld-name" name="name" autocomplete="name" required maxlength="80"></div>
+  <div class="field"><label for="ld-phone">Số điện thoại (Zalo)</label><input id="ld-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>
+  <div class="row2">
+    <div class="field"><label for="ld-exam">Kỳ thi</label><select id="ld-exam" name="exam"><option${ex === 'VSTEP' ? ' selected' : ''}>VSTEP</option><option${ex === 'APTIS' ? ' selected' : ''}>APTIS</option><option${ex ? '' : ' selected'}>Chưa biết, cần tư vấn</option></select></div>
+    <div class="field"><label for="ld-goal">Bậc cần đạt</label><select id="ld-goal" name="goal"><option>B1</option><option>B2</option><option>A2</option><option selected>Chưa rõ</option></select></div>
+  </div>
+  <div class="field"><label for="ld-note">Ghi chú <small class="muted">(không bắt buộc)</small></label><textarea id="ld-note" name="note" rows="3" maxlength="600" placeholder="Ví dụ: thi tháng 3, cần B1 để tốt nghiệp"></textarea></div>
+  <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="agree"><input type="checkbox" name="agree" required> <span>Tôi đồng ý để trung tâm liên hệ tư vấn theo <a href="${pre}chinh-sach-bao-mat/">chính sách bảo mật</a>.</span></label>
+  <p class="er-msg" data-ld="err" hidden></p>
+  <button type="submit" class="btn b-f">${ic('check', 18)}Gửi đăng ký</button>
+  <div class="ld-done" hidden>${art(DEF, 'win')}<h3>Đã gửi!</h3><p data-ld="done">${esc((C.leadForm || {}).thanks || '')}</p></div>
+  <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p>Zalo của trung tâm vừa mở. Bạn dán (giữ ngón tay hoặc Ctrl+V) vào khung chat rồi gửi là xong.</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
+</form>`;
+
+/* Các khối giữa trang, dùng chung cho trang chủ và trang kỳ thi */
+const middle = (pre, ex) => `
+${sec('van-de', 'Vì sao nhiều người tự ôn rồi bỏ dở', 'Tự ôn thi khó vì bốn chuyện này', 'App được làm để gỡ từng chuyện một. Bấm vào thẻ để xem app làm thế nào.', painBlock(), false)}
+${sec('xem-app', 'Xem app chạy', 'Thao tác thật trong app, quay trực tiếp', 'Không phải ảnh dựng. Đây là app đang chạy với tài khoản mẫu, bấm từng mục để xem.', demoBlock(pre, ex))}
+${D.demo ? sec('lam-thu', 'Làm thử ngay', 'Thử một bài đọc trong app, ngay trên trang này', 'Chọn đáp án để xem app chấm, tô sáng đoạn chứa đáp án và bé đồng hành giải thích.', tryBlock()) : ''}
+${sec('tinh-nang', 'Một buổi học' + (ex ? ' ' + ex : ' trong app'), `Mỗi buổi khoảng ${mins} phút, đi qua 5 phần`, ex ? `Bốn phần đầu xây kiến thức, phần cuối luyện đúng dạng câu ${ex} kèm mẹo làm bài.` : 'Từ vựng, tự tìm quy tắc, ngữ pháp, luyện tập rồi làm đúng dạng câu thi. Học xong buổi là đủ cả kiến thức lẫn kỹ năng làm bài.', stepsBlock(ex))}
+<section class="sec sec-tight"><div class="wrap">${FEATS(pre, ex)}</div></section>
+${sec('dang-cau', `${(D.templates || []).length} dạng câu hỏi`, 'Không chỉ trắc nghiệm', 'Mỗi trang một kiểu tương tác, có cả đọc to để app nghe và chấm phát âm theo câu chuẩn.', tplBlock())}
+${sec('', 'Còn nhiều thứ nhỏ mà có ích', 'Những tính năng giúp bạn học đều tay', '', `<div class="grid g4 minis">${MINIS()}</div>`)}
+${sec('be-dong-hanh', 'Bạn đồng hành', 'Ba bé, ba kiểu nhắc học. Bạn hợp bé nào?', 'Bé đi theo bạn suốt buổi học: khen khi đúng, chọc khi sai, nhắc khi bỏ học. Thử bấm chọn từng bé bên dưới.', buddyBlock())}
+${sec('module', 'Module mua thêm', 'Luyện thêm kỹ năng ngoài khóa chính', 'Mỗi module có vài bài dùng thử miễn phí trong app. Thích thì mua thêm, không bắt buộc.', modBlock())}`;
+
 /* ---------- Trang chủ ---------- */
 function home() {
   const pre = '';
-  const ex = (e) => { const L = byExam(e); return `<a class="exam card" href="${e.toLowerCase()}/">
+  const ex = (e) => { const L = byExam(e); return `<a class="exam card rv" href="${e.toLowerCase()}/">
     <div class="exam-top"><span class="ico ${e === 'VSTEP' ? '' : 'b'}">${ic(e === 'VSTEP' ? 'cap' : 'globe', 22)}</span><span class="tag">${ST[e].sessions} buổi · ${ST[e].practice} đề luyện</span></div>
     <h3>${e === 'VSTEP' ? 'Ôn thi VSTEP' : 'Luyện thi APTIS'}</h3>
-    <p class="muted">${e === 'VSTEP' ? 'Theo Khung 6 bậc dùng cho Việt Nam: Nghe, Đọc, Viết, Nói. Hợp với người cần chứng chỉ B1, B2 để tốt nghiệp, đi làm, thi công chức, cao học.' : 'Kỳ thi của Hội đồng Anh gồm phần Core (ngữ pháp, từ vựng) và 4 kỹ năng. Hợp với người cần chứng chỉ B1, B2 xét theo khung CEFR.'}</p>
+    <p class="muted">${e === 'VSTEP' ? 'Theo Khung 6 bậc dùng cho Việt Nam: Nghe, Đọc, Viết, Nói. Thường dùng khi cần chứng chỉ B1, B2 để tốt nghiệp, đi làm, học cao học.' : 'Kỳ thi của Hội đồng Anh gồm phần Core (ngữ pháp, từ vựng) và 4 kỹ năng, xếp bậc theo khung CEFR.'}</p>
     <div class="chain">${L.map((c, i) => `${i ? ic('next') : ''}<span class="tag${i === 1 ? ' ac' : ''}">${esc(c.name.replace(e + ' ', ''))}</span>`).join('')}</div>
     <span class="go">Xem lộ trình ${e} ${ic('arrow', 18)}</span>
   </a>`; };
   const body = `<div class="wrap"><section class="hero">
-  <div>
+  <div class="hero-txt">
     <div class="eyebrow">App tự học tiếng Anh của ${esc(CT.brand)}</div>
     <h1>Ôn thi <em>VSTEP</em> và <em>APTIS</em> mỗi ngày một buổi ngắn</h1>
     <p class="lead">Bài học chia nhỏ như chơi game, đề luyện đúng dạng đề thi, sổ câu sai tự gom và lộ trình đếm ngược đến ngày thi. Học ngay trên điện thoại hoặc máy tính, không cần cài đặt.</p>
-    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}Nhắn Zalo tư vấn</a><a class="btn b-o" href="#chon-ky-thi">Chọn kỳ thi ${ic('arrow', 18)}</a></div>
+    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}Nhắn Zalo tư vấn</a><a class="btn b-o" href="#lam-thu">${ic('play', 18)}Làm thử một bài</a></div>
     <ul class="chk"><li>${ic('check')}${ALL.courses} khóa từ A2 đến B2</li><li>${ic('check')}Có giải thích từng câu</li><li>${ic('check')}Ba bé đồng hành nhắc học</li></ul>
   </div>
-  <div class="devices">${laptop(pre, 'trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bé đồng hành', true)}${phone(pre, 'buoi-hoc', 'Buổi học trên điện thoại: thẻ từ vựng và bé đồng hành', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
+  <div class="devices">${laptop(pre, 'trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bé đồng hành', true)}${phoneV(pre, 'hoc-buoi-dien-thoai', 'Học một buổi trên điện thoại: lật thẻ từ vựng', 'buoi-hoc')}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
 </section>
 ${statsBar(ALL)}</div>
 ${sec('chon-ky-thi', 'Chọn kỳ thi', 'Bạn đang ôn kỳ thi nào?', 'Mỗi kỳ thi có lộ trình riêng từ nền tảng đến bậc mục tiêu, bài học và đề luyện theo đúng dạng câu của kỳ thi đó.', `<div class="grid g2">${ex('VSTEP')}${ex('APTIS')}</div>`)}
-${sec('tinh-nang', 'Một buổi học trong app', `Mỗi buổi khoảng ${mins} phút, đi qua 5 phần`, 'Từ vựng, tự tìm quy tắc, ngữ pháp, luyện tập rồi làm đúng dạng câu thi. Học xong buổi là đủ cả kiến thức lẫn kỹ năng làm bài.', lessonBlock(pre))}
-<section class="sec"><div class="wrap">${FEATS(pre)}</div></section>
-${sec('', 'Còn nhiều thứ nhỏ mà có ích', 'Những tính năng giúp bạn học đều tay', '', `<div class="grid g4 minis">${MINIS()}</div>`)}
-${sec('be-dong-hanh', 'Bạn đồng hành', 'Ba bé, ba kiểu nhắc học. Bạn hợp bé nào?', 'Bé đi theo bạn suốt buổi học: khen khi đúng, chọc khi sai, nhắc khi bỏ học. Thử bấm chọn từng bé bên dưới.', buddyBlock())}
+${middle(pre)}
+${sec('lap-lo-trinh', 'Lập lộ trình thử', 'Bạn cần học bao lâu để kịp ngày thi?', 'Chọn trình độ, bậc cần đạt và ngày thi. Trang tính ngay khóa nên học, số buổi và số tuần, dựa trên đúng số buổi của các khóa trong app.', plannerBlock())}
 ${sec('hoc-phi', 'Học phí', 'Mua theo khóa, học bao nhiêu lần cũng được trong thời hạn', 'Mỗi khóa là một gói App Tự học. Gói nào cũng mở toàn bộ buổi học của khóa, đề luyện và thi thử của kỳ thi.', plansBlock(), true)}
 ${sec('hoi-dap', 'Hỏi đáp', 'Câu hỏi thường gặp', '', faqBlock(C.faq), true)}
 ${endBlock(pre, '', '#/')}`;
@@ -309,23 +443,22 @@ function examPage(ex) {
   const body = `<div class="wrap">
 <nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${isA ? 'Luyện thi APTIS' : 'Ôn thi VSTEP'}</span></nav>
 <section class="hero">
-  <div>
+  <div class="hero-txt">
     <div class="eyebrow">${isA ? 'Luyện thi APTIS' : 'Ôn thi VSTEP'} trên app ITTs</div>
     <h1>${isA ? 'Luyện thi <em>APTIS</em> online: Core và 4 kỹ năng, từ A2 đến B2' : 'Ôn thi <em>VSTEP</em> online: A2, B1, B2 và luyện đề'}</h1>
     <p class="lead">${isA ? `${ST.APTIS.courses} khóa APTIS, ${ST.APTIS.sessions} buổi học ngắn và ${ST.APTIS.practice} đề luyện theo đúng 5 phần thi Core, Đọc, Nghe, Viết, Nói. Có thi thử bấm giờ từng phần và sổ câu sai.` : `${ST.VSTEP.courses} khóa VSTEP, ${ST.VSTEP.sessions} buổi học ngắn và ${ST.VSTEP.practice} đề luyện Nghe, Đọc, Viết, Nói theo đúng dạng câu VSTEP. Có thi thử quy đổi điểm, lộ trình đến ngày thi.`}</p>
-    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}Nhắn Zalo tư vấn</a><a class="btn b-o" href="${appLink('#/khoa-hoc/' + main.id)}" data-track="app" rel="noopener">Xem thử khóa ${esc(main.name)} ${ic('ext', 16)}</a></div>
+    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}Nhắn Zalo tư vấn</a><a class="btn b-o" href="#lam-thu">${ic('play', 18)}Làm thử một bài</a></div>
     <ul class="chk"><li>${ic('check')}Giải thích từng câu</li><li>${ic('check')}Học trên điện thoại, máy tính</li><li>${ic('check')}${isA ? 'Nghe tối đa 2 lần như đề thật' : 'Nghe một lần như đề thật'}</li></ul>
   </div>
-  <div class="devices">${laptop(pre, isA ? 'luyen-tap-aptis' : 'luyen-tap-vstep', isA ? 'Trang luyện tập APTIS trong app: đề Core, Đọc, Nghe, Viết, Nói theo khóa' : 'Trang luyện tập VSTEP trong app: Luyện nhanh 5 phút, điểm mạnh yếu theo dạng câu', true)}${phone(pre, isA ? 'thi-thu-aptis' : 'doc-hieu', isA ? 'Bảng cấu trúc đề APTIS trên điện thoại' : 'Bài đọc VSTEP trên điện thoại, đoạn chứa đáp án được tô sáng', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
+  <div class="devices">${laptop(pre, isA ? 'luyen-tap-aptis' : 'luyen-tap-vstep', isA ? 'Trang luyện tập APTIS trong app: đề Core, Đọc, Nghe, Viết, Nói theo khóa' : 'Trang luyện tập VSTEP trong app: Luyện nhanh 5 phút, điểm mạnh yếu theo dạng câu', true)}${isA ? phone(pre, 'thi-thu-aptis', 'Bảng cấu trúc đề APTIS trên điện thoại', true) : phoneV(pre, 'hoc-buoi-dien-thoai', 'Học một buổi VSTEP trên điện thoại', 'doc-hieu')}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
 </section>
 ${statsBar(ST[ex], ex)}</div>
 ${sec('khoa-hoc', 'Các khóa ' + ex, isA ? 'Lộ trình APTIS từ nền tảng đến B2' : 'Lộ trình VSTEP từ A2 đến B2', isA ? 'Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa có kiểm tra giữa khóa, Mock cuối khóa và buổi chữa bài.' : 'Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa chia chặng theo các mốc kiểm tra, Mini Mock và Full Mock.', courseCards(pre, ex))}
-${sec('cau-truc-de', 'Cấu trúc đề ' + ex, isA ? 'Đề APTIS gồm Core và 4 kỹ năng' : 'Đề VSTEP gồm 4 kỹ năng', 'Đề luyện và thi thử trong app đi theo đúng cấu trúc này, từ thời gian đến số phần và dạng câu.', fmtTable(ex))}
-${sec('tinh-nang', 'Một buổi học ' + ex, `Mỗi buổi khoảng ${mins} phút, đi qua 5 phần`, `Bốn phần đầu xây kiến thức, phần cuối luyện đúng dạng câu ${ex} kèm mẹo làm bài.`, lessonBlock(pre, ex))}
-<section class="sec"><div class="wrap">${feat({ eyebrow: 'Luyện tập theo kỹ năng', h3: isA ? `${ST.APTIS.practice} đề luyện APTIS, có cả Core` : `${ST.VSTEP.practice} đề luyện VSTEP theo từng kỹ năng`, p: isA ? 'Đề rút gọn cho từng phần thi: Core, Đọc, Nghe, Viết, Nói, xếp theo khóa A2, B1, B2. Làm có bấm giờ hoặc thong thả xem giải thích từng câu.' : 'Đề rút gọn Nghe, Đọc, Viết, Nói xếp theo khóa A2, B1, B2, Luyện đề. Làm có bấm giờ hoặc thong thả xem giải thích từng câu.', items: ['Đọc, Nghe' + (isA ? ', Core' : '') + ' chấm ngay, có giải thích', 'Viết có tiêu chí và bài mẫu, Nói có đồng hồ và câu mẫu', 'Câu sai tự vào Sổ câu sai để làm lại'], pic: phone(pre, isA ? 'luyen-tap-aptis' : 'luyen-tap-vstep', isA ? 'Đề luyện APTIS trên điện thoại' : 'Đề luyện VSTEP trên điện thoại') })}${FEATS(pre, ex)}</div></section>
-${sec('', 'Còn nhiều thứ nhỏ mà có ích', 'Những tính năng giúp bạn học đều tay', '', `<div class="grid g4 minis">${MINIS(ex)}</div>`)}
-${sec('be-dong-hanh', 'Bạn đồng hành', 'Ba bé, ba kiểu nhắc học. Bạn hợp bé nào?', 'Thử bấm chọn từng bé bên dưới.', buddyBlock())}
-${sec('hoc-phi', 'Học phí', `Mỗi khóa ${ex} là một gói App Tự học`, 'Gói nào cũng mở toàn bộ buổi học của khóa, đề luyện và thi thử ' + ex + '.', plansBlock(ex), true)}
+${sec('cau-truc-de', 'Cấu trúc đề ' + ex, isA ? 'Đề APTIS gồm Core và 4 kỹ năng' : 'Đề VSTEP gồm 4 kỹ năng', `Đề luyện (${ST[ex].practice} đề) và thi thử (${ST[ex].mocks} đề) trong app đi theo đúng cấu trúc này, từ thời gian đến số phần và dạng câu.`, fmtTable(ex))}
+${isA ? '' : sec('quy-doi', 'Quy đổi điểm VSTEP', 'Nhập điểm 4 kỹ năng, biết ngay đạt bậc nào', 'Dùng khi bạn có điểm thi thử, điểm đề luyện hoặc điểm thi thật muốn xem bậc tương ứng.', scoreBlock())}
+${middle(pre, ex)}
+${sec('lap-lo-trinh', 'Lập lộ trình thử', 'Bạn cần học bao lâu để kịp ngày thi?', 'Chọn trình độ, bậc cần đạt và ngày thi. Trang tính ngay khóa nên học, số buổi và số tuần, dựa trên đúng số buổi của các khóa trong app.', plannerBlock(ex))}
+${sec('hoc-phi', 'Học phí', `Mỗi khóa ${ex} là một gói App Tự học`, 'Gói nào cũng mở toàn bộ buổi học của khóa, đề luyện và thi thử ' + ex + '.', plansBlock(), true)}
 ${sec('hoi-dap', 'Hỏi đáp', `Câu hỏi thường gặp về khóa ${ex}`, '', faqBlock(faq), true)}
 ${endBlock(pre, ex, '#/khoa-hoc/' + main.id)}`;
   return layout({ pre, slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(),
@@ -336,7 +469,7 @@ ${endBlock(pre, ex, '#/khoa-hoc/' + main.id)}`;
 
 /* ---------- Chính sách bảo mật ---------- */
 function privacy() {
-  const pre = '../', A = C.analytics || {};
+  const pre = '../', A = C.analytics || {}, lf = C.leadForm || {};
   const tools = [A.ga4 && 'Google Analytics', A.googleAds && 'Google Ads', A.metaPixel && 'Meta Pixel (Facebook)', A.tiktokPixel && 'TikTok Pixel'].filter(Boolean);
   const body = `<div class="wrap"><nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Chính sách bảo mật</span></nav>
 <article class="doc card">
@@ -344,14 +477,16 @@ function privacy() {
 <h1>Chính sách bảo mật</h1>
 <p>Trang này nói rõ website giới thiệu app ITTs và app học ITTs thu thập thông tin gì, dùng vào việc gì và bạn có quyền gì. Đơn vị chịu trách nhiệm: ${esc(CT.company)} (sau đây gọi là “trung tâm”).</p>
 <h2>1. Website này thu thập gì</h2>
-<p>Website chỉ để giới thiệu, không có ô đăng ký, không có tài khoản và không yêu cầu bạn nhập thông tin cá nhân.</p>
+<p>Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.</p>
 <ul>
+<li>Form Đăng ký tư vấn gồm họ tên, số điện thoại, kỳ thi, bậc cần đạt và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang bạn đang xem, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
+<li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
 <li>Lựa chọn bé đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bé. Thông tin này không gửi đi đâu.</li>
 ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}
 <li>Phông chữ Lexend được tải từ Google Fonts; như mọi trang web, máy chủ lưu trữ và Google có thể ghi nhận địa chỉ IP kỹ thuật khi trình duyệt tải trang.</li>
 </ul>
 <h2>2. Khi bạn liên hệ trung tâm</h2>
-<p>Khi bạn gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, nhu cầu học). Thông tin này chỉ dùng để tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ trong quá trình học; không bán hay chia sẻ cho bên khác vì mục đích quảng cáo.</p>
+<p>Khi bạn gửi form đăng ký, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, nhu cầu học). Thông tin này chỉ dùng để tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ trong quá trình học; không bán hay chia sẻ cho bên khác vì mục đích quảng cáo.</p>
 <h2>3. Dữ liệu trong app học</h2>
 <p>Ở bản hiện tại, tiến độ học, câu sai, bài làm dở, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này không còn. Khi app có tài khoản và đồng bộ dữ liệu, chính sách này sẽ được cập nhật trước khi áp dụng.</p>
 <h2>4. Quyền của bạn</h2>

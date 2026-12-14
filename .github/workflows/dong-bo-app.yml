@@ -66,6 +66,12 @@ jobs:
           node scripts/sync-from-app.js _app
           node scripts/og-image.js
 
+      - name: Quay lại clip thao tác trong app
+        if: steps.check.outputs.mode == 'sync'
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          node scripts/record-clips.js _app || echo "::warning::Không quay lại được clip (app đổi giao diện?). Giữ clip cũ, xem scripts/record-clips.js"
+
       - name: Dựng trang
         run: node scripts/build.js
 

@@ -30,6 +30,16 @@ module.exports = {
     tiktokPixel: ''   // ví dụ 'CXXXXXXXXXXXXXXX'
   },
 
+  /* Form "Đăng ký tư vấn" cuối trang. Website tĩnh nên form gửi tới một dịch vụ nhận form miễn phí:
+     - Google Sheet: dán mã scripts/google-apps-script.gs vào Apps Script của một Google Sheet, triển khai Web app,
+       chép đường dẫn .../exec vào endpoint. Mỗi lượt đăng ký thành một dòng trong Sheet (hướng dẫn: README).
+     - Hoặc Formspree / dịch vụ tương tự: dán đường dẫn nhận form vào endpoint.
+     Để trống = form vẫn chạy: chép sẵn nội dung đăng ký rồi mở Zalo của trung tâm để người học dán và gửi. */
+  leadForm: {
+    endpoint: '',
+    thanks: 'Trung tâm đã nhận thông tin. Tư vấn viên sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc.'
+  },
+
   /* Học phí: TÊN GÓI, GIÁ, DÒNG PHỤ tự lấy từ app (admin › Gói & giá, chỉ gói App Tự học).
      Ở đây chỉ ghi các dòng quyền lợi theo số tháng của gói. */
   planItems: {
