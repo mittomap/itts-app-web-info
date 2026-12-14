@@ -7,6 +7,8 @@
   var html = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var vnd = function (n) { return Number(n).toLocaleString('de-DE') + 'đ'; }; /* tiền Việt: 490.000đ */
+  var EB = null; /* Early bird đang chạy (xem phần Early bird bên dưới) */
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var track = function (kind, label) {
     try {
@@ -172,7 +174,6 @@
     var P = JSON.parse($('[data-plan-data]', box).textContent);
     var st = { ex: box.dataset.ex || 'VSTEP', now: 'A2', goal: 'B1' };
     var out = function (k) { return $('[data-pl=' + k + ']', box); };
-    var vnd = function (n) { return Number(n).toLocaleString('de-DE') + 'đ'; };
     var date = $('[data-k=date]', box);
     var d0 = new Date(); date.min = d0.toISOString().slice(0, 10);
     var path = function () {
@@ -203,7 +204,8 @@
       var months = Math.max.apply(null, pk.map(function (c) { return Math.ceil(c.sessions * c.mins / perWeek / 4.3); }));
       var plans = P.plans.slice().sort(function (a, b) { return a.months - b.months; });
       var plan = plans.filter(function (p) { return p.months >= months; })[0] || plans[plans.length - 1];
-      var cost = plan ? pk.length + ' khóa × ' + vnd(plan.price) + ' (' + plan.name.replace(/^App Tự học /, 'gói ') + ')' : '';
+      var ebp = plan && EB && EB.price < plan.price ? EB.price : null; /* Early bird đang chạy thì tính theo giá ưu đãi */
+      var cost = plan ? pk.length + ' khóa × ' + (ebp != null ? vnd(ebp) + ' (' + EB.label + ', giá thường ' + vnd(plan.price) + ')' : vnd(plan.price) + ' (' + plan.name.replace(/^App Tự học /, 'gói ') + ')') : '';
       if (left == null) { cls = 'mid'; msg = 'Với nhịp ' + min + ' phút × ' + days + ' ngày mỗi tuần, học hết khoảng ' + weeks + ' tuần. Nhập ngày thi để biết có kịp không.'; }
       else if (left <= 0) { cls = 'no'; msg = 'Ngày thi đã qua hoặc là hôm nay. Chọn lại ngày thi nhé.'; }
       else if (weeks <= left * 0.85) { cls = 'ok'; msg = 'Kịp, còn dư khoảng ' + Math.floor(left - weeks) + ' tuần để luyện đề và thi thử.'; }
@@ -230,6 +232,7 @@
       setTimeout(function () { var nm = f.querySelector('[name=name]'); if (nm) nm.focus({ preventScroll: true }); }, 500);
     });
     calc();
+    document.addEventListener('itts-eb', calc); /* Early bird bật/tắt thì tính lại học phí */
   });
 
   /* ---------- Quy đổi điểm VSTEP (trung bình 4 kỹ năng, làm tròn 0,5) ---------- */
@@ -284,6 +287,50 @@
       $('[data-ld=msg]', f).textContent = msg;
       done('.ld-zalo'); if (zalo) window.open(zalo, '_blank', 'noopener');
     });
+  });
+
+  /* ---------- Early bird ----------
+     Cùng quy tắc với A.early() của app: khung giờ chung start (giờ Việt Nam) + hours, ngoài khung thì không hiện gì.
+     Đọc cấu hình đồng bộ sẵn trong trang, rồi đọc content-data.js đang chạy của app (bản admin vừa xuất bản) để bật/tắt theo ngay. */
+  var ebEl = document.getElementById('eb-data'), ebRaw = ebEl ? JSON.parse(ebEl.textContent) : {};
+  var ebStart = function (x) { var m = String(x || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + ('0' + (m[4] || 0)).slice(-2) + ':' + (m[5] || '00') + ':00+07:00') : NaN; };
+  var ebCalc = function (E) {
+    if (!E || E.on === false) return null;
+    var t0 = ebStart(E.start), h = +E.hours, now = Date.now(); if (isNaN(t0) || !(h > 0)) return null;
+    var end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
+    var price = Math.max(0, Math.round(+E.price || 0)), gia = vnd(price);
+    var fill = function (x) { return String(x || '').replace(/\{gia\}/g, gia).replace(/\{gio\}/g, h); };
+    return { end: end, price: price, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa' };
+  };
+  var ebLeft = function (end) { var t = Math.max(0, Math.floor((end - Date.now()) / 1000)), d = Math.floor(t / 86400), p = function (n) { return ('0' + n).slice(-2); }, hms = p(Math.floor(t % 86400 / 3600)) + ':' + p(Math.floor(t % 3600 / 60)) + ':' + p(t % 60); return d ? d + ' ngày ' + hms : hms; };
+  var ebTimer = null;
+  var ebApply = function (E) {
+    EB = E;
+    var on = !!E;
+    $$('[data-eb]').forEach(function (el) { el.hidden = !on; });
+    $$('.eb-plan,.eb-go').forEach(function (el) { el.hidden = !on; });
+    $$('[data-eb-sub]').forEach(function (el) { el.hidden = on; }); /* giá theo tháng không còn đúng khi đang 0đ */
+    $$('[data-eb-alt]').forEach(function (el) { var best = !!el.closest('.best'); el.classList.toggle('b-f', !on && best); el.classList.toggle('b-r', !on && !best); el.classList.toggle('b-o', on); });
+    $$('[data-eb-price]').forEach(function (el) {
+      var full = +el.getAttribute('data-eb-price');
+      el.innerHTML = on && E.price < full ? '<s>' + vnd(full) + '</s> ' + vnd(E.price) + ' <small>/ khóa</small>' : vnd(full) + ' <small>/ khóa</small>';
+    });
+    clearInterval(ebTimer);
+    if (!on) { document.dispatchEvent(new Event('itts-eb')); return; }
+    $$('[data-eb-f]').forEach(function (el) { el.textContent = E[el.getAttribute('data-eb-f')] || ''; });
+    var tick = function () {
+      if (Date.now() >= E.end) { ebApply(null); return; }
+      $$('[data-eb-cd]').forEach(function (b) { b.textContent = ebLeft(E.end); });
+    };
+    tick(); ebTimer = setInterval(tick, 1000);
+    document.dispatchEvent(new Event('itts-eb'));
+  };
+  ebApply(ebCalc(ebRaw.cfg));
+  /* Chờ trang tải xong mới đọc bản đang chạy của app, không làm chậm lần mở trang */
+  if (ebRaw.app) window.addEventListener('load', function () {
+    var sc = document.createElement('script'); sc.async = true; sc.src = ebRaw.app + 'content-data.js?t=' + Math.floor(Date.now() / 3e5);
+    sc.onload = function () { var X = window.ITTS_CONTENT && window.ITTS_CONTENT.EARLY; if (X) { var M = {}, k; for (k in (ebRaw.cfg || {})) M[k] = ebRaw.cfg[k]; for (k in X) if (X[k] != null) M[k] = X[k]; ebApply(ebCalc(M)); } };
+    document.head.appendChild(sc);
   });
 
   /* Giữ utm_* của quảng cáo khi mở app */

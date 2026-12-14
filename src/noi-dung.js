@@ -44,10 +44,10 @@ module.exports = {
      Ở đây chỉ ghi các dòng quyền lợi theo số tháng của gói. */
   planItems: {
     6: ['Toàn bộ buổi học của khóa đã chọn', 'Đề luyện tập và thi thử theo kỳ thi', 'Sổ câu sai, lộ trình, bé đồng hành'],
-    12: ['Mọi thứ của gói 6 tháng', 'Thời gian học gấp đôi, hợp người ôn chậm và chắc', 'Còn hạn mà gia hạn thì cộng nối tiếp']
+    12: ['Mọi thứ của gói 6 tháng', 'Thời gian học gấp đôi, hợp người học chậm mà chắc', 'Còn hạn mà gia hạn thì cộng nối tiếp']
   },
   bestPlanMonths: 12,
-  planNote: 'Đăng ký và thanh toán qua tư vấn viên của trung tâm. Giá có thể thay đổi theo chương trình ưu đãi, tư vấn viên sẽ báo giá chính xác khi bạn liên hệ.',
+  planNote: 'Đăng ký và thanh toán qua tư vấn viên của trung tâm. Đang có ưu đãi thì tư vấn viên báo giá mới nhất cho bạn.',
 
   /* Lời giới thiệu từng khóa (theo mã khóa trong app). Tên khóa, số buổi, phút mỗi buổi tự lấy từ app;
      khóa mới thêm trong app mà chưa có dòng ở đây vẫn hiện, chỉ thiếu lời giới thiệu.

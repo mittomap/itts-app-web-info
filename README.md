@@ -26,7 +26,8 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | 10 ảnh máy tính + 10 ảnh điện thoại | chụp thật từ app (tài khoản mẫu), ẩn nút sửa trực tiếp và link quản trị |
 | 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
-| 12 dạng câu hỏi, 6 module mua thêm, danh hiệu | `A.qt.LIST`, `A.MODULES`, `A.COURSE_TITLES` |
+| 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
+| Early bird: bật/tắt, giờ bắt đầu, số giờ, giá, chữ trên dải | admin › Gói & giá › Early bird (`A.EARLY`) |
 | Bảng quy đổi điểm VSTEP, điểm XP mỗi câu | `A.VSTEP_LEVELS`, `A.xpRule` (admin › Cài đặt app) |
 
 **Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này và đăng lên Pages. Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
@@ -53,6 +54,7 @@ Website vẫn là web tĩnh (không có máy chủ), mọi tính năng dưới �
 - **Quy đổi điểm VSTEP** (trang VSTEP): trung bình 4 kỹ năng làm tròn 0,5, xếp bậc theo bảng Quy đổi điểm của app.
 - **Form Đăng ký tư vấn** (cuối mỗi trang): kiểm tra họ tên, số điện thoại; nút "Gửi lộ trình này" điền sẵn kết quả lập lộ trình vào ghi chú.
 - Chọn bé đồng hành đổi màu nhấn, hình và câu thoại của bé trên cả trang.
+- **Early bird**: trong đúng khung giờ cấu hình ở admin app (Gói & giá › Early bird), web hiện dải đếm ngược dưới thanh menu, gạch giá ở Học phí, hiện giá ưu đãi và nút mở trang Khóa học của app; Lập lộ trình tính học phí theo giá ưu đãi. Ngoài khung giờ hoặc đang tắt thì không hiện gì, hết giờ là tự ẩn. Quy tắc giống hệt `A.early()` của app (giờ Việt Nam, chỉ gói App Tự học mua mới). Web đọc bản đồng bộ hằng ngày, sau khi trang tải xong còn đọc thêm `content-data.js` đang chạy của app, nên xuất bản trong admin là web theo ngay, không cần chờ đồng bộ.
 
 ## Form đăng ký tư vấn
 
@@ -89,6 +91,8 @@ Rút ra từ bản đánh giá landing cũ:
 - Nhà tiên tri (tỷ lệ đậu) luôn ghi là ước tính để tham khảo.
 - Không dùng logo của đơn vị tổ chức thi. Chân trang ghi rõ trung tâm không phải đơn vị tổ chức thi, đề trong app không phải đề chính thức.
 - App chưa có thanh toán thật nên mọi nút đăng ký dẫn tới **Zalo / hotline** của trung tâm; nút “xem thử” mở đúng trang khóa trong app.
+- **Mọi khối trên trang phải giúp người xem quyết định**, không dư mà không thiếu. Đã bỏ khối “12 dạng câu hỏi” (tên dạng câu là chữ của người soạn đề) và 2 thẻ tiện ích trùng ý; module mua thêm đặt sau Học phí để không chen trước giá chính. Thêm khối mới thì tự hỏi: người lần đầu xem có cần nó để quyết định không.
+- Gọi thống nhất là **Luyện thi VSTEP**, **Luyện thi APTIS** (không dùng lẫn “ôn thi”).
 - Lời giới thiệu khóa trên web viết riêng, không chép câu giới thiệu trong app (trong app còn câu “chữa 1-1”, “đề mẫu chính thức của Hội đồng Anh”). Ảnh chụp cũng tránh trang chi tiết khóa vì lý do này.
 
 ## Thiết kế

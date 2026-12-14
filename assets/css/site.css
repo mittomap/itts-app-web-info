@@ -384,16 +384,6 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .try-end .acts{justify-content:center;margin-top:10px}
 @media (max-width:860px){.try{grid-template-columns:1fr}.try-pass{border-right:0;border-bottom:1px solid var(--line);max-height:360px;overflow:auto}}
 
-/* 12 dạng câu hỏi */
-.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tpl{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;transition:transform .2s,border-color .2s}
-.tpl:hover{transform:translateY(-2px);border-color:var(--line2)}
-.tpl .ico{width:36px;height:36px;border-radius:10px}
-.tpl b{display:block;font-size:15px}
-.tpl small{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}
-.tpl.hot{border:2px solid color-mix(in srgb,var(--ac) 45%,var(--line));background:linear-gradient(150deg,var(--acT),var(--card) 60%)}
-@media (max-width:900px){.tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.tpls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tpl{padding:10px 12px;gap:8px;align-items:center}.tpl .ico{width:30px;height:30px}.tpl b{font-size:14px}.tpl small{display:none}.tpl.hot{grid-column:1/-1;align-items:flex-start}.tpl.hot small{display:block}}
 
 /* Danh hiệu sưu tầm */
 .titles{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -475,3 +465,19 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .end .contact{margin-top:20px}
 .ld-msg{white-space:pre-wrap;text-align:left;font-size:13px;background:var(--soft2);border:1px dashed var(--line2);border-radius:10px;padding:10px 12px;max-height:160px;overflow:auto;user-select:all;width:100%;max-width:380px}
 @media (max-width:860px){.end{row-gap:12px}.end>div:first-child{display:contents}.end>div:first-child>*{order:0}.end .ldf{order:1;margin:10px 0 8px}.end>div:first-child>.contact,.end>div:first-child>p:last-child{order:2}.end .contact{margin-top:8px}}
+
+/* Early bird: cùng kiểu dải .exp-note.bad + đồng hồ .up-cd của app (A.earlyBanner). Ẩn khi ngoài khung giờ. */
+.eb{padding:12px 0 0}
+.exp-note{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45}
+.exp-note p{margin:0;flex:1}
+.exp-note.bad{background:#FFF1EC;border:1px solid #FAD3C4}
+.exp-note .exp-ic{display:grid;place-items:center;flex:none;color:#C2410C}
+.eb-note{flex-wrap:wrap}.eb-note p{min-width:220px}.eb-note .eb-l{color:var(--redI);font-size:12px;text-transform:uppercase;letter-spacing:.3px;margin-right:4px}.eb-note .muted{font-size:13px}
+.exp-note .btn{flex:none}
+.up-cd{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap;padding:5px 10px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:700;line-height:1.2}
+.up-cd b{font-variant-numeric:tabular-nums;font-weight:800}
+.plan .price s{font-size:.55em;font-weight:500;color:var(--mute);margin-right:4px}
+.eb-plan{margin:2px 0 6px}
+.plan .eb-go:not([hidden])+.btn{margin-top:0}
+@media (max-width:560px){.eb-note p{flex-basis:calc(100% - 40px)}.exp-note .btn{width:100%}}
+.hero .chk a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}

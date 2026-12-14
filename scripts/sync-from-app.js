@@ -81,6 +81,8 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       courses, practice: count(A.PRACTICE), mocks,
       formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
       xp: A.xpRule ? { practiceQ: A.xpRule('practiceQ'), combo: A.xpRule('combo') } : { practiceQ: 5, combo: 5 },
+      /* Early bird (admin › Gói & giá › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
+      early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: +A.EARLY.price || 0, label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
       plans: (A.APP_PLANS || []).filter((p) => !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
       contact: A.CONTACT, buddies,

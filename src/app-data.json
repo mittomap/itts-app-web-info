@@ -731,5 +731,15 @@
  "xp": {
   "practiceQ": 5,
   "combo": 5
+ },
+ "early": {
+  "on": false,
+  "start": "",
+  "hours": 48,
+  "price": 0,
+  "label": "Early bird",
+  "title": "Mua app {gia} trong {gio} giờ",
+  "text": "Gói App Tự học {gia} cho mọi khóa khi mua mới trong thời gian ưu đãi. Hết giờ là về giá thường.",
+  "btn": "Chọn khóa {gia}"
  }
 }
