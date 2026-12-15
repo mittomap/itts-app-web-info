@@ -94,6 +94,13 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 
 Web tĩnh nên admin không có máy chủ: không cần đăng nhập, ai có link cũng xem được admin, nhưng chỉ người có quyền ghi repo mới xuất bản được.
 
+**Sửa trực tiếp trên web (15/12/2026, giống công tắc Sửa trực tiếp của app):** máy đã mở Quản trị web thấy nút nổi **Sửa trực tiếp trang này** ở góc dưới mỗi trang web (`.wb-live` trong `assets/js/site.js`; khách lạ không thấy). Bấm mở Quản trị web ở chế độ sửa trực tiếp (`quan-tri/?song=1&page=<trang>`): trang thật chiếm phần lớn màn hình, cột sửa bên trái. Hai chiều:
+- Bấm chữ hay ảnh trên trang → cột sửa tới đúng ô (chữ có `data-ck` mở thẳng; chữ, ảnh chưa gắn thì tìm theo chữ / link ảnh trong `noi-dung.json`). Chữ lấy từ app (giá, bé, khóa, liên hệ...) thì báo và có link mở đúng mục trong admin app.
+- Bấm vào một ô → trang tô sáng và cuộn tới chỗ hiện ô đó. Ô đang sửa có nút **Xem trên web**: mở trang thật với `?hl=<chữ>`, web cuộn tới và tô sáng chữ đó.
+- Lưu vẫn vào cùng chỗ với Quản trị web (bản nháp `itts-web-admin-draft`, xuất bản ra `src/noi-dung.json`).
+
+**Đề xuất lưu và xác thực (chưa làm, chờ anh chốt):** dùng Apps Script đang nhận form (đã có `ADMIN_KEY`) thêm lệnh `publish`: Quản trị web gửi `noi-dung.json` kèm mật khẩu, script giữ GitHub token (quyền ghi nội dung repo, cất trong Script Properties, không lộ ra trình duyệt) và commit thẳng `src/noi-dung.json`; workflow tự dựng lại như bây giờ. Được: bấm Xuất bản là xong, không phải tải file lên GitHub; chỉ ai có mật khẩu mới xuất bản được. Cùng lệnh dùng được cho `content-data.js` của app.
+
 | Muốn sửa | Sửa ở |
 |---|---|
 | Giá, khóa, hotline, email, cơ sở, bé, cấu trúc đề, Early bird | **Admin app**, web tự theo (Quản trị web có mục "Lấy từ app" với link sang đúng trang admin app) |
