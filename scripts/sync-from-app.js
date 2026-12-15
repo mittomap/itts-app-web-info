@@ -95,7 +95,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       appBestLabel: A.bestLabel ? A.bestLabel() : '',
       /* Được tư vấn trước (app: admin › Bán hàng › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */
       consult: A.CONSULT ? { on: A.CONSULT.on !== false, title: A.CONSULT.title || '', sub: A.CONSULT.sub || '', intro: A.CONSULT.intro || '', notePh: A.CONSULT.notePh || '', ok: A.CONSULT.ok || '', doneTitle: A.CONSULT.doneTitle || '', doneText: A.CONSULT.doneText || '' } : null,
-      /* Mentor mua thêm (admin › Gói & giá): theo buổi và không giới hạn theo tháng. Gói chấm bài 1-1 (id combo) không đưa lên web */
+      /* Mentor mua thêm (admin › Bán hàng › Giá Mentor): theo buổi và không giới hạn theo tháng. Gói chấm bài 1-1 (id combo) không đưa lên web */
       /* Giờ trực Mentor qua Zoom trong app (admin app › Mentor) */
       trialSes: A.RULES && A.RULES.trialSes != null ? Math.max(0, +A.RULES.trialSes || 0) : 1,
       mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], extra: (A.MENTOR_ROOM.rooms || []).filter((r) => r && r.on !== false && Array.isArray(r.slots) && r.slots.some((x) => x && x.on !== false)).map((r) => ({ name: r.name, slots: r.slots.filter((x) => x && x.on !== false).map((x) => ({ from: x.from, to: x.to })) })), turnMins: A.MENTOR_ROOM.turnMins || 0, freeAsks: A.MENTOR_ROOM.freeAsks == null ? 1 : +A.MENTOR_ROOM.freeAsks || 0 } : null,

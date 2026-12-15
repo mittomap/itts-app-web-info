@@ -18,7 +18,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Tên khóa, số buổi, số phút mỗi buổi | `A.COURSES`, lộ trình buổi `A.SYLLABUS`, `A.lessonMins` |
 | Số đề luyện tập, đề thi thử theo kỳ thi | `A.PRACTICE`, `A.MOCKS` |
 | Bảng cấu trúc đề VSTEP, APTIS | admin › Thông tin kỳ thi (`VSTEP_FORMAT`, `APTIS_FORMAT`) |
-| Giá Khóa lẻ 6 / 12 tháng, Trọn bộ, Trọn bộ + Mentor, quà tặng | admin › Gói & giá (`APP_PLANS`: `plans` = Khóa lẻ, `bundles` = Trọn bộ; `PATHS` cho số khóa trong lộ trình) |
+| Giá Khóa lẻ 6 / 12 tháng, Trọn bộ, Trọn bộ + Mentor, quà tặng | admin › Bán hàng › Gói học trên app (`APP_PLANS`: `plans` = Khóa lẻ, `bundles` = Trọn bộ; `PATHS` cho số khóa trong lộ trình) |
 | Mentor lẻ, module, chấm Mock | Chỉ bán trong app, web không đưa bảng giá (vẫn đồng bộ `mentor`, `modules` để dùng khi cần) |
 | Hotline, email, website, 5 cơ sở | admin › Cài đặt › Thông tin trung tâm (`CONTACT`) |
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |

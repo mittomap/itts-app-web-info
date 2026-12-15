@@ -85,7 +85,7 @@ a{color:var(--redI)}
 .wa-ldst{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.wa-ldst .ad-stat{padding:8px 12px}.wa-ldst .ad-stat b{font-size:20px}
 
 /* Chấm báo, nhãn Ẩn trong menu giữ đúng cỡ (admin.css chép từ app có .ad-ni span{flex:1}) */
-.ad-ni span.ad-dot,.ad-ni span.ad-tag{flex:none}
+.ad-ni span.ad-dot,.ad-ni span.ad-tag,.ad-gh span.ad-dot{flex:none}
 
 /* Sửa trực tiếp (mở từ nút trên web, ?song=1): trang thật chiếm phần lớn, cột sửa hẹp bên trái */
 @media (min-width:1181px){

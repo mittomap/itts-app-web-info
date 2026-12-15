@@ -568,7 +568,7 @@ ${fabBlock()}
       on('tien-ich') ? sec('tien-ich', 'tien-ich', `<div class="grid g3 minis">${MINIS()}</div>`) : '',
       on('be-dong-hanh') ? sec('be-dong-hanh', 'be-dong-hanh', buddyBlock()) : ''
     ].join('\n');
-    /* Học từng bước (app dẫn đường) + Mentor mua thêm: giá Mentor lấy từ app (admin app › Gói & giá) */
+    /* Học từng bước (app dẫn đường) + Mentor mua thêm: giá Mentor lấy từ app (admin app › Bán hàng › Giá Mentor) */
     const guideBlock = () => { const M = C.mentorCard || {}, DM = D.mentor || {};
       const row = (x) => `<div class="mt-row"><span class="sh-tx"><b>${esc(x.name)}</b>${x.sub && !x.unit ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sh-price">${vnd(x.price)}${x.unit ? `<small>/${esc(x.unit)}</small>` : ''}</span></div>`;
       const grp = (k, L) => L && L.length ? `<div class="mt-grp"><span class="lp-l"${K('mentorCard.' + k)}>${T(M[k])}</span>${L.map(row).join('')}</div>` : '';
