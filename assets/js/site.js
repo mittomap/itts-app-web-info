@@ -135,12 +135,13 @@
     var st, cur = 0, started = false;
     var pop = function (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
     var outView = function () {
-      [$('.gm-body', box), $('.gm-top', box), fb, end, comboEl].forEach(function (el) { el.hidden = true; });
+      [$('.gm-body', box), $('.gm-top', box), $('.gm-pick', box), fb, end, comboEl].forEach(function (el) { el.hidden = true; });
       out.hidden = false;
     };
     var useSet = function (n) {
       cur = n % sets.length;
       sets.forEach(function (x, k) { x.hidden = k !== cur; });
+      $$('[data-pick]', box).forEach(function (b) { b.setAttribute('aria-checked', String(+b.dataset.pick === cur)); });
       qs = $$('.gm-q', sets[cur]);
       qs.forEach(function (q) { $$('.opt', q).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); var c = $('.gm-card', q); if (c) { c.classList.remove('on'); c.setAttribute('aria-label', 'Lật thẻ'); } });
       bar.setAttribute('aria-valuemax', qs.length);
@@ -174,7 +175,7 @@
       var nx = $('[data-next]', fb); nx.focus({ preventScroll: true });
     };
     var answer = function (ok, q) {
-      if (!started) { started = true; mem.plays++; mem.next = cur + 1; save(); track('try', 'Bắt đầu chơi thử, lượt ' + mem.plays); }
+      if (!started) { started = true; mem.plays++; mem.next = cur + 1; save(); var pb = $('[data-pick="' + cur + '"]', box); if (pb) pb.classList.add('done'); track('try', 'Bắt đầu chơi thử, lượt ' + mem.plays); }
       if (ok) {
         st.right++; st.streak++; st.best = Math.max(st.best, st.streak);
         st.xp += xpR + (st.streak >= 3 ? xpC : 0); xpEl.textContent = st.xp; pop(xpEl.parentNode);
@@ -211,6 +212,14 @@
       if (LIM && left() <= 0) { outView(); track('try', 'Hết lượt chơi thử'); return; }
       useSet(cur + 1); show(0);
       var f = $('.opt,.gm-card', qs[0]); if (f) f.focus({ preventScroll: true });
+    });
+    /* Người xem tự chọn bộ câu muốn chơi; đang chơi dở mà đổi bộ thì lượt đó vẫn tính */
+    $$('[data-pick]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (LIM && left() <= 0) { outView(); return; }
+        $('.gm-pick', box).hidden = false;
+        useSet(+b.dataset.pick); show(0);
+      });
     });
     useSet(LIM ? mem.next : 0);
     if (LIM && left() <= 0) outView(); else show(0);

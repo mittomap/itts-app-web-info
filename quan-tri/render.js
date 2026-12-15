@@ -125,7 +125,8 @@
     const gameBlock = () => {
       const G = C.game || {}, L = (G.items || []).filter((x) => x.on !== false), s = SEC['lam-thu'] || {};
       if (!L.length) return '';
-      const SETS = [...new Set(L.map((x) => +x.set || 1))].sort((a, b) => a - b).map((n) => L.filter((x) => (+x.set || 1) === n));
+      const NUMS = [...new Set(L.map((x) => +x.set || 1))].sort((a, b) => a - b), SETS = NUMS.map((n) => L.filter((x) => (+x.set || 1) === n));
+      const setName = (n) => (G.setNames || [])[n - 1] || 'Bộ ' + n;
       const maxP = Math.max(1, +G.maxPlays || 5), fill = (t) => T(String(t || '').replace(/\{max\}/g, maxP));
       const xpR = (D.xp || {}).right || 10, xpC = (D.xp || {}).combo || 5, hearts = (D.xp || {}).hearts || 5;
       const AB = 'ABCD';
@@ -137,6 +138,7 @@
       };
       return `<div class="gm stage rv" data-game data-max="${maxP}"${env.edit ? ' data-nolimit' : ''} data-xp-r="${xpR}" data-xp-c="${xpC}" data-hearts="${hearts}">
   <div class="gm-box card">
+    ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel')}>${T(G.pickLabel || 'Chọn bộ câu')}</span><div class="sh-seg" role="radiogroup" aria-label="Bộ câu">${NUMS.map((n, i) => `<button type="button" role="radio" aria-checked="${i ? 'false' : 'true'}" data-pick="${i}"><span>${esc(setName(n))}<small>${SETS[i].length} câu</small></span></button>`).join('')}</div></div>` : ''}
     <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${SETS[0].length}" aria-valuenow="0"><i></i></div><span class="gm-heart" aria-label="Số tim">${ic('heart', 16)}<b data-hearts>${hearts}</b></span><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
     <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>

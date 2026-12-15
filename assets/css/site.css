@@ -449,7 +449,7 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 
 /* Lập lộ trình thử */
 .planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden}
-.pl-in{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line)}
+.pl-in{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:center;gap:18px;border-right:1px solid var(--line)}
 .pl-out{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acT) 70%,var(--card)),var(--card) 60%)}
 .pl-say .mascot{width:56px;height:56px}
 .pl-path{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:0}
@@ -566,10 +566,10 @@ body.pop-on{overflow:hidden}
 .ex-help a{display:inline-flex;align-items:center;gap:4px;color:var(--acI);font-weight:600}
 
 /* Học từng bước + Mentor */
-.guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch}
 .guide.solo{grid-template-columns:1fr}
 .gd-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.gd-steps li{display:flex;gap:16px;align-items:flex-start;padding:20px}
+.gd-steps li{display:flex;gap:16px;align-items:center;padding:20px 24px;flex:1}
 .gd-steps .ico{width:48px;height:48px;border-radius:14px;flex:none}
 .gd-steps h3{font-size:18px;margin:2px 0 4px}
 .gd-steps p{margin:0;font-size:15px}
@@ -578,7 +578,13 @@ body.pop-on{overflow:hidden}
 .mt-card h3{font-size:22px;margin:0}
 .mt-card>p{margin:0;font-size:15px}
 .mt-grp{display:flex;flex-direction:column;gap:6px}
-.mt-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.mt-row{display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
 .mt-row .sh-price small{font-weight:600;color:var(--mute);margin-left:2px}
 .mt-card .btn{margin-top:4px}
 @media (max-width:900px){.guide{grid-template-columns:1fr}}
+.gm-pick{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.gm-pick .sh-seg{display:flex;flex-wrap:wrap;border-radius:18px;width:100%}
+.gm-pick .sh-seg button{flex:1 1 140px;padding:8px 12px;border-radius:14px}
+.gm-pick .sh-seg button.done span::after{content:" ✓";color:var(--grnI)}
+@media (max-width:560px){.gm-pick .sh-seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.gm-pick .sh-seg button{flex:0 0 auto}}
+@media (max-width:900px){.gd-steps li{align-items:flex-start}}

@@ -735,7 +735,13 @@
   "againLeft": "Chơi bộ khác (còn {left} lượt)",
   "outTitle": "Bạn đã dùng hết lượt chơi thử",
   "outText": "Bạn đã chơi đủ {max} lượt. Để lại số điện thoại, trung tâm gọi tư vấn khóa vừa sức và hướng dẫn đăng ký gói học, hoặc nhắn Zalo hỏi ngay.",
-  "btnLead": "Đăng ký học"
+  "btnLead": "Đăng ký học",
+  "setNames": [
+   "Giới từ đi kèm",
+   "Chuyện hằng ngày",
+   "Ngữ pháp hay sai"
+  ],
+  "pickLabel": "Chọn bộ câu"
  },
  "reviews": [
   {
