@@ -211,7 +211,7 @@
    "on": true,
    "eyebrow": "Chơi thử",
    "h2": "Học thử một phần mini, chỉ 30 giây",
-   "p": "Lật thẻ, chọn đáp án, nhận XP và combo y như trong app. Sai cũng không sao, bé giải thích ngay."
+   "p": "Nối cặp, ghép câu, chọn đáp án, nhận XP và combo y như trong app. Sai cũng không sao, bé giải thích ngay."
   },
   "tinh-nang": {
    "on": true,
@@ -599,16 +599,20 @@
   "btnApp": "Mở app học tiếp",
   "items": [
    {
-    "t": "flip",
+    "t": "match",
     "on": true,
-    "word": "wait for",
-    "ex": "I **waited for** Hoa outside the cinema for twenty minutes.",
-    "mean": "chờ, đợi (ai, cái gì)",
-    "set": 1
+    "set": 1,
+    "pairs": [
+     "wait for = chờ, đợi",
+     "apologise for = xin lỗi vì",
+     "arrive in = đến (thành phố)",
+     "interested in = thích, quan tâm"
+    ]
    },
    {
     "t": "pick",
     "on": true,
+    "set": 1,
     "q": "I want to apologise ___ being late this morning.",
     "opts": [
      "for",
@@ -616,28 +620,28 @@
      "about"
     ],
     "a": 0,
-    "why": "apologise for + V-ing: xin lỗi vì đã làm gì.",
-    "set": 1
+    "why": "apologise for + V-ing: xin lỗi vì đã làm gì."
    },
    {
-    "t": "flip",
+    "t": "order",
     "on": true,
-    "word": "look forward to",
-    "ex": "I'm really **looking forward to** seeing you next month.",
-    "mean": "mong chờ, háo hức",
-    "set": 1
+    "set": 1,
+    "sent": "I'm really looking forward to seeing you.",
+    "mean": "Mình rất mong được gặp bạn.",
+    "why": "look forward to + V-ing: **looking forward to seeing** you."
    },
    {
     "t": "tf",
     "on": true,
+    "set": 1,
     "q": "Câu “I'm looking forward to see you.” là câu đúng.",
     "a": 0,
-    "why": "Sau look forward to là V-ing: looking forward to **seeing** you.",
-    "set": 1
+    "why": "Sau look forward to là V-ing: looking forward to **seeing** you."
    },
    {
     "t": "pick",
     "on": true,
+    "set": 1,
     "q": "We arrive ___ Hue at six and arrive ___ the hotel at seven.",
     "opts": [
      "in / at",
@@ -645,45 +649,18 @@
      "to / at"
     ],
     "a": 0,
-    "why": "arrive in + thành phố, đất nước; arrive at + một địa điểm cụ thể.",
-    "set": 1
+    "why": "arrive in + thành phố, đất nước; arrive at + một địa điểm cụ thể."
    },
    {
-    "t": "flip",
+    "t": "match",
     "on": true,
     "set": 2,
-    "word": "deal with",
-    "ex": "She has to **deal with** a lot of emails every morning.",
-    "mean": "giải quyết, xử lý"
-   },
-   {
-    "t": "pick",
-    "on": true,
-    "set": 2,
-    "q": "She is interested ___ learning Korean.",
-    "opts": [
-     "in",
-     "on",
-     "at"
-    ],
-    "a": 0,
-    "why": "interested in + V-ing hoặc danh từ: quan tâm, thích."
-   },
-   {
-    "t": "flip",
-    "on": true,
-    "set": 2,
-    "word": "take part in",
-    "ex": "Over 200 students **took part in** the English contest.",
-    "mean": "tham gia"
-   },
-   {
-    "t": "tf",
-    "on": true,
-    "set": 2,
-    "q": "Câu “He is good at play football.” là câu đúng.",
-    "a": 0,
-    "why": "Sau good at là V-ing: good at **playing** football."
+    "pairs": [
+     "book a table = đặt bàn",
+     "run out of = hết, cạn",
+     "deal with = giải quyết, xử lý",
+     "take part in = tham gia"
+    ]
    },
    {
     "t": "pick",
@@ -699,12 +676,45 @@
     "why": "had to + động từ nguyên mẫu: had to **book**."
    },
    {
+    "t": "order",
+    "on": true,
+    "set": 2,
+    "sent": "Could you look after my cat this weekend?",
+    "mean": "Cuối tuần này bạn trông giúp mình con mèo được không?",
+    "why": "Câu nhờ vả lịch sự: **Could you** + động từ nguyên mẫu…?"
+   },
+   {
+    "t": "pick",
+    "on": true,
+    "set": 2,
+    "q": "A: “Thanks a lot for your help!”  B: “___”",
+    "opts": [
+     "You're welcome.",
+     "Yes, please.",
+     "I'm fine, thanks."
+    ],
+    "a": 0,
+    "why": "Đáp lại lời cảm ơn: You're welcome / No problem. Yes, please dùng khi nhận lời mời."
+   },
+   {
     "t": "flip",
     "on": true,
+    "set": 2,
+    "word": "get on with",
+    "ex": "I **get on** well **with** my new colleagues.",
+    "mean": "hợp, hòa thuận với ai"
+   },
+   {
+    "t": "match",
+    "on": true,
     "set": 3,
-    "word": "look after",
-    "ex": "Could you **look after** my cat this weekend?",
-    "mean": "chăm sóc, trông nom"
+    "ask": "Nối câu sai bên trái với cách sửa đúng bên phải",
+    "pairs": [
+     "since five years = for five years",
+     "good at play = good at playing",
+     "She don't like = She doesn't like",
+     "I'm used to get up = I'm used to getting up"
+    ]
    },
    {
     "t": "pick",
@@ -720,12 +730,12 @@
     "why": "be used to + V-ing: đã quen với việc gì."
    },
    {
-    "t": "flip",
+    "t": "order",
     "on": true,
     "set": 3,
-    "word": "run out of",
-    "ex": "We've **run out of** milk. Can you buy some?",
-    "mean": "hết, cạn (cái gì)"
+    "sent": "She has studied English since 2020.",
+    "mean": "Cô ấy học tiếng Anh từ năm 2020 tới giờ.",
+    "why": "Việc kéo dài tới hiện tại: hiện tại hoàn thành **has studied** + **since** mốc thời gian."
    },
    {
     "t": "tf",
@@ -759,7 +769,9 @@
    "Chuyện hằng ngày",
    "Ngữ pháp hay sai"
   ],
-  "pickLabel": "Chọn bộ câu"
+  "pickLabel": "Chọn bộ câu",
+  "matchAsk": "Nối mỗi cụm bên trái với nghĩa đúng bên phải",
+  "orderAsk": "Bấm các ô chữ theo thứ tự để ghép thành câu"
  },
  "reviews": [],
  "reviewsSource": "",
