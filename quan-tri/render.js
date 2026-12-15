@@ -24,6 +24,7 @@
     /* Số Zalo riêng (Quản trị web › Cài đặt › Số Zalo), trống thì dùng hotline */
     const zaloNum = String(S.zaloPhone || CT.zalo || hotline).replace(/\D/g, '');
     const zaloText = zaloNum.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
+    const telLabel = 'Hotline ' + hotlineText, zaloLabel = 'Zalo ' + zaloText; /* cách ghi số thống nhất mọi nơi */
     const zalo = String(S.zalo || 'https://zalo.me/{zalo}').replace('{zalo}', zaloNum).replace('{hotline}', hotline);
     const site = (S.domain ? 'https://' + S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : S.githubPagesUrl).replace(/\/?$/, '/');
     const appLink = (hash = '#/') => S.appUrl + hash;
@@ -334,7 +335,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
       <button type="submit" class="btn b-f">${ic('check', 18)}<span data-lp-btn>${T(Q.btn)}</span></button>
     </div>
-    <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">Nhắn Zalo</a> · <a href="tel:${hotline}" data-track="call">Gọi ${hotlineText}</a></p>
+    <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="tel:${hotline}" data-track="call">${telLabel}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></p>
     <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t">Đã gửi!</h3><p data-ld="done">${T(L.thanks)}</p></div>
     <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
   </form>
@@ -347,8 +348,8 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     <p class="muted"${K('sections.dang-ky.p')}>${T(s.p)}</p>
     ${s.say ? say('ok', s.say, 'sections.dang-ky.say') : ''}
     <ul class="contact" id="lien-he">
-      <li><span class="ico">${ic('phone')}</span><div><b>Hotline</b><a href="tel:${hotline}" data-track="call">${hotlineText}</a></div></li>
-      <li><span class="ico">${ic('chat')}</span><div><b>Zalo</b><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloText}</a></div></li>
+      <li><span class="ico">${ic('phone')}</span><div><b>Gọi điện</b><a href="tel:${hotline}" data-track="call">${telLabel}</a></div></li>
+      <li><span class="ico">${ic('chat')}</span><div><b>Nhắn tin</b><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></div></li>
       <li><span class="ico">${ic('mail')}</span><div><b>Email</b><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></div></li>
       ${s.trustTitle ? `<li class="trust"><span class="ico">${ic('award')}</span><div><b${K('sections.dang-ky.trustLabel')}>${T(s.trustLabel || '')}</b><strong${K('sections.dang-ky.trustTitle')}>${T(s.trustTitle)}</strong>${s.trustText ? `<p${K('sections.dang-ky.trustText')}>${T(s.trustText)}</p>` : ''}${s.trustLink && CT.website ? `<a class="lk" href="${esc(CT.website)}" target="_blank" rel="noopener"><span${K('sections.dang-ky.trustLink')}>${T(s.trustLink)}</span> ${ic('ext', 14)}</a>` : ''}</div></li>` : ''}
     </ul>
@@ -508,7 +509,7 @@ ${body}
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
       <div><h2>Khóa học</h2><ul><li><a href="${pre}vstep/">${T(NV.vstep)} A2, B1, B2</a></li><li><a href="${pre}aptis/">${T(NV.aptis)} A2, B1, B2</a></li>${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}<li><a href="${appLink()}" data-track="app" rel="noopener">Mở app học</a></li></ul></div>
-      <div><h2>Liên hệ</h2><ul><li><a href="tel:${hotline}" data-track="call">Hotline ${hotlineText}</a></li><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">Zalo ${zaloText}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li><li><a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></li></ul></div>
+      <div><h2>Liên hệ</h2><ul><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li><li><a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></li></ul></div>
     </div>
     <div class="legal">
       <p>© ${new Date().getFullYear()} ${esc(CT.company)}.</p>
@@ -673,7 +674,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
 <li>Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.</li>
 </ul>
 <h2>5. Liên hệ về dữ liệu cá nhân</h2>
-<p>${esc(CT.company)}<br>Hotline: <a href="tel:${hotline}">${hotlineText}</a> · Zalo: <a href="${zalo}">${zaloText}</a> · Email: <a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></p>
+<p>${esc(CT.company)}<br><a href="tel:${hotline}">${telLabel}</a> · <a href="${zalo}">${zaloLabel}</a> · Email: <a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></p>
 <p class="muted" style="font-size:14px;margin-top:24px">Trung tâm xử lý dữ liệu cá nhân theo quy định hiện hành của Việt Nam về bảo vệ dữ liệu cá nhân. Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo.</p>
 </article></div>`;
       return layout({ slug: 'chinh-sach-bao-mat/', navKey: 'privacy', title: 'Chính sách bảo mật | App ITTs · The Tutors', desc: 'Website và app ITTs thu thập thông tin gì, dùng vào việc gì, lưu ở đâu và quyền của bạn với dữ liệu cá nhân.', body, ld: [crumbLd([['Trang chủ', site], ['Chính sách bảo mật', site + 'chinh-sach-bao-mat/']])] });

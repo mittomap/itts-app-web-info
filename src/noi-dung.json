@@ -1234,7 +1234,7 @@
     "on": true,
     "t": "call",
     "h": "Gọi điện trực tiếp",
-    "s": "{hotline}",
+    "s": "Hotline {hotline}",
     "href": ""
    }
   ]
