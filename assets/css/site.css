@@ -672,3 +672,18 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 input[type=checkbox]+.sh-tx{}
 .dlg-lead .sh-opt input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px;flex:none;margin:0}
 @media (max-width:520px){.lp-tabs button{flex:1 1 40%}}
+/* Popup v3: kỳ thi, khóa, tab như app, lựa chọn "Được tư vấn trước" viền nét đứt */
+.lp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lp-row .lp-l{margin:0;min-width:52px}
+.lp-seg{flex:1;display:flex;flex-wrap:wrap;border-radius:12px}.lp-seg button{flex:1 1 auto;justify-content:center;padding:6px 10px;border-radius:9px;font-size:13.5px}
+.lp-seg button[hidden]{display:none}
+.lp-tabs{display:flex;width:100%;border-radius:12px;background:var(--soft);border-color:transparent}
+.lp-tabs button{flex:1;justify-content:center;padding:8px 10px;border-radius:9px;font-size:14px}
+.lp-tabs button[aria-selected=true]{background:var(--card);color:var(--acI);box-shadow:0 1px 3px rgba(18,21,28,.12)}
+.dlg-lead .sh-tv{border-style:dashed}
+.sh-tv-ic{color:var(--acI);display:flex;flex:none}
+.lp-mmw{display:flex;flex-direction:column;gap:8px}.lp-mmw[hidden]{display:none}
+.lp-who{display:flex;flex-direction:column;gap:10px}
+.lp-intro{margin:0;font-size:13.5px;color:var(--mute)}
+.dlg-lead textarea{width:100%;padding:10px 14px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:15px;resize:vertical}
+.dlg-lead .sh-note{margin:6px 0 0}
+@media (max-width:520px){.lp-row{flex-wrap:nowrap;gap:8px}.lp-row .lp-l{min-width:40px;font-size:13px}.lp-seg button{padding:6px 6px;font-size:13px}}

@@ -749,8 +749,6 @@
   "title": "Để lại số điện thoại, trung tâm gọi bạn ngay",
   "sub": "Tư vấn khóa vừa sức miễn phí. Muốn học luôn thì chọn gói, trung tâm hướng dẫn kích hoạt.",
   "planLabel": "Bạn muốn",
-  "planNone": "Được tư vấn trước",
-  "planNoneSub": "Chưa chọn gói, tư vấn viên gọi lại giúp bạn chọn khóa và gói vừa sức.",
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
   "moreLabel": "Xem thêm bên dưới",
@@ -763,7 +761,18 @@
   "modSub": "Mua một lần, sở hữu vĩnh viễn",
   "modNote": "Mua từ 2 module giảm {off} tổng. Module mở khi bạn còn ít nhất 1 khóa còn hạn.",
   "comboTag": "",
-  "offLabel": "Đã giảm"
+  "offLabel": "Đã giảm",
+  "examLabel": "Kỳ thi",
+  "courseLabel": "Khóa",
+  "forCourse": "cho khóa",
+  "appNote": "Mỗi gói mở một khóa. Học nhiều khóa thì đăng ký gói cho từng khóa.",
+  "noteLabel": "Bạn muốn hỏi gì",
+  "tvTitle": "",
+  "tvSub": "",
+  "tvIntro": "",
+  "tvOk": "",
+  "tvDoneTitle": "",
+  "tvDoneText": ""
  },
  "guideSteps": [
   {
