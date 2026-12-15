@@ -86,3 +86,13 @@ a{color:var(--redI)}
 
 /* Chấm báo, nhãn Ẩn trong menu giữ đúng cỡ (admin.css chép từ app có .ad-ni span{flex:1}) */
 .ad-ni span.ad-dot,.ad-ni span.ad-tag{flex:none}
+
+/* Sửa trực tiếp (mở từ nút trên web, ?song=1): trang thật chiếm phần lớn, cột sửa hẹp bên trái */
+@media (min-width:1181px){
+  body.wa-song .ad-side{display:none}
+  body.wa-song #admin{grid-template-columns:minmax(0,1fr)}
+  body.wa-song .wa-split{grid-template-columns:minmax(360px,32%) minmax(0,1fr)}
+}
+/* Nút "Xem trên web" cạnh ô đang sửa */
+.ad-seeapp{margin-top:6px;width:max-content}
+.wa-toast.on{pointer-events:auto}.wa-toast a{color:#fff;font-weight:700;margin-left:6px}

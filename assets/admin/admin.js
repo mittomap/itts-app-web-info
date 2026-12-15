@@ -318,6 +318,8 @@
         d.addEventListener('click', (e) => {
           const ck = e.target.closest('[data-ck]'), a = e.target.closest('a');
           if (ck) { e.preventDefault(); e.stopPropagation(); goField(ck.dataset.ck); return; }
+          /* Chữ, ảnh chưa gắn data-ck: tìm theo chữ / link ảnh trong nội dung web, rồi trong dữ liệu lấy từ app */
+          if (!a || (a.getAttribute('href') || '').startsWith('#')) { const hit = pickSrc(e.target); if (hit) { e.preventDefault(); e.stopPropagation(); if (hit.web) goField(hit.web); else toastApp(hit); return; } }
           if (a && !(a.getAttribute('href') || '').startsWith('#')) e.preventDefault();
         }, true);
       };
@@ -337,6 +339,59 @@
     el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true });
     const box = el.closest('.ad-f') || el; box.classList.remove('ad-flash'); void box.offsetWidth; box.classList.add('ad-flash');
   }
+
+  /* ---------- Nối hai chiều trang ↔ ô sửa (giống Sửa trực tiếp của app) ----------
+     - Bấm chữ hay ảnh trong khung trang: có data-ck thì mở ô đó; không có thì tìm chữ/link ảnh trong nội dung web (W),
+       không thấy thì tìm trong dữ liệu lấy từ app (D) và chỉ sang admin app.
+     - Focus một ô: khung trang tô sáng và cuộn tới chỗ hiện ô đó.
+     - Ô đang focus có nút "Xem trên web": mở trang thật, tô sáng chữ đó (?hl=). */
+  const nrm = (t) => String(t == null ? '' : t).toLowerCase().replace(/[*_`]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const leavesOf = (o, pre, out) => { if (typeof o === 'string') { if (o.trim().length >= 2) out.push([pre, o]); } else if (o && typeof o === 'object') Object.keys(o).forEach((k) => leavesOf(o[k], pre ? pre + '.' + k : k, out)); return out; };
+  const tplRe = (v) => { const parts = nrm(v).split(/\{[\w.]+\}/); if (parts.length < 2 || parts.join('').replace(/\s/g, '').length < 6) return null; try { return new RegExp('^' + parts.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.{0,60}?') + '$'); } catch (e) { return null; } };
+  /* Khớp đúng cả chữ hoặc mẫu có {biến}, từ chữ đúng chỗ bấm ra khung ngoài; whole = false thì tìm chữ dài nằm trong khung */
+  function findLeaf(L, texts, whole) {
+    if (whole) { for (const raw of texts) { const c = nrm(raw); if (c.length < 2) continue; let f = L.find(([, v]) => nrm(v) === c); if (f) return f; f = L.find(([, v]) => v.includes('{') && (tplRe(v) || { test: () => false }).test(c)); if (f) return f; } return null; }
+    const c = nrm(texts[0] || ''); return L.filter(([, v]) => nrm(v).length >= 12 && c.includes(nrm(v))).sort((x, y) => y[1].length - x[1].length)[0] || null;
+  }
+  function pickSrc(t) {
+    if (!t || !t.closest) return null;
+    const im = t.closest('img');
+    if (im) { const src = decodeURIComponent((im.getAttribute('src') || '').split('?')[0]); const f = leavesOf(W, '', []).find(([p, v]) => pageOf(p) && v.length > 3 && src.includes(v.replace(/^\//, ''))); return f ? { web: f[0] } : null; }
+    const texts = []; for (let e = t, i = 0; e && i < 4 && e.tagName !== 'BODY'; e = e.parentElement, i++) { const x = (e.textContent || '').trim(); if (x && x.length <= 600 && !texts.includes(x)) texts.push(x); }
+    if (!texts.length) return null;
+    const LW = leavesOf(W, '', []).filter(([p]) => pageOf(p)), LD = leavesOf(D, '', []);
+    for (const tx of texts) { const w = findLeaf(LW, [tx], true); if (w) return { web: w[0] }; const d = findLeaf(LD, [tx], true); if (d) return { app: d[0], text: d[1] }; const wp = findLeaf(LW, [tx]); if (wp) return { web: wp[0] }; }
+    return null;
+  }
+  /* Chữ lấy từ app: chỉ đúng mục trong admin app (khóa dữ liệu app tương ứng) */
+  const APP_SEC = { plans: 'goi-app', bundles: 'goi-app', early: 'early-bird', contact: 'thong-tin-trung-tam', buddies: 'ban-dong-hanh', courses: 'khoa-hoc', modules: 'module', mentor: 'khung-gio-mentor', titles: 'danh-hieu-suu-tam', vstepFormat: 'thong-tin-ky-thi', aptisFormat: 'thong-tin-ky-thi', levels: 'thong-tin-ky-thi', practice: 'soan/luyen-tap', consult: 'tu-van-truoc' };
+  function toastApp(hit) {
+    const k = hit.app.split('.')[0], url = (W.settings.appUrl || '') + 'admin.html' + (APP_SEC[k] ? '#/' + APP_SEC[k] : '');
+    toast('Chữ này lấy từ app: sửa trong admin app, web tự theo.');
+    const el = document.getElementById('wa-toast'); if (el) { el.innerHTML = `${esc('Chữ này lấy từ app (' + k + '): sửa trong admin app, web tự theo. ')}<a href="${esc(url)}" target="_blank" rel="noopener">Mở admin app ↗</a>`; clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 7000); }
+  }
+  /* Ô đang sửa → tô sáng trên khung trang */
+  function pvHl(path, val) {
+    const f = document.getElementById('wa-if'), d = f && f.contentDocument; if (!d) return;
+    d.querySelectorAll('.wa-hl').forEach((x) => x.classList.remove('wa-hl'));
+    if (!d.getElementById('wa-hl-css')) { const st = d.createElement('style'); st.id = 'wa-hl-css'; st.textContent = '.wa-hl{outline:3px solid #2563EB!important;outline-offset:3px;border-radius:6px;background-color:rgba(37,99,235,.08)!important}'; d.head.appendChild(st); }
+    let el = [...d.querySelectorAll('[data-ck]')].find((x) => x.dataset.ck === path);
+    if (!el && val && val.length >= 3) { const n = nrm(String(val).split(/\{[\w.]+\}/).sort((a, b) => b.length - a.length)[0]).slice(0, 70); let bl = 1e9; if (n.length >= 3) d.querySelectorAll('body *').forEach((x) => { const tx = nrm(x.textContent); if (tx.length >= n.length && tx.includes(n) && tx.length < bl && x.getClientRects().length) { el = x; bl = tx.length; } }); }
+    if (!el) return;
+    const det = el.closest('details'); if (det) det.open = true;
+    el.classList.add('wa-hl'); el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  let hlT = null;
+  root.addEventListener('focusin', (e) => {
+    const el = e.target; if (!el.dataset || !el.dataset.p || el.type === 'radio' || el.type === 'checkbox' || el.type === 'file') return;
+    clearTimeout(hlT); hlT = setTimeout(() => pvHl(el.dataset.p, el.value), 80);
+    const box = el.closest('.ad-f'); if (!box || box.querySelector('.ad-seeapp')) return;
+    root.querySelectorAll('.ad-seeapp').forEach((x) => x.remove());
+    const a = document.createElement('a'); a.className = 'ad-btn ghost sm ad-seeapp'; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Mở trang web thật và tô sáng chữ đang sửa'; a.innerHTML = ic('ext', 15) + ' Xem trên web';
+    const href = () => { const pg = prevPage().replace(/index\.html$/, ''), v = el.value || ''; return '../' + pg + (v && v.length < 400 && !/^data:/.test(v) ? '?hl=' + encodeURIComponent(v) : ''); };
+    a.href = href(); a.addEventListener('mousedown', () => { a.href = href(); });
+    box.appendChild(a);
+  });
 
   /* ---------- Thông báo nhỏ ---------- */
   function toast(t) { let el = document.getElementById('wa-toast'); if (!el) { el = document.createElement('div'); el.id = 'wa-toast'; el.className = 'wa-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600); }
@@ -392,6 +447,8 @@
   window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
   const start = location.hash.replace(/^#\/?/, ''); if (byId[start]) cur = start;
+  /* Mở từ nút "Sửa trực tiếp" trên web (?song=1&page=vstep/index.html): khung trang lớn, bấm chữ trên trang để sửa */
+  { const sp = new URLSearchParams(location.search); if (sp.get('song')) { document.body.classList.add('wa-song'); const pg = sp.get('page'); if (pg && /^[\w/-]*index\.html$/.test(pg)) { PV.page = pg; if (!location.hash) { const m = PAGES.find((p) => p.prev === pg); if (m) cur = m.id; } } PV.open = true; } }
   draw();
   const obs = new MutationObserver(() => fit()); obs.observe(root, { childList: true });
   fit();

@@ -761,4 +761,24 @@
     var kind = a.dataset.track;
     track(kind, { zalo: 'Nhắn Zalo', call: 'Gọi hotline', app: 'Mở app', plan: 'Gửi lộ trình' }[kind] || kind);
   });
+
+  /* Sửa trực tiếp (giống công tắc của app): máy đã mở Quản trị web thấy nút nổi "Sửa trực tiếp trang này",
+     bấm mở Quản trị web với trang thật lớn bên phải, bấm chữ hay ảnh trên trang là tới đúng ô sửa.
+     ?hl=<chữ> (nút "Xem trên web" trong Quản trị web): tô sáng và cuộn tới chỗ hiện chữ đó. */
+  var segs = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean), sub = ['vstep', 'aptis', 'chinh-sach-bao-mat'].indexOf(segs[segs.length - 1]) >= 0 ? segs[segs.length - 1] : '';
+  var rootPath = location.pathname.replace(/index\.html$/, '').replace(new RegExp((sub ? sub + '/' : '') + '$'), '');
+  var adminOn = false; try { adminOn = localStorage.getItem('itts-web-admin') === '1'; } catch (e) { /* chế độ riêng tư */ }
+  if (adminOn && !document.querySelector('[data-ck]')) {
+    var fab = document.createElement('a'); fab.className = 'wb-live';
+    fab.href = rootPath + 'quan-tri/?song=1&page=' + encodeURIComponent((sub ? sub + '/' : '') + 'index.html');
+    fab.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Sửa trực tiếp trang này</span>';
+    fab.title = 'Chỉ máy đã mở Quản trị web mới thấy nút này'; document.body.appendChild(fab);
+  }
+  var hl = q.get('hl');
+  if (hl) {
+    var nz = function (t) { return String(t || '').toLowerCase().replace(/[*_`]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+    var n = nz(hl.split(/\{[\w.]+\}/).sort(function (a, b) { return b.length - a.length; })[0]).slice(0, 70), best = null, bl = 1e9;
+    if (n.length >= 2) $$('body *').forEach(function (x) { if (x.closest('script,style,svg')) return; var tx = nz(x.textContent); if (tx.length >= n.length && tx.indexOf(n) >= 0 && tx.length < bl && x.getClientRects().length) { best = x; bl = tx.length; } });
+    if (best) { var d = best.closest('details'); if (d) d.open = true; best.classList.add('wb-hl'); setTimeout(function () { best.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); setTimeout(function () { best.classList.remove('wb-hl'); }, 7000); }
+  }
 })();

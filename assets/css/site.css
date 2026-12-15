@@ -952,3 +952,8 @@ html,body{overflow-x:clip}
 .gch:disabled{cursor:default}.gch:disabled:not(.good):not(.bad){opacity:.55}
 @media (max-width:560px){.gm-fill{flex-direction:column}.gm-fill .gm-in{flex:none}.gm-fill .btn{width:100%;justify-content:center}.gm-gap{margin:2px 0}.gm-para{font-size:14.5px;padding:12px 14px}.gm-gaps{font-size:15.5px}.gch{min-height:34px;padding:3px 8px;font-size:14px}}
 .gm-fill .btn:disabled{display:none}
+/* Sửa trực tiếp trang này (chỉ máy đã mở Quản trị web), cùng kiểu nút nổi Sửa trực tiếp của app */
+.wb-live{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:#1d2230;color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.wb-live:hover{background:#2a3142;color:#fff}
+@media (max-width:640px){.wb-live span{display:none}.wb-live{padding:0 14px;bottom:84px}}
+.wb-hl{outline:3px solid #2563EB!important;outline-offset:3px;border-radius:6px;background-color:rgba(37,99,235,.08)!important}
