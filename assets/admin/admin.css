@@ -1,7 +1,7 @@
 /* Trang quản trị: dùng chung màu và font với app (app.css), bố cục riêng tiền tố ad- */
 body.ad{background:var(--bg)}
-#admin{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-.ad-side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:16px 12px 24px;scrollbar-width:thin}
+#admin{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
+.ad-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:16px 12px 24px;scrollbar-width:thin}
 .ad-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);margin-bottom:10px}
 .ad-brand img{height:30px;width:auto}.ad-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
 .ad-g{margin-top:10px}.ad-gh{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);padding:8px 10px 4px}
@@ -208,3 +208,28 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mq-more{background:#FFF4E0}
 .ad-tbl .mq-ans{background:#E3F7EA}
 .mq-add small,.mq-more small{color:#454C5A;font-weight:600}
+/* Ngày trực Mentor: ô tích Thứ 2 … Chủ nhật */
+.ad-days{display:flex;flex-wrap:wrap;gap:8px}
+.ad-day{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:600}
+.ad-day input{accent-color:var(--ac,#c8102e)}
+.ad-mqtext>summary{cursor:pointer;list-style:none}
+.ad-mqtext[open]>summary{margin-bottom:12px}
+/* Hàng chờ Mentor trên điện thoại: mỗi dòng bảng thành một thẻ, ô trả lời nằm dưới câu hỏi */
+@media (max-width:700px){
+  .ad-tbl[data-tour-at^="mq-"] thead{display:none}
+  .ad-tbl[data-tour-at^="mq-"],.ad-tbl[data-tour-at^="mq-"] tbody,.ad-tbl[data-tour-at^="mq-"] tr,.ad-tbl[data-tour-at^="mq-"] td{display:block;width:100%;min-width:0}
+  .ad-tbl[data-tour-at^="mq-"] tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  .ad-tbl[data-tour-at^="mq-"] td{border:0;padding:4px 0;white-space:normal}
+  .ad-tbl[data-tour-at^="mq-"] td::before{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute,#666)}
+  .ad-tbl[data-tour-at="mq-asks"] td:nth-child(1)::before{content:'Gửi lúc'}
+  .ad-tbl[data-tour-at="mq-asks"] td:nth-child(2)::before{content:'Học viên'}
+  .ad-tbl[data-tour-at="mq-asks"] td:nth-child(3)::before{content:'Câu hỏi'}
+  .ad-tbl[data-tour-at="mq-asks"] td:nth-child(4)::before{content:'Trả lời'}
+  .ad-tbl[data-tour-at="mq-wait"] td:nth-child(3)::before{content:'Câu hỏi'}
+  .ad-tbl[data-tour-at="mq-wait"] td:nth-child(4)::before{content:'Phòng chọn'}
+  .ad-tbl[data-tour-at="mq-wait"] td:nth-child(5)::before{content:'Đã chờ'}
+  .ad-tbl[data-tour-at="mq-turns"] td:nth-child(3)::before{content:'Phòng'}
+  .ad-tbl[data-tour-at="mq-turns"] td:nth-child(4)::before{content:'Kết quả'}
+  .ad-tbl[data-tour-at="mq-turns"] td:nth-child(5)::before{content:'Cộng bù'}
+  .ad-tbl[data-tour-at^="mq-"] textarea,.ad-tbl[data-tour-at^="mq-"] .ad-in{width:100%;max-width:100%}
+}
