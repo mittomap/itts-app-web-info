@@ -4,7 +4,8 @@
   "githubPagesUrl": "https://mittomap.github.io/itts-app-web-info/",
   "siteName": "App ITTs · The Tutors",
   "appUrl": "https://mittomap.github.io/ITTs-Appweb/",
-  "zalo": "https://zalo.me/{hotline}",
+  "zalo": "https://zalo.me/{zalo}",
+  "zaloPhone": "0359253864",
   "buddy": "cam",
   "rememberBuddy": true,
   "adminLink": true
@@ -1219,7 +1220,7 @@
     "on": true,
     "t": "zalo",
     "h": "Nhắn tin qua Zalo",
-    "s": "Zalo {hotline}",
+    "s": "Zalo {zalo}",
     "href": ""
    },
    {

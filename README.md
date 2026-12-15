@@ -93,7 +93,7 @@ Web tĩnh nên admin không có máy chủ: không cần đăng nhập, ai có l
 | Bố cục khối | `scripts/render.js` (dùng chung cho build và khung xem trước của admin) |
 | Màu, khoảng cách | `assets/css/site.css` (giữ đúng bộ màu app) |
 
-Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về toàn bộ trang, chạy được cả trong Node (`scripts/build.js` ghi file) lẫn trình duyệt (khung xem trước admin). `env.edit` gắn `data-ck` vào chữ để bấm là nhảy tới ô sửa. Chữ trong nội dung dùng được `**đậm**`, `*nghiêng*`, `[chữ](link)` và các biến tự điền số thật của app: `{brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {exOr} {hotline} {titles} {branches} {courseNames} {privacy} {discount}`.
+Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về toàn bộ trang, chạy được cả trong Node (`scripts/build.js` ghi file) lẫn trình duyệt (khung xem trước admin). `env.edit` gắn `data-ck` vào chữ để bấm là nhảy tới ô sửa. Chữ trong nội dung dùng được `**đậm**`, `*nghiêng*`, `[chữ](link)` và các biến tự điền số thật của app: `{brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {exOr} {hotline} {zalo} {titles} {branches} {courseNames} {privacy} {discount}`.
 
 Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
 
@@ -181,6 +181,8 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - *Trang kỳ thi*: dải giá ngắn dưới các khóa (`.price-strip`, nút xuống Học phí), người đọc lướt thấy giá ở khoảng màn thứ 5 trên điện thoại thay vì màn 23.
 - *Trọn bộ + Mentor trong Early bird*: giá gói trừ đúng phần Trọn bộ được giảm (giống `A.earlyBundle` của app; hiện 1.990.000đ − 1.290.000đ = 700.000đ), áp ở thẻ Học phí, khối Mentor, popup.
 - Còn chờ anh: dán link Google Sheet (Apps Script) vào Cài đặt › Liên kết và form để lead được lưu.
+
+**Số liên hệ (15/12/2026):** Hotline 0907 345 178 lấy từ app (`CONTACT.hotline`). Zalo riêng 0359 253 864 đặt ở Quản trị web › Cài đặt › Liên kết (`settings.zaloPhone`, trống thì dùng hotline); link Zalo `settings.zalo` dùng `{zalo}`. Khối Liên hệ tách Hotline và Zalo thành 2 dòng; chân trang, nút liên hệ nổi, chính sách bảo mật hiện đúng số Zalo.
 
 **Ký hiệu gợi ý:** nút *Cả lộ trình* trong popup không ghi chữ "Nên chọn" mà có ngôi sao nhỏ ở góc (`.reco`, line icon `star` tô đặc); chú thích khi rê chuột và cho trình đọc màn hình là `leadPop.kindFullTag`. Nhãn thẻ Trọn bộ ở Học phí dùng cùng ngôi sao trước chữ.
 
