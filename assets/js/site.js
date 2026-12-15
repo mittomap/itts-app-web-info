@@ -445,7 +445,8 @@
         if (camp.indexOf(id) >= 0 || (lvHit && (camp.indexOf(ex) >= 0 || (pageEx === ex && !/vstep|aptis/.test(camp))))) hit = { cid: id, ex: b.dataset.ex }; });
       return hit; })();
     /* Giá Early bird khi đang chạy: Khóa lẻ dùng price, Trọn bộ dùng priceFull; gói có Mentor không giảm (đúng A.earlyPrice của app) */
-    var ebP = function (base, kind) { if (!EB || kind === 'fullm') return base; var v = kind === 'full' ? EB.priceFull : EB.price; return v != null && v < base ? v : base; };
+    /* Trọn bộ + Mentor trong Early bird: giảm đúng phần Trọn bộ được giảm (giống A.earlyBundle của app) */
+    var ebP = function (base, kind) { if (!EB) return base; var v = kind === 'fullm' ? ebFullm(base) : kind === 'full' ? EB.priceFull : EB.price; return v != null && v < base ? v : base; };
     var fin = function (c, kind) { c.eb = c.price < c.base; c.own = kind !== 'le' && lpOwn; c.needEx = lpEx === '?'; c.off = promoOff(c.price); c.price -= c.off; c.code = lpPromo ? lpPromo.code : ''; return c; };
     var cart = function () {
       if (lpKind === 'tv') return { name: TX.tv, sub: TX.tvSub, price: 0, tv: true };
@@ -651,6 +652,8 @@
     var fill = function (x) { return String(x || '').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h); };
     return { end: end, price: price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa', short: fill(E.short), barBtn: fill(E.barBtn) || 'Nhận ưu đãi', hold: fill(E.hold), upNote: fill(E.upNote), start: t0 };
   };
+  var ebFull0 = function () { return ebRaw.full || 0; };
+  var ebFullm = function (base) { if (!EB || EB.priceFull == null || !ebFull0()) return null; return Math.max(0, base - (ebFull0() - EB.priceFull)); };
   var ebLeft = function (end) { var t = Math.max(0, Math.floor((end - Date.now()) / 1000)), d = Math.floor(t / 86400), p = function (n) { return ('0' + n).slice(-2); }, hms = p(Math.floor(t % 86400 / 3600)) + ':' + p(Math.floor(t % 3600 / 60)) + ':' + p(t % 60); return d ? d + ' ngày ' + hms : hms; };
   var ebTimer = null;
   document.addEventListener('click', function (e) { var x = e.target.closest && e.target.closest('[data-eb-x]'); if (!x || !EB) return; try { sessionStorage.setItem('itts-eb-x', String(EB.end)); } catch (y) {} x.closest('[data-eb-bar]').hidden = true; document.body.classList.remove('eb-on'); });
@@ -668,9 +671,10 @@
     $$('a[href="#hoc-phi"]').forEach(function (a) { if (a.closest('.nav,.jump,nav')) return; if (a.dataset.pm == null) { if (!/\/tháng/.test(a.textContent)) return; a.dataset.pm = a.textContent; } a.textContent = on ? E.label + ': ' + (E.short || '') : a.dataset.pm; }); /* giá theo tháng không còn đúng khi đang 0đ */
     $$('[data-eb-alt]').forEach(function (el) { var best = !!el.closest('.best'); el.classList.toggle('b-f', !on && best); el.classList.toggle('b-r', !on && !best); el.classList.toggle('b-o', on); });
     $$('[data-eb-price]').forEach(function (el) {
-      var full = +el.getAttribute('data-eb-price'), v = on ? (el.getAttribute('data-eb-kind') === 'full' ? E.priceFull : E.price) : null;
-      if (!el.dataset.per) el.dataset.per = (el.querySelector('small') || {}).textContent || '/ khóa';
-      el.innerHTML = v != null && v < full ? '<s>' + vnd(full) + '</s> ' + vnd(v) + ' <small>' + el.dataset.per + '</small>' : vnd(full) + ' <small>' + el.dataset.per + '</small>';
+      var full = +el.getAttribute('data-eb-price'), kd = el.getAttribute('data-eb-kind'), v = on ? (kd === 'full' ? E.priceFull : kd === 'fullm' ? ebFullm(full) : E.price) : null;
+      if (el.dataset.per == null) el.dataset.per = (el.querySelector('small') || {}).textContent || '';
+      var per = el.dataset.per ? ' <small>' + el.dataset.per + '</small>' : '';
+      el.innerHTML = v != null && v < full ? '<s>' + vnd(full) + '</s> ' + vnd(v) + per : vnd(full) + per;
     });
     $$('.plan').forEach(function (pl) { var pr = $('[data-eb-price]', pl), ep = $('.eb-plan', pl); if (ep) ep.hidden = !(pr && $('s', pr)); });
     clearInterval(ebTimer);

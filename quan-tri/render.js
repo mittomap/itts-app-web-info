@@ -228,7 +228,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       const cards = [];
       if (pL) cards.push(card('leItems', '', null, 'Khóa lẻ', pL.price, pL.months + ' tháng', pH && pH !== pL ? `hoặc <b>${vnd(pH.price)}</b> / ${pH.months} tháng` : '', 'le', null, 'b-r', 'le', 'leBtn'));
       if (b0) cards.push(card('fullItems', ' best', [s.bestTag || 'Nên chọn', 'bestTag'], planTx(b0.name, ex), b0.price, b0.months + ' tháng', `Cả ${PATHN(ex)} khóa, khoảng ${vnd(Math.round(b0.price / b0.months / 100) * 100)}/tháng`, 'full', null, 'b-f', 'full', 'fullBtn'));
-      if (bm) cards.push(card('fullmItems', '', null, planTx(bm.name, ex), bm.price, bm.months + ' tháng', `Trọn bộ kèm ${bm.mentorMonths} tháng Mentor`, '', null, 'b-r', 'fullm', 'fullmBtn'));
+      if (bm) cards.push(card('fullmItems', '', null, planTx(bm.name, ex), bm.price, bm.months + ' tháng', `Trọn bộ kèm ${bm.mentorMonths} tháng Mentor`, 'fullm', null, 'b-r', 'fullm', 'fullmBtn'));
       return `<div class="grid g3 plans">${cards.join('')}</div>
 <div class="plan-tv rv"><span${K('sections.hoc-phi.tvAsk')}>${T(s.tvAsk || 'Chưa chắc nên chọn gói nào?')}</span><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('sections.hoc-phi.tvBtn')}>${T(s.tvBtn || 'Chưa chắc, cần tư vấn')}</span></a></div>
 <p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span data-eb-off${K('sections.hoc-phi.note')}>${T(s.note)}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>`; };
@@ -545,7 +545,7 @@ ${fabBlock()}
       const pic = `<div class="pic"><div class="stage mt-stage">${art(DEF, 'win')}${callout('tl', `<span class="ico b">${ic('chat', 18)}</span><span${K('mentorCard.chip1')}>${T(M.chip1 || 'Hỏi bài')}</span>`)}${callout('br', `<span class="ico g">${ic('pen', 18)}</span><span${K('mentorCard.chip2')}>${T(M.chip2 || 'Chữa bài ngắn')}</span>`)}</div></div>`;
       const txt = `<div class="txt rv"><span class="cb-badge"${K('mentorCard.tag')}>${ic('mentor', 14)}${T(M.tag)}</span><h3${K('mentorCard.h')}>${T(M.h)}</h3><p${K('mentorCard.p')}>${T(M.p)}</p>
   ${pts.length ? `<ul>${pts.map((t, i) => `<li>${ic('check')}<span${K('mentorCard.points.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
-  <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price">${vnd(bm.price)}</b></div>
+  <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price" data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</b></div>
   <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="fullm"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div></div>`;
       return sec('mentor-them', 'mentor-them', `<div class="feat rev mt-feat">${txt}${pic}</div>`); };
     const gameSec = () => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return '';

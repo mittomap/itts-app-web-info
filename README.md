@@ -179,6 +179,7 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - *Thanh Early bird trên điện thoại*: 2 hàng, luôn nằm trong màn (đã đo 338 và 390px), câu ngắn `earlyWeb.short`, nút `earlyWeb.barBtn` "Nhận ưu đãi".
 - *Giá nhất quán*: Lập lộ trình chỉ nói "rẻ hơn mua khóa lẻ" khi đúng và không có Early bird; ngày thi đã qua thì ẩn gói gợi ý; gói gợi ý có nhãn Early bird. Đầu trang "Học phí từ …/tháng" đổi thành câu Early bird trong giờ ưu đãi. Thẻ Học phí có chữ Early bird cạnh đồng hồ; thẻ Khóa lẻ hiện "6 hay 12 tháng đều cùng giá ưu đãi" (`sections.hoc-phi.leEbSub`). "Gia hạn đúng giá này" đổi thành "Gia hạn theo giá thường khi hết hạn". "Học trên điện thoại và máy tính" đổi thành "hoặc".
 - *Trang kỳ thi*: dải giá ngắn dưới các khóa (`.price-strip`, nút xuống Học phí), người đọc lướt thấy giá ở khoảng màn thứ 5 trên điện thoại thay vì màn 23.
+- *Trọn bộ + Mentor trong Early bird*: giá gói trừ đúng phần Trọn bộ được giảm (giống `A.earlyBundle` của app; hiện 1.990.000đ − 1.290.000đ = 700.000đ), áp ở thẻ Học phí, khối Mentor, popup.
 - Còn chờ anh: dán link Google Sheet (Apps Script) vào Cài đặt › Liên kết và form để lead được lưu.
 
 **Ký hiệu gợi ý:** nút *Cả lộ trình* trong popup không ghi chữ "Nên chọn" mà có ngôi sao nhỏ ở góc (`.reco`, line icon `star` tô đặc); chú thích khi rê chuột và cho trình đọc màn hình là `leadPop.kindFullTag`. Nhãn thẻ Trọn bộ ở Học phí dùng cùng ngôi sao trước chữ.
