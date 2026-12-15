@@ -405,6 +405,7 @@ ${analytics()}
     <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors"></a>
     <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
     <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
+    ${S.adminLink !== false && !env.edit ? `<a class="nav-gear" href="${PRE === site ? site : pre}quan-tri/" rel="nofollow" aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</a>` : ''}
     <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
   </div>
 </header>

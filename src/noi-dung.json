@@ -7,7 +7,8 @@
   "zalo": "https://zalo.me/{hotline}",
   "buddy": "cam",
   "rememberBuddy": true,
-  "bestPlanMonths": 12
+  "bestPlanMonths": 12,
+  "adminLink": true
  },
  "analytics": {
   "ga4": "",
