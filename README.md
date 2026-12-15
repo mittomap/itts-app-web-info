@@ -99,7 +99,7 @@ Web tĩnh nên admin không có máy chủ: không cần đăng nhập, ai có l
 - Bấm vào một ô → trang tô sáng và cuộn tới chỗ hiện ô đó. Ô đang sửa có nút **Xem trên web**: mở trang thật với `?hl=<chữ>`, web cuộn tới và tô sáng chữ đó.
 - Lưu vẫn vào cùng chỗ với Quản trị web (bản nháp `itts-web-admin-draft`, xuất bản ra `src/noi-dung.json`).
 
-**Đề xuất lưu và xác thực (chưa làm, chờ anh chốt):** dùng Apps Script đang nhận form (đã có `ADMIN_KEY`) thêm lệnh `publish`: Quản trị web gửi `noi-dung.json` kèm mật khẩu, script giữ GitHub token (quyền ghi nội dung repo, cất trong Script Properties, không lộ ra trình duyệt) và commit thẳng `src/noi-dung.json`; workflow tự dựng lại như bây giờ. Được: bấm Xuất bản là xong, không phải tải file lên GitHub; chỉ ai có mật khẩu mới xuất bản được. Cùng lệnh dùng được cho `content-data.js` của app.
+**Lưu và xác thực:** giữ cách xuất bản bằng file `noi-dung.json` như trên (15/12/2026 anh quyết định không làm nút Xuất bản qua Apps Script). Ai mở được trang cũng thấy nút sửa và sửa được trên máy mình, nhưng chỉ người có quyền ghi repo mới đưa thay đổi lên web.
 
 | Muốn sửa | Sửa ở |
 |---|---|
