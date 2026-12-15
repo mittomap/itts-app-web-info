@@ -123,7 +123,9 @@
     /* Chơi thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
        bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Chơi thử. */
     const gameBlock = () => {
-      const G = C.game || {}, L = (G.items || []).filter((x) => x.on !== false), s = SEC['lam-thu'] || {};
+      /* Trang kỳ thi có bộ câu riêng (exams.<ex>.game) thì dùng bộ đó, không lặp lại câu của trang chủ */
+      const XG = VARS.ex && (((C.exams || {})[VARS.ex] || {}).game || {}), own = !!(XG && (XG.items || []).some((x) => x.on !== false)), GP = own ? `exams.${VARS.ex}.game` : 'game';
+      const G = own ? Object.assign({}, C.game || {}, { items: XG.items, setNames: (XG.setNames || []).length ? XG.setNames : [] }) : (C.game || {}), L = (G.items || []).filter((x) => x.on !== false), s = SEC['lam-thu'] || {};
       if (!L.length) return '';
       const NUMS = [...new Set(L.map((x) => +x.set || 1))].sort((a, b) => a - b), SETS = NUMS.map((n) => L.filter((x) => (+x.set || 1) === n));
       const setName = (n) => (G.setNames || [])[n - 1] || 'Bộ ' + n;
@@ -131,7 +133,7 @@
       const xpR = (D.xp || {}).right || 10, xpC = (D.xp || {}).combo || 5, hearts = (D.xp || {}).hearts || 5;
       const AB = 'ABCD';
       const item = (x, i) => { /* i = thứ tự trong bộ */
-        const k = `game.items.${(G.items || []).indexOf(x)}`;
+        const k = `${GP}.items.${(G.items || []).indexOf(x)}`;
         if (x.t === 'flip') return `<div class="gm-q" data-t="flip" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Thẻ từ</span><p class="gm-ask"${K(k + '.ask')}>${T(x.ask || G.flipAsk)}</p><button type="button" class="gm-card" aria-label="Lật thẻ"><span class="gm-front"><b${K(k + '.word')}>${T(x.word)}</b><i${K(k + '.ex')}>${T(x.ex)}</i><small>Bấm để xem nghĩa</small></span><span class="gm-back"><b${K(k + '.mean')}>${T(x.mean)}</b><i>${T(x.word)}</i></span></button></div>`;
         if (x.t === 'match') { /* Nối cặp (như dạng match của app): bên phải xáo cố định để trang không đổi mỗi lần build */
           const P = (x.pairs || []).map((l) => String(l).split(/\s+=\s+/)).filter((r) => r.length === 2), n = P.length, ro = P.map((_, j) => (j * 3 + 1) % n);
@@ -139,9 +141,9 @@
           return `<div class="gm-q" data-t="match" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Nối cặp</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.matchAsk')}>${T(x.ask || G.matchAsk || 'Nối cặp đúng')}</p><div class="gm-match"><div>${P.map((r, j) => `<button type="button" class="tile" data-m="L${j}">${T(r[0])}</button>`).join('')}</div><div>${R.map((j) => `<button type="button" class="tile" data-m="R${j}">${T(P[j][1])}</button>`).join('')}</div></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
         if (x.t === 'order') { /* Sắp xếp câu (như dạng order của app) */
-          const W = String(x.sent || '').trim().split(/\s+/).filter(Boolean), n = W.length;
+          const SS = String(x.sent || '').trim(), W = (SS.includes('|') ? SS.split(/\s*\|\s*/) : SS.split(/\s+/)).filter(Boolean), n = W.length;
           let ord = W.map((_, j) => (j * 5 + 2) % n); if (new Set(ord).size !== n || ord.every((v, j) => v === j)) ord = W.map((_, j) => n - 1 - j);
-          return `<div class="gm-q" data-t="order" data-n="${n}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Sắp xếp câu</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.orderAsk')}>${T(x.ask || G.orderAsk || 'Ghép thành câu')}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-line" aria-label="Câu bạn ghép"><span class="gm-ph">Bấm các ô chữ bên dưới…</span></div><div class="gm-bank">${ord.map((j) => `<button type="button" class="tile" data-w="${j}">${esc(W[j])}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+          return `<div class="gm-q" data-t="order" data-n="${n}"${SS.includes('|') ? ' data-long' : ''} data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${SS.includes('|') ? 'Sắp xếp thứ tự' : 'Sắp xếp câu'}</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.orderAsk')}>${T(x.ask || G.orderAsk || 'Ghép thành câu')}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-line" aria-label="Câu bạn ghép"><span class="gm-ph">Bấm các ô chữ bên dưới…</span></div><div class="gm-bank">${ord.map((j) => `<button type="button" class="tile" data-w="${j}">${esc(W[j])}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
         if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đúng hay sai</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
         return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn đáp án</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
@@ -528,7 +530,8 @@ ${fabBlock()}
   <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price">${vnd(bm.price)}</b></div>
   <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="fullm"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div></div>`;
       return sec('mentor-them', 'mentor-them', `<div class="feat rev mt-feat">${txt}${pic}</div>`); };
-    const gameSec = () => on('lam-thu') && ((C.game || {}).items || []).some((x) => x.on !== false) ? sec('lam-thu', 'lam-thu', gameBlock(), { center: true }) : '';
+    const gameSec = () => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return '';
+      return sec('lam-thu', 'lam-thu', html, Object.assign({ center: true }, X.gameH2 ? { h2: X.gameH2, hkey: `exams.${VARS.ex}.gameH2` } : {}, X.gameP ? { p: X.gameP, pkey: `exams.${VARS.ex}.gameP` } : {})); };
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
     const revSec = () => {

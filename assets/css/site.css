@@ -814,3 +814,7 @@ body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:no
   body.eb-on .fab{bottom:calc(120px + env(safe-area-inset-bottom))}
 }
 @media (pointer:coarse){.eb-x{width:44px;height:44px}}
+.gm-q[data-long] .tile{width:100%;justify-content:flex-start;text-align:left;font-size:15px}
+.gm-q[data-long] .gm-line{flex-direction:column;align-items:stretch}
+@media (max-width:760px){.eb-bar{flex-wrap:nowrap}.eb-tx{flex-basis:auto;flex:none}.eb-tx [data-eb-f=text]{display:none}.eb-bar .up-cd{margin-right:auto;font-size:12.5px}.eb-bar .btn{height:36px;padding:0 12px}body.eb-on .fab{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (max-width:380px){.eb-ic{display:none}}
