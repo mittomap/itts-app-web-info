@@ -29,6 +29,9 @@
     const zalo = String(S.zalo || 'https://zalo.me/{zalo}').replace('{zalo}', zaloNum).replace('{hotline}', hotline);
     const site = (S.domain ? 'https://' + S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : S.githubPagesUrl).replace(/\/?$/, '/');
     const appLink = (hash = '#/') => S.appUrl + hash;
+    /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở admin › Cài đặt › Ra mắt app */
+    const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
+    const launchNote = (cls = '') => PRE_LAUNCH ? `<p class="lp-hold lp-launch${cls ? ' ' + cls : ''}">${ic('calendar', 14)}<span${K('launch.note')}>${T(LN.note)}</span></p>` : '';
 
     /* ---------- Line icon: bộ icon của app (nét 2, màu theo chữ) + vài icon riêng cùng kiểu ---------- */
     const extra = render.EXTRA_ICONS;
@@ -46,14 +49,17 @@
     const ST = { VSTEP: stat('VSTEP'), APTIS: stat('APTIS') };
     const ALL = { courses: D.courses.length, sessions: ST.VSTEP.sessions + ST.APTIS.sessions, practice: cnt(CN.practice, ((D.practice || {}).VSTEP || 0) + ((D.practice || {}).APTIS || 0)), mocks: cnt(CN.mocks, ((D.mocks || {}).VSTEP || 0) + ((D.mocks || {}).APTIS || 0)) };
     const numB = (v) => { const m = String(v).match(/^(\d+)(\D*)$/); return m ? `<b data-count="${m[1]}"${m[2] ? ` data-suffix="${esc(m[2])}"` : ''}>${esc(v)}</b>` : `<b>${esc(v)}</b>`; };
-    const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.courses.length / 5) * 5; const minsTx = D.minsText || mins;
+    const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.courses.length / 5) * 5; const mR = (L) => { const a = L.map((c) => c.mins || 45), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(lo) : lo + '–' + hi; }; const minsTx = D.minsText || mR(D.courses);
     const perMonth = vnd(Math.min.apply(null, D.plans.map((p) => Math.round(p.price / p.months / 100) * 100)));
 
     /* ---------- Chữ: điền số liệu + định dạng nhẹ ---------- */
     let VARS = {};
     const setVars = (ex) => {
       const s = ex ? ST[ex] : ALL;
-      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
+      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
+      { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
+      /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00" (+ phòng có giờ riêng, vd. "Phòng đặc biệt mở thêm 12:00–15:00, 20:00–22:00"), {mentorTurn} = số phút mỗi lượt */
+      { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
       /* Giá tự động cho chữ (hỏi đáp, lời dẫn): luôn theo giá đang đặt trong app */
       { const P = (D.plans || []).slice().sort((a, b) => a.months - b.months), Bd = D.bundles || [], M = D.mentor || {}, md = (D.modules || []).map((m) => +m.price).filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
         Object.assign(VARS, { le6: pr(P[0]), le12: pr(P[P.length - 1]), full: pr(Bd.find((b) => !b.mentorMonths) || Bd[0]), fullm: pr(Bd.find((b) => b.mentorMonths)), mentorSession: M.price ? vnd(M.price) : '', mentorMonth: pr((M.monthly || [])[0]), module: md.length ? vnd(Math.min.apply(null, md)) : '' }); }
@@ -107,7 +113,7 @@
 
     const statsBar = (s, ex) => `<div class="stats card rv" role="list">
   <div class="stat" role="listitem">${numB(s.courses)}<span>khóa ${ex || 'VSTEP và APTIS'}</span></div>
-  <div class="stat" role="listitem">${numB(s.sessions)}<span>buổi học, mỗi buổi khoảng ${minsTx} phút</span></div>
+  <div class="stat" role="listitem">${numB(s.sessions)}<span>buổi học, mỗi buổi khoảng ${ex ? mR(byExam(ex)) : minsTx} phút</span></div>
   <div class="stat" role="listitem">${numB(s.practice)}<span>đề luyện theo kỹ năng</span></div>
   <div class="stat" role="listitem">${numB(s.mocks)}<span>đề thi thử đủ kỹ năng</span></div>
 </div>`;
@@ -156,6 +162,22 @@
           let ord = W.map((_, j) => (j * 5 + 2) % n); if (new Set(ord).size !== n || ord.every((v, j) => v === j)) ord = W.map((_, j) => n - 1 - j);
           return `<div class="gm-q" data-t="order" data-n="${n}"${SS.includes('|') ? ' data-long' : ''} data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${SS.includes('|') ? 'Sắp xếp thứ tự' : 'Sắp xếp câu'}</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.orderAsk')}>${T(x.ask || G.orderAsk || 'Ghép thành câu')}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-line" aria-label="Câu bạn ghép"><span class="gm-ph">Bấm các ô chữ bên dưới…</span></div><div class="gm-bank">${ord.map((j) => `<button type="button" class="tile" data-w="${j}">${esc(W[j])}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
+        if (x.t === 'fill') { /* Điền từ: gõ từ còn thiếu vào chỗ ___; chấp nhận nhiều đáp án, không phân biệt hoa thường */
+          const ans = (x.ans || []).map((a) => String(a).trim()).filter(Boolean), parts = String(x.q || '').split(/_{2,}/);
+          const qh = parts.length > 1 ? parts.map(T).join('<span class="gm-blank" aria-hidden="true">?</span>') : T(x.q);
+          return `<div class="gm-q" data-t="fill" data-ans="${esc(JSON.stringify(ans))}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Điền từ</span><p class="gm-ask"${K(k + '.q')}>${qh}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-fill"><input class="gm-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Từ cần điền" placeholder="Gõ từ còn thiếu"><button type="button" class="btn b-f" data-check>Kiểm tra</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+        }
+        if (x.t === 'read') { /* Đọc hiểu: đoạn ngắn, chọn đáp án; trả lời xong thì tô câu chứa thông tin */
+          const S = (x.para || []).map((p) => String(p).trim()).filter(Boolean), hl = (+x.hl || 0) - 1;
+          return `<div class="gm-q" data-t="read" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đọc hiểu</span><div class="gm-para">${S.map((p, j) => `<span${j === hl ? ' data-s="hl"' : ''}${K(k + '.para.' + j)}>${T(p)}</span>`).join(' ')}</div><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+        }
+        if (x.t === 'gap') { /* Chọn từ cho chỗ trống: {đúng*|sai|sai} trong đoạn; chọn đủ các chỗ là tự chấm */
+          const html = esc(String(x.text || '')).replace(/\{([^}]+)\}/g, (_, g) => {
+            const ch = g.split('|').map((s) => s.trim()).filter(Boolean);
+            return `<span class="gm-gap">${ch.map((c) => `<button type="button" class="gch"${c.endsWith('*') ? ' data-ok' : ''}>${c.replace(/\*$/, '')}</button>`).join('')}</span>`;
+          });
+          return `<div class="gm-q" data-t="gap" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn từ cho chỗ trống</span><p class="gm-ask"${x.ask ? K(k + '.ask') : ''}>${T(x.ask || 'Chọn từ đúng cho mỗi chỗ trống')}</p><p class="gm-gaps">${html}</p><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+        }
         if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đúng hay sai</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
         return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn đáp án</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
       };
@@ -168,7 +190,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
     <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>
     <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next><span>Tiếp tục</span> ${ic('next', 16)}</button></div>
-    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a><a class="btn b-o" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a></div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Chơi bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Chơi bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
+    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('chat', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Chơi bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Chơi bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
     <div class="gm-out" hidden>${art(DEF, 'think')}<h3${K('game.outTitle')}>${fill(G.outTitle)}</h3><p class="muted"${K('game.outText')}>${fill(G.outText)}</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span>${T(G.btnLead)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span>Nhắn Zalo</span></a></div></div>
   </div>
 </div>`;
@@ -206,7 +228,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       return `<div class="buddy card rv" data-buddy>
   <div class="big">${art(DEF, 'hi')}</div>
   <div>
-    <div class="sh-seg" role="radiogroup" aria-label="Chọn bé đồng hành">${D.buddies.map((x) => `<button type="button" role="radio" aria-checked="${x.id === DEF}" data-bd="${x.id}">${art(x.id, 'hi')}<span>${esc(x.name)}<small>${esc(x.style)}</small></span></button>`).join('')}</div>
+    <div class="sh-seg" role="radiogroup" aria-label="Chọn bạn đồng hành">${D.buddies.map((x) => `<button type="button" role="radio" aria-checked="${x.id === DEF}" data-bd="${x.id}">${art(x.id, 'hi')}<span>${esc(x.name)}<small>${esc(x.style)}</small></span></button>`).join('')}</div>
     <h3 data-f="name">${esc(b.name)} <span class="tag ac" data-f="style">${esc(b.style)}</span></h3>
     <p class="muted" data-f="desc">${esc(b.desc)}</p>
     <div class="lines">
@@ -243,7 +265,8 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       return `<div class="grid g3 plans">${cards.join('')}</div>
 <div class="plan-tv rv"><span${K('sections.hoc-phi.tvAsk')}>${T(s.tvAsk || 'Chưa chắc nên chọn gói nào?')}</span><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('sections.hoc-phi.tvBtn')}>${T(s.tvBtn || 'Chưa chắc, cần tư vấn')}</span></a></div>
 ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) => `<li>${ic('check')}<span${K('sections.hoc-phi.trust.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
-<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span data-eb-off${K('sections.hoc-phi.note')}>${T(s.note)}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>`; };
+${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('calendar')}<span${K('launch.note')}>${T(LN.note)}</span></p>` : ''}
+<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span data-eb-off${K('sections.hoc-phi.note')}>${T(s.note)}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>${s.fine !== '' ? `<p class="muted plan-fine rv"${K('sections.hoc-phi.fine')}>${T(s.fine || 'Học phí không hoàn lại.')}</p>` : ''}`; };
 
     /* Trang kỳ thi: dải giá ngắn ngay dưới các khóa, để người đọc lướt thấy giá sớm (Học phí đầy đủ ở dưới). Giá theo Early bird tự đổi. */
     const priceStrip = () => { const s = SEC['hoc-phi'] || {}, P6 = (D.plans || []).slice().sort((a, b) => a.months - b.months), pL = P6[0], b0 = B0(); if (!on('hoc-phi') || !pL || s.stripOn === false) return '';
@@ -268,7 +291,7 @@ ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) =
   <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>
   <p class="er-msg" data-ld="err" hidden></p>
   <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadForm.btn')}>${T(L.btn)}</span></button>
-  <div class="ld-done" hidden>${art(DEF, 'win')}<h3>Đã gửi!</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p></div>
+  <div class="ld-done" hidden>${art(DEF, 'win')}<h3>Đã gửi!</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}</div>
   <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
 </form>`; };
 
@@ -294,7 +317,7 @@ ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) =
         fullm: bm ? { price: bm.price, months: bm.months, name: { VSTEP: planTx(bm.name, 'VSTEP'), APTIS: planTx(bm.name, 'APTIS') } } : null,
         n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') }, txt: { le: Q.cartLe || 'Khóa lẻ {khoa} · {thang} tháng', full: Q.cartFull || '{goi} · {n} khóa, {thang} tháng', tv: cs('title') || 'Được tư vấn trước', tvSub: cs('sub') || '', btnTv: cs('ok') || 'Gửi yêu cầu tư vấn', btnBuy: Q.btn || 'Gửi đăng ký',
         ebWhy: Q.ebReason || '{label} · còn {left}', codeWhy: Q.codeReason || 'Mã {code} · giảm {tien}', codeEmpty: Q.codeEmpty || 'Nhập mã giới thiệu', codeBad: Q.codeBad || 'Mã không đúng hoặc không tồn tại', codeOff: Q.codeOffMsg || 'Mã này đang tạm tắt', codeExp: Q.codeExp || 'Mã đã hết hạn', codeNo: Q.codeNo || 'mã không giảm thêm' },
-        promos: D.promos || [], ownTx: Q.ownCart || 'Trừ số đã trả cho khóa đang có, tư vấn viên báo đúng số khi gọi', ownPrice: Q.ownPrice || 'Trả phần chênh lệch', sent: Q.sentAgain || 'Bạn đã gửi đúng đăng ký này rồi, trung tâm sẽ gọi lại sớm. Muốn đổi gói thì chọn lại rồi gửi.', pickEx: Q.pickExErr || 'Bạn chọn kỳ thi ở câu 1, hoặc chọn Chưa chắc để được tư vấn.', pickExCart: Q.pickExCart || 'Chọn kỳ thi ở câu 1' };
+        promos: D.promos || [], ownTx: Q.ownCart || 'Trừ số đã trả cho khóa còn hạn (khóa đã hết hạn tính đủ giá), tư vấn viên báo đúng số khi gọi', ownPrice: Q.ownPrice || 'Trả phần chênh lệch', sent: Q.sentAgain || 'Bạn đã gửi đúng đăng ký này rồi, trung tâm sẽ gọi lại sớm. Muốn đổi gói thì chọn lại rồi gửi.', pickEx: Q.pickExErr || 'Bạn chọn kỳ thi ở câu 1, hoặc chọn Chưa chắc để được tư vấn.', pickExCart: Q.pickExCart || 'Chọn kỳ thi ở câu 1' };
       const seg = (attr, items, label, cls = '') => `<div class="sh-seg lp-seg${cls}" role="radiogroup" aria-label="${P(label)}">${items.map(([v, t, sm, on, extra]) => `<button type="button" role="radio" ${attr}="${esc(v)}" aria-checked="${on ? 'true' : 'false'}"${extra || ''}><span>${t}${sm ? `<small>${sm}</small>` : ''}</span>${/has-reco/.test(extra || '') ? `<i class="reco" aria-hidden="true">${ic('star', 12)}</i><span class="vh">, ${esc(Q.kindFullTag || 'Gợi ý cho bạn')}</span>` : ''}</button>`).join('')}</div>`;
       const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng 1 buổi Mentor định hướng và 1 module tự chọn.') : '';
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
@@ -316,8 +339,8 @@ ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) =
         ${bm ? `<div class="lp-q"><span class="lp-l"><i class="lp-n">3</i><span${K('leadPop.q3')}>${T(Q.q3 || 'Thêm Mentor kèm riêng?')}</span></span>${seg('data-lp-mt', [['0', T(Q.mNo || 'Không cần'), vnd(b0 ? b0.price : 0), true], ['1', T(Q.mYes || 'Thêm Mentor {m} tháng').replace(/\{m\}/g, bm.mentorMonths), vnd(bm.price), false]], 'Thêm Mentor')}</div>` : ''}
         <div class="lp-inc"><span class="lp-inc-l"${K('leadPop.incLabel')}>${T(Q.incLabel || 'Gồm các khóa')}</span>${EXS.map((e) => `<span class="lp-chips" data-ex="${e}"${e === ex0 ? '' : ' hidden'}>${((D.paths || {})[e] || []).map((id) => CRS.find((c) => c.id === id)).filter(Boolean).map((c) => `<i class="lp-chip">${esc(c.name.replace(c.exam + ' ', ''))}</i>`).join('')}</span>`).join('')}<span class="lp-pickex" data-lp-pickex hidden>${T(Q.pickEx || 'Chọn kỳ thi ở câu 1 để thấy các khóa')}</span><small${K('leadPop.incTerm')}>${T(String(Q.incTerm || '{thang} tháng, một hạn chung').replace(/\{thang\}/g, b0 ? b0.months : 12))}</small></div>
         ${gift ? `<p class="lp-gift">${ic('award', 16)}<span${K('leadPop.fullGift')}>${T(gift)}</span></p>` : ''}
-        <label class="lp-own"><input type="checkbox" name="owned" data-lp-own> <span${K('leadPop.ownLabel')}>${T(Q.ownLabel || 'Tôi đã có khóa lẻ của kỳ thi này')}</span></label>
-        <p class="sh-note" data-lp-fullnote><span data-eb-off${K('leadPop.fullNote')}>${T(Q.fullNote || 'Đã có khóa lẻ cùng kỳ thi thì chỉ trả phần chênh lệch.')}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>
+        <label class="lp-own"><input type="checkbox" name="owned" data-lp-own> <span${K('leadPop.ownLabel')}>${T(Q.ownLabel || 'Tôi đã có khóa lẻ còn hạn của kỳ thi này')}</span></label>
+        <p class="sh-note" data-lp-fullnote><span data-eb-off${K('leadPop.fullNote')}>${T(Q.fullNote || 'Đã có khóa lẻ còn hạn cùng kỳ thi thì chỉ trả phần chênh lệch.')}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>
       </div>
       <div class="lp-pane" data-lp-pane="tv">
         <p class="lp-intro">${esc(cs('intro') || 'Tư vấn viên gọi lại, hỏi trình độ và ngày thi rồi gợi ý gói vừa đủ cho bạn. Không mất phí.')}</p>
@@ -340,13 +363,14 @@ ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) =
     ${L.studentLabel !== '' ? `<label class="agree"><input type="checkbox" name="student"> <span>${T(L.studentLabel || 'Tôi đang là học viên The Tutors')}</span></label>` : ''}
     <label class="agree"><input type="checkbox" name="agree" required> <span>${T(L.agree)}</span></label>
     <p class="lp-hold" data-lp-hold hidden>${ic('clock', 14)}<span data-eb-f="hold"></span></p>
+    ${launchNote()}
     <div class="lp-foot">
       <p class="er-msg" data-ld="err" hidden></p>
       <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
       <button type="submit" class="btn b-f">${ic('check', 18)}<span data-lp-btn>${T(Q.btn)}</span></button>
+      <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="tel:${hotline}" data-track="call">${telLabel}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></p>
     </div>
-    <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="tel:${hotline}" data-track="call">${telLabel}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></p>
-    <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t">Đã gửi!</h3><p data-ld="done">${T(L.thanks)}</p></div>
+    <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t">Đã gửi!</h3><p data-ld="done">${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}</div>
     <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
   </form>
 </section></div>`; };
@@ -363,7 +387,7 @@ ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) =
       <li><span class="ico">${ic('mail')}</span><div><b>Email</b><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></div></li>
       ${s.trustTitle ? `<li class="trust"><span class="ico">${ic('award')}</span><div><b${K('sections.dang-ky.trustLabel')}>${T(s.trustLabel || '')}</b><strong${K('sections.dang-ky.trustTitle')}>${T(s.trustTitle)}</strong>${s.trustText ? `<p${K('sections.dang-ky.trustText')}>${T(s.trustText)}</p>` : ''}${s.trustLink && CT.website ? `<a class="lk" href="${esc(CT.website)}" target="_blank" rel="noopener"><span${K('sections.dang-ky.trustLink')}>${T(s.trustLink)}</span> ${ic('ext', 14)}</a>` : ''}</div></li>` : ''}
     </ul>
-    ${s.appLink ? `<p style="margin-top:14px;font-size:14.5px"><a href="${appLink(appHash)}" data-track="app" rel="noopener"><span${K('sections.dang-ky.appLink')}>${T(s.appLink)}</span> ${ic('ext', 14)}</a></p>` : ''}
+    ${s.appLink && !PRE_LAUNCH ? `<p style="margin-top:14px;font-size:14.5px"><a href="${appLink(appHash)}" data-track="app" rel="noopener"><span${K('sections.dang-ky.appLink')}>${T(s.appLink)}</span> ${ic('ext', 14)}</a></p>` : ''}
   </div>
   ${leadBlock(ex)}
 </div></div></section>`; };
@@ -433,8 +457,8 @@ ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) =
     const ebData = () => {
       const EW = C.earlyWeb || {}, mode = EW.mode || 'app', txt = {};
       ['label', 'title', 'text', 'btn'].forEach((k) => { if (String(EW[k] || '').trim()) txt[k] = EW[k]; });
-      txt.short = EW.short || 'Khóa lẻ {gia}, Trọn bộ {giatb}'; txt.barBtn = EW.barBtn || 'Nhận ưu đãi'; txt.hold = EW.hold || 'Gửi trong giờ Early bird là được giữ giá này, kể cả khi trung tâm gọi lại sau giờ.'; txt.who = EW.who || 'Mua mới và nâng lên Trọn bộ, không áp gia hạn'; txt.upNote = EW.upNote || 'Đã có khóa lẻ (còn hạn hay hết hạn) mà nâng lên Trọn bộ trong giờ Early bird cũng trả giá như người mới. Học phí không hoàn lại.';
-      const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: +EW.price || 0 }) : (env.earlyOverride || D.early || null);
+      txt.short = EW.short || 'Khóa lẻ {gia}, Trọn bộ {giatb}'; txt.barBtn = EW.barBtn || 'Nhận ưu đãi'; txt.hold = EW.hold || 'Gửi trong giờ Early bird là được giữ giá này, kể cả khi trung tâm gọi lại sau giờ.'; txt.launch = (C.launch || {}).on !== false ? ((C.launch || {}).barNote || '') : ''; txt.who = EW.who || 'Mua mới và nâng lên Trọn bộ, không áp gia hạn'; txt.upNote = EW.upNote || 'Đã có khóa lẻ? Lên Trọn bộ lúc này vẫn được giá Early bird như người mới.';
+      const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: +EW.price || 0, priceFull: EW.priceFull === '' || EW.priceFull == null ? '' : +EW.priceFull }) : (env.earlyOverride || D.early || null);
       const bf = (D.bundles || []).find((b) => !b.mentorMonths);
       return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? S.appUrl : '' };
     };
@@ -518,7 +542,7 @@ ${body}
         <img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
-      <div><h2>Khóa học</h2><ul>${['VSTEP', 'APTIS'].map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()])} ${esc(byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}<li><a href="${appLink()}" data-track="app" rel="noopener">Mở app học</a></li></ul></div>
+      <div><h2>Khóa học</h2><ul>${['VSTEP', 'APTIS'].map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()])} ${esc(byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${PRE_LAUNCH ? '' : `<li><a href="${appLink()}" data-track="app" rel="noopener">Mở app học</a></li>`}</ul></div>
       <div><h2>Liên hệ</h2><ul><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></li>`).join('')}<li><a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></li></ul></div>
     </div>
     <div class="legal">
@@ -540,7 +564,7 @@ ${fabBlock()}
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
       on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
             on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
-      on('chi-tiet') ? `<section class="sec sec-tight"><div class="wrap">${FEATS(ex)}</div></section>` : '',
+      on('chi-tiet') ? `<section class="sec sec-tight"><div class="wrap">${FEATS(ex)}${ctaRow('chiTiet', 'Thấy hợp với cách học này?', 'Đăng ký học', 'full', ex)}</div></section>` : '',
       on('tien-ich') ? sec('tien-ich', 'tien-ich', `<div class="grid g3 minis">${MINIS()}</div>`) : '',
       on('be-dong-hanh') ? sec('be-dong-hanh', 'be-dong-hanh', buddyBlock()) : ''
     ].join('\n');
@@ -549,7 +573,7 @@ ${fabBlock()}
       const row = (x) => `<div class="mt-row"><span class="sh-tx"><b>${esc(x.name)}</b>${x.sub && !x.unit ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sh-price">${vnd(x.price)}${x.unit ? `<small>/${esc(x.unit)}</small>` : ''}</span></div>`;
       const grp = (k, L) => L && L.length ? `<div class="mt-grp"><span class="lp-l"${K('mentorCard.' + k)}>${T(M[k])}</span>${L.map(row).join('')}</div>` : '';
       const mentor = M.on !== false && ((DM.session || []).length || (DM.monthly || []).length) ? `<div class="mt-card card rv"><span class="cb-badge"${K('mentorCard.tag')}>${ic('mentor', 14)}${T(M.tag)}</span><h3${K('mentorCard.h')}>${T(M.h)}</h3><p class="muted"${K('mentorCard.p')}>${T(M.p)}</p>${grp('session', DM.session)}${grp('monthly', DM.monthly)}<a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="mentor">${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div>` : '';
-      return `<div class="guide solo"><ol class="gd-steps">${(C.guideSteps || []).map((x, i) => `<li class="card rv" style="--d:${i * 60}ms"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><span class="gd-n">Bước ${i + 1}</span><h3${K(`guideSteps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`guideSteps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}</ol></div>`; };
+      return `<div class="guide solo"><ol class="gd-steps">${(C.guideSteps || []).map((x, i) => `<li class="card rv${x.img ? ' has-shot' : ''}" style="--d:${i * 60}ms">${x.img ? `<div class="gd-shot" aria-hidden="true"><div class="phone">${img(x.img, '')}</div></div>` : `<span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span>`}<div><span class="gd-n">Bước ${i + 1}</span><h3${K(`guideSteps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`guideSteps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}</ol></div>`; };
     const guideSec = () => on('dan-buoc') ? sec('dan-buoc', 'dan-buoc', guideBlock()) : '';
     /* Mentor là gói thêm, không bắt buộc: đặt sau Học phí để người xem biết giá app trước (theo audit 15/12) */
     /* Khối Mentor (sau Học phí): giới thiệu theo style các khối tính năng của web (chữ + hình bé), điểm nhấn là gói Trọn bộ + Mentor.
@@ -579,6 +603,8 @@ ${fabBlock()}
       const all = (C.faq || []).map((f, i) => [f, i, 'faq']).filter(([f]) => !(ex && f.homeOnly));
       return own.concat(all);
     };
+    /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở admin › Đăng ký tư vấn */
+    const ctaRow = (id, ask, btn, pop = '', ex = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a></div>`; };
     const faqSec = (ex) => { if (!on('hoi-dap')) return ['', []]; const L = faqFor(ex); return [sec('hoi-dap', 'hoi-dap', `<div class="faq">${L.map(([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`, { center: true }), L]; };
 
     /* ---------- Trang chủ ---------- */
@@ -601,7 +627,7 @@ ${fabBlock()}
     <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T(H.btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T(H.btnTry)}</span></a>` : ''}</div>
     <ul class="chk">${(H.checks || []).map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
   </div>
-  <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bé đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
+  <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bạn đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}</div>
 ${gameSec()}
@@ -647,7 +673,7 @@ ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true, h2: X.
 ${mentorSec()}
 ${modSec()}
 ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
-${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock()) : ''}
+${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock() + ctaRow('quyDoi', 'Biết bậc mình cần rồi?', 'Chọn khóa vừa sức', 'le', ex)) : ''}
 ${faqHtml}
 ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
       return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), title: X.seoTitle, desc: X.seoDesc,
@@ -667,9 +693,9 @@ ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
 <h2>1. Website này thu thập gì</h2>
 <p>Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.</p>
 <ul>
-<li>Form Đăng ký tư vấn gồm họ tên, số điện thoại, kỳ thi, bậc cần đạt, thời gian dự kiến thi và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang bạn đang xem, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
+<li>Form Đăng ký tư vấn (ở cuối trang và trong cửa sổ đăng ký) gồm họ tên, số điện thoại, kỳ thi, khóa hoặc gói bạn chọn (thời hạn, giá, ưu đãi đang áp dụng), mã giới thiệu nếu bạn nhập, việc bạn đã có khóa lẻ hay đang là học viên The Tutors (nếu bạn đánh dấu), bậc cần đạt, thời gian dự kiến thi và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang và nút bạn bấm, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
 <li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
-${S.rememberBuddy === false ? '' : '<li>Lựa chọn bé đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bé. Thông tin này không gửi đi đâu.</li>'}
+${S.rememberBuddy === false ? '' : '<li>Lựa chọn bạn đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bạn đồng hành đó. Thông tin này không gửi đi đâu.</li>'}
 ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}
 <li>Phông chữ Lexend được tải từ Google Fonts; như mọi trang web, máy chủ lưu trữ và Google có thể ghi nhận địa chỉ IP kỹ thuật khi trình duyệt tải trang.</li>
 </ul>
@@ -704,6 +730,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
   }
 
   render.EXTRA_ICONS = {
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
     star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
     tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',

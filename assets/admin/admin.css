@@ -193,3 +193,18 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 @supports not selector(::-webkit-scrollbar){.ad-side{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
 .ad-side::-webkit-scrollbar{width:4px}.ad-side::-webkit-scrollbar-track{background:transparent}
 .ad-side::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}.ad-side::-webkit-scrollbar-thumb:hover{background:var(--red)}
+/* Hàng chờ Mentor */
+.ad-h2{font-size:18px;margin:22px 0 10px}
+.mq-adrooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.mq-adroom h3{font-size:16px;margin:0 0 8px}
+.mq-adroom p{margin:0 0 10px;line-height:1.5}
+.mq-adroom .ad-ra{flex-wrap:wrap}
+/* Ngữ cảnh câu hỏi gửi từ bài học (nút Hỏi Mentor câu này): chỗ học, đề câu, đáp án học viên chọn */
+.mq-ctx{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px 10px;border-left:3px solid var(--red, #E11D2A);background:#F6F7F9;border-radius:0 8px 8px 0;font-size:13px;line-height:1.45}
+.mq-ctx>b{color:#454C5A}
+/* Chuỗi câu hỏi: đã sửa, bổ sung, trả lời trước, hỏi thêm */
+.mq-ed{display:block;margin-top:4px;color:#B26A00;font-weight:600}
+.mq-add,.mq-more,.ad-tbl .mq-ans{margin-top:6px;padding:6px 10px;border-radius:8px;background:#F6F7F9;font-size:13px}
+.mq-more{background:#FFF4E0}
+.ad-tbl .mq-ans{background:#E3F7EA}
+.mq-add small,.mq-more small{color:#454C5A;font-weight:600}

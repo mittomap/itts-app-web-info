@@ -12,6 +12,9 @@
    Muốn báo qua email mỗi khi có người đăng ký: điền NOTIFY_EMAIL bên dưới.
    Trang "Đăng ký nhận được" trong Quản trị web đọc và đổi cột Xử lý qua mã này, chỉ khi đúng ADMIN_KEY
    (mật khẩu anh tự đặt bên dưới, nhập một lần ở trang đó; để trống = tắt trang quản lý).
+   Hỏi Mentor qua Zoom (chạy thử): cùng dự án Apps Script này có thêm file mentor.gs (lấy ở repo app: scripts/apps-script/mentor.gs).
+   Cả dự án chỉ được có MỘT doGet và MỘT doPost (ở file này). Yêu cầu có action bắt đầu bằng "mentor_" được chuyển sang
+   mentorRoute(e) trong mentor.gs, các yêu cầu khác (đăng ký, trang quản lý đăng ký) chạy như cũ.
    ========================================================= */
 var SHEET_NAME = 'Dang ky';
 var NOTIFY_EMAIL = '';
@@ -21,6 +24,7 @@ var FIELDS = ['time', 'name', 'phone', 'kind', 'plan', 'months', 'price', 'disco
 var HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Loại', 'Gói chọn', 'Thời hạn', 'Giá', 'Lý do giảm', 'Mã giới thiệu', 'Mã nhập sai', 'Đã có khóa lẻ', 'Học viên The Tutors', 'Kỳ thi', 'Khóa', 'Bậc cần đạt', 'Dự kiến thi', 'Ghi chú', 'Trang', 'Nút bấm', 'Nguồn', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'Trang vào đầu tiên', 'Trang giới thiệu'];
 
 function doPost(e) {
+  if (isMentor(e)) return mentorRoute(e); // Hỏi Mentor: xử lý ở file mentor.gs
   var lock = LockService.getScriptLock();
   lock.tryLock(10000);
   try {
@@ -96,6 +100,15 @@ function out(o) {
 }
 
 /* Mở đường dẫn /exec trên trình duyệt để kiểm tra: thấy {"ok":true,"sheet":"..."} là đã chạy */
-function doGet() {
+function doGet(e) {
+  if (isMentor(e)) return mentorRoute(e);
   return out({ ok: true, sheet: SpreadsheetApp.getActiveSpreadsheet().getName() });
+}
+
+/* Yêu cầu của Hỏi Mentor (app gửi action mentor_...). Chưa thêm file mentor.gs thì trả lỗi rõ ràng, không làm hỏng phần đăng ký */
+function isMentor(e) {
+  var a = String(((e && e.parameter) || {}).action || '');
+  if (a.indexOf('mentor_') !== 0) return false;
+  if (typeof mentorRoute !== 'function') throw new Error('Chưa thêm file mentor.gs vào dự án Apps Script');
+  return true;
 }
