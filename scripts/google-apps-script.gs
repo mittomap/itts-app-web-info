@@ -99,10 +99,10 @@ function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/* Mở đường dẫn /exec trên trình duyệt để kiểm tra: thấy {"ok":true,"sheet":"..."} là đã chạy */
+/* Mở đường dẫn /exec trên trình duyệt để kiểm tra: thấy {"ok":true,"sheet":"...","v":"2026-12-15","admin":true} là đúng bản mới và đã đặt ADMIN_KEY */
 function doGet(e) {
   if (isMentor(e)) return mentorRoute(e);
-  return out({ ok: true, sheet: SpreadsheetApp.getActiveSpreadsheet().getName() });
+  return out({ ok: true, sheet: SpreadsheetApp.getActiveSpreadsheet().getName(), v: '2026-12-15', admin: ADMIN_KEY.length >= 8 }); // v = bản mã; admin = đã đặt ADMIN_KEY hợp lệ
 }
 
 /* Yêu cầu của Hỏi Mentor (app gửi action mentor_...). Chưa thêm file mentor.gs thì trả lỗi rõ ràng, không làm hỏng phần đăng ký */
