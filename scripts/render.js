@@ -250,7 +250,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 <div class="plan-tv rv"><span${K('sections.hoc-phi.tvAsk')}>${T(s.tvAsk || 'Chưa chắc nên chọn gói nào?')}</span><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('sections.hoc-phi.tvBtn')}>${T(s.tvBtn || 'Chưa chắc, cần tư vấn')}</span></a></div>
 ${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) => `<li>${ic('check')}<span${K('sections.hoc-phi.trust.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
 ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('calendar')}<span${K('launch.note')}>${T(LN.note)}</span></p>` : ''}
-<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span data-eb-off${K('sections.hoc-phi.note')}>${T(s.note)}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>`; };
+<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span data-eb-off${K('sections.hoc-phi.note')}>${T(s.note)}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>${s.fine !== '' ? `<p class="muted plan-fine rv"${K('sections.hoc-phi.fine')}>${T(s.fine || 'Học phí không hoàn lại.')}</p>` : ''}`; };
 
     /* Trang kỳ thi: dải giá ngắn ngay dưới các khóa, để người đọc lướt thấy giá sớm (Học phí đầy đủ ở dưới). Giá theo Early bird tự đổi. */
     const priceStrip = () => { const s = SEC['hoc-phi'] || {}, P6 = (D.plans || []).slice().sort((a, b) => a.months - b.months), pL = P6[0], b0 = B0(); if (!on('hoc-phi') || !pL || s.stripOn === false) return '';
@@ -441,7 +441,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const ebData = () => {
       const EW = C.earlyWeb || {}, mode = EW.mode || 'app', txt = {};
       ['label', 'title', 'text', 'btn'].forEach((k) => { if (String(EW[k] || '').trim()) txt[k] = EW[k]; });
-      txt.short = EW.short || 'Khóa lẻ {gia}, Trọn bộ {giatb}'; txt.barBtn = EW.barBtn || 'Nhận ưu đãi'; txt.hold = EW.hold || 'Gửi trong giờ Early bird là được giữ giá này, kể cả khi trung tâm gọi lại sau giờ.'; txt.launch = (C.launch || {}).on !== false ? ((C.launch || {}).barNote || '') : ''; txt.who = EW.who || 'Mua mới và nâng lên Trọn bộ, không áp gia hạn'; txt.upNote = EW.upNote || 'Đã có khóa lẻ (còn hạn hay hết hạn) mà nâng lên Trọn bộ trong giờ Early bird cũng trả giá như người mới. Học phí không hoàn lại.';
+      txt.short = EW.short || 'Khóa lẻ {gia}, Trọn bộ {giatb}'; txt.barBtn = EW.barBtn || 'Nhận ưu đãi'; txt.hold = EW.hold || 'Gửi trong giờ Early bird là được giữ giá này, kể cả khi trung tâm gọi lại sau giờ.'; txt.launch = (C.launch || {}).on !== false ? ((C.launch || {}).barNote || '') : ''; txt.who = EW.who || 'Mua mới và nâng lên Trọn bộ, không áp gia hạn'; txt.upNote = EW.upNote || 'Đã có khóa lẻ? Lên Trọn bộ lúc này vẫn được giá Early bird như người mới.';
       const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: +EW.price || 0 }) : (env.earlyOverride || D.early || null);
       const bf = (D.bundles || []).find((b) => !b.mentorMonths);
       return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? S.appUrl : '' };

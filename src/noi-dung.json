@@ -641,7 +641,8 @@
     "Không cần cài đặt, mở link là học",
     "Do đội ngũ IELTS The Tutors soạn"
    ],
-   "note": "Đã có khóa lẻ cùng kỳ thi thì nâng lên Trọn bộ chỉ trả phần chênh lệch. Học phí không hoàn lại.",
+   "note": "Đã có khóa lẻ cùng kỳ thi? Lên Trọn bộ chỉ trả phần chênh lệch.",
+   "fine": "Học phí không hoàn lại.",
    "leItems": [
     "1 khóa bạn chọn, hạn riêng tính từ ngày mua",
     "Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi",
@@ -1207,7 +1208,7 @@
   "mNo": "Không cần",
   "mYes": "Thêm Mentor {m} tháng",
   "fullGift": "Tặng 1 buổi Mentor định hướng và 1 module tự chọn.",
-  "fullNote": "Đã có khóa lẻ cùng kỳ thi thì chỉ trả phần chênh lệch.",
+  "fullNote": "Đã có khóa lẻ cùng kỳ thi? Chỉ trả phần chênh lệch.",
   "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
   "cartFull": "{goi} · {n} khóa, {thang} tháng",
   "tvNotePh": "Ví dụ: thi tháng 3, cần B1, chưa biết trình độ",

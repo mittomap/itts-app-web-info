@@ -932,3 +932,6 @@ html,body{overflow-x:clip}
 /* Thanh chạy dưới thẻ đang phát clip: có rãnh nhạt để đọc ra là tiến độ clip, không giống vệt lỗi */
 .demo-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--ac) 14%,transparent)}
 .demo-tabs .bar{z-index:1}
+.plan-fine{margin:6px auto 0;font-size:13px;text-align:center}
+#hoc-phi p.note{justify-content:center}
+@media (max-width:640px){#hoc-phi p.note{justify-content:flex-start}.plan-fine{text-align:left;padding-left:30px}}
