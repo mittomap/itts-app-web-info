@@ -655,3 +655,20 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .dlg-lead .field input,.dlg-lead .field select{min-height:0;padding-top:8px;padding-bottom:8px}
 @media (max-width:520px){.dlg-lead h2{font-size:18px}.dlg-lead .lp-sub{margin-bottom:10px}.dlg-lead .sh-opt{padding:8px}}
 .dlg-lead .sh-opt{row-gap:2px}
+/* Popup theo logic hộp mua gói của app: chọn loại (tư vấn, gói app, Mentor, module), danh sách, dòng tóm tắt giá */
+.dlg-lead .sh-list{display:flex;flex-direction:column;gap:8px}
+.dlg-lead .sh-opt{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.dlg-lead .sh-price{grid-column:auto;margin:0;font-size:14.5px}
+.lp-want{display:flex;flex-direction:column;gap:6px}
+.lp-tabs{display:flex;flex-wrap:wrap;width:100%;border-radius:14px}
+.lp-tabs button{flex:1 1 auto;justify-content:center;padding:7px 10px;border-radius:10px;font-size:13.5px}
+.lp-mm{margin-bottom:8px}.lp-mm button{padding:6px 14px;font-size:13px}
+.lp-hint{margin:0;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--mute);font-size:13.5px}
+.sh-note{margin:8px 0 0;font-size:12.5px;color:var(--mute)}
+.lp-cart{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--acT);border:1px dashed color-mix(in srgb,var(--ac) 40%,transparent)}
+.lp-cart>span{display:flex;flex-direction:column;min-width:0}.lp-cart>span b{font-size:13.5px;color:var(--ink)}.lp-cart small{font-size:12px;color:var(--grnI)}
+.lp-cart .sh-price{font-size:16px}
+.sh-best{margin-left:6px}
+input[type=checkbox]+.sh-tx{}
+.dlg-lead .sh-opt input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px;flex:none;margin:0}
+@media (max-width:520px){.lp-tabs button{flex:1 1 40%}}

@@ -750,13 +750,20 @@
   "sub": "Tư vấn khóa vừa sức miễn phí. Muốn học luôn thì chọn gói, trung tâm hướng dẫn kích hoạt.",
   "planLabel": "Bạn muốn",
   "planNone": "Được tư vấn trước",
-  "planNoneSub": "Chưa chọn gói, cần hỏi thêm",
-  "planPick": "Gói {plan}",
+  "planNoneSub": "Chưa chọn gói, tư vấn viên gọi lại giúp bạn chọn khóa và gói vừa sức.",
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
-  "mentorPick": "Gói Mentor hỗ trợ",
-  "mentorPickSub": "Theo buổi hoặc theo tháng, tư vấn viên báo chi tiết",
-  "moreLabel": "Xem thêm bên dưới"
+  "moreLabel": "Xem thêm bên dưới",
+  "tabApp": "Gói app",
+  "tabMentor": "Mentor",
+  "tabModule": "Module",
+  "mtSession": "Theo buổi",
+  "mtMonth": "Theo tháng",
+  "mtNote": "Muốn có cả App + Mentor? Xem Combo Toàn diện ở mục Gói app.",
+  "modSub": "Mua một lần, sở hữu vĩnh viễn",
+  "modNote": "Mua từ 2 module giảm {off} tổng. Module mở khi bạn còn ít nhất 1 khóa còn hạn.",
+  "comboTag": "",
+  "offLabel": "Đã giảm"
  },
  "guideSteps": [
   {

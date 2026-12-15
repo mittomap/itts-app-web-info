@@ -160,3 +160,5 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 **Nhãn nhỏ trên tiêu đề khối** (`.eyebrow`) dạng viên nền nhạt có chấm màu, cỡ 13,5px để dễ thấy. Thanh trên của Quản trị web có nút **Xem web** mở trang chủ ở thẻ mới.
 
 **Thanh cuộn** theo quy chuẩn app: mảnh 4px màu nhấn của bé, nền trong suốt (trang dày 8px); hộp thoại (popup đăng ký) ẩn thanh cuộn như app. Quản trị web dùng cùng kiểu.
+
+**Popup đăng ký theo logic hộp mua gói của app**: chọn một trong *Được tư vấn trước*, *Gói app* (Combo Toàn diện, 6 tháng, 12 tháng, lấy từ `APP_PLANS` của app), *Mentor* (Theo buổi / Theo tháng), *Module* (chọn nhiều, từ 2 giảm 10%). Dòng tóm tắt + giá hiện trên nút gửi; gói đã chọn và giá ghi vào ghi chú, tin Zalo. Nút ở thẻ học phí mở sẵn đúng gói, nút Mentor mở sẵn mục Mentor. Chữ sửa ở Quản trị web › Đăng ký tư vấn.

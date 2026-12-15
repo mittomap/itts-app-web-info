@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-15T02:21:47.379Z",
+ "syncedAt": "2026-12-15T03:15:41.995Z",
  "appVersion": "",
  "courses": [
   {
@@ -189,6 +189,18 @@
    "months": 12
   }
  ],
+ "combos": [
+  {
+   "id": "pkg05",
+   "name": "Combo Toàn diện",
+   "sub": "App 6 tháng + Mentor không giới hạn 3 tháng · tiết kiệm 150.000đ",
+   "price": 1690000,
+   "months": 6,
+   "mentorMonths": 3,
+   "hero": true
+  }
+ ],
+ "appBestLabel": "Nên chọn",
  "mentor": {
   "price": 120000,
   "session": [

@@ -241,15 +241,30 @@
 </div><button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-panel"><span class="fab-ic">${art(DEF, 'hi')}</span><span class="fab-x">${ic('x', 24)}</span><span class="fab-l"${K('contactFab.label')}>${T(F.label)}</span><i class="fab-dot" aria-hidden="true"></i></button></div>`; };
 
     /* Popup đăng ký: mở tại chỗ từ nút ở đầu trang, thẻ học phí, chơi thử, lập lộ trình (không trượt xuống cuối trang). Dùng lại kiểu hộp thoại mua gói của app. */
-    const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, best = +S.bestPlanMonths;
-      const opt = (v, b, sm, price, chk, isBest) => `<label class="sh-opt${chk ? ' on' : ''}"><input type="radio" name="plan" value="${esc(v)}"${chk ? ' checked' : ''}><span class="sh-tx"><b>${b}${isBest ? `<i class="sh-best"${K('sections.hoc-phi.bestTag')}>${T((SEC['hoc-phi'] || {}).bestTag)}</i>` : ''}</b>${sm ? `<small>${sm}</small>` : ''}</span>${price ? `<span class="sh-price">${vnd(price)}</span>` : ''}</label>`;
-      return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" hidden><section class="dlg dlg-shop dlg-lead" role="dialog" aria-modal="true" aria-labelledby="lp-t">
+    /* Popup đăng ký: cùng logic hộp mua gói của app. Chọn 1 trong: Được tư vấn trước, Gói app (có Combo Toàn diện), Mentor (theo buổi / theo tháng), Module (chọn nhiều, từ 2 giảm 10%).
+       Dòng tóm tắt + giá hiện ngay trên nút gửi; gói đã chọn ghi vào ghi chú và tin Zalo. Chữ sửa ở Quản trị web › Đăng ký tư vấn, gói và giá lấy từ app. */
+    const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, DM = D.mentor || {}, MODS = Q.modules === false ? [] : (D.modules || []);
+      const tag = (t) => t ? ` <i class="sh-best">${esc(t)}</i>` : '';
+      const opt = (type, name, v, label, b, sm, price, chk, data = '') => `<label class="sh-opt${chk ? ' on' : ''}"><input type="${type}" name="${name}" value="${esc(v)}"${chk ? ' checked' : ''} data-label="${esc(label)}" data-price="${price || 0}"${data}><span class="sh-tx"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</span>${price ? `<span class="sh-price">${vnd(price)}</span>` : ''}</label>`;
+      const appL = (D.combos || []).concat(D.plans || []).map((p) => opt('radio', 'pk-app', p.months && !p.mentorMonths ? String(p.months) : p.id, 'Gói ' + p.name, esc(p.name) + tag(p.hero ? (Q.comboTag || D.appBestLabel) : ''), esc(p.sub || ''), p.price, false)).join('');
+      const ses = (DM.session || []).map((m) => opt('radio', 'pk-mt', m.id, 'Mentor ' + m.name.toLowerCase(), esc(m.name), esc(m.sub || ''), m.price, false)).join('');
+      const mon = (DM.monthly || []).map((m) => opt('radio', 'pk-mt', m.id, 'Mentor ' + m.name.toLowerCase(), esc(m.name), esc(m.sub || ''), m.price, false)).join('');
+      const modL = MODS.map((m) => opt('checkbox', 'pk-mod', m.id, 'Module ' + m.name, esc(m.name), T(Q.modSub || 'Mua một lần, sở hữu vĩnh viễn'), m.price, false)).join('');
+      const TABS = [['tv', Q.planNone || 'Được tư vấn trước', 'leadPop.planNone'], ['app', Q.tabApp || 'Gói app', 'leadPop.tabApp']].concat(ses || mon ? [['mt', Q.tabMentor || 'Mentor', 'leadPop.tabMentor']] : []).concat(modL ? [['mod', Q.tabModule || 'Module', 'leadPop.tabModule']] : []);
+      return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-mod-off="${esc(String(D.moduleDiscount || '10%').replace('%', ''))}" data-off-label="${P(Q.offLabel || 'Đã giảm')}" hidden><section class="dlg dlg-shop dlg-lead" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}${T(Q.badge)}</div></div>
   <h2 id="lp-t"${K('leadPop.title')}>${T(Q.title)}</h2>
   <p class="muted lp-sub"${K('leadPop.sub')}>${T(Q.sub)}</p>
   <form class="lp-f" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
-    <fieldset class="sh-list"><legend class="lp-l"${K('leadPop.planLabel')}>${T(Q.planLabel)}</legend>${opt('', `<span${K('leadPop.planNone')}>${T(Q.planNone)}</span>`, `<span${K('leadPop.planNoneSub')}>${T(Q.planNoneSub)}</span>`, 0, true)}${D.plans.map((p) => opt(p.months, T(String(Q.planPick || 'Gói {plan}').replace(/\{plan\}/g, p.name)), esc(p.sub || ''), p.price, false, p.months === best)).join('')}${(C.mentorCard || {}).on !== false && D.mentor && Q.mentorPick ? opt('mentor', `<span${K('leadPop.mentorPick')}>${T(Q.mentorPick)}</span>`, `<span${K('leadPop.mentorPickSub')}>${T(Q.mentorPickSub)}</span>`, 0, false) : ''}</fieldset>
+    <div class="lp-want"><span class="lp-l"${K('leadPop.planLabel')}>${T(Q.planLabel)}</span>
+      <div class="sh-seg lp-tabs" role="radiogroup" aria-label="${P(Q.planLabel)}">${TABS.map(([k, t, key], n) => `<button type="button" role="radio" data-lp-tab="${k}" aria-checked="${n === 0}"><span${K(key)}>${T(t)}</span></button>`).join('')}</div>
+    </div>
+    <div class="lp-pane" data-lp-pane="tv"><p class="lp-hint"${K('leadPop.planNoneSub')}>${T(Q.planNoneSub)}</p></div>
+    <div class="lp-pane" data-lp-pane="app" hidden><div class="sh-list">${appL}</div></div>
+    ${ses || mon ? `<div class="lp-pane" data-lp-pane="mt" hidden>${ses && mon ? `<div class="sh-seg lp-mm" role="radiogroup" aria-label="Cách mua Mentor"><button type="button" role="radio" data-lp-mm="s" aria-checked="true"><span${K('leadPop.mtSession')}>${T(Q.mtSession || 'Theo buổi')}</span></button><button type="button" role="radio" data-lp-mm="m" aria-checked="false"><span${K('leadPop.mtMonth')}>${T(Q.mtMonth || 'Theo tháng')}</span></button></div>` : ''}${ses ? `<div class="sh-list" data-lp-mm-list="s">${ses}</div>` : ''}${mon ? `<div class="sh-list" data-lp-mm-list="m"${ses ? ' hidden' : ''}>${mon}</div>` : ''}${(D.combos || []).length ? `<p class="sh-note"${K('leadPop.mtNote')}>${T(Q.mtNote || 'Muốn có cả App + Mentor? Xem Combo Toàn diện ở mục Gói app.')}</p>` : ''}</div>` : ''}
+    ${modL ? `<div class="lp-pane" data-lp-pane="mod" hidden><div class="sh-list">${modL}</div><p class="sh-note"${K('leadPop.modNote')}>${T(String(Q.modNote || 'Mua từ 2 module giảm {off} tổng. Module mở khi bạn còn ít nhất 1 khóa còn hạn.').replace('{off}', D.moduleDiscount || '10%'))}</p></div>` : ''}
+    <div class="lp-cart" data-lp-cart hidden><span><b data-lp-cart-name></b><small data-lp-cart-off hidden></small></span><b class="sh-price" data-lp-cart-price></b></div>
     <div class="row2">
       <div class="field"><label for="lp-name">Họ và tên</label><input id="lp-name" name="name" autocomplete="name" required maxlength="80"></div>
       <div class="field"><label for="lp-phone">Số điện thoại (Zalo)</label><input id="lp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>

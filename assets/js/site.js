@@ -319,8 +319,44 @@
   var popEl = $('[data-lead-pop]');
   if (popEl) {
     var popPrev = null, popF = $('[data-lead]', popEl);
-    var mark = function () { $$('.sh-opt', popEl).forEach(function (o) { o.classList.toggle('on', $('input', o).checked); }); };
-    $$('[name=plan]', popEl).forEach(function (r) { r.addEventListener('change', mark); });
+    /* Cùng logic hộp mua gói của app: 1 mục đang chọn (tư vấn / gói app / Mentor / module), dòng tóm tắt + giá ngay trên nút gửi */
+    var lpTab = 'tv', lpMM = 's', modOff = (+popEl.dataset.modOff || 0) / 100;
+    var vndJ = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; };
+    var mmLists = function () { return $$('[data-lp-mm-list]', popEl); };
+    var mmCur = function () { var L = mmLists(); return L.length > 1 ? $('[data-lp-mm-list="' + lpMM + '"]', popEl) : L[0]; };
+    var pickedEls = function () {
+      if (lpTab === 'app') return $$('[name=pk-app]:checked', popEl);
+      if (lpTab === 'mt') { var l = mmCur(); return l ? $$('[name=pk-mt]:checked', l) : []; }
+      if (lpTab === 'mod') return $$('[name=pk-mod]:checked', popEl);
+      return [];
+    };
+    var cart = function () {
+      var P = pickedEls(); if (!P.length) return null;
+      var sum = P.reduce(function (t, x) { return t + (+x.dataset.price || 0); }, 0), off = lpTab === 'mod' && P.length >= 2 ? Math.round(sum * modOff) : 0;
+      return { name: P.map(function (x) { return x.dataset.label; }).join(' + '), price: sum - off, off: off };
+    };
+    var mark = function () {
+      $$('.sh-opt', popEl).forEach(function (o) { o.classList.toggle('on', $('input', o).checked); });
+      $$('[data-lp-tab]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpTab === lpTab)); });
+      $$('[data-lp-pane]', popEl).forEach(function (p) { p.hidden = p.dataset.lpPane !== lpTab; });
+      $$('[data-lp-mm]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpMm === lpMM)); });
+      var L = mmLists(); L.forEach(function (l) { l.hidden = L.length > 1 && l.dataset.lpMmList !== lpMM; });
+      var c = cart(), box = $('[data-lp-cart]', popEl);
+      if (box) { box.hidden = !c; if (c) { $('[data-lp-cart-name]', box).textContent = c.name; $('[data-lp-cart-price]', box).textContent = vndJ(c.price); var o = $('[data-lp-cart-off]', box); o.hidden = !c.off; o.textContent = c.off ? (popEl.dataset.offLabel || 'Đã giảm') + ' ' + vndJ(c.off) : ''; } }
+      setTimeout(popMore, 0);
+    };
+    var setTab = function (t, val) {
+      lpTab = t;
+      if (t === 'app') { var r = val ? $('[name=pk-app][value="' + val + '"]', popEl) : null; if (r) r.checked = true; else if (!$('[name=pk-app]:checked', popEl)) { var f0 = $('[name=pk-app]', popEl); if (f0) f0.checked = true; } }
+      if (t === 'mt') { var l = mmCur(); if (l && !$('[name=pk-mt]:checked', l)) { $$('[name=pk-mt]', popEl).forEach(function (x) { x.checked = false; }); var m0 = $('[name=pk-mt]', l); if (m0) m0.checked = true; } }
+      mark();
+    };
+    popEl.addEventListener('change', function (e) { if (/^pk-/.test(e.target.name || '')) mark(); });
+    popEl.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-lp-tab]'); if (t) { e.preventDefault(); setTab(t.dataset.lpTab); return; }
+      var mm = e.target.closest && e.target.closest('[data-lp-mm]'); if (mm) { e.preventDefault(); lpMM = mm.dataset.lpMm; setTab('mt'); }
+    });
+    popEl.leadCart = function () { return lpTab === 'tv' ? null : cart(); };
     /* Còn nội dung bên dưới thì mờ dần ở đáy + nút "Xem thêm bên dưới" để người xem biết cuộn tiếp */
     var popBox = $('.dlg', popEl), popMore = function () { if (!popBox) return; popBox.classList.toggle('more', popBox.scrollTop + popBox.clientHeight < popBox.scrollHeight - 8); };
     if (popBox) {
@@ -338,7 +374,7 @@
     var popOpen = function (btn) {
       popPrev = btn;
       var want = btn && btn.dataset.pop;
-      if (want !== undefined) { var r = $('[name=plan][value="' + (want || '') + '"]', popEl) || $('[name=plan][value=""]', popEl); if (r) r.checked = true; mark(); }
+      if (want !== undefined) { if (!want) setTab('tv'); else if (want === 'mentor') setTab($('[data-lp-pane=mt]', popEl) ? 'mt' : 'tv'); else if (/^mod:/.test(want)) { var mc = $('[name=pk-mod][value="' + want.slice(4) + '"]', popEl); if (mc) mc.checked = true; setTab('mod'); } else setTab('app', want); }
       if ($('.ld-done:not([hidden])', popF)) { $$('.ld-done', popF).forEach(function (d) { d.hidden = true; }); var sb = $('button[type=submit]', popF); sb.disabled = false; }
       popEl.hidden = false; document.body.classList.add('pop-on');
       setTimeout(popMore, 40);
@@ -384,8 +420,8 @@
       if (g('name').length < 2) return fail('Bạn nhập họ tên giúp trung tâm nhé.', f.elements.name);
       if (!/^0\d{9}$/.test(phone)) return fail('Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0.', f.elements.phone);
       if (!g('agree')) return fail('Bạn tích ô đồng ý để trung tâm được liên hệ tư vấn nhé.');
-      var pl = f.querySelector('[name=plan]:checked'), plan = pl && pl.value ? pl.closest('.sh-opt').querySelector('.sh-tx b').firstChild.textContent.replace(/^.*gói\s*/i, '').trim() : '';
-      var data = { plan: plan, name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), note: (plan ? 'Muốn đăng ký gói ' + plan + '. ' : '') + g('note'), page: location.pathname, source: new URLSearchParams(location.search).get('utm_source') || document.referrer || '', time: new Date().toISOString() };
+      var lp = f.closest('[data-lead-pop]'), lc = lp && lp.leadCart ? lp.leadCart() : null, plan = lc ? lc.name + ' (' + String(Math.round(lc.price)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ)' : '';
+      var data = { plan: plan, name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), note: (plan ? 'Muốn đăng ký: ' + plan + '. ' : '') + g('note'), page: location.pathname, source: new URLSearchParams(location.search).get('utm_source') || document.referrer || '', time: new Date().toISOString() };
       var done = function (sel) { $$('.ld-done', f).forEach(function (d) { d.hidden = !d.matches(sel); }); track('lead', 'Form đăng ký'); };
       if (url) {
         btn.disabled = true; btn.lastChild.nodeValue = 'Đang gửi…';
@@ -396,7 +432,7 @@
         return;
       }
       /* Chưa nối dịch vụ nhận form: chép nội dung rồi mở Zalo của trung tâm */
-      var msg = 'Chào The Tutors, ' + (data.plan ? 'mình muốn đăng ký gói ' + data.plan + '.' : 'mình muốn được tư vấn app ITTs.') + '\nHọ tên: ' + data.name + '\nSĐT: ' + phone + '\nKỳ thi: ' + data.exam + (data.goal ? ', cần ' + data.goal : '') + (g('note') ? '\nGhi chú: ' + g('note') : '');
+      var msg = 'Chào The Tutors, ' + (data.plan ? 'mình muốn đăng ký ' + data.plan + '.' : 'mình muốn được tư vấn app ITTs.') + '\nHọ tên: ' + data.name + '\nSĐT: ' + phone + '\nKỳ thi: ' + data.exam + (data.goal ? ', cần ' + data.goal : '') + (g('note') ? '\nGhi chú: ' + g('note') : '');
       /* Chép trước rồi mở Zalo ngay trong cùng lượt bấm để trình duyệt điện thoại không chặn cửa sổ mới */
       try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () {}); } catch (x) { /* trình duyệt cũ */ }
       $('[data-ld=msg]', f).textContent = msg;
