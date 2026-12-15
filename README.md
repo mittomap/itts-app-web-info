@@ -67,7 +67,7 @@ Form cuối trang có ô **Dự kiến thi khi nào** (nhãn và các lựa ch�
 
 Chưa cấu hình gì thì form vẫn dùng được: bấm Gửi là trang chép sẵn nội dung đăng ký và mở Zalo của trung tâm để người học dán và gửi.
 
-**Sheet đang dùng (15/12/2026):** "ITTs - Ghi nhận mua app qua web" của anh, tab `Dang ky` đã có sẵn dòng tiêu đề (23 cột khớp `FIELDS` trong script, thêm cột **Xử lý** có danh sách Mới / Đã gọi / Hẹn gọi lại / Đã chốt / Không nghe máy / Không mua; mỗi dòng mới tự ghi "Mới"). Link Sheet không đưa lên web vì Sheet chứa số điện thoại học viên. Còn bước anh tự làm trong tài khoản Google: gắn Apps Script, triển khai, dán đường dẫn `/exec` vào admin (các bước bên dưới). Mở đường dẫn `/exec` trên trình duyệt thấy `{"ok":true,...}` là script đã chạy. Đổi Sheet: làm lại các bước ở Sheet mới, dán đường dẫn `/exec` mới.
+**Sheet đang dùng (15/12/2026):** "ITTs - Ghi nhận mua app qua web" của anh, tab `Dang ky` đã có sẵn dòng tiêu đề (23 cột khớp `FIELDS` trong script, thêm cột **Xử lý** có danh sách Mới / Đã gọi / Hẹn gọi lại / Đã chốt / Không nghe máy / Không mua; mỗi dòng mới tự ghi "Mới"). Link Sheet không đưa lên web vì Sheet chứa số điện thoại học viên. Apps Script đã triển khai và đường dẫn `/exec` đã đặt ở `leadForm.endpoint`; đã gửi thử từ popup và thấy dòng vào Sheet (dòng thử đã xóa). Mở đường dẫn `/exec` trên trình duyệt thấy `{"ok":true,...}` là script đã chạy. Đổi Sheet: làm lại các bước ở Sheet mới, dán đường dẫn `/exec` mới.
 
 Muốn nhận thẳng vào **Google Sheet** (miễn phí):
 
