@@ -243,7 +243,7 @@
     /* Popup đăng ký: mở tại chỗ từ nút ở đầu trang, thẻ học phí, chơi thử, lập lộ trình (không trượt xuống cuối trang). Dùng lại kiểu hộp thoại mua gói của app. */
     const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, best = +S.bestPlanMonths;
       const opt = (v, b, sm, price, chk, isBest) => `<label class="sh-opt${chk ? ' on' : ''}"><input type="radio" name="plan" value="${esc(v)}"${chk ? ' checked' : ''}><span class="sh-tx"><b>${b}${isBest ? `<i class="sh-best"${K('sections.hoc-phi.bestTag')}>${T((SEC['hoc-phi'] || {}).bestTag)}</i>` : ''}</b>${sm ? `<small>${sm}</small>` : ''}</span>${price ? `<span class="sh-price">${vnd(price)}</span>` : ''}</label>`;
-      return `<div class="dlg-back" data-lead-pop hidden><section class="dlg dlg-shop dlg-lead" role="dialog" aria-modal="true" aria-labelledby="lp-t">
+      return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" hidden><section class="dlg dlg-shop dlg-lead" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}${T(Q.badge)}</div></div>
   <h2 id="lp-t"${K('leadPop.title')}>${T(Q.title)}</h2>

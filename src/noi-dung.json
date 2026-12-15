@@ -755,7 +755,8 @@
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
   "mentorPick": "Gói Mentor hỗ trợ",
-  "mentorPickSub": "Theo buổi hoặc theo tháng, tư vấn viên báo chi tiết"
+  "mentorPickSub": "Theo buổi hoặc theo tháng, tư vấn viên báo chi tiết",
+  "moreLabel": "Xem thêm bên dưới"
  },
  "guideSteps": [
   {

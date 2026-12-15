@@ -321,6 +321,15 @@
     var popPrev = null, popF = $('[data-lead]', popEl);
     var mark = function () { $$('.sh-opt', popEl).forEach(function (o) { o.classList.toggle('on', $('input', o).checked); }); };
     $$('[name=plan]', popEl).forEach(function (r) { r.addEventListener('change', mark); });
+    /* Còn nội dung bên dưới thì mờ dần ở đáy + nút "Xem thêm bên dưới" để người xem biết cuộn tiếp */
+    var popBox = $('.dlg', popEl), popMore = function () { if (!popBox) return; popBox.classList.toggle('more', popBox.scrollTop + popBox.clientHeight < popBox.scrollHeight - 8); };
+    if (popBox) {
+      popBox.addEventListener('scroll', popMore, { passive: true }); window.addEventListener('resize', popMore);
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'dlg-more'; mb.setAttribute('aria-hidden', 'true'); mb.tabIndex = -1;
+      mb.innerHTML = (popEl.dataset.moreLabel || 'Xem thêm bên dưới') + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+      mb.addEventListener('click', function () { popBox.scrollBy({ top: popBox.clientHeight * 0.7, behavior: 'smooth' }); });
+      popBox.appendChild(mb);
+    }
     var popClose = function () {
       if (popEl.hidden) return;
       popEl.hidden = true; document.body.classList.remove('pop-on');
@@ -332,6 +341,7 @@
       if (want !== undefined) { var r = $('[name=plan][value="' + (want || '') + '"]', popEl) || $('[name=plan][value=""]', popEl); if (r) r.checked = true; mark(); }
       if ($('.ld-done:not([hidden])', popF)) { $$('.ld-done', popF).forEach(function (d) { d.hidden = true; }); var sb = $('button[type=submit]', popF); sb.disabled = false; }
       popEl.hidden = false; document.body.classList.add('pop-on');
+      setTimeout(popMore, 40);
       var nm = $('[name=name]', popEl); setTimeout(function () { if (nm) nm.focus({ preventScroll: true }); }, 30);
     };
     document.addEventListener('click', function (e) {
