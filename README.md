@@ -24,7 +24,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`) |
 | Bộ line icon | `A.icon` |
-| 10 ảnh máy tính + 10 ảnh điện thoại | chụp thật từ app (tài khoản mẫu), ẩn nút sửa trực tiếp và link quản trị |
+| 10 ảnh máy tính + 10 ảnh điện thoại | chụp thật từ app (tài khoản mẫu), ẩn nút sửa trực tiếp và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
 | 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
