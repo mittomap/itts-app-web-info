@@ -932,7 +932,7 @@
   },
   {
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Nghe, Đọc, Core chấm ngay và có giải thích. Viết và Nói trong app là tự đánh giá: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Nếu cần giáo viên chấm, hãy hỏi tư vấn viên về lịch của trung tâm."
+   "a": "Nghe, Đọc, Core chấm ngay và có giải thích. Viết và Nói trong app là tự đánh giá: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài: gửi câu hỏi bằng chữ, hoặc xếp hàng gặp Mentor qua Zoom trong giờ trực ({mentorHours}). Chưa có gói Mentor vẫn được gửi thử 1 câu hỏi bằng chữ."
   },
   {
    "q": "Tôi nên chọn VSTEP hay APTIS?",
