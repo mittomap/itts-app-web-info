@@ -230,6 +230,16 @@
   <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
 </form>`; };
 
+    /* Nút liên hệ nổi góc phải (mọi màn hình): bấm mở bảng gồm đăng ký (popup), Zalo, Messenger, gọi. Kênh và chữ sửa trong Quản trị web › Nút liên hệ nổi */
+    const fabBlock = () => { const F = C.contactFab || {}; if (F.on === false) return '';
+      const KIND = { pop: ['reg', '', 'href="' + zalo + '" target="_blank" rel="noopener" data-pop'], zalo: ['chat', 'b', `href="${zalo}" target="_blank" rel="noopener" data-track="zalo"`], messenger: ['messenger', 'p', ''], call: ['phone', 'g', `href="tel:${hotline}" data-track="call"`], link: ['ext', 'a', ''] };
+      const L = (F.items || []).map((x, i) => [x, i]).filter(([x]) => x.on !== false && KIND[x.t]);
+      if (!L.length) return '';
+      return `<div class="fab" data-fab><div class="fab-panel card" id="fab-panel" role="dialog" aria-label="${P(F.title)}" hidden>
+  <div class="fab-head">${art(DEF, 'hi')}<div><b${K('contactFab.title')}>${T(F.title)}</b>${F.sub ? `<small${K('contactFab.sub')}>${T(F.sub)}</small>` : ''}</div></div>
+  <div class="fab-list">${L.map(([x, i]) => { const k = KIND[x.t]; const attr = k[2] || `href="${esc(x.href || '#')}" target="_blank" rel="noopener" data-track="${x.t === 'messenger' ? 'messenger' : 'link'}"`; return `<a class="fab-it" ${attr}><span class="ico ${k[1]}">${ic(k[0], 22)}</span><span class="sh-tx"><b${K(`contactFab.items.${i}.h`)}>${T(x.h)}</b>${x.s ? `<small${K(`contactFab.items.${i}.s`)}>${T(x.s)}</small>` : ''}</span>${ic('next', 18)}</a>`; }).join('')}</div>
+</div><button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-panel"><span class="fab-ic">${ic('chat', 24)}</span><span class="fab-x">${ic('x', 24)}</span><span class="fab-l"${K('contactFab.label')}>${T(F.label)}</span><i class="fab-dot" aria-hidden="true"></i></button></div>`; };
+
     /* Popup đăng ký: mở tại chỗ từ nút ở đầu trang, thẻ học phí, chơi thử, lập lộ trình (không trượt xuống cuối trang). Dùng lại kiểu hộp thoại mua gói của app. */
     const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, best = +S.bestPlanMonths;
       const opt = (v, b, sm, price, chk, isBest) => `<label class="sh-opt${chk ? ' on' : ''}"><input type="radio" name="plan" value="${esc(v)}"${chk ? ' checked' : ''}><span class="sh-tx"><b>${b}${isBest ? `<i class="sh-best"${K('sections.hoc-phi.bestTag')}>${T((SEC['hoc-phi'] || {}).bestTag)}</i>` : ''}</b>${sm ? `<small>${sm}</small>` : ''}</span>${price ? `<span class="sh-price">${vnd(price)}</span>` : ''}</label>`;
@@ -419,7 +429,7 @@ ${body}
   </div>
 </footer>
 ${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
-<div class="dock"><a class="btn b-o" href="tel:${hotline}" data-track="call">${ic('phone', 18)}<span${K('nav.dockCall')}>${T(NV.dockCall)}</span></a><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('nav.dockZalo')}>${T(NV.dockZalo)}</span></a></div>
+${fabBlock()}
 <script src="${pre}assets/js/site.js?v=${V}" defer></script>
 </body>
 </html>
@@ -591,7 +601,8 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     speed: '<path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/>',
-    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    messenger: '<path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.6 3.1 6.1V21l3.3-1.8c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8.5S17 3 12 3z"/><path d="m7.5 13 3-3 2.5 2 3.5-3.5"/>'
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = render; else root.ITTS_RENDER = render;

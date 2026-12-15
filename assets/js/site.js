@@ -346,6 +346,20 @@
     });
   }
 
+  /* ---------- Nút liên hệ nổi ----------
+     Bấm mở bảng kênh liên hệ; bấm ra ngoài, Esc hoặc chọn một kênh thì đóng. Tự ẩn khi form đăng ký cuối trang đang hiện để không che form. */
+  var fab = $('[data-fab]');
+  if (fab) {
+    var fBtn = $('.fab-btn', fab), fPanel = $('.fab-panel', fab);
+    var fSet = function (open) { fab.classList.toggle('open', open); fPanel.hidden = !open; fBtn.setAttribute('aria-expanded', String(open)); };
+    fBtn.addEventListener('click', function (e) { e.stopPropagation(); fSet(fPanel.hidden); });
+    fPanel.addEventListener('click', function (e) { if (e.target.closest('a')) fSet(false); });
+    document.addEventListener('click', function (e) { if (!fPanel.hidden && !fab.contains(e.target)) fSet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fPanel.hidden) { fSet(false); fBtn.focus(); } });
+    var endForm = $('#dang-ky .ldf');
+    if (endForm && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { fab.classList.toggle('away', x.isIntersecting); if (x.isIntersecting) fSet(false); }); }, { threshold: 0.15 }).observe(endForm);
+  }
+
   /* ---------- Form đăng ký tư vấn ---------- */
   $$('[data-lead]').forEach(function (f) {
     var err = $('[data-ld=err]', f), btn = $('button[type=submit]', f), url = f.dataset.endpoint;

@@ -23,8 +23,6 @@
   "price": "Học phí",
   "faq": "Hỏi đáp",
   "cta": "Đăng ký tư vấn",
-  "dockCall": "Gọi {hotline}",
-  "dockZalo": "Nhắn Zalo",
   "jumpLabel": "Xem nhanh trên trang này"
  },
  "footer": {
@@ -847,5 +845,41 @@
   "session": "Theo buổi",
   "monthly": "Theo tháng",
   "btn": "Đăng ký Mentor"
+ },
+ "contactFab": {
+  "on": true,
+  "label": "Tư vấn",
+  "title": "Bạn cần tư vấn hay hỗ trợ gì không?",
+  "sub": "Chọn cách bạn tiện nhất, trung tâm trả lời ngay trong giờ làm việc.",
+  "items": [
+   {
+    "on": true,
+    "t": "pop",
+    "h": "Đăng ký tư vấn, mua gói",
+    "s": "Để lại số điện thoại, trung tâm gọi lại",
+    "href": ""
+   },
+   {
+    "on": true,
+    "t": "zalo",
+    "h": "Nhắn tin qua Zalo",
+    "s": "Zalo {hotline}",
+    "href": ""
+   },
+   {
+    "on": true,
+    "t": "messenger",
+    "h": "Nhắn tin qua Messenger",
+    "s": "m.me/ieltsthetutors",
+    "href": "https://m.me/ieltsthetutors"
+   },
+   {
+    "on": true,
+    "t": "call",
+    "h": "Gọi điện trực tiếp",
+    "s": "{hotline}",
+    "href": ""
+   }
+  ]
  }
 }
