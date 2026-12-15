@@ -882,3 +882,8 @@ html,body{overflow-x:clip}
 /* Dải giá ngắn dưới các khóa (trang kỳ thi) */
 .price-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin:20px auto 0;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);max-width:900px;font-size:14.5px}
 .price-strip .price{font-size:18px;color:var(--acI);margin:0;display:inline}.price-strip .price small{font-size:12.5px;color:var(--mute);font-weight:500}.price-strip .price s{font-size:13px;color:var(--mute);font-weight:500}
+/* Giá luôn nằm gọn trong thẻ: giá gạch, giá mới, "/ kỳ hạn" là 3 khối, thiếu chỗ thì xuống dòng */
+.plan .price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;white-space:nowrap;max-width:100%}
+.plan .price s{margin-right:0}
+.mt-price{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:6px}
+.mt-price s{font-size:.65em;color:var(--mute);font-weight:500}
