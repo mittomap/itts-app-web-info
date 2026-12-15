@@ -151,8 +151,9 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
     const conv = await browser.newPage();
     for (const f of fs.readdirSync(tmp).sort()) {
       const [mode, name] = f.slice(0, -4).split('__');
-      const w = mode === 'may-tinh' ? 1600 : 780;
       const src = 'data:image/png;base64,' + fs.readFileSync(path.join(tmp, f)).toString('base64');
+      /* Bản lớn (máy tính 1600px, điện thoại 780px) và bản nhỏ cho màn nhỏ (800px, 480px, tên có đuôi -800 / -480) */
+      for (const [w, suf] of mode === 'may-tinh' ? [[1600, ''], [800, '-800']] : [[780, ''], [480, '-480']]) {
       const b64 = await conv.evaluate(async ([src, w]) => {
         const im = new Image(); im.src = src; await im.decode();
         const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -160,7 +161,8 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
         return c.toDataURL('image/webp', 0.8).split(',')[1];
       }, [src, w]);
       fs.mkdirSync(path.join(ROOT, 'assets/img/app', mode), { recursive: true });
-      fs.writeFileSync(path.join(ROOT, 'assets/img/app', mode, name + '.webp'), Buffer.from(b64, 'base64'));
+      fs.writeFileSync(path.join(ROOT, 'assets/img/app', mode, name + suf + '.webp'), Buffer.from(b64, 'base64'));
+      }
     }
     await conv.close();
     fs.rmSync(tmp, { recursive: true, force: true });

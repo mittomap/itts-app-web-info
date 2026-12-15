@@ -85,9 +85,14 @@
     const imgDim = { 'may-tinh': [1600, 1000], 'dien-thoai': [780, 1688] };
     const kindOf = (ref) => (String(ref).startsWith('may-tinh/') ? 'may-tinh' : String(ref).startsWith('dien-thoai/') ? 'dien-thoai' : '');
     const srcOf = (ref) => kindOf(ref) ? `${PRE}assets/img/app/${ref}.webp?v=${V}` : /^https?:\/\//.test(ref) ? ref : PRE + String(ref).replace(/^\//, '');
+    /* Ảnh chụp app có thêm bản nhỏ (máy tính 800px, điện thoại 480px, tạo ở scripts/sync-from-app.js): điện thoại và màn nhỏ tải bản nhỏ */
+    const SMALL = { 'may-tinh': [800, '(max-width: 760px) 92vw, 640px'], 'dien-thoai': [480, '(max-width: 760px) 220px, 260px'] };
+    const fs_ = require('fs'), path_ = require('path');
+    const srcset = (ref) => { const k = kindOf(ref), s = SMALL[k]; if (!s || !fs_.existsSync(path_.join(__dirname, '..', 'assets/img/app', ref + '-' + s[0] + '.webp'))) return '';
+      return ` srcset="${esc(`${PRE}assets/img/app/${ref}-${s[0]}.webp?v=${V} ${s[0]}w, ${srcOf(ref)} ${imgDim[k][0]}w`)}" sizes="${s[1]}"`; };
     const img = (ref, alt, eager) => {
       const [w, h] = imgDim[kindOf(ref)] || [1600, 1000];
-      return `<img src="${esc(srcOf(ref))}" width="${w}" height="${h}" alt="${P(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+      return `<img src="${esc(srcOf(ref))}"${srcset(ref)} width="${w}" height="${h}" alt="${P(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
     };
     const devOf = (ref) => kindOf(ref) === 'dien-thoai' ? 'phone' : 'laptop';
     /* Ảnh chụp nào có clip quay thật thì phát clip */
