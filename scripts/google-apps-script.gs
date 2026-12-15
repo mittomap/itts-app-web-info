@@ -10,9 +10,13 @@
    Đổi sang Sheet khác: làm lại 4 bước trên ở Sheet mới rồi dán đường dẫn /exec mới vào admin.
    Sửa mã này sau khi đã triển khai: Triển khai › Quản lý triển khai › bút chì › Phiên bản: Phiên bản mới › Triển khai (giữ nguyên đường dẫn).
    Muốn báo qua email mỗi khi có người đăng ký: điền NOTIFY_EMAIL bên dưới.
+   Trang "Đăng ký nhận được" trong Quản trị web đọc và đổi cột Xử lý qua mã này, chỉ khi đúng ADMIN_KEY
+   (mật khẩu anh tự đặt bên dưới, nhập một lần ở trang đó; để trống = tắt trang quản lý).
    ========================================================= */
 var SHEET_NAME = 'Dang ky';
-var NOTIFY_EMAIL = ''; // ví dụ 'tuvan@thetutors.edu.vn', để trống = không gửi email
+var NOTIFY_EMAIL = '';
+var ADMIN_KEY = ''; // mật khẩu cho trang quản lý đăng ký, ví dụ 'TT-2026-xyz' (ít nhất 8 ký tự)
+var STATUS = ['Mới', 'Đã gọi', 'Hẹn gọi lại', 'Đã chốt', 'Không nghe máy', 'Không mua']; // ví dụ 'tuvan@thetutors.edu.vn', để trống = không gửi email
 var FIELDS = ['time', 'name', 'phone', 'kind', 'plan', 'promo', 'exam', 'course', 'goal', 'when', 'note', 'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref'];
 var HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Loại', 'Gói chọn', 'Mã giới thiệu', 'Kỳ thi', 'Khóa', 'Bậc cần đạt', 'Dự kiến thi', 'Ghi chú', 'Trang', 'Nút bấm', 'Nguồn', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'Trang vào đầu tiên', 'Trang giới thiệu'];
 
@@ -21,23 +25,54 @@ function doPost(e) {
   lock.tryLock(10000);
   try {
     var p = (e && e.parameter) || {};
+    if (p.action) return admin(p);
     if (p.website) return out({ ok: true }); // ô ẩn chống máy tự điền
     var phone = String(p.phone || '').replace(/\D/g, '');
     if (!/^0\d{9}$/.test(phone) || !String(p.name || '').trim()) return out({ ok: false, error: 'invalid' });
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    if (sh.getLastRow() === 0) { sh.appendRow(HEADERS.concat(['Xử lý'])); sh.setFrozenRows(1); }
+    if (sh.getLastRow() === 0) { sh.appendRow(HEADERS.concat(['Xử lý', 'Ghi chú xử lý'])); sh.setFrozenRows(1); }
     var row = FIELDS.map(function (k) {
       var v = k === 'phone' ? "'" + phone : String(p[k] || '').slice(0, 600);
       return /^[=+\-@]/.test(v) ? "'" + v : v; // không cho công thức chạy trong Sheet
     });
     row[0] = new Date();
-    sh.appendRow(row.concat(['Mới']));
+    sh.appendRow(row.concat(['Mới', '']));
     if (NOTIFY_EMAIL) MailApp.sendEmail(NOTIFY_EMAIL, 'Đăng ký tư vấn mới: ' + p.name, HEADERS.map(function (h, i) { return h + ': ' + row[i]; }).join('\n'));
     return out({ ok: true });
   } finally {
     lock.releaseLock();
   }
+}
+
+/* Trang quản lý đăng ký (Quản trị web): action=list đọc danh sách; set đổi Xử lý / Ghi chú xử lý; edit sửa thông tin; del xóa dòng */
+function admin(p) {
+  if (!ADMIN_KEY || ADMIN_KEY.length < 8) return out({ ok: false, error: 'off' });
+  if (String(p.key || '') !== ADMIN_KEY) { Utilities.sleep(1500); return out({ ok: false, error: 'key' }); }
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh || sh.getLastRow() < 1) return out({ ok: true, head: [], rows: [], status: STATUS, sheet: ss.getUrl() });
+  var nc = HEADERS.length + 2, cs = nc - 1, cn = nc;
+  var EDIT = ['name', 'phone', 'kind', 'plan', 'promo', 'exam', 'course', 'goal', 'when', 'note'];
+  var clean = function (v) { v = String(v).slice(0, 600); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+  if (p.action === 'set' || p.action === 'edit' || p.action === 'del') {
+    var r = parseInt(p.row, 10); if (!(r >= 2 && r <= sh.getLastRow())) return out({ ok: false, error: 'row' });
+    /* Dòng phải đúng là dòng trang quản lý đang xem (thời gian + SĐT), tránh sửa nhầm khi Sheet vừa thêm hoặc xóa dòng */
+    var cur = sh.getRange(r, 1, 1, 3).getDisplayValues()[0];
+    if (String(p.check || '') !== cur[0] + '|' + cur[2]) return out({ ok: false, error: 'moved' });
+    if (p.action === 'del') { sh.deleteRow(r); return out({ ok: true }); }
+    if (p.status != null && p.status !== '') { if (STATUS.indexOf(p.status) < 0) return out({ ok: false, error: 'status' }); sh.getRange(r, cs).setValue(p.status); }
+    if (p.handled != null) sh.getRange(r, cn).setValue(clean(String(p.handled).slice(0, 500)));
+    if (p.action === 'edit') EDIT.forEach(function (k) {
+      if (p['f_' + k] == null) return;
+      var v = String(p['f_' + k]);
+      if (k === 'phone') { v = v.replace(/\D/g, ''); if (!/^0\d{9}$/.test(v)) return; v = "'" + v; } else v = clean(v);
+      sh.getRange(r, FIELDS.indexOf(k) + 1).setValue(v);
+    });
+    return out({ ok: true });
+  }
+  var last = sh.getLastRow(), from = Math.max(2, last - 999), vals = last >= 2 ? sh.getRange(from, 1, last - from + 1, nc).getDisplayValues() : [];
+  var rows = vals.map(function (v, i) { return { row: from + i, v: v }; }).reverse();
+  return out({ ok: true, head: sh.getRange(1, 1, 1, nc).getDisplayValues()[0], fields: FIELDS.concat(['status', 'handled']), rows: rows, status: STATUS, sheet: ss.getUrl() });
 }
 
 function out(o) {

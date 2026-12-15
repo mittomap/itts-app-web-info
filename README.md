@@ -69,6 +69,8 @@ Chưa cấu hình gì thì form vẫn dùng được: bấm Gửi là trang ché
 
 **Sheet đang dùng (15/12/2026):** "ITTs - Ghi nhận mua app qua web" của anh, tab `Dang ky` đã có sẵn dòng tiêu đề (23 cột khớp `FIELDS` trong script, thêm cột **Xử lý** có danh sách Mới / Đã gọi / Hẹn gọi lại / Đã chốt / Không nghe máy / Không mua; mỗi dòng mới tự ghi "Mới"). Link Sheet không đưa lên web vì Sheet chứa số điện thoại học viên. Apps Script đã triển khai và đường dẫn `/exec` đã đặt ở `leadForm.endpoint`; đã gửi thử từ popup và thấy dòng vào Sheet (dòng thử đã xóa). Mở đường dẫn `/exec` trên trình duyệt thấy `{"ok":true,...}` là script đã chạy. Đổi Sheet: làm lại các bước ở Sheet mới, dán đường dẫn `/exec` mới.
 
+**Trang Đăng ký nhận được (Quản trị web › Bắt đầu):** xem danh sách đăng ký mới nhất (1.000 dòng cuối), đếm và lọc theo cột Xử lý, tìm theo tên/SĐT/gói, đổi Xử lý, sửa thông tin và Ghi chú xử lý (cột Y), xóa dòng (hỏi xác nhận). Trang gọi thẳng Apps Script (`action` list / set / edit / del) kèm mật khẩu `ADMIN_KEY` đặt trong mã Apps Script (ít nhất 8 ký tự; để trống = tắt). Mật khẩu chỉ lưu trên máy đã nhập (localStorage `itts-web-lead-key`), không nằm trong nội dung web; sai mật khẩu thì script chờ 1,5 giây. Mỗi lệnh sửa/xóa gửi kèm thời gian + SĐT của dòng để script kiểm đúng dòng trước khi đổi (Sheet vừa thêm/xóa dòng thì báo và tải lại).
+
 Muốn nhận thẳng vào **Google Sheet** (miễn phí):
 
 1. Tạo Google Sheet mới bằng tài khoản của trung tâm.

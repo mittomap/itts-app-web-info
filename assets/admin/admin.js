@@ -34,6 +34,7 @@
 
   /* ---------- Icon (bộ line icon của app + vài icon cùng kiểu) ---------- */
   const EXTRA = Object.assign({}, render.EXTRA_ICONS, {
+    edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>',
     undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
     up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
     download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', upload: '<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -58,6 +59,7 @@
   const PAGES = [
     { g: 'Bắt đầu', id: 'tong-quan', name: 'Tổng quan', icon: 'home', view: () => overview() },
     { g: 'Bắt đầu', id: 'xuat-ban', name: 'Xuất bản', icon: 'upload', view: () => publish() },
+    { g: 'Bắt đầu', id: 'dang-ky-nhan', name: 'Đăng ký nhận được', icon: 'chat', view: () => leadsView() },
 
     { g: 'Trang', id: 'trang-chu', name: 'Trang chủ', icon: 'home', prev: 'index.html', d: 'Phần đầu trang chủ: câu chào, tiêu đề lớn, hai nút, ba dòng điểm mạnh và ảnh app. Các khối bên dưới sửa ở nhóm Khối nội dung.', cards: [
       { t: 'Đầu trang', f: [['home.eyebrow', 'Nhãn nhỏ', 'text'], ['home.h1', 'Tiêu đề lớn', 'text', { hint: 'Đặt chữ trong *dấu sao* để tô màu nhấn, ví dụ *VSTEP*.' }], ['home.lead', 'Lời dẫn', 'area'], ['home.btnZalo', 'Nút đăng ký, mở popup (dùng chung cho trang kỳ thi)', 'text'], ['home.btnTry', 'Nút làm thử (dùng chung)', 'text'], ['home.checks', 'Ba dòng điểm mạnh', 'list']] },
@@ -187,6 +189,58 @@
       <section class="ad-card"><div class="ad-ch"><h2>Bạn đồng hành, module</h2>${lk('ban-dong-hanh', 'Bạn đồng hành')}${lk('module', 'Module')}</div><p class="ad-help">Tên, tính cách, câu thoại, màu của ba bé và giá, mô tả các module. Bé hiện đầu tiên trên web chọn ở <a href="#/be-giao-dien">Bé và giao diện</a>.</p></section>`;
   }
 
+  /* ---------- Đăng ký nhận được (đọc, sửa, xóa trong Google Sheet qua Apps Script) ----------
+     Web là trang tĩnh công khai nên không giữ dữ liệu học viên: trang này gọi thẳng Apps Script của Sheet (Cài đặt › Nơi nhận form),
+     kèm mật khẩu ADMIN_KEY đặt trong mã Apps Script. Mật khẩu chỉ lưu trên máy này (localStorage), không nằm trong nội dung web. */
+  const LK = 'itts-web-lead-key';
+  const LD = { rows: null, head: [], fields: [], status: [], sheet: '', err: '', busy: false, f: '', edit: null };
+  const ldKey = () => { try { return localStorage.getItem(LK) || ''; } catch (e) { return ''; } };
+  const ldUrl = () => String((W.leadForm || {}).endpoint || '').trim();
+  const LD_ERR = { key: 'Sai mật khẩu. Kiểm tra lại ADMIN_KEY trong mã Apps Script.', off: 'Apps Script chưa bật trang quản lý: điền ADMIN_KEY (ít nhất 8 ký tự) trong mã Apps Script rồi triển khai phiên bản mới.', moved: 'Sheet vừa thay đổi (có dòng mới hoặc bị xóa). Đã tải lại, anh thao tác lại nhé.', row: 'Không tìm thấy dòng này, có thể đã bị xóa. Đã tải lại.', net: 'Không kết nối được Apps Script. Kiểm tra mạng hoặc đường dẫn /exec ở Cài đặt.' };
+  const ldCall = (params) => { const fd = new FormData(); Object.keys(params).forEach((k) => fd.append(k, params[k])); fd.append('key', ldKey());
+    return fetch(ldUrl(), { method: 'POST', body: fd }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' })); };
+  const ldVal = (r, k) => r.v[LD.fields.indexOf(k)] || '';
+  const ldCheck = (r) => r.v[0] + '|' + r.v[2];
+  function ldLoad() {
+    if (!ldUrl() || !ldKey()) return;
+    LD.busy = true; LD.err = ''; if (cur === 'dang-ky-nhan') draw(true);
+    ldCall({ action: 'list' }).then((x) => { LD.busy = false; if (x.ok) Object.assign(LD, { rows: x.rows, head: x.head, fields: x.fields, status: x.status, sheet: x.sheet }); else LD.err = LD_ERR[x.error] || 'Lỗi: ' + x.error; if (cur === 'dang-ky-nhan') draw(true); });
+  }
+  function ldDo(params, okMsg) {
+    LD.busy = true; draw(true);
+    return ldCall(params).then((x) => { LD.busy = false; if (x.ok) { toast(okMsg); ldLoad(); } else { toast(LD_ERR[x.error] || 'Lỗi: ' + x.error); if (x.error === 'moved' || x.error === 'row') ldLoad(); else draw(true); } return x; });
+  }
+  function leadsView() {
+    const head = `<div class="ad-ph"><div><h1>Đăng ký nhận được</h1><p class="ad-mute">Danh sách người để lại số trên web (popup và form cuối trang), mới nhất ở trên. Đổi Xử lý, sửa, xóa ở đây là đổi thẳng trong Google Sheet.</p></div>${LD.sheet ? `<a class="ad-btn ghost" href="${esc(LD.sheet)}" target="_blank" rel="noopener">${ic('ext', 16)} Mở Google Sheet</a>` : ''}</div>`;
+    if (!ldUrl()) return head + `<section class="ad-card"><p class="ad-help">Chưa có nơi nhận form. Vào <a href="#/lien-ket">Cài đặt › Liên kết và form</a>, ô Nơi nhận form, dán đường dẫn /exec của Apps Script.</p></section>`;
+    const keyCard = `<section class="ad-card"><div class="ad-ch"><h2>Mật khẩu xem đăng ký</h2></div><p class="ad-help" style="margin:-4px 0 12px">Là ADMIN_KEY anh đặt trong mã Apps Script. Chỉ lưu trên máy này; máy khác cần nhập lại. Danh sách có số điện thoại học viên, không nhập trên máy dùng chung.</p><div class="ad-row" style="display:flex;gap:8px;flex-wrap:wrap"><input class="ad-in" type="password" id="ld-key" value="${esc(ldKey())}" placeholder="Mật khẩu" autocomplete="off" style="max-width:280px"><button class="ad-btn" data-a="ld-key">${ldKey() ? 'Đổi và tải lại' : 'Mở danh sách'}</button>${ldKey() ? `<button class="ad-btn ghost" data-a="ld-forget">Quên mật khẩu trên máy này</button>` : ''}</div></section>`;
+    if (!ldKey()) return head + keyCard;
+    if (LD.rows == null && !LD.busy && !LD.err) setTimeout(ldLoad, 0);
+    const R = LD.rows || [], cnt = {}; R.forEach((r) => { const s = ldVal(r, 'status') || 'Mới'; cnt[s] = (cnt[s] || 0) + 1; });
+    const stats = `<div class="ad-stats wa-ldst" style="margin-bottom:12px">${[['', 'Tất cả', R.length]].concat((LD.status || []).map((s) => [s, s, cnt[s] || 0])).map(([v, t, n]) => `<a href="#" class="ad-stat" data-a="ld-f" data-v="${esc(v)}" style="${LD.f === v ? 'border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)' : ''}"><small>${esc(t)}</small><b>${n}</b></a>`).join('')}</div>`;
+    const L = R.filter((r) => !LD.f || (ldVal(r, 'status') || 'Mới') === LD.f);
+    const E = LD.edit && R.find((r) => r.row === LD.edit);
+    const fld = (k, l, t) => `<div class="ad-f${t === 'area' ? ' wide' : ''}"><label>${esc(l)}</label>${t === 'area' ? `<textarea class="ad-in" data-ld-e="${k}" rows="3">${esc(ldVal(E, k))}</textarea>` : `<input class="ad-in" data-ld-e="${k}" value="${esc(ldVal(E, k).replace(/^'/, ''))}">`}</div>`;
+    const editCard = E ? `<section class="ad-card"><div class="ad-ch"><h2>Sửa đăng ký: ${esc(ldVal(E, 'name'))}</h2><span class="ad-tag">${esc(E.v[0])}</span></div><div class="ad-grid">${fld('name', 'Họ tên')}${fld('phone', 'Số điện thoại')}${fld('plan', 'Gói chọn')}${fld('promo', 'Mã giới thiệu')}${fld('exam', 'Kỳ thi')}${fld('course', 'Khóa')}${fld('when', 'Dự kiến thi')}${fld('note', 'Ghi chú của học viên', 'area')}${fld('handled', 'Ghi chú xử lý (của trung tâm)', 'area')}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="ad-btn" data-a="ld-save">${ic('check', 16)} Lưu vào Sheet</button><button class="ad-btn ghost" data-a="ld-cancel">Hủy</button></div></section>` : '';
+    const rows = L.map((r) => { const st = ldVal(r, 'status') || 'Mới', ph = ldVal(r, 'phone').replace(/^'/, ''), src = [ldVal(r, 'utm_source') || ldVal(r, 'source'), ldVal(r, 'utm_campaign')].filter(Boolean).join(' · ');
+      return `<tr data-ld-row="${r.row}" data-ld-txt="${esc((ldVal(r, 'name') + ' ' + ph + ' ' + ldVal(r, 'plan') + ' ' + ldVal(r, 'note')).toLowerCase())}"><td class="ad-nowrap">${esc(r.v[0])}</td><td><b>${esc(ldVal(r, 'name'))}</b><br><a href="tel:${esc(ph)}">${esc(ph)}</a></td><td>${esc(ldVal(r, 'plan') || ldVal(r, 'kind'))}${ldVal(r, 'promo') ? `<br><small class="ad-mute">Mã ${esc(ldVal(r, 'promo'))}</small>` : ''}</td><td>${esc(ldVal(r, 'exam'))}${ldVal(r, 'when') ? `<br><small class="ad-mute">${esc(ldVal(r, 'when'))}</small>` : ''}</td><td style="max-width:280px"><small>${esc(ldVal(r, 'note')).slice(0, 220)}</small>${ldVal(r, 'handled') ? `<br><small class="ad-mute">Xử lý: ${esc(ldVal(r, 'handled'))}</small>` : ''}</td><td><small class="ad-mute">${esc(src || ldVal(r, 'page'))}</small></td><td><select class="ad-in" data-ld-st="${r.row}" aria-label="Xử lý">${(LD.status || []).map((s) => `<option${s === st ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></td><td class="act"><button class="ad-ib" data-a="ld-edit" data-row="${r.row}" title="Sửa" aria-label="Sửa">${ic('edit', 16)}</button><button class="ad-ib" data-a="ld-del" data-row="${r.row}" title="Xóa" aria-label="Xóa">${ic('trash', 16)}</button></td></tr>`; }).join('');
+    const tbl = `<section class="ad-card flush"><div class="ad-tbar"><label class="ad-tsearch">${ic('search', 16)}<input id="ld-q" type="search" placeholder="Tìm tên, số điện thoại, gói…" autocomplete="off"></label><button class="ad-btn ghost" data-a="ld-load">${ic('undo', 16)} Tải lại</button>${LD.busy ? '<span class="ad-mute">Đang tải…</span>' : ''}</div><div class="ad-scroll"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Học viên</th><th>Gói chọn</th><th>Kỳ thi</th><th>Ghi chú</th><th>Nguồn</th><th>Xử lý</th><th class="act"></th></tr></thead><tbody>${rows || `<tr><td colspan="8" class="ad-empty">${LD.rows == null ? 'Đang tải danh sách…' : LD.f ? 'Không có đăng ký nào ở mục ' + esc(LD.f) + '.' : 'Chưa có ai đăng ký trên web.'}</td></tr>`}</tbody></table></div></section>`;
+    return head + (LD.err ? `<section class="ad-card"><p class="ad-help" style="color:var(--red)">${esc(LD.err)}</p></section>` : '') + editCard + stats + tbl + keyCard;
+  }
+  function ldClick(a, b, e) {
+    e.preventDefault();
+    if (a === 'ld-key') { const v = (document.getElementById('ld-key') || {}).value || ''; try { localStorage.setItem(LK, v.trim()); } catch (x) { /* riêng tư */ } LD.rows = null; ldLoad(); draw(true); return; }
+    if (a === 'ld-forget') { try { localStorage.removeItem(LK); } catch (x) { /* riêng tư */ } Object.assign(LD, { rows: null, sheet: '', edit: null }); draw(true); return; }
+    if (a === 'ld-load') return ldLoad();
+    if (a === 'ld-f') { LD.f = b.dataset.v; draw(true); return; }
+    const r = (LD.rows || []).find((x) => x.row === +(b.dataset.row || LD.edit));
+    if (a === 'ld-edit') { LD.edit = r ? r.row : null; draw(true); scrollTo(0, 0); return; }
+    if (a === 'ld-cancel') { LD.edit = null; draw(true); return; }
+    if (!r) return;
+    if (a === 'ld-del') { if (!confirm('Xóa hẳn đăng ký của ' + ldVal(r, 'name') + ' (' + ldVal(r, 'phone').replace(/^'/, '') + ') khỏi Google Sheet? Không hoàn tác được.')) return; LD.edit = null; ldDo({ action: 'del', row: r.row, check: ldCheck(r) }, 'Đã xóa đăng ký.'); return; }
+    if (a === 'ld-save') { const p = { action: 'edit', row: r.row, check: ldCheck(r) }; root.querySelectorAll('[data-ld-e]').forEach((el) => { const k = el.dataset.ldE; if (k === 'handled') p.handled = el.value; else p['f_' + k] = el.value; }); LD.edit = null; ldDo(p, 'Đã lưu vào Sheet.'); }
+  }
+
   /* ---------- Khung trang ---------- */
   const nav = () => { const G = []; PAGES.forEach((p) => { let g = G.find((x) => x[0] === p.g); if (!g) G.push(g = [p.g, []]); g[1].push(p); }); const ch = changed(); return G.map(([g, L]) => `<div class="ad-g"><div class="ad-gh">${esc(g)}</div>${L.map((p) => { const off = (p.cards || []).some((c) => c.on && get(W, c.on) === false); const has = p.id === 'xuat-ban' ? ch.length : 0; return `<a class="ad-ni${p.id === cur ? ' on' : ''}" href="#/${p.id}">${ic(p.icon, 18)}<span>${esc(p.name)}</span>${off ? '<span class="ad-tag">Ẩn</span>' : ''}${has ? `<span class="ad-dot" title="${has} chỗ chưa xuất bản"></span>` : ''}</a>`; }).join('')}</div>`).join(''); };
   const prevPage = () => (byId[cur] && byId[cur].prev) || PV.page;
@@ -201,7 +255,7 @@
         <button class="ad-btn ghost wa-pvbtn" data-a="pvopen">${ic('eye', 16)} Xem trước</button>
         <a class="ad-btn ghost" href="../" target="_blank" rel="noopener" title="Mở trang chủ web ở thẻ mới">${ic('home', 16)} Xem web</a>
         <a class="ad-btn ghost" href="${esc(W.settings.appUrl)}admin.html" target="_blank" rel="noopener">${ic('ext', 16)} Admin app</a></header>
-        <div class="wa-split"><main class="ad-content" id="ad-content">${main}</main>
+        <div class="wa-split${P.id === 'dang-ky-nhan' ? ' nopv' : ''}"><main class="ad-content" id="ad-content">${main}</main>
           <aside class="wa-pv${PV.open ? ' open' : ''}" aria-label="Xem trước"><div class="wa-pvbar"><select class="ad-in" data-a="pvpage" aria-label="Trang xem trước">${[['index.html', 'Trang chủ'], ['vstep/index.html', 'Trang VSTEP'], ['aptis/index.html', 'Trang APTIS'], ['chinh-sach-bao-mat/index.html', 'Chính sách bảo mật']].map(([v, t]) => `<option value="${v}" ${v === PV.page ? 'selected' : ''}>${t}</option>`).join('')}</select><div class="wa-seg" role="radiogroup" aria-label="Kiểu màn hình"><button type="button" role="radio" aria-checked="${PV.dev === 'd'}" data-a="pvdev" data-v="d" title="Máy tính">${ic('laptop', 16)}</button><button type="button" role="radio" aria-checked="${PV.dev === 'm'}" data-a="pvdev" data-v="m" title="Điện thoại">${ic('mobile', 16)}</button></div><button class="ad-ib wa-pvx" data-a="pvclose" aria-label="Đóng xem trước">${ic('x', 18)}</button></div><div class="wa-frame wa-${PV.dev}"><iframe title="Xem trước trang" id="wa-if"></iframe></div><p class="wa-pvh">Bấm vào chữ trong trang để sửa chữ đó.</p></aside></div>
         ${dirty() ? `<div class="ad-save" role="region" aria-label="Thay đổi chưa lưu"><span><b>${countDirty()}</b> chỗ có thay đổi chưa lưu</span><div><button class="ad-btn ghost" data-a="revert">${ic('undo', 16)} Hoàn tác</button><button class="ad-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
       </div>`;
@@ -287,12 +341,14 @@
     const el = e.target;
     if (el.matches('[data-a=import]')) return importFile(el.files[0]);
     if (el.matches('[data-a=pvpage]')) { PV.page = el.value; if (byId[cur]) byId[cur]._prev = el.value; lastHtml = ''; const p = byId[cur]; if (p && p.prev) p.prev = el.value; preview(true); return; }
+    if (el.dataset.ldSt) { const r = (LD.rows || []).find((x) => x.row === +el.dataset.ldSt); if (r) ldDo({ action: 'set', row: r.row, check: ldCheck(r), status: el.value }, 'Đã đổi Xử lý: ' + el.value); return; }
     if (!el.dataset.p) return;
     if (el.hasAttribute('data-img')) { if (el.value === '__own') { set(W, el.dataset.p, 'assets/img/'); } else set(W, el.dataset.p, el.value); draw(true); markBar(); return; }
     if (el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT') { set(W, el.dataset.p, valOf(el)); draw(true); markBar(); }
   });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a],[data-go]'); if (!b) return;
+    if (/^ld-/.test(b.dataset.a || '')) return ldClick(b.dataset.a, b, e);
     if (b.dataset.go) { e.preventDefault(); const p = b.dataset.go; q = ''; const id = pageOf(p); cur = id; history.replaceState(null, '', '#/' + id); draw(); goField(p); return; }
     const a = b.dataset.a, p = b.dataset.p, i = +b.dataset.i;
     if (['up', 'down', 'del', 'add'].includes(a)) { e.preventDefault(); const L = get(W, p) || []; if (a === 'del') { if (!confirm('Xóa mục này?')) return; L.splice(i, 1); } if (a === 'up' && i > 0) L.splice(i - 1, 0, L.splice(i, 1)[0]); if (a === 'down' && i < L.length - 1) L.splice(i + 1, 0, L.splice(i, 1)[0]); if (a === 'add') { const spec = OWN_ITEMS[p]; L.push(clone(spec ? spec.add : {})); } set(W, p, L); draw(true); if (a === 'add') { const det = root.querySelector(`[data-item="${CSS.escape(p + '.' + (L.length - 1))}"]`); if (det) { det.open = true; det.scrollIntoView({ block: 'center' }); const f = det.querySelector('input,textarea'); if (f) f.focus(); } } markBar(); preview(); return; }
@@ -305,6 +361,7 @@
     if (a === 'pvclose') { PV.open = false; root.querySelector('.wa-pv').classList.remove('open'); return; }
     if (a === 'pvdev') { PV.dev = b.dataset.v; const fr = root.querySelector('.wa-frame'); fr.className = 'wa-frame wa-' + PV.dev; root.querySelectorAll('[data-a=pvdev]').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.v === PV.dev))); fit(); return; }
   });
+  root.addEventListener('input', (e) => { if (e.target.id !== 'ld-q') return; const k = e.target.value.trim().toLowerCase(); root.querySelectorAll('[data-ld-row]').forEach((tr) => { tr.hidden = !!k && !tr.dataset.ldTxt.includes(k); }); });
   const OWN_ITEMS = {}; PAGES.forEach((p) => (p.cards || []).forEach((c) => c.f.forEach((f) => { if (f[2] === 'items') OWN_ITEMS[f[0]] = f[3]; })));
   function importFile(file) {
     if (!file) return; const r = new FileReader();

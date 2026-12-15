@@ -79,3 +79,7 @@ a{color:var(--redI)}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
 ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--red)}
+
+/* Đăng ký nhận được: không cần khung xem trước; ô đếm trạng thái gọn */
+.wa-split.nopv{grid-template-columns:minmax(0,1fr)}.wa-split.nopv .wa-pv,.wa-split.nopv~*.wa-pvbtn{display:none}
+.wa-ldst{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.wa-ldst .ad-stat{padding:8px 12px}.wa-ldst .ad-stat b{font-size:20px}
