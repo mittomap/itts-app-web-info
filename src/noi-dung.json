@@ -300,6 +300,12 @@
    "p": "App dẫn bạn đi từng bước từ buổi đầu đến ngày thi. Không phải tự tìm bài, không rối giữa nhiều mục.",
    "h2Exam": "Luyện {ex} từng bước, không phải mò mẫm",
    "pExam": "Từ buổi đầu đến ngày thi {ex}, app dẫn bạn đi từng bước. Không phải tự tìm bài, không rối giữa nhiều mục."
+  },
+  "mentor-them": {
+   "on": true,
+   "eyebrow": "Gói thêm, không bắt buộc",
+   "h2": "Cần người kèm? Thêm Mentor khi bạn muốn",
+   "p": "App tự học đã đủ để luyện thi. Khi gặp chỗ khó hay muốn có người kèm, bạn mua thêm Mentor theo buổi hoặc theo tháng để hỏi bài và nhờ chữa bài."
   }
  },
  "planItems": {
@@ -801,7 +807,7 @@
   "p": "Gặp chỗ khó hay muốn có người kèm? Thêm gói Mentor theo buổi hoặc theo tháng để được hỗ trợ và hướng dẫn trọn vẹn suốt quá trình học: hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.",
   "session": "Theo buổi",
   "monthly": "Theo tháng",
-  "btn": "Đăng ký Mentor"
+  "btn": "Hỏi về gói Mentor"
  },
  "contactFab": {
   "on": true,

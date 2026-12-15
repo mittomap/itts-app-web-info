@@ -687,3 +687,11 @@ input[type=checkbox]+.sh-tx{}
 .dlg-lead textarea{width:100%;padding:10px 14px;border-radius:12px;border:2px solid var(--line);font:inherit;font-size:15px;resize:vertical}
 .dlg-lead .sh-note{margin:6px 0 0}
 @media (max-width:520px){.lp-row{flex-wrap:nowrap;gap:8px}.lp-row .lp-l{min-width:40px;font-size:13px}.lp-seg button{padding:6px 6px;font-size:13px}}
+/* Học từng bước: 3 bước xếp ngang; Mentor là khối riêng sau Học phí */
+.guide.solo .gd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.guide.solo .gd-steps{grid-template-columns:1fr}}
+.mt-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mt-wrap .mt-grp{padding:18px;gap:8px}
+.mt-act{display:flex;justify-content:center;margin-top:16px}
+@media (max-width:760px){.mt-wrap{grid-template-columns:1fr}}
+.guide.solo .gd-steps li{flex-direction:column;align-items:flex-start;gap:12px}

@@ -477,8 +477,14 @@ ${fabBlock()}
       const row = (x) => `<div class="mt-row"><span class="sh-tx"><b>${esc(x.name)}</b>${x.sub && !x.unit ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sh-price">${vnd(x.price)}${x.unit ? `<small>/${esc(x.unit)}</small>` : ''}</span></div>`;
       const grp = (k, L) => L && L.length ? `<div class="mt-grp"><span class="lp-l"${K('mentorCard.' + k)}>${T(M[k])}</span>${L.map(row).join('')}</div>` : '';
       const mentor = M.on !== false && ((DM.session || []).length || (DM.monthly || []).length) ? `<div class="mt-card card rv"><span class="cb-badge"${K('mentorCard.tag')}>${ic('mentor', 14)}${T(M.tag)}</span><h3${K('mentorCard.h')}>${T(M.h)}</h3><p class="muted"${K('mentorCard.p')}>${T(M.p)}</p>${grp('session', DM.session)}${grp('monthly', DM.monthly)}<a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="mentor">${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div>` : '';
-      return `<div class="guide${mentor ? '' : ' solo'}"><ol class="gd-steps">${(C.guideSteps || []).map((x, i) => `<li class="card rv" style="--d:${i * 60}ms"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><span class="gd-n">Bước ${i + 1}</span><h3${K(`guideSteps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`guideSteps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}</ol>${mentor}</div>`; };
+      return `<div class="guide solo"><ol class="gd-steps">${(C.guideSteps || []).map((x, i) => `<li class="card rv" style="--d:${i * 60}ms"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><span class="gd-n">Bước ${i + 1}</span><h3${K(`guideSteps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`guideSteps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}</ol></div>`; };
     const guideSec = () => on('dan-buoc') ? sec('dan-buoc', 'dan-buoc', guideBlock()) : '';
+    /* Mentor là gói thêm, không bắt buộc: đặt sau Học phí để người xem biết giá app trước (theo audit 15/12) */
+    const mentorSec = () => { const M = C.mentorCard || {}, DM = D.mentor || {};
+      if (M.on === false || !on('mentor-them') || !((DM.session || []).length || (DM.monthly || []).length)) return '';
+      const row = (x) => `<div class="mt-row"><span class="sh-tx"><b>${esc(x.name)}</b>${x.sub && !x.unit ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sh-price">${vnd(x.price)}${x.unit ? `<small>/${esc(x.unit)}</small>` : ''}</span></div>`;
+      const grp = (k, L) => L && L.length ? `<div class="mt-grp card"><span class="lp-l"${K('mentorCard.' + k)}>${T(M[k])}</span>${L.map(row).join('')}</div>` : '';
+      return sec('mentor-them', 'mentor-them', `<div class="mt-wrap rv">${grp('session', DM.session)}${grp('monthly', DM.monthly)}</div><div class="mt-act"><a class="btn b-r" href="${zalo}" target="_blank" rel="noopener" data-pop="mentor">${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div>`); };
     const gameSec = () => on('lam-thu') && ((C.game || {}).items || []).some((x) => x.on !== false) ? sec('lam-thu', 'lam-thu', gameBlock(), { center: true }) : '';
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
@@ -526,6 +532,7 @@ ${middle('')}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
 ${revSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true }) : ''}
+${mentorSec()}
 ${modSec()}
 ${faqHtml}
 ${on('dang-ky') ? endBlock('', '#/') : ''}`;
@@ -560,6 +567,7 @@ ${middle(ex)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock(ex)) : ''}
 ${revSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true, h2: X.priceH2, hkey: k + '.priceH2' }) : ''}
+${mentorSec()}
 ${modSec()}
 ${faqHtml}
 ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
