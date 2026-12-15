@@ -51,6 +51,9 @@
     const setVars = (ex) => {
       const s = ex ? ST[ex] : ALL;
       VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
+      /* Giá tự động cho chữ (hỏi đáp, lời dẫn): luôn theo giá đang đặt trong app */
+      { const P = (D.plans || []).slice().sort((a, b) => a.months - b.months), Bd = D.bundles || [], M = D.mentor || {}, md = (D.modules || []).map((m) => +m.price).filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
+        Object.assign(VARS, { le6: pr(P[0]), le12: pr(P[P.length - 1]), full: pr(Bd.find((b) => !b.mentorMonths) || Bd[0]), fullm: pr(Bd.find((b) => b.mentorMonths)), mentorSession: M.price ? vnd(M.price) : '', mentorMonth: pr((M.monthly || [])[0]), module: md.length ? vnd(Math.min.apply(null, md)) : '' }); }
     };
     let PRE = '';
     const fill = (s) => String(s == null ? '' : s).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m));
@@ -236,6 +239,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       if (bm) cards.push(card('fullmItems', '', null, planTx(bm.name, ex), bm.price, bm.months + ' tháng', `Trọn bộ kèm ${bm.mentorMonths} tháng Mentor`, 'fullm', null, 'b-r', 'fullm', 'fullmBtn'));
       return `<div class="grid g3 plans">${cards.join('')}</div>
 <div class="plan-tv rv"><span${K('sections.hoc-phi.tvAsk')}>${T(s.tvAsk || 'Chưa chắc nên chọn gói nào?')}</span><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('sections.hoc-phi.tvBtn')}>${T(s.tvBtn || 'Chưa chắc, cần tư vấn')}</span></a></div>
+${(s.trust || []).length ? `<ul class="chk plan-trust rv">${s.trust.map((t, i) => `<li>${ic('check')}<span${K('sections.hoc-phi.trust.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
 <p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span data-eb-off${K('sections.hoc-phi.note')}>${T(s.note)}</span><span data-eb-on data-eb-f="upNote" hidden></span></p>`; };
 
     /* Trang kỳ thi: dải giá ngắn ngay dưới các khóa, để người đọc lướt thấy giá sớm (Học phí đầy đủ ở dưới). Giá theo Early bird tự đổi. */

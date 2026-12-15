@@ -887,3 +887,8 @@ html,body{overflow-x:clip}
 .plan .price s{margin-right:0}
 .mt-price{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:6px}
 .mt-price s{font-size:.65em;color:var(--mute);font-weight:500}
+/* Dòng yên tâm dưới bảng giá: cùng kiểu dấu tích như đầu trang */
+.chk.plan-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:18px auto 0;max-width:900px;font-size:14px;color:var(--ink2);list-style:none;padding:0}
+.plan-trust li{display:flex;align-items:center;gap:6px}
+.plan-trust svg{color:var(--grnI);width:18px;height:18px;flex:none}
+@media (max-width:640px){.chk.plan-trust{justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:6px}}

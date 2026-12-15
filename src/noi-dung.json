@@ -604,6 +604,12 @@
    "p": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử của kỳ thi. Học trên điện thoại hoặc máy tính.",
    "pExam": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử {ex}. Học trên điện thoại hoặc máy tính.",
    "bestTag": "Nên chọn",
+   "trust": [
+    "Tư vấn viên gọi xác nhận gói rồi mới thanh toán",
+    "Mua nhầm được đổi khóa trong 7 ngày",
+    "Không cần cài đặt, mở link là học",
+    "Do IELTS The Tutors soạn, {branches} cơ sở tại TP. HCM"
+   ],
    "note": "Đã có khóa lẻ cùng kỳ thi thì nâng lên Trọn bộ chỉ trả phần chênh lệch. Học phí không hoàn lại.",
    "leItems": [
     "1 khóa bạn chọn, hạn riêng tính từ ngày mua",
@@ -913,6 +919,10 @@
   {
    "q": "Nên mua Khóa lẻ hay Trọn bộ?",
    "a": "Chỉ cần một khóa (ví dụ đã có A2, cần lên B1) thì Khóa lẻ là đủ. Cần đi từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: mở cả lộ trình của kỳ thi, một hạn chung 12 tháng, tặng 1 buổi Mentor định hướng và 1 module tự chọn. Đã mua Khóa lẻ rồi muốn nâng lên Trọn bộ thì chỉ trả phần chênh lệch."
+  },
+  {
+   "q": "Tổng chi phí học là bao nhiêu, có phát sinh thêm không?",
+   "a": "Học phí trả một lần, đủ dùng cả thời hạn gói: Khóa lẻ {le6} cho 6 tháng hoặc {le12} cho 12 tháng; Trọn bộ cả lộ trình {full} cho 12 tháng; Trọn bộ kèm Mentor 3 tháng {fullm} (giá thường; khi có ưu đãi, giá giảm hiện ở [Học phí](#hoc-phi)). Ngoài ra chỉ tốn thêm khi bạn tự chọn: Mentor {mentorSession} một buổi hoặc {mentorMonth} một tháng, module học thêm {module} một module. Hết hạn muốn học tiếp thì gia hạn theo giá thường. Lệ phí thi do nơi tổ chức thi thu riêng, không nằm trong học phí app."
   },
   {
    "q": "Có được đổi khóa hoặc hoàn tiền không?",
