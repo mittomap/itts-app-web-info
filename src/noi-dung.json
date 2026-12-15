@@ -287,7 +287,7 @@
    "h2Exam": "Chưa biết chọn khóa {ex} nào? Để trung tâm gọi lại."
   },
   "hoc-vien": {
-   "on": true,
+   "on": false,
    "eyebrow": "Học viên nói gì",
    "h2": "Học viên The Tutors nói gì",
    "p": "Hơn 300 học viên đã đạt band mục tiêu IELTS cùng The Tutors.",
