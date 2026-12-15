@@ -289,8 +289,8 @@
   },
   "hoc-vien": {
    "on": true,
-   "eyebrow": "Uy tín từ trung tâm IELTS",
-   "h2": "300+ học viên đã đạt mục tiêu cùng đội ngũ làm ra app này",
+   "eyebrow": "Học viên nói gì",
+   "h2": "300+ bạn đã đạt mục tiêu cùng đội ngũ làm ra app này",
    "p": "Các bạn dưới đây học IELTS tại trung tâm trên nền tảng học online OLMS, cùng cách học với app ITTs: lộ trình rõ ràng, học đều mỗi ngày, sai đâu sửa đó. Cảm nhận của học viên dùng app VSTEP, APTIS sẽ được cập nhật dần.",
    "note": "Trích nguyên văn từ bảng vàng thành tích của IELTS The Tutors."
   },
@@ -835,9 +835,9 @@
  ],
  "mentorCard": {
   "on": true,
-  "tag": "Điểm khác biệt",
-  "h": "Cần người kèm? Thêm Mentor",
-  "p": "Mua thêm gói Mentor theo buổi hoặc theo tháng: có người hỗ trợ và hướng dẫn trọn vẹn suốt quá trình học, hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.",
+  "tag": "Khi bạn cần",
+  "h": "Luôn có Mentor đồng hành",
+  "p": "Gặp chỗ khó hay muốn có người kèm? Thêm gói Mentor theo buổi hoặc theo tháng để được hỗ trợ và hướng dẫn trọn vẹn suốt quá trình học: hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.",
   "session": "Theo buổi",
   "monthly": "Theo tháng",
   "btn": "Đăng ký Mentor"
