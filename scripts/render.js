@@ -235,7 +235,7 @@
   <h2 id="lp-t"${K('leadPop.title')}>${T(Q.title)}</h2>
   <p class="muted lp-sub"${K('leadPop.sub')}>${T(Q.sub)}</p>
   <form class="lp-f" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
-    <fieldset class="sh-list"><legend class="lp-l"${K('leadPop.planLabel')}>${T(Q.planLabel)}</legend>${opt('', `<span${K('leadPop.planNone')}>${T(Q.planNone)}</span>`, `<span${K('leadPop.planNoneSub')}>${T(Q.planNoneSub)}</span>`, 0, true)}${D.plans.map((p) => opt(p.months, T(String(Q.planPick || 'Gói {plan}').replace(/\{plan\}/g, p.name)), esc(p.sub || ''), p.price, false, p.months === best)).join('')}</fieldset>
+    <fieldset class="sh-list"><legend class="lp-l"${K('leadPop.planLabel')}>${T(Q.planLabel)}</legend>${opt('', `<span${K('leadPop.planNone')}>${T(Q.planNone)}</span>`, `<span${K('leadPop.planNoneSub')}>${T(Q.planNoneSub)}</span>`, 0, true)}${D.plans.map((p) => opt(p.months, T(String(Q.planPick || 'Gói {plan}').replace(/\{plan\}/g, p.name)), esc(p.sub || ''), p.price, false, p.months === best)).join('')}${(C.mentorCard || {}).on !== false && D.mentor && Q.mentorPick ? opt('mentor', `<span${K('leadPop.mentorPick')}>${T(Q.mentorPick)}</span>`, `<span${K('leadPop.mentorPickSub')}>${T(Q.mentorPickSub)}</span>`, 0, false) : ''}</fieldset>
     <div class="row2">
       <div class="field"><label for="lp-name">Họ và tên</label><input id="lp-name" name="name" autocomplete="name" required maxlength="80"></div>
       <div class="field"><label for="lp-phone">Số điện thoại (Zalo)</label><input id="lp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>
@@ -431,6 +431,13 @@ ${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
       on('tien-ich') ? sec('tien-ich', 'tien-ich', `<div class="grid g3 minis">${MINIS()}</div>`) : '',
       on('be-dong-hanh') ? sec('be-dong-hanh', 'be-dong-hanh', buddyBlock()) : ''
     ].join('\n');
+    /* Học từng bước (app dẫn đường) + Mentor mua thêm: giá Mentor lấy từ app (admin app › Gói & giá) */
+    const guideBlock = () => { const M = C.mentorCard || {}, DM = D.mentor || {};
+      const row = (x) => `<div class="mt-row"><span class="sh-tx"><b>${esc(x.name)}</b>${x.sub && !x.unit ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sh-price">${vnd(x.price)}${x.unit ? `<small>/${esc(x.unit)}</small>` : ''}</span></div>`;
+      const grp = (k, L) => L && L.length ? `<div class="mt-grp"><span class="lp-l"${K('mentorCard.' + k)}>${T(M[k])}</span>${L.map(row).join('')}</div>` : '';
+      const mentor = M.on !== false && ((DM.session || []).length || (DM.monthly || []).length) ? `<div class="mt-card card rv"><span class="cb-badge"${K('mentorCard.tag')}>${ic('mentor', 14)}${T(M.tag)}</span><h3${K('mentorCard.h')}>${T(M.h)}</h3><p class="muted"${K('mentorCard.p')}>${T(M.p)}</p>${grp('session', DM.session)}${grp('monthly', DM.monthly)}<a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="mentor">${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div>` : '';
+      return `<div class="guide${mentor ? '' : ' solo'}"><ol class="gd-steps">${(C.guideSteps || []).map((x, i) => `<li class="card rv" style="--d:${i * 60}ms"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><span class="gd-n">Bước ${i + 1}</span><h3${K(`guideSteps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`guideSteps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}</ol>${mentor}</div>`; };
+    const guideSec = () => on('dan-buoc') ? sec('dan-buoc', 'dan-buoc', guideBlock()) : '';
     const gameSec = () => on('lam-thu') && ((C.game || {}).items || []).some((x) => x.on !== false) ? sec('lam-thu', 'lam-thu', gameBlock(), { center: true }) : '';
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
@@ -472,6 +479,7 @@ ${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}</div>
 ${gameSec()}
+${guideSec()}
 ${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g2">${exCard('VSTEP')}${exCard('APTIS')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
 ${middle('')}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
@@ -503,6 +511,7 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
 </section></div></div>
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
 ${gameSec()}
+${guideSec()}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
 ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
 ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock()) : ''}

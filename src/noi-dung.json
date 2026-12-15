@@ -282,6 +282,12 @@
    "h2": "300+ học viên đã đạt mục tiêu cùng đội ngũ làm ra app này",
    "p": "Các bạn dưới đây học IELTS tại trung tâm trên nền tảng học online OLMS, cùng cách học với app ITTs: lộ trình rõ ràng, học đều mỗi ngày, sai đâu sửa đó. Cảm nhận của học viên dùng app VSTEP, APTIS sẽ được cập nhật dần.",
    "note": "Trích nguyên văn từ bảng vàng thành tích của IELTS The Tutors."
+  },
+  "dan-buoc": {
+   "on": true,
+   "eyebrow": "Không cần mò mẫm",
+   "h2": "Mở app là biết hôm nay học gì",
+   "p": "App dẫn bạn đi từng bước từ buổi đầu đến ngày thi. Không phải tự tìm bài, không rối giữa nhiều mục."
   }
  },
  "planItems": {
@@ -784,6 +790,37 @@
   "planNoneSub": "Chưa chọn gói, cần hỏi thêm",
   "planPick": "Gói {plan}",
   "btn": "Gửi đăng ký",
-  "or": "Muốn hỏi nhanh?"
+  "or": "Muốn hỏi nhanh?",
+  "mentorPick": "Gói Mentor hỗ trợ",
+  "mentorPickSub": "Theo buổi hoặc theo tháng, tư vấn viên báo chi tiết"
+ },
+ "guideSteps": [
+  {
+   "icon": "clock",
+   "tone": "",
+   "h": "Nhập ngày thi, có ngay lộ trình",
+   "p": "Chọn khóa và ngày thi, app chia buổi học đều đến ngày thi và đếm ngược cho bạn."
+  },
+  {
+   "icon": "play",
+   "tone": "g",
+   "h": "Mỗi ngày chỉ cần bấm Học tiếp",
+   "p": "Trang chủ app hiện sẵn việc hôm nay và buổi đang học dở. Xong buổi là thấy ngay buổi kế tiếp."
+  },
+  {
+   "icon": "guide",
+   "tone": "b",
+   "h": "Có hướng dẫn ngay trong app",
+   "p": "Lần đầu vào, app dẫn đi một vòng các nút chính. Quên cách dùng thì mở Sổ tay hướng dẫn, bé đồng hành nhắc khi bạn bỏ dở."
+  }
+ ],
+ "mentorCard": {
+  "on": true,
+  "tag": "Điểm khác biệt",
+  "h": "Cần người kèm? Thêm Mentor",
+  "p": "Mua thêm gói Mentor theo buổi hoặc theo tháng: có người hỗ trợ và hướng dẫn trọn vẹn suốt quá trình học, hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.",
+  "session": "Theo buổi",
+  "monthly": "Theo tháng",
+  "btn": "Đăng ký Mentor"
  }
 }

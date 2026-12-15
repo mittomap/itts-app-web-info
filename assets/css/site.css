@@ -564,3 +564,21 @@ body.pop-on{overflow:hidden}
 .gm-last[hidden]{display:none}
 .ex-help{margin:18px 0 0;text-align:center;font-size:15px;color:var(--mute)}
 .ex-help a{display:inline-flex;align-items:center;gap:4px;color:var(--acI);font-weight:600}
+
+/* Học từng bước + Mentor */
+.guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.guide.solo{grid-template-columns:1fr}
+.gd-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.gd-steps li{display:flex;gap:16px;align-items:flex-start;padding:20px}
+.gd-steps .ico{width:48px;height:48px;border-radius:14px;flex:none}
+.gd-steps h3{font-size:18px;margin:2px 0 4px}
+.gd-steps p{margin:0;font-size:15px}
+.gd-n{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acI)}
+.mt-card{padding:24px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--acT),var(--card) 40%);border-color:color-mix(in srgb,var(--ac) 30%,var(--line))}
+.mt-card h3{font-size:22px;margin:0}
+.mt-card>p{margin:0;font-size:15px}
+.mt-grp{display:flex;flex-direction:column;gap:6px}
+.mt-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.mt-row .sh-price small{font-weight:600;color:var(--mute);margin-left:2px}
+.mt-card .btn{margin-top:4px}
+@media (max-width:900px){.guide{grid-template-columns:1fr}}

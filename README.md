@@ -19,6 +19,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Số đề luyện tập, đề thi thử theo kỳ thi | `A.PRACTICE`, `A.MOCKS` |
 | Bảng cấu trúc đề VSTEP, APTIS | admin › Thông tin kỳ thi (`VSTEP_FORMAT`, `APTIS_FORMAT`) |
 | Giá gói App Tự học 6 / 12 tháng | admin › Gói & giá (`APP_PLANS`, bỏ gói có Mentor) |
+| Giá Mentor theo buổi, theo tháng (thẻ Mentor) | admin › Gói & giá (`MENTOR`, `MENTOR_MONTHLY`; bỏ gói chấm bài 1-1) |
 | Hotline, email, website, 5 cơ sở | admin › Cài đặt app › Thông tin trung tâm (`CONTACT`) |
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`) |
@@ -92,6 +93,8 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.h
 
 ## Các khối bán hàng mới
 
+- **Học từng bước + Mentor** (ngay sau Chơi thử): 3 bước app dẫn đường (lộ trình theo ngày thi, Học tiếp mỗi ngày, hướng dẫn trong app) và thẻ Mentor mua thêm theo buổi hoặc theo tháng, nút mở popup chọn sẵn Gói Mentor. Sửa ở Quản trị web › Học từng bước, Mentor.
+
 - **Đăng ký mở popup tại chỗ** (không trượt xuống cuối trang): nút trên menu, nút ở đầu trang, nút trên thẻ học phí (chọn sẵn gói), chơi thử, lập lộ trình (điền sẵn lộ trình). Popup cùng kiểu hộp thoại mua gói của app: chọn *tư vấn trước* hoặc *gói muốn mua*, họ tên, số điện thoại, kỳ thi; gửi theo cùng đường với form cuối trang (Google Sheet hoặc chép sang Zalo, gói muốn mua ghi vào ghi chú). Thanh Gọi, Zalo dưới đáy điện thoại, link Zalo ở khối liên hệ và chân trang vẫn mở Zalo trực tiếp. Chữ trong popup sửa ở Quản trị web › Đăng ký tư vấn.
 - **Chơi thử nhiều bộ câu**: câu hỏi gán vào Bộ 1, 2, 3…; chơi lại là sang bộ kế tiếp. Mỗi máy chơi tối đa `game.maxPlays` lượt (mặc định 5, lưu ở `localStorage['itts-web-game']`), hết lượt hiện lời mời đăng ký tư vấn hoặc mua gói.
 - **Chọn kỳ thi ở trang chủ** mở thẳng tới danh sách khóa của trang kỳ thi (`vstep/#khoa-hoc`) để người xem không phải xem lại đầu trang và chơi thử; dưới danh sách khóa có link sang kỳ thi còn lại. Người chưa chọn được có dòng mời đăng ký tư vấn ngay dưới hai thẻ.
@@ -104,7 +107,7 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.h
 
 Rút ra từ bản đánh giá landing cũ:
 
-- Chỉ nói tính năng **app đang có thật**. Không hứa khóa C1, Mentor có sẵn, giáo viên chấm bài, cam kết đậu hay “trọn đời”.
+- Chỉ nói tính năng **app đang có thật**. Không hứa khóa C1, giáo viên chấm bài, cam kết đậu hay “trọn đời”. Mentor chỉ nói đúng như app bán: gói mua thêm theo buổi hoặc theo tháng (giá đồng bộ từ app), không ghi là có sẵn trong gói App Tự học.
 - Viết, Nói trong app là **tự đánh giá**; câu hỏi gửi giáo viên chưa đi tới đâu nên không quảng cáo tính năng Hỏi giáo viên.
 - Nhà tiên tri (tỷ lệ đậu) luôn ghi là ước tính để tham khảo.
 - Không dùng logo của đơn vị tổ chức thi. Chân trang ghi rõ trung tâm không phải đơn vị tổ chức thi, đề trong app không phải đề chính thức.

@@ -85,6 +85,8 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: +A.EARLY.price || 0, label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
       plans: (A.APP_PLANS || []).filter((p) => !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
+      /* Mentor mua thêm (admin › Gói & giá): theo buổi và không giới hạn theo tháng. Gói chấm bài 1-1 (id combo) không đưa lên web */
+      mentor: { price: A.MENTOR_PRICE || 0, session: (A.MENTOR || []).filter((m) => m.id !== 'combo').map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price || A.MENTOR_PRICE || 0, unit: m.qty ? 'buổi' : '' })), monthly: (A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price })) },
       contact: A.CONTACT, buddies,
       /* Module mua thêm (admin › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin › Danh hiệu) */
       modules: Object.values(A.MODULES || {}).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
