@@ -21,6 +21,18 @@
   "barNote": "App ra mắt 1/2027, hạn gói tính từ ngày kích hoạt",
   "gameBtn": "Đăng ký giữ giá"
  },
+ "ctas": {
+  "chiTiet": {
+   "on": true,
+   "ask": "Thấy hợp với cách học này?",
+   "btn": "Đăng ký học"
+  },
+  "quyDoi": {
+   "on": true,
+   "ask": "Biết bậc mình cần rồi?",
+   "btn": "Chọn khóa vừa sức"
+  }
+ },
  "counts": {
   "practice": "100+",
   "mocks": "20+",
