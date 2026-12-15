@@ -137,7 +137,7 @@
     var xpR = +box.dataset.xpR || 10, xpC = +box.dataset.xpC || 5, H0 = +box.dataset.hearts || 5;
     var xpEl = $('[data-xp]', box), hEl = $('[data-hearts]', box), comboEl = $('.gm-combo', box), again = $('[data-again]', box);
     /* Mỗi lượt chơi một bộ câu; chơi lại là sang bộ kế tiếp. Mỗi máy chơi tối đa data-max lượt (đếm khi trả lời câu đầu của bộ). */
-    var MAX = +box.dataset.max || 5, LIM = !box.hasAttribute('data-nolimit'), KEY = 'itts-web-game';
+    var MAX = +box.dataset.max || 5, LIM = !box.hasAttribute('data-nolimit'), KEY = 'itts-web-game' + (document.body.dataset.exam ? '-' + document.body.dataset.exam : '');
     var mem = { plays: 0, next: 0 };
     try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
     var save = function () { if (LIM) try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
@@ -466,8 +466,21 @@
     fPanel.addEventListener('click', function (e) { if (e.target.closest('a')) fSet(false); });
     document.addEventListener('click', function (e) { if (!fPanel.hidden && !fab.contains(e.target)) fSet(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fPanel.hidden) { fSet(false); fBtn.focus(); } });
-    var endForm = $('#dang-ky .ldf');
-    if (endForm && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { fab.classList.toggle('away', x.isIntersecting); if (x.isIntersecting) fSet(false); }); }, { threshold: 0.15 }).observe(endForm);
+    /* Ẩn nút nổi khi người xem đang ở chỗ đã có nút đăng ký/tư vấn (form cuối, Học phí, Mentor) */
+    var fabHide = ['#dang-ky .ldf', '#hoc-phi .plans', '#mentor-them .mt-wrap', '.pl-out'].map(function (q) { return $(q); }).filter(Boolean);
+    if (fabHide.length && 'IntersectionObserver' in window) {
+      var fabIn = new Set();
+      var fabIo = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) fabIn.add(x.target); else fabIn.delete(x.target); }); var away = fabIn.size > 0; fab.classList.toggle('away', away); if (away) fSet(false); }, { threshold: 0.15 });
+      fabHide.forEach(function (el) { fabIo.observe(el); });
+    }
+  }
+
+  /* ---------- Thẻ "Bốn chuyện": cuộn xa tới tính năng thì hiện nút quay lại ---------- */
+  var backPill = $('[data-back-pill]'), vanDe = $('#van-de');
+  if (backPill && vanDe) {
+    $$('#van-de a.pain').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { backPill.hidden = false; }, 400); }); });
+    backPill.addEventListener('click', function () { backPill.hidden = true; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) backPill.hidden = true; }); }, { threshold: 0.3 }).observe(vanDe);
   }
 
   /* ---------- Form đăng ký tư vấn ---------- */

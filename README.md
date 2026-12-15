@@ -54,6 +54,10 @@ Website vẫn là web tĩnh (không có máy chủ), mọi tính năng dưới �
 - **Lập lộ trình thử**: chọn kỳ thi, trình độ, bậc cần đạt, ngày thi, phút học mỗi ngày; tính khóa nên học, số buổi, số tuần, kịp hay không và học phí tham khảo từ đúng số buổi, giá gói của app.
 - **Quy đổi điểm VSTEP** (trang VSTEP): trung bình 4 kỹ năng làm tròn 0,5, xếp bậc theo bảng Quy đổi điểm của app.
 - **Form Đăng ký tư vấn** (cuối mỗi trang): kiểm tra họ tên, số điện thoại; nút "Gửi lộ trình này" điền sẵn kết quả lập lộ trình vào ghi chú.
+- **Nút nổi Tư vấn** tự ẩn khi người xem đang ở chỗ đã có nút đăng ký: bảng Học phí, Mentor, kết quả Lập lộ trình, form cuối trang (để không che nút "Đăng ký gói này").
+- **Thẻ "Bốn chuyện"** (trang VSTEP/APTIS): bấm thẻ cuộn tới tính năng, kèm nút "Quay lại bốn chuyện" (sửa chữ ở Quản trị web › Vì sao hay bỏ dở). Nút tự ẩn khi đã quay về.
+- **Chơi thử** giới hạn 5 lượt tính riêng cho từng trang (trang chủ, VSTEP, APTIS).
+- Trên màn cảm ứng mọi nút, ô nhập trong menu và popup cao tối thiểu 44px.
 - Chọn bé đồng hành đổi màu nhấn, hình và câu thoại của bé trên cả trang.
 - **Early bird**: trong đúng khung giờ cấu hình ở admin app (Gói & giá › Early bird), web hiện dải đếm ngược dưới thanh menu, gạch giá ở Học phí, hiện giá ưu đãi và nút mở trang Khóa học của app; Lập lộ trình tính học phí theo giá ưu đãi. Ngoài khung giờ hoặc đang tắt thì không hiện gì, hết giờ là tự ẩn. Quy tắc giống hệt `A.early()` của app (giờ Việt Nam, chỉ gói App Tự học mua mới). Web đọc bản đồng bộ hằng ngày, sau khi trang tải xong còn đọc thêm `content-data.js` đang chạy của app, nên xuất bản trong admin là web theo ngay, không cần chờ đồng bộ.
 

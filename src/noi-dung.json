@@ -49,11 +49,11 @@
  "exams": {
   "VSTEP": {
    "seoTitle": "Luyện thi VSTEP online: khóa A2, B1, B2, luyện đề | App ITTs",
-   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa A2, B1, B2 và Luyện đề, {sessions} buổi học, {practice} đề luyện Nghe Đọc Viết Nói, thi thử quy đổi điểm.",
+   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa A2, B1, B2 và Luyện đề, {sessions} buổi học, {practice} đề luyện Nghe Đọc Viết Nói, thi thử quy đổi điểm Nghe, Đọc.",
    "name": "Luyện thi VSTEP",
    "eyebrow": "Luyện thi VSTEP trên app ITTs",
    "h1": "Luyện thi *VSTEP* online: A2, B1, B2 và luyện đề",
-   "lead": "{courses} khóa VSTEP, {sessions} buổi học ngắn và {practice} đề luyện Nghe, Đọc, Viết, Nói theo đúng dạng câu VSTEP. Có thi thử quy đổi điểm, lộ trình đến ngày thi.",
+   "lead": "{courses} khóa VSTEP, {sessions} buổi học ngắn và {practice} đề luyện Nghe, Đọc, Viết, Nói theo đúng dạng câu VSTEP. Có thi thử quy đổi điểm Nghe, Đọc và lộ trình đến ngày thi.",
    "checks": [
     "Giải thích từng câu",
     "[Học phí từ {perMonth}/tháng](#hoc-phi)",
@@ -79,19 +79,19 @@
    "courses": [
     {
      "id": "vstep-a2",
-     "out": "Đầu ra A2",
+     "out": "Mục tiêu A2",
      "desc": "Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.",
      "main": false
     },
     {
      "id": "vstep-b1",
-     "out": "Đầu ra B1",
+     "out": "Mục tiêu B1",
      "desc": "Đủ 4 kỹ năng theo đúng dạng đề VSTEP, có Mini Mock và 2 Full Mock làm trên máy.",
      "main": true
     },
     {
      "id": "vstep-b2",
-     "out": "Đầu ra B2",
+     "out": "Mục tiêu B2",
      "desc": "Đọc bài dài, nghe bài giảng, viết luận và nói lập luận về chủ đề xã hội.",
      "main": false
     },
@@ -141,7 +141,7 @@
     },
     {
      "id": "aptis-b1",
-     "out": "Đầu ra B1",
+     "out": "Mục tiêu B1",
      "desc": "Luyện đủ 4 kỹ năng và phần Core để đạt B1, có Mock giữa khóa và cuối khóa.",
      "main": true
     },
@@ -153,7 +153,7 @@
     },
     {
      "id": "aptis-b2",
-     "out": "Đầu ra B2",
+     "out": "Mục tiêu B2",
      "desc": "Ngữ pháp nâng cao, đọc nghe bài dài và email trang trọng, Mock đủ 5 phần.",
      "main": false
     }
@@ -196,7 +196,8 @@
    "p": "Bấm vào từng thẻ để xem app giúp bạn vượt qua chuyện đó.",
    "go": "Xem app giúp thế nào",
    "home": false,
-   "h2Exam": "Bốn chuyện làm người tự luyện {ex} hay bỏ giữa chừng"
+   "h2Exam": "Bốn chuyện làm người tự luyện {ex} hay bỏ giữa chừng",
+   "back": "Quay lại bốn chuyện"
   },
   "xem-app": {
    "on": true,
@@ -450,8 +451,8 @@
    "id": "thi-thu",
    "on": true,
    "eyebrow": "Thi thử",
-   "h3": "Thi thử VSTEP đủ 4 kỹ năng, quy đổi điểm",
-   "p": "Đề thi thử theo đúng cấu trúc VSTEP: Nghe nghe một lần, đồng hồ từng phần, nộp phần nào là khóa phần đó. Xong bài có điểm quy đổi và nhận xét thời gian làm từng câu.",
+   "h3": "Thi thử VSTEP đủ 4 kỹ năng, quy đổi điểm Nghe, Đọc",
+   "p": "Đề thi thử theo đúng cấu trúc VSTEP: Nghe nghe một lần, đồng hồ từng phần, nộp phần nào là khóa phần đó. Xong bài, Nghe và Đọc có điểm quy đổi; Viết và Nói tự đánh giá theo tiêu chí. Có nhận xét thời gian làm từng câu.",
    "h3Aptis": "Thi thử APTIS đủ 5 phần như ngày thi",
    "pAptis": "Đề thi thử đi đúng thứ tự Core, Đọc, Nghe, Viết, Nói, đồng hồ từng phần. Nói có đồng hồ chuẩn bị và nói, câu mẫu hiện sau khi nộp.",
    "items": [
@@ -802,9 +803,9 @@
  ],
  "mentorCard": {
   "on": true,
-  "tag": "Khi bạn cần",
-  "h": "Luôn có Mentor đồng hành",
-  "p": "Gặp chỗ khó hay muốn có người kèm? Thêm gói Mentor theo buổi hoặc theo tháng để được hỗ trợ và hướng dẫn trọn vẹn suốt quá trình học: hỏi bài, chữa bài Viết và Nói, theo sát lộ trình của bạn.",
+  "tag": "Gói thêm",
+  "h": "Mentor hỗ trợ khi bạn cần",
+  "p": "Gói thêm, không bắt buộc. Khi gặp chỗ khó hay muốn có người kèm, mua Mentor theo buổi hoặc theo tháng để hỏi bài và nhờ chữa bài.",
   "session": "Theo buổi",
   "monthly": "Theo tháng",
   "btn": "Hỏi về gói Mentor"

@@ -8,7 +8,7 @@
   --line:#DADDE3;--line2:#C3C8D1;--soft:#ECEEF2;--soft2:#F6F7F9;
   --red:#E11D2A;--redD:#A3141F;--redT:#FDECEC;--redI:#B4141F;
   --grn:#1E9E57;--grnD:#137A42;--grnT:#E3F7EA;--grnI:#11703F;
-  --blu:#1D4ED8;--bluT:#E8F0FE;--pur:#5B2DB3;--purT:#F1EAFD;--amb:#B26A00;--ambT:#FFF4E0;
+  --blu:#1D4ED8;--bluT:#E8F0FE;--pur:#5B2DB3;--purT:#F1EAFD;--amb:#8A5200;--ambT:#FFF4E0;
   --radius:16px;
   --shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);
   /* Màu nhấn theo bé đồng hành (giống app: Hồ sơ › Giao diện › Theo bé đồng hành) */
@@ -178,7 +178,7 @@ main{display:block}
 .feat .pic.ph .phone{max-width:270px}
 .feat .say{margin-top:18px;display:flex;align-items:center;gap:10px}
 .feat .say .mascot{width:44px;height:44px;flex:none}
-@media (max-width:860px){.feat{grid-template-columns:1fr}.feat.rev .txt{order:0}.feat .pic.ph .phone{max-width:260px}}
+@media (max-width:860px){.feat,.feat.rev{grid-template-columns:1fr}.feat.rev .txt{order:0}.feat .pic.ph .phone{max-width:260px}}
 
 /* Thẻ tính năng nhỏ */
 .mini{padding:20px;display:flex;flex-direction:column;gap:10px}
@@ -201,7 +201,7 @@ main{display:block}
 .course{padding:22px;display:flex;flex-direction:column;gap:10px}
 .course .lv{display:flex;align-items:center;gap:12px}
 .course .badge{width:56px;height:56px;border-radius:14px;border:2px solid var(--grnI);color:var(--grnI);display:grid;place-items:center;text-align:center;line-height:1;font-weight:700;font-size:20px;flex:none;background:var(--grnT)}
-.course .badge small{display:block;font-size:8.5px;letter-spacing:.4px;font-weight:700;margin-bottom:3px}
+.course .badge small{display:block;font-size:10.5px;letter-spacing:.3px;font-weight:700;margin-bottom:3px}
 .course h3{font-size:19px}
 .course p{font-size:14.5px;color:var(--mute);line-height:1.5}
 .course .meta{display:flex;flex-wrap:wrap;gap:6px}
@@ -695,3 +695,9 @@ input[type=checkbox]+.sh-tx{}
 .mt-act{display:flex;justify-content:center;margin-top:16px}
 @media (max-width:760px){.mt-wrap{grid-template-columns:1fr}}
 .guide.solo .gd-steps li{flex-direction:column;align-items:flex-start;gap:12px}
+/* Vùng chạm tối thiểu 44px trên màn cảm ứng */
+@media (pointer:coarse){.btn-sm,.nav a,.nav-gear,.top .cta{min-height:44px}.nav-gear{width:44px}.dlg-x{width:44px;height:44px;top:6px;right:6px}.dlg-lead .field input,.dlg-lead .field select{min-height:44px}}
+/* Nút quay lại "Bốn chuyện" (dùng lại .btn .btn-sm .b-o) */
+.back-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:59;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.back-pill[hidden]{display:none}
+@media (max-width:640px){.back-pill{left:max(16px,env(safe-area-inset-left));transform:none}}

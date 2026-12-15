@@ -166,7 +166,7 @@
       const [h3, hk] = pick('h3'), [p, pk] = pick('p'), [items, ik] = pick('items'), [ref] = pick('img');
       const dec = DECOR[f.id] || { chips: [['tl', 'check', 'g'], ['br', 'sparkle', '']] };
       const cos = (f.chips || []).slice(0, 2).map((t, j) => { const d = dec.chips[j] || dec.chips[0]; return coChip(d[0], d[1], T(t), d[2]); }).join('') + (dec.say && devOf(ref) === 'phone' ? coSay.apply(null, dec.say) : '');
-      const extraHtml = f.id === 'hoc-nhu-choi' ? `<div class="titles">${(D.titles || []).slice(0, 6).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : '';
+      const extraHtml = f.id === 'hoc-nhu-choi' ? `<div class="titles">${(D.titles || []).filter((t) => !t.exam || !VARS.ex || t.exam === VARS.ex).slice(0, 6).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : '';
       return `<div class="feat${n % 2 ? ' rev' : ''}"${f.id ? ` id="${esc(f.id)}"` : ''}><div class="txt rv"><div class="eyebrow"${K(key + '.eyebrow')}>${T(f.eyebrow)}</div><h3${K(key + '.' + hk)}>${T(h3)}</h3><p${K(key + '.' + pk)}>${T(p)}</p>${items && items.length ? checks(items, key + '.' + ik) : ''}${extraHtml}</div><div class="pic">${stage(device(ref, f.alt || h3), cos, devOf(ref) === 'laptop' ? 'lap' : 'ph')}</div></div>`;
     }).join('');
 
@@ -314,7 +314,7 @@
     const courseCards = (ex) => `<div class="grid g4">${byExam(ex).map((c, k) => {
       const [m, i] = courseInfo(ex, c.id), key = `exams.${ex}.courses.${i}`;
       return `<article class="course card rv${m.main ? ' main' : ''}" style="--d:${k * 60}ms">
-  <div class="lv"><span class="badge"><span><small>${c.id.endsWith('-ld') ? 'MỤC TIÊU' : 'ĐẦU RA'}</small>${esc(c.id.endsWith('-ld') ? 'Đề' : c.target)}</span></span><div><h3>${esc(c.name)}</h3><span class="muted" style="font-size:13.5px"${i >= 0 ? K(key + '.out') : ''}>${T(m.out || '')}</span></div></div>
+  <div class="lv"><span class="badge"><span><small>${'MỤC TIÊU'}</small>${esc(c.id.endsWith('-ld') ? 'Đề' : c.target)}</span></span><div><h3>${esc(c.name)}</h3><span class="muted" style="font-size:13.5px"${i >= 0 ? K(key + '.out') : ''}>${T(m.out || '')}</span></div></div>
   <div class="meta"><span class="tag">${c.sessions} buổi</span><span class="tag">~${c.mins || 45} phút/buổi</span></div>
   <p${i >= 0 ? K(key + '.desc') : ''}>${T(m.desc || '')}</p>
   <a class="lk" href="${appLink('#/khoa-hoc/' + c.id)}" data-track="app" rel="noopener"><span${K('sections.khoa-hoc.link')}>${T((SEC['khoa-hoc'] || {}).link)}</span> ${ic('ext', 14)}</a>
@@ -465,7 +465,7 @@ ${fabBlock()}
 
     /* Các khối giữa trang, dùng chung cho trang chủ và trang kỳ thi */
     const middle = (ex) => [
-      on('van-de') ? sec('van-de', 'van-de', painBlock()) : '',
+      on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
       on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
             on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
       on('chi-tiet') ? `<section class="sec sec-tight"><div class="wrap">${FEATS(ex)}</div></section>` : '',
@@ -625,6 +625,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
   }
 
   render.EXTRA_ICONS = {
+    up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
