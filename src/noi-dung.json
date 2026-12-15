@@ -596,14 +596,14 @@
    "on": true,
    "eyebrow": "Học phí",
    "h2": "Học một khóa vừa cần, hay trọn lộ trình cho chắc phần",
-   "p": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử của kỳ thi. Học trên điện thoại và máy tính.",
-   "pExam": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử {ex}. Học trên điện thoại và máy tính.",
+   "p": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử của kỳ thi. Học trên điện thoại hoặc máy tính.",
+   "pExam": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử {ex}. Học trên điện thoại hoặc máy tính.",
    "bestTag": "Nên chọn",
    "note": "Đã có khóa lẻ cùng kỳ thi thì nâng lên Trọn bộ chỉ trả phần chênh lệch. Học phí không hoàn lại.",
    "leItems": [
     "1 khóa bạn chọn, hạn riêng tính từ ngày mua",
     "Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi",
-    "Gia hạn đúng giá này khi hết hạn"
+    "Gia hạn theo giá thường khi hết hạn"
    ],
    "fullItems": [
     "Mở cả {n} khóa {kythi} trong lộ trình",
@@ -915,7 +915,7 @@
   },
   {
    "q": "Đăng ký và thanh toán thế nào?",
-   "a": "Nhắn Zalo hoặc gọi hotline. Tư vấn viên giúp bạn chọn khóa, báo giá và hướng dẫn thanh toán, sau đó mở khóa học cho bạn."
+   "a": "Bấm Đăng ký tư vấn hoặc nút Chọn ở Học phí, chọn gói rồi để lại họ tên, số điện thoại (hoặc nhắn Zalo, gọi hotline). Tư vấn viên gọi lại xác nhận gói, báo giá và hướng dẫn thanh toán, sau đó mở khóa học cho bạn."
   }
  ],
  "leadForm": {

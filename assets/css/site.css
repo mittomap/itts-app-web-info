@@ -828,8 +828,19 @@ body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:no
 @media (pointer:coarse){.eb-x{width:44px;height:44px}}
 .gm-q[data-long] .tile{width:100%;justify-content:flex-start;text-align:left;font-size:15px}
 .gm-q[data-long] .gm-line{flex-direction:column;align-items:stretch}
-@media (max-width:760px){.eb-bar{flex-wrap:nowrap}.eb-tx{flex-basis:auto;flex:none}.eb-tx [data-eb-f=text]{display:none}.eb-bar .up-cd{margin-right:auto;font-size:12.5px}.eb-bar .btn{height:36px;padding:0 12px}body.eb-on .fab{bottom:calc(76px + env(safe-area-inset-bottom))}}
-@media (max-width:380px){.eb-ic{display:none}}
+.eb-short{display:none}
+.eb-plan .eb-pl{color:inherit;margin-right:2px}.eb-plan .eb-pl::after{content:' ·'}
+/* Điện thoại: thanh 2 hàng, luôn nằm trong màn hình. Hàng 1: nhãn + câu ngắn + nút ẩn; hàng 2: đồng hồ + nút */
+@media (max-width:760px){
+  .eb-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"tx tx x" "cd btn btn";gap:4px 8px;left:8px;right:8px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:8px 6px 8px 12px}
+  .eb-ic{display:none}
+  .eb-tx{grid-area:tx;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;align-self:center}.eb-tx .eb-l{letter-spacing:0;margin-right:4px}
+  .eb-tx .eb-long{display:none}.eb-short{display:inline}
+  .eb-bar .up-cd{grid-area:cd;justify-self:start;align-self:center;font-size:12.5px;margin:0}
+  .eb-bar .btn{grid-area:btn;height:36px;padding:0 14px}
+  .eb-x{grid-area:x;width:40px;height:32px;justify-self:end}
+  body.eb-on .fab{bottom:calc(112px + env(safe-area-inset-bottom))}
+}
 .lp-inc{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:13.5px}
 .lp-inc-l{font-weight:600;color:var(--ink2)}
 .lp-chips{display:inline-flex;flex-wrap:wrap;gap:6px}.lp-chips[hidden]{display:none}
@@ -846,3 +857,28 @@ body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:no
 
 /* Tiêu đề 2 dòng ngắt cân, thường rơi đúng dấu phẩy, dấu hỏi giữa hai vế có vần */
 h1,h2{text-wrap:balance}
+html,body{overflow-x:clip}
+/* Popup đăng ký: dòng tổng + nút gửi ghim ở đáy khung, lúc nào cũng thấy giá và nút */
+.lp2 .lp-foot{position:sticky;bottom:-24px;z-index:3;margin:0 -24px -24px;padding:10px 24px 16px;background:var(--card);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 20px -14px rgba(18,21,28,.25)}
+.lp2 .lp-foot .btn{width:100%}
+.lp2.more::after,.lp2 .dlg-more{display:none!important}
+@media (max-width:520px){.lp2 .lp-foot{bottom:-18px;margin:0 -14px -18px;padding:8px 14px 12px}.lp2 .lp-foot .lp-cart{min-height:54px;padding:6px 12px}}
+.lp2 .lp-seg small s{opacity:.7;margin-right:2px}
+.lp-pickex{margin:0;font-size:13px;color:var(--mute);font-style:italic}
+.lp-own{display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}.lp-own input{accent-color:var(--ac);width:18px;height:18px;flex:none}
+.lp-hold{display:flex;gap:6px;align-items:flex-start;margin:0;font-size:12.5px;color:var(--redI)}.lp-hold svg{flex:none;margin-top:2px}
+.lp-tiles{display:flex;flex-wrap:wrap;gap:6px}.lp-tiles .tile{padding:7px 11px;font-size:13px;min-height:36px}
+.lp-tiles .tile[aria-checked=true]{border-color:var(--ac);background:var(--acT);color:var(--acI)}
+.lp-slot [data-lp-pane=tv] .checks{margin:0;font-size:13.5px}
+.agree.bad{color:var(--redI)}.agree.bad input{outline:2px solid var(--red);outline-offset:1px}
+.eb-tag{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
+.lp-slot [data-lp-fullnote] [hidden]{display:none}
+.lp-when .lp-l2{padding-left:0}
+.lp-tiles .tile{min-height:34px;padding:5px 10px;font-size:13px;border-radius:10px;box-shadow:0 2px 0 var(--line)}
+.lp-slot [data-lp-pane=tv] ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.lp-slot [data-lp-pane=tv] li{font-size:13.5px}
+.lp-slot [data-lp-pane=tv] li{display:flex;gap:6px;align-items:flex-start}.lp-slot [data-lp-pane=tv] li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--grnI,#1f8a4c)}
+
+/* Dải giá ngắn dưới các khóa (trang kỳ thi) */
+.price-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin:20px auto 0;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);max-width:900px;font-size:14.5px}
+.price-strip .price{font-size:18px;color:var(--acI);margin:0;display:inline}.price-strip .price small{font-size:12.5px;color:var(--mute);font-weight:500}.price-strip .price s{font-size:13px;color:var(--mute);font-weight:500}
