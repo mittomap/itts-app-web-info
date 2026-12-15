@@ -6,6 +6,10 @@
   "appUrl": "https://mittomap.github.io/ITTs-Appweb/",
   "zalo": "https://zalo.me/{zalo}",
   "zaloPhone": "0359253864",
+  "fanpages": [
+   "https://www.facebook.com/thetutorseducation",
+   "https://www.facebook.com/ieltsthetutors"
+  ],
   "buddy": "cam",
   "rememberBuddy": true,
   "adminLink": true

@@ -22,10 +22,20 @@
   let stale = false, saved;
   /* Máy đã mở Quản trị web thì web hiện bánh răng trên menu (khách lạ không thấy) */
   try { localStorage.setItem('itts-web-admin', '1'); } catch (e) { /* chế độ riêng tư */ }
-  try { const x = JSON.parse(localStorage.getItem(DK) || 'null'); if (x && x.C) { saved = x.C; stale = x.base !== BH && !same(x.C, BASE); } } catch (e) { /* bỏ qua */ }
+  /* Gộp nháp với bản đang chạy: chỉ giữ chỗ anh đã sửa trong nháp, chỗ không sửa thì lấy giá trị mới nhất của web
+     (nháp cũ không lưu bản gốc: ô trống trong nháp lấy giá trị web đang dùng). */
+  const plain = (v) => v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dr, b0, nb, legacy) => {
+    if (same(dr, nb)) return clone(nb);
+    if (legacy ? (dr == null || dr === '') && nb != null && nb !== '' : same(dr, b0)) return clone(nb);
+    if (Array.isArray(dr) && Array.isArray(nb) && dr.length === nb.length) return dr.map((v, i) => merge(v, b0 && b0[i], nb[i], legacy));
+    if (plain(dr) && plain(nb)) { const o = {}; Object.keys(Object.assign({}, nb, dr)).forEach((k) => { if (k in dr) o[k] = merge(dr[k], b0 && b0[k], nb[k], legacy); else if (legacy || !(b0 && k in b0)) o[k] = clone(nb[k]); }); return o; }
+    return dr;
+  };
+  try { const x = JSON.parse(localStorage.getItem(DK) || 'null'); if (x && x.C) { saved = x.base === BH ? x.C : merge(x.C, x.B, BASE, !x.B); stale = x.base !== BH && !same(saved, BASE); } } catch (e) { /* bỏ qua */ }
   if (!saved) saved = clone(BASE);
   let W = clone(saved);
-  const store = () => { try { if (same(saved, BASE)) localStorage.removeItem(DK); else localStorage.setItem(DK, JSON.stringify({ base: BH, C: saved, at: Date.now() })); } catch (e) { toast('Máy này không cho lưu nháp (chế độ riêng tư?).'); } };
+  const store = () => { try { if (same(saved, BASE)) localStorage.removeItem(DK); else localStorage.setItem(DK, JSON.stringify({ base: BH, B: BASE, C: saved, at: Date.now() })); } catch (e) { toast('Máy này không cho lưu nháp (chế độ riêng tư?).'); } };
 
   /* ---------- Đường dẫn trong nội dung: 'sections.van-de.h2', 'faq.2.q' ---------- */
   const seg = (p) => String(p).split('.');
@@ -103,7 +113,7 @@
       { t: 'Chân trang', f: [['footer.about', 'Giới thiệu ngắn', 'area'], ['footer.legal', 'Ghi chú pháp lý', 'area']] }
     ] },
     { g: 'Cài đặt', id: 'lien-ket', name: 'Liên kết và form', icon: 'link', cards: [
-      { t: 'Liên kết', f: [['settings.adminLink', 'Hiện bánh răng vào Quản trị web ở góc phải menu (tắt khi không cần)', 'sw'], ['settings.appUrl', 'Đường dẫn app học', 'text', { mono: true }], ['settings.zaloPhone', 'Số Zalo của trung tâm (hiện ở chân trang, liên hệ, nút nổi; trống = dùng hotline)', 'text', { mono: true }], ['settings.zalo', 'Link Zalo ({zalo} = số Zalo ở trên, {hotline} = hotline trong app)', 'text', { mono: true }]] },
+      { t: 'Liên kết', f: [['settings.adminLink', 'Hiện bánh răng vào Quản trị web ở góc phải menu (tắt khi không cần)', 'sw'], ['settings.appUrl', 'Đường dẫn app học', 'text', { mono: true }], ['settings.zaloPhone', 'Số Zalo của trung tâm (hiện ở chân trang, liên hệ, nút nổi; trống = dùng hotline)', 'text', { mono: true }], ['settings.zalo', 'Link Zalo ({zalo} = số Zalo ở trên, {hotline} = hotline trong app)', 'text', { mono: true }], ['settings.fanpages', 'Fanpage (mỗi dòng một đường dẫn facebook.com/…; hiện ở chân trang và khai báo cho Google; trống = dùng Facebook trong app)', 'list', { mono: true }]] },
       { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Mỗi lượt đăng ký (popup và form cuối trang) thành một dòng trong Google Sheet. Để trống ô địa chỉ: form chép nội dung rồi mở Zalo để người học tự dán. Đổi sang Sheet khác: 1) mở Sheet mới › Tiện ích mở rộng › Apps Script, xóa mã mẫu, dán mã ở scripts/google-apps-script.gs (nút Xem mã Apps Script), Lưu; 2) Triển khai › Tùy chọn triển khai mới › Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai › Triển khai, cấp quyền; 3) chép đường dẫn kết thúc bằng /exec dán vào ô dưới, Lưu và xuất bản. Mở đường dẫn /exec trên trình duyệt thấy ok:true là đã chạy. Không dán link Google Sheet vào web: Sheet chứa số điện thoại học viên, chỉ chia sẻ cho người trong trung tâm. Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Địa chỉ nhận form (đường dẫn …/exec của Apps Script)', 'text', { mono: true }]], links: [['Xem mã Apps Script', 'https://github.com/mittomap/itts-app-web-info/blob/main/scripts/google-apps-script.gs']] },
       { t: 'Tên miền', d: 'Điền tên miền riêng (ví dụ thetutors.edu.vn, không có https://) khi đã trỏ tên miền về GitHub Pages; để trống là chạy trên địa chỉ GitHub. Canonical, sitemap, ảnh chia sẻ tự đổi theo.', f: [['settings.domain', 'Tên miền riêng', 'text', { mono: true }], ['settings.githubPagesUrl', 'Địa chỉ GitHub Pages', 'text', { mono: true }], ['settings.siteName', 'Tên trang (hiện khi chia sẻ link)', 'text']] }
     ] },
@@ -184,7 +194,7 @@
     return `<div class="ad-ph"><div><h1>Giá, Early bird, liên hệ</h1><p class="ad-mute">Các mục này lấy từ app mỗi ngày (bản đồng bộ ${esc(String(D.syncedAt || '').replace('T', ' ').slice(0, 16))}), nên chỉ sửa một chỗ là app và web cùng đổi. Early bird web còn đọc thẳng bản app đang chạy nên bật trong admin app là web hiện ngay.</p></div></div>
       <section class="ad-card"><div class="ad-ch"><h2>Gói & giá</h2>${lk('goi-app')}</div><ul class="ad-ul">${(D.plans || []).concat(D.bundles || []).map((p) => `<li><span>${esc(p.name)} <span class="ad-mute">· ${esc(p.sub)}</span></span><b>${Number(p.price).toLocaleString('de-DE')}đ</b></li>`).join('')}</ul></section>
       <section class="ad-card"><div class="ad-ch"><h2>Early bird</h2><span class="ad-tag ${E.on && E.start ? 'amb' : ''}">${E.on && E.start ? 'Đã hẹn ' + esc(E.start) : 'Đang tắt'}</span>${lk('early-bird')}</div><p class="ad-help">${E.on && E.start ? `Bắt đầu ${esc(E.start)} (giờ Việt Nam), kéo dài ${E.hours} giờ, giá ${Number(E.price || 0).toLocaleString('de-DE')}đ. Trong khung giờ này web hiện dải đếm ngược dưới menu và gạch giá ở Học phí; hết giờ tự ẩn.` : 'Bật trong admin app (chọn giờ bắt đầu, số giờ, giá). Web tự hiện dải đếm ngược và giá ưu đãi đúng khung giờ đó.'}</p><p class="ad-help">Web đang: <b>${esc(({ app: 'Theo app', web: 'Web tự đặt', off: 'Tắt trên web' })[(W.earlyWeb || {}).mode || 'app'])}</b>. Đổi ở <a href="#/early-bird">Cài đặt › Early bird</a>.</p></section>
-      <section class="ad-card"><div class="ad-ch"><h2>Thông tin trung tâm</h2>${lk('thong-tin-trung-tam')}</div><ul class="ad-ul"><li><span>Hotline, Zalo</span><b>${esc(CT.hotline)}</b></li><li><span>Email</span><b>${esc(CT.email)}</b></li><li><span>Cơ sở</span><b>${(CT.branches || []).length}</b></li></ul></section>
+      <section class="ad-card"><div class="ad-ch"><h2>Thông tin trung tâm</h2>${lk('thong-tin-trung-tam')}</div><ul class="ad-ul"><li><span>Hotline</span><b>${esc(CT.hotline)}</b></li><li><span>Zalo</span><b>${esc((W.settings || {}).zaloPhone || CT.hotline)}</b></li><li><span>Fanpage</span><b>${esc(((W.settings || {}).fanpages || [CT.facebook]).filter(Boolean).map((u) => String(u).replace(/^https?:\/\/(www\.)?/, '')).join(', '))}</b></li><li><span>Email</span><b>${esc(CT.email)}</b></li><li><span>Cơ sở</span><b>${(CT.branches || []).length}</b></li></ul></section>
       <section class="ad-card"><div class="ad-ch"><h2>Khóa học</h2>${lk('khoa-hoc')}</div><ul class="ad-ul">${D.courses.map((c) => `<li><span>${esc(c.name)}</span><span class="ad-mute">${c.sessions} buổi · ${c.mins || 45} phút</span></li>`).join('')}</ul></section>
       <section class="ad-card"><div class="ad-ch"><h2>Bạn đồng hành, module</h2>${lk('ban-dong-hanh', 'Bạn đồng hành')}${lk('module', 'Module')}</div><p class="ad-help">Tên, tính cách, câu thoại, màu của ba bé và giá, mô tả các module. Bé hiện đầu tiên trên web chọn ở <a href="#/be-giao-dien">Bé và giao diện</a>.</p></section>`;
   }

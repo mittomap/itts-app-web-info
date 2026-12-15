@@ -23,6 +23,7 @@
     const hotlineText = hotline.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
     /* Số Zalo riêng (Quản trị web › Cài đặt › Số Zalo), trống thì dùng hotline */
     const zaloNum = String(S.zaloPhone || CT.zalo || hotline).replace(/\D/g, '');
+    const fanpages = () => { const l = (Array.isArray(S.fanpages) ? S.fanpages : []).map((u) => String(u || '').trim()).filter((u) => /^https?:\/\//.test(u)); return l.length ? l : [CT.facebook].filter(Boolean); };
     const zaloText = zaloNum.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
     const telLabel = 'Hotline ' + hotlineText, zaloLabel = 'Zalo ' + zaloText; /* cách ghi số thống nhất mọi nơi */
     const zalo = String(S.zalo || 'https://zalo.me/{zalo}').replace('{zalo}', zaloNum).replace('{hotline}', hotline);
@@ -375,7 +376,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 
     const orgLd = {
       '@type': 'EducationalOrganization', '@id': site + '#org', name: CT.brand || 'The Tutors', legalName: CT.company, url: site, logo: site + 'assets/img/logo.png',
-      telephone: '+84' + hotline.replace(/^0/, ''), email: CT.email, sameAs: [CT.website, CT.facebook].filter(Boolean),
+      telephone: '+84' + hotline.replace(/^0/, ''), email: CT.email, sameAs: [CT.website].concat(fanpages()).filter(Boolean),
       address: (CT.branches || []).map((b) => ({ '@type': 'PostalAddress', streetAddress: b.replace(/\s*\(cũ:[^)]*\)/, ''), addressLocality: 'TP. Hồ Chí Minh', addressCountry: 'VN' }))
     };
     const courseLd = (ex) => ({ '@type': 'ItemList', name: `Khóa ${ex} trên app ITTs`, itemListElement: byExam(ex).map((c, i) => {
@@ -509,7 +510,7 @@ ${body}
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
       <div><h2>Khóa học</h2><ul><li><a href="${pre}vstep/">${T(NV.vstep)} A2, B1, B2</a></li><li><a href="${pre}aptis/">${T(NV.aptis)} A2, B1, B2</a></li>${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}<li><a href="${appLink()}" data-track="app" rel="noopener">Mở app học</a></li></ul></div>
-      <div><h2>Liên hệ</h2><ul><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li><li><a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></li></ul></div>
+      <div><h2>Liên hệ</h2><ul><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></li>`).join('')}<li><a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></li></ul></div>
     </div>
     <div class="legal">
       <p>© ${new Date().getFullYear()} ${esc(CT.company)}.</p>
