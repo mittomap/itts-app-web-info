@@ -14,6 +14,18 @@
   "rememberBuddy": true,
   "adminLink": true
  },
+ "counts": {
+  "practice": "100+",
+  "mocks": "20+",
+  "VSTEP": {
+   "practice": "50+",
+   "mocks": "10+"
+  },
+  "APTIS": {
+   "practice": "50+",
+   "mocks": "10+"
+  }
+ },
  "analytics": {
   "ga4": "",
   "googleAds": "",
@@ -31,7 +43,7 @@
   "jumpLabel": "Xem nhanh trên trang này"
  },
  "footer": {
-  "about": "App tự học tiếng Anh của {brand}, dành cho người luyện thi VSTEP và APTIS. Học trên trình duyệt máy tính và điện thoại.",
+  "about": "App tự học tiếng Anh của {brand}, dành cho người luyện thi VSTEP và APTIS. Học trên điện thoại hoặc máy tính, tiến độ lưu trên máy đang dùng.",
   "legal": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi; bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức."
  },
  "home": {
@@ -601,8 +613,8 @@
    "on": true,
    "eyebrow": "Học phí",
    "h2": "Học một khóa vừa cần, hay trọn lộ trình cho chắc phần",
-   "p": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử của kỳ thi. Học trên điện thoại hoặc máy tính.",
-   "pExam": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử {ex}. Học trên điện thoại hoặc máy tính.",
+   "p": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử của kỳ thi. Học trên điện thoại hoặc máy tính, tiến độ lưu trên máy đang dùng.",
+   "pExam": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử {ex}. Học trên điện thoại hoặc máy tính, tiến độ lưu trên máy đang dùng.",
    "bestTag": "Nên chọn",
    "trust": [
     "Tư vấn viên gọi xác nhận gói rồi mới thanh toán",
@@ -938,6 +950,7 @@
   "title": "Đăng ký tư vấn",
   "sub": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa. Không mất phí.",
   "notePlaceholder": "Ví dụ: thi tháng 3, cần B1 để tốt nghiệp",
+  "studentLabel": "Tôi đang là học viên The Tutors",
   "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
   "btn": "Gửi đăng ký",
   "thanks": "Trung tâm đã nhận thông tin. Tư vấn viên sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc.",
@@ -1241,8 +1254,8 @@
     "on": true,
     "t": "messenger",
     "h": "Nhắn tin qua Messenger",
-    "s": "m.me/ieltsthetutors",
-    "href": "https://m.me/ieltsthetutors"
+    "s": "m.me/thetutorseducation",
+    "href": "https://m.me/thetutorseducation"
    },
    {
     "on": true,
