@@ -1,0 +1,552 @@
+/* =========================================================
+   DỰNG HTML CÁC TRANG (dùng chung cho build.js và trang quản trị /quan-tri/)
+   - C: nội dung web (src/noi-dung.json, sửa trong /quan-tri/)
+   - D: dữ liệu lấy từ app (src/app-data.json, đồng bộ hằng ngày, KHÔNG sửa tay)
+   - env: { V: số phiên bản file, today: 'YYYY-MM-DD', clips: [tên clip có sẵn], edit: true khi xem trước trong quản trị }
+   Trả về { 'index.html': '...', 'vstep/index.html': '...', ... }. Không đọc/ghi file, nên chạy được cả trên trình duyệt.
+   Chữ trong noi-dung.json:
+   - {brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {hotline} {titles} ... tự điền số liệu thật của app
+   - **chữ đậm**, *chữ nhấn màu* (tiêu đề lớn), [chữ liên kết](#hoc-phi)
+   ========================================================= */
+(function (root) {
+  function render(C, D, env) {
+    env = env || {};
+    const S = C.settings || {};
+    const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const vnd = (n) => Number(n).toLocaleString('de-DE') + 'đ';
+    const today = env.today || new Date().toISOString().slice(0, 10);
+    const V = env.V || '1';
+    const clips = new Set(env.clips || []);
+    const K = (p) => env.edit ? ` data-ck="${esc(p)}"` : ''; /* đánh dấu chữ để bấm trong khung xem trước là mở đúng ô sửa */
+    const CT = D.contact || {};
+    const hotline = String(CT.hotline || '').replace(/\D/g, '');
+    const hotlineText = hotline.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
+    const zalo = String(S.zalo || 'https://zalo.me/{hotline}').replace('{hotline}', hotline);
+    const site = (S.domain ? 'https://' + S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : S.githubPagesUrl).replace(/\/?$/, '/');
+    const appLink = (hash = '#/') => S.appUrl + hash;
+
+    /* ---------- Line icon: bộ icon của app (nét 2, màu theo chữ) + vài icon riêng cùng kiểu ---------- */
+    const extra = render.EXTRA_ICONS;
+    const ic = (k, s = 20) => {
+      let svg = (D.icons || {})[k];
+      if (!svg) svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${extra[k] || ''}</svg>`;
+      return svg.replace('<svg ', `<svg width="${s}" height="${s}" `);
+    };
+
+    /* ---------- Số liệu ---------- */
+    const byExam = (ex) => D.courses.filter((c) => c.exam === ex);
+    const stat = (ex) => ({ courses: byExam(ex).length, sessions: byExam(ex).reduce((s, c) => s + (c.sessions || 0), 0), practice: (D.practice || {})[ex] || 0, mocks: (D.mocks || {})[ex] || 0 });
+    const ST = { VSTEP: stat('VSTEP'), APTIS: stat('APTIS') };
+    const ALL = { courses: D.courses.length, sessions: ST.VSTEP.sessions + ST.APTIS.sessions, practice: ST.VSTEP.practice + ST.APTIS.practice, mocks: ST.VSTEP.mocks + ST.APTIS.mocks };
+    const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.courses.length / 5) * 5;
+    const perMonth = vnd(Math.min.apply(null, D.plans.map((p) => Math.round(p.price / p.months / 100) * 100)));
+
+    /* ---------- Chữ: điền số liệu + định dạng nhẹ ---------- */
+    let VARS = {};
+    const setVars = (ex) => {
+      const s = ex ? ST[ex] : ALL;
+      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins, perMonth, hotline: hotlineText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
+    };
+    let PRE = '';
+    const fill = (s) => String(s == null ? '' : s).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m));
+    const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${h}">${t}</a>`);
+    const P = (s) => esc(fill(s).replace(/\*\*?|\[|\]\([^)]*\)/g, '')); /* chữ thuần cho thẻ meta, alt */
+    const SEC = C.sections || {};
+    const on = (id) => !SEC[id] || SEC[id].on !== false;
+
+    /* ---------- Bé đồng hành ---------- */
+    const BUD = Object.fromEntries(D.buddies.map((b) => [b.id, b]));
+    const DEF = BUD[S.buddy] ? S.buddy : D.buddies[0].id; /* bé mặc định: chọn trong quản trị › Cài đặt chung */
+    const art = (id, mood = 'hi', cls = '') => BUD[id].art[mood].replace('<svg class="mascot"', `<svg class="mascot${cls ? ' ' + cls : ''}"`).replace(/ width="56" height="56"/, '').replace(/ style="flex:none"/, '');
+    const accentCss = (a) => `--bac:${a.ac};--bacD:${a.acD};--bacT:${a.acT};--bacI:${a.acI}`;
+    const themeCss = D.buddies.map((b) => `html[data-bd=${b.id}]{${accentCss(b.accent)};--bdm:${(D.patterns || {})[b.id] || 'none'}}`).join('\n');
+    const line = (k, i = 0) => { const L = (BUD[DEF].lines || {})[k] || [BUD[DEF][k] || BUD[DEF].hi]; return String(L[i % L.length]).replace('{n}', '4'); };
+
+    /* ---------- Ảnh: 'may-tinh/ten' hoặc 'dien-thoai/ten' (ảnh chụp app có sẵn), hoặc đường dẫn/https tới ảnh khác ---------- */
+    const imgDim = { 'may-tinh': [1600, 1000], 'dien-thoai': [780, 1688] };
+    const kindOf = (ref) => (String(ref).startsWith('may-tinh/') ? 'may-tinh' : String(ref).startsWith('dien-thoai/') ? 'dien-thoai' : '');
+    const srcOf = (ref) => kindOf(ref) ? `${PRE}assets/img/app/${ref}.webp?v=${V}` : /^https?:\/\//.test(ref) ? ref : PRE + String(ref).replace(/^\//, '');
+    const img = (ref, alt, eager) => {
+      const [w, h] = imgDim[kindOf(ref)] || [1600, 1000];
+      return `<img src="${esc(srcOf(ref))}" width="${w}" height="${h}" alt="${P(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+    };
+    const devOf = (ref) => kindOf(ref) === 'dien-thoai' ? 'phone' : 'laptop';
+    /* Ảnh chụp nào có clip quay thật thì phát clip */
+    const CLIP_OF = { 'dien-thoai/buoi-hoc': 'hoc-buoi-dien-thoai', 'may-tinh/buoi-hoc': 'hoc-buoi-may-tinh', 'may-tinh/doc-hieu': 'doc-hieu-may-tinh', 'dien-thoai/so-cau-sai': 'so-cau-sai-dien-thoai' };
+    const clip = (name, alt) => `<video class="clip" muted loop playsinline preload="none" poster="${PRE}assets/video/${name}.webp?v=${V}" aria-label="${P(alt)}" data-clip><source src="${PRE}assets/video/${name}.mp4?v=${V}" type="video/mp4"></video>`;
+    const device = (ref, alt, eager, useClip = true) => { const c = useClip && CLIP_OF[ref]; return `<div class="${devOf(ref)}">${c && clips.has(c) ? clip(c, alt) : img(ref, alt, eager)}</div>`; };
+
+    /* ---------- Khối dùng chung ---------- */
+    const sec = (id, k, inner, opt = {}) => {
+      const s = SEC[k] || {}, ex = VARS.ex;
+      const eb = opt.eyebrow != null ? opt.eyebrow : (ex && s.eyebrowExam) || s.eyebrow;
+      const h2 = opt.h2 != null ? opt.h2 : (ex && s.h2Exam) || s.h2;
+      const p = opt.p != null ? opt.p : (ex && s.pExam) || s.p;
+      const kk = (f) => K(`sections.${k}.${ex && s[f + 'Exam'] && opt[f] == null ? f + 'Exam' : f}`);
+      return `<section class="sec${opt.cls ? ' ' + opt.cls : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${opt.center ? ' c' : ''} rv"><div class="eyebrow"${opt.ekey ? K(opt.ekey) : kk('eyebrow')}>${T(eb)}</div><h2${opt.hkey ? K(opt.hkey) : kk('h2')}>${T(h2)}</h2>${p ? `<p${opt.pkey ? K(opt.pkey) : kk('p')}>${T(p)}</p>` : ''}</div>${inner}</div></section>`;
+    };
+    const checks = (L, key) => `<ul>${L.map((t, i) => `<li>${ic('check')}<span${K(key + '.' + i)}>${T(t)}</span></li>`).join('')}</ul>`;
+    const say = (mood, text, key) => `<div class="say">${art(DEF, mood)}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span${K(key)}>${T(text)}</span></p></div>`;
+    const callout = (pos, html, cls = '') => `<div class="co co-${pos}${cls ? ' ' + cls : ''}" aria-hidden="true">${html}</div>`;
+    const coSay = (pos, mood, k, i) => callout(pos, `${art(DEF, mood)}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-line="${k}:${i}">${esc(line(k, i))}</span></span>`, 'co-say');
+    const coChip = (pos, icon, html, tone = '') => callout(pos, `<span class="ico ${tone}">${ic(icon, 18)}</span><span>${html}</span>`, 'co-chip');
+    const stage = (inner, cos = '', kind = 'ph') => `<div class="stage stage-${kind} rv">${inner}${cos}</div>`;
+
+    const statsBar = (s, ex) => `<div class="stats card rv" role="list">
+  <div class="stat" role="listitem"><b data-count="${s.courses}">${s.courses}</b><span>khóa ${ex || 'VSTEP và APTIS'}</span></div>
+  <div class="stat" role="listitem"><b data-count="${s.sessions}">${s.sessions}</b><span>buổi học, mỗi buổi khoảng ${mins} phút</span></div>
+  <div class="stat" role="listitem"><b data-count="${s.practice}">${s.practice}</b><span>đề luyện theo kỹ năng</span></div>
+  <div class="stat" role="listitem"><b data-count="${s.mocks}">${s.mocks}</b><span>đề thi thử đủ kỹ năng</span></div>
+</div>`;
+
+    /* Bốn chuyện người tự học hay vướng (chỉ nói tính năng có thật) */
+    const painBlock = () => `<div class="grid g4 pains">${(C.pains || []).map((x, k) => `<a class="pain card rv" style="--d:${k * 70}ms" href="${esc(x.link || '#')}"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check')}</span><h3${K(`pains.${k}.h`)}>${T(x.h)}</h3><p${K(`pains.${k}.p`)}>${T(x.p)}</p><span class="go"><span${K('sections.van-de.go')}>${T((SEC['van-de'] || {}).go || 'Xem app giúp thế nào')}</span> ${ic('arrow', 16)}</span></a>`).join('')}</div>`;
+
+    /* Bên trong app: 3 clip quay thật, bấm tab để đổi (giống thanh chọn .sh-seg của app). Clip quay bằng scripts/record-clips.js */
+    const DEMO_SRC = [
+      { k: 'hoc', icon: 'book', dev: 'laptop', ref: 'may-tinh/buoi-hoc', mRef: 'dien-thoai/buoi-hoc' },
+      { k: 'doc', icon: 'read', dev: 'laptop', ref: 'may-tinh/doc-hieu' },
+      { k: 'sai', icon: 'redo', dev: 'phone', ref: 'dien-thoai/so-cau-sai' }
+    ];
+    const demoBlock = () => {
+      const L = DEMO_SRC.map((x, i) => Object.assign({}, x, (C.demos || [])[i] || {}));
+      return `<div class="demo rv" data-demo>
+  <div class="demo-tabs" role="tablist" aria-label="Chọn đoạn xem">${L.map((x, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="demo-${x.k}" id="tab-${x.k}" data-tab="${x.k}"><span class="ico ${['', 'p', 'b'][i]}">${ic(x.icon)}</span><span><b${K(`demos.${i}.t`)}>${T(x.t)}</b><small${K(`demos.${i}.d`)}>${T(x.d)}</small></span><i class="bar"></i></button>`).join('')}</div>
+  <div class="demo-stage stage stage-lg">${L.map((x, i) => `<div class="demo-pane dev-${x.dev}" role="tabpanel" id="demo-${x.k}" aria-labelledby="tab-${x.k}"${i ? ' hidden' : ''}>${x.mRef && clips.has(CLIP_OF[x.mRef]) ? `<div class="only-d">${device(x.ref, x.t + ' trong app')}</div><div class="only-m">${device(x.mRef, x.t + ' trên điện thoại')}</div>` : device(x.ref, x.t + ' trong app')}</div>`).join('')}
+    ${coSay('tl', 'ok', 'ok', 1)}
+  </div>
+</div>`;
+    };
+
+    /* Chơi thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
+       bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Chơi thử. */
+    const gameBlock = () => {
+      const G = C.game || {}, L = (G.items || []).filter((x) => x.on !== false), s = SEC['lam-thu'] || {};
+      if (!L.length) return '';
+      const xpR = (D.xp || {}).right || 10, xpC = (D.xp || {}).combo || 5, hearts = (D.xp || {}).hearts || 5;
+      const AB = 'ABCD';
+      const item = (x, i) => {
+        const k = `game.items.${(G.items || []).indexOf(x)}`;
+        if (x.t === 'flip') return `<div class="gm-q" data-t="flip" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Thẻ từ</span><p class="gm-ask"${K(k + '.ask')}>${T(x.ask || G.flipAsk)}</p><button type="button" class="gm-card" aria-label="Lật thẻ"><span class="gm-front"><b${K(k + '.word')}>${T(x.word)}</b><i${K(k + '.ex')}>${T(x.ex)}</i><small>Bấm để xem nghĩa</small></span><span class="gm-back"><b${K(k + '.mean')}>${T(x.mean)}</b><i>${T(x.word)}</i></span></button></div>`;
+        if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đúng hay sai</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
+        return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn đáp án</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
+      };
+      return `<div class="gm stage rv" data-game data-xp-r="${xpR}" data-xp-c="${xpC}" data-hearts="${hearts}">
+  <div class="gm-box card">
+    <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="0"><i></i></div><span class="gm-heart" aria-label="Số tim">${ic('heart', 16)}<b data-hearts>${hearts}</b></span><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
+    <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
+    <div class="gm-body">${L.map(item).join('')}</div>
+    <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next><span>Tiếp tục</span> ${ic('next', 16)}</button></div>
+    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<div class="acts"><a class="btn b-f" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('sections.hoc-phi.btn')}>${T((SEC['hoc-phi'] || {}).btn)}</span></a></div><button type="button" class="gm-again" data-again>${ic('redo', 16)}Chơi lại</button></div>
+  </div>
+  ${coSay('tl', 'hi', 'hi', 0)}
+</div>`;
+    };
+
+    const stepsBlock = (ex) => `<ol class="steps">${(C.steps || []).map((x, i, A) => `<li class="card rv" style="--d:${i * 60}ms"><span class="n">Phần ${i + 1}</span><b${i === A.length - 1 && ex ? '' : K(`steps.${i}.b`)}>${i === A.length - 1 && ex ? ex : T(x.b)}</b><span${K(`steps.${i}.s`)}>${T(x.s)}</span></li>`).join('')}</ol>`;
+
+    /* Khối tính năng chi tiết: chữ, ảnh, chú thích nổi sửa trong quản trị; vị trí chú thích và câu bé nói theo mã khối */
+    const DECOR = {
+      'buoi-hoc': { chips: [['tr', 'bolt', 'a'], ['bl', 'cards', 'p']], say: ['ml', 'think', 'think', 3] },
+      'so-cau-sai': { chips: [['tl', 'redo', 'b'], ['br', 'check', 'g']], say: ['mr', 'think', 'tease', 4] },
+      'lo-trinh': { chips: [['tl', 'clock', ''], ['br', 'check', 'g']] },
+      'thi-thu': { chips: [['tr', 'timer', 'g'], ['bl', 'shield', 'b']] },
+      'hoc-nhu-choi': { chips: [['tl', 'flame', 'a'], ['br', 'award', '']], say: ['ml', 'combo', 'combo', 0] }
+    };
+    const FEATS = (ex) => (C.feats || []).map((f, i) => [f, i]).filter(([f]) => f.on !== false).map(([f, i], n) => {
+      const isA = ex === 'APTIS', key = `feats.${i}`;
+      const pick = (k) => (isA && f[k + 'Aptis'] ? [f[k + 'Aptis'], k + 'Aptis'] : [f[k], k]);
+      const [h3, hk] = pick('h3'), [p, pk] = pick('p'), [items, ik] = pick('items'), [ref] = pick('img');
+      const dec = DECOR[f.id] || { chips: [['tl', 'check', 'g'], ['br', 'sparkle', '']] };
+      const cos = (f.chips || []).slice(0, 2).map((t, j) => { const d = dec.chips[j] || dec.chips[0]; return coChip(d[0], d[1], T(t), d[2]); }).join('') + (dec.say && devOf(ref) === 'phone' ? coSay.apply(null, dec.say) : '');
+      const extraHtml = f.id === 'hoc-nhu-choi' ? `<div class="titles">${(D.titles || []).slice(0, 6).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : '';
+      return `<div class="feat${n % 2 ? ' rev' : ''}"${f.id ? ` id="${esc(f.id)}"` : ''}><div class="txt rv"><div class="eyebrow"${K(key + '.eyebrow')}>${T(f.eyebrow)}</div><h3${K(key + '.' + hk)}>${T(h3)}</h3><p${K(key + '.' + pk)}>${T(p)}</p>${items && items.length ? checks(items, key + '.' + ik) : ''}${extraHtml}</div><div class="pic">${stage(device(ref, f.alt || h3), cos, devOf(ref) === 'laptop' ? 'lap' : 'ph')}</div></div>`;
+    }).join('');
+
+    const MINIS = () => (C.minis || []).map((x, k) => `<div class="mini card rv" style="--d:${(k % 3) * 60}ms"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check')}</span><h3${K(`minis.${k}.h`)}>${T(x.h)}</h3><p${K(`minis.${k}.p`)}>${T(x.p)}</p></div>`).join('');
+
+    /* Module mua thêm (giá và số bài dùng thử lấy từ app) */
+    const MOD_ICON = { vocab: 'image', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' };
+    const modBlock = () => `<div class="grid g3 mods">${(D.modules || []).map((m, k) => `<div class="mod card rv" style="--d:${(k % 3) * 60}ms;--mc:${esc(m.color)};--mt:${esc(m.tint)}"><span class="ico">${ic(MOD_ICON[m.id] || 'grid')}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="mod-f"><span class="tag g">Dùng thử ${m.trial} ${esc(m.unit === 'topic' ? 'topic' : 'bài')} đầu</span><b>${vnd(m.price)}</b></div></div>`).join('')}</div>
+<p class="note rv">${ic('bulb')}<span${K('sections.module.note')}>${T(String((SEC.module || {}).note || '').replace('{discount}', D.moduleDiscount || '10%'))}</span></p>`;
+
+    const buddyBlock = () => {
+      const b = BUD[DEF], s = SEC['be-dong-hanh'] || {};
+      return `<div class="buddy card rv" data-buddy>
+  <div class="big">${art(DEF, 'hi')}</div>
+  <div>
+    <div class="sh-seg" role="radiogroup" aria-label="Chọn bé đồng hành">${D.buddies.map((x) => `<button type="button" role="radio" aria-checked="${x.id === DEF}" data-bd="${x.id}">${art(x.id, 'hi')}<span>${esc(x.name)}<small>${esc(x.style)}</small></span></button>`).join('')}</div>
+    <h3 data-f="name">${esc(b.name)} <span class="tag ac" data-f="style">${esc(b.style)}</span></h3>
+    <p class="muted" data-f="desc">${esc(b.desc)}</p>
+    <div class="lines">
+      <p class="bd-bub"><small>Lúc mở app</small><span data-f="hi">${esc(b.hi)}</span></p>
+      <p class="bd-bub"><small>Lúc bạn làm đúng</small><span data-f="ok">${esc(b.ok)}</span></p>
+      <p class="bd-bub"><small>Lúc bạn làm sai</small><span data-f="no">${esc(b.no)}</span></p>
+    </div>
+    <p class="muted" style="font-size:14px"${K('sections.be-dong-hanh.note')}>${T(s.note)}</p>
+  </div>
+</div>
+<script type="application/json" id="bd-data">${JSON.stringify(Object.fromEntries(D.buddies.map((x) => [x.id, { name: x.name, style: x.style, desc: x.desc, hi: x.hi, ok: x.ok, no: x.no, lines: x.lines, arts: Object.fromEntries(['hi', 'ok', 'win', 'think', 'combo', 'sad'].map((m) => [m, art(x.id, m)])) }]))).replace(/</g, '\\u003c')}</script>`;
+    };
+
+    const plansBlock = () => { const s = SEC['hoc-phi'] || {}, best = +S.bestPlanMonths; return `<div class="grid g2 plans">${D.plans.map((p) => `<div class="plan card rv${p.months === best ? ' best' : ''}">
+  ${p.months === best ? `<span class="tag ac"${K('sections.hoc-phi.bestTag')}>${T(s.bestTag)}</span>` : ''}
+  <h3>Gói ${esc(p.name)}</h3>
+  <div class="price" data-eb-price="${p.price}">${vnd(p.price)} <small>/ khóa</small></div>
+  <p class="muted" data-eb-sub>${esc(p.sub)}</p>
+  <div class="eb-plan" hidden><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span></div>
+  ${checks((C.planItems || {})[p.months] || [], 'planItems.' + p.months)}
+  <a class="btn b-f eb-go" href="${appLink('#/khoa-hoc')}" data-track="app" rel="noopener" hidden>${ic('sparkle', 18)}<span data-eb-f="btn"></span></a>
+  <a class="btn ${p.months === best ? 'b-f' : 'b-r'}" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-eb-alt>${ic('chat', 18)}<span${K('sections.hoc-phi.btn')}>${T(s.btn)}</span></a>
+</div>`).join('')}</div>
+<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span><span${K('sections.hoc-phi.note')}>${T(s.note)}</span>${on('module') && (D.modules || []).length ? ` Module mua thêm: ${vnd((D.modules[0] || {}).price || 300000)} mỗi module, <a href="#module">xem bên dưới</a>.` : ''}</span></p>`; };
+
+    const faqBlock = (list, key) => `<div class="faq">${list.map(([f, i]) => `<details class="card rv"><summary><span${K(`${key(i)}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${key(i)}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`;
+    const faqLd = (list) => ({ '@type': 'FAQPage', mainEntity: list.map(([f]) => ({ '@type': 'Question', name: fill(f.q), acceptedAnswer: { '@type': 'Answer', text: fill(f.a).replace(/\*\*?/g, '') } })) });
+
+    /* Form đăng ký tư vấn: gửi về Google Sheet/Formspree nếu đã cấu hình, chưa cấu hình thì chép nội dung và mở Zalo */
+    const leadBlock = (ex) => { const L = C.leadForm || {}; return `<form class="ldf card" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
+  <h3${K('leadForm.title')}>${T(L.title)}</h3>
+  <p class="muted"${K('leadForm.sub')}>${T(L.sub)}</p>
+  <div class="field"><label for="ld-name">Họ và tên</label><input id="ld-name" name="name" autocomplete="name" required maxlength="80"></div>
+  <div class="field"><label for="ld-phone">Số điện thoại (Zalo)</label><input id="ld-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>
+  <div class="row2">
+    <div class="field"><label for="ld-exam">Kỳ thi</label><select id="ld-exam" name="exam"><option${ex === 'VSTEP' ? ' selected' : ''}>VSTEP</option><option${ex === 'APTIS' ? ' selected' : ''}>APTIS</option><option${ex ? '' : ' selected'}>Chưa biết, cần tư vấn</option></select></div>
+    <div class="field"><label for="ld-goal">Bậc cần đạt</label><select id="ld-goal" name="goal"><option>B1</option><option>B2</option><option>A2</option><option selected>Chưa rõ</option></select></div>
+  </div>
+  <div class="field"><label for="ld-note">Ghi chú <small class="muted">(không bắt buộc)</small></label><textarea id="ld-note" name="note" rows="3" maxlength="600" placeholder="${P(L.notePlaceholder)}"></textarea></div>
+  <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>
+  <p class="er-msg" data-ld="err" hidden></p>
+  <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadForm.btn')}>${T(L.btn)}</span></button>
+  <div class="ld-done" hidden>${art(DEF, 'win')}<h3>Đã gửi!</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p></div>
+  <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
+</form>`; };
+
+    const endBlock = (ex, appHash) => { const s = SEC['dang-ky'] || {}; return `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
+  <div>
+    <div class="eyebrow"${K('sections.dang-ky.eyebrow')}>${T(s.eyebrow)}</div>
+    <h2${K('sections.dang-ky.h2')}>${T(s.h2)}</h2>
+    <p class="muted"${K('sections.dang-ky.p')}>${T(s.p)}</p>
+    ${s.say ? say('ok', s.say, 'sections.dang-ky.say') : ''}
+    <ul class="contact" id="lien-he">
+      <li><span class="ico">${ic('phone')}</span><div><b>Hotline, Zalo</b><a href="tel:${hotline}" data-track="call">${hotlineText}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">Nhắn Zalo</a></div></li>
+      <li><span class="ico">${ic('mail')}</span><div><b>Email</b><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></div></li>
+      ${s.trustTitle ? `<li class="trust"><span class="ico">${ic('award')}</span><div><b${K('sections.dang-ky.trustLabel')}>${T(s.trustLabel || '')}</b><strong${K('sections.dang-ky.trustTitle')}>${T(s.trustTitle)}</strong>${s.trustText ? `<p${K('sections.dang-ky.trustText')}>${T(s.trustText)}</p>` : ''}${s.trustLink && CT.website ? `<a class="lk" href="${esc(CT.website)}" target="_blank" rel="noopener"><span${K('sections.dang-ky.trustLink')}>${T(s.trustLink)}</span> ${ic('ext', 14)}</a>` : ''}</div></li>` : ''}
+    </ul>
+    ${s.appLink ? `<p style="margin-top:14px;font-size:14.5px"><a href="${appLink(appHash)}" data-track="app" rel="noopener"><span${K('sections.dang-ky.appLink')}>${T(s.appLink)}</span> ${ic('ext', 14)}</a></p>` : ''}
+  </div>
+  ${leadBlock(ex)}
+</div></div></section>`; };
+
+    const courseInfo = (ex, id) => (((C.exams || {})[ex] || {}).courses || []).map((x, i) => [x, i]).find(([x]) => x.id === id) || [{}, -1];
+    const courseCards = (ex) => `<div class="grid g4">${byExam(ex).map((c, k) => {
+      const [m, i] = courseInfo(ex, c.id), key = `exams.${ex}.courses.${i}`;
+      return `<article class="course card rv${m.main ? ' main' : ''}" style="--d:${k * 60}ms">
+  <div class="lv"><span class="badge"><span><small>${c.id.endsWith('-ld') ? 'MỤC TIÊU' : 'ĐẦU RA'}</small>${esc(c.id.endsWith('-ld') ? 'Đề' : c.target)}</span></span><div><h3>${esc(c.name)}</h3><span class="muted" style="font-size:13.5px"${i >= 0 ? K(key + '.out') : ''}>${T(m.out || '')}</span></div></div>
+  <div class="meta"><span class="tag">${c.sessions} buổi</span><span class="tag">~${c.mins || 45} phút/buổi</span></div>
+  <p${i >= 0 ? K(key + '.desc') : ''}>${T(m.desc || '')}</p>
+  <a class="lk" href="${appLink('#/khoa-hoc/' + c.id)}" data-track="app" rel="noopener"><span${K('sections.khoa-hoc.link')}>${T((SEC['khoa-hoc'] || {}).link)}</span> ${ic('ext', 14)}</a>
+</article>`;
+    }).join('')}</div>`;
+
+    const fmtTable = (ex) => `<div class="card fmt-wrap rv"><table class="fmt"><caption class="vh">Cấu trúc đề ${ex}</caption><thead><tr><th scope="col">Kỹ năng</th><th scope="col">Thời gian</th><th scope="col">Số phần / câu</th><th scope="col">Nội dung</th></tr></thead><tbody>${((D.formats || {})[ex] || []).map((r, i) => `<tr><td><span><span class="ico ${['b', 'p', 'a', 'g', ''][i % 5]}">${ic((C.skillIcons || {})[r.skill] || 'book')}</span>${esc((C.skillNames || {})[r.skill] || r.skill)}</span></td><td data-l="Thời gian">${esc(r.time)}</td><td data-l="Số phần / câu">${esc(r.parts)}</td><td>${esc(r.what)}</td></tr>`).join('')}</tbody></table></div>`;
+
+    const orgLd = {
+      '@type': 'EducationalOrganization', '@id': site + '#org', name: CT.brand || 'The Tutors', legalName: CT.company, url: site, logo: site + 'assets/img/logo.png',
+      telephone: '+84' + hotline.replace(/^0/, ''), email: CT.email, sameAs: [CT.website, CT.facebook].filter(Boolean),
+      address: (CT.branches || []).map((b) => ({ '@type': 'PostalAddress', streetAddress: b.replace(/\s*\(cũ:[^)]*\)/, ''), addressLocality: 'TP. Hồ Chí Minh', addressCountry: 'VN' }))
+    };
+    const courseLd = (ex) => ({ '@type': 'ItemList', name: `Khóa ${ex} trên app ITTs`, itemListElement: byExam(ex).map((c, i) => {
+      const [m] = courseInfo(ex, c.id);
+      return { '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: `Khóa ${c.name} (app tự học)`, description: m.desc || `Khóa ${c.name} trên app ITTs`, inLanguage: 'vi', provider: { '@id': site + '#org' }, url: `${site}${ex.toLowerCase()}/#khoa-hoc`, offers: D.plans.map((p) => ({ '@type': 'Offer', category: p.name, price: p.price, priceCurrency: 'VND' })), hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${(c.mins || 45) * c.sessions}M` } } };
+    }) });
+    const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
+
+    /* ---------- Công cụ chạy ngay trên trang ---------- */
+    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), app: S.appUrl }).replace(/</g, '\\u003c');
+    const seg = (name, label, opts, cur) => `<div class="field"><span class="lbl" id="lb-${name}">${label}</span><div class="sh-seg sm" role="radiogroup" aria-labelledby="lb-${name}">${opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-v="${v}" data-k="${name}">${t}</button>`).join('')}</div></div>`;
+    const plannerBlock = (ex) => { const s = SEC['lap-lo-trinh'] || {}; return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
+  <form class="pl-in" onsubmit="return false" aria-label="Thông tin để lập lộ trình">
+    ${ex ? '' : seg('ex', 'Kỳ thi', [['VSTEP', 'VSTEP'], ['APTIS', 'APTIS']], 'VSTEP')}
+    ${seg('now', 'Trình độ hiện tại', [['0', 'Mới bắt đầu'], ['A2', 'Khoảng A2'], ['B1', 'Khoảng B1']], 'A2')}
+    ${seg('goal', 'Bậc cần đạt', [['B1', 'B1'], ['B2', 'B2']], 'B1')}
+    <div class="row2">
+      <div class="field"><label for="pl-date">Ngày thi</label><input id="pl-date" type="date" data-k="date"><small class="muted">Chưa có thì bỏ trống.</small></div>
+      <div class="field"><label for="pl-min">Học mỗi ngày</label><select id="pl-min" data-k="min"><option value="20">20 phút</option><option value="30">30 phút</option><option value="45" selected>45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option></select></div>
+      <div class="field"><label for="pl-days">Số ngày mỗi tuần</label><select id="pl-days" data-k="days"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+    </div>
+  </form>
+  <div class="pl-out" aria-live="polite">
+    <div class="pl-say say">${art(DEF, 'think')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-pl="say">Chọn thông tin bên trái, mình tính lộ trình liền.</span></p></div>
+    <ol class="pl-path" data-pl="path"></ol>
+    <div class="pl-num"><div><b data-pl="sessions">0</b><span>buổi học</span></div><div><b data-pl="weeks">0</b><span>tuần với nhịp này</span></div><div><b data-pl="left">–</b><span>tuần đến ngày thi</span></div></div>
+    <p class="pl-verdict" data-pl="verdict" hidden></p>
+    <p class="muted pl-note"${K('sections.lap-lo-trinh.note')}>${T(s.note)}</p>
+    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta">${ic('chat', 18)}<span${K('sections.lap-lo-trinh.btn')}>${T(s.btn)}</span></a></div>
+  </div>
+  <script type="application/json" data-plan-data>${planData()}</script>
+</div>`; };
+
+    /* Quy đổi điểm VSTEP: trung bình 4 kỹ năng, làm tròn đến 0,5; xếp bậc theo bảng Quy đổi điểm của app */
+    const scoreBlock = () => `<div class="score card rv" data-score-calc>
+  <div class="sc-in">${['listening', 'reading', 'writing', 'speaking'].map((k) => `<div class="field"><label for="sc-${k}"><span class="ico ${{ listening: 'b', reading: 'p', writing: 'a', speaking: 'g' }[k]}">${ic((C.skillIcons || {})[k] || 'book', 16)}</span>${esc((C.skillNames || {})[k] || k)}</label><input id="sc-${k}" type="number" inputmode="decimal" min="0" max="10" step="0.5" placeholder="0 – 10" data-sk="${k}"></div>`).join('')}</div>
+  <div class="sc-out" aria-live="polite"><span class="muted">Điểm trung bình</span><b data-sc="avg">–</b><span class="tag ac" data-sc="lv">Nhập điểm 4 kỹ năng</span><p class="muted" data-sc="note"></p></div>
+  <table class="sc-tab"><caption class="vh">Bảng quy đổi điểm VSTEP</caption><thead><tr><th scope="col">Điểm trung bình</th><th scope="col">Bậc</th><th scope="col">Mô tả</th></tr></thead><tbody>${(D.vstepLevels || []).map((r) => `<tr data-band="${esc(r.band)}" data-lv="${esc(r.level)}"><td>${esc(r.band)}</td><td><b>${esc(r.level)}</b></td><td>${esc(r.note)}</td></tr>`).join('')}</tbody></table>
+  <p class="muted sc-foot"${K('sections.quy-doi.foot')}>${T((SEC['quy-doi'] || {}).foot)}</p>
+</div>`;
+
+    /* Early bird: cấu hình lấy từ app (admin app › Gói & giá › Early bird); site.js đọc thêm content-data.js đang chạy của app */
+    const ebStrip = () => `<div class="eb" data-eb hidden><div class="wrap"><div class="exp-note bad eb-note"><span class="exp-ic" aria-hidden="true">${ic('sparkle', 20)}</span><p><b class="eb-l" data-eb-f="label"></b> <b data-eb-f="title"></b><br><span class="muted" data-eb-f="text"></span></p><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span><a class="btn btn-sm b-r" href="${appLink('#/khoa-hoc')}" data-track="app" rel="noopener" data-eb-f="btn"></a></div></div></div>
+<script type="application/json" id="eb-data">${JSON.stringify({ cfg: env.earlyOverride || D.early || null, app: S.appUrl }).replace(/</g, '\\u003c')}</script>`;
+
+    /* ---------- Khung trang ---------- */
+    const NV = C.nav || {};
+    const NAV = [['vstep/', NV.vstep, 'vstep', 'nav.vstep'], ['aptis/', NV.aptis, 'aptis', 'nav.aptis'], ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'], ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1] && (!x[4] || on(x[4])));
+    const A = C.analytics || {};
+    const analytics = () => {
+      let s = '';
+      const gtagIds = [A.ga4, A.googleAds].filter(Boolean);
+      if (gtagIds.length) s += `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gtagIds[0])}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${gtagIds.map((id) => `gtag('config','${esc(id)}');`).join('')}window.ITTS_ADS_LEAD=${JSON.stringify(A.googleAdsLead || '')};</script>`;
+      if (A.metaPixel) s += `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${esc(A.metaPixel)}');fbq('track','PageView');</script>`;
+      if (A.tiktokPixel) s += `<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=n,ttq._t=ttq._t||{},ttq._t[e]=+new Date;var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${esc(A.tiktokPixel)}');ttq.page()}(window,document,'ttq');</script>`;
+      return env.edit ? '' : s; /* xem trước trong quản trị không gắn mã đo lường */
+    };
+
+    function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu' }) {
+      const pre = PRE, url = site + slug, F = C.footer || {};
+      const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...ld] };
+      const navHtml = () => NAV.map(([href, label, key, ck]) => {
+        const h = href.startsWith('#') ? (['home', 'vstep', 'aptis'].includes(navKey) ? href : pre + href) : (pre + href || './');
+        return `<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
+      }).join('');
+      return `<!DOCTYPE html>
+<html lang="vi" data-bd="${DEF}" data-bd-def="${DEF}"${S.rememberBuddy === false ? ' data-bd-nosave' : ''}>
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=' js'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${P(title)}</title>
+<meta name="description" content="${P(desc)}">
+<link rel="canonical" href="${url}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F2F3F6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="${esc(S.siteName)}">
+<meta property="og:title" content="${P(title)}">
+<meta property="og:description" content="${P(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${site}assets/img/${ogImg}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="${pre}assets/img/favicon.png">
+<link rel="apple-touch-icon" href="${pre}assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="${pre}assets/css/site.css?v=${V}">
+<style>${themeCss}</style>
+${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts-web-bd');if(/^(${D.buddies.map((b) => b.id).join('|')})$/.test(b))document.documentElement.dataset.bd=b}catch(e){}</script>`}
+<script type="application/ld+json">${JSON.stringify(graph)}</script>
+${analytics()}
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua menu</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors"></a>
+    <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
+    <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
+    <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
+  </div>
+</header>
+${ebStrip()}
+<main id="noi-dung">
+${body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
+        <p class="muted"${K('footer.about')}>${T(F.about)}</p>
+      </div>
+      <div><h2>Khóa học</h2><ul><li><a href="${pre}vstep/">${T(NV.vstep)} A2, B1, B2</a></li><li><a href="${pre}aptis/">${T(NV.aptis)} A2, B1, B2</a></li>${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}<li><a href="${appLink()}" data-track="app" rel="noopener">Mở app học</a></li></ul></div>
+      <div><h2>Liên hệ</h2><ul><li><a href="tel:${hotline}" data-track="call">Hotline ${hotlineText}</a></li><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">Zalo ${hotlineText}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li><li><a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>© ${new Date().getFullYear()} ${esc(CT.company)}.</p>
+      <p${K('footer.legal')}>${T(F.legal)}</p>
+    </div>
+  </div>
+</footer>
+<div class="dock"><a class="btn b-o" href="tel:${hotline}" data-track="call">${ic('phone', 18)}<span${K('nav.dockCall')}>${T(NV.dockCall)}</span></a><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('nav.dockZalo')}>${T(NV.dockZalo)}</span></a></div>
+<script src="${pre}assets/js/site.js?v=${V}" defer></script>
+</body>
+</html>
+`;
+    }
+
+    /* Các khối giữa trang, dùng chung cho trang chủ và trang kỳ thi */
+    const middle = (ex) => [
+      on('van-de') ? sec('van-de', 'van-de', painBlock()) : '',
+      on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
+            on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
+      on('chi-tiet') ? `<section class="sec sec-tight"><div class="wrap">${FEATS(ex)}</div></section>` : '',
+      on('tien-ich') ? sec('tien-ich', 'tien-ich', `<div class="grid g3 minis">${MINIS()}</div>`) : '',
+      on('be-dong-hanh') ? sec('be-dong-hanh', 'be-dong-hanh', buddyBlock()) : ''
+    ].join('\n');
+    const gameSec = () => on('lam-thu') && ((C.game || {}).items || []).some((x) => x.on !== false) ? sec('lam-thu', 'lam-thu', gameBlock(), { center: true }) : '';
+    /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
+    const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
+    const revSec = () => {
+      const L = (C.reviews || []).map((r, i) => [r, i]).filter(([r]) => r.on !== false && r.quote);
+      if (!on('hoc-vien') || !L.length) return '';
+      const s = SEC['hoc-vien'] || {};
+      return sec('hoc-vien', 'hoc-vien', `<div class="grid g3 revs">${L.map(([r, i], k) => `<figure class="rev card rv" style="--d:${(k % 3) * 60}ms"><span class="rev-q" aria-hidden="true">${ic('quote', 22)}</span><blockquote${K(`reviews.${i}.quote`)}>${T(r.quote)}</blockquote><figcaption>${r.photo ? `<img src="${esc(r.photo.startsWith('http') ? r.photo : PRE + r.photo)}" alt="" width="44" height="44" loading="lazy">` : `<span class="rev-av" aria-hidden="true">${esc(initials(r.name))}</span>`}<span><b${K(`reviews.${i}.name`)}>${T(r.name)}</b><small${K(`reviews.${i}.info`)}>${T(r.info)}</small></span>${r.score ? `<span class="tag ac"${K(`reviews.${i}.score`)}>${T(r.score)}</span>` : ''}</figcaption>${r.link ? `<a class="rev-src" href="${esc(r.link)}" target="_blank" rel="noopener nofollow">Xem bài gốc ${ic('ext', 13)}</a>` : ''}</figure>`).join('')}</div>${s.note ? `<p class="muted rev-note"${K('sections.hoc-vien.note')}>${T(s.note)}${C.reviewsSource ? ` <a href="${esc(C.reviewsSource)}" target="_blank" rel="noopener">Xem bảng vàng</a>` : ''}</p>` : ''}`);
+    };
+    const modSec = () => on('module') && (D.modules || []).length ? sec('module', 'module', modBlock()) : '';
+    const faqFor = (ex) => {
+      const own = ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, i, `exams.${ex}.faq`]) : [];
+      const all = (C.faq || []).map((f, i) => [f, i, 'faq']).filter(([f]) => !(ex && f.homeOnly));
+      return own.concat(all);
+    };
+    const faqSec = (ex) => { if (!on('hoi-dap')) return ['', []]; const L = faqFor(ex); return [sec('hoi-dap', 'hoi-dap', `<div class="faq">${L.map(([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`, { center: true }), L]; };
+
+    /* ---------- Trang chủ ---------- */
+    function home() {
+      PRE = ''; setVars('');
+      const H = C.home || {};
+      const exCard = (e) => { const L = byExam(e), X = (C.exams || {})[e] || {}; return `<a class="exam card rv" href="${e.toLowerCase()}/">
+    <div class="exam-top"><span class="ico ${e === 'VSTEP' ? '' : 'b'}">${ic(e === 'VSTEP' ? 'cap' : 'globe', 22)}</span><span class="tag">${ST[e].sessions} buổi · ${ST[e].practice} đề luyện</span></div>
+    <h3${K(`exams.${e}.name`)}>${T(X.name)}</h3>
+    <p class="muted"${K(`exams.${e}.card`)}>${T(X.card)}</p>
+    <div class="chain">${L.map((c, i) => `${i ? ic('next') : ''}<span class="tag${i === 1 ? ' ac' : ''}">${esc(c.name.replace(e + ' ', ''))}</span>`).join('')}</div>
+    <span class="go"><span${K('sections.chon-ky-thi.go')}>${T(String((SEC['chon-ky-thi'] || {}).go || '').replace('{ex}', e))}</span> ${ic('arrow', 18)}</span>
+  </a>`; };
+      const [faqHtml, faqList] = faqSec('');
+      const body = `<div class="wrap"><section class="hero">
+  <div class="hero-txt">
+    <div class="eyebrow"${K('home.eyebrow')}>${T(H.eyebrow)}</div>
+    <h1${K('home.h1')}>${T(H.h1)}</h1>
+    <p class="lead"${K('home.lead')}>${T(H.lead)}</p>
+    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('home.btnZalo')}>${T(H.btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T(H.btnTry)}</span></a>` : ''}</div>
+    <ul class="chk">${(H.checks || []).map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
+  </div>
+  <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bé đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
+</section>
+${statsBar(ALL)}</div>
+${gameSec()}
+${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g2">${exCard('VSTEP')}${exCard('APTIS')}</div>`) : ''}
+${middle('')}
+${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
+${revSec()}
+${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true }) : ''}
+${modSec()}
+${faqHtml}
+${on('dang-ky') ? endBlock('', '#/') : ''}`;
+      return layout({ slug: '', navKey: 'home', title: H.seoTitle, desc: H.seoDesc, body, ld: faqList.length ? [faqLd(faqList)] : [] });
+    }
+
+    /* ---------- Trang kỳ thi ---------- */
+    function examPage(ex) {
+      PRE = '../'; setVars(ex);
+      const X = (C.exams || {})[ex] || {}, slug = ex.toLowerCase() + '/', k = `exams.${ex}`;
+      const mainC = byExam(ex).find((c) => courseInfo(ex, c.id)[0].main) || byExam(ex)[0];
+      const [faqHtml, faqList] = faqSec(ex);
+      const body = `<div class="wrap">
+<nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${T(X.name)}</span></nav>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="eyebrow"${K(k + '.eyebrow')}>${T(X.eyebrow)}</div>
+    <h1${K(k + '.h1')}>${T(X.h1)}</h1>
+    <p class="lead"${K(k + '.lead')}>${T(X.lead)}</p>
+    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('home.btnZalo')}>${T((C.home || {}).btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T((C.home || {}).btnTry)}</span></a>` : ''}</div>
+    <ul class="chk">${(X.checks || []).map((t, i) => `<li>${ic('check')}<span${K(k + '.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
+  </div>
+  <div class="devices">${device(X.imgLaptop || 'may-tinh/trang-chu', 'Trang luyện tập ' + ex + ' trong app', true, false)}${device(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
+</section>
+${statsBar(ST[ex], ex)}</div>
+${gameSec()}
+${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
+${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
+${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock()) : ''}
+${middle(ex)}
+${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock(ex)) : ''}
+${revSec()}
+${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true, h2: X.priceH2, hkey: k + '.priceH2' }) : ''}
+${modSec()}
+${faqHtml}
+${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
+      return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), title: X.seoTitle, desc: X.seoDesc,
+        body, ld: [courseLd(ex)].concat(faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
+    }
+
+    /* ---------- Chính sách bảo mật: tự viết theo cài đặt (form, mã đo lường) để luôn đúng sự thật ---------- */
+    function privacy() {
+      PRE = '../'; setVars('');
+      const lf = C.leadForm || {};
+      const tools = [A.ga4 && 'Google Analytics', A.googleAds && 'Google Ads', A.metaPixel && 'Meta Pixel (Facebook)', A.tiktokPixel && 'TikTok Pixel'].filter(Boolean);
+      const body = `<div class="wrap"><nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Chính sách bảo mật</span></nav>
+<article class="doc card">
+<div class="eyebrow">Cập nhật ngày ${today.split('-').reverse().join('/')}</div>
+<h1>Chính sách bảo mật</h1>
+<p>Trang này nói rõ website giới thiệu app ITTs và app học ITTs thu thập thông tin gì, dùng vào việc gì và bạn có quyền gì. Đơn vị chịu trách nhiệm: ${esc(CT.company)} (sau đây gọi là “trung tâm”).</p>
+<h2>1. Website này thu thập gì</h2>
+<p>Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.</p>
+<ul>
+<li>Form Đăng ký tư vấn gồm họ tên, số điện thoại, kỳ thi, bậc cần đạt và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang bạn đang xem, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
+<li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
+${S.rememberBuddy === false ? '' : '<li>Lựa chọn bé đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bé. Thông tin này không gửi đi đâu.</li>'}
+${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}
+<li>Phông chữ Lexend được tải từ Google Fonts; như mọi trang web, máy chủ lưu trữ và Google có thể ghi nhận địa chỉ IP kỹ thuật khi trình duyệt tải trang.</li>
+</ul>
+<h2>2. Khi bạn liên hệ trung tâm</h2>
+<p>Khi bạn gửi form đăng ký, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, nhu cầu học). Thông tin này chỉ dùng để tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ trong quá trình học; không bán hay chia sẻ cho bên khác vì mục đích quảng cáo.</p>
+<h2>3. Dữ liệu trong app học</h2>
+<p>Ở bản hiện tại, tiến độ học, câu sai, bài làm dở, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này không còn. Khi app có tài khoản và đồng bộ dữ liệu, chính sách này sẽ được cập nhật trước khi áp dụng.</p>
+<h2>4. Quyền của bạn</h2>
+<ul>
+<li>Yêu cầu trung tâm cho biết, sửa hoặc xóa thông tin bạn đã cung cấp khi liên hệ.</li>
+<li>Rút lại đồng ý nhận tư vấn bất cứ lúc nào bằng cách nhắn hoặc gọi số bên dưới.</li>
+<li>Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.</li>
+</ul>
+<h2>5. Liên hệ về dữ liệu cá nhân</h2>
+<p>${esc(CT.company)}<br>Hotline, Zalo: <a href="tel:${hotline}">${hotlineText}</a> · Email: <a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></p>
+<p class="muted" style="font-size:14px;margin-top:24px">Trung tâm xử lý dữ liệu cá nhân theo quy định hiện hành của Việt Nam về bảo vệ dữ liệu cá nhân. Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo.</p>
+</article></div>`;
+      return layout({ slug: 'chinh-sach-bao-mat/', navKey: 'privacy', title: 'Chính sách bảo mật | App ITTs · The Tutors', desc: 'Website và app ITTs thu thập thông tin gì, dùng vào việc gì, lưu ở đâu và quyền của bạn với dữ liệu cá nhân.', body, ld: [crumbLd([['Trang chủ', site], ['Chính sách bảo mật', site + 'chinh-sach-bao-mat/']])] });
+    }
+
+    function notFound() {
+      PRE = site; setVars('');
+      const body = `<div class="wrap"><section class="hero" style="grid-template-columns:auto 1fr"><div style="width:140px">${art(DEF, 'think')}</div><div><div class="eyebrow">Lỗi 404</div><h1>Trang này không có</h1><p class="lead">Đường dẫn có thể đã đổi. Về trang chủ hoặc chọn kỳ thi bạn đang luyện.</p><div class="acts"><a class="btn b-f" href="${site}">Về trang chủ</a><a class="btn b-o" href="${site}vstep/">${T(NV.vstep)}</a><a class="btn b-o" href="${site}aptis/">${T(NV.aptis)}</a></div></div></section></div>`;
+      /* 404 có thể hiện ở bất kỳ đường dẫn nào nên dùng đường dẫn tuyệt đối */
+      return layout({ slug: '404.html', navKey: '', title: 'Không tìm thấy trang | App ITTs', desc: 'Trang bạn tìm không có.', body }).replace('content="index,follow,max-image-preview:large"', 'content="noindex"');
+    }
+
+    const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
+    pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', '1.0'], ['vstep/', '0.9'], ['aptis/', '0.9'], ['chinh-sach-bao-mat/', '0.3']].map(([u, p]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
+    pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /quan-tri/\n\nSitemap: ${site}sitemap.xml\n`;
+    return { pages, site, domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
+  }
+
+  render.EXTRA_ICONS = {
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    device: '<rect x="2" y="4" width="14" height="11" rx="2"/><rect x="15" y="8" width="7" height="13" rx="2"/><path d="M6 19h6"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    speed: '<path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = render; else root.ITTS_RENDER = render;
+})(typeof window !== 'undefined' ? window : this);

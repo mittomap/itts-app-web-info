@@ -32,7 +32,8 @@
   /* ---------- Bé đồng hành ---------- */
   var dataEl = document.getElementById('bd-data');
   var BD = dataEl ? JSON.parse(dataEl.textContent) : null;
-  var cur = function () { return (BD && BD[html.dataset.bd]) ? html.dataset.bd : 'cam'; };
+  var DEFB = html.getAttribute('data-bd-def') || 'cam'; /* bé mặc định: quản trị web › Bé và giao diện */
+  var cur = function () { return (BD && BD[html.dataset.bd]) ? html.dataset.bd : DEFB; };
   var pick = function (L, i) { L = L || []; return String(L.length ? L[(i == null ? Math.floor(Math.random() * L.length) : i) % L.length] : '').replace('{n}', '4'); };
   var line = function (k, i) { var b = BD && BD[cur()]; if (!b) return ''; return pick((b.lines || {})[k] || [b[k] || b.hi], i); };
   var artOf = function (mood) { var b = BD && BD[cur()]; return b ? (b.arts[mood] || b.arts.hi) : ''; };
@@ -40,7 +41,7 @@
   var setBuddy = function (id, save) {
     if (!BD || !BD[id]) return;
     html.dataset.bd = id;
-    if (save) { try { localStorage.setItem('itts-web-bd', id); } catch (e) { /* chế độ riêng tư */ } }
+    if (save && !html.hasAttribute('data-bd-nosave')) { try { localStorage.setItem('itts-web-bd', id); } catch (e) { /* chế độ riêng tư */ } }
     var b = BD[id];
     $$('[data-buddy]').forEach(function (box) {
       $$('.sh-seg button', box).forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.bd === id)); });
@@ -64,7 +65,7 @@
         var nx = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; nx.focus(); nx.click(); e.preventDefault();
       });
     });
-    if (html.dataset.bd && html.dataset.bd !== 'cam') setBuddy(html.dataset.bd, false);
+    if (html.dataset.bd && html.dataset.bd !== DEFB) setBuddy(html.dataset.bd, false);
   }
 
   /* ---------- Hiện dần, số đếm, clip tự chạy ---------- */
@@ -118,54 +119,77 @@
     });
   });
 
-  /* ---------- Làm thử bài đọc ---------- */
-  $$('[data-try]').forEach(function (box) {
-    var EX = JSON.parse(($('[data-try-ex]', box) || { textContent: '[]' }).textContent);
-    var items = $$('.try-item', box), nav = $$('.try-nav span', box), paras = $$('.try-pass p[data-para]', box), pass = $('.try-pass', box);
-    var xpEl = $('[data-xp]', box), xpQ = +box.dataset.xpQ || 5, xpC = +box.dataset.xpCombo || 5;
-    var xp = 0, right = 0, streak = 0;
-    var hi = function (list) {
-      paras.forEach(function (p) { p.classList.toggle('rl-hi', !!list && (list.length === 0 || list.indexOf(+p.dataset.para) > -1)); });
-      var first = list && list.length ? paras[list[0]] : null;
-      if (first && pass.scrollHeight > pass.clientHeight + 4) pass.scrollTo({ top: Math.max(0, first.offsetTop - 12), behavior: calm ? 'auto' : 'smooth' });
+  /* ---------- Chơi thử: một phần học mini như trong app ----------
+     Lật thẻ (đã nhớ = đúng), chọn đáp án, đúng sai. Đúng: +XP, liền 3 câu lên combo (+XP thưởng). Sai: mất 1 tim, bé giải thích.
+     Điểm XP mỗi câu, thưởng combo, số tim lấy đúng quy tắc của app (admin app › Quy tắc học & điểm XP). */
+  $$('[data-game]').forEach(function (box) {
+    var qs = $$('.gm-q', box), fb = $('.gm-fb', box), end = $('.gm-end', box), bar = $('.gm-bar', box);
+    var xpR = +box.dataset.xpR || 10, xpC = +box.dataset.xpC || 5, H0 = +box.dataset.hearts || 5;
+    var xpEl = $('[data-xp]', box), hEl = $('[data-hearts]', box), comboEl = $('.gm-combo', box);
+    var st, started = false;
+    var pop = function (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+    var reset = function () { st = { i: 0, xp: 0, streak: 0, best: 0, hearts: H0, right: 0 }; xpEl.textContent = '0'; hEl.textContent = H0; comboEl.hidden = true; };
+    var progress = function () { var n = Math.min(st.i, qs.length); bar.firstElementChild.style.width = (n / qs.length * 100) + '%'; bar.setAttribute('aria-valuenow', n); };
+    var show = function (i) {
+      qs.forEach(function (q, k) { q.hidden = k !== i; });
+      fb.hidden = true; fb.className = 'gm-fb'; end.hidden = i < qs.length; $('.gm-body', box).hidden = i >= qs.length; $('.gm-top', box).hidden = i >= qs.length;
+      progress();
+      if (i >= qs.length) {
+        $('[data-end=xp]', end).textContent = st.xp; $('[data-end=combo]', end).textContent = st.best; $('[data-end=hearts]', end).textContent = st.hearts;
+        var svg = $('svg.mascot', end); if (svg) swapArt(svg, st.right >= qs.length - 1 ? 'win' : 'ok');
+        comboEl.hidden = true;
+        track('try', 'Chơi thử xong ' + st.right + '/' + qs.length);
+      }
     };
-    var go = function (i) {
-      items.forEach(function (it, k) { it.hidden = k !== i; });
-      nav.forEach(function (n, k) { n.classList.toggle('cur', k === i); });
-      hi(null);
-      var end = $('.try-end', box); end.hidden = i < items.length;
-      if (i >= items.length) {
-        $('[data-score]', box).textContent = right;
-        var svg = $('svg.mascot', end); if (svg) swapArt(svg, right === items.length ? 'win' : right ? 'ok' : 'sad');
-        track('try', 'Làm thử xong ' + right + '/' + items.length);
-      } else { var b = $('.opt', items[i]); if (b && box.dataset.touched) b.focus({ preventScroll: true }); }
+    var say = function (ok, extra) {
+      var mood = ok ? (st.streak >= 3 ? 'combo' : 'ok') : 'sad';
+      var svg = $('.say svg.mascot', fb); if (svg) swapArt(svg, mood);
+      var t = BD ? (ok ? (st.streak >= 3 ? line('combo') : line('ok')) : line('no')) : '';
+      $('[data-say]', fb).innerHTML = '';
+      $('[data-say]', fb).appendChild(document.createTextNode(t ? t + (/[.!?…]$/.test(t) ? ' ' : '. ') : ''));
+      if (extra) { var w = document.createElement('span'); w.innerHTML = extra; $('[data-say]', fb).appendChild(w); }
+      fb.className = 'gm-fb ' + (ok ? 'ok' : 'no'); fb.hidden = false;
+      var nx = $('[data-next]', fb); nx.focus({ preventScroll: true });
     };
-    items.forEach(function (it, i) {
-      var a = +it.dataset.a, para = JSON.parse(it.dataset.para || 'null'), fb = $('.try-fb', it);
-      $$('.opt', it).forEach(function (o) {
+    var answer = function (ok, q) {
+      if (!started) { started = true; track('try', 'Bắt đầu chơi thử'); }
+      if (ok) {
+        st.right++; st.streak++; st.best = Math.max(st.best, st.streak);
+        st.xp += xpR + (st.streak >= 3 ? xpC : 0); xpEl.textContent = st.xp; pop(xpEl.parentNode);
+        if (st.streak >= 3) { $('[data-combo]', comboEl).textContent = st.streak; comboEl.hidden = false; pop(comboEl); }
+      } else {
+        st.streak = 0; comboEl.hidden = true; st.hearts = Math.max(0, st.hearts - 1); hEl.textContent = st.hearts; pop(hEl.parentNode);
+      }
+      st.i++; progress();
+      var why = $('.gm-why', q);
+      say(ok, why ? why.innerHTML : '');
+    };
+    qs.forEach(function (q) {
+      var t = q.dataset.t;
+      if (t === 'flip') {
+        var card = $('.gm-card', q);
+        card.addEventListener('click', function () {
+          if (card.classList.contains('on')) return;
+          card.classList.add('on'); card.setAttribute('aria-label', 'Đã lật thẻ');
+          answer(true, q);
+        });
+        return;
+      }
+      $$('.opt', q).forEach(function (o) {
         o.addEventListener('click', function () {
-          box.dataset.touched = '1';
-          var k = +o.dataset.k, ok = k === a;
-          $$('.opt', it).forEach(function (x) { x.disabled = true; if (+x.dataset.k === a) x.classList.add('good'); });
+          var a = +q.dataset.a, ok = +o.dataset.k === a;
+          $$('.opt', q).forEach(function (x) { x.disabled = true; if (+x.dataset.k === a) x.classList.add('good'); });
           if (!ok) o.classList.add('bad');
-          nav[i].classList.add(ok ? 'ok' : 'no');
-          if (ok) { right++; streak++; xp += xpQ + (streak >= 3 ? xpC : 0); xpEl.textContent = xp; var chip = xpEl.parentNode; chip.classList.remove('pop'); void chip.offsetWidth; chip.classList.add('pop'); } else streak = 0;
-          var mood = ok ? (streak >= 3 ? 'combo' : 'ok') : 'sad';
-          var svg = $('.say svg.mascot', fb); if (svg) swapArt(svg, mood);
-          var say = BD ? (ok ? (streak >= 3 ? line('combo') : line('ok')) : line('no')) : '';
-          $('[data-say]', fb).textContent = (say ? say + (/[.!?…]$/.test(say) ? ' ' : '. ') : '') + (EX[i] || '');
-          $('.ok-l', fb).hidden = ok;
-          fb.hidden = false; hi(para);
+          answer(ok, q);
         });
       });
-      $('[data-next]', it).addEventListener('click', function () { go(i + 1); });
     });
+    $('[data-next]', fb).addEventListener('click', function () { show(st.i); var f = qs[st.i] && $('.opt,.gm-card', qs[st.i]); if (f) f.focus({ preventScroll: true }); });
     $('[data-again]', box).addEventListener('click', function () {
-      xp = right = streak = 0; xpEl.textContent = '0';
-      items.forEach(function (it) { $$('.opt', it).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); $('.try-fb', it).hidden = true; });
-      nav.forEach(function (n) { n.classList.remove('ok', 'no'); });
-      go(0);
+      qs.forEach(function (q) { $$('.opt', q).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); var c = $('.gm-card', q); if (c) { c.classList.remove('on'); c.setAttribute('aria-label', 'Lật thẻ'); } });
+      reset(); show(0);
     });
+    reset(); show(0);
   });
 
   /* ---------- Lập lộ trình thử ---------- */
@@ -341,7 +365,7 @@
     a.setAttribute('href', base + (base.indexOf('?') < 0 ? '?' : '&') + utm.join('&') + hash);
   });
 
-  /* Ghi sự kiện khi bấm liên hệ / mở app (chỉ chạy khi đã gắn mã đo lường trong src/noi-dung.js) */
+  /* Ghi sự kiện khi bấm liên hệ / mở app (chỉ chạy khi đã gắn mã đo lường trong src/noi-dung.json) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-track]'); if (!a) return;
     var kind = a.dataset.track;

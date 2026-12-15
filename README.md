@@ -65,22 +65,36 @@ Muốn nhận thẳng vào **Google Sheet** (miễn phí):
 1. Tạo Google Sheet mới bằng tài khoản của trung tâm.
 2. **Tiện ích mở rộng › Apps Script**, xóa mã mẫu, dán toàn bộ `scripts/google-apps-script.gs`, bấm Lưu. Muốn nhận email báo mỗi lượt đăng ký thì điền `NOTIFY_EMAIL`.
 3. **Triển khai › Tùy chọn triển khai mới › Ứng dụng web**. Thực thi với tư cách: *Tôi*. Người có quyền truy cập: *Bất kỳ ai*. Bấm Triển khai và cấp quyền.
-4. Chép đường dẫn kết thúc bằng `/exec` vào `leadForm.endpoint` trong `src/noi-dung.js`, đẩy lên `main`. Chính sách bảo mật tự đổi câu chữ cho đúng.
+4. Chép đường dẫn kết thúc bằng `/exec` vào **Quản trị web › Cài đặt › Liên kết và form**, rồi Xuất bản. Chính sách bảo mật tự đổi câu chữ cho đúng.
 
 Dùng Formspree hay dịch vụ nhận form khác cũng được: dán đường dẫn nhận form vào `leadForm.endpoint`. Khi đã gắn mã quảng cáo, mỗi lượt gửi form ghi sự kiện `generate_lead` (Google), `Lead` (Meta), `SubmitForm` (TikTok).
 
-## Sửa nội dung
+## Sửa nội dung: Quản trị web (`/quan-tri/`)
+
+Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://mittomap.github.io/itts-app-web-info/quan-tri/` (không lập chỉ mục Google). Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ).
+
+1. Chọn mục bên trái, hoặc bấm thẳng vào chữ trong khung xem trước: admin nhảy tới đúng ô sửa. Khung xem trước đổi ngay, xem được bản máy tính và điện thoại.
+2. **Lưu thay đổi** ở thanh dưới: bản nháp lưu trên máy đang dùng (localStorage `itts-web-admin-draft`).
+3. **Xuất bản**: tải file `noi-dung.json`, tải lên thư mục `src/` của repo trên GitHub (nút mở sẵn trang tải lên). Workflow tự dựng lại, khoảng 2 phút sau web đổi theo.
+
+Web tĩnh nên admin không có máy chủ: không cần đăng nhập, ai có link cũng xem được admin, nhưng chỉ người có quyền ghi repo mới xuất bản được.
 
 | Muốn sửa | Sửa ở |
 |---|---|
-| Giá, khóa, liên hệ, bé, cấu trúc đề | **Sửa trong admin app**, web tự theo (không sửa ở đây) |
-| Lời giới thiệu từng khóa, quyền lợi từng gói, ghi chú học phí, hỏi đáp | `src/noi-dung.js` |
-| Đường dẫn app, tên miền web, link Zalo | `src/noi-dung.js` (`appUrl`, `domain`, `zalo`) |
-| Mã quảng cáo (GA4, Google Ads, Meta Pixel, TikTok Pixel) | `src/noi-dung.js` › `analytics` |
-| Bố cục, chữ các khối tính năng | `scripts/build.js` |
+| Giá, khóa, hotline, email, cơ sở, bé, cấu trúc đề, Early bird | **Admin app**, web tự theo (Quản trị web có mục "Lấy từ app" với link sang đúng trang admin app) |
+| Mọi chữ, ảnh, khối, hỏi đáp, cảm nhận học viên, chơi thử, bé mặc định, liên kết, mã quảng cáo | **Quản trị web** (lưu trong `src/noi-dung.json`) |
+| Bố cục khối | `scripts/render.js` (dùng chung cho build và khung xem trước của admin) |
 | Màu, khoảng cách | `assets/css/site.css` (giữ đúng bộ màu app) |
 
-Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.html`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
+Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về toàn bộ trang, chạy được cả trong Node (`scripts/build.js` ghi file) lẫn trình duyệt (khung xem trước admin). `env.edit` gắn `data-ck` vào chữ để bấm là nhảy tới ô sửa. Chữ trong nội dung dùng được `**đậm**`, `*nghiêng*`, `[chữ](link)` và các biến tự điền số thật của app: `{brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {exOr} {hotline} {titles} {branches} {courseNames} {privacy} {discount}`.
+
+Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
+
+## Các khối bán hàng mới
+
+- **Chơi thử 30 giây** (ngay dưới màn chào): 5 câu ngắn lật thẻ, chọn đáp án, đúng sai, có XP, combo, tim y như app (số XP, tim lấy từ app). Hết lượt hiện danh hiệu thật của app và nút Mở app học tiếp. Câu hỏi sửa ở Quản trị web › Chơi thử.
+- **Cảm nhận học viên** (trước Học phí): trích **nguyên văn** từ bảng vàng IELTS The Tutors, ghi rõ là học viên IELTS học trên OLMS, có link bài gốc. Không sửa lời học viên thành lời khen app (sẽ thành đánh giá giả). Khi có học viên VSTEP, APTIS thật thì thay dần trong Quản trị web › Cảm nhận học viên.
+- **Uy tín trung tâm** (khối Đăng ký tư vấn): thay cho danh sách 5 cơ sở, nói rõ đứng sau app là trung tâm IELTS The Tutors và dẫn tới website trung tâm. Địa chỉ các cơ sở vẫn nằm trong dữ liệu cấu trúc cho Google (SEO địa phương), không hiện trên trang.
 
 ## Nguyên tắc nội dung
 
@@ -104,7 +118,7 @@ Rút ra từ bản đánh giá landing cũ:
 Đã có:
 
 - HTML dựng sẵn, đọc được khi tắt JavaScript; mỗi trang một `title`, `description`, `canonical`, một `h1`, đường dẫn tiếng Việt không dấu.
-- Dữ liệu cấu trúc schema.org: `EducationalOrganization` (5 cơ sở, hotline), `WebSite`, `Course` cho từng khóa kèm giá, `FAQPage`, `BreadcrumbList`.
+- Dữ liệu cấu trúc schema.org: `EducationalOrganization` (các cơ sở, hotline), `WebSite`, `Course` cho từng khóa kèm giá, `FAQPage`, `BreadcrumbList`.
 - Open Graph + ảnh chia sẻ riêng từng trang (`assets/img/og-*.jpg`), `sitemap.xml`, `robots.txt`, trang 404 `noindex`.
 - Ảnh webp có sẵn kích thước, tải lười ngoài màn hình đầu; font `display=swap`; không thư viện JS.
 - Nút liên hệ / mở app có `data-track`: khi điền mã trong `analytics`, trang tự ghi sự kiện `generate_lead` (GA4), chuyển đổi Google Ads, `Contact` (Meta, TikTok). Tham số `utm_*`, `gclid`, `fbclid` được giữ khi mở app.
@@ -117,13 +131,13 @@ Việc cần làm để SEO tốt hơn:
 
 ## Tên miền riêng
 
-Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạy ở địa chỉ GitHub Pages. Đổi sang tên miền chỉ sửa **một chỗ**: `domain` trong `src/noi-dung.js`.
+Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạy ở địa chỉ GitHub Pages. Đổi sang tên miền chỉ sửa **một chỗ**: ô Tên miền trong Quản trị web › Cài đặt › Liên kết (`settings.domain`).
 
 1. **Trỏ DNS** ở nơi quản lý tên miền (nhà đăng ký .edu.vn):
    - Dùng tên miền gốc `thetutors.edu.vn`: tạo 4 bản ghi **A** trỏ về `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (và nếu có IPv6, 4 bản ghi **AAAA** `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`). Thêm bản ghi **CNAME** `www` → `mittomap.github.io`.
    - Hoặc dùng tên miền con, ví dụ `app.thetutors.edu.vn`: một bản ghi **CNAME** `app` → `mittomap.github.io`.
    - Nếu tên miền gốc đang chạy website khác thì không sửa bản ghi A, dùng tên miền con.
 2. **Khai báo trên GitHub:** repo › Settings › Pages › Custom domain, nhập tên miền, bấm Save, đợi kiểm tra DNS xong thì tick **Enforce HTTPS**. Nên xác minh tên miền ở Settings của tài khoản › Pages › Verified domains để không ai khác dùng được.
-3. **Sửa cấu hình:** điền `domain: 'thetutors.edu.vn'` trong `src/noi-dung.js` rồi đẩy lên main. Workflow tự build lại: canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc đổi sang tên miền mới và tạo file `CNAME`.
+3. **Sửa cấu hình:** điền `thetutors.edu.vn` vào ô Tên miền trong Quản trị web rồi Xuất bản. Workflow tự build lại: canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc đổi sang tên miền mới và tạo file `CNAME`.
 4. **Google:** thêm tên miền vào Search Console (xác minh bằng bản ghi TXT), gửi `https://thetutors.edu.vn/sitemap.xml`. Địa chỉ github.io cũ tự chuyển hướng 301 sang tên miền mới nên không mất link đã chia sẻ.
 5. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.

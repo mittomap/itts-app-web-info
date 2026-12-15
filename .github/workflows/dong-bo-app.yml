@@ -89,7 +89,7 @@ jobs:
       - name: Gom file trang web
         run: |
           rm -rf _app _site && mkdir _site
-          cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets vstep aptis chinh-sach-bao-mat _site/
+          cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets vstep aptis chinh-sach-bao-mat quan-tri _site/
           [ -f CNAME ] && cp CNAME _site/ || true
 
       - uses: actions/upload-pages-artifact@v3

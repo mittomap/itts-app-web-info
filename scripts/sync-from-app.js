@@ -80,7 +80,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       appVersion: A.VERSION || '',
       courses, practice: count(A.PRACTICE), mocks,
       formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
-      xp: A.xpRule ? { practiceQ: A.xpRule('practiceQ'), combo: A.xpRule('combo') } : { practiceQ: 5, combo: 5 },
+      xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ'), hearts: A.rule ? A.rule('hearts') : 5 } : { right: 10, combo: 5, practiceQ: 5, hearts: 5 },
       /* Early bird (admin › Gói & giá › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
       early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: +A.EARLY.price || 0, label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
@@ -103,6 +103,8 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
   const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
   for (const m of appCss.matchAll(/html\[data-bd=(\w+)\]\{--bdm:(url\("[^"]+"\))\}/g)) data.patterns[m[1]] = m[2];
   fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
+  /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
+  const adCss = path.join(APP, 'src/admin/admin.css'); if (fs.existsSync(adCss)) fs.copyFileSync(adCss, path.join(ROOT, 'assets/admin/admin.css'));
   console.log('Đã ghi src/app-data.json:', data.courses.length, 'khóa,', Object.entries(data.practice).map((x) => x.join(' ')).join(', '), 'đề luyện');
   await page.close();
 

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /quan-tri/
 
 Sitemap: https://mittomap.github.io/itts-app-web-info/sitemap.xml

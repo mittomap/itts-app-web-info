@@ -729,8 +729,10 @@
   }
  ],
  "xp": {
+  "right": 10,
+  "combo": 5,
   "practiceQ": 5,
-  "combo": 5
+  "hearts": 5
  },
  "early": {
   "on": false,

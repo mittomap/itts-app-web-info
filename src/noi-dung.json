@@ -1,0 +1,663 @@
+{
+ "settings": {
+  "domain": "",
+  "githubPagesUrl": "https://mittomap.github.io/itts-app-web-info/",
+  "siteName": "App ITTs · The Tutors",
+  "appUrl": "https://mittomap.github.io/ITTs-Appweb/",
+  "zalo": "https://zalo.me/{hotline}",
+  "buddy": "cam",
+  "rememberBuddy": true,
+  "bestPlanMonths": 12
+ },
+ "analytics": {
+  "ga4": "",
+  "googleAds": "",
+  "googleAdsLead": "",
+  "metaPixel": "",
+  "tiktokPixel": ""
+ },
+ "nav": {
+  "vstep": "Luyện thi VSTEP",
+  "aptis": "Luyện thi APTIS",
+  "planner": "Lập lộ trình",
+  "price": "Học phí",
+  "faq": "Hỏi đáp",
+  "cta": "Nhắn Zalo tư vấn",
+  "dockCall": "Gọi {hotline}",
+  "dockZalo": "Nhắn Zalo"
+ },
+ "footer": {
+  "about": "App tự học tiếng Anh của {brand}, dành cho người luyện thi VSTEP và APTIS. Học trên trình duyệt máy tính và điện thoại.",
+  "legal": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi; bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức."
+ },
+ "home": {
+  "seoTitle": "App ITTs: tự học luyện thi VSTEP, APTIS trên điện thoại | The Tutors",
+  "seoDesc": "App tự học tiếng Anh của The Tutors: {courses} khóa VSTEP, APTIS từ A2 đến B2, {sessions} buổi học ngắn, {practice} đề luyện kỹ năng, thi thử, sổ câu sai và lộ trình đến ngày thi.",
+  "eyebrow": "App tự học tiếng Anh của {brand}",
+  "h1": "Luyện thi *VSTEP* và *APTIS* mỗi ngày một buổi ngắn",
+  "lead": "Bài học chia nhỏ như chơi game, đề luyện đúng dạng đề thi, sổ câu sai tự gom và lộ trình đếm ngược đến ngày thi. Học ngay trên điện thoại hoặc máy tính, không cần cài đặt.",
+  "btnZalo": "Nhắn Zalo tư vấn",
+  "btnTry": "Chơi thử 30 giây",
+  "checks": [
+   "{courses} khóa từ A2 đến B2",
+   "Có giải thích từng câu",
+   "[Học phí từ {perMonth}/tháng](#hoc-phi)"
+  ],
+  "imgLaptop": "may-tinh/trang-chu",
+  "imgPhone": "dien-thoai/buoi-hoc"
+ },
+ "exams": {
+  "VSTEP": {
+   "seoTitle": "Luyện thi VSTEP online: khóa A2, B1, B2, luyện đề | App ITTs",
+   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa A2, B1, B2 và Luyện đề, {sessions} buổi học, {practice} đề luyện Nghe Đọc Viết Nói, thi thử quy đổi điểm.",
+   "name": "Luyện thi VSTEP",
+   "eyebrow": "Luyện thi VSTEP trên app ITTs",
+   "h1": "Luyện thi *VSTEP* online: A2, B1, B2 và luyện đề",
+   "lead": "{courses} khóa VSTEP, {sessions} buổi học ngắn và {practice} đề luyện Nghe, Đọc, Viết, Nói theo đúng dạng câu VSTEP. Có thi thử quy đổi điểm, lộ trình đến ngày thi.",
+   "checks": [
+    "Giải thích từng câu",
+    "[Học phí từ {perMonth}/tháng](#hoc-phi)",
+    "Nghe một lần như đề thật"
+   ],
+   "imgLaptop": "may-tinh/luyen-tap-vstep",
+   "imgPhone": "dien-thoai/buoi-hoc",
+   "card": "Theo Khung 6 bậc dùng cho Việt Nam: Nghe, Đọc, Viết, Nói. Thường dùng khi cần chứng chỉ B1, B2 để tốt nghiệp, đi làm, học cao học.",
+   "coursesH2": "Lộ trình VSTEP từ A2 đến B2",
+   "coursesP": "Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa chia chặng theo các mốc kiểm tra, Mini Mock và Full Mock.",
+   "formatH2": "Đề VSTEP gồm 4 kỹ năng",
+   "priceH2": "Mỗi khóa VSTEP là một gói App Tự học",
+   "faq": [
+    {
+     "q": "App có những khóa VSTEP nào?",
+     "a": "Có {courseNames}. Khóa A2 xây nền, B1 và B2 theo bậc mục tiêu, Luyện đề dành cho giai đoạn nước rút trước ngày thi."
+    },
+    {
+     "q": "Điểm thi thử VSTEP trong app được quy đổi thế nào?",
+     "a": "Nghe và Đọc chấm tự động rồi quy đổi theo bảng điểm VSTEP của trung tâm. Viết và Nói là tự đánh giá theo tiêu chí, nên điểm tổng chỉ để tham khảo mức của bạn."
+    }
+   ],
+   "courses": [
+    {
+     "id": "vstep-a2",
+     "out": "Đầu ra A2",
+     "desc": "Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi vào khóa B1.",
+     "main": false
+    },
+    {
+     "id": "vstep-b1",
+     "out": "Đầu ra B1",
+     "desc": "Đủ 4 kỹ năng theo đúng dạng đề VSTEP, có Mini Mock và 2 Full Mock làm trên máy.",
+     "main": true
+    },
+    {
+     "id": "vstep-b2",
+     "out": "Đầu ra B2",
+     "desc": "Đọc bài dài, nghe bài giảng, viết luận và nói lập luận về chủ đề xã hội.",
+     "main": false
+    },
+    {
+     "id": "vstep-ld",
+     "out": "Ôn cấp tốc",
+     "desc": "Luyện đề theo đúng giờ thi thật: Nghe, Đọc, Viết, Nói xen kẽ, buổi cuối lập kế hoạch đến ngày thi.",
+     "main": false
+    }
+   ]
+  },
+  "APTIS": {
+   "seoTitle": "Luyện thi APTIS online: Core, 4 kỹ năng, khóa A2 đến B2 | App ITTs",
+   "seoDesc": "Luyện thi APTIS trên app ITTs của The Tutors: {courses} khóa A2, B1, B1 Fast Track, B2, {sessions} buổi học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
+   "name": "Luyện thi APTIS",
+   "eyebrow": "Luyện thi APTIS trên app ITTs",
+   "h1": "Luyện thi *APTIS* online: Core và 4 kỹ năng, từ A2 đến B2",
+   "lead": "{courses} khóa APTIS, {sessions} buổi học ngắn và {practice} đề luyện theo đúng 5 phần thi Core, Đọc, Nghe, Viết, Nói. Có thi thử bấm giờ từng phần và sổ câu sai.",
+   "checks": [
+    "Giải thích từng câu",
+    "[Học phí từ {perMonth}/tháng](#hoc-phi)",
+    "Nghe tối đa 2 lần như đề thật"
+   ],
+   "imgLaptop": "may-tinh/luyen-tap-aptis",
+   "imgPhone": "dien-thoai/thi-thu-aptis",
+   "card": "Kỳ thi của Hội đồng Anh gồm phần Core (ngữ pháp, từ vựng) và 4 kỹ năng, xếp bậc theo khung CEFR.",
+   "coursesH2": "Lộ trình APTIS từ nền tảng đến B2",
+   "coursesP": "Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa có kiểm tra giữa khóa, Mock cuối khóa và buổi chữa bài.",
+   "formatH2": "Đề APTIS gồm Core và 4 kỹ năng",
+   "priceH2": "Mỗi khóa APTIS là một gói App Tự học",
+   "faq": [
+    {
+     "q": "Phần Core trong APTIS là gì, app luyện thế nào?",
+     "a": "Core là phần ngữ pháp và từ vựng (50 câu, 25 phút), điểm Core được dùng kèm các kỹ năng. App có đề luyện Core riêng (ngữ pháp, đồng nghĩa, định nghĩa, điền câu, kết hợp từ) và phần Core trong mọi đề thi thử APTIS."
+    },
+    {
+     "q": "Nên học APTIS B1 hay B1 Fast Track?",
+     "a": "B1 Fast Track rút gọn còn 16 buổi, hợp với người đã có nền khá và cần đi nhanh vào dạng đề. Chưa chắc nền của mình thì bắt đầu từ APTIS A2 hoặc nhắn tư vấn viên để được gợi ý."
+    }
+   ],
+   "courses": [
+    {
+     "id": "aptis-a2",
+     "out": "Nền tảng A2",
+     "desc": "Xây nền A2 và làm quen 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết.",
+     "main": false
+    },
+    {
+     "id": "aptis-b1",
+     "out": "Đầu ra B1",
+     "desc": "Luyện đủ 4 kỹ năng và phần Core để đạt B1, có Mock giữa khóa và cuối khóa.",
+     "main": true
+    },
+    {
+     "id": "aptis-b1ft",
+     "out": "B1 rút gọn",
+     "desc": "Lộ trình rút gọn cho người đã có nền khá, mỗi buổi gộp 2 kỹ năng, đi thẳng vào dạng đề.",
+     "main": false
+    },
+    {
+     "id": "aptis-b2",
+     "out": "Đầu ra B2",
+     "desc": "Ngữ pháp nâng cao, đọc nghe bài dài và email trang trọng, Mock đủ 5 phần.",
+     "main": false
+    }
+   ]
+  }
+ },
+ "sections": {
+  "chon-ky-thi": {
+   "on": true,
+   "eyebrow": "Chọn kỳ thi",
+   "h2": "Bạn chuẩn bị thi VSTEP hay APTIS?",
+   "p": "Mỗi kỳ thi có lộ trình riêng từ nền tảng đến bậc mục tiêu, bài học và đề luyện theo đúng dạng câu của kỳ thi đó.",
+   "go": "Xem lộ trình {ex}"
+  },
+  "khoa-hoc": {
+   "on": true,
+   "eyebrow": "Các khóa {ex}",
+   "link": "Xem lộ trình buổi trong app"
+  },
+  "cau-truc-de": {
+   "on": true,
+   "eyebrow": "Cấu trúc đề {ex}",
+   "p": "Đề luyện ({practice} đề) và thi thử ({mocks} đề) trong app đi theo đúng cấu trúc này, từ thời gian đến số phần và dạng câu."
+  },
+  "quy-doi": {
+   "on": true,
+   "eyebrow": "Quy đổi điểm VSTEP",
+   "h2": "Nhập điểm 4 kỹ năng, biết ngay đạt bậc nào",
+   "p": "Dùng khi bạn có điểm thi thử, điểm đề luyện hoặc điểm thi thật muốn xem bậc tương ứng.",
+   "foot": "Điểm VSTEP bậc 3–5 là trung bình 4 kỹ năng (mỗi kỹ năng thang 10), làm tròn đến 0,5. Bảng trên giống bảng trong app; kết quả chính thức do đơn vị tổ chức thi công bố."
+  },
+  "van-de": {
+   "on": true,
+   "eyebrow": "Tự học có dễ bỏ dở?",
+   "h2": "Bốn chuyện làm người tự luyện thi hay bỏ giữa chừng",
+   "p": "Bấm vào từng thẻ để xem app giúp bạn vượt qua chuyện đó.",
+   "go": "Xem app giúp thế nào"
+  },
+  "xem-app": {
+   "on": true,
+   "eyebrow": "Bên trong app",
+   "h2": "Xem trước bạn sẽ học thế nào mỗi ngày",
+   "p": "Quay từ màn hình app với tài khoản mẫu. Bấm từng mục để xem một buổi học, một bài đọc và cách xem lại câu sai."
+  },
+  "lam-thu": {
+   "on": true,
+   "eyebrow": "Chơi thử",
+   "h2": "Học thử một phần mini, chỉ 30 giây",
+   "p": "Lật thẻ, chọn đáp án, nhận XP và combo y như trong app. Sai cũng không sao, bé giải thích ngay."
+  },
+  "tinh-nang": {
+   "on": true,
+   "eyebrow": "Một buổi học trong app",
+   "eyebrowExam": "Một buổi học {ex}",
+   "h2": "Mỗi buổi khoảng {mins} phút, đi qua 5 phần",
+   "p": "Học xong một buổi là có cả kiến thức lẫn kỹ năng làm bài.",
+   "pExam": "Bốn phần đầu xây kiến thức, phần cuối làm đúng dạng câu {ex} kèm mẹo làm bài."
+  },
+  "chi-tiet": {
+   "on": true
+  },
+  "tien-ich": {
+   "on": true,
+   "eyebrow": "Tiện ích",
+   "h2": "Những thứ nhỏ giúp bạn tự học dễ hơn",
+   "p": ""
+  },
+  "be-dong-hanh": {
+   "on": true,
+   "eyebrow": "Bạn đồng hành",
+   "h2": "Ba bé, ba kiểu nhắc học. Bạn hợp bé nào?",
+   "p": "Bé đi theo bạn suốt buổi học: khen khi đúng, chọc khi sai, nhắc khi bỏ học. Thử bấm chọn từng bé bên dưới.",
+   "note": "Chọn bé nào thì màu của app đổi theo bé đó, như trang này vừa đổi. Đổi bé, đổi tên bé lúc nào cũng được."
+  },
+  "lap-lo-trinh": {
+   "on": true,
+   "eyebrow": "Lập lộ trình thử",
+   "h2": "Bạn cần học bao lâu để kịp ngày thi?",
+   "p": "Chọn trình độ hiện tại, bậc cần đạt và ngày thi. Bạn biết ngay nên học khóa nào, bao nhiêu buổi, mất mấy tuần.",
+   "note": "Ước tính từ số buổi và thời lượng thật của khóa trong app. Vào app nhập ngày thi, lộ trình sẽ chia việc cụ thể cho từng ngày và tự chỉnh theo nhịp học của bạn.",
+   "btn": "Gửi lộ trình này để được tư vấn"
+  },
+  "hoc-phi": {
+   "on": true,
+   "eyebrow": "Học phí",
+   "h2": "Mua theo khóa, học bao nhiêu lần cũng được trong thời hạn",
+   "p": "Mỗi khóa là một gói App Tự học. Gói nào cũng mở toàn bộ buổi học của khóa, đề luyện và thi thử của kỳ thi.",
+   "pExam": "Gói nào cũng mở toàn bộ buổi học của khóa, đề luyện và thi thử {ex}.",
+   "bestTag": "Tiết kiệm hơn",
+   "btn": "Nhắn Zalo đăng ký",
+   "note": "Đăng ký và thanh toán qua tư vấn viên của trung tâm. Đang có ưu đãi thì tư vấn viên báo giá mới nhất cho bạn."
+  },
+  "module": {
+   "on": true,
+   "eyebrow": "Mua thêm khi cần",
+   "h2": "Module luyện thêm ngoài khóa chính",
+   "p": "Không bắt buộc. Mỗi module có vài bài dùng thử miễn phí trong app, thấy hợp thì mua thêm.",
+   "note": "Mua một lần, dùng không giới hạn thời gian khi bạn còn ít nhất một khóa còn hạn. Mua từ 2 module giảm {discount} tổng."
+  },
+  "hoi-dap": {
+   "on": true,
+   "eyebrow": "Hỏi đáp",
+   "h2": "Câu hỏi thường gặp",
+   "h2Exam": "Câu hỏi thường gặp về khóa {ex}"
+  },
+  "dang-ky": {
+   "on": true,
+   "eyebrow": "Bắt đầu học",
+   "h2": "Chưa biết chọn khóa nào? Để trung tâm gọi lại.",
+   "p": "Cho tư vấn viên biết bạn thi {exOr}, cần bậc nào và còn bao lâu đến ngày thi. Trung tâm sẽ gợi ý khóa vừa sức và hướng dẫn đăng ký.",
+   "say": "Cứ hỏi kỹ rồi hẵng quyết, không ai bắt mua liền đâu!",
+   "appLink": "Hoặc mở app xem thử trước",
+   "trustLabel": "Đứng sau app",
+   "trustTitle": "IELTS The Tutors, trung tâm IELTS {branches} cơ sở tại TP. HCM",
+   "trustText": "300+ học viên đã đạt mục tiêu IELTS. Chính đội ngũ dạy 4 kỹ năng đó soạn lộ trình VSTEP, APTIS trên app này.",
+   "trustLink": "Xem website trung tâm"
+  },
+  "hoc-vien": {
+   "on": true,
+   "eyebrow": "Uy tín từ trung tâm IELTS",
+   "h2": "300+ học viên đã đạt mục tiêu cùng đội ngũ làm ra app này",
+   "p": "Các bạn dưới đây học IELTS tại trung tâm trên nền tảng học online OLMS, cùng cách học với app ITTs: lộ trình rõ ràng, học đều mỗi ngày, sai đâu sửa đó. Cảm nhận của học viên dùng app VSTEP, APTIS sẽ được cập nhật dần.",
+   "note": "Trích nguyên văn từ bảng vàng thành tích của IELTS The Tutors."
+  }
+ },
+ "planItems": {
+  "6": [
+   "Toàn bộ buổi học của khóa đã chọn",
+   "Đề luyện tập và thi thử theo kỳ thi",
+   "Sổ câu sai, lộ trình, bé đồng hành"
+  ],
+  "12": [
+   "Mọi thứ của gói 6 tháng",
+   "Thời gian học gấp đôi, hợp người học chậm mà chắc",
+   "Còn hạn mà gia hạn thì cộng nối tiếp"
+  ]
+ },
+ "pains": [
+  {
+   "icon": "target",
+   "tone": "",
+   "h": "Không biết bắt đầu từ đâu",
+   "p": "Chọn khóa theo trình độ, nhập ngày thi. App xếp sẵn việc từng ngày: hôm nay học buổi nào, luyện đề gì.",
+   "link": "#lo-trinh"
+  },
+  {
+   "icon": "redo",
+   "tone": "b",
+   "h": "Học trước quên sau, sai mãi một lỗi",
+   "p": "Câu sai tự vào Sổ câu sai. Luyện nhanh 5 phút mỗi ngày chọn đúng dạng câu bạn còn yếu.",
+   "link": "#so-cau-sai"
+  },
+  {
+   "icon": "flameO",
+   "tone": "a",
+   "h": "Tự học một mình dễ bỏ dở",
+   "p": "Bé đồng hành nhắc học, chuỗi ngày học, điểm XP, danh hiệu. Mỗi buổi chia nhỏ, học như chơi game.",
+   "link": "#be-dong-hanh"
+  },
+  {
+   "icon": "timer",
+   "tone": "g",
+   "h": "Không quen áp lực phòng thi",
+   "p": "Đề luyện và thi thử đúng cấu trúc, có đồng hồ từng phần, xong bài biết câu nào tốn thời gian.",
+   "link": "#thi-thu"
+  }
+ ],
+ "demos": [
+  {
+   "t": "Học một buổi",
+   "d": "Lật thẻ từ, đoán nghĩa, xong là có điểm XP và bé khen."
+  },
+  {
+   "t": "Đọc hiểu có gợi ý",
+   "d": "Chọn đáp án, đoạn chứa đáp án sáng lên, bé giải thích vì sao."
+  },
+  {
+   "t": "Xem lại câu sai trên điện thoại",
+   "d": "Lọc câu còn sai, bấm Làm lại là vào đúng câu đó trong buổi học."
+  }
+ ],
+ "steps": [
+  {
+   "b": "Từ vựng",
+   "s": "Đoán nghĩa từ qua câu ví dụ, lật thẻ để kiểm tra"
+  },
+  {
+   "b": "Tự tìm quy tắc",
+   "s": "Nhìn ví dụ, tự rút ra quy tắc trước khi học"
+  },
+  {
+   "b": "Ngữ pháp",
+   "s": "Bảng ngữ pháp và lỗi người Việt hay mắc"
+  },
+  {
+   "b": "Luyện tập",
+   "s": "Trắc nghiệm, điền từ, nối cặp, sắp xếp câu"
+  },
+  {
+   "b": "Phần thi",
+   "s": "Làm đúng dạng câu của kỳ thi, kèm mẹo làm bài"
+  }
+ ],
+ "feats": [
+  {
+   "id": "buoi-hoc",
+   "on": true,
+   "eyebrow": "Mỗi trang một việc",
+   "h3": "Học từng bước ngắn, sai đâu biết ngay đó",
+   "p": "Mỗi buổi chia thành nhiều hoạt động ngắn, làm lần lượt như chơi game: có thanh tiến độ, combo, 5 tim. Cuối buổi có đáp án giải thích và phần tự đánh giá.",
+   "items": [
+    "Đúng sai hiện ngay, kèm giải thích bằng tiếng Việt",
+    "Sổ từ vựng và sổ ngữ pháp của buổi mở ngay bên cạnh",
+    "Đã mua khóa thì mở buổi nào cũng được, app chỉ gợi ý thứ tự"
+   ],
+   "img": "dien-thoai/buoi-hoc",
+   "alt": "Học một buổi trên điện thoại: lật thẻ từ vựng",
+   "chips": [
+    "**+5 XP** xem hết thẻ",
+    "Flashcard · Đúng / Sai · Nối cặp · Đọc to…"
+   ]
+  },
+  {
+   "id": "so-cau-sai",
+   "on": true,
+   "eyebrow": "Sổ câu sai",
+   "h3": "Câu nào sai, app gom lại cho bạn ôn",
+   "p": "Mọi câu sai trong buổi học, đề luyện và thi thử tự vào Sổ câu sai, kèm câu bạn đã chọn, đáp án đúng và giải thích.",
+   "items": [
+    "Lọc theo buổi, kỹ năng, dạng câu",
+    "Làm lại đúng thì câu tự chuyển sang Đã xong",
+    "Luyện nhanh 5 phút mỗi ngày từ chính dạng câu bạn yếu"
+   ],
+   "img": "dien-thoai/so-cau-sai",
+   "alt": "Sổ câu sai trên điện thoại: câu đã chọn, đáp án đúng, nút làm lại",
+   "chips": [
+    "**Còn sai 1** · Đã xong 9",
+    "Làm lại đúng là **xong**"
+   ]
+  },
+  {
+   "id": "lo-trinh",
+   "on": true,
+   "eyebrow": "Lộ trình đến ngày thi",
+   "h3": "Nhập ngày thi, app chia việc cho từng ngày",
+   "p": "Chọn ngày thi, số phút học mỗi ngày và những ngày rảnh trong tuần. App xếp buổi học, đề luyện kỹ năng yếu và thi thử vào từng ngày; việc chưa xong tự dồn sang hôm sau.",
+   "items": [
+    "Biết trước mình có kịp ngày thi không, thiếu bao nhiêu giờ",
+    "Thời lượng buổi tự chỉnh theo nhịp học thật của bạn",
+    "Bé đồng hành ước tỷ lệ đậu bậc mục tiêu từ điểm làm đề, tiến độ và độ đều đặn (ước tính để tham khảo, không phải cam kết)"
+   ],
+   "itemsAptis": [
+    "Biết trước mình có kịp ngày thi không, thiếu bao nhiêu giờ",
+    "Thời lượng buổi tự chỉnh theo nhịp học thật của bạn",
+    "Bé đồng hành nhắc khi bạn làm vội hay chậm bất thường"
+   ],
+   "img": "may-tinh/lo-trinh",
+   "alt": "Lộ trình đến ngày thi: việc hôm nay, 7 ngày tới, cảnh báo nếu chậm",
+   "chips": [
+    "**45** ngày đến kỳ thi",
+    "Việc hôm nay **0/2**"
+   ]
+  },
+  {
+   "id": "thi-thu",
+   "on": true,
+   "eyebrow": "Thi thử",
+   "h3": "Thi thử VSTEP đủ 4 kỹ năng, quy đổi điểm",
+   "p": "Đề thi thử theo đúng cấu trúc VSTEP: Nghe nghe một lần, đồng hồ từng phần, nộp phần nào là khóa phần đó. Xong bài có điểm quy đổi và nhận xét thời gian làm từng câu.",
+   "h3Aptis": "Thi thử APTIS đủ 5 phần như ngày thi",
+   "pAptis": "Đề thi thử đi đúng thứ tự Core, Đọc, Nghe, Viết, Nói, đồng hồ từng phần. Nói có đồng hồ chuẩn bị và nói, câu mẫu hiện sau khi nộp.",
+   "items": [
+    "Màn chờ trước giờ làm, đồng hồ chỉ chạy khi bấm Bắt đầu",
+    "Lỡ tải lại trang vẫn giữ bài và giữ đúng giờ",
+    "Chỉ ra câu tốn thời gian, câu làm vội rồi sai"
+   ],
+   "img": "may-tinh/thi-thu-vstep",
+   "imgAptis": "may-tinh/thi-thu-aptis",
+   "alt": "Trang thi thử với bảng cấu trúc đề",
+   "chips": [
+    "Đồng hồ **từng phần**",
+    "Tải lại trang **không mất giờ**"
+   ]
+  },
+  {
+   "id": "hoc-nhu-choi",
+   "on": true,
+   "eyebrow": "Học như chơi",
+   "h3": "Tim, combo, chuỗi ngày học và danh hiệu",
+   "p": "Mỗi câu đúng cộng điểm XP, làm đúng liên tiếp lên combo, giữ chuỗi ngày học có khiên bảo vệ. Hoàn thành phần, buổi, khóa là nhận danh hiệu để khoe.",
+   "items": [
+    "Mục tiêu XP mỗi ngày tự chọn",
+    "{titles} danh hiệu sưu tầm, nhận xong tạo ảnh chia sẻ lên mạng",
+    "Bảng tiến độ theo khóa và theo kỹ năng"
+   ],
+   "img": "dien-thoai/danh-hieu",
+   "alt": "Màn hoàn thành phần học với danh hiệu mới, điểm XP và combo",
+   "chips": [
+    "**12** ngày liên tiếp",
+    "Danh hiệu mới!"
+   ]
+  }
+ ],
+ "minis": [
+  {
+   "icon": "chart",
+   "tone": "b",
+   "h": "Biết mình yếu dạng nào",
+   "p": "Thống kê đúng sai theo dạng câu: ý chính, chi tiết, suy luận, từ trong ngữ cảnh…"
+  },
+  {
+   "icon": "timer",
+   "tone": "g",
+   "h": "Bấm giờ hoặc không",
+   "p": "Mới học thì làm thong thả, xem giải thích từng câu; quen rồi thì bật đồng hồ như thi thật."
+  },
+  {
+   "icon": "pen",
+   "tone": "",
+   "h": "Viết có tiêu chí, bài mẫu",
+   "p": "Đếm từ, gợi ý bố cục, tiêu chí chấm và bài mẫu để tự so sánh."
+  },
+  {
+   "icon": "mic",
+   "tone": "b",
+   "h": "Nói có ghi âm",
+   "p": "Đồng hồ chuẩn bị và nói, nghe lại giọng mình, có câu trả lời mẫu."
+  },
+  {
+   "icon": "headphones",
+   "tone": "p",
+   "h": "Chỉnh tốc độ nghe",
+   "p": "Nghe chậm 0.5×, 0.75× khi luyện; vào bài thi thì về tốc độ chuẩn."
+  },
+  {
+   "icon": "guide",
+   "tone": "g",
+   "h": "Không cần ai chỉ",
+   "p": "Lần đầu vào app có hướng dẫn từng trang, quên thì bấm dấu hỏi để xem lại."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Học trên app có cần cài đặt gì không?",
+   "a": "Không. App chạy ngay trên trình duyệt của máy tính hoặc điện thoại, mở link là học. Giao diện tự co giãn theo màn hình."
+  },
+  {
+   "q": "Đề trong app có phải đề thi chính thức không?",
+   "a": "Không. Bài học và đề do trung tâm soạn theo đúng cấu trúc và dạng câu của kỳ thi để bạn quen tay. Đề chính thức chỉ có ở kỳ thi thật."
+  },
+  {
+   "q": "Phần Viết và Nói được chấm thế nào?",
+   "a": "Nghe, Đọc, Core chấm ngay và có giải thích. Viết và Nói trong app là tự đánh giá: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Nếu cần giáo viên chấm, hãy hỏi tư vấn viên về lịch của trung tâm."
+  },
+  {
+   "q": "Tôi nên chọn VSTEP hay APTIS?",
+   "a": "Tùy nơi bạn nộp chứng chỉ: trường, cơ quan hay chương trình bạn đăng ký sẽ quy định chấp nhận chứng chỉ nào. Hãy kiểm tra yêu cầu đó trước, rồi nhắn tư vấn viên để chọn khóa vừa trình độ.",
+   "homeOnly": true
+  },
+  {
+   "q": "Học xong có chắc đậu không?",
+   "a": "Không ai cam kết được kết quả thi thay bạn. App giúp bạn học đều mỗi ngày, biết mình sai ở đâu và còn cách mục tiêu bao xa, phần còn lại là sự chăm chỉ của bạn."
+  },
+  {
+   "q": "Tiến độ học được lưu ở đâu?",
+   "a": "Ở bản hiện tại, tiến độ, câu sai và bài làm dở lưu trên trình duyệt của máy bạn đang học. Học trên một máy quen thuộc để không mất dữ liệu; đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ không đi theo."
+  },
+  {
+   "q": "Đăng ký và thanh toán thế nào?",
+   "a": "Nhắn Zalo hoặc gọi hotline. Tư vấn viên giúp bạn chọn khóa, báo giá và hướng dẫn thanh toán, sau đó mở khóa học cho bạn."
+  }
+ ],
+ "leadForm": {
+  "endpoint": "",
+  "title": "Đăng ký tư vấn",
+  "sub": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa. Không mất phí.",
+  "notePlaceholder": "Ví dụ: thi tháng 3, cần B1 để tốt nghiệp",
+  "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
+  "btn": "Gửi đăng ký",
+  "thanks": "Trung tâm đã nhận thông tin. Tư vấn viên sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc.",
+  "zaloDone": "Zalo của trung tâm vừa mở. Bạn dán (giữ ngón tay hoặc Ctrl+V) vào khung chat rồi gửi là xong."
+ },
+ "skillIcons": {
+  "listening": "ear",
+  "reading": "read",
+  "writing": "pen",
+  "speaking": "mic",
+  "core": "cards"
+ },
+ "skillNames": {
+  "listening": "Nghe",
+  "reading": "Đọc",
+  "writing": "Viết",
+  "speaking": "Nói",
+  "core": "Core"
+ },
+ "game": {
+  "flipAsk": "Đọc câu ví dụ, đoán nghĩa rồi lật thẻ",
+  "endTitle": "Xong phần chơi thử!",
+  "endText": "Trong app, mỗi buổi học có nhiều phần như vậy, cộng thêm đề luyện, thi thử và sổ câu sai. Học xong phần, buổi, khóa là nhận danh hiệu:",
+  "btnApp": "Mở app học tiếp",
+  "items": [
+   {
+    "t": "flip",
+    "on": true,
+    "word": "wait for",
+    "ex": "I **waited for** Hoa outside the cinema for twenty minutes.",
+    "mean": "chờ, đợi (ai, cái gì)"
+   },
+   {
+    "t": "pick",
+    "on": true,
+    "q": "I want to apologise ___ being late this morning.",
+    "opts": [
+     "for",
+     "to",
+     "about"
+    ],
+    "a": 0,
+    "why": "apologise for + V-ing: xin lỗi vì đã làm gì."
+   },
+   {
+    "t": "flip",
+    "on": true,
+    "word": "look forward to",
+    "ex": "I'm really **looking forward to** seeing you next month.",
+    "mean": "mong chờ, háo hức"
+   },
+   {
+    "t": "tf",
+    "on": true,
+    "q": "Câu “I'm looking forward to see you.” là câu đúng.",
+    "a": 0,
+    "why": "Sau look forward to là V-ing: looking forward to **seeing** you."
+   },
+   {
+    "t": "pick",
+    "on": true,
+    "q": "We arrive ___ Hue at six and arrive ___ the hotel at seven.",
+    "opts": [
+     "in / at",
+     "at / in",
+     "to / at"
+    ],
+    "a": 0,
+    "why": "arrive in + thành phố, đất nước; arrive at + một địa điểm cụ thể."
+   }
+  ]
+ },
+ "reviews": [
+  {
+   "on": true,
+   "name": "Ngô Thuý Quỳnh",
+   "info": "Học sinh",
+   "score": "IELTS 6.0",
+   "quote": "Sau khi học, mình thích nhất là môi trường thoải mái, giáo viên tận tâm và lộ trình học rõ ràng. Mình không nghĩ chỉ sau 36 giờ học đã có thể tăng được 1 band.",
+   "photo": "",
+   "link": "https://www.facebook.com/share/r/1E4a8DkR8Y/"
+  },
+  {
+   "on": true,
+   "name": "Võ Hà My",
+   "info": "Học viên",
+   "score": "IELTS 7.0",
+   "quote": "Mình bắt đầu từ khoảng 3.0 và lúc đầu khá ngại Speaking vì chỉ quen làm Reading, Listening. Nhờ có lộ trình rõ ràng và được thầy cô hướng dẫn, luyện tập thường xuyên, mình dần tự tin hơn và cuối cùng đạt 7.0 IELTS.",
+   "photo": "",
+   "link": "https://www.facebook.com/reel/1619666729241237"
+  },
+  {
+   "on": true,
+   "name": "Phạm Thuỵ Thu Trúc",
+   "info": "Học viên",
+   "score": "IELTS 8.0",
+   "quote": "Vừa học vừa chơi, đừng áp lực. Hãy tận hưởng quá trình học thay vì chỉ tập trung vào kết quả.",
+   "photo": "",
+   "link": "https://www.facebook.com/share/p/15Q47557Ne/"
+  },
+  {
+   "on": true,
+   "name": "Nguyễn Xuân Thịnh",
+   "info": "Học viên",
+   "score": "IELTS 7.5",
+   "quote": "Mình nghĩ điều quan trọng nhất là có lộ trình rõ ràng và duy trì tiếng Anh mỗi ngày. Nhờ học theo lộ trình, mình biết mình cần cải thiện gì và có định hướng học tập hiệu quả hơn.",
+   "photo": "",
+   "link": "https://www.facebook.com/share/p/19V7jazx3p/"
+  },
+  {
+   "on": true,
+   "name": "Phan Chu Ân",
+   "info": "Học online",
+   "score": "IELTS 7.5",
+   "quote": "Mình thích nhất là trung tâm có lộ trình rõ ràng, không chỉ tập trung vào việc cày đề mà còn giúp mình hình thành thói quen học và cách tư duy khi làm bài.",
+   "photo": "",
+   "link": "https://www.facebook.com/reel/1156664163326139"
+  },
+  {
+   "on": true,
+   "name": "Lê Thảo Khanh",
+   "info": "Sinh viên UAB",
+   "score": "IELTS 7.0",
+   "quote": "Trước khi học, mình khá mơ hồ về cấu trúc đề, đặc biệt là Writing và Speaking. Nhờ thầy cô hướng dẫn và sửa bài rất kỹ, mình dần hiểu cách cải thiện từng lỗi và tự tin hơn trong quá trình học.",
+   "photo": "",
+   "link": "https://www.facebook.com/share/p/1LNENTjN3x/"
+  }
+ ],
+ "reviewsSource": "https://ieltsthetutors.edu.vn/hall-of-fame"
+}
