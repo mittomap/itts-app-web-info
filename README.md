@@ -106,7 +106,7 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.h
 - **Chọn kỳ thi ở trang chủ** mở thẳng tới danh sách khóa của trang kỳ thi (`vstep/#khoa-hoc`) để người xem không phải xem lại đầu trang và chơi thử; dưới danh sách khóa có link sang kỳ thi còn lại. Người chưa chọn được có dòng mời đăng ký tư vấn ngay dưới hai thẻ.
 
 - **Chơi thử 30 giây** (ngay dưới màn chào): 5 câu ngắn lật thẻ, chọn đáp án, đúng sai, có XP, combo, tim y như app (số XP, tim lấy từ app). Hết lượt hiện danh hiệu thật của app và nút Mở app học tiếp. Câu hỏi sửa ở Quản trị web › Chơi thử.
-- **Cảm nhận học viên** (trước Học phí): trích **nguyên văn** từ bảng vàng IELTS The Tutors, ghi rõ là học viên IELTS học trên OLMS, có link bài gốc. Không sửa lời học viên thành lời khen app (sẽ thành đánh giá giả). Khi có học viên VSTEP, APTIS thật thì thay dần trong Quản trị web › Cảm nhận học viên.
+- **Cảm nhận học viên** (trước Học phí): trích **nguyên văn** từ bảng vàng IELTS The Tutors, mỗi thẻ có ảnh học viên (ảnh ở `assets/img/hoc-vien/`, đổi trong Quản trị web › Cảm nhận học viên, ô Ảnh) và điểm nổi trên ảnh; điện thoại vuốt ngang, ghi rõ là học viên IELTS học trên OLMS, có link bài gốc. Không sửa lời học viên thành lời khen app (sẽ thành đánh giá giả). Khi có học viên VSTEP, APTIS thật thì thay dần trong Quản trị web › Cảm nhận học viên.
 - **Uy tín trung tâm** (khối Đăng ký tư vấn): thay cho danh sách 5 cơ sở, nói rõ đứng sau app là trung tâm IELTS The Tutors và dẫn tới website trung tâm. Địa chỉ các cơ sở vẫn nằm trong dữ liệu cấu trúc cho Google (SEO địa phương), không hiện trên trang.
 
 ## Nguyên tắc nội dung
@@ -155,3 +155,6 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 3. **Sửa cấu hình:** điền `thetutors.edu.vn` vào ô Tên miền trong Quản trị web rồi Xuất bản. Workflow tự build lại: canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc đổi sang tên miền mới và tạo file `CNAME`.
 4. **Google:** thêm tên miền vào Search Console (xác minh bằng bản ghi TXT), gửi `https://thetutors.edu.vn/sitemap.xml`. Địa chỉ github.io cũ tự chuyển hướng 301 sang tên miền mới nên không mất link đã chia sẻ.
 5. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
+
+
+**Nhãn nhỏ trên tiêu đề khối** (`.eyebrow`) dạng viên nền nhạt có chấm màu, cỡ 13,5px để dễ thấy. Thanh trên của Quản trị web có nút **Xem web** mở trang chủ ở thẻ mới.
