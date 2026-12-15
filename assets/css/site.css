@@ -795,3 +795,22 @@ input[type=checkbox]+.sh-tx{}
 .mt-price{font-size:22px;color:var(--acI);white-space:nowrap}
 .mt-feat .acts{margin-top:14px}
 @media (max-width:860px){.mt-stage{min-height:220px}}
+/* Thanh Early bird cố định cạnh dưới (thay dải dưới menu) */
+.eb-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:10px;width:min(860px,calc(100% - 200px));padding:8px 8px 8px 14px;border-radius:16px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--red) 45%,var(--line));box-shadow:0 14px 34px -14px rgba(18,21,28,.35);transition:transform .25s,opacity .25s}
+.eb-bar[hidden]{display:none}
+.eb-ic{color:var(--red);display:grid;flex:none}
+.eb-tx{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eb-tx .eb-l{color:var(--redI);font-size:12px;text-transform:uppercase;letter-spacing:.3px;margin-right:2px}
+.eb-bar .up-cd{flex:none}
+.eb-bar .btn{flex:none;height:38px}
+.eb-x{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.eb-x:hover{background:var(--soft);color:var(--ink)}
+body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .eb-bar{left:10px;right:10px;width:auto;transform:none;bottom:calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap;gap:6px 8px;padding:8px 8px 8px 12px}
+  .eb-tx{flex-basis:calc(100% - 70px);white-space:normal;font-size:13px}
+  .eb-bar .up-cd{margin-right:auto}
+  body.cta-near .eb-bar{transform:translateY(140%)}
+  body.eb-on .fab{bottom:calc(120px + env(safe-area-inset-bottom))}
+}
+@media (pointer:coarse){.eb-x{width:44px;height:44px}}

@@ -513,10 +513,10 @@
     document.addEventListener('click', function (e) { if (!fPanel.hidden && !fab.contains(e.target)) fSet(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !fPanel.hidden) { fSet(false); fBtn.focus(); } });
     /* Ẩn nút nổi khi người xem đang ở chỗ đã có nút đăng ký/tư vấn (form cuối, Học phí, Mentor) */
-    var fabHide = ['#dang-ky .ldf', '#hoc-phi .plans', '#mentor-them .mt-wrap', '.pl-out'].map(function (q) { return $(q); }).filter(Boolean);
+    var fabHide = ['#dang-ky .ldf', '#hoc-phi .plans', '#mentor-them .mt-offer', '.pl-out'].map(function (q) { return $(q); }).filter(Boolean);
     if (fabHide.length && 'IntersectionObserver' in window) {
       var fabIn = new Set();
-      var fabIo = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) fabIn.add(x.target); else fabIn.delete(x.target); }); var away = fabIn.size > 0; fab.classList.toggle('away', away); if (away) fSet(false); }, { threshold: 0.15 });
+      var fabIo = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) fabIn.add(x.target); else fabIn.delete(x.target); }); var away = fabIn.size > 0; fab.classList.toggle('away', away); document.body.classList.toggle('cta-near', away); if (away) fSet(false); }, { threshold: 0.15 });
       fabHide.forEach(function (el) { fabIo.observe(el); });
     }
   }
@@ -586,10 +586,13 @@
   };
   var ebLeft = function (end) { var t = Math.max(0, Math.floor((end - Date.now()) / 1000)), d = Math.floor(t / 86400), p = function (n) { return ('0' + n).slice(-2); }, hms = p(Math.floor(t % 86400 / 3600)) + ':' + p(Math.floor(t % 3600 / 60)) + ':' + p(t % 60); return d ? d + ' ngày ' + hms : hms; };
   var ebTimer = null;
+  document.addEventListener('click', function (e) { var x = e.target.closest && e.target.closest('[data-eb-x]'); if (!x || !EB) return; try { sessionStorage.setItem('itts-eb-x', String(EB.end)); } catch (y) {} x.closest('[data-eb-bar]').hidden = true; document.body.classList.remove('eb-on'); });
   var ebApply = function (E) {
     EB = E;
     var on = !!E;
-    $$('[data-eb]').forEach(function (el) { el.hidden = !on; });
+    var ebX = false; try { ebX = on && sessionStorage.getItem('itts-eb-x') === String(E.end); } catch (x) {}
+    $$('[data-eb]').forEach(function (el) { el.hidden = !on || (ebX && el.hasAttribute('data-eb-bar')); });
+    document.body.classList.toggle('eb-on', on && !ebX);
     $$('.eb-plan,.eb-go').forEach(function (el) { el.hidden = !on; });
     $$('[data-eb-sub]').forEach(function (el) { el.hidden = on; }); /* giá theo tháng không còn đúng khi đang 0đ */
     $$('[data-eb-alt]').forEach(function (el) { var best = !!el.closest('.best'); el.classList.toggle('b-f', !on && best); el.classList.toggle('b-r', !on && !best); el.classList.toggle('b-o', on); });

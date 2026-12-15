@@ -404,7 +404,8 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? S.appUrl : '' };
     };
     /* Early bird: cấu hình lấy từ app (admin app › Gói & giá › Early bird); site.js đọc thêm content-data.js đang chạy của app */
-    const ebStrip = () => `<div class="eb" data-eb hidden><div class="wrap"><div class="exp-note bad eb-note"><span class="exp-ic" aria-hidden="true">${ic('sparkle', 20)}</span><p><b class="eb-l" data-eb-f="label"></b> <b data-eb-f="title"></b><br><span class="muted" data-eb-f="text"></span></p><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span><a class="btn btn-sm b-r" href="${zalo}" target="_blank" rel="noopener" data-pop="full" data-eb-f="btn"></a></div></div></div>
+    /* Thanh Early bird mảnh, cố định cạnh dưới màn hình (nút Tư vấn nổi nhích lên trên thanh), có nút đóng; tự ẩn khi tới Học phí, form cuối trang */
+    const ebStrip = () => `<div class="eb-bar" data-eb data-eb-bar hidden role="region" aria-label="Early bird"><span class="eb-ic" aria-hidden="true">${ic('sparkle', 18)}</span><p class="eb-tx"><b class="eb-l" data-eb-f="label"></b> <span data-eb-f="text"></span></p><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span><a class="btn btn-sm b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="full" data-eb-f="btn"></a><button type="button" class="eb-x" data-eb-x aria-label="Ẩn thông báo Early bird">${ic('x', 18)}</button></div>
 <script type="application/json" id="eb-data">${JSON.stringify(ebData()).replace(/</g, '\\u003c')}</script>`;
 
     /* ---------- Khung trang ---------- */
