@@ -1266,6 +1266,7 @@
   "btn": "Chọn Trọn bộ + Mentor",
   "points": [
    "Gặp Mentor qua Zoom ngay trong app, mỗi lượt tối đa {mentorTurn} phút",
+   "Sau mỗi lượt, Mentor gửi lời dặn và tài liệu, bạn xem lại ngay trong app",
    "Chữa bài ngắn: câu viết, đoạn văn, câu trả lời Nói",
    "Ngoài giờ trực: gửi câu hỏi, Mentor trả lời trong ca trực kế tiếp",
    "Tháng Mentor chỉ bắt đầu khi bạn bấm Bắt đầu Mentor",
