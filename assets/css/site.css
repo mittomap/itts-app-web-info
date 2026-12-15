@@ -624,3 +624,10 @@ body.pop-on{overflow:hidden}
 @media (max-width:560px){.gm-pick .sh-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));border-radius:16px}.gm-pick .sh-seg button{padding:7px 9px;font-size:13px;border-radius:12px;align-items:flex-start}}
 @media (max-width:900px){.gd-steps li{align-items:flex-start}}
 @media (max-width:760px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.revs .rev{flex:0 0 84%;scroll-snap-align:center}}
+/* Thanh cuộn theo quy chuẩn app: mảnh 4px, màu nhấn của bé, nền trong suốt; hộp thoại ẩn thanh cuộn */
+*{scrollbar-width:auto;scrollbar-color:auto}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ac) 55%,transparent) transparent}}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ac) 55%,transparent);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--ac)}
+html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:padding-box}
+.dlg{scrollbar-width:none}.dlg::-webkit-scrollbar{display:none}

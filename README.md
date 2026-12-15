@@ -158,3 +158,5 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 
 
 **Nhãn nhỏ trên tiêu đề khối** (`.eyebrow`) dạng viên nền nhạt có chấm màu, cỡ 13,5px để dễ thấy. Thanh trên của Quản trị web có nút **Xem web** mở trang chủ ở thẻ mới.
+
+**Thanh cuộn** theo quy chuẩn app: mảnh 4px màu nhấn của bé, nền trong suốt (trang dày 8px); hộp thoại (popup đăng ký) ẩn thanh cuộn như app. Quản trị web dùng cùng kiểu.
