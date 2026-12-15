@@ -289,8 +289,8 @@
   "hoc-vien": {
    "on": false,
    "eyebrow": "Học viên nói gì",
-   "h2": "Học viên The Tutors nói gì",
-   "p": "Hơn 300 học viên đã đạt band mục tiêu IELTS cùng The Tutors.",
+   "h2": "Học viên nói gì",
+   "p": "",
    "note": ""
   },
   "dan-buoc": {
@@ -742,69 +742,8 @@
   ],
   "pickLabel": "Chọn bộ câu"
  },
- "reviews": [
-  {
-   "on": true,
-   "name": "Ngô Thuý Quỳnh",
-   "info": "Học sinh",
-   "score": "IELTS 6.0",
-   "quote": "Sau khi học, mình thích nhất là môi trường thoải mái, giáo viên tận tâm và lộ trình học rõ ràng. Mình không nghĩ chỉ sau 36 giờ học đã có thể tăng được 1 band.",
-   "photo": "assets/img/hoc-vien/ngo-thuy-quynh.webp",
-   "link": "https://www.facebook.com/share/r/1E4a8DkR8Y/",
-   "exam": ""
-  },
-  {
-   "on": true,
-   "name": "Võ Hà My",
-   "info": "Học viên",
-   "score": "IELTS 7.0",
-   "quote": "Mình bắt đầu từ khoảng 3.0 và lúc đầu khá ngại Speaking vì chỉ quen làm Reading, Listening. Nhờ có lộ trình rõ ràng và được thầy cô hướng dẫn, luyện tập thường xuyên, mình dần tự tin hơn và cuối cùng đạt 7.0 IELTS.",
-   "photo": "assets/img/hoc-vien/vo-ha-my.webp",
-   "link": "https://www.facebook.com/reel/1619666729241237",
-   "exam": ""
-  },
-  {
-   "on": true,
-   "name": "Nguyễn Ngọc Phương Linh",
-   "info": "Học viên",
-   "score": "IELTS 8.0",
-   "quote": "Trước đây mình khá mất thời gian khi làm Writing vì không biết triển khai idea như thế nào, nhưng nhờ được hướng dẫn theo từng dạng bài và có sẵn khung để áp dụng nên mình làm bài nhanh và tự tin hơn nhiều.",
-   "photo": "assets/img/hoc-vien/nguyen-ngoc-phuong-linh.webp",
-   "link": "https://www.facebook.com/reel/1377289417215430",
-   "exam": ""
-  },
-  {
-   "on": true,
-   "name": "Nguyễn Xuân Thịnh",
-   "info": "Học viên",
-   "score": "IELTS 7.5",
-   "quote": "Mình nghĩ điều quan trọng nhất là có lộ trình rõ ràng và duy trì tiếng Anh mỗi ngày. Nhờ học theo lộ trình, mình biết mình cần cải thiện gì và có định hướng học tập hiệu quả hơn.",
-   "photo": "assets/img/hoc-vien/nguyen-xuan-thinh.webp",
-   "link": "https://www.facebook.com/share/p/19V7jazx3p/",
-   "exam": ""
-  },
-  {
-   "on": true,
-   "name": "Phan Chu Ân",
-   "info": "Học online",
-   "score": "IELTS 7.5",
-   "quote": "Mình thích nhất là trung tâm có lộ trình rõ ràng, không chỉ tập trung vào việc cày đề mà còn giúp mình hình thành thói quen học và cách tư duy khi làm bài.",
-   "photo": "assets/img/hoc-vien/phan-chu-an.webp",
-   "link": "https://www.facebook.com/reel/1156664163326139",
-   "exam": ""
-  },
-  {
-   "on": true,
-   "name": "Lê Thảo Khanh",
-   "info": "Sinh viên UAB",
-   "score": "IELTS 7.0",
-   "quote": "Trước khi học, mình khá mơ hồ về cấu trúc đề, đặc biệt là Writing và Speaking. Nhờ thầy cô hướng dẫn và sửa bài rất kỹ, mình dần hiểu cách cải thiện từng lỗi và tự tin hơn trong quá trình học.",
-   "photo": "assets/img/hoc-vien/le-thao-khanh.webp",
-   "link": "https://www.facebook.com/share/p/1LNENTjN3x/",
-   "exam": ""
-  }
- ],
- "reviewsSource": "https://ieltsthetutors.edu.vn/hall-of-fame",
+ "reviews": [],
+ "reviewsSource": "",
  "leadPop": {
   "badge": "Đăng ký học",
   "title": "Để lại số điện thoại, trung tâm gọi bạn ngay",
