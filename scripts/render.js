@@ -52,7 +52,9 @@
     const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${h}">${t}</a>`);
     const P = (s) => esc(fill(s).replace(/\*\*?|\[|\]\([^)]*\)/g, '')); /* chữ thuần cho thẻ meta, alt */
     const SEC = C.sections || {};
-    const on = (id) => !SEC[id] || SEC[id].on !== false;
+    /* PG: trang đang dựng. Trang chủ ngắn gọn (khối có home:false chỉ hiện ở trang kỳ thi); trang VSTEP, APTIS là trang đích đầy đủ */
+    let PG = 'home';
+    const on = (id) => !SEC[id] || (SEC[id].on !== false && !(PG === 'home' && SEC[id].home === false));
 
     /* ---------- Bé đồng hành ---------- */
     const BUD = Object.fromEntries(D.buddies.map((b) => [b.id, b]));
@@ -255,7 +257,7 @@
     const endBlock = (ex, appHash) => { const s = SEC['dang-ky'] || {}; return `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
   <div>
     <div class="eyebrow"${K('sections.dang-ky.eyebrow')}>${T(s.eyebrow)}</div>
-    <h2${K('sections.dang-ky.h2')}>${T(s.h2)}</h2>
+    <h2${K(ex && s.h2Exam ? 'sections.dang-ky.h2Exam' : 'sections.dang-ky.h2')}>${T(ex && s.h2Exam ? s.h2Exam : s.h2)}</h2>
     <p class="muted"${K('sections.dang-ky.p')}>${T(s.p)}</p>
     ${s.say ? say('ok', s.say, 'sections.dang-ky.say') : ''}
     <ul class="contact" id="lien-he">
@@ -333,7 +335,7 @@
 
     /* ---------- Khung trang ---------- */
     const NV = C.nav || {};
-    const NAV = [['vstep/', NV.vstep, 'vstep', 'nav.vstep'], ['aptis/', NV.aptis, 'aptis', 'nav.aptis'], ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'], ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1] && (!x[4] || on(x[4])));
+    const NAV = [['vstep/', NV.vstep, 'vstep', 'nav.vstep'], ['aptis/', NV.aptis, 'aptis', 'nav.aptis'], ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'], ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
     const A = C.analytics || {};
     const analytics = () => {
       let s = '';
@@ -347,8 +349,8 @@
     function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu' }) {
       const pre = PRE, url = site + slug, F = C.footer || {};
       const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...ld] };
-      const navHtml = () => NAV.map(([href, label, key, ck], i) => {
-        const sep = href.startsWith('#') && !(NAV[i - 1] || ['#'])[0].startsWith('#') ? `<span class="nsep" aria-hidden="true"><span${K('nav.jumpLabel')}>${T(NV.jumpLabel || '')}</span></span>` : '';
+      const navHtml = () => NAV.filter((x) => !x[4] || on(x[4])).map(([href, label, key, ck], i, NL) => {
+        const sep = href.startsWith('#') && !(NL[i - 1] || ['#'])[0].startsWith('#') ? `<span class="nsep" aria-hidden="true"><span${K('nav.jumpLabel')}>${T(NV.jumpLabel || '')}</span></span>` : '';
         const h = href.startsWith('#') ? (['home', 'vstep', 'aptis'].includes(navKey) ? href : pre + href) : (pre + href || './');
         return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
@@ -442,7 +444,7 @@ ${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
     const revSec = () => {
-      const L = (C.reviews || []).map((r, i) => [r, i]).filter(([r]) => r.on !== false && r.quote);
+      const L = (C.reviews || []).map((r, i) => [r, i]).filter(([r]) => r.on !== false && r.quote && (PG === 'home' || !r.exam || r.exam === VARS.ex));
       if (!on('hoc-vien') || !L.length) return '';
       const s = SEC['hoc-vien'] || {};
       return sec('hoc-vien', 'hoc-vien', `<div class="grid g3 revs">${L.map(([r, i], k) => `<figure class="rev card rv" style="--d:${(k % 3) * 60}ms"><span class="rev-q" aria-hidden="true">${ic('quote', 22)}</span><blockquote${K(`reviews.${i}.quote`)}>${T(r.quote)}</blockquote><figcaption>${r.photo ? `<img src="${esc(r.photo.startsWith('http') ? r.photo : PRE + r.photo)}" alt="" width="44" height="44" loading="lazy">` : `<span class="rev-av" aria-hidden="true">${esc(initials(r.name))}</span>`}<span><b${K(`reviews.${i}.name`)}>${T(r.name)}</b><small${K(`reviews.${i}.info`)}>${T(r.info)}</small></span>${r.score ? `<span class="tag ac"${K(`reviews.${i}.score`)}>${T(r.score)}</span>` : ''}</figcaption>${r.link ? `<a class="rev-src" href="${esc(r.link)}" target="_blank" rel="noopener nofollow">Xem bài gốc ${ic('ext', 13)}</a>` : ''}</figure>`).join('')}</div>${s.note ? `<p class="muted rev-note"${K('sections.hoc-vien.note')}>${T(s.note)}${C.reviewsSource ? ` <a href="${esc(C.reviewsSource)}" target="_blank" rel="noopener">Xem bảng vàng</a>` : ''}</p>` : ''}`);
@@ -457,7 +459,7 @@ ${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
 
     /* ---------- Trang chủ ---------- */
     function home() {
-      PRE = ''; setVars('');
+      PRE = ''; PG = 'home'; setVars('');
       const H = C.home || {};
       const exCard = (e) => { const L = byExam(e), X = (C.exams || {})[e] || {}; return `<a class="exam card rv" href="${e.toLowerCase()}/${on('khoa-hoc') ? '#khoa-hoc' : ''}">
     <div class="exam-top"><span class="ico ${e === 'VSTEP' ? '' : 'b'}">${ic(e === 'VSTEP' ? 'cap' : 'globe', 22)}</span><span class="tag">${ST[e].sessions} buổi · ${ST[e].practice} đề luyện</span></div>
@@ -493,7 +495,7 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
 
     /* ---------- Trang kỳ thi ---------- */
     function examPage(ex) {
-      PRE = '../'; setVars(ex);
+      PRE = '../'; PG = 'exam'; setVars(ex);
       const X = (C.exams || {})[ex] || {}, slug = ex.toLowerCase() + '/', k = `exams.${ex}`;
       const mainC = byExam(ex).find((c) => courseInfo(ex, c.id)[0].main) || byExam(ex)[0];
       const [faqHtml, faqList] = faqSec(ex);
@@ -528,7 +530,7 @@ ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
 
     /* ---------- Chính sách bảo mật: tự viết theo cài đặt (form, mã đo lường) để luôn đúng sự thật ---------- */
     function privacy() {
-      PRE = '../'; setVars('');
+      PRE = '../'; PG = 'home'; setVars('');
       const lf = C.leadForm || {};
       const tools = [A.ga4 && 'Google Analytics', A.googleAds && 'Google Ads', A.metaPixel && 'Meta Pixel (Facebook)', A.tiktokPixel && 'TikTok Pixel'].filter(Boolean);
       const body = `<div class="wrap"><nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Chính sách bảo mật</span></nav>
@@ -563,7 +565,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
     }
 
     function notFound() {
-      PRE = site; setVars('');
+      PRE = site; PG = 'home'; setVars('');
       const body = `<div class="hero-band"><div class="wrap"><section class="hero" style="grid-template-columns:auto 1fr"><div style="width:140px">${art(DEF, 'think')}</div><div><div class="eyebrow">Lỗi 404</div><h1>Trang này không có</h1><p class="lead">Đường dẫn có thể đã đổi. Về trang chủ hoặc chọn kỳ thi bạn đang luyện.</p><div class="acts"><a class="btn b-f" href="${site}">Về trang chủ</a><a class="btn b-o" href="${site}vstep/">${T(NV.vstep)}</a><a class="btn b-o" href="${site}aptis/">${T(NV.aptis)}</a></div></div></section></div></div>`;
       /* 404 có thể hiện ở bất kỳ đường dẫn nào nên dùng đường dẫn tuyệt đối */
       return layout({ slug: '404.html', navKey: '', title: 'Không tìm thấy trang | App ITTs', desc: 'Trang bạn tìm không có.', body }).replace('content="index,follow,max-image-preview:large"', 'content="noindex"');

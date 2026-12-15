@@ -91,6 +91,12 @@ Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về
 
 Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
 
+## Vai trò từng trang
+
+- **Trang chủ** ngắn gọn: thương hiệu, chơi thử, học từng bước + Mentor, chọn kỳ thi, bạn đồng hành, cảm nhận học viên, học phí, hỏi đáp chung, đăng ký. Thẻ chọn kỳ thi mở thẳng danh sách khóa của trang kỳ thi.
+- **Trang VSTEP, APTIS** là trang đích chạy quảng cáo, đầy đủ: thêm các khóa, cấu trúc đề, quy đổi điểm (VSTEP), bốn vấn đề, xem app chạy, một buổi học, tính năng chi tiết, tiện ích, lập lộ trình, module. Tiêu đề các khối chung viết theo đúng kỳ thi (`h2Exam`, `pExam` với `{ex}`).
+- Khối nào hiện ở trang chủ chỉnh bằng công tắc "Hiện cả ở trang chủ" trong Quản trị web (`sections.<khối>.home`). Thẻ cảm nhận học viên gắn được kỳ thi để chỉ hiện ở trang kỳ thi đó. Menu tự ẩn mục nhảy khi trang không có khối tương ứng.
+
 ## Các khối bán hàng mới
 
 - **Học từng bước + Mentor** (ngay sau Chơi thử): 3 bước app dẫn đường (lộ trình theo ngày thi, Học tiếp mỗi ngày, hướng dẫn trong app) và thẻ Mentor mua thêm theo buổi hoặc theo tháng, nút mở popup chọn sẵn Gói Mentor. Sửa ở Quản trị web › Học từng bước, Mentor.

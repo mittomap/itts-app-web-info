@@ -168,7 +168,7 @@
    "h2": "Bạn chuẩn bị thi VSTEP hay APTIS?",
    "p": "Chọn kỳ thi để xem ngay các khóa, cấu trúc đề và học phí riêng của kỳ thi đó.",
    "go": "Xem lộ trình {ex}",
-   "help": "Chưa chắc nên thi gì? Cứ kéo xuống xem app học thế nào, hoặc",
+   "help": "Chưa chắc nên thi kỳ nào?",
    "helpBtn": "để trung tâm tư vấn giúp"
   },
   "khoa-hoc": {
@@ -195,13 +195,17 @@
    "eyebrow": "Tự học có dễ bỏ dở?",
    "h2": "Bốn chuyện làm người tự luyện thi hay bỏ giữa chừng",
    "p": "Bấm vào từng thẻ để xem app giúp bạn vượt qua chuyện đó.",
-   "go": "Xem app giúp thế nào"
+   "go": "Xem app giúp thế nào",
+   "home": false,
+   "h2Exam": "Bốn chuyện làm người tự luyện {ex} hay bỏ giữa chừng"
   },
   "xem-app": {
    "on": true,
    "eyebrow": "Bên trong app",
    "h2": "Xem trước bạn sẽ học thế nào mỗi ngày",
-   "p": "Quay từ màn hình app với tài khoản mẫu. Bấm từng mục để xem một buổi học, một bài đọc và cách xem lại câu sai."
+   "p": "Quay từ màn hình app với tài khoản mẫu. Bấm từng mục để xem một buổi học, một bài đọc và cách xem lại câu sai.",
+   "home": false,
+   "h2Exam": "Xem trước một ngày luyện {ex} trong app"
   },
   "lam-thu": {
    "on": true,
@@ -215,16 +219,19 @@
    "eyebrowExam": "Một buổi học {ex}",
    "h2": "Mỗi buổi khoảng {mins} phút, đi qua 5 phần",
    "p": "Học xong một buổi là có cả kiến thức lẫn kỹ năng làm bài.",
-   "pExam": "Bốn phần đầu xây kiến thức, phần cuối làm đúng dạng câu {ex} kèm mẹo làm bài."
+   "pExam": "Bốn phần đầu xây kiến thức, phần cuối làm đúng dạng câu {ex} kèm mẹo làm bài.",
+   "home": false
   },
   "chi-tiet": {
-   "on": true
+   "on": true,
+   "home": false
   },
   "tien-ich": {
    "on": true,
    "eyebrow": "Tiện ích",
    "h2": "Những thứ nhỏ giúp bạn tự học dễ hơn",
-   "p": ""
+   "p": "",
+   "home": false
   },
   "be-dong-hanh": {
    "on": true,
@@ -239,7 +246,9 @@
    "h2": "Bạn cần học bao lâu để kịp ngày thi?",
    "p": "Chọn trình độ hiện tại, bậc cần đạt và ngày thi. Bạn biết ngay nên học khóa nào, bao nhiêu buổi, mất mấy tuần.",
    "note": "Ước tính từ số buổi và thời lượng thật của khóa trong app. Vào app nhập ngày thi, lộ trình sẽ chia việc cụ thể cho từng ngày và tự chỉnh theo nhịp học của bạn.",
-   "btn": "Gửi lộ trình này để được tư vấn"
+   "btn": "Gửi lộ trình này để được tư vấn",
+   "home": false,
+   "h2Exam": "Bạn cần học bao lâu để kịp ngày thi {ex}?"
   },
   "hoc-phi": {
    "on": true,
@@ -256,7 +265,8 @@
    "eyebrow": "Mua thêm khi cần",
    "h2": "Module luyện thêm ngoài khóa chính",
    "p": "Không bắt buộc. Mỗi module có vài bài dùng thử miễn phí trong app, thấy hợp thì mua thêm.",
-   "note": "Mua một lần, dùng không giới hạn thời gian khi bạn còn ít nhất một khóa còn hạn. Mua từ 2 module giảm {discount} tổng."
+   "note": "Mua một lần, dùng không giới hạn thời gian khi bạn còn ít nhất một khóa còn hạn. Mua từ 2 module giảm {discount} tổng.",
+   "home": false
   },
   "hoi-dap": {
    "on": true,
@@ -274,7 +284,8 @@
    "trustLabel": "Đứng sau app",
    "trustTitle": "IELTS The Tutors, trung tâm IELTS {branches} cơ sở tại TP. HCM",
    "trustText": "300+ học viên đã đạt mục tiêu IELTS. Chính đội ngũ dạy 4 kỹ năng đó soạn lộ trình VSTEP, APTIS trên app này.",
-   "trustLink": "Xem website trung tâm"
+   "trustLink": "Xem website trung tâm",
+   "h2Exam": "Chưa biết chọn khóa {ex} nào? Để trung tâm gọi lại."
   },
   "hoc-vien": {
    "on": true,
@@ -287,7 +298,9 @@
    "on": true,
    "eyebrow": "Không cần mò mẫm",
    "h2": "Mở app là biết hôm nay học gì",
-   "p": "App dẫn bạn đi từng bước từ buổi đầu đến ngày thi. Không phải tự tìm bài, không rối giữa nhiều mục."
+   "p": "App dẫn bạn đi từng bước từ buổi đầu đến ngày thi. Không phải tự tìm bài, không rối giữa nhiều mục.",
+   "h2Exam": "Luyện {ex} từng bước, không phải mò mẫm",
+   "pExam": "Từ buổi đầu đến ngày thi {ex}, app dẫn bạn đi từng bước. Không phải tự tìm bài, không rối giữa nhiều mục."
   }
  },
  "planItems": {
@@ -732,7 +745,8 @@
    "score": "IELTS 6.0",
    "quote": "Sau khi học, mình thích nhất là môi trường thoải mái, giáo viên tận tâm và lộ trình học rõ ràng. Mình không nghĩ chỉ sau 36 giờ học đã có thể tăng được 1 band.",
    "photo": "",
-   "link": "https://www.facebook.com/share/r/1E4a8DkR8Y/"
+   "link": "https://www.facebook.com/share/r/1E4a8DkR8Y/",
+   "exam": ""
   },
   {
    "on": true,
@@ -741,7 +755,8 @@
    "score": "IELTS 7.0",
    "quote": "Mình bắt đầu từ khoảng 3.0 và lúc đầu khá ngại Speaking vì chỉ quen làm Reading, Listening. Nhờ có lộ trình rõ ràng và được thầy cô hướng dẫn, luyện tập thường xuyên, mình dần tự tin hơn và cuối cùng đạt 7.0 IELTS.",
    "photo": "",
-   "link": "https://www.facebook.com/reel/1619666729241237"
+   "link": "https://www.facebook.com/reel/1619666729241237",
+   "exam": ""
   },
   {
    "on": true,
@@ -750,7 +765,8 @@
    "score": "IELTS 8.0",
    "quote": "Vừa học vừa chơi, đừng áp lực. Hãy tận hưởng quá trình học thay vì chỉ tập trung vào kết quả.",
    "photo": "",
-   "link": "https://www.facebook.com/share/p/15Q47557Ne/"
+   "link": "https://www.facebook.com/share/p/15Q47557Ne/",
+   "exam": ""
   },
   {
    "on": true,
@@ -759,7 +775,8 @@
    "score": "IELTS 7.5",
    "quote": "Mình nghĩ điều quan trọng nhất là có lộ trình rõ ràng và duy trì tiếng Anh mỗi ngày. Nhờ học theo lộ trình, mình biết mình cần cải thiện gì và có định hướng học tập hiệu quả hơn.",
    "photo": "",
-   "link": "https://www.facebook.com/share/p/19V7jazx3p/"
+   "link": "https://www.facebook.com/share/p/19V7jazx3p/",
+   "exam": ""
   },
   {
    "on": true,
@@ -768,7 +785,8 @@
    "score": "IELTS 7.5",
    "quote": "Mình thích nhất là trung tâm có lộ trình rõ ràng, không chỉ tập trung vào việc cày đề mà còn giúp mình hình thành thói quen học và cách tư duy khi làm bài.",
    "photo": "",
-   "link": "https://www.facebook.com/reel/1156664163326139"
+   "link": "https://www.facebook.com/reel/1156664163326139",
+   "exam": ""
   },
   {
    "on": true,
@@ -777,7 +795,8 @@
    "score": "IELTS 7.0",
    "quote": "Trước khi học, mình khá mơ hồ về cấu trúc đề, đặc biệt là Writing và Speaking. Nhờ thầy cô hướng dẫn và sửa bài rất kỹ, mình dần hiểu cách cải thiện từng lỗi và tự tin hơn trong quá trình học.",
    "photo": "",
-   "link": "https://www.facebook.com/share/p/1LNENTjN3x/"
+   "link": "https://www.facebook.com/share/p/1LNENTjN3x/",
+   "exam": ""
   }
  ],
  "reviewsSource": "https://ieltsthetutors.edu.vn/hall-of-fame",
