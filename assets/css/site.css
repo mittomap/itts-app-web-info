@@ -77,9 +77,9 @@ ul{margin:0;padding:0}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
 .nav a:hover{background:var(--soft)}
-.nav-gear{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--mute);flex:none}
+.nav-gear{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--mute);flex:none;margin-left:-8px}
 .nav-gear:hover{background:var(--soft);color:var(--ink)}
-@media (max-width:980px){.top .nav-gear{order:1;margin-left:auto}.top .mnav{order:2;margin-left:4px}.top .cta{order:3}}
+@media (max-width:980px){.top .mnav{order:1;margin-left:auto}.top .cta{order:2}.top .nav-gear{order:3;margin-left:-8px}}
 .nav .nsep{align-self:center;width:1px;height:20px;background:var(--line);margin:0 8px}
 .nav .nsep span{display:none}
 .mnav .nsep{display:block;margin:6px 6px 2px;padding:10px 8px 4px;border-top:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
@@ -736,3 +736,62 @@ input[type=checkbox]+.sh-tx{}
 }
 @media (max-width:560px){.tile{min-height:44px;padding:6px 12px;font-size:15px}.gm-match .tile{font-size:14px}}
 @media (max-width:860px){.gm-side .gm-sets small{display:none}.gm-side .gm-sets button{min-height:44px;align-items:center}.gm-side .gm-pick .lp-l{display:none}}
+/* Học phí theo cách bán mới: 3 thẻ + nút tư vấn */
+.plans.g3{align-items:stretch}
+.plan .price+p.muted{margin-top:-6px;font-size:14.5px}
+.plan.best{transform:translateY(-6px);box-shadow:0 18px 40px -24px color-mix(in srgb,var(--ac) 70%,transparent)}
+.plan-tv{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 16px;margin:22px auto 0;font-weight:600;color:var(--ink2)}
+@media (max-width:640px){.plan.best{transform:none;order:-1}.plan-tv{flex-direction:column}.plan-tv .btn{width:100%}}
+/* Popup v4: 3 câu hỏi, khung cố định */
+.lp2 .lp-q{display:flex;flex-direction:column;gap:6px}
+.lp2 .lp-l{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:600}
+.lp2 .lp-l2{padding-left:30px}
+.lp-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--acT);color:var(--acI);font-style:normal;font-size:12.5px;font-weight:700;flex:none}
+.lp2 .lp-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%;border-radius:14px}
+.lp2 .lp-seg button{justify-content:center;text-align:center;padding:8px 6px;border-radius:10px;min-height:44px}
+.lp2 .lp-seg button>span{display:flex;flex-direction:column;align-items:center}
+.lp2 .lp-seg button[hidden]{display:none}
+.lp-slot{display:grid;padding:12px;border-radius:14px;background:var(--soft2);border:1px solid var(--line)}
+.lp-slot>.lp-pane{grid-area:1/1;display:flex;flex-direction:column;gap:10px;visibility:hidden;opacity:0;transition:opacity .18s}
+.lp-slot>.lp-pane.on{visibility:visible;opacity:1}
+.lp-slot .sh-note{margin:0;font-size:13px;color:var(--mute)}
+.lp-gift{display:flex;align-items:center;gap:8px;margin:0;padding:8px 10px;border-radius:10px;background:var(--grnT);color:var(--grnI);font-size:13.5px;font-weight:600}
+.lp-gift svg{flex:none}
+.lp-intro{margin:0;font-size:14.5px;color:var(--ink2);align-self:center}
+.lp2 .lp-cart{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--ac);background:var(--acT);min-height:52px}
+.lp2 .lp-cart>span{display:flex;flex-direction:column;min-width:0}
+.lp2 .lp-cart b{font-size:14.5px}.lp2 .lp-cart small{font-size:12.5px;color:var(--mute)}.lp2 .lp-cart small:empty{display:none}
+.lp2 .lp-cart .sh-price{font-size:17px;white-space:nowrap;color:var(--acI)}
+.lp2 .lp-cart .sh-price s{font-size:12.5px;color:var(--mute);font-weight:500;margin-right:4px}
+.lp2 .lp-cart.tv{border-style:dashed}
+.lp2 .lp-f{gap:12px}
+@media (max-width:520px){.lp2 .lp-seg button{font-size:13px;padding:6px 4px}.lp2 .lp-seg button small{font-size:10.5px}.lp-slot{padding:10px}}
+.plans.g3 .plan .price{font-size:clamp(28px,2.7vw,36px);white-space:nowrap}
+.plans.g3 .plan .price small{white-space:nowrap}
+.plans.g3 .plan.best>.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;box-shadow:0 6px 14px -6px var(--ac)}
+@media (min-width:641px) and (max-width:1000px){.plans.g3{grid-template-columns:1fr}.plan.best{transform:none}}
+/* Lập lộ trình: kết quả dễ đọc lướt (nhãn kết luận to, gói gợi ý có giá rõ) */
+.pl-in{justify-content:flex-start}
+.pl-verdict{flex-direction:column;gap:2px;padding:12px 16px}
+.pl-vh{font-size:17px;line-height:1.3}
+.pl-verdict span{font-size:14px;font-weight:500;opacity:.9}
+.pl-pick{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--ac)}
+.pl-pick[hidden]{display:none}
+.pl-pick-l{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acI)}
+.pl-pick-r{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pl-pick-r>span{display:flex;flex-direction:column;min-width:0}
+.pl-pick-r b{font-size:16px}.pl-pick-r small{font-size:13px;color:var(--mute)}
+.pl-pick-p{font-size:22px!important;color:var(--acI);white-space:nowrap}
+.pl-pick-p s{font-size:13px;color:var(--mute);font-weight:500;margin-right:4px}
+@media (max-width:520px){.pl-pick-r{flex-direction:column;align-items:flex-start}}
+/* Khối Mentor: dùng lại .feat + .stage + .co như các khối tính năng */
+.mt-feat{padding-top:0}
+.mt-stage{min-height:300px}
+.mt-stage>svg.mascot{width:min(190px,48%);height:auto;animation:bob 4s ease-in-out infinite}
+.mt-feat .cb-badge{align-self:flex-start}
+.mt-offer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--ac);background:var(--acT)}
+.mt-offer>span{display:flex;flex-direction:column;min-width:0}
+.mt-offer small{font-size:13px;color:var(--mute)}
+.mt-price{font-size:22px;color:var(--acI);white-space:nowrap}
+.mt-feat .acts{margin-top:14px}
+@media (max-width:860px){.mt-stage{min-height:220px}}

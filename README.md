@@ -18,8 +18,8 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Tên khóa, số buổi, số phút mỗi buổi | `A.COURSES`, lộ trình buổi `A.SYLLABUS`, `A.lessonMins` |
 | Số đề luyện tập, đề thi thử theo kỳ thi | `A.PRACTICE`, `A.MOCKS` |
 | Bảng cấu trúc đề VSTEP, APTIS | admin › Thông tin kỳ thi (`VSTEP_FORMAT`, `APTIS_FORMAT`) |
-| Giá gói App Tự học 6 / 12 tháng | admin › Gói & giá (`APP_PLANS`, bỏ gói có Mentor) |
-| Giá Mentor theo buổi, theo tháng (thẻ Mentor) | admin › Gói & giá (`MENTOR`, `MENTOR_MONTHLY`; bỏ gói chấm bài 1-1) |
+| Giá Khóa lẻ 6 / 12 tháng, Trọn bộ, Trọn bộ + Mentor, quà tặng | admin › Gói & giá (`APP_PLANS`: `plans` = Khóa lẻ, `bundles` = Trọn bộ; `PATHS` cho số khóa trong lộ trình) |
+| Mentor lẻ, module, chấm Mock | Chỉ bán trong app, web không đưa bảng giá (vẫn đồng bộ `mentor`, `modules` để dùng khi cần) |
 | Hotline, email, website, 5 cơ sở | admin › Cài đặt app › Thông tin trung tâm (`CONTACT`) |
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`) |
@@ -59,7 +59,7 @@ Website vẫn là web tĩnh (không có máy chủ), mọi tính năng dưới �
 - **Chơi thử** giới hạn 5 lượt tính riêng cho từng trang (trang chủ, VSTEP, APTIS).
 - Trên màn cảm ứng mọi nút, ô nhập trong menu và popup cao tối thiểu 44px.
 - Chọn bé đồng hành đổi màu nhấn, hình và câu thoại của bé trên cả trang.
-- **Early bird**: trong đúng khung giờ cấu hình ở admin app (Gói & giá › Early bird), web hiện dải đếm ngược dưới thanh menu, gạch giá ở Học phí, hiện giá ưu đãi và nút mở trang Khóa học của app; Lập lộ trình tính học phí theo giá ưu đãi. Ngoài khung giờ hoặc đang tắt thì không hiện gì, hết giờ là tự ẩn. Quy tắc giống hệt `A.early()` của app (giờ Việt Nam, chỉ gói App Tự học mua mới). Web đọc bản đồng bộ hằng ngày, sau khi trang tải xong còn đọc thêm `content-data.js` đang chạy của app, nên xuất bản trong admin là web theo ngay, không cần chờ đồng bộ. **Quản trị web › Cài đặt › Early bird** chọn chế độ: *Theo app* (mặc định, nên dùng vì người học mua trong app thấy đúng giá), *Web tự đặt* (web tự đặt giờ bắt đầu, số giờ, giá; không đọc app; chỉ dùng cho đợt chốt qua tư vấn vì app vẫn bán giá của app) hoặc *Tắt trên web*. Chữ (nhãn, dòng chính, lời giải thích, nút) điền ở web thì thay chữ app ở mọi chế độ, để trống là dùng chữ app. Cấu hình nằm ở `earlyWeb` trong `src/noi-dung.json`.
+- **Early bird**: trong đúng khung giờ cấu hình ở admin app (Gói & giá › Early bird), web hiện dải đếm ngược dưới thanh menu, gạch giá ở Học phí (Khóa lẻ theo `price`, Trọn bộ theo `priceFull`, Trọn bộ + Mentor không giảm), hiện giá ưu đãi và nút mở trang Khóa học của app; Lập lộ trình tính học phí theo giá ưu đãi. Ngoài khung giờ hoặc đang tắt thì không hiện gì, hết giờ là tự ẩn. Quy tắc giống hệt `A.early()` của app (giờ Việt Nam, chỉ gói App Tự học mua mới). Web đọc bản đồng bộ hằng ngày, sau khi trang tải xong còn đọc thêm `content-data.js` đang chạy của app, nên xuất bản trong admin là web theo ngay, không cần chờ đồng bộ. **Quản trị web › Cài đặt › Early bird** chọn chế độ: *Theo app* (mặc định, nên dùng vì người học mua trong app thấy đúng giá), *Web tự đặt* (web tự đặt giờ bắt đầu, số giờ, giá; không đọc app; chỉ dùng cho đợt chốt qua tư vấn vì app vẫn bán giá của app) hoặc *Tắt trên web*. Chữ (nhãn, dòng chính, lời giải thích, nút) điền ở web thì thay chữ app ở mọi chế độ, để trống là dùng chữ app. Cấu hình nằm ở `earlyWeb` trong `src/noi-dung.json`.
 
 ## Form đăng ký tư vấn
 
@@ -78,7 +78,7 @@ Dùng Formspree hay dịch vụ nhận form khác cũng được: dán đường
 
 ## Sửa nội dung: Quản trị web (`/quan-tri/`)
 
-Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://mittomap.github.io/itts-app-web-info/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này; tắt ở Cài đặt › Liên kết và form khi chạy quảng cáo thật. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ). Bánh răng trên menu chỉ hiện trên máy đã từng mở trang Quản trị (đánh dấu `localStorage["itts-web-admin"]`), khách lạ không thấy.
+Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://mittomap.github.io/itts-app-web-info/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này; tắt ở Cài đặt › Liên kết và form khi chạy quảng cáo thật. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ). Bánh răng nằm ở góc phải menu, sau nút Đăng ký tư vấn, hiện với mọi người khi công tắc đang bật.
 
 1. Chọn mục bên trái, hoặc bấm thẳng vào chữ trong khung xem trước: admin nhảy tới đúng ô sửa. Khung xem trước đổi ngay, xem được bản máy tính và điện thoại.
 2. **Lưu thay đổi** ở thanh dưới: bản nháp lưu trên máy đang dùng (localStorage `itts-web-admin-draft`).
@@ -119,7 +119,7 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.h
 
 Rút ra từ bản đánh giá landing cũ:
 
-- Chỉ nói tính năng **app đang có thật**. Không hứa khóa C1, giáo viên chấm bài, cam kết đậu hay “trọn đời”. Mentor chỉ nói đúng như app bán: gói mua thêm theo buổi hoặc theo tháng (giá đồng bộ từ app), không ghi là có sẵn trong gói App Tự học.
+- Chỉ nói tính năng **app đang có thật**. Không hứa khóa C1, giáo viên chấm bài, cam kết đậu hay “trọn đời”. Mentor chỉ nói đúng như app bán: hỏi bài và chữa bài ngắn, có trong gói Trọn bộ + Mentor (tháng Mentor bắt đầu khi học viên bấm Bắt đầu Mentor); Trọn bộ tặng 1 buổi Mentor định hướng.
 - Viết, Nói trong app là **tự đánh giá**; câu hỏi gửi giáo viên chưa đi tới đâu nên không quảng cáo tính năng Hỏi giáo viên.
 - Nhà tiên tri (tỷ lệ đậu) luôn ghi là ước tính để tham khảo.
 - Không dùng logo của đơn vị tổ chức thi. Chân trang ghi rõ trung tâm không phải đơn vị tổ chức thi, đề trong app không phải đề chính thức.
@@ -167,6 +167,8 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 
 **Thanh cuộn** theo quy chuẩn app: mảnh 4px màu nhấn của bé, nền trong suốt (trang dày 8px); hộp thoại (popup đăng ký) ẩn thanh cuộn như app. Quản trị web dùng cùng kiểu.
 
-**Popup đăng ký theo logic hộp mua gói của app**: chọn một trong *Được tư vấn trước*, *Gói app* (Combo Toàn diện, 6 tháng, 12 tháng, lấy từ `APP_PLANS` của app), *Mentor* (Theo buổi / Theo tháng), *Module* (chọn nhiều, từ 2 giảm 10%). Dòng tóm tắt + giá hiện trên nút gửi; gói đã chọn và giá ghi vào ghi chú, tin Zalo. Nút ở thẻ học phí mở sẵn đúng gói, nút Mentor mở sẵn mục Mentor. Chữ sửa ở Quản trị web › Đăng ký tư vấn.
+**Cách bán (anh chốt 15/12/2026, giống app):** Học phí có 3 thẻ *Khóa lẻ* (490.000đ / 6 tháng hoặc 790.000đ / 12 tháng, cũng là giá gia hạn), *Trọn bộ* (nổi bật "Nên chọn", 1.290.000đ / 12 tháng, mở cả lộ trình của kỳ thi, tặng 1 buổi Mentor định hướng + 1 module), *Trọn bộ + Mentor 3 tháng* (1.990.000đ) và nút *Chưa chắc, cần tư vấn*. Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi, không hoàn tiền; đã có Khóa lẻ thì nâng lên Trọn bộ chỉ trả chênh lệch. Mentor lẻ, module, chấm Mock bán trong app, không đưa lên web (khối Module đang tắt; khối Mentor là khối giới thiệu, điểm nhấn gói Trọn bộ + Mentor).
+
+**Popup đăng ký (3 câu hỏi như app):** 1) Bạn thi gì  2) Một khóa / Cả lộ trình (Nên chọn) / Chưa chắc  3) Một khóa: chọn khóa + thời hạn; Cả lộ trình: có thêm Mentor 3 tháng không. Các phần trả lời đặt chồng trong cùng ô `.lp-slot` nên khung **không đổi chiều cao** khi đổi lựa chọn (đã đo bằng Playwright). Dòng tổng luôn hiện (tên gói, giá, giá Early bird gạch giá thường). `data-pop`: trống = tư vấn, `le`/`6`/`12` = Khóa lẻ, `full` = Trọn bộ, `fullm` hoặc `mentor` = Trọn bộ + Mentor; `data-exam`, `data-course` chọn sẵn. Lập lộ trình gợi ý Trọn bộ khi lộ trình từ 2 khóa, Khóa lẻ đủ hạn khi 1 khóa, nút gửi mở popup chọn sẵn đúng gói. Chữ sửa ở Quản trị web › Đăng ký tư vấn › Popup đăng ký.
 
 **Popup đăng ký (bản 3, khớp hộp "Mua thêm" của app)**: chọn Kỳ thi → Khóa → tab Gói app / Mentor / Module. Đầu mỗi danh sách là "Được tư vấn trước" (viền nét đứt, chữ lấy từ `A.CONSULT` của app qua `consult` trong app-data; sửa riêng cho web ở Quản trị web › Đăng ký tư vấn, ô để trống thì dùng chữ app). Chọn tư vấn: ẩn tổng tiền, hiện lời mời + ô câu hỏi, nút "Gửi yêu cầu tư vấn". Chọn gói: "Gói … cho khóa …" + giá, nút gửi kèm giá. Nút trên trang: `data-pop=""` mở tư vấn, `"6"`/`"12"`/id gói mở đúng gói, `"mentor"`, `"mod:<id>"`; `data-exam`, `data-course` chọn sẵn. Lead gửi kèm loại (tư vấn / đăng ký gói), khóa, nút đã bấm và nguồn quảng cáo (UTM, gclid, fbclid giữ suốt phiên). Chỉ gửi form thành công mới tính sự kiện Lead; chép sang Zalo tính là liên hệ.

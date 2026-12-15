@@ -82,11 +82,13 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
       xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ'), hearts: A.rule ? A.rule('hearts') : 5 } : { right: 10, combo: 5, practiceQ: 5, hearts: 5 },
       /* Early bird (admin › Gói & giá › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
-      early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: +A.EARLY.price || 0, label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
+      early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: +A.EARLY.price || 0, priceFull: A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
-      plans: (A.APP_PLANS || []).filter((p) => !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
-      /* Gói app có kèm Mentor (Combo Toàn diện): chỉ dùng trong popup đăng ký, theo đúng thứ tự và nhãn của hộp mua gói trong app */
-      combos: (A.APP_PLANS || []).filter((p) => p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months, mentorMonths: p.mentorMonths, hero: !!p.hero })),
+      /* Cách bán từ 15/12/2026: Khóa lẻ 6/12 tháng (cũng là giá gia hạn) và Trọn bộ của kỳ thi (bundle, có thể kèm mentorMonths tháng Mentor).
+         Tên, mô tả giữ nguyên {kythi}, {n}; web tự điền theo kỳ thi và số khóa trong lộ trình (paths). */
+      plans: (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
+      bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
+      paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
       appBestLabel: A.bestLabel ? A.bestLabel() : '',
       /* Được tư vấn trước (app: admin › Gói & giá › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */
       consult: A.CONSULT ? { on: A.CONSULT.on !== false, title: A.CONSULT.title || '', sub: A.CONSULT.sub || '', intro: A.CONSULT.intro || '', notePh: A.CONSULT.notePh || '', ok: A.CONSULT.ok || '', doneTitle: A.CONSULT.doneTitle || '', doneText: A.CONSULT.doneText || '' } : null,

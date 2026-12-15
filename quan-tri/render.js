@@ -207,17 +207,29 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 <script type="application/json" id="bd-data">${JSON.stringify(Object.fromEntries(D.buddies.map((x) => [x.id, { name: x.name, style: x.style, desc: x.desc, hi: x.hi, ok: x.ok, no: x.no, lines: x.lines, arts: Object.fromEntries(['hi', 'ok', 'win', 'think', 'combo', 'sad'].map((m) => [m, art(x.id, m)])) }]))).replace(/</g, '\\u003c')}</script>`;
     };
 
-    const plansBlock = () => { const s = SEC['hoc-phi'] || {}, best = +S.bestPlanMonths; return `<div class="grid g2 plans">${D.plans.map((p) => `<div class="plan card rv${p.months === best ? ' best' : ''}">
-  ${p.months === best ? `<span class="tag ac"${K('sections.hoc-phi.bestTag')}>${T(s.bestTag)}</span>` : ''}
-  <h3>Gói ${esc(p.name)}</h3>
-  <div class="price" data-eb-price="${p.price}">${vnd(p.price)} <small>/ khóa</small></div>
-  <p class="muted" data-eb-sub>${esc(p.sub)}</p>
-  <div class="eb-plan" hidden><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span></div>
-  ${checks((C.planItems || {})[p.months] || [], 'planItems.' + p.months)}
-  <a class="btn b-f eb-go" href="${appLink('#/khoa-hoc')}" data-track="app" rel="noopener" hidden>${ic('sparkle', 18)}<span data-eb-f="btn"></span></a>
-  <a class="btn ${p.months === best ? 'b-f' : 'b-r'}" href="${zalo}" target="_blank" rel="noopener" data-pop="${p.months}" data-eb-alt>${ic('chat', 18)}<span${K('sections.hoc-phi.btn')}>${T(s.btn)}</span></a>
-</div>`).join('')}</div>
-<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span><span${K('sections.hoc-phi.note')}>${T(s.note)}</span>${on('module') && (D.modules || []).length ? ` Module mua thêm: ${vnd((D.modules[0] || {}).price || 300000)} mỗi module, <a href="#module">xem bên dưới</a>.` : ''}</span></p>`; };
+    /* Học phí theo cách bán của app (15/12/2026): Khóa lẻ / Trọn bộ (nổi bật) / Trọn bộ + Mentor, thêm nút "Chưa chắc, cần tư vấn".
+       Giá, tên, quà tặng lấy từ app (A.APP_PLANS); chữ quyền lợi sửa ở Quản trị web › Học phí. {kythi} = kỳ thi của trang, {n} = số khóa trong lộ trình. */
+    const PATHN = (ex) => ex ? ((D.paths || {})[ex] || []).length : Math.max(...Object.values(D.paths || { x: [] }).map((v) => v.length));
+    const kyThi = (ex) => ex || 'VSTEP hoặc APTIS';
+    const planTx = (t, ex) => String(t || '').replace(/\{kythi\}/g, kyThi(ex)).replace(/\{n\}/g, PATHN(ex)).replace(/\s+/g, ' ').trim();
+    const B0 = () => (D.bundles || []).find((b) => !b.mentorMonths) || null, BM = () => (D.bundles || []).find((b) => b.mentorMonths) || null;
+    const plansBlock = () => { const s = SEC['hoc-phi'] || {}, ex = VARS.ex || '', P6 = (D.plans || []).slice().sort((a, b) => a.months - b.months), pL = P6[0], pH = P6[P6.length - 1], b0 = B0(), bm = BM();
+      const card = (k, cls, tag, title, price, per, sub, ebKind, items, btnCls, pop, btnKey) => `<div class="plan card rv${cls}">
+  ${tag ? `<span class="tag ac"${K('sections.hoc-phi.' + tag[1])}>${T(tag[0])}</span>` : ''}
+  <h3>${esc(title)}</h3>
+  <div class="price"${ebKind ? ` data-eb-price="${price}" data-eb-kind="${ebKind}"` : ''}>${vnd(price)} <small>/ ${per}</small></div>
+  ${sub ? `<p class="muted" data-eb-sub>${sub}</p>` : ''}
+  ${ebKind ? `<div class="eb-plan" hidden><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span></div>` : ''}
+  ${checks((s[k] || []).map((t) => planTx(t, ex)), 'sections.hoc-phi.' + k)}
+  <a class="btn ${btnCls}" href="${zalo}" target="_blank" rel="noopener" data-pop="${pop}"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('sections.hoc-phi.' + btnKey)}>${T(s[btnKey] || 'Chọn gói này')}</span></a>
+</div>`;
+      const cards = [];
+      if (pL) cards.push(card('leItems', '', null, 'Khóa lẻ', pL.price, pL.months + ' tháng', pH && pH !== pL ? `hoặc <b>${vnd(pH.price)}</b> / ${pH.months} tháng` : '', 'le', null, 'b-r', 'le', 'leBtn'));
+      if (b0) cards.push(card('fullItems', ' best', [s.bestTag || 'Nên chọn', 'bestTag'], planTx(b0.name, ex), b0.price, b0.months + ' tháng', `Cả ${PATHN(ex)} khóa, khoảng ${vnd(Math.round(b0.price / b0.months / 100) * 100)}/tháng`, 'full', null, 'b-f', 'full', 'fullBtn'));
+      if (bm) cards.push(card('fullmItems', '', null, planTx(bm.name, ex), bm.price, bm.months + ' tháng', `Trọn bộ kèm ${bm.mentorMonths} tháng Mentor`, '', null, 'b-r', 'fullm', 'fullmBtn'));
+      return `<div class="grid g3 plans">${cards.join('')}</div>
+<div class="plan-tv rv"><span${K('sections.hoc-phi.tvAsk')}>${T(s.tvAsk || 'Chưa chắc nên chọn gói nào?')}</span><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('sections.hoc-phi.tvBtn')}>${T(s.tvBtn || 'Chưa chắc, cần tư vấn')}</span></a></div>
+<p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span${K('sections.hoc-phi.note')}>${T(s.note)}</span></p>`; };
 
     const faqBlock = (list, key) => `<div class="faq">${list.map(([f, i]) => `<details class="card rv"><summary><span${K(`${key(i)}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${key(i)}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`;
     const faqLd = (list) => ({ '@type': 'FAQPage', mainEntity: list.map(([f]) => ({ '@type': 'Question', name: fill(f.q), acceptedAnswer: { '@type': 'Answer', text: fill(f.a).replace(/\*\*?/g, '') } })) });
@@ -252,48 +264,50 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
   <div class="fab-list">${L.map(([x, i]) => { const k = KIND[x.t]; const attr = k[2] || `href="${esc(x.href || '#')}" target="_blank" rel="noopener" data-track="${x.t === 'messenger' ? 'messenger' : 'link'}"`; return `<a class="fab-it" ${attr}><span class="ico ${k[1]}">${ic(k[0], 22)}</span><span class="sh-tx"><b${K(`contactFab.items.${i}.h`)}>${T(x.h)}</b>${x.s ? `<small${K(`contactFab.items.${i}.s`)}>${T(x.s)}</small>` : ''}</span>${ic('next', 18)}</a>`; }).join('')}</div>
 </div><button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-panel"><span class="fab-ic">${art(DEF, 'hi')}</span><span class="fab-x">${ic('x', 24)}</span><span class="fab-l"${K('contactFab.label')}>${T(F.label)}</span><i class="fab-dot" aria-hidden="true"></i></button></div>`; };
 
-    /* Popup đăng ký: mở tại chỗ từ nút ở đầu trang, thẻ học phí, chơi thử, lập lộ trình (không trượt xuống cuối trang). Dùng lại kiểu hộp thoại mua gói của app. */
-    /* Popup đăng ký: cùng logic hộp "Mua thêm" của app (src/js/account.js).
-       Kỳ thi → khóa → tab Gói app / Mentor / Module. Đầu mỗi danh sách là "Được tư vấn trước" (viền nét đứt, chữ lấy từ A.CONSULT của app).
-       Chọn tư vấn: ẩn tổng tiền, hiện lời mời + ô câu hỏi, nút "Gửi yêu cầu tư vấn". Chọn gói: tổng tiền "Gói … cho khóa …" + nút gửi kèm giá.
-       Chữ sửa ở Quản trị web › Đăng ký tư vấn (để trống thì dùng chữ của app); gói, giá, khóa lấy từ app. */
-    const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, DM = D.mentor || {}, CS = D.consult || {}, MODS = Q.modules === false ? [] : (D.modules || []);
+    /* Popup đăng ký theo cách bán của app: 3 câu hỏi (thi gì → một khóa hay cả lộ trình → có thêm Mentor), hoặc "Chưa chắc, cần tư vấn".
+       Bố cục cố định: các phần trả lời đặt chồng trong cùng một ô (.lp-slot), đổi lựa chọn không làm khung đổi chiều cao.
+       Chữ sửa ở Quản trị web › Đăng ký tư vấn › Popup đăng ký; gói, giá, khóa lấy từ app. */
+    const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, CS = D.consult || {};
       const cs = (k) => Q['tv' + k[0].toUpperCase() + k.slice(1)] || CS[k] || '';
-      const tvOn = CS.on !== false;
-      const tag = (t) => t ? ` <i class="sh-best">${esc(t)}</i>` : '';
-      const tvOpt = (tab) => tvOn ? `<label class="sh-opt sh-tv"><input type="radio" name="pk-${tab}" value="tv" data-tv><span class="sh-tx"><b>${esc(cs('title'))}</b><small>${esc(cs('sub'))}</small></span><span class="sh-tv-ic">${ic('chat', 20)}</span></label>` : '';
-      const opt = (type, name, v, label, b, sm, price, data = '') => `<label class="sh-opt"><input type="${type}" name="${name}" value="${esc(v)}" data-label="${esc(label)}" data-price="${price || 0}"${data}><span class="sh-tx"><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</span>${price ? `<span class="sh-price">${vnd(price)}</span>` : ''}</label>`;
-      const appL = (D.combos || []).concat(D.plans || []).map((p) => opt('radio', 'pk-app', p.mentorMonths ? p.id : String(p.months), 'Gói ' + p.name, esc(p.name) + tag(p.hero ? (Q.comboTag || D.appBestLabel) : ''), esc(p.sub || ''), p.price, p.hero ? ' data-def' : '')).join('');
-      const ses = (DM.session || []).map((m) => opt('radio', 'pk-mt', m.id, 'Mentor ' + m.name.toLowerCase(), esc(m.name), esc(m.sub || ''), m.price)).join('');
-      const mon = (DM.monthly || []).map((m) => opt('radio', 'pk-mt', m.id, 'Mentor ' + m.name.toLowerCase(), esc(m.name), esc(m.sub || ''), m.price)).join('');
-      const modL = MODS.map((m) => opt('checkbox', 'pk-mod', m.id, 'Module ' + m.name, esc(m.name), T(Q.modSub || 'Mua một lần, sở hữu vĩnh viễn'), m.price)).join('');
-      const TABS = [['app', Q.tabApp || 'Gói app', 'leadPop.tabApp']].concat(ses || mon ? [['mt', Q.tabMentor || 'Mentor', 'leadPop.tabMentor']] : []).concat(modL ? [['mod', Q.tabModule || 'Module', 'leadPop.tabModule']] : []);
-      const EXS = ['VSTEP', 'APTIS'], ex0 = ex || '';
-      const CRS = D.courses || [];
+      const EXS = ['VSTEP', 'APTIS'], ex0 = ex || 'VSTEP', CRS = D.courses || [];
+      const P6 = (D.plans || []).slice().sort((a, b) => a.months - b.months), b0 = B0(), bm = BM();
       const cDef = (e) => (CRS.find((c) => c.exam === e && /b1$/.test(c.id)) || CRS.find((c) => c.exam === e) || {}).id || '';
-      return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-mod-off="${esc(String(D.moduleDiscount || '10%').replace('%', ''))}" data-off-label="${P(Q.offLabel || 'Đã giảm')}" data-for="${P(Q.forCourse || 'cho khóa')}" data-btn-tv="${P(cs('ok'))}" data-btn-buy="${P(Q.btn || 'Gửi đăng ký')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead" role="dialog" aria-modal="true" aria-labelledby="lp-t">
+      const data = { plans: P6.map((p) => ({ m: p.months, price: p.price })), full: b0 ? { price: b0.price, months: b0.months, name: { VSTEP: planTx(b0.name, 'VSTEP'), APTIS: planTx(b0.name, 'APTIS') } } : null,
+        fullm: bm ? { price: bm.price, months: bm.months, name: { VSTEP: planTx(bm.name, 'VSTEP'), APTIS: planTx(bm.name, 'APTIS') } } : null,
+        n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') }, txt: { le: Q.cartLe || 'Khóa lẻ {khoa} · {thang} tháng', full: Q.cartFull || '{goi} · {n} khóa, {thang} tháng', tv: cs('title') || 'Được tư vấn trước', tvSub: cs('sub') || '', btnTv: cs('ok') || 'Gửi yêu cầu tư vấn', btnBuy: Q.btn || 'Gửi đăng ký' } };
+      const seg = (attr, items, label, cls = '') => `<div class="sh-seg lp-seg${cls}" role="radiogroup" aria-label="${P(label)}">${items.map(([v, t, sm, on, extra]) => `<button type="button" role="radio" ${attr}="${esc(v)}" aria-checked="${on ? 'true' : 'false'}"${extra || ''}><span>${t}${sm ? `<small>${sm}</small>` : ''}</span></button>`).join('')}</div>`;
+      const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng 1 buổi Mentor định hướng và 1 module tự chọn.') : '';
+      return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}${T(Q.badge)}</div></div>
   <h2 id="lp-t"${K('leadPop.title')}>${T(Q.title)}</h2>
   <p class="muted lp-sub"${K('leadPop.sub')}>${T(Q.sub)}</p>
+  <script type="application/json" data-lp-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <form class="lp-f" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
-    <div class="lp-row"><span class="lp-l"${K('leadPop.examLabel')}>${T(Q.examLabel || 'Kỳ thi')}</span><div class="sh-seg lp-seg" role="radiogroup" aria-label="Kỳ thi">${EXS.map((e) => `<button type="button" role="radio" data-lp-ex="${e}" aria-checked="${e === ex0}">${e}</button>`).join('')}</div></div>
-    <div class="lp-row" data-lp-crow${ex0 ? '' : ' hidden'}><span class="lp-l"${K('leadPop.courseLabel')}>${T(Q.courseLabel || 'Khóa')}</span><div class="sh-seg lp-seg lp-crs" role="radiogroup" aria-label="Khóa">${CRS.map((c) => `<button type="button" role="radio" data-lp-cid="${esc(c.id)}" data-ex="${esc(c.exam)}" data-short="${esc(c.name)}" aria-checked="${c.id === cDef(ex0)}"${c.exam === ex0 ? '' : ' hidden'}>${esc(c.name.replace(c.exam + ' ', ''))}</button>`).join('')}</div></div>
-    <input type="hidden" name="exam" value="${esc(ex0 || 'Chưa chọn')}"><input type="hidden" name="course" value="">
-    <div class="sh-seg lp-tabs" role="tablist" aria-label="${P(Q.planLabel || 'Bạn muốn')}">${TABS.map(([k, t, key], n) => `<button type="button" role="tab" data-lp-tab="${k}" aria-selected="${n === 0}"><span${K(key)}>${T(t)}</span></button>`).join('')}</div>
-    <div class="lp-pane" data-lp-pane="app"><div class="sh-list">${tvOpt('app')}${appL}</div><p class="sh-note"${K('leadPop.appNote')}>${T(Q.appNote || 'Mỗi gói mở một khóa. Học nhiều khóa thì đăng ký gói cho từng khóa.')}</p></div>
-    ${ses || mon ? `<div class="lp-pane" data-lp-pane="mt" hidden>${ses && mon ? `<div class="sh-seg lp-mm" role="radiogroup" aria-label="Cách mua Mentor"><button type="button" role="radio" data-lp-mm="s" aria-checked="true"><span${K('leadPop.mtSession')}>${T(Q.mtSession || 'Theo buổi')}</span></button><button type="button" role="radio" data-lp-mm="m" aria-checked="false"><span${K('leadPop.mtMonth')}>${T(Q.mtMonth || 'Theo tháng')}</span></button></div>` : ''}<div class="sh-list">${tvOpt('mt')}<div class="lp-mmw" data-lp-mm-list="s">${ses}</div>${mon ? `<div class="lp-mmw" data-lp-mm-list="m"${ses ? ' hidden' : ''}>${mon}</div>` : ''}</div>${(D.combos || []).length ? `<p class="sh-note"${K('leadPop.mtNote')}>${T(Q.mtNote || 'Muốn có cả App + Mentor? Xem Combo Toàn diện ở mục Gói app.')}</p>` : ''}</div>` : ''}
-    ${modL ? `<div class="lp-pane" data-lp-pane="mod" hidden><div class="sh-list">${tvOpt('mod')}${modL}</div><p class="sh-note"${K('leadPop.modNote')}>${T(String(Q.modNote || 'Mua từ 2 module giảm {off} tổng. Module mở khi bạn còn ít nhất 1 khóa còn hạn.').replace('{off}', D.moduleDiscount || '10%'))}</p></div>` : ''}
-    <div class="lp-cart" data-lp-cart hidden><span><b data-lp-cart-name></b><small data-lp-cart-off hidden></small></span><b class="sh-price" data-lp-cart-price></b></div>
-    <div class="lp-who">
-      <p class="lp-intro" data-lp-tvtext hidden>${esc(cs('intro'))}</p>
-      <div class="row2">
-        <div class="field"><label for="lp-name">Họ và tên</label><input id="lp-name" name="name" autocomplete="name" required maxlength="80"></div>
-        <div class="field"><label for="lp-phone">Số điện thoại (Zalo)</label><input id="lp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>
+    <div class="lp-q"><span class="lp-l"><i class="lp-n">1</i><span${K('leadPop.q1')}>${T(Q.q1 || 'Bạn thi gì?')}</span></span>${seg('data-lp-ex', EXS.map((e) => [e, e, '', e === ex0]), 'Kỳ thi')}</div>
+    <div class="lp-q"><span class="lp-l"><i class="lp-n">2</i><span${K('leadPop.q2')}>${T(Q.q2 || 'Bạn muốn học')}</span></span>${seg('data-lp-kind', [['le', T(Q.kindLe || 'Một khóa'), '', false], ['full', T(Q.kindFull || 'Cả lộ trình'), esc(Q.kindFullTag || 'Nên chọn'), true], ['tv', T(Q.kindTv || 'Chưa chắc'), '', false]], 'Bạn muốn học', ' lp-kind')}</div>
+    <div class="lp-slot">
+      <div class="lp-pane" data-lp-pane="le">
+        <div class="lp-q"><span class="lp-l"><i class="lp-n">3</i><span${K('leadPop.courseLabel')}>${T(Q.courseLabel || 'Khóa')}</span></span>${seg('data-lp-cid', CRS.map((c) => [c.id, esc(c.name.replace(c.exam + ' ', '')), '', c.id === cDef(ex0), ` data-ex="${esc(c.exam)}" data-short="${esc(c.name)}"${c.exam === ex0 ? '' : ' hidden'}`]), 'Khóa', ' lp-crs')}</div>
+        <div class="lp-q"><span class="lp-l lp-l2"><span${K('leadPop.termLabel')}>${T(Q.termLabel || 'Thời hạn')}</span></span>${seg('data-lp-m', P6.map((p, k) => [String(p.months), p.months + ' tháng', vnd(p.price), k === 0]), 'Thời hạn')}</div>
+        <p class="sh-note"${K('leadPop.leNote')}>${T(Q.leNote || 'Mỗi khóa một hạn riêng. Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi.')}</p>
       </div>
-      <div class="field" data-lp-tvtext hidden><label for="lp-note">${esc(Q.noteLabel || 'Bạn muốn hỏi gì')} <small class="muted">(không bắt buộc)</small></label><textarea id="lp-note" name="note" rows="2" maxlength="600" placeholder="${esc(cs('notePh'))}"></textarea></div>
+      <div class="lp-pane" data-lp-pane="full">
+        ${bm ? `<div class="lp-q"><span class="lp-l"><i class="lp-n">3</i><span${K('leadPop.q3')}>${T(Q.q3 || 'Thêm Mentor kèm riêng?')}</span></span>${seg('data-lp-mt', [['0', T(Q.mNo || 'Không cần'), vnd(b0 ? b0.price : 0), true], ['1', T(Q.mYes || 'Thêm Mentor {m} tháng').replace(/\{m\}/g, bm.mentorMonths), vnd(bm.price), false]], 'Thêm Mentor')}</div>` : ''}
+        ${gift ? `<p class="lp-gift">${ic('award', 16)}<span${K('leadPop.fullGift')}>${T(gift)}</span></p>` : ''}
+        <p class="sh-note"${K('leadPop.fullNote')}>${T(Q.fullNote || 'Mở cả lộ trình, một hạn chung. Đã có khóa lẻ cùng kỳ thi thì chỉ trả phần chênh lệch. Tháng Mentor bắt đầu khi bạn bấm Bắt đầu Mentor trong app.')}</p>
+      </div>
+      <div class="lp-pane" data-lp-pane="tv">
+        <p class="lp-intro">${esc(cs('intro') || 'Tư vấn viên gọi lại, hỏi trình độ và ngày thi rồi gợi ý gói vừa đủ cho bạn. Không mất phí.')}</p>
+      </div>
     </div>
-    <input type="hidden" name="goal" value="">
+    <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
+    <input type="hidden" name="exam" value="${esc(ex0)}"><input type="hidden" name="course" value=""><input type="hidden" name="goal" value="">
+    <div class="row2">
+      <div class="field"><label for="lp-name">Họ và tên</label><input id="lp-name" name="name" autocomplete="name" required maxlength="80"></div>
+      <div class="field"><label for="lp-phone">Số điện thoại (Zalo)</label><input id="lp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>
+    </div>
+    <div class="field"><label for="lp-note"><span${K('leadPop.noteLabel')}>${T(Q.noteLabel || 'Ghi chú hoặc câu hỏi')}</span> <small class="muted">(không bắt buộc)</small></label><input id="lp-note" name="note" maxlength="600" placeholder="${esc(cs('notePh') || 'Ví dụ: thi tháng 3, cần B1')}"></div>
     <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="agree"><input type="checkbox" name="agree" required> <span>${T(L.agree)}</span></label>
     <p class="er-msg" data-ld="err" hidden></p>
@@ -329,7 +343,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
   <div class="lv"><span class="badge"><span><small>${'MỤC TIÊU'}</small>${esc(c.id.endsWith('-ld') ? 'Đề' : c.target)}</span></span><div><h3>${esc(c.name)}</h3><span class="muted" style="font-size:13.5px"${i >= 0 ? K(key + '.out') : ''}>${T(m.out || '')}</span></div></div>
   <div class="meta"><span class="tag">${c.sessions} buổi</span><span class="tag">~${c.mins || 45} phút/buổi</span></div>
   <p${i >= 0 ? K(key + '.desc') : ''}>${T(m.desc || '')}</p>
-  <a class="lk" href="${appLink('#/khoa-hoc/' + c.id)}" data-track="app" rel="noopener"><span${K('sections.khoa-hoc.link')}>${T((SEC['khoa-hoc'] || {}).link)}</span> ${ic('ext', 14)}</a>
+  <a class="lk" href="${zalo}" target="_blank" rel="noopener" data-pop="le" data-exam="${esc(c.exam)}" data-course="${esc(c.id)}"><span${K('sections.khoa-hoc.link')}>${T((SEC['khoa-hoc'] || {}).link)}</span> ${ic('next', 14)}</a>
 </article>`;
     }).join('')}</div>`;
 
@@ -347,7 +361,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 
     /* ---------- Công cụ chạy ngay trên trang ---------- */
-    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), app: S.appUrl }).replace(/</g, '\\u003c');
+    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), full: (() => { const b = (D.bundles || []).find((x) => !x.mentorMonths); return b ? { price: b.price, months: b.months, n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') } } : null; })(), app: S.appUrl }).replace(/</g, '\\u003c');
     const seg = (name, label, opts, cur) => `<div class="field"><span class="lbl" id="lb-${name}">${label}</span><div class="sh-seg sm" role="radiogroup" aria-labelledby="lb-${name}">${opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-v="${v}" data-k="${name}">${t}</button>`).join('')}</div></div>`;
     const plannerBlock = (ex) => { const s = SEC['lap-lo-trinh'] || {}; return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
   <form class="pl-in" onsubmit="return false" aria-label="Thông tin để lập lộ trình">
@@ -364,9 +378,10 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     <div class="pl-say say">${art(DEF, 'think')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-pl="say">Chọn thông tin bên trái, mình tính lộ trình liền.</span></p></div>
     <ol class="pl-path" data-pl="path"></ol>
     <div class="pl-num"><div><b data-pl="sessions">0</b><span>buổi học</span></div><div><b data-pl="weeks">0</b><span>tuần với nhịp này</span></div><div><b data-pl="left">–</b><span>tuần đến ngày thi</span></div></div>
-    <p class="pl-verdict" data-pl="verdict" hidden></p>
+    <div class="pl-verdict" data-pl="verdict" hidden><b class="pl-vh" data-pl="vh"></b><span data-pl="vt"></span></div>
+    <div class="pl-pick" data-pl="pick" hidden><span class="pl-pick-l"${K('sections.lap-lo-trinh.pickLabel')}>${T(s.pickLabel || 'Gói gợi ý cho lộ trình này')}</span><div class="pl-pick-r"><span><b data-pl="pk-name"></b><small data-pl="pk-why"></small></span><b class="pl-pick-p" data-pl="pk-price"></b></div></div>
     <p class="muted pl-note"${K('sections.lap-lo-trinh.note')}>${T(s.note)}</p>
-    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta" data-pop>${ic('chat', 18)}<span${K('sections.lap-lo-trinh.btn')}>${T(s.btn)}</span></a></div>
+    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta" data-pop="">${ic('chat', 18)}<span${K('sections.lap-lo-trinh.btn')}>${T(s.btn)}</span></a></div>
   </div>
   <script type="application/json" data-plan-data>${planData()}</script>
 </div>`; };
@@ -385,10 +400,11 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       const EW = C.earlyWeb || {}, mode = EW.mode || 'app', txt = {};
       ['label', 'title', 'text', 'btn'].forEach((k) => { if (String(EW[k] || '').trim()) txt[k] = EW[k]; });
       const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: +EW.price || 0 }) : (env.earlyOverride || D.early || null);
-      return { cfg, txt, app: mode === 'app' ? S.appUrl : '' };
+      const bf = (D.bundles || []).find((b) => !b.mentorMonths);
+      return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? S.appUrl : '' };
     };
     /* Early bird: cấu hình lấy từ app (admin app › Gói & giá › Early bird); site.js đọc thêm content-data.js đang chạy của app */
-    const ebStrip = () => `<div class="eb" data-eb hidden><div class="wrap"><div class="exp-note bad eb-note"><span class="exp-ic" aria-hidden="true">${ic('sparkle', 20)}</span><p><b class="eb-l" data-eb-f="label"></b> <b data-eb-f="title"></b><br><span class="muted" data-eb-f="text"></span></p><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span><a class="btn btn-sm b-r" href="${appLink('#/khoa-hoc')}" data-track="app" rel="noopener" data-eb-f="btn"></a></div></div></div>
+    const ebStrip = () => `<div class="eb" data-eb hidden><div class="wrap"><div class="exp-note bad eb-note"><span class="exp-ic" aria-hidden="true">${ic('sparkle', 20)}</span><p><b class="eb-l" data-eb-f="label"></b> <b data-eb-f="title"></b><br><span class="muted" data-eb-f="text"></span></p><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span><a class="btn btn-sm b-r" href="${zalo}" target="_blank" rel="noopener" data-pop="full" data-eb-f="btn"></a></div></div></div>
 <script type="application/json" id="eb-data">${JSON.stringify(ebData()).replace(/</g, '\\u003c')}</script>`;
 
     /* ---------- Khung trang ---------- */
@@ -451,8 +467,8 @@ ${analytics()}
     <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors"></a>
     <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
     <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
-    ${S.adminLink !== false && !env.edit ? `<a class="nav-gear" href="${PRE === site ? site : pre}quan-tri/" rel="nofollow" aria-label="Quản trị web" title="Quản trị web" hidden>${ic('gear', 20)}</a><script>try{if(localStorage.getItem('itts-web-admin'))document.currentScript.previousElementSibling.hidden=false}catch(e){}</script>` : ''}
     <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
+    ${S.adminLink !== false && !env.edit ? `<a class="nav-gear" href="${PRE === site ? site : pre}quan-tri/" rel="nofollow" aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</a>` : ''}
   </div>
 </header>
 ${ebStrip()}
@@ -500,11 +516,17 @@ ${fabBlock()}
       return `<div class="guide solo"><ol class="gd-steps">${(C.guideSteps || []).map((x, i) => `<li class="card rv" style="--d:${i * 60}ms"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><span class="gd-n">Bước ${i + 1}</span><h3${K(`guideSteps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`guideSteps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}</ol></div>`; };
     const guideSec = () => on('dan-buoc') ? sec('dan-buoc', 'dan-buoc', guideBlock()) : '';
     /* Mentor là gói thêm, không bắt buộc: đặt sau Học phí để người xem biết giá app trước (theo audit 15/12) */
-    const mentorSec = () => { const M = C.mentorCard || {}, DM = D.mentor || {};
-      if (M.on === false || !on('mentor-them') || !((DM.session || []).length || (DM.monthly || []).length)) return '';
-      const row = (x) => `<div class="mt-row"><span class="sh-tx"><b>${esc(x.name)}</b>${x.sub && !x.unit ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sh-price">${vnd(x.price)}${x.unit ? `<small>/${esc(x.unit)}</small>` : ''}</span></div>`;
-      const grp = (k, L) => L && L.length ? `<div class="mt-grp card"><span class="lp-l"${K('mentorCard.' + k)}>${T(M[k])}</span>${L.map(row).join('')}</div>` : '';
-      return sec('mentor-them', 'mentor-them', `<div class="mt-wrap rv">${grp('session', DM.session)}${grp('monthly', DM.monthly)}</div><div class="mt-act"><a class="btn b-r" href="${zalo}" target="_blank" rel="noopener" data-pop="mentor">${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div>`); };
+    /* Khối Mentor (sau Học phí): giới thiệu theo style các khối tính năng của web (chữ + hình bé), điểm nhấn là gói Trọn bộ + Mentor.
+       Bảng giá Mentor lẻ, chấm Mock chỉ bán trong app. Chữ sửa ở Quản trị web › Học từng bước, Mentor. */
+    const mentorSec = () => { const M = C.mentorCard || {}, bm = BM(), s = SEC['mentor-them'] || {};
+      if (M.on === false || !on('mentor-them') || !bm) return '';
+      const ex = VARS.ex || '', pts = (M.points || []);
+      const pic = `<div class="pic"><div class="stage mt-stage">${art(DEF, 'win')}${callout('tl', `<span class="ico b">${ic('chat', 18)}</span><span${K('mentorCard.chip1')}>${T(M.chip1 || 'Hỏi bài')}</span>`)}${callout('br', `<span class="ico g">${ic('pen', 18)}</span><span${K('mentorCard.chip2')}>${T(M.chip2 || 'Chữa bài ngắn')}</span>`)}</div></div>`;
+      const txt = `<div class="txt rv"><span class="cb-badge"${K('mentorCard.tag')}>${ic('mentor', 14)}${T(M.tag)}</span><h3${K('mentorCard.h')}>${T(M.h)}</h3><p${K('mentorCard.p')}>${T(M.p)}</p>
+  ${pts.length ? `<ul>${pts.map((t, i) => `<li>${ic('check')}<span${K('mentorCard.points.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
+  <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price">${vnd(bm.price)}</b></div>
+  <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="fullm"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div></div>`;
+      return sec('mentor-them', 'mentor-them', `<div class="feat rev mt-feat">${txt}${pic}</div>`); };
     const gameSec = () => on('lam-thu') && ((C.game || {}).items || []).some((x) => x.on !== false) ? sec('lam-thu', 'lam-thu', gameBlock(), { center: true }) : '';
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();

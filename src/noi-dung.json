@@ -7,7 +7,6 @@
   "zalo": "https://zalo.me/{hotline}",
   "buddy": "cam",
   "rememberBuddy": true,
-  "bestPlanMonths": 12,
   "adminLink": true
  },
  "analytics": {
@@ -65,7 +64,7 @@
    "coursesH2": "Lộ trình VSTEP từ A2 đến B2",
    "coursesP": "Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa chia chặng theo các mốc kiểm tra, Mini Mock và Full Mock.",
    "formatH2": "Đề VSTEP gồm 4 kỹ năng",
-   "priceH2": "Mỗi khóa VSTEP là một gói App Tự học",
+   "priceH2": "Chọn một khóa VSTEP, hoặc mở cả lộ trình",
    "faq": [
     {
      "q": "App có những khóa VSTEP nào?",
@@ -121,7 +120,7 @@
    "coursesH2": "Lộ trình APTIS từ nền tảng đến B2",
    "coursesP": "Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa có kiểm tra giữa khóa, Mock cuối khóa và buổi chữa bài.",
    "formatH2": "Đề APTIS gồm Core và 4 kỹ năng",
-   "priceH2": "Mỗi khóa APTIS là một gói App Tự học",
+   "priceH2": "Chọn một khóa APTIS, hoặc mở cả lộ trình",
    "faq": [
     {
      "q": "Phần Core trong APTIS là gì, app luyện thế nào?",
@@ -173,7 +172,7 @@
   "khoa-hoc": {
    "on": true,
    "eyebrow": "Các khóa {ex}",
-   "link": "Xem lộ trình buổi trong app",
+   "link": "Đăng ký khóa này",
    "alt": "Bạn thi {other}?",
    "altGo": "Xem lộ trình {other}"
   },
@@ -248,20 +247,41 @@
    "note": "Tính từ số buổi và thời lượng của khóa. Nhập ngày thi trong app, lộ trình chia việc cho từng ngày và tự chỉnh theo nhịp học của bạn.",
    "btn": "Gửi lộ trình này để được tư vấn",
    "home": false,
-   "h2Exam": "Bạn cần học bao lâu để kịp ngày thi {ex}?"
+   "h2Exam": "Bạn cần học bao lâu để kịp ngày thi {ex}?",
+   "pickLabel": "Gói gợi ý cho lộ trình này"
   },
   "hoc-phi": {
    "on": true,
    "eyebrow": "Học phí",
-   "h2": "Mua theo khóa, học bao nhiêu lần cũng được trong thời hạn",
-   "p": "Mỗi khóa là một gói App Tự học. Gói nào cũng mở toàn bộ buổi học của khóa, đề luyện và thi thử của kỳ thi.",
-   "pExam": "Gói nào cũng mở toàn bộ buổi học của khóa, đề luyện và thi thử {ex}.",
-   "bestTag": "Tiết kiệm hơn",
-   "btn": "Đăng ký gói này",
-   "note": "Đăng ký và thanh toán qua tư vấn viên của trung tâm. Đang có ưu đãi thì tư vấn viên báo giá mới nhất cho bạn."
+   "h2": "Chọn một khóa, hoặc mở cả lộ trình",
+   "p": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử của kỳ thi. Học trên điện thoại và máy tính.",
+   "pExam": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử {ex}. Học trên điện thoại và máy tính.",
+   "bestTag": "Nên chọn",
+   "note": "Đã có khóa lẻ cùng kỳ thi thì nâng lên Trọn bộ chỉ trả phần chênh lệch. Học phí không hoàn lại.",
+   "leItems": [
+    "1 khóa bạn chọn, hạn riêng tính từ ngày mua",
+    "Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi",
+    "Gia hạn đúng giá này khi hết hạn"
+   ],
+   "fullItems": [
+    "Mở cả {n} khóa {kythi} trong lộ trình",
+    "Một hạn chung 12 tháng cho tất cả",
+    "Tặng 1 buổi Mentor định hướng",
+    "Tặng 1 module tự chọn"
+   ],
+   "fullmItems": [
+    "Mọi quyền lợi của Trọn bộ",
+    "Mentor không giới hạn trong 3 tháng",
+    "Tháng Mentor chỉ bắt đầu khi bạn bấm Bắt đầu Mentor trong app"
+   ],
+   "leBtn": "Chọn Khóa lẻ",
+   "fullBtn": "Chọn Trọn bộ",
+   "fullmBtn": "Chọn Trọn bộ + Mentor",
+   "tvAsk": "Chưa chắc gói nào hợp với bạn?",
+   "tvBtn": "Chưa chắc, cần tư vấn"
   },
   "module": {
-   "on": true,
+   "on": false,
    "eyebrow": "Mua thêm khi cần",
    "h2": "Module luyện thêm ngoài khóa chính",
    "p": "Không bắt buộc. Mỗi module có vài bài dùng thử miễn phí trong app, thấy hợp thì mua thêm.",
@@ -304,22 +324,10 @@
   },
   "mentor-them": {
    "on": true,
-   "eyebrow": "Gói thêm, không bắt buộc",
-   "h2": "Cần người kèm? Thêm Mentor khi bạn muốn",
-   "p": "App tự học đã đủ để luyện thi. Khi gặp chỗ khó hay muốn có người kèm, bạn mua thêm Mentor theo buổi hoặc theo tháng để hỏi bài và nhờ chữa bài."
+   "eyebrow": "Mentor",
+   "h2": "Tự học, nhưng không phải một mình",
+   "p": "Muốn có người kèm thì chọn Trọn bộ + Mentor: cả lộ trình kèm 3 tháng Mentor không giới hạn."
   }
- },
- "planItems": {
-  "6": [
-   "Toàn bộ buổi học của khóa đã chọn",
-   "Đề luyện tập và thi thử theo kỳ thi",
-   "Sổ câu sai, lộ trình, bé đồng hành"
-  ],
-  "12": [
-   "Mọi thứ của gói 6 tháng",
-   "Thời gian học gấp đôi, hợp người học chậm mà chắc",
-   "Còn hạn mà gia hạn thì cộng nối tiếp"
-  ]
  },
  "pains": [
   {
@@ -556,6 +564,14 @@
    "a": "Ở bản hiện tại, tiến độ, câu sai và bài làm dở lưu trên trình duyệt của máy bạn đang học. Học trên một máy quen thuộc để không mất dữ liệu; đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ không đi theo."
   },
   {
+   "q": "Nên mua Khóa lẻ hay Trọn bộ?",
+   "a": "Chỉ cần một khóa (ví dụ đã có A2, cần lên B1) thì Khóa lẻ là đủ. Cần đi từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: mở cả lộ trình của kỳ thi, một hạn chung 12 tháng, tặng 1 buổi Mentor định hướng và 1 module tự chọn. Đã mua Khóa lẻ rồi muốn nâng lên Trọn bộ thì chỉ trả phần chênh lệch."
+  },
+  {
+   "q": "Có được đổi khóa hoặc hoàn tiền không?",
+   "a": "Học phí không hoàn lại. Mua nhầm khóa thì được đổi sang khóa khác trong 7 ngày, miễn là chưa học quá 3 buổi."
+  },
+  {
    "q": "Đăng ký và thanh toán thế nào?",
    "a": "Nhắn Zalo hoặc gọi hotline. Tư vấn viên giúp bạn chọn khóa, báo giá và hướng dẫn thanh toán, sau đó mở khóa học cho bạn."
   }
@@ -777,33 +793,35 @@
  "reviewsSource": "",
  "leadPop": {
   "badge": "Đăng ký học",
-  "title": "Để lại số điện thoại, trung tâm gọi bạn ngay",
-  "sub": "Tư vấn khóa vừa sức miễn phí. Muốn học luôn thì chọn gói, trung tâm hướng dẫn kích hoạt.",
-  "planLabel": "Bạn muốn",
+  "title": "Chọn gói học, trung tâm gọi bạn kích hoạt",
+  "sub": "Trả lời 3 câu là thấy đúng gói và giá. Chưa chắc thì chọn tư vấn, không mất phí.",
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
   "moreLabel": "Xem thêm bên dưới",
-  "tabApp": "Gói app",
-  "tabMentor": "Mentor",
-  "tabModule": "Module",
-  "mtSession": "Theo buổi",
-  "mtMonth": "Theo tháng",
-  "mtNote": "Muốn có cả App + Mentor? Xem Combo Toàn diện ở mục Gói app.",
-  "modSub": "Mua một lần, sở hữu vĩnh viễn",
-  "modNote": "Mua từ 2 module giảm {off} tổng. Module mở khi bạn còn ít nhất 1 khóa còn hạn.",
-  "comboTag": "",
-  "offLabel": "Đã giảm",
-  "examLabel": "Kỳ thi",
-  "courseLabel": "Khóa",
-  "forCourse": "cho khóa",
-  "appNote": "Mỗi gói mở một khóa. Học nhiều khóa thì đăng ký gói cho từng khóa.",
-  "noteLabel": "Bạn muốn hỏi gì",
+  "courseLabel": "Khóa nào?",
+  "noteLabel": "Ghi chú hoặc câu hỏi",
   "tvTitle": "",
   "tvSub": "",
   "tvIntro": "",
   "tvOk": "",
   "tvDoneTitle": "",
-  "tvDoneText": ""
+  "tvDoneText": "",
+  "q1": "Bạn thi gì?",
+  "q2": "Bạn muốn học",
+  "kindLe": "Một khóa",
+  "kindFull": "Cả lộ trình",
+  "kindFullTag": "Nên chọn",
+  "kindTv": "Chưa chắc",
+  "termLabel": "Thời hạn",
+  "leNote": "Mỗi khóa một hạn riêng. Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi.",
+  "q3": "Thêm Mentor kèm riêng?",
+  "mNo": "Không cần",
+  "mYes": "Thêm Mentor {m} tháng",
+  "fullGift": "Tặng 1 buổi Mentor định hướng và 1 module tự chọn.",
+  "fullNote": "Một hạn chung cho cả lộ trình. Đã có khóa lẻ cùng kỳ thi thì chỉ trả phần chênh lệch.",
+  "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
+  "cartFull": "{goi} · {n} khóa, {thang} tháng",
+  "tvNotePh": "Ví dụ: thi tháng 3, cần B1, chưa biết trình độ"
  },
  "guideSteps": [
   {
@@ -827,12 +845,18 @@
  ],
  "mentorCard": {
   "on": true,
-  "tag": "Gói thêm",
-  "h": "Mentor hỗ trợ khi bạn cần",
-  "p": "Gói thêm, không bắt buộc. Khi gặp chỗ khó hay muốn có người kèm, mua Mentor theo buổi hoặc theo tháng để hỏi bài và nhờ chữa bài.",
-  "session": "Theo buổi",
-  "monthly": "Theo tháng",
-  "btn": "Hỏi về gói Mentor"
+  "tag": "Khi bạn cần người kèm",
+  "h": "Có Mentor hỏi bài, chữa bài cùng bạn",
+  "p": "App dẫn bạn tự học từng bước. Khi bí một câu, muốn biết bài viết sai ở đâu hay cần người nhắc nhịp học, Mentor ở ngay trong app.",
+  "btn": "Chọn Trọn bộ + Mentor",
+  "points": [
+   "Hỏi bài bất cứ lúc nào, không giới hạn số lần",
+   "Chữa bài ngắn: câu viết, đoạn văn, câu trả lời Nói",
+   "Tháng Mentor chỉ bắt đầu khi bạn bấm Bắt đầu Mentor"
+  ],
+  "chip1": "Hỏi bài",
+  "chip2": "Chữa bài ngắn",
+  "offerSub": "Cả lộ trình kèm 3 tháng Mentor không giới hạn"
  },
  "contactFab": {
   "on": true,
