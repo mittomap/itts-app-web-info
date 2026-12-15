@@ -413,17 +413,33 @@
        Các phần trả lời nằm chồng trong .lp-slot nên đổi lựa chọn không làm khung đổi chiều cao. */
     var LD = {}; try { LD = JSON.parse($('[data-lp-data]', popEl).textContent); } catch (x) {}
     var TX = LD.txt || {}, lpEx = 'VSTEP', lpKind = 'full', lpCid = '', lpM = ((LD.plans || [])[0] || {}).m || 6, lpMt = '0';
+    var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
     var vndJ = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; };
     var isTv = function () { return lpKind === 'tv'; };
+    /* Mã giới thiệu: cùng dữ liệu A.PROMOS của app (web giữ mã băm). Như app: giảm % trên số tiền sau Early bird, cộng thêm số tiền giảm. */
+    var lpPromo = null, lpCode = '', lpCodeErr = '';
+    var hash = function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+    var today = function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+    var findPromo = function (code) { var k = String(code || '').trim().toUpperCase(); if (!k) return { err: TX.codeEmpty };
+      var p = (LD.promos || []).filter(function (x) { return x.h === hash(k); })[0];
+      if (!p) return { err: TX.codeBad }; if (p.active === false) return { err: TX.codeOff }; if (p.until && today() > p.until) return { err: TX.codeExp };
+      return { code: k, name: p.name, pct: +p.pct || 0, amount: +p.amount || 0 }; };
+    var promoOff = function (v) { return lpPromo ? Math.min(v, Math.round(v * lpPromo.pct / 100) + lpPromo.amount) : 0; };
+    var why = function (c) { var a = [];
+      if (c.eb) a.push(esc(TX.ebWhy || '').replace('{label}', esc(EB.label)).replace('{left}', '<span data-eb-cd>' + ebLeft(EB.end) + '</span>'));
+      if (c.off) a.push(esc(TX.codeWhy || '').replace('{code}', esc(lpPromo.code)).replace('{tien}', vndJ(c.off)));
+      else if (lpPromo && c.eb) a.push(esc(TX.codeNo || ''));
+      return a.join(' · '); };
     var courseName = function () { var b = $('[data-lp-cid="' + lpCid + '"]', popEl); return b ? b.dataset.short : ''; };
     /* Giá Early bird khi đang chạy: Khóa lẻ dùng price, Trọn bộ dùng priceFull; gói có Mentor không giảm (đúng A.earlyPrice của app) */
     var ebP = function (base, kind) { if (!EB || kind === 'fullm') return base; var v = kind === 'full' ? EB.priceFull : EB.price; return v != null && v < base ? v : base; };
+    var fin = function (c) { c.eb = c.price < c.base; c.off = promoOff(c.price); c.price -= c.off; c.code = lpPromo ? lpPromo.code : ''; return c; };
     var cart = function () {
       if (lpKind === 'tv') return { name: TX.tv, sub: TX.tvSub, price: 0, tv: true };
       if (lpKind === 'le') { var p = (LD.plans || []).filter(function (x) { return x.m === +lpM; })[0]; if (!p) return null;
-        return { name: (TX.le || '').replace('{khoa}', courseName()).replace('{thang}', p.m), sub: '', price: ebP(p.price, 'le'), base: p.price }; }
+        return fin({ name: (TX.le || '').replace('{khoa}', courseName()).replace('{thang}', p.m), price: ebP(p.price, 'le'), base: p.price }); }
       var B = lpMt === '1' && LD.fullm ? LD.fullm : LD.full; if (!B) return null; var kind = B === LD.fullm ? 'fullm' : 'full';
-      return { name: (TX.full || '').replace('{goi}', (B.name || {})[lpEx] || '').replace('{n}', (LD.n || {})[lpEx] || '').replace('{thang}', B.months), sub: '', price: ebP(B.price, kind), base: B.price };
+      return fin({ name: (TX.full || '').replace('{goi}', (B.name || {})[lpEx] || '').replace('{n}', (LD.n || {})[lpEx] || '').replace('{thang}', B.months), price: ebP(B.price, kind), base: B.price });
     };
     var mark = function () {
       $$('[data-lp-ex]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpEx === lpEx)); });
@@ -435,8 +451,11 @@
       $$('[data-lp-pane]', popEl).forEach(function (p) { var on = p.dataset.lpPane === lpKind; p.classList.toggle('on', on); p.setAttribute('aria-hidden', String(!on)); $$('button,input', p).forEach(function (x) { x.tabIndex = on ? 0 : -1; }); });
       popF.elements.exam.value = lpEx; popF.elements.course.value = lpKind === 'le' ? courseName() : lpKind === 'full' ? 'Trọn bộ ' + lpEx : '';
       var c = cart(), box = $('[data-lp-cart]', popEl);
-      if (box && c) { box.classList.toggle('tv', !!c.tv); $('[data-lp-cart-name]', box).textContent = c.name; $('[data-lp-cart-sub]', box).textContent = c.sub || '';
+      if (box && c) { box.classList.toggle('tv', !!c.tv); $('[data-lp-cart-name]', box).textContent = c.name; var sb = $('[data-lp-cart-sub]', box); sb.classList.toggle('err', !!lpCodeErr && !c.tv); if (c.tv) sb.textContent = c.sub || ''; else if (lpCodeErr) sb.textContent = lpCodeErr; else sb.innerHTML = why(c);
         $('[data-lp-cart-price]', box).innerHTML = c.tv ? (TX.free || 'Miễn phí') : (c.base && c.price < c.base ? '<s>' + vndJ(c.base) + '</s> ' : '') + vndJ(c.price); }
+      var cr = $('[data-lp-code]', popEl); if (cr) { cr.classList.toggle('off', isTv()); $$('button,input', cr).forEach(function (x) { if (isTv()) x.tabIndex = -1; else x.removeAttribute('tabindex'); });
+        $('.lp-code-ok', cr).hidden = !lpPromo; $('[data-lp-code-name]', cr).textContent = lpPromo ? lpPromo.code + (lpPromo.name ? ' · ' + lpPromo.name : '') : '';
+        if (lpPromo) { $('.lp-code-in', cr).hidden = true; $('[data-lp-code-ask]', cr).hidden = true; } }
       var bt = $('[data-lp-btn]', popEl); if (bt) bt.textContent = isTv() ? (TX.btnTv || 'Gửi yêu cầu tư vấn') : (TX.btnBuy || 'Gửi đăng ký') + (c ? ' · ' + vndJ(c.price) : '');
       setTimeout(popMore, 0);
     };
@@ -445,7 +464,15 @@
       if (cid && $('[data-lp-cid="' + cid + '"][data-ex="' + lpEx + '"]', popEl)) lpCid = cid;
       else if (!$('[data-lp-cid="' + lpCid + '"][data-ex="' + lpEx + '"]', popEl)) { var d = $$('[data-lp-cid][data-ex="' + lpEx + '"]', popEl); var b1 = d.filter(function (x) { return /b1$/.test(x.dataset.lpCid); })[0] || d[0]; lpCid = b1 ? b1.dataset.lpCid : ''; }
     };
+    var codeIn = function () { return popF.elements.promo; };
+    var codeGo = function () { var p = findPromo(codeIn().value); if (p.err) { lpPromo = null; lpCodeErr = p.err; codeIn().setAttribute('aria-invalid', 'true'); } else { lpPromo = p; lpCodeErr = ''; codeIn().removeAttribute('aria-invalid'); } mark(); };
     popEl.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-lp-code-ask],[data-lp-code-go],[data-lp-code-x]');
+      if (t) { e.preventDefault(); var cr = $('[data-lp-code]', popEl);
+        if (t.hasAttribute('data-lp-code-ask')) { t.hidden = true; $('.lp-code-in', cr).hidden = false; codeIn().focus(); }
+        else if (t.hasAttribute('data-lp-code-go')) codeGo();
+        else { lpPromo = null; lpCodeErr = ''; codeIn().value = ''; $('.lp-code-ok', cr).hidden = true; $('.lp-code-in', cr).hidden = false; codeIn().focus(); mark(); }
+        return; }
       var c = e.target.closest && e.target.closest('[data-lp-ex],[data-lp-kind],[data-lp-cid],[data-lp-m],[data-lp-mt]'); if (!c) return;
       e.preventDefault();
       if (c.dataset.lpEx) setEx(c.dataset.lpEx);
@@ -456,6 +483,8 @@
       mark();
     });
     document.addEventListener('itts-eb', function () { if (!popEl.hidden) mark(); });
+    popF.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target === codeIn()) { e.preventDefault(); codeGo(); } });
+    popF.addEventListener('input', function (e) { if (e.target === codeIn() && lpCodeErr) { lpCodeErr = ''; codeIn().removeAttribute('aria-invalid'); mark(); } });
     popEl.leadCart = function () { var c = cart(); return c && !c.tv ? c : null; };
     popEl.leadTv = isTv;
     /* Còn nội dung bên dưới thì mờ dần ở đáy + nút "Xem thêm bên dưới" để người xem biết cuộn tiếp */
@@ -544,9 +573,9 @@
       if (g('name').length < 2) return fail('Bạn nhập họ tên giúp trung tâm nhé.', f.elements.name);
       if (!/^0\d{9}$/.test(phone)) return fail('Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0.', f.elements.phone);
       if (!g('agree')) return fail('Bạn tích ô đồng ý để trung tâm được liên hệ tư vấn nhé.');
-      var lp = f.closest('[data-lead-pop]'), lc = lp && lp.leadCart ? lp.leadCart() : null, plan = lc ? lc.name + ' (' + String(Math.round(lc.price)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ)' : '';
+      var lp = f.closest('[data-lead-pop]'), lc = lp && lp.leadCart ? lp.leadCart() : null, plan = lc ? lc.name + ' (' + String(Math.round(lc.price)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ' + (lc.eb && EB ? ', ' + EB.label : '') + (lc.code ? ', mã ' + lc.code : '') + ')' : '';
       var lpTv = lp && lp.leadTv ? lp.leadTv() : false, trig = (lp && lp.lastBtn) || '';
-      var data = Object.assign({ plan: plan, kind: lp ? (lpTv ? 'Tư vấn trước' : 'Đăng ký gói') : 'Form cuối trang', course: g('course'), name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), when: g('when'), note: (plan ? 'Muốn đăng ký: ' + plan + '. ' : '') + g('note'), page: location.pathname, button: trig, source: UTM.utm_source || UTM.ref || '', time: new Date().toISOString() }, UTM);
+      var data = Object.assign({ plan: plan, promo: lc && lc.code ? lc.code : '', kind: lp ? (lpTv ? 'Tư vấn trước' : 'Đăng ký gói') : 'Form cuối trang', course: g('course'), name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), when: g('when'), note: (plan ? 'Muốn đăng ký: ' + plan + '. ' : '') + g('note'), page: location.pathname, button: trig, source: UTM.utm_source || UTM.ref || '', time: new Date().toISOString() }, UTM);
       var done = function (sel, real) {
         $$('.ld-done', f).forEach(function (d) { d.hidden = !d.matches(sel); });
         if (lpTv && lp.dataset.doneTv) { var dt = $('[data-ld=done-t]', f), dd = $('[data-ld=done]', f); if (dt) dt.textContent = lp.dataset.doneTv; if (dd && lp.dataset.doneTvText) dd.textContent = lp.dataset.doneTvText; }

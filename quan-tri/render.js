@@ -276,7 +276,9 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       const cDef = (e) => (CRS.find((c) => c.exam === e && /b1$/.test(c.id)) || CRS.find((c) => c.exam === e) || {}).id || '';
       const data = { plans: P6.map((p) => ({ m: p.months, price: p.price })), full: b0 ? { price: b0.price, months: b0.months, name: { VSTEP: planTx(b0.name, 'VSTEP'), APTIS: planTx(b0.name, 'APTIS') } } : null,
         fullm: bm ? { price: bm.price, months: bm.months, name: { VSTEP: planTx(bm.name, 'VSTEP'), APTIS: planTx(bm.name, 'APTIS') } } : null,
-        n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') }, txt: { le: Q.cartLe || 'Khóa lẻ {khoa} · {thang} tháng', full: Q.cartFull || '{goi} · {n} khóa, {thang} tháng', tv: cs('title') || 'Được tư vấn trước', tvSub: cs('sub') || '', btnTv: cs('ok') || 'Gửi yêu cầu tư vấn', btnBuy: Q.btn || 'Gửi đăng ký' } };
+        n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') }, txt: { le: Q.cartLe || 'Khóa lẻ {khoa} · {thang} tháng', full: Q.cartFull || '{goi} · {n} khóa, {thang} tháng', tv: cs('title') || 'Được tư vấn trước', tvSub: cs('sub') || '', btnTv: cs('ok') || 'Gửi yêu cầu tư vấn', btnBuy: Q.btn || 'Gửi đăng ký',
+        ebWhy: Q.ebReason || '{label} · còn {left}', codeWhy: Q.codeReason || 'Mã {code} · giảm {tien}', codeEmpty: Q.codeEmpty || 'Nhập mã giới thiệu', codeBad: Q.codeBad || 'Mã không đúng hoặc không tồn tại', codeOff: Q.codeOffMsg || 'Mã này đang tạm tắt', codeExp: Q.codeExp || 'Mã đã hết hạn', codeNo: Q.codeNo || 'mã không giảm thêm' },
+        promos: D.promos || [] };
       const seg = (attr, items, label, cls = '') => `<div class="sh-seg lp-seg${cls}" role="radiogroup" aria-label="${P(label)}">${items.map(([v, t, sm, on, extra]) => `<button type="button" role="radio" ${attr}="${esc(v)}" aria-checked="${on ? 'true' : 'false'}"${extra || ''}><span>${t}${sm ? `<small>${sm}</small>` : ''}</span></button>`).join('')}</div>`;
       const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng 1 buổi Mentor định hướng và 1 module tự chọn.') : '';
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
@@ -303,6 +305,11 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       <div class="lp-pane" data-lp-pane="tv">
         <p class="lp-intro">${esc(cs('intro') || 'Tư vấn viên gọi lại, hỏi trình độ và ngày thi rồi gợi ý gói vừa đủ cho bạn. Không mất phí.')}</p>
       </div>
+    </div>
+    <div class="lp-code" data-lp-code>
+      <button type="button" class="lp-code-ask" data-lp-code-ask>${ic('tag', 16)}<span${K('leadPop.codeAsk')}>${T(Q.codeAsk || 'Có mã giới thiệu?')}</span></button>
+      <div class="lp-code-in" hidden><input name="promo" aria-label="Mã giới thiệu" placeholder="${P(Q.codePh || 'Nhập mã giới thiệu')}" autocomplete="off" autocapitalize="characters" maxlength="30"><button type="button" class="btn btn-sm b-o" data-lp-code-go>${esc(Q.codeBtn || 'Áp dụng')}</button></div>
+      <div class="lp-code-ok" hidden>${ic('check', 16)}<span data-lp-code-name></span><button type="button" class="b-link" data-lp-code-x>${esc(Q.codeX || 'Bỏ mã')}</button></div>
     </div>
     <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
     <input type="hidden" name="exam" value="${esc(ex0)}"><input type="hidden" name="course" value=""><input type="hidden" name="goal" value="">
@@ -673,6 +680,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
 
   render.EXTRA_ICONS = {
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',

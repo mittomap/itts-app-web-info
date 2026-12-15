@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-15T04:11:46.507Z",
+ "syncedAt": "2026-12-15T04:22:22.345Z",
  "appVersion": "",
  "courses": [
   {
@@ -188,6 +188,16 @@
    "sub": "1 khóa · 65.800đ/tháng · tiết kiệm 190.000đ",
    "price": 790000,
    "months": 12
+  }
+ ],
+ "promos": [
+  {
+   "h": "1elq68d",
+   "name": "Giới thiệu nội bộ ITTs",
+   "pct": 100,
+   "amount": 0,
+   "until": "",
+   "active": true
   }
  ],
  "bundles": [

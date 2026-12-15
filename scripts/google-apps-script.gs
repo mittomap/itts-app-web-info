@@ -10,7 +10,7 @@
    ========================================================= */
 var SHEET_NAME = 'Dang ky';
 var NOTIFY_EMAIL = ''; // ví dụ 'tuvan@thetutors.edu.vn', để trống = không gửi email
-var FIELDS = ['time', 'name', 'phone', 'kind', 'plan', 'exam', 'course', 'goal', 'when', 'note', 'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref'];
+var FIELDS = ['time', 'name', 'phone', 'kind', 'plan', 'promo', 'exam', 'course', 'goal', 'when', 'note', 'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref'];
 var HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Loại', 'Gói chọn', 'Kỳ thi', 'Khóa', 'Bậc cần đạt', 'Dự kiến thi', 'Ghi chú', 'Trang', 'Nút bấm', 'Nguồn', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'Trang vào đầu tiên', 'Trang giới thiệu'];
 
 function doPost(e) {
