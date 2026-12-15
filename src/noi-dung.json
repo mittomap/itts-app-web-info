@@ -202,7 +202,7 @@
    "on": true,
    "eyebrow": "Bên trong app",
    "h2": "Xem trước bạn sẽ học thế nào mỗi ngày",
-   "p": "Quay từ màn hình app với tài khoản mẫu. Bấm từng mục để xem một buổi học, một bài đọc và cách xem lại câu sai.",
+   "p": "Bấm từng mục để xem một buổi học, một bài đọc và cách xem lại câu sai ngay trong app.",
    "home": false,
    "h2Exam": "Xem trước một ngày luyện {ex} trong app"
   },
@@ -244,7 +244,7 @@
    "eyebrow": "Lập lộ trình thử",
    "h2": "Bạn cần học bao lâu để kịp ngày thi?",
    "p": "Chọn trình độ hiện tại, bậc cần đạt và ngày thi. Bạn biết ngay nên học khóa nào, bao nhiêu buổi, mất mấy tuần.",
-   "note": "Ước tính từ số buổi và thời lượng thật của khóa trong app. Vào app nhập ngày thi, lộ trình sẽ chia việc cụ thể cho từng ngày và tự chỉnh theo nhịp học của bạn.",
+   "note": "Tính từ số buổi và thời lượng của khóa. Nhập ngày thi trong app, lộ trình chia việc cho từng ngày và tự chỉnh theo nhịp học của bạn.",
    "btn": "Gửi lộ trình này để được tư vấn",
    "home": false,
    "h2Exam": "Bạn cần học bao lâu để kịp ngày thi {ex}?"
@@ -282,16 +282,16 @@
    "appLink": "Hoặc mở app xem thử trước",
    "trustLabel": "Đứng sau app",
    "trustTitle": "IELTS The Tutors, trung tâm IELTS {branches} cơ sở tại TP. HCM",
-   "trustText": "300+ học viên đã đạt mục tiêu IELTS. Chính đội ngũ dạy 4 kỹ năng đó soạn lộ trình VSTEP, APTIS trên app này.",
+   "trustText": "300+ học viên đã đạt mục tiêu IELTS. Lộ trình VSTEP, APTIS trên app do chính đội ngũ giáo viên ấy soạn.",
    "trustLink": "Xem website trung tâm",
    "h2Exam": "Chưa biết chọn khóa {ex} nào? Để trung tâm gọi lại."
   },
   "hoc-vien": {
    "on": true,
    "eyebrow": "Học viên nói gì",
-   "h2": "300+ bạn đã đạt mục tiêu cùng đội ngũ làm ra app này",
-   "p": "Các bạn dưới đây học IELTS tại trung tâm trên nền tảng học online OLMS, cùng cách học với app ITTs: lộ trình rõ ràng, học đều mỗi ngày, sai đâu sửa đó. Cảm nhận của học viên dùng app VSTEP, APTIS sẽ được cập nhật dần.",
-   "note": "Trích nguyên văn từ bảng vàng thành tích của IELTS The Tutors."
+   "h2": "Học viên The Tutors nói gì",
+   "p": "Hơn 300 học viên đã đạt band mục tiêu IELTS cùng The Tutors.",
+   "note": ""
   },
   "dan-buoc": {
    "on": true,
