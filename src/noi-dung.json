@@ -1160,10 +1160,12 @@
   "mNo": "Không cần",
   "mYes": "Thêm Mentor {m} tháng",
   "fullGift": "Tặng 1 buổi Mentor định hướng và 1 module tự chọn.",
-  "fullNote": "Một hạn chung cho cả lộ trình. Đã có khóa lẻ cùng kỳ thi thì chỉ trả phần chênh lệch.",
+  "fullNote": "Đã có khóa lẻ cùng kỳ thi thì chỉ trả phần chênh lệch.",
   "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
   "cartFull": "{goi} · {n} khóa, {thang} tháng",
-  "tvNotePh": "Ví dụ: thi tháng 3, cần B1, chưa biết trình độ"
+  "tvNotePh": "Ví dụ: thi tháng 3, cần B1, chưa biết trình độ",
+  "incLabel": "Gồm các khóa",
+  "incTerm": "{thang} tháng, một hạn chung"
  },
  "guideSteps": [
   {

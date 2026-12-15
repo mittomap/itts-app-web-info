@@ -296,6 +296,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       </div>
       <div class="lp-pane" data-lp-pane="full">
         ${bm ? `<div class="lp-q"><span class="lp-l"><i class="lp-n">3</i><span${K('leadPop.q3')}>${T(Q.q3 || 'Thêm Mentor kèm riêng?')}</span></span>${seg('data-lp-mt', [['0', T(Q.mNo || 'Không cần'), vnd(b0 ? b0.price : 0), true], ['1', T(Q.mYes || 'Thêm Mentor {m} tháng').replace(/\{m\}/g, bm.mentorMonths), vnd(bm.price), false]], 'Thêm Mentor')}</div>` : ''}
+        <div class="lp-inc"><span class="lp-inc-l"${K('leadPop.incLabel')}>${T(Q.incLabel || 'Gồm các khóa')}</span>${EXS.map((e) => `<span class="lp-chips" data-ex="${e}"${e === ex0 ? '' : ' hidden'}>${((D.paths || {})[e] || []).map((id) => CRS.find((c) => c.id === id)).filter(Boolean).map((c) => `<i class="lp-chip">${esc(c.name.replace(c.exam + ' ', ''))}</i>`).join('')}</span>`).join('')}<small${K('leadPop.incTerm')}>${T(String(Q.incTerm || '{thang} tháng, một hạn chung').replace(/\{thang\}/g, b0 ? b0.months : 12))}</small></div>
         ${gift ? `<p class="lp-gift">${ic('award', 16)}<span${K('leadPop.fullGift')}>${T(gift)}</span></p>` : ''}
         <p class="sh-note"${K('leadPop.fullNote')}>${T(Q.fullNote || 'Mở cả lộ trình, một hạn chung. Đã có khóa lẻ cùng kỳ thi thì chỉ trả phần chênh lệch. Tháng Mentor bắt đầu khi bạn bấm Bắt đầu Mentor trong app.')}</p>
       </div>

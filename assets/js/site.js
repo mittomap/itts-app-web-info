@@ -428,6 +428,7 @@
     var mark = function () {
       $$('[data-lp-ex]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpEx === lpEx)); });
       $$('[data-lp-kind]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpKind === lpKind)); });
+      $$('.lp-chips', popEl).forEach(function (c) { c.hidden = c.dataset.ex !== lpEx; });
       $$('[data-lp-cid]', popEl).forEach(function (b) { b.hidden = b.dataset.ex !== lpEx; b.setAttribute('aria-checked', String(b.dataset.lpCid === lpCid)); });
       $$('[data-lp-m]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(+b.dataset.lpM === +lpM)); });
       $$('[data-lp-mt]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpMt === lpMt)); });
