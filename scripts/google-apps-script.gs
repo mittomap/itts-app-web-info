@@ -10,7 +10,7 @@
    Đổi sang Sheet khác: làm lại 4 bước trên ở Sheet mới rồi dán đường dẫn /exec mới vào admin.
    Sửa mã này sau khi đã triển khai: Triển khai › Quản lý triển khai › bút chì › Phiên bản: Phiên bản mới › Triển khai (giữ nguyên đường dẫn).
    Muốn báo qua email mỗi khi có người đăng ký: điền NOTIFY_EMAIL bên dưới.
-   Trang "Đăng ký nhận được" trong Quản trị web đọc và đổi cột Xử lý qua mã này, chỉ khi đúng ADMIN_KEY
+   Trang "Đăng ký tư vấn" trong Quản trị web đọc và đổi cột Xử lý qua mã này, chỉ khi đúng ADMIN_KEY
    (mật khẩu anh tự đặt bên dưới, nhập một lần ở trang đó; để trống = tắt trang quản lý).
    Hỏi Mentor qua Zoom (chạy thử): cùng dự án Apps Script này có thêm file mentor.gs (lấy ở repo app: scripts/apps-script/mentor.gs).
    Cả dự án chỉ được có MỘT doGet và MỘT doPost (ở file này). Yêu cầu có action bắt đầu bằng "mentor_" được chuyển sang

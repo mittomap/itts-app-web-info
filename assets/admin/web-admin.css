@@ -80,7 +80,7 @@ a{color:var(--redI)}
 ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--red)}
 
-/* Đăng ký nhận được: không cần khung xem trước; ô đếm trạng thái gọn */
+/* Đăng ký tư vấn: không cần khung xem trước; ô đếm trạng thái gọn */
 .wa-split.nopv{grid-template-columns:minmax(0,1fr)}.wa-split.nopv .wa-pv,.wa-split.nopv~*.wa-pvbtn{display:none}
 .wa-ldst{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.wa-ldst .ad-stat{padding:8px 12px}.wa-ldst .ad-stat b{font-size:20px}
 
@@ -96,3 +96,4 @@ a{color:var(--redI)}
 /* Nút "Xem trên web" cạnh ô đang sửa */
 .ad-seeapp{margin-top:6px;width:max-content}
 .wa-toast.on{pointer-events:auto}.wa-toast a{color:#fff;font-weight:700;margin-left:6px}
+.ad-ul li>*{min-width:0;overflow-wrap:anywhere}.ad-ul li>b:last-child{text-align:right}
