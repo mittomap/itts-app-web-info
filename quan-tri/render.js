@@ -217,7 +217,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     const B0 = () => (D.bundles || []).find((b) => !b.mentorMonths) || null, BM = () => (D.bundles || []).find((b) => b.mentorMonths) || null;
     const plansBlock = () => { const s = SEC['hoc-phi'] || {}, ex = VARS.ex || '', P6 = (D.plans || []).slice().sort((a, b) => a.months - b.months), pL = P6[0], pH = P6[P6.length - 1], b0 = B0(), bm = BM();
       const card = (k, cls, tag, title, price, per, sub, ebKind, items, btnCls, pop, btnKey) => `<div class="plan card rv${cls}">
-  ${tag ? `<span class="tag ac"${K('sections.hoc-phi.' + tag[1])}>${T(tag[0])}</span>` : ''}
+  ${tag ? `<span class="tag ac">${cls.includes('best') ? ic('star', 13) : ''}<span${K('sections.hoc-phi.' + tag[1])}>${T(tag[0])}</span></span>` : ''}
   <h3>${esc(title)}</h3>
   <div class="price"${ebKind ? ` data-eb-price="${price}" data-eb-kind="${ebKind}"` : ''}>${vnd(price)} <small>/ ${per}</small></div>
   ${sub ? `<p class="muted" data-eb-sub>${sub}</p>` : ''}
@@ -279,7 +279,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
         n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') }, txt: { le: Q.cartLe || 'Khóa lẻ {khoa} · {thang} tháng', full: Q.cartFull || '{goi} · {n} khóa, {thang} tháng', tv: cs('title') || 'Được tư vấn trước', tvSub: cs('sub') || '', btnTv: cs('ok') || 'Gửi yêu cầu tư vấn', btnBuy: Q.btn || 'Gửi đăng ký',
         ebWhy: Q.ebReason || '{label} · còn {left}', codeWhy: Q.codeReason || 'Mã {code} · giảm {tien}', codeEmpty: Q.codeEmpty || 'Nhập mã giới thiệu', codeBad: Q.codeBad || 'Mã không đúng hoặc không tồn tại', codeOff: Q.codeOffMsg || 'Mã này đang tạm tắt', codeExp: Q.codeExp || 'Mã đã hết hạn', codeNo: Q.codeNo || 'mã không giảm thêm' },
         promos: D.promos || [] };
-      const seg = (attr, items, label, cls = '') => `<div class="sh-seg lp-seg${cls}" role="radiogroup" aria-label="${P(label)}">${items.map(([v, t, sm, on, extra]) => `<button type="button" role="radio" ${attr}="${esc(v)}" aria-checked="${on ? 'true' : 'false'}"${extra || ''}><span>${t}${sm ? `<small>${sm}</small>` : ''}</span></button>`).join('')}</div>`;
+      const seg = (attr, items, label, cls = '') => `<div class="sh-seg lp-seg${cls}" role="radiogroup" aria-label="${P(label)}">${items.map(([v, t, sm, on, extra]) => `<button type="button" role="radio" ${attr}="${esc(v)}" aria-checked="${on ? 'true' : 'false'}"${extra || ''}><span>${t}${sm ? `<small>${sm}</small>` : ''}</span>${/has-reco/.test(extra || '') ? `<i class="reco" aria-hidden="true">${ic('star', 12)}</i><span class="vh">, ${esc(Q.kindFullTag || 'Gợi ý cho bạn')}</span>` : ''}</button>`).join('')}</div>`;
       const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng 1 buổi Mentor định hướng và 1 module tự chọn.') : '';
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
@@ -289,7 +289,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
   <script type="application/json" data-lp-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <form class="lp-f" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
     <div class="lp-q"><span class="lp-l"><i class="lp-n">1</i><span${K('leadPop.q1')}>${T(Q.q1 || 'Bạn thi gì?')}</span></span>${seg('data-lp-ex', EXS.map((e) => [e, e, '', e === ex0]), 'Kỳ thi')}</div>
-    <div class="lp-q"><span class="lp-l"><i class="lp-n">2</i><span${K('leadPop.q2')}>${T(Q.q2 || 'Bạn muốn học')}</span></span>${seg('data-lp-kind', [['le', T(Q.kindLe || 'Một khóa'), '', false], ['full', T(Q.kindFull || 'Cả lộ trình'), esc(Q.kindFullTag || 'Nên chọn'), true], ['tv', T(Q.kindTv || 'Chưa chắc'), '', false]], 'Bạn muốn học', ' lp-kind')}</div>
+    <div class="lp-q"><span class="lp-l"><i class="lp-n">2</i><span${K('leadPop.q2')}>${T(Q.q2 || 'Bạn muốn học')}</span></span>${seg('data-lp-kind', [['le', T(Q.kindLe || 'Một khóa'), '', false], ['full', T(Q.kindFull || 'Cả lộ trình'), '', true, ` class="has-reco" title="${P(Q.kindFullTag || 'Gợi ý cho bạn')}"`], ['tv', T(Q.kindTv || 'Chưa chắc'), '', false]], 'Bạn muốn học', ' lp-kind')}</div>
     <div class="lp-slot">
       <div class="lp-pane" data-lp-pane="le">
         <div class="lp-q"><span class="lp-l"><i class="lp-n">3</i><span${K('leadPop.courseLabel')}>${T(Q.courseLabel || 'Khóa')}</span></span>${seg('data-lp-cid', CRS.map((c) => [c.id, esc(c.name.replace(c.exam + ' ', '')), '', c.id === cDef(ex0), ` data-ex="${esc(c.exam)}" data-short="${esc(c.name)}"${c.exam === ex0 ? '' : ' hidden'}`]), 'Khóa', ' lp-crs')}</div>
@@ -680,6 +680,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
 
   render.EXTRA_ICONS = {
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
     tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',

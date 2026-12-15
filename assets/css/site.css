@@ -835,3 +835,11 @@ body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:no
 .lp-chips{display:inline-flex;flex-wrap:wrap;gap:6px}.lp-chips[hidden]{display:none}
 .lp-chip{font-style:normal;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--ac) 45%,var(--line));color:var(--acI)}
 .lp-inc small{color:var(--mute);font-size:12.5px}
+
+/* Ký hiệu gợi ý: ngôi sao nhỏ ở góc nút thay cho chữ "Nên chọn" (cùng ngôi sao trên nhãn thẻ Trọn bộ) */
+.lp2 .lp-seg button.has-reco{position:relative}
+.reco{position:absolute;top:-7px;right:-5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#fff;box-shadow:0 3px 8px -3px var(--ac);border:2px solid #fff}
+.reco svg{fill:currentColor}
+.plan .tag svg{fill:currentColor;margin-right:4px;vertical-align:-2px}
+.plan .tag{display:inline-flex;align-items:center}
+.lp2 .lp-seg{overflow:visible}
