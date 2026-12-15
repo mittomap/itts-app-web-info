@@ -64,7 +64,7 @@
    "coursesH2": "Lộ trình VSTEP từ A2 đến B2",
    "coursesP": "Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa chia chặng theo các mốc kiểm tra, Mini Mock và Full Mock.",
    "formatH2": "Đề VSTEP gồm 4 kỹ năng",
-   "priceH2": "Chọn một khóa VSTEP, hoặc mở cả lộ trình",
+   "priceH2": "Học một khóa VSTEP vừa cần, hay trọn lộ trình cho chắc phần",
    "faq": [
     {
      "q": "App có những khóa VSTEP nào?",
@@ -292,7 +292,7 @@
    "coursesH2": "Lộ trình APTIS từ nền tảng đến B2",
    "coursesP": "Bắt đầu ở khóa vừa trình độ hiện tại. Mỗi khóa có kiểm tra giữa khóa, Mock cuối khóa và buổi chữa bài.",
    "formatH2": "Đề APTIS gồm Core và 4 kỹ năng",
-   "priceH2": "Chọn một khóa APTIS, hoặc mở cả lộ trình",
+   "priceH2": "Học một khóa APTIS vừa cần, hay trọn lộ trình cho chắc phần",
    "faq": [
     {
      "q": "Phần Core trong APTIS là gì, app luyện thế nào?",
@@ -505,7 +505,7 @@
   "chon-ky-thi": {
    "on": true,
    "eyebrow": "Chọn kỳ thi",
-   "h2": "Bạn chuẩn bị thi VSTEP hay APTIS?",
+   "h2": "Bạn thi VSTEP hay APTIS? Chọn đi, xem ngay học gì",
    "p": "Chọn kỳ thi để xem ngay các khóa, cấu trúc đề và học phí riêng của kỳ thi đó.",
    "go": "Xem lộ trình {ex}",
    "help": "Chưa chắc nên thi kỳ nào?",
@@ -526,14 +526,14 @@
   "quy-doi": {
    "on": true,
    "eyebrow": "Quy đổi điểm VSTEP",
-   "h2": "Nhập điểm 4 kỹ năng, biết ngay đạt bậc nào",
+   "h2": "Điểm bốn kỹ năng ra bậc mấy? Nhập vào là thấy",
    "p": "Dùng khi bạn có điểm thi thử, điểm đề luyện hoặc điểm thi thật muốn xem bậc tương ứng.",
    "foot": "Điểm VSTEP bậc 3–5 là trung bình 4 kỹ năng (mỗi kỹ năng thang 10), làm tròn đến 0,5. Bảng trên giống bảng trong app; kết quả chính thức do đơn vị tổ chức thi công bố."
   },
   "van-de": {
    "on": true,
    "eyebrow": "Tự học có dễ bỏ dở?",
-   "h2": "Bốn chuyện làm người tự luyện thi hay bỏ giữa chừng",
+   "h2": "Tự luyện thi hay bỏ ngang? Bốn chuyện này, app gỡ rõ ràng",
    "p": "Bấm vào từng thẻ để xem app giúp bạn vượt qua chuyện đó.",
    "go": "Xem app giúp thế nào",
    "home": false,
@@ -558,7 +558,7 @@
    "on": true,
    "eyebrow": "Một buổi học trong app",
    "eyebrowExam": "Một buổi học {ex}",
-   "h2": "Mỗi buổi khoảng {mins} phút, đi qua 5 phần",
+   "h2": "Mỗi buổi chừng {mins} phút, năm phần đi lần lượt",
    "p": "Học xong một buổi là có cả kiến thức lẫn kỹ năng làm bài.",
    "pExam": "Bốn phần đầu xây kiến thức, phần cuối làm đúng dạng câu {ex} kèm mẹo làm bài.",
    "home": false
@@ -570,7 +570,7 @@
   "tien-ich": {
    "on": true,
    "eyebrow": "Tiện ích",
-   "h2": "Những thứ nhỏ giúp bạn tự học dễ hơn",
+   "h2": "Những tiện ích nhỏ, giúp bạn tự học khỏi mò",
    "p": "",
    "home": false
   },
@@ -584,7 +584,7 @@
   "lap-lo-trinh": {
    "on": true,
    "eyebrow": "Lập lộ trình thử",
-   "h2": "Bạn cần học bao lâu để kịp ngày thi?",
+   "h2": "Còn bao lâu tới ngày thi? Lập lộ trình, biết học gì",
    "p": "Chọn trình độ hiện tại, bậc cần đạt và ngày thi. Bạn biết ngay nên học khóa nào, bao nhiêu buổi, mất mấy tuần.",
    "note": "Tính từ số buổi và thời lượng của khóa. Nhập ngày thi trong app, lộ trình chia việc cho từng ngày và tự chỉnh theo nhịp học của bạn.",
    "btn": "Gửi lộ trình này để được tư vấn",
@@ -595,7 +595,7 @@
   "hoc-phi": {
    "on": true,
    "eyebrow": "Học phí",
-   "h2": "Chọn một khóa, hoặc mở cả lộ trình",
+   "h2": "Học một khóa vừa cần, hay trọn lộ trình cho chắc phần",
    "p": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử của kỳ thi. Học trên điện thoại và máy tính.",
    "pExam": "Gói nào cũng mở đủ buổi học, đề luyện và thi thử {ex}. Học trên điện thoại và máy tính.",
    "bestTag": "Nên chọn",
@@ -639,7 +639,7 @@
   "dang-ky": {
    "on": true,
    "eyebrow": "Bắt đầu học",
-   "h2": "Chưa biết chọn khóa nào? Để trung tâm gọi lại.",
+   "h2": "Chưa biết chọn khóa nào? Để lại số, tư vấn gọi vào.",
    "p": "Cho tư vấn viên biết bạn thi {exOr}, cần bậc nào và còn bao lâu đến ngày thi. Trung tâm sẽ gợi ý khóa vừa sức và hướng dẫn đăng ký.",
    "say": "Cứ hỏi kỹ rồi hẵng quyết, không ai bắt mua liền đâu!",
    "appLink": "Hoặc mở app xem thử trước",

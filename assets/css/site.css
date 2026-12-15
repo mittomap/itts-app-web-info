@@ -843,3 +843,6 @@ body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:no
 .plan .tag svg{fill:currentColor;margin-right:4px;vertical-align:-2px}
 .plan .tag{display:inline-flex;align-items:center}
 .lp2 .lp-seg{overflow:visible}
+
+/* Tiêu đề 2 dòng ngắt cân, thường rơi đúng dấu phẩy, dấu hỏi giữa hai vế có vần */
+h1,h2{text-wrap:balance}
