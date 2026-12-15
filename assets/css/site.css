@@ -547,8 +547,8 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .revs .rev{margin:0;padding:22px;display:flex;flex-direction:column;gap:14px;position:relative}
 .rev-q{color:var(--ac);opacity:.5}
 .revs .rev.has-ph{padding-top:0;overflow:hidden}
-.rev-ph{position:relative;margin:0 -22px 4px;aspect-ratio:5/4;overflow:hidden;background:var(--acT)}
-.rev-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transition:transform .4s}
+.rev-ph{position:relative;margin:0 -22px 4px;aspect-ratio:16/10;overflow:hidden;background:var(--acT)}
+.rev-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .4s}
 .revs .rev:hover .rev-ph img{transform:scale(1.03)}
 .rev-sc{position:absolute;left:14px;bottom:14px;padding:5px 12px;border-radius:999px;background:var(--card);color:var(--acI);font-weight:700;font-size:15px;box-shadow:0 6px 16px -6px rgba(18,21,28,.35)}
 .revs .rev.has-ph .rev-q{margin-bottom:-6px}
