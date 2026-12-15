@@ -96,6 +96,8 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       /* Được tư vấn trước (app: admin › Gói & giá › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */
       consult: A.CONSULT ? { on: A.CONSULT.on !== false, title: A.CONSULT.title || '', sub: A.CONSULT.sub || '', intro: A.CONSULT.intro || '', notePh: A.CONSULT.notePh || '', ok: A.CONSULT.ok || '', doneTitle: A.CONSULT.doneTitle || '', doneText: A.CONSULT.doneText || '' } : null,
       /* Mentor mua thêm (admin › Gói & giá): theo buổi và không giới hạn theo tháng. Gói chấm bài 1-1 (id combo) không đưa lên web */
+      /* Giờ trực Mentor qua Zoom trong app (admin app › Mentor trực Zoom) */
+      mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], turnMins: A.MENTOR_ROOM.turnMins || 0 } : null,
       mentor: { price: A.MENTOR_PRICE || 0, session: (A.MENTOR || []).filter((m) => m.id !== 'combo').map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price || A.MENTOR_PRICE || 0, unit: m.qty ? 'buổi' : '' })), monthly: (A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price })) },
       contact: A.CONTACT, buddies,
       /* Module mua thêm (admin › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin › Danh hiệu) */

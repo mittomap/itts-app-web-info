@@ -211,3 +211,4 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - 15/12: anh bỏ chế độ "giữ chỗ, ra mắt" (`launch.on` = false, code giữ lại). Web lại như app đang chạy: "Học ngay", nút Mở app học, hạn tính từ ngày mua.
 - Học từng bước (`guideSteps[].img`): mỗi bước có ảnh chụp thật của app trong khung điện thoại (lộ trình, trang chủ Học tiếp, Sổ tay), cắt phần đầu màn hình. Trên điện thoại ảnh nhỏ nằm bên trái chữ. Đổi ảnh ở admin › Học từng bước. Script đồng bộ chụp thêm màn `so-tay`.
 - Nút đăng ký giữa trang (`ctas`, admin › Cài đặt › Nút đăng ký giữa trang): sau phần tính năng chi tiết (trang VSTEP, APTIS) và sau bảng quy đổi điểm (VSTEP, mở popup chọn sẵn Một khóa). Dùng chung kiểu dòng "Chưa chắc" ở Học phí.
+- Mentor qua Zoom (app 08c48a9): đồng bộ `mentorRoom` (ca trực, phút mỗi lượt) từ `A.MENTOR_ROOM`. Biến `{mentorHours}`, `{mentorTurn}` dùng trong khối Mentor; không hứa trả lời tức thì ngoài giờ.

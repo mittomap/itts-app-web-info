@@ -1241,11 +1241,12 @@
   "on": true,
   "tag": "Khi bạn cần người kèm",
   "h": "Có Mentor hỏi bài, chữa bài cùng bạn",
-  "p": "App dẫn bạn tự học từng bước. Khi bí một câu, muốn biết bài viết sai ở đâu hay cần người nhắc nhịp học, Mentor ở ngay trong app.",
+  "p": "App dẫn bạn tự học từng bước. Khi bí một câu hay muốn biết bài viết sai ở đâu, bạn gặp Mentor qua Zoom ngay trong app, trực {mentorHours} mỗi ngày.",
   "btn": "Chọn Trọn bộ + Mentor",
   "points": [
-   "Hỏi bài bất cứ lúc nào, không giới hạn số lần",
+   "Gặp Mentor qua Zoom ngay trong app, mỗi lượt tối đa {mentorTurn} phút",
    "Chữa bài ngắn: câu viết, đoạn văn, câu trả lời Nói",
+   "Ngoài giờ trực: gửi câu hỏi, Mentor trả lời trong ca trực kế tiếp",
    "Tháng Mentor chỉ bắt đầu khi bạn bấm Bắt đầu Mentor"
   ],
   "chip1": "Hỏi bài",
