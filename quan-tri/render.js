@@ -462,7 +462,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       const bf = (D.bundles || []).find((b) => !b.mentorMonths);
       return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? S.appUrl : '' };
     };
-    /* Early bird: cấu hình lấy từ app (admin app › Gói & giá › Early bird); site.js đọc thêm content-data.js đang chạy của app */
+    /* Early bird: cấu hình lấy từ app (admin app › Bán hàng › Early bird); site.js đọc thêm content-data.js đang chạy của app */
     /* Thanh Early bird mảnh, cố định cạnh dưới màn hình (nút Tư vấn nổi nhích lên trên thanh), có nút đóng; tự ẩn khi tới Học phí, form cuối trang */
     const ebStrip = () => `<div class="eb-bar" data-eb data-eb-bar hidden role="region" aria-label="Early bird"><span class="eb-ic" aria-hidden="true">${ic('sparkle', 18)}</span><p class="eb-tx"><b class="eb-l" data-eb-f="label"></b> <span class="eb-long"><span data-eb-f="short"></span><span class="eb-who" data-eb-f="whoLine"></span></span><span class="eb-short" data-eb-f="short"></span></p><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span><a class="btn btn-sm b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="full" data-eb-f="barBtn"></a><button type="button" class="eb-x" data-eb-x aria-label="Ẩn thông báo Early bird">${ic('x', 18)}</button></div>
 <script type="application/json" id="eb-data">${JSON.stringify(ebData()).replace(/</g, '\\u003c')}</script>`;
