@@ -945,7 +945,7 @@
   },
   {
    "q": "Có được học thử trước khi đóng phí không?",
-   "a": "Bạn chơi thử một phần học ngay trên trang này để xem cách app dạy. Trong app, các module học thêm cho dùng thử miễn phí vài bài đầu; khóa học chính mở sau khi đăng ký. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn qua app."
+   "a": "Bạn chơi thử một phần học ngay trên trang này để xem cách app dạy. Trong app, mỗi khóa cho học thử miễn phí {trialSes} buổi đầu, các module học thêm cho dùng thử vài bài đầu; các buổi sau mở khi khóa còn hạn. Khóa hết hạn thì quay về học thử như người chưa mua, gia hạn là học tiếp, tiến độ cũ vẫn giữ. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn qua app."
   },
   {
    "q": "Đề trong app có phải đề thi chính thức không?",
