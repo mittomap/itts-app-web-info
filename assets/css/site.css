@@ -924,3 +924,7 @@ html,body{overflow-x:clip}
   .gd-shot .phone{width:84px;border-radius:16px;padding:4px}.gd-shot .phone img{border-radius:12px}
   .gd-steps li.has-shot h3{font-size:16px}.gd-steps li.has-shot p{font-size:14px}
 }
+/* Popup: dòng gọi nhanh nằm trong thanh ghim nên luôn thấy đủ; không cuộn ngang; thanh cuộn chừa góc bo */
+.dlg.lp2{overflow-x:hidden}
+.dlg::-webkit-scrollbar-track{margin:22px 0}
+.lp2 .lp-foot .lp-or{font-size:13px;line-height:1.5}

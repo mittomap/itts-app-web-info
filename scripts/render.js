@@ -349,8 +349,8 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       <p class="er-msg" data-ld="err" hidden></p>
       <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
       <button type="submit" class="btn b-f">${ic('check', 18)}<span data-lp-btn>${T(Q.btn)}</span></button>
+      <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="tel:${hotline}" data-track="call">${telLabel}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></p>
     </div>
-    <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="tel:${hotline}" data-track="call">${telLabel}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></p>
     <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t">Đã gửi!</h3><p data-ld="done">${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}</div>
     <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
   </form>
