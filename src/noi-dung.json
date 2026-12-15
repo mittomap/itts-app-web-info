@@ -24,7 +24,8 @@
   "faq": "Hỏi đáp",
   "cta": "Nhắn Zalo tư vấn",
   "dockCall": "Gọi {hotline}",
-  "dockZalo": "Nhắn Zalo"
+  "dockZalo": "Nhắn Zalo",
+  "jumpLabel": "Xem nhanh trên trang này"
  },
  "footer": {
   "about": "App tự học tiếng Anh của {brand}, dành cho người luyện thi VSTEP và APTIS. Học trên trình duyệt máy tính và điện thoại.",

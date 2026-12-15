@@ -316,9 +316,10 @@
     function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu' }) {
       const pre = PRE, url = site + slug, F = C.footer || {};
       const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...ld] };
-      const navHtml = () => NAV.map(([href, label, key, ck]) => {
+      const navHtml = () => NAV.map(([href, label, key, ck], i) => {
+        const sep = href.startsWith('#') && !(NAV[i - 1] || ['#'])[0].startsWith('#') ? `<span class="nsep" aria-hidden="true"><span${K('nav.jumpLabel')}>${T(NV.jumpLabel || '')}</span></span>` : '';
         const h = href.startsWith('#') ? (['home', 'vstep', 'aptis'].includes(navKey) ? href : pre + href) : (pre + href || './');
-        return `<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
+        return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
       return `<!DOCTYPE html>
 <html lang="vi" data-bd="${DEF}" data-bd-def="${DEF}"${S.rememberBuddy === false ? ' data-bd-nosave' : ''}>
@@ -427,7 +428,7 @@ ${body}
     <span class="go"><span${K('sections.chon-ky-thi.go')}>${T(String((SEC['chon-ky-thi'] || {}).go || '').replace('{ex}', e))}</span> ${ic('arrow', 18)}</span>
   </a>`; };
       const [faqHtml, faqList] = faqSec('');
-      const body = `<div class="wrap"><section class="hero">
+      const body = `<div class="hero-band"><div class="wrap"><section class="hero">
   <div class="hero-txt">
     <div class="eyebrow"${K('home.eyebrow')}>${T(H.eyebrow)}</div>
     <h1${K('home.h1')}>${T(H.h1)}</h1>
@@ -436,8 +437,8 @@ ${body}
     <ul class="chk">${(H.checks || []).map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
   </div>
   <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bé đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
-</section>
-${statsBar(ALL)}</div>
+</section></div></div>
+<div class="wrap">${statsBar(ALL)}</div>
 ${gameSec()}
 ${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g2">${exCard('VSTEP')}${exCard('APTIS')}</div>`) : ''}
 ${middle('')}
@@ -456,7 +457,7 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
       const X = (C.exams || {})[ex] || {}, slug = ex.toLowerCase() + '/', k = `exams.${ex}`;
       const mainC = byExam(ex).find((c) => courseInfo(ex, c.id)[0].main) || byExam(ex)[0];
       const [faqHtml, faqList] = faqSec(ex);
-      const body = `<div class="wrap">
+      const body = `<div class="hero-band"><div class="wrap">
 <nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${T(X.name)}</span></nav>
 <section class="hero">
   <div class="hero-txt">
@@ -467,8 +468,8 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
     <ul class="chk">${(X.checks || []).map((t, i) => `<li>${ic('check')}<span${K(k + '.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
   </div>
   <div class="devices">${device(X.imgLaptop || 'may-tinh/trang-chu', 'Trang luyện tập ' + ex + ' trong app', true, false)}${device(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
-</section>
-${statsBar(ST[ex], ex)}</div>
+</section></div></div>
+<div class="wrap">${statsBar(ST[ex], ex)}</div>
 ${gameSec()}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
 ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
@@ -522,7 +523,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
 
     function notFound() {
       PRE = site; setVars('');
-      const body = `<div class="wrap"><section class="hero" style="grid-template-columns:auto 1fr"><div style="width:140px">${art(DEF, 'think')}</div><div><div class="eyebrow">Lỗi 404</div><h1>Trang này không có</h1><p class="lead">Đường dẫn có thể đã đổi. Về trang chủ hoặc chọn kỳ thi bạn đang luyện.</p><div class="acts"><a class="btn b-f" href="${site}">Về trang chủ</a><a class="btn b-o" href="${site}vstep/">${T(NV.vstep)}</a><a class="btn b-o" href="${site}aptis/">${T(NV.aptis)}</a></div></div></section></div>`;
+      const body = `<div class="hero-band"><div class="wrap"><section class="hero" style="grid-template-columns:auto 1fr"><div style="width:140px">${art(DEF, 'think')}</div><div><div class="eyebrow">Lỗi 404</div><h1>Trang này không có</h1><p class="lead">Đường dẫn có thể đã đổi. Về trang chủ hoặc chọn kỳ thi bạn đang luyện.</p><div class="acts"><a class="btn b-f" href="${site}">Về trang chủ</a><a class="btn b-o" href="${site}vstep/">${T(NV.vstep)}</a><a class="btn b-o" href="${site}aptis/">${T(NV.aptis)}</a></div></div></section></div></div>`;
       /* 404 có thể hiện ở bất kỳ đường dẫn nào nên dùng đường dẫn tuyệt đối */
       return layout({ slug: '404.html', navKey: '', title: 'Không tìm thấy trang | App ITTs', desc: 'Trang bạn tìm không có.', body }).replace('content="index,follow,max-image-preview:large"', 'content="noindex"');
     }

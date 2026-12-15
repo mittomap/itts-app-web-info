@@ -111,7 +111,7 @@ Rút ra từ bản đánh giá landing cũ:
 
 ## Thiết kế
 
-Đồng bộ với app: font Lexend, nền `#F2F3F6`, thẻ trắng bo 16px, nút `.btn.b-r` nền nhạt viền màu nhấn, thanh chọn dạng viên `.sh-seg`, nhãn `.tag`, lời bé `.bd-bub`, line icon nét 2 của app, khung chào có họa tiết theo bé. Chọn bé ở mục Bạn đồng hành thì màu nhấn cả trang đổi theo bé (giống app, lưu ở `localStorage['itts-web-bd']`). Trên điện thoại có thanh Gọi / Nhắn Zalo dính đáy, trang chừa sẵn khoảng trống để thanh không che nội dung.
+Đồng bộ với app: font Lexend, nền `#F2F3F6`, thẻ trắng bo 16px, nút `.btn.b-r` nền nhạt viền màu nhấn, thanh chọn dạng viên `.sh-seg`, nhãn `.tag`, lời bé `.bd-bub`, line icon nét 2 của app, khối đầu trang (`.hero-band`) và chân trang tràn hết bề ngang màn hình, nền nhạt theo màu bé, nội dung vẫn canh theo khung giữa; khung chào có họa tiết theo bé. Menu: VSTEP, APTIS là trang riêng; Lập lộ trình, Học phí, Hỏi đáp là mục nhảy tới khối trên trang đang xem, ngăn bằng một vạch (điện thoại có nhãn nhóm, sửa ở Quản trị web › Menu). Chọn bé ở mục Bạn đồng hành thì màu nhấn cả trang đổi theo bé (giống app, lưu ở `localStorage['itts-web-bd']`). Trên điện thoại có thanh Gọi / Nhắn Zalo dính đáy, trang chừa sẵn khoảng trống để thanh không che nội dung.
 
 ## SEO và quảng cáo
 

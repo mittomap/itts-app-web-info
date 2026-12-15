@@ -89,7 +89,7 @@
       { t: 'Bé mặc định', f: [['settings.buddy', '', 'buddy'], ['settings.rememberBuddy', 'Nhớ bé người xem đã chọn cho lần sau (lưu trên máy họ)', 'sw']] }
     ] },
     { g: 'Cài đặt', id: 'menu', name: 'Menu và chân trang', icon: 'grid', prev: 'index.html', cards: [
-      { t: 'Menu', d: 'Mục Lập lộ trình, Học phí, Hỏi đáp tự ẩn khi tắt khối tương ứng.', f: [['nav.vstep', 'Trang VSTEP', 'text'], ['nav.aptis', 'Trang APTIS', 'text'], ['nav.planner', 'Lập lộ trình', 'text'], ['nav.price', 'Học phí', 'text'], ['nav.faq', 'Hỏi đáp', 'text'], ['nav.cta', 'Nút trên cùng', 'text']] },
+      { t: 'Menu', d: 'Trang VSTEP, APTIS là trang riêng. Lập lộ trình, Học phí, Hỏi đáp là mục nhảy tới khối trên trang đang xem, có vạch ngăn với nhóm trang; tự ẩn khi tắt khối tương ứng.', f: [['nav.vstep', 'Trang VSTEP', 'text'], ['nav.aptis', 'Trang APTIS', 'text'], ['nav.jumpLabel', 'Nhãn nhóm mục nhảy (menu điện thoại)', 'text'], ['nav.planner', 'Lập lộ trình', 'text'], ['nav.price', 'Học phí', 'text'], ['nav.faq', 'Hỏi đáp', 'text'], ['nav.cta', 'Nút trên cùng', 'text']] },
       { t: 'Thanh liên hệ dưới đáy (điện thoại)', f: [['nav.dockCall', 'Nút gọi ({hotline} = số hotline)', 'text'], ['nav.dockZalo', 'Nút Zalo', 'text']] },
       { t: 'Chân trang', f: [['footer.about', 'Giới thiệu ngắn', 'area'], ['footer.legal', 'Ghi chú pháp lý', 'area']] }
     ] },
