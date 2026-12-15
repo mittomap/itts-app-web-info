@@ -101,7 +101,7 @@
      "main": false
     }
    ],
-   "gameH2": "Thử một phần luyện VSTEP, chỉ 30 giây",
+   "gameH2": "Học thử 1 phần VSTEP, chỉ cần 30 giây",
    "gameP": "Từ vựng hay gặp, đọc thông báo ngắn và viết thư theo đúng dạng đề VSTEP. Nhận XP, combo như trong app.",
    "game": {
     "setNames": [
@@ -329,7 +329,7 @@
      "main": false
     }
    ],
-   "gameH2": "Thử một phần luyện APTIS, chỉ 30 giây",
+   "gameH2": "Học thử 1 phần APTIS, chỉ cần 30 giây",
    "gameP": "Ngữ pháp, từ vựng phần Core và sắp xếp câu phần Đọc theo đúng dạng đề APTIS. Nhận XP, combo như trong app.",
    "game": {
     "setNames": [
