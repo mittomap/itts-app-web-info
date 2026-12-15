@@ -123,21 +123,24 @@
     const gameBlock = () => {
       const G = C.game || {}, L = (G.items || []).filter((x) => x.on !== false), s = SEC['lam-thu'] || {};
       if (!L.length) return '';
+      const SETS = [...new Set(L.map((x) => +x.set || 1))].sort((a, b) => a - b).map((n) => L.filter((x) => (+x.set || 1) === n));
+      const maxP = Math.max(1, +G.maxPlays || 5), fill = (t) => T(String(t || '').replace(/\{max\}/g, maxP));
       const xpR = (D.xp || {}).right || 10, xpC = (D.xp || {}).combo || 5, hearts = (D.xp || {}).hearts || 5;
       const AB = 'ABCD';
-      const item = (x, i) => {
+      const item = (x, i) => { /* i = thứ tự trong bộ */
         const k = `game.items.${(G.items || []).indexOf(x)}`;
         if (x.t === 'flip') return `<div class="gm-q" data-t="flip" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Thẻ từ</span><p class="gm-ask"${K(k + '.ask')}>${T(x.ask || G.flipAsk)}</p><button type="button" class="gm-card" aria-label="Lật thẻ"><span class="gm-front"><b${K(k + '.word')}>${T(x.word)}</b><i${K(k + '.ex')}>${T(x.ex)}</i><small>Bấm để xem nghĩa</small></span><span class="gm-back"><b${K(k + '.mean')}>${T(x.mean)}</b><i>${T(x.word)}</i></span></button></div>`;
         if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đúng hay sai</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
         return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn đáp án</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
       };
-      return `<div class="gm stage rv" data-game data-xp-r="${xpR}" data-xp-c="${xpC}" data-hearts="${hearts}">
+      return `<div class="gm stage rv" data-game data-max="${maxP}"${env.edit ? ' data-nolimit' : ''} data-xp-r="${xpR}" data-xp-c="${xpC}" data-hearts="${hearts}">
   <div class="gm-box card">
-    <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${L.length}" aria-valuenow="0"><i></i></div><span class="gm-heart" aria-label="Số tim">${ic('heart', 16)}<b data-hearts>${hearts}</b></span><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
+    <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${SETS[0].length}" aria-valuenow="0"><i></i></div><span class="gm-heart" aria-label="Số tim">${ic('heart', 16)}<b data-hearts>${hearts}</b></span><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
-    <div class="gm-body">${L.map(item).join('')}</div>
+    <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>
     <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next><span>Tiếp tục</span> ${ic('next', 16)}</button></div>
-    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<div class="acts"><a class="btn b-f" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('sections.hoc-phi.btn')}>${T((SEC['hoc-phi'] || {}).btn)}</span></a></div><button type="button" class="gm-again" data-again>${ic('redo', 16)}Chơi lại</button></div>
+    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a><a class="btn b-o" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a></div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Chơi bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Chơi bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
+    <div class="gm-out" hidden>${art(DEF, 'think')}<h3${K('game.outTitle')}>${fill(G.outTitle)}</h3><p class="muted"${K('game.outText')}>${fill(G.outText)}</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span>${T(G.btnLead)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span>Nhắn Zalo</span></a></div></div>
   </div>
   ${coSay('tl', 'hi', 'hi', 0)}
 </div>`;
@@ -197,7 +200,7 @@
   <div class="eb-plan" hidden><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span></div>
   ${checks((C.planItems || {})[p.months] || [], 'planItems.' + p.months)}
   <a class="btn b-f eb-go" href="${appLink('#/khoa-hoc')}" data-track="app" rel="noopener" hidden>${ic('sparkle', 18)}<span data-eb-f="btn"></span></a>
-  <a class="btn ${p.months === best ? 'b-f' : 'b-r'}" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-eb-alt>${ic('chat', 18)}<span${K('sections.hoc-phi.btn')}>${T(s.btn)}</span></a>
+  <a class="btn ${p.months === best ? 'b-f' : 'b-r'}" href="${zalo}" target="_blank" rel="noopener" data-pop="${p.months}" data-eb-alt>${ic('chat', 18)}<span${K('sections.hoc-phi.btn')}>${T(s.btn)}</span></a>
 </div>`).join('')}</div>
 <p class="note rv" style="max-width:900px;margin:16px auto 0">${ic('bulb')}<span><span${K('sections.hoc-phi.note')}>${T(s.note)}</span>${on('module') && (D.modules || []).length ? ` Module mua thêm: ${vnd((D.modules[0] || {}).price || 300000)} mỗi module, <a href="#module">xem bên dưới</a>.` : ''}</span></p>`; };
 
@@ -223,6 +226,32 @@
   <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
 </form>`; };
 
+    /* Popup đăng ký: mở tại chỗ từ nút ở đầu trang, thẻ học phí, chơi thử, lập lộ trình (không trượt xuống cuối trang). Dùng lại kiểu hộp thoại mua gói của app. */
+    const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, best = +S.bestPlanMonths;
+      const opt = (v, b, sm, price, chk, isBest) => `<label class="sh-opt${chk ? ' on' : ''}"><input type="radio" name="plan" value="${esc(v)}"${chk ? ' checked' : ''}><span class="sh-tx"><b>${b}${isBest ? `<i class="sh-best"${K('sections.hoc-phi.bestTag')}>${T((SEC['hoc-phi'] || {}).bestTag)}</i>` : ''}</b>${sm ? `<small>${sm}</small>` : ''}</span>${price ? `<span class="sh-price">${vnd(price)}</span>` : ''}</label>`;
+      return `<div class="dlg-back" data-lead-pop hidden><section class="dlg dlg-shop dlg-lead" role="dialog" aria-modal="true" aria-labelledby="lp-t">
+  <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
+  <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}${T(Q.badge)}</div></div>
+  <h2 id="lp-t"${K('leadPop.title')}>${T(Q.title)}</h2>
+  <p class="muted lp-sub"${K('leadPop.sub')}>${T(Q.sub)}</p>
+  <form class="lp-f" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
+    <fieldset class="sh-list"><legend class="lp-l"${K('leadPop.planLabel')}>${T(Q.planLabel)}</legend>${opt('', `<span${K('leadPop.planNone')}>${T(Q.planNone)}</span>`, `<span${K('leadPop.planNoneSub')}>${T(Q.planNoneSub)}</span>`, 0, true)}${D.plans.map((p) => opt(p.months, T(String(Q.planPick || 'Gói {plan}').replace(/\{plan\}/g, p.name)), esc(p.sub || ''), p.price, false, p.months === best)).join('')}</fieldset>
+    <div class="row2">
+      <div class="field"><label for="lp-name">Họ và tên</label><input id="lp-name" name="name" autocomplete="name" required maxlength="80"></div>
+      <div class="field"><label for="lp-phone">Số điện thoại (Zalo)</label><input id="lp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>
+    </div>
+    <div class="field"><label for="lp-exam">Kỳ thi</label><select id="lp-exam" name="exam"><option${ex === 'VSTEP' ? ' selected' : ''}>VSTEP</option><option${ex === 'APTIS' ? ' selected' : ''}>APTIS</option><option${ex ? '' : ' selected'}>Chưa biết, cần tư vấn</option></select></div>
+    <input type="hidden" name="goal" value=""><input type="hidden" name="note" value="">
+    <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="agree"><input type="checkbox" name="agree" required> <span>${T(L.agree)}</span></label>
+    <p class="er-msg" data-ld="err" hidden></p>
+    <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadPop.btn')}>${T(Q.btn)}</span></button>
+    <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">Nhắn Zalo</a> · <a href="tel:${hotline}" data-track="call">Gọi ${hotlineText}</a></p>
+    <div class="ld-done" hidden>${art(DEF, 'win')}<h3>Đã gửi!</h3><p data-ld="done">${T(L.thanks)}</p></div>
+    <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
+  </form>
+</section></div>`; };
+
     const endBlock = (ex, appHash) => { const s = SEC['dang-ky'] || {}; return `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
   <div>
     <div class="eyebrow"${K('sections.dang-ky.eyebrow')}>${T(s.eyebrow)}</div>
@@ -239,6 +268,8 @@
   ${leadBlock(ex)}
 </div></div></section>`; };
 
+    const exAlt = (ex) => { const o = ex === 'VSTEP' ? 'APTIS' : 'VSTEP', s = SEC['khoa-hoc'] || {}, f = (t) => T(String(t || '').replace(/\{other\}/g, o));
+      return s.alt ? `<p class="ex-help rv"><span${K('sections.khoa-hoc.alt')}>${f(s.alt)}</span> <a href="../${o.toLowerCase()}/#khoa-hoc"><span${K('sections.khoa-hoc.altGo')}>${f(s.altGo)}</span> ${ic('arrow', 16)}</a></p>` : ''; };
     const courseInfo = (ex, id) => (((C.exams || {})[ex] || {}).courses || []).map((x, i) => [x, i]).find(([x]) => x.id === id) || [{}, -1];
     const courseCards = (ex) => `<div class="grid g4">${byExam(ex).map((c, k) => {
       const [m, i] = courseInfo(ex, c.id), key = `exams.${ex}.courses.${i}`;
@@ -283,7 +314,7 @@
     <div class="pl-num"><div><b data-pl="sessions">0</b><span>buổi học</span></div><div><b data-pl="weeks">0</b><span>tuần với nhịp này</span></div><div><b data-pl="left">–</b><span>tuần đến ngày thi</span></div></div>
     <p class="pl-verdict" data-pl="verdict" hidden></p>
     <p class="muted pl-note"${K('sections.lap-lo-trinh.note')}>${T(s.note)}</p>
-    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta">${ic('chat', 18)}<span${K('sections.lap-lo-trinh.btn')}>${T(s.btn)}</span></a></div>
+    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta" data-pop>${ic('chat', 18)}<span${K('sections.lap-lo-trinh.btn')}>${T(s.btn)}</span></a></div>
   </div>
   <script type="application/json" data-plan-data>${planData()}</script>
 </div>`; };
@@ -360,7 +391,7 @@ ${analytics()}
     <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors"></a>
     <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
     <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
-    <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
+    <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
   </div>
 </header>
 ${ebStrip()}
@@ -383,6 +414,7 @@ ${body}
     </div>
   </div>
 </footer>
+${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
 <div class="dock"><a class="btn b-o" href="tel:${hotline}" data-track="call">${ic('phone', 18)}<span${K('nav.dockCall')}>${T(NV.dockCall)}</span></a><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('nav.dockZalo')}>${T(NV.dockZalo)}</span></a></div>
 <script src="${pre}assets/js/site.js?v=${V}" defer></script>
 </body>
@@ -420,7 +452,7 @@ ${body}
     function home() {
       PRE = ''; setVars('');
       const H = C.home || {};
-      const exCard = (e) => { const L = byExam(e), X = (C.exams || {})[e] || {}; return `<a class="exam card rv" href="${e.toLowerCase()}/">
+      const exCard = (e) => { const L = byExam(e), X = (C.exams || {})[e] || {}; return `<a class="exam card rv" href="${e.toLowerCase()}/${on('khoa-hoc') ? '#khoa-hoc' : ''}">
     <div class="exam-top"><span class="ico ${e === 'VSTEP' ? '' : 'b'}">${ic(e === 'VSTEP' ? 'cap' : 'globe', 22)}</span><span class="tag">${ST[e].sessions} buổi · ${ST[e].practice} đề luyện</span></div>
     <h3${K(`exams.${e}.name`)}>${T(X.name)}</h3>
     <p class="muted"${K(`exams.${e}.card`)}>${T(X.card)}</p>
@@ -433,14 +465,14 @@ ${body}
     <div class="eyebrow"${K('home.eyebrow')}>${T(H.eyebrow)}</div>
     <h1${K('home.h1')}>${T(H.h1)}</h1>
     <p class="lead"${K('home.lead')}>${T(H.lead)}</p>
-    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('home.btnZalo')}>${T(H.btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T(H.btnTry)}</span></a>` : ''}</div>
+    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T(H.btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T(H.btnTry)}</span></a>` : ''}</div>
     <ul class="chk">${(H.checks || []).map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
   </div>
   <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bé đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}</div>
 ${gameSec()}
-${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g2">${exCard('VSTEP')}${exCard('APTIS')}</div>`) : ''}
+${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g2">${exCard('VSTEP')}${exCard('APTIS')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
 ${middle('')}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
 ${revSec()}
@@ -464,14 +496,14 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
     <div class="eyebrow"${K(k + '.eyebrow')}>${T(X.eyebrow)}</div>
     <h1${K(k + '.h1')}>${T(X.h1)}</h1>
     <p class="lead"${K(k + '.lead')}>${T(X.lead)}</p>
-    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span${K('home.btnZalo')}>${T((C.home || {}).btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T((C.home || {}).btnTry)}</span></a>` : ''}</div>
+    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T((C.home || {}).btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T((C.home || {}).btnTry)}</span></a>` : ''}</div>
     <ul class="chk">${(X.checks || []).map((t, i) => `<li>${ic('check')}<span${K(k + '.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
   </div>
   <div class="devices">${device(X.imgLaptop || 'may-tinh/trang-chu', 'Trang luyện tập ' + ex + ' trong app', true, false)}${device(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
 </section></div></div>
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
 ${gameSec()}
-${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
+${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
 ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
 ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock()) : ''}
 ${middle(ex)}

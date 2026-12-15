@@ -123,21 +123,43 @@
      Lật thẻ (đã nhớ = đúng), chọn đáp án, đúng sai. Đúng: +XP, liền 3 câu lên combo (+XP thưởng). Sai: mất 1 tim, bé giải thích.
      Điểm XP mỗi câu, thưởng combo, số tim lấy đúng quy tắc của app (admin app › Quy tắc học & điểm XP). */
   $$('[data-game]').forEach(function (box) {
-    var qs = $$('.gm-q', box), fb = $('.gm-fb', box), end = $('.gm-end', box), bar = $('.gm-bar', box);
+    var sets = $$('.gm-set', box), qs = [], fb = $('.gm-fb', box), end = $('.gm-end', box), out = $('.gm-out', box), bar = $('.gm-bar', box);
     var xpR = +box.dataset.xpR || 10, xpC = +box.dataset.xpC || 5, H0 = +box.dataset.hearts || 5;
-    var xpEl = $('[data-xp]', box), hEl = $('[data-hearts]', box), comboEl = $('.gm-combo', box);
-    var st, started = false;
+    var xpEl = $('[data-xp]', box), hEl = $('[data-hearts]', box), comboEl = $('.gm-combo', box), again = $('[data-again]', box);
+    /* Mỗi lượt chơi một bộ câu; chơi lại là sang bộ kế tiếp. Mỗi máy chơi tối đa data-max lượt (đếm khi trả lời câu đầu của bộ). */
+    var MAX = +box.dataset.max || 5, LIM = !box.hasAttribute('data-nolimit'), KEY = 'itts-web-game';
+    var mem = { plays: 0, next: 0 };
+    try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+    var save = function () { if (LIM) try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+    var left = function () { return LIM ? Math.max(0, MAX - mem.plays) : MAX; };
+    var st, cur = 0, started = false;
     var pop = function (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
-    var reset = function () { st = { i: 0, xp: 0, streak: 0, best: 0, hearts: H0, right: 0 }; xpEl.textContent = '0'; hEl.textContent = H0; comboEl.hidden = true; };
+    var outView = function () {
+      [$('.gm-body', box), $('.gm-top', box), fb, end, comboEl].forEach(function (el) { el.hidden = true; });
+      out.hidden = false;
+    };
+    var useSet = function (n) {
+      cur = n % sets.length;
+      sets.forEach(function (x, k) { x.hidden = k !== cur; });
+      qs = $$('.gm-q', sets[cur]);
+      qs.forEach(function (q) { $$('.opt', q).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); var c = $('.gm-card', q); if (c) { c.classList.remove('on'); c.setAttribute('aria-label', 'Lật thẻ'); } });
+      bar.setAttribute('aria-valuemax', qs.length);
+      st = { i: 0, xp: 0, streak: 0, best: 0, hearts: H0, right: 0 }; started = false;
+      xpEl.textContent = '0'; hEl.textContent = H0; comboEl.hidden = true;
+    };
     var progress = function () { var n = Math.min(st.i, qs.length); bar.firstElementChild.style.width = (n / qs.length * 100) + '%'; bar.setAttribute('aria-valuenow', n); };
     var show = function (i) {
       qs.forEach(function (q, k) { q.hidden = k !== i; });
-      fb.hidden = true; fb.className = 'gm-fb'; end.hidden = i < qs.length; $('.gm-body', box).hidden = i >= qs.length; $('.gm-top', box).hidden = i >= qs.length;
+      fb.hidden = true; fb.className = 'gm-fb'; out.hidden = true; end.hidden = i < qs.length; $('.gm-body', box).hidden = i >= qs.length; $('.gm-top', box).hidden = i >= qs.length;
       progress();
       if (i >= qs.length) {
         $('[data-end=xp]', end).textContent = st.xp; $('[data-end=combo]', end).textContent = st.best; $('[data-end=hearts]', end).textContent = st.hearts;
         var svg = $('svg.mascot', end); if (svg) swapArt(svg, st.right >= qs.length - 1 ? 'win' : 'ok');
         comboEl.hidden = true;
+        var L = left(), sp = $('span', again);
+        again.hidden = LIM && L <= 0;
+        var last = $('.gm-last', end); if (last) last.hidden = !(LIM && L <= 0);
+        if (sp) sp.textContent = (again.dataset.tpl || '').replace(/\{left\}/g, L);
         track('try', 'Chơi thử xong ' + st.right + '/' + qs.length);
       }
     };
@@ -152,7 +174,7 @@
       var nx = $('[data-next]', fb); nx.focus({ preventScroll: true });
     };
     var answer = function (ok, q) {
-      if (!started) { started = true; track('try', 'Bắt đầu chơi thử'); }
+      if (!started) { started = true; mem.plays++; mem.next = cur + 1; save(); track('try', 'Bắt đầu chơi thử, lượt ' + mem.plays); }
       if (ok) {
         st.right++; st.streak++; st.best = Math.max(st.best, st.streak);
         st.xp += xpR + (st.streak >= 3 ? xpC : 0); xpEl.textContent = st.xp; pop(xpEl.parentNode);
@@ -164,7 +186,7 @@
       var why = $('.gm-why', q);
       say(ok, why ? why.innerHTML : '');
     };
-    qs.forEach(function (q) {
+    $$('.gm-q', box).forEach(function (q) {
       var t = q.dataset.t;
       if (t === 'flip') {
         var card = $('.gm-card', q);
@@ -185,11 +207,13 @@
       });
     });
     $('[data-next]', fb).addEventListener('click', function () { show(st.i); var f = qs[st.i] && $('.opt,.gm-card', qs[st.i]); if (f) f.focus({ preventScroll: true }); });
-    $('[data-again]', box).addEventListener('click', function () {
-      qs.forEach(function (q) { $$('.opt', q).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); var c = $('.gm-card', q); if (c) { c.classList.remove('on'); c.setAttribute('aria-label', 'Lật thẻ'); } });
-      reset(); show(0);
+    again.addEventListener('click', function () {
+      if (LIM && left() <= 0) { outView(); track('try', 'Hết lượt chơi thử'); return; }
+      useSet(cur + 1); show(0);
+      var f = $('.opt,.gm-card', qs[0]); if (f) f.focus({ preventScroll: true });
     });
-    reset(); show(0);
+    useSet(LIM ? mem.next : 0);
+    if (LIM && left() <= 0) outView(); else show(0);
   });
 
   /* ---------- Lập lộ trình thử ---------- */
@@ -250,10 +274,11 @@
     });
     $$('input,select', box).forEach(function (el) { el.addEventListener('change', calc); el.addEventListener('input', calc); });
     out('cta').addEventListener('click', function () {
-      var f = $('[data-lead]'); if (!f) return;
+      /* Gửi lộ trình: điền sẵn vào popup đăng ký (mở tại chỗ). Không có popup thì điền form cuối trang như cũ. */
+      var pop = $('[data-lead-pop] [data-lead]'), f = pop || $('[data-lead]'); if (!f) return;
       var ex = f.querySelector('[name=exam]'), g = f.querySelector('[name=goal]'), n = f.querySelector('[name=note]');
       if (ex) ex.value = st.ex; if (g) g.value = st.goal; if (n && box._sum) n.value = box._sum;
-      setTimeout(function () { var nm = f.querySelector('[name=name]'); if (nm) nm.focus({ preventScroll: true }); }, 500);
+      if (!pop) setTimeout(function () { var nm = f.querySelector('[name=name]'); if (nm) nm.focus({ preventScroll: true }); }, 500);
     });
     calc();
     document.addEventListener('itts-eb', calc); /* Early bird bật/tắt thì tính lại học phí */
@@ -280,6 +305,38 @@
     ins.forEach(function (i) { i.addEventListener('input', calc); });
   });
 
+  /* ---------- Popup đăng ký ----------
+     Nút có data-pop mở popup tại chỗ (data-pop="12" chọn sẵn gói 12 tháng). Không có JavaScript thì nút vẫn mở Zalo như link thường. */
+  var popEl = $('[data-lead-pop]');
+  if (popEl) {
+    var popPrev = null, popF = $('[data-lead]', popEl);
+    var mark = function () { $$('.sh-opt', popEl).forEach(function (o) { o.classList.toggle('on', $('input', o).checked); }); };
+    $$('[name=plan]', popEl).forEach(function (r) { r.addEventListener('change', mark); });
+    var popClose = function () {
+      if (popEl.hidden) return;
+      popEl.hidden = true; document.body.classList.remove('pop-on');
+      if (popPrev && popPrev.focus) popPrev.focus({ preventScroll: true });
+    };
+    var popOpen = function (btn) {
+      popPrev = btn;
+      var want = btn && btn.dataset.pop;
+      if (want !== undefined) { var r = $('[name=plan][value="' + (want || '') + '"]', popEl) || $('[name=plan][value=""]', popEl); if (r) r.checked = true; mark(); }
+      if ($('.ld-done:not([hidden])', popF)) { $$('.ld-done', popF).forEach(function (d) { d.hidden = true; }); var sb = $('button[type=submit]', popF); sb.disabled = false; }
+      popEl.hidden = false; document.body.classList.add('pop-on');
+      var nm = $('[name=name]', popEl); setTimeout(function () { if (nm) nm.focus({ preventScroll: true }); }, 30);
+    };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-pop]');
+      if (b) { e.preventDefault(); popOpen(b); return; }
+      if (e.target === popEl || (e.target.closest && e.target.closest('[data-pop-x]'))) popClose();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (popEl.hidden) return;
+      if (e.key === 'Escape') popClose();
+      if (e.key === 'Tab') { var f = $$('button,a[href],input:not([type=hidden]):not(.vh),select', popEl).filter(function (x) { return x.offsetParent; }); var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+  }
+
   /* ---------- Form đăng ký tư vấn ---------- */
   $$('[data-lead]').forEach(function (f) {
     var err = $('[data-ld=err]', f), btn = $('button[type=submit]', f), url = f.dataset.endpoint;
@@ -294,7 +351,8 @@
       if (g('name').length < 2) return fail('Bạn nhập họ tên giúp trung tâm nhé.', f.elements.name);
       if (!/^0\d{9}$/.test(phone)) return fail('Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0.', f.elements.phone);
       if (!g('agree')) return fail('Bạn tích ô đồng ý để trung tâm được liên hệ tư vấn nhé.');
-      var data = { name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), note: g('note'), page: location.pathname, source: new URLSearchParams(location.search).get('utm_source') || document.referrer || '', time: new Date().toISOString() };
+      var pl = f.querySelector('[name=plan]:checked'), plan = pl && pl.value ? pl.closest('.sh-opt').querySelector('.sh-tx b').firstChild.textContent.replace(/^.*gói\s*/i, '').trim() : '';
+      var data = { plan: plan, name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), note: (plan ? 'Muốn đăng ký gói ' + plan + '. ' : '') + g('note'), page: location.pathname, source: new URLSearchParams(location.search).get('utm_source') || document.referrer || '', time: new Date().toISOString() };
       var done = function (sel) { $$('.ld-done', f).forEach(function (d) { d.hidden = !d.matches(sel); }); track('lead', 'Form đăng ký'); };
       if (url) {
         btn.disabled = true; btn.lastChild.nodeValue = 'Đang gửi…';
@@ -305,7 +363,7 @@
         return;
       }
       /* Chưa nối dịch vụ nhận form: chép nội dung rồi mở Zalo của trung tâm */
-      var msg = 'Chào The Tutors, mình muốn được tư vấn app ITTs.\nHọ tên: ' + data.name + '\nSĐT: ' + phone + '\nKỳ thi: ' + data.exam + ', cần ' + data.goal + (data.note ? '\nGhi chú: ' + data.note : '');
+      var msg = 'Chào The Tutors, ' + (data.plan ? 'mình muốn đăng ký gói ' + data.plan + '.' : 'mình muốn được tư vấn app ITTs.') + '\nHọ tên: ' + data.name + '\nSĐT: ' + phone + '\nKỳ thi: ' + data.exam + (data.goal ? ', cần ' + data.goal : '') + (g('note') ? '\nGhi chú: ' + g('note') : '');
       /* Chép trước rồi mở Zalo ngay trong cùng lượt bấm để trình duyệt điện thoại không chặn cửa sổ mới */
       try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(function () {}); } catch (x) { /* trình duyệt cũ */ }
       $('[data-ld=msg]', f).textContent = msg;

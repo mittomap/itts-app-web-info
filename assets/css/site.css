@@ -389,6 +389,11 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .gm-fb.no .btn{background:var(--red);box-shadow:0 3px 0 var(--redD)}
 .gm-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:auto 0}
 .gm-end[hidden]{display:none}
+.gm-out{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:auto 0;padding:8px 0}
+.gm-out[hidden],.gm-set[hidden]{display:none}
+.gm-out .mascot{width:110px;height:110px}
+.gm-out h3{font-size:24px}
+.gm-out p{max-width:460px}
 .gm-end .mascot{width:120px;height:120px;animation:pop .6s}
 .gm-end h3{font-size:26px}
 .gm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:420px}
@@ -521,3 +526,41 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .rev-src{font-size:13px;color:var(--faint);display:inline-flex;align-items:center;gap:4px;text-decoration:none}
 .rev-src:hover{color:var(--acI)}
 .rev-note{font-size:13.5px;margin-top:14px;text-align:center}
+
+/* Popup đăng ký: cùng kiểu hộp thoại mua gói của app (.dlg, .dlg-shop, .sh-opt, .cb-badge) */
+.dlg-back{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:16px;animation:dlgIn .15s ease-out}
+[hidden]{display:none!important}
+.lp-f .ld-done{position:static;padding:8px 0}
+@keyframes dlgIn{from{opacity:0}to{opacity:1}}
+.dlg{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(15,23,42,.25);display:flex;flex-direction:column;gap:12px}
+.dlg h2{font-size:21px;line-height:1.35;margin:0}
+.dlg-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.dlg-x:hover{background:var(--soft)}
+.dlg-shop{width:min(520px,100%);text-align:left;background:linear-gradient(180deg,var(--acT),var(--card) 30%)}
+.cb-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--acI);background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 25%,transparent);padding:4px 10px;border-radius:999px}
+.mup-head{display:flex;align-items:center;gap:12px}
+.mup-head .mascot{width:56px;height:56px;flex:none}
+.lp-sub{margin:-4px 0 0;font-size:14.5px}
+.lp-f{display:flex;flex-direction:column;gap:12px}
+.sh-list{display:flex;flex-direction:column;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.lp-l{font-size:14px;font-weight:600;margin-bottom:2px}
+.sh-opt{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.sh-opt.on{border-color:var(--ac);background:var(--acT)}
+.sh-opt input{accent-color:var(--ac);width:18px;height:18px;flex:none;margin:0}
+.sh-tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.sh-tx b{font-size:15.5px;color:var(--ink)}
+.sh-tx small{font-size:13px;color:var(--mute)}
+.sh-best{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;margin-left:6px;border-radius:999px;background:var(--grnT);color:var(--grnI);vertical-align:2px}
+.sh-price{font-weight:800;color:var(--acI);white-space:nowrap}
+.lp-f button[type=submit]{width:100%}
+.lp-f button[type=submit][disabled]{opacity:.6}
+.lp-or{margin:0;text-align:center;font-size:14px;color:var(--mute)}
+.lp-or a{color:var(--acI);font-weight:600}
+.lp-f .ld-done{text-align:center}
+.lp-f:has(.ld-done:not([hidden]))>:not(.ld-done){display:none}
+body.pop-on{overflow:hidden}
+@media (max-width:520px){.dlg{padding:20px 16px}.dlg-shop .mup-head .mascot{display:none}.dlg h2{font-size:19px}.lp-f .row2{grid-template-columns:1fr}}
+.gm-last{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);font-size:14px;font-weight:600}
+.gm-last[hidden]{display:none}
+.ex-help{margin:18px 0 0;text-align:center;font-size:15px;color:var(--mute)}
+.ex-help a{display:inline-flex;align-items:center;gap:4px;color:var(--acI);font-weight:600}

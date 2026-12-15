@@ -92,6 +92,10 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.h
 
 ## Các khối bán hàng mới
 
+- **Đăng ký mở popup tại chỗ** (không trượt xuống cuối trang): nút trên menu, nút ở đầu trang, nút trên thẻ học phí (chọn sẵn gói), chơi thử, lập lộ trình (điền sẵn lộ trình). Popup cùng kiểu hộp thoại mua gói của app: chọn *tư vấn trước* hoặc *gói muốn mua*, họ tên, số điện thoại, kỳ thi; gửi theo cùng đường với form cuối trang (Google Sheet hoặc chép sang Zalo, gói muốn mua ghi vào ghi chú). Thanh Gọi, Zalo dưới đáy điện thoại, link Zalo ở khối liên hệ và chân trang vẫn mở Zalo trực tiếp. Chữ trong popup sửa ở Quản trị web › Đăng ký tư vấn.
+- **Chơi thử nhiều bộ câu**: câu hỏi gán vào Bộ 1, 2, 3…; chơi lại là sang bộ kế tiếp. Mỗi máy chơi tối đa `game.maxPlays` lượt (mặc định 5, lưu ở `localStorage['itts-web-game']`), hết lượt hiện lời mời đăng ký tư vấn hoặc mua gói.
+- **Chọn kỳ thi ở trang chủ** mở thẳng tới danh sách khóa của trang kỳ thi (`vstep/#khoa-hoc`) để người xem không phải xem lại đầu trang và chơi thử; dưới danh sách khóa có link sang kỳ thi còn lại. Người chưa chọn được có dòng mời đăng ký tư vấn ngay dưới hai thẻ.
+
 - **Chơi thử 30 giây** (ngay dưới màn chào): 5 câu ngắn lật thẻ, chọn đáp án, đúng sai, có XP, combo, tim y như app (số XP, tim lấy từ app). Hết lượt hiện danh hiệu thật của app và nút Mở app học tiếp. Câu hỏi sửa ở Quản trị web › Chơi thử.
 - **Cảm nhận học viên** (trước Học phí): trích **nguyên văn** từ bảng vàng IELTS The Tutors, ghi rõ là học viên IELTS học trên OLMS, có link bài gốc. Không sửa lời học viên thành lời khen app (sẽ thành đánh giá giả). Khi có học viên VSTEP, APTIS thật thì thay dần trong Quản trị web › Cảm nhận học viên.
 - **Uy tín trung tâm** (khối Đăng ký tư vấn): thay cho danh sách 5 cơ sở, nói rõ đứng sau app là trung tâm IELTS The Tutors và dẫn tới website trung tâm. Địa chỉ các cơ sở vẫn nằm trong dữ liệu cấu trúc cho Google (SEO địa phương), không hiện trên trang.
