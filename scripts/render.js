@@ -570,14 +570,14 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
 ${gameSec()}
 ${guideSec()}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
-${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
-${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock()) : ''}
 ${middle(ex)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock(ex)) : ''}
 ${revSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true, h2: X.priceH2, hkey: k + '.priceH2' }) : ''}
 ${mentorSec()}
 ${modSec()}
+${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
+${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock()) : ''}
 ${faqHtml}
 ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
       return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), title: X.seoTitle, desc: X.seoDesc,
@@ -597,7 +597,7 @@ ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
 <h2>1. Website này thu thập gì</h2>
 <p>Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.</p>
 <ul>
-<li>Form Đăng ký tư vấn gồm họ tên, số điện thoại, kỳ thi, bậc cần đạt và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang bạn đang xem, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
+<li>Form Đăng ký tư vấn gồm họ tên, số điện thoại, kỳ thi, bậc cần đạt, thời gian dự kiến thi và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang bạn đang xem, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
 <li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
 ${S.rememberBuddy === false ? '' : '<li>Lựa chọn bé đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bé. Thông tin này không gửi đi đâu.</li>'}
 ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}
