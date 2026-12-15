@@ -153,7 +153,7 @@
       sets.forEach(function (x, k) { x.hidden = k !== cur; });
       $$('[data-pick]', box).forEach(function (b) { b.setAttribute('aria-checked', String(+b.dataset.pick === cur)); });
       qs = $$('.gm-q', sets[cur]);
-      qs.forEach(function (q) { if (q._reset) q._reset(); $$('.opt', q).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); var c = $('.gm-card', q); if (c) { c.classList.remove('on'); c.setAttribute('aria-label', 'Lật thẻ'); } });
+      qs.forEach(function (q) { if (q._reset) q._reset(); $$('.opt', q).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); $$('.gm-para .hl', q).forEach(function (x) { x.classList.remove('hl'); }); var c = $('.gm-card', q); if (c) { c.classList.remove('on'); c.setAttribute('aria-label', 'Lật thẻ'); } });
       bar.setAttribute('aria-valuemax', qs.length);
       st = { i: 0, xp: 0, streak: 0, best: 0, hearts: H0, right: 0 }; started = false;
       xpEl.textContent = '0'; hEl.textContent = H0; comboEl.hidden = true;
@@ -251,6 +251,46 @@
         });
         return;
       }
+      if (t === 'fill') { /* Điền từ: so khớp không phân biệt hoa thường, bỏ khoảng trắng thừa */
+        var inp = $('.gm-in', q), chk = $('[data-check]', q), ans = [];
+        try { ans = JSON.parse(q.dataset.ans || '[]'); } catch (e) { ans = []; }
+        var norm = function (s) { return String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim(); };
+        q._reset = function () { inp.value = ''; inp.disabled = false; chk.disabled = false; inp.classList.remove('good', 'bad'); };
+        var check = function () {
+          if (inp.disabled) return;
+          if (!norm(inp.value)) { inp.focus(); return; }
+          var ok = ans.some(function (a) { return norm(a) === norm(inp.value); });
+          inp.disabled = true; chk.disabled = true; inp.classList.add(ok ? 'good' : 'bad');
+          var sp = document.createElement('span'); sp.textContent = ans[0] || '';
+          answer(ok, q, ok ? '' : 'Đáp án: <b>' + sp.innerHTML + '</b>. ');
+        };
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+        return;
+      }
+      if (t === 'gap') { /* Chọn từ cho chỗ trống: mỗi chỗ chọn một từ, đủ hết thì chấm cả câu */
+        var gaps = $$('.gm-gap', q), gfin = false;
+        q._reset = function () { gfin = false; gaps.forEach(function (g) { g.classList.remove('chosen'); $$('.gch', g).forEach(function (b) { b.disabled = false; b.className = 'gch'; }); }); };
+        gaps.forEach(function (g) {
+          $$('.gch', g).forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (gfin) return;
+              $$('.gch', g).forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); g.classList.add('chosen');
+              if (gaps.every(function (x) { return x.classList.contains('chosen'); })) {
+                gfin = true; var bad = 0;
+                gaps.forEach(function (x) {
+                  var s = $('.gch.sel', x), okB = $('.gch[data-ok]', x);
+                  if (s !== okB) { bad++; s.classList.add('bad'); }
+                  if (okB) okB.classList.add('good');
+                  $$('.gch', x).forEach(function (y) { y.disabled = true; });
+                });
+                answer(!bad, q, bad ? 'Sai ' + bad + '/' + gaps.length + ' chỗ. ' : 'Đúng hết ' + gaps.length + ' chỗ. ');
+              }
+            });
+          });
+        });
+        return;
+      }
       if (t === 'flip') {
         var card = $('.gm-card', q);
         card.addEventListener('click', function () {
@@ -265,15 +305,16 @@
           var a = +q.dataset.a, ok = +o.dataset.k === a;
           $$('.opt', q).forEach(function (x) { x.disabled = true; if (+x.dataset.k === a) x.classList.add('good'); });
           if (!ok) o.classList.add('bad');
+          var hs = $('[data-s=hl]', q); if (hs) hs.classList.add('hl');
           answer(ok, q);
         });
       });
     });
-    $('[data-next]', fb).addEventListener('click', function () { show(st.i); var f = qs[st.i] && $('.opt,.gm-card,.tile', qs[st.i]); if (f) f.focus({ preventScroll: true }); });
+    $('[data-next]', fb).addEventListener('click', function () { show(st.i); var f = qs[st.i] && $('.gm-in,.opt,.gm-card,.tile,.gch', qs[st.i]); if (f) f.focus({ preventScroll: true }); });
     again.addEventListener('click', function () {
       if (LIM && left() <= 0) { outView(); track('try', 'Hết lượt chơi thử'); return; }
       useSet(cur + 1); show(0);
-      var f = $('.opt,.gm-card,.tile', qs[0]); if (f) f.focus({ preventScroll: true });
+      var f = $('.gm-in,.opt,.gm-card,.tile,.gch', qs[0]); if (f) f.focus({ preventScroll: true });
     });
     /* Người xem tự chọn bộ câu muốn chơi; đang chơi dở mà đổi bộ thì lượt đó vẫn tính */
     $$('[data-pick]', box).forEach(function (b) {

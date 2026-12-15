@@ -935,3 +935,20 @@ html,body{overflow-x:clip}
 .plan-fine{margin:6px auto 0;font-size:13px;text-align:center}
 #hoc-phi p.note{justify-content:center}
 @media (max-width:640px){#hoc-phi p.note{justify-content:flex-start}.plan-fine{text-align:left;padding-left:30px}}
+/* Chơi thử: dạng Điền từ, Đọc hiểu, Chọn từ cho chỗ trống (dùng lại ô chữ .tile và nút .btn) */
+.gm-blank{display:inline-block;min-width:64px;margin:0 4px;border-bottom:2.5px solid var(--ac);color:transparent;line-height:1.1}
+.gm-fill{display:flex;gap:10px;align-items:stretch;align-self:stretch;width:100%}
+.gm-in{flex:1;min-width:0;height:48px;padding:0 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card)}
+.gm-in:focus{outline:none;border-color:var(--blu)}
+.gm-in.good{border-color:var(--grn);background:var(--grnT);color:var(--grnI)}.gm-in.bad{border-color:var(--red);background:var(--redT);color:var(--redI);animation:shake .3s}
+.gm-para{margin:0;padding:14px 16px;border-radius:14px;background:var(--soft2);border:1.5px solid var(--line);font-size:15.5px;line-height:1.65;color:var(--ink2)}
+.gm-para span{transition:background .3s}.gm-para span.hl{background:var(--ambT);color:var(--ink);box-shadow:0 0 0 2px var(--ambT);border-radius:4px}
+.gm-gaps{margin:0;font-size:16.5px;line-height:2.6;color:var(--ink)}
+.gm-gap{display:inline-flex;gap:4px;padding:3px;margin:0 3px;border-radius:12px;border:2px dashed var(--line);vertical-align:middle;line-height:1}
+.gm-gap.chosen{border-style:solid}
+.gch{min-height:36px;padding:4px 10px;border-radius:10px;font:inherit;font-size:15px;font-weight:500;background:var(--card);border:2px solid var(--line);color:var(--ink);cursor:pointer}
+.gch.sel{border-color:var(--blu);background:var(--bluT);color:var(--blu)}
+.gch.good{border-color:var(--grn);background:var(--grnT);color:var(--grnI)}.gch.bad{border-color:var(--red);background:var(--redT);color:var(--redI);text-decoration:line-through}
+.gch:disabled{cursor:default}.gch:disabled:not(.good):not(.bad){opacity:.55}
+@media (max-width:560px){.gm-fill{flex-direction:column}.gm-fill .gm-in{flex:none}.gm-fill .btn{width:100%;justify-content:center}.gm-gap{margin:2px 0}.gm-para{font-size:14.5px;padding:12px 14px}.gm-gaps{font-size:15.5px}.gch{min-height:34px;padding:3px 8px;font-size:14px}}
+.gm-fill .btn:disabled{display:none}

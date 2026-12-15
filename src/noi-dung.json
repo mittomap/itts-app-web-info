@@ -147,15 +147,15 @@
     ],
     "items": [
      {
-      "t": "match",
+      "t": "fill",
       "on": true,
       "set": 1,
-      "pairs": [
-       "apply for = nộp đơn xin",
-       "in charge of = phụ trách",
-       "take place = diễn ra",
-       "look into = xem xét, tìm hiểu"
-      ]
+      "q": "The conference will ___ place in Hanoi next month.",
+      "ans": [
+       "take"
+      ],
+      "mean": "Hội nghị sẽ diễn ra ở Hà Nội tháng sau.",
+      "why": "**take place**: diễn ra."
      },
      {
       "t": "pick",
@@ -171,20 +171,23 @@
       "why": "postpone: hoãn sang thời điểm sau. **postponed until** next Monday."
      },
      {
-      "t": "order",
+      "t": "fill",
       "on": true,
       "set": 1,
-      "sent": "The festival will take place in the city centre.",
-      "mean": "Lễ hội sẽ diễn ra ở trung tâm thành phố.",
-      "why": "**take place**: diễn ra, đi kèm địa điểm với in/at."
+      "q": "She is in ___ of the sales team.",
+      "ans": [
+       "charge"
+      ],
+      "mean": "Cô ấy phụ trách đội bán hàng.",
+      "why": "**in charge of**: phụ trách."
      },
      {
       "t": "tf",
       "on": true,
       "set": 1,
-      "q": "Trong câu “She is in charge of the sales team.”, in charge of nghĩa là phụ trách.",
+      "q": "“apply for a job” nghĩa là nộp đơn xin việc.",
       "a": 1,
-      "why": "in charge of = chịu trách nhiệm, phụ trách."
+      "why": "**apply for** = nộp đơn xin."
      },
      {
       "t": "pick",
@@ -200,29 +203,24 @@
       "why": "because + mệnh đề: nêu lý do."
      },
      {
-      "t": "match",
+      "t": "read",
       "on": true,
       "set": 2,
-      "ask": "Nối biển báo với ý nghĩa",
-      "pairs": [
-       "No entry = Cấm vào",
-       "Out of order = Hỏng, tạm ngưng",
-       "Sold out = Hết vé, hết hàng",
-       "Staff only = Chỉ nhân viên"
-      ]
-     },
-     {
-      "t": "pick",
-      "on": true,
-      "set": 2,
-      "q": "“The library will be closed on Saturday for repairs. Students can still borrow books online.” Vì sao thư viện đóng cửa?",
+      "para": [
+       "City Library notice:",
+       "The library will be closed on Saturday for repairs.",
+       "Students can still borrow books online.",
+       "The library will open again on Monday at 8 a.m."
+      ],
+      "q": "Vì sao thư viện đóng cửa thứ Bảy?",
       "opts": [
        "Để sửa chữa",
        "Vì ngày lễ",
        "Vì hết sách"
       ],
       "a": 0,
-      "why": "closed ... **for repairs**: đóng cửa để sửa chữa."
+      "hl": 2,
+      "why": "**for repairs** = để sửa chữa."
      },
      {
       "t": "tf",
@@ -233,45 +231,79 @@
       "why": "**by Friday** = chậm nhất là thứ Sáu."
      },
      {
-      "t": "order",
+      "t": "read",
       "on": true,
       "set": 2,
-      "sent": "The museum is open from 9 a.m. to 5 p.m.",
+      "para": [
+       "Summer Festival.",
+       "Live music every evening from 7 p.m.",
+       "Tickets are free for children under 6.",
+       "Adults pay 50,000 VND."
+      ],
+      "q": "Bé 5 tuổi trả bao nhiêu?",
+      "opts": [
+       "Miễn phí",
+       "Nửa giá",
+       "50.000 đồng"
+      ],
+      "a": 0,
+      "hl": 3,
+      "why": "under 6 = dưới 6 tuổi, nên bé 5 tuổi được miễn phí."
+     },
+     {
+      "t": "fill",
+      "on": true,
+      "set": 2,
+      "q": "The museum is open ___ 9 a.m. to 5 p.m.",
+      "ans": [
+       "from"
+      ],
       "mean": "Bảo tàng mở cửa từ 9 giờ sáng đến 5 giờ chiều.",
-      "why": "Giờ mở cửa: **open from** ... **to** ..."
+      "why": "Giờ mở cửa: **from** ... **to** ..."
      },
      {
       "t": "pick",
       "on": true,
       "set": 2,
-      "q": "“Tickets are free for children under 6.” Bé 5 tuổi trả bao nhiêu?",
+      "q": "Biển “Staff only” trên cửa nghĩa là gì?",
       "opts": [
-       "Miễn phí",
-       "Nửa giá",
-       "Giá người lớn"
+       "Chỉ nhân viên được vào",
+       "Cần thêm nhân viên",
+       "Nhân viên nghỉ"
       ],
       "a": 0,
-      "why": "under 6 = dưới 6 tuổi, nên bé 5 tuổi được miễn phí."
+      "why": "**Staff only**: chỉ dành cho nhân viên."
      },
      {
-      "t": "match",
+      "t": "read",
       "on": true,
       "set": 3,
-      "ask": "Nối cụm câu với chức năng trong thư",
-      "pairs": [
-       "Dear Sir or Madam, = Mở thư trang trọng",
-       "I am writing to = Nêu lý do viết thư",
-       "I look forward to hearing from you. = Mong được hồi âm",
-       "Best wishes, = Kết thư thân mật"
-      ]
+      "para": [
+       "Dear Sir or Madam,",
+       "I am writing to ask for more information about your English course.",
+       "Could you tell me the start date and the fee?",
+       "I look forward to hearing from you."
+      ],
+      "q": "Người viết thư muốn làm gì?",
+      "opts": [
+       "Hỏi thông tin khóa học",
+       "Phàn nàn về khóa học",
+       "Hủy đăng ký"
+      ],
+      "a": 0,
+      "hl": 2,
+      "why": "**I am writing to ask for** = viết thư để hỏi."
      },
      {
-      "t": "order",
+      "t": "fill",
       "on": true,
       "set": 3,
-      "sent": "I am writing to ask for more information.",
-      "mean": "Tôi viết thư này để hỏi thêm thông tin.",
-      "why": "Câu mở đầu nêu mục đích: **I am writing to** + động từ nguyên mẫu."
+      "q": "I look forward to ___ from you.",
+      "ans": [
+       "hearing"
+      ],
+      "mean": "Mong sớm nhận được hồi âm.",
+      "why": "look forward to + V-ing: **hearing**."
      },
      {
       "t": "pick",
@@ -284,7 +316,7 @@
        "See you!"
       ],
       "a": 0,
-      "why": "Mở bằng Dear Sir or Madam thì kết bằng **Yours faithfully**."
+      "why": "Mở bằng Dear Sir or Madam thì kết bằng **Yours faithfully,**"
      },
      {
       "t": "tf",
@@ -295,17 +327,17 @@
       "why": "Thư phàn nàn là thư trang trọng: mở bằng **Dear Sir or Madam** hoặc Dear Mr/Ms + họ."
      },
      {
-      "t": "pick",
+      "t": "fill",
       "on": true,
       "set": 3,
       "q": "Could you please ___ me the details of the course?",
-      "opts": [
+      "ans": [
        "send",
-       "sending",
-       "to send"
+       "give",
+       "email"
       ],
-      "a": 0,
-      "why": "Could you (please) + động từ nguyên mẫu: Could you please **send** me…"
+      "mean": "Bạn có thể gửi tôi thông tin chi tiết về khóa học không?",
+      "why": "Could you (please) + động từ nguyên mẫu: **send** me…"
      }
     ]
    }
@@ -375,16 +407,11 @@
     ],
     "items": [
      {
-      "t": "match",
+      "t": "gap",
       "on": true,
       "set": 1,
-      "ask": "Nối mốc thời gian với câu đúng thì",
-      "pairs": [
-       "Yesterday = I visited my aunt.",
-       "Right now = I am visiting my aunt.",
-       "Tomorrow = I will visit my aunt.",
-       "Since 2020 = I have visited her every month."
-      ]
+      "text": "Yesterday I {visited*|visit|will visit} my aunt. Right now she {is cooking*|cooks|cooked} dinner.",
+      "why": "Yesterday đi với quá khứ đơn; right now đi với hiện tại tiếp diễn."
      },
      {
       "t": "pick",
@@ -400,11 +427,10 @@
       "why": "Thói quen hằng ngày dùng hiện tại đơn, chủ ngữ she nên **goes**."
      },
      {
-      "t": "order",
+      "t": "gap",
       "on": true,
       "set": 1,
-      "sent": "Have you ever been to Da Nang?",
-      "mean": "Bạn đã từng đến Đà Nẵng chưa?",
+      "text": "{Have*|Did|Are} you ever {been*|go|went} to Da Nang?",
       "why": "Hỏi trải nghiệm: **Have you ever been to** + nơi chốn?"
      },
      {
@@ -429,16 +455,12 @@
       "why": "Câu điều kiện loại 2: If + quá khứ đơn, would + động từ nguyên mẫu."
      },
      {
-      "t": "match",
+      "t": "gap",
       "on": true,
       "set": 2,
-      "ask": "Nối từ với từ gần nghĩa",
-      "pairs": [
-       "big = large",
-       "begin = start",
-       "quick = fast",
-       "choose = select"
-      ]
+      "ask": "Chọn từ đi kèm đúng",
+      "text": "Don't worry if you {make*|do|take} a mistake. Just {do*|make|take} your homework again.",
+      "why": "Cụm cố định: **make** a mistake, **do** homework."
      },
      {
       "t": "pick",
@@ -454,45 +476,33 @@
       "why": "tourist: khách du lịch. guide là hướng dẫn viên, pilot là phi công."
      },
      {
+      "t": "gap",
+      "on": true,
+      "set": 2,
+      "ask": "Chọn từ gần nghĩa với từ in đậm",
+      "text": "The room is very big, so it is {large*|small|short}. Let's begin, or let's {start*|stop|wait}.",
+      "why": "big = large, begin = start."
+     },
+     {
       "t": "tf",
       "on": true,
       "set": 2,
-      "q": "Người bản ngữ nói “make a mistake”, không nói “do a mistake”.",
+      "q": "“quick” và “fast” gần nghĩa với nhau.",
       "a": 1,
-      "why": "Cụm cố định: **make** a mistake, **do** homework."
+      "why": "quick = fast: nhanh."
      },
      {
       "t": "pick",
       "on": true,
       "set": 2,
-      "q": "Từ nào đi với homework: ___ homework",
+      "q": "I usually take a short ___ after lunch.",
       "opts": [
-       "do",
-       "make",
-       "take"
+       "break",
+       "stop",
+       "rest time"
       ],
       "a": 0,
-      "why": "**do** homework: làm bài tập về nhà."
-     },
-     {
-      "t": "order",
-      "on": true,
-      "set": 2,
-      "sent": "I usually take a short break after lunch.",
-      "mean": "Tôi thường nghỉ một chút sau bữa trưa.",
-      "why": "take a break: nghỉ giải lao; trạng từ usually đứng trước động từ thường."
-     },
-     {
-      "t": "match",
-      "on": true,
-      "set": 3,
-      "ask": "Nối từ nối với nghĩa",
-      "pairs": [
-       "First, = Đầu tiên",
-       "After that, = Sau đó",
-       "However, = Tuy nhiên",
-       "Finally, = Cuối cùng"
-      ]
+      "why": "take a break: nghỉ giải lao."
      },
      {
       "t": "order",
@@ -502,6 +512,14 @@
       "sent": "I woke up late this morning. | Then I missed the bus. | So I arrived at work at ten.",
       "mean": "Kể lại một buổi sáng đi làm muộn.",
       "why": "Đọc từ nối để đoán thứ tự: **Then** (rồi), **So** (vì vậy) luôn đứng sau câu mở đầu."
+     },
+     {
+      "t": "gap",
+      "on": true,
+      "set": 3,
+      "ask": "Chọn từ nối hợp nghĩa",
+      "text": "{First,*|Finally,|However,} read the question. {After that,*|Before that,|In the end,} find the key words.",
+      "why": "Các bước theo thứ tự: First, rồi After that."
      },
      {
       "t": "pick",
@@ -514,7 +532,7 @@
        "In the end"
       ],
       "a": 0,
-      "why": "Since then: từ đó đến nay, đi với hiện tại hoàn thành has grown."
+      "why": "Since then: từ đó đến nay, đi với hiện tại hoàn thành."
      },
      {
       "t": "order",
@@ -639,7 +657,7 @@
     "Tư vấn viên gọi xác nhận gói rồi mới thanh toán",
     "Chọn nhầm bậc được đổi khóa trong 7 ngày",
     "Không cần cài đặt, mở link là học",
-    "Do đội ngũ IELTS The Tutors soạn"
+    "Do đội ngũ chuyên gia IELTS The Tutors biên soạn"
    ],
    "note": "Đã có khóa lẻ cùng kỳ thi? Lên Trọn bộ chỉ trả phần chênh lệch.",
    "fine": "Học phí không hoàn lại.",

@@ -162,6 +162,22 @@
           let ord = W.map((_, j) => (j * 5 + 2) % n); if (new Set(ord).size !== n || ord.every((v, j) => v === j)) ord = W.map((_, j) => n - 1 - j);
           return `<div class="gm-q" data-t="order" data-n="${n}"${SS.includes('|') ? ' data-long' : ''} data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${SS.includes('|') ? 'Sắp xếp thứ tự' : 'Sắp xếp câu'}</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.orderAsk')}>${T(x.ask || G.orderAsk || 'Ghép thành câu')}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-line" aria-label="Câu bạn ghép"><span class="gm-ph">Bấm các ô chữ bên dưới…</span></div><div class="gm-bank">${ord.map((j) => `<button type="button" class="tile" data-w="${j}">${esc(W[j])}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
+        if (x.t === 'fill') { /* Điền từ: gõ từ còn thiếu vào chỗ ___; chấp nhận nhiều đáp án, không phân biệt hoa thường */
+          const ans = (x.ans || []).map((a) => String(a).trim()).filter(Boolean), parts = String(x.q || '').split(/_{2,}/);
+          const qh = parts.length > 1 ? parts.map(T).join('<span class="gm-blank" aria-hidden="true">?</span>') : T(x.q);
+          return `<div class="gm-q" data-t="fill" data-ans="${esc(JSON.stringify(ans))}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Điền từ</span><p class="gm-ask"${K(k + '.q')}>${qh}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-fill"><input class="gm-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Từ cần điền" placeholder="Gõ từ còn thiếu"><button type="button" class="btn b-f" data-check>Kiểm tra</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+        }
+        if (x.t === 'read') { /* Đọc hiểu: đoạn ngắn, chọn đáp án; trả lời xong thì tô câu chứa thông tin */
+          const S = (x.para || []).map((p) => String(p).trim()).filter(Boolean), hl = (+x.hl || 0) - 1;
+          return `<div class="gm-q" data-t="read" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đọc hiểu</span><div class="gm-para">${S.map((p, j) => `<span${j === hl ? ' data-s="hl"' : ''}${K(k + '.para.' + j)}>${T(p)}</span>`).join(' ')}</div><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+        }
+        if (x.t === 'gap') { /* Chọn từ cho chỗ trống: {đúng*|sai|sai} trong đoạn; chọn đủ các chỗ là tự chấm */
+          const html = esc(String(x.text || '')).replace(/\{([^}]+)\}/g, (_, g) => {
+            const ch = g.split('|').map((s) => s.trim()).filter(Boolean);
+            return `<span class="gm-gap">${ch.map((c) => `<button type="button" class="gch"${c.endsWith('*') ? ' data-ok' : ''}>${c.replace(/\*$/, '')}</button>`).join('')}</span>`;
+          });
+          return `<div class="gm-q" data-t="gap" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn từ cho chỗ trống</span><p class="gm-ask"${x.ask ? K(k + '.ask') : ''}>${T(x.ask || 'Chọn từ đúng cho mỗi chỗ trống')}</p><p class="gm-gaps">${html}</p><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+        }
         if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đúng hay sai</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
         return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn đáp án</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
       };
