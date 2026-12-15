@@ -48,7 +48,8 @@ const SHOTS = [
   ['thi-thu-vstep', '#/thi-thu'],
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
   ['luyen-tap-vstep', '#/luyen-tap'],
-  ['luyen-tap-aptis', '#/luyen-tap', 'aptis']
+  ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
+  ['so-tay', '#/so-tay']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
 const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!important}';

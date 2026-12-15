@@ -911,3 +911,16 @@ html,body{overflow-x:clip}
 .ld-launch{margin:8px auto 0;max-width:380px;font-size:14px;color:var(--ink2);padding:10px 12px;border-radius:10px;background:var(--acT)}
 @media (min-width:761px){.eb-bar{width:min(1060px,calc(100% - 200px))}}
 .lp-hold[data-lp-hold]:has(~ .lp-launch){display:none!important}
+/* Học từng bước: mỗi bước có ảnh chụp thật của app trong khung điện thoại (cùng kiểu .phone), cắt phần đầu màn hình */
+.gd-steps li.has-shot{padding:0 0 20px;overflow:hidden}
+.gd-steps li.has-shot>div:last-child{padding:0 24px}
+.gd-shot{align-self:stretch;height:230px;overflow:hidden;display:flex;justify-content:center;padding-top:22px;background:var(--soft2);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.gd-shot .phone{width:170px;flex:none;border-radius:28px;padding:6px;box-shadow:0 14px 30px -14px rgba(18,21,28,.45)}
+.gd-shot .phone img{border-radius:22px}
+@media (max-width:860px){
+  .guide.solo .gd-steps li.has-shot{flex-direction:row;align-items:center;gap:14px;padding:0 16px 0 0}
+  .gd-steps li.has-shot>div:last-child{padding:14px 0}
+  .gd-shot{width:104px;height:150px;flex:none;padding-top:14px;border-bottom:0;border-right:1px solid var(--line)}
+  .gd-shot .phone{width:84px;border-radius:16px;padding:4px}.gd-shot .phone img{border-radius:12px}
+  .gd-steps li.has-shot h3{font-size:16px}.gd-steps li.has-shot p{font-size:14px}
+}
