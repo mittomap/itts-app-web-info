@@ -17,8 +17,8 @@ var SHEET_NAME = 'Dang ky';
 var NOTIFY_EMAIL = '';
 var ADMIN_KEY = ''; // mật khẩu cho trang quản lý đăng ký, ví dụ 'TT-2026-xyz' (ít nhất 8 ký tự)
 var STATUS = ['Mới', 'Đã gọi', 'Hẹn gọi lại', 'Đã chốt', 'Không nghe máy', 'Không mua']; // ví dụ 'tuvan@thetutors.edu.vn', để trống = không gửi email
-var FIELDS = ['time', 'name', 'phone', 'kind', 'plan', 'promo', 'exam', 'course', 'goal', 'when', 'note', 'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref'];
-var HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Loại', 'Gói chọn', 'Mã giới thiệu', 'Kỳ thi', 'Khóa', 'Bậc cần đạt', 'Dự kiến thi', 'Ghi chú', 'Trang', 'Nút bấm', 'Nguồn', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'Trang vào đầu tiên', 'Trang giới thiệu'];
+var FIELDS = ['time', 'name', 'phone', 'kind', 'plan', 'months', 'price', 'discount', 'promo', 'promoBad', 'owned', 'student', 'exam', 'course', 'goal', 'when', 'note', 'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref'];
+var HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Loại', 'Gói chọn', 'Thời hạn', 'Giá', 'Lý do giảm', 'Mã giới thiệu', 'Mã nhập sai', 'Đã có khóa lẻ', 'Học viên The Tutors', 'Kỳ thi', 'Khóa', 'Bậc cần đạt', 'Dự kiến thi', 'Ghi chú', 'Trang', 'Nút bấm', 'Nguồn', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'Trang vào đầu tiên', 'Trang giới thiệu'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -32,11 +32,12 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) { sh.appendRow(HEADERS.concat(['Xử lý', 'Ghi chú xử lý'])); sh.setFrozenRows(1); }
+    else fixHeaders(sh);
     var row = FIELDS.map(function (k) {
       var v = k === 'phone' ? "'" + phone : String(p[k] || '').slice(0, 600);
       return /^[=+\-@]/.test(v) ? "'" + v : v; // không cho công thức chạy trong Sheet
     });
-    row[0] = new Date();
+    row[0] = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'); // giờ Việt Nam, không theo múi giờ của Sheet
     sh.appendRow(row.concat(['Mới', '']));
     if (NOTIFY_EMAIL) MailApp.sendEmail(NOTIFY_EMAIL, 'Đăng ký tư vấn mới: ' + p.name, HEADERS.map(function (h, i) { return h + ': ' + row[i]; }).join('\n'));
     return out({ ok: true });
@@ -50,6 +51,7 @@ function admin(p) {
   if (!ADMIN_KEY || ADMIN_KEY.length < 8) return out({ ok: false, error: 'off' });
   if (String(p.key || '') !== ADMIN_KEY) { Utilities.sleep(1500); return out({ ok: false, error: 'key' }); }
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(SHEET_NAME);
+  if (sh && sh.getLastRow() >= 1) fixHeaders(sh);
   if (!sh || sh.getLastRow() < 1) return out({ ok: true, head: [], rows: [], status: STATUS, sheet: ss.getUrl() });
   var nc = HEADERS.length + 2, cs = nc - 1, cn = nc;
   var EDIT = ['name', 'phone', 'kind', 'plan', 'promo', 'exam', 'course', 'goal', 'when', 'note'];
@@ -73,6 +75,20 @@ function admin(p) {
   var last = sh.getLastRow(), from = Math.max(2, last - 999), vals = last >= 2 ? sh.getRange(from, 1, last - from + 1, nc).getDisplayValues() : [];
   var rows = vals.map(function (v, i) { return { row: from + i, v: v }; }).reverse();
   return out({ ok: true, head: sh.getRange(1, 1, 1, nc).getDisplayValues()[0], fields: FIELDS.concat(['status', 'handled']), rows: rows, status: STATUS, sheet: ss.getUrl() });
+}
+
+/* Sheet tạo từ bản mã cũ (ít cột hơn): chèn các cột mới vào đúng chỗ, dữ liệu cũ giữ nguyên và để trống ở cột mới */
+function fixHeaders(sh) {
+  var want = HEADERS.concat(['Xử lý', 'Ghi chú xử lý']);
+  var have = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getDisplayValues()[0];
+  if (have.slice(0, want.length).join('|') === want.join('|')) return;
+  for (var i = 0; i < want.length; i++) {
+    var cur = String(sh.getRange(1, i + 1).getDisplayValue());
+    if (cur === want[i]) continue;
+    if (have.indexOf(want[i]) >= 0 && cur) break; // thứ tự cột đã bị sửa tay: không tự chèn để tránh lệch
+    if (cur) sh.insertColumnBefore(i + 1);
+    sh.getRange(1, i + 1).setValue(want[i]);
+  }
 }
 
 function out(o) {

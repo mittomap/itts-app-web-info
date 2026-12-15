@@ -89,7 +89,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
          Tên, mô tả giữ nguyên {kythi}, {n}; web tự điền theo kỳ thi và số khóa trong lộ trình (paths). */
       plans: (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
       /* Mã giới thiệu (A.PROMOS): web chỉ giữ mã băm (FNV-1a của mã viết hoa), không để lộ mã gốc trong trang */
-      promos: (A.PROMOS || []).filter((x) => x && x.code).map((x) => { let h = 2166136261; for (const ch of String(x.code).trim().toUpperCase()) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return { h: (h >>> 0).toString(36), name: x.name || '', pct: +x.pct || 0, amount: +x.amount || 0, until: x.until || '', active: x.active !== false }; }),
+      promos: (A.PROMOS || []).filter((x) => x && x.code).map((x) => { let h = 2166136261; for (const ch of String(x.code).trim().toUpperCase()) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return { h: (h >>> 0).toString(36), pct: +x.pct || 0, amount: +x.amount || 0, until: x.until || '', active: x.active !== false }; }),
       bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
       paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
       appBestLabel: A.bestLabel ? A.bestLabel() : '',
@@ -97,7 +97,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       consult: A.CONSULT ? { on: A.CONSULT.on !== false, title: A.CONSULT.title || '', sub: A.CONSULT.sub || '', intro: A.CONSULT.intro || '', notePh: A.CONSULT.notePh || '', ok: A.CONSULT.ok || '', doneTitle: A.CONSULT.doneTitle || '', doneText: A.CONSULT.doneText || '' } : null,
       /* Mentor mua thêm (admin › Gói & giá): theo buổi và không giới hạn theo tháng. Gói chấm bài 1-1 (id combo) không đưa lên web */
       /* Giờ trực Mentor qua Zoom trong app (admin app › Mentor trực Zoom) */
-      mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], turnMins: A.MENTOR_ROOM.turnMins || 0 } : null,
+      mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], turnMins: A.MENTOR_ROOM.turnMins || 0, freeAsks: A.MENTOR_ROOM.freeAsks == null ? 1 : +A.MENTOR_ROOM.freeAsks || 0 } : null,
       mentor: { price: A.MENTOR_PRICE || 0, session: (A.MENTOR || []).filter((m) => m.id !== 'combo').map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price || A.MENTOR_PRICE || 0, unit: m.qty ? 'buổi' : '' })), monthly: (A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price })) },
       contact: A.CONTACT, buddies,
       /* Module mua thêm (admin › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin › Danh hiệu) */

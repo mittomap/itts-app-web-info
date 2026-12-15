@@ -25,12 +25,14 @@
   "chiTiet": {
    "on": true,
    "ask": "Thấy hợp với cách học này?",
-   "btn": "Đăng ký học"
+   "btn": "Đăng ký học",
+   "pop": "full"
   },
   "quyDoi": {
    "on": true,
    "ask": "Biết bậc mình cần rồi?",
-   "btn": "Chọn khóa vừa sức"
+   "btn": "Chọn khóa vừa sức",
+   "pop": "le"
   }
  },
  "counts": {
@@ -659,7 +661,7 @@
     "Không cần cài đặt, mở link là học",
     "Do đội ngũ chuyên gia IELTS The Tutors biên soạn"
    ],
-   "note": "Đã có khóa lẻ cùng kỳ thi? Lên Trọn bộ chỉ trả phần chênh lệch.",
+   "note": "Đã có khóa lẻ còn hạn cùng kỳ thi? Lên Trọn bộ chỉ trả phần chênh lệch.",
    "fine": "Học phí không hoàn lại.",
    "leItems": [
     "1 khóa bạn chọn, hạn riêng tính từ ngày mua",
@@ -951,7 +953,7 @@
   },
   {
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Nghe, Đọc, Core chấm ngay và có giải thích. Viết và Nói trong app là tự đánh giá: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài: gửi câu hỏi bằng chữ, hoặc xếp hàng gặp Mentor qua Zoom trong giờ trực ({mentorHours}). Chưa có gói Mentor vẫn được gửi thử 1 câu hỏi bằng chữ."
+   "a": "Nghe, Đọc, Core chấm ngay và có giải thích. Viết và Nói trong app là tự đánh giá: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài: gửi câu hỏi bằng chữ, hoặc xếp hàng gặp Mentor qua Zoom trong giờ trực ({mentorHours}). Chưa có gói Mentor vẫn được gửi thử miễn phí {freeAsks} câu hỏi. Muốn chấm và chữa cả đề Viết, Nói cùng giáo viên thì mua thêm gói Chấm Mock test ngay trong app."
   },
   {
    "q": "Tôi nên chọn VSTEP hay APTIS?",
@@ -968,7 +970,7 @@
   },
   {
    "q": "Nên mua Khóa lẻ hay Trọn bộ?",
-   "a": "Chỉ cần một khóa (ví dụ đã có A2, cần lên B1) thì Khóa lẻ là đủ. Cần đi từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: mở cả lộ trình của kỳ thi, một hạn chung 12 tháng, tặng 1 buổi Mentor định hướng và 1 module tự chọn. Đã mua Khóa lẻ rồi muốn nâng lên Trọn bộ thì chỉ trả phần chênh lệch."
+   "a": "Chỉ cần một khóa (ví dụ đã có A2, cần lên B1) thì Khóa lẻ là đủ. Cần đi từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: mở cả lộ trình của kỳ thi, một hạn chung 12 tháng, tặng 1 buổi Mentor định hướng và 1 module tự chọn. Khóa lẻ còn hạn muốn nâng lên Trọn bộ thì chỉ trả phần chênh lệch."
   },
   {
    "q": "Tổng chi phí học là bao nhiêu, có phát sinh thêm không?",
@@ -1226,7 +1228,7 @@
   "mNo": "Không cần",
   "mYes": "Thêm Mentor {m} tháng",
   "fullGift": "Tặng 1 buổi Mentor định hướng và 1 module tự chọn.",
-  "fullNote": "Đã có khóa lẻ cùng kỳ thi? Chỉ trả phần chênh lệch.",
+  "fullNote": "Đã có khóa lẻ còn hạn cùng kỳ thi? Chỉ trả phần chênh lệch.",
   "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
   "cartFull": "{goi} · {n} khóa, {thang} tháng",
   "tvNotePh": "Ví dụ: thi tháng 3, cần B1, chưa biết trình độ",
@@ -1266,7 +1268,8 @@
    "Gặp Mentor qua Zoom ngay trong app, mỗi lượt tối đa {mentorTurn} phút",
    "Chữa bài ngắn: câu viết, đoạn văn, câu trả lời Nói",
    "Ngoài giờ trực: gửi câu hỏi, Mentor trả lời trong ca trực kế tiếp",
-   "Tháng Mentor chỉ bắt đầu khi bạn bấm Bắt đầu Mentor"
+   "Tháng Mentor chỉ bắt đầu khi bạn bấm Bắt đầu Mentor",
+   "Chưa có gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu"
   ],
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
