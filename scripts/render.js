@@ -238,7 +238,7 @@
       return `<div class="fab" data-fab><div class="fab-panel card" id="fab-panel" role="dialog" aria-label="${P(F.title)}" hidden>
   <div class="fab-head">${art(DEF, 'hi')}<div><b${K('contactFab.title')}>${T(F.title)}</b>${F.sub ? `<small${K('contactFab.sub')}>${T(F.sub)}</small>` : ''}</div></div>
   <div class="fab-list">${L.map(([x, i]) => { const k = KIND[x.t]; const attr = k[2] || `href="${esc(x.href || '#')}" target="_blank" rel="noopener" data-track="${x.t === 'messenger' ? 'messenger' : 'link'}"`; return `<a class="fab-it" ${attr}><span class="ico ${k[1]}">${ic(k[0], 22)}</span><span class="sh-tx"><b${K(`contactFab.items.${i}.h`)}>${T(x.h)}</b>${x.s ? `<small${K(`contactFab.items.${i}.s`)}>${T(x.s)}</small>` : ''}</span>${ic('next', 18)}</a>`; }).join('')}</div>
-</div><button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-panel"><span class="fab-ic">${ic('chat', 24)}</span><span class="fab-x">${ic('x', 24)}</span><span class="fab-l"${K('contactFab.label')}>${T(F.label)}</span><i class="fab-dot" aria-hidden="true"></i></button></div>`; };
+</div><button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-panel"><span class="fab-ic">${art(DEF, 'hi')}</span><span class="fab-x">${ic('x', 24)}</span><span class="fab-l"${K('contactFab.label')}>${T(F.label)}</span><i class="fab-dot" aria-hidden="true"></i></button></div>`; };
 
     /* Popup đăng ký: mở tại chỗ từ nút ở đầu trang, thẻ học phí, chơi thử, lập lộ trình (không trượt xuống cuối trang). Dùng lại kiểu hộp thoại mua gói của app. */
     const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, best = +S.bestPlanMonths;
