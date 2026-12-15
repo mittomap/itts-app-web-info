@@ -531,6 +531,10 @@
    "a": "Không. App chạy ngay trên trình duyệt của máy tính hoặc điện thoại, mở link là học. Giao diện tự co giãn theo màn hình."
   },
   {
+   "q": "Có được học thử trước khi đóng phí không?",
+   "a": "Bạn chơi thử một phần học ngay trên trang này để xem cách app dạy. Trong app, các module học thêm cho dùng thử miễn phí vài bài đầu; khóa học chính mở sau khi đăng ký. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn qua app."
+  },
+  {
    "q": "Đề trong app có phải đề thi chính thức không?",
    "a": "Không. Bài học và đề do trung tâm soạn theo đúng cấu trúc và dạng câu của kỳ thi để bạn quen tay. Đề chính thức chỉ có ở kỳ thi thật."
   },
@@ -564,7 +568,15 @@
   "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
   "btn": "Gửi đăng ký",
   "thanks": "Trung tâm đã nhận thông tin. Tư vấn viên sẽ gọi hoặc nhắn Zalo cho bạn trong giờ làm việc.",
-  "zaloDone": "Zalo của trung tâm vừa mở. Bạn dán (giữ ngón tay hoặc Ctrl+V) vào khung chat rồi gửi là xong."
+  "zaloDone": "Zalo của trung tâm vừa mở. Bạn dán (giữ ngón tay hoặc Ctrl+V) vào khung chat rồi gửi là xong.",
+  "whenLabel": "Dự kiến thi khi nào",
+  "whenOptions": [
+   "Trong 1 tháng tới",
+   "1 đến 3 tháng nữa",
+   "3 đến 6 tháng nữa",
+   "Hơn 6 tháng nữa",
+   "Chưa có ngày thi"
+  ]
  },
  "skillIcons": {
   "listening": "ear",

@@ -221,6 +221,7 @@
     <div class="field"><label for="ld-exam">Kỳ thi</label><select id="ld-exam" name="exam"><option${ex === 'VSTEP' ? ' selected' : ''}>VSTEP</option><option${ex === 'APTIS' ? ' selected' : ''}>APTIS</option><option${ex ? '' : ' selected'}>Chưa biết, cần tư vấn</option></select></div>
     <div class="field"><label for="ld-goal">Bậc cần đạt</label><select id="ld-goal" name="goal"><option>B1</option><option>B2</option><option>A2</option><option selected>Chưa rõ</option></select></div>
   </div>
+  ${(L.whenOptions || []).length ? `<div class="field"><label for="ld-when"${K('leadForm.whenLabel')}>${T(L.whenLabel || 'Dự kiến thi khi nào')}</label><select id="ld-when" name="when"><option value="" selected>Chọn thời gian</option>${L.whenOptions.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>` : ''}
   <div class="field"><label for="ld-note">Ghi chú <small class="muted">(không bắt buộc)</small></label><textarea id="ld-note" name="note" rows="3" maxlength="600" placeholder="${P(L.notePlaceholder)}"></textarea></div>
   <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>

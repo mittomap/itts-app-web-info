@@ -63,6 +63,8 @@ Website vẫn là web tĩnh (không có máy chủ), mọi tính năng dưới �
 
 ## Form đăng ký tư vấn
 
+Form cuối trang có ô **Dự kiến thi khi nào** (nhãn và các lựa chọn sửa ở Quản trị web › Đăng ký tư vấn; để trống danh sách là ẩn ô). Bấm "Gửi lộ trình này" ở Lập lộ trình thì ô này tự chọn theo ngày thi đã nhập. Google Sheet nhận thêm các cột Loại, Gói chọn, Khóa, Dự kiến thi, Nút bấm và nguồn quảng cáo (utm, gclid, fbclid): nếu đã triển khai Apps Script bản cũ thì dán lại `scripts/google-apps-script.gs` và xóa dòng tiêu đề cũ trong Sheet.
+
 Chưa cấu hình gì thì form vẫn dùng được: bấm Gửi là trang chép sẵn nội dung đăng ký và mở Zalo của trung tâm để người học dán và gửi.
 
 Muốn nhận thẳng vào **Google Sheet** (miễn phí):
