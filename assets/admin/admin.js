@@ -271,7 +271,7 @@
   /* Lời giới thiệu trang (cùng kiểu admin app): chỉ hiện câu đầu, phần dài gập vào “Xem cách dùng”. */
   const descHtml = (t) => {
     t = String(t || ''); if (!t) return '';
-    const m = t.length > 170 && t.slice(40).match(/[.:]\s/), cut = m ? 40 + m.index + 1 : 0;
+    const m = t.length > 170 && t.slice(20).match(/\.\s/), cut = m ? 20 + m.index + 1 : 0;
     if (!cut || t.length - cut < 40) return `<p class="ad-mute">${esc(t)}</p>`;
     return `<p class="ad-mute">${esc(t.slice(0, cut))}</p><details class="ad-desc"><summary>Xem cách dùng ${ic('next', 15)}</summary><p class="ad-mute">${esc(t.slice(cut).trim())}</p></details>`;
   };
