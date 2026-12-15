@@ -604,7 +604,7 @@
       if (lp0 && lp0.leadNeedEx && lp0.leadNeedEx()) return fail(lp0.leadTx.pickEx);
       var lp = lp0, lc = lp && lp.leadCart ? lp.leadCart() : null, plan = lc ? lc.name + ' (' + (lc.own && !lc.eb ? 'trả phần chênh lệch' : String(Math.round(lc.price)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ') + (lc.eb && EB ? ', ' + EB.label : '') + (lc.code ? ', mã ' + lc.code : '') + ')' : '';
       var lpTv = lp && lp.leadTv ? lp.leadTv() : false, trig = (lp && lp.lastBtn) || '';
-      var held = lc && lc.eb && EB ? ' Gửi lúc ' + new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + ', trong giờ ' + EB.label + ', giữ giá.' : '';
+      var held = lc && lc.eb && EB ? ' ' + EB.label + ' giữ giá (gửi lúc ' + new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + ').' : '';
       var owned = lp && lp.leadOwn && lp.leadOwn() ? ' Đã có khóa lẻ, muốn nâng lên Trọn bộ.' : '';
       var sig = [phone, plan, lpTv ? 'tv' : '', g('note'), g('student') ? 'hv' : ''].join('|');
       try { if (sessionStorage.getItem('itts-sent') === sig) return fail(lp ? lp.leadTx.sent : 'Bạn đã gửi đúng nội dung này rồi, trung tâm sẽ gọi lại sớm.'); } catch (x) {}
@@ -651,7 +651,7 @@
     var pf = E.priceFull === '' || E.priceFull == null || isNaN(+E.priceFull) ? null : Math.max(0, Math.round(+E.priceFull)), giatb = pf != null ? vnd(pf) : ebRaw.full ? vnd(ebRaw.full) : '';
     var ed = new Date(end + 7 * 36e5), p2 = function (n) { return ('0' + n).slice(-2); }, until = p2(ed.getUTCHours()) + ':' + p2(ed.getUTCMinutes()) + ' ngày ' + p2(ed.getUTCDate()) + '/' + p2(ed.getUTCMonth() + 1); /* giờ Việt Nam */
     var fill = function (x) { return String(x || '').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h); };
-    return { end: end, price: price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa', short: fill(E.short), barBtn: fill(E.barBtn) || 'Nhận ưu đãi', hold: fill(E.hold), upNote: fill(E.upNote), start: t0, until: until, who: fill(E.who), whoLine: [fill(E.who), 'đến ' + until].filter(Boolean).join(' · ') };
+    return { end: end, price: price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa', short: fill(E.short), barBtn: fill(E.barBtn) || 'Nhận ưu đãi', hold: fill(E.hold), upNote: fill(E.upNote), start: t0, until: until, who: fill(E.who), whoLine: [fill(E.who), 'đến ' + until, ebRaw.txt && ebRaw.txt.launch].filter(Boolean).join(' · ') };
   };
   var ebFull0 = function () { return ebRaw.full || 0; };
   var ebFullm = function (base) { if (!EB || EB.priceFull == null || !ebFull0()) return null; return Math.max(0, base - (ebFull0() - EB.priceFull)); };

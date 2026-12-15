@@ -14,6 +14,13 @@
   "rememberBuddy": true,
   "adminLink": true
  },
+ "launch": {
+  "on": true,
+  "note": "Đăng ký hôm nay là giữ chỗ và giữ giá Early bird. App ra mắt tháng 1/2027, trung tâm kích hoạt tài khoản và hạn gói (6 hoặc 12 tháng) tính từ ngày kích hoạt.",
+  "doneNote": "Bạn đã giữ chỗ và giữ giá. Khi app ra mắt tháng 1/2027, trung tâm gọi kích hoạt tài khoản; hạn gói tính từ ngày kích hoạt.",
+  "barNote": "App ra mắt 1/2027, hạn gói tính từ ngày kích hoạt",
+  "gameBtn": "Đăng ký giữ giá"
+ },
  "counts": {
   "practice": "100+",
   "mocks": "20+",
@@ -51,7 +58,7 @@
   "seoDesc": "App tự học tiếng Anh của The Tutors: {courses} khóa VSTEP, APTIS từ A2 đến B2, {sessions} buổi học ngắn, {practice} đề luyện kỹ năng, thi thử, sổ câu sai và lộ trình đến ngày thi.",
   "eyebrow": "App tự học tiếng Anh của {brand}",
   "h1": "Luyện thi *VSTEP* và *APTIS* mỗi ngày một buổi ngắn",
-  "lead": "Bài học chia nhỏ như chơi game, đề luyện đúng dạng đề thi, sổ câu sai tự gom và lộ trình đếm ngược đến ngày thi. Học ngay trên điện thoại hoặc máy tính, không cần cài đặt.",
+  "lead": "Bài học chia nhỏ như chơi game, đề luyện đúng dạng đề thi, sổ câu sai tự gom và lộ trình đếm ngược đến ngày thi. Học trên điện thoại hoặc máy tính, không cần cài đặt.",
   "btnZalo": "Đăng ký tư vấn",
   "btnTry": "Chơi thử 30 giây",
   "checks": [
@@ -619,12 +626,12 @@
    "trust": [
     "Tư vấn viên gọi xác nhận gói rồi mới thanh toán",
     "Chọn nhầm bậc được đổi khóa trong 7 ngày",
-    "Không cần cài đặt, mở link là học",
+    "Không cần cài đặt, học trên trình duyệt",
     "Do đội ngũ IELTS The Tutors soạn"
    ],
    "note": "Đã có khóa lẻ cùng kỳ thi thì nâng lên Trọn bộ chỉ trả phần chênh lệch. Học phí không hoàn lại.",
    "leItems": [
-    "1 khóa bạn chọn, hạn riêng tính từ ngày mua",
+    "1 khóa bạn chọn, hạn riêng tính từ ngày kích hoạt",
     "Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi",
     "Gia hạn theo giá thường khi hết hạn"
    ],
@@ -900,12 +907,16 @@
  ],
  "faq": [
   {
+   "q": "Khi nào tôi được học?",
+   "a": "App ra mắt tháng 1/2027. Đăng ký bây giờ là giữ chỗ và giữ giá Early bird; khi app ra mắt, trung tâm gọi kích hoạt tài khoản cho bạn. Hạn gói (6 hoặc 12 tháng) tính từ ngày kích hoạt, không tính từ ngày đăng ký, nên bạn không mất ngày học nào."
+  },
+  {
    "q": "Học trên app có cần cài đặt gì không?",
    "a": "Không. App chạy ngay trên trình duyệt của máy tính hoặc điện thoại, mở link là học. Giao diện tự co giãn theo màn hình."
   },
   {
    "q": "Có được học thử trước khi đóng phí không?",
-   "a": "Bạn chơi thử một phần học ngay trên trang này để xem cách app dạy. Trong app, các module học thêm cho dùng thử miễn phí vài bài đầu; khóa học chính mở sau khi đăng ký. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn qua app."
+   "a": "Bạn chơi thử một phần bài học ở trang này để xem cách app dạy. Trong app, các module học thêm cho dùng thử miễn phí vài bài đầu; khóa học chính mở sau khi đăng ký. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn qua app."
   },
   {
    "q": "Đề trong app có phải đề thi chính thức không?",

@@ -207,3 +207,4 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - Lập lộ trình: trong giờ Early bird, nếu Trọn bộ không đắt hơn Khóa lẻ thì gợi ý Trọn bộ.
 - Chân trang liệt kê khóa theo dữ liệu app. Schema hỏi đáp bỏ ký hiệu liên kết. Messenger dẫn về m.me/thetutorseducation.
 - Popup trên điện thoại: khung chi tiết cao theo lựa chọn đang mở (không xếp chồng), dòng mã giới thiệu ẩn ở Chưa chắc, để ô Họ tên, SĐT hiện ngay. Đã có khóa ngoài Early bird: nút Gửi không kèm số.
+- Trước ngày ra mắt (`launch`, admin › Cài đặt › Ra mắt app): khi bật, đăng ký là giữ chỗ, giữ giá. Web ẩn "Mở app học" (chân trang, khối Đăng ký) và nút cuối phần chơi thử đổi thành "Đăng ký giữ giá". Câu ra mắt hiện ở popup, dưới bảng giá, trên dải Early bird, thẻ giá và màn hình sau khi gửi. Hỏi đáp có câu "Khi nào tôi được học?", hạn gói tính từ ngày kích hoạt. Tin gửi về Sheet ghi "Early bird giữ giá (gửi lúc …)". Ra mắt rồi thì tắt và sửa câu hỏi đáp đó.

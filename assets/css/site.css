@@ -906,3 +906,8 @@ html,body{overflow-x:clip}
 .lp-or a{white-space:nowrap}
 /* Điện thoại: khung chi tiết cao theo lựa chọn đang mở (thanh tổng và nút đã ghim nên không giật), ô Họ tên, SĐT lên gần hơn */
 @media (max-width:520px){.lp-slot{display:block}.lp-slot>.lp-pane:not(.on){display:none}.lp2 .lp-code.off{display:none}}
+/* Trước ngày ra mắt: câu giữ chỗ, giữ giá */
+.lp-launch{color:var(--ink2)}
+.ld-launch{margin:8px auto 0;max-width:380px;font-size:14px;color:var(--ink2);padding:10px 12px;border-radius:10px;background:var(--acT)}
+@media (min-width:761px){.eb-bar{width:min(1060px,calc(100% - 200px))}}
+.lp-hold[data-lp-hold]:has(~ .lp-launch){display:none!important}
