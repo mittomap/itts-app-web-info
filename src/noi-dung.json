@@ -857,5 +857,15 @@
     "href": ""
    }
   ]
+ },
+ "earlyWeb": {
+  "mode": "app",
+  "start": "",
+  "hours": 48,
+  "price": 0,
+  "label": "",
+  "title": "",
+  "text": "",
+  "btn": ""
  }
 }

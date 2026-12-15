@@ -368,9 +368,17 @@
   <p class="muted sc-foot"${K('sections.quy-doi.foot')}>${T((SEC['quy-doi'] || {}).foot)}</p>
 </div>`;
 
+    /* Early bird trên web (Quản trị web › Early bird): mode 'app' = theo app (mặc định, đọc cả bản app đang chạy),
+       'web' = web tự đặt giờ, giá (không đọc app), 'off' = tắt trên web. Chữ điền ở web (label, title, text, btn) thay chữ của app ở cả hai chế độ. */
+    const ebData = () => {
+      const EW = C.earlyWeb || {}, mode = EW.mode || 'app', txt = {};
+      ['label', 'title', 'text', 'btn'].forEach((k) => { if (String(EW[k] || '').trim()) txt[k] = EW[k]; });
+      const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: +EW.price || 0 }) : (env.earlyOverride || D.early || null);
+      return { cfg, txt, app: mode === 'app' ? S.appUrl : '' };
+    };
     /* Early bird: cấu hình lấy từ app (admin app › Gói & giá › Early bird); site.js đọc thêm content-data.js đang chạy của app */
     const ebStrip = () => `<div class="eb" data-eb hidden><div class="wrap"><div class="exp-note bad eb-note"><span class="exp-ic" aria-hidden="true">${ic('sparkle', 20)}</span><p><b class="eb-l" data-eb-f="label"></b> <b data-eb-f="title"></b><br><span class="muted" data-eb-f="text"></span></p><span class="up-cd" role="timer">${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span><a class="btn btn-sm b-r" href="${appLink('#/khoa-hoc')}" data-track="app" rel="noopener" data-eb-f="btn"></a></div></div></div>
-<script type="application/json" id="eb-data">${JSON.stringify({ cfg: env.earlyOverride || D.early || null, app: S.appUrl }).replace(/</g, '\\u003c')}</script>`;
+<script type="application/json" id="eb-data">${JSON.stringify(ebData()).replace(/</g, '\\u003c')}</script>`;
 
     /* ---------- Khung trang ---------- */
     const NV = C.nav || {};

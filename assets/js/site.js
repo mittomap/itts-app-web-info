@@ -533,6 +533,7 @@
   var ebStart = function (x) { var m = String(x || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/); return m ? Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + ('0' + (m[4] || 0)).slice(-2) + ':' + (m[5] || '00') + ':00+07:00') : NaN; };
   var ebCalc = function (E) {
     if (!E || E.on === false) return null;
+    var T = ebRaw.txt || {}, M = {}, k; for (k in E) M[k] = E[k]; for (k in T) M[k] = T[k]; E = M; /* chữ web thay chữ app */
     var t0 = ebStart(E.start), h = +E.hours, now = Date.now(); if (isNaN(t0) || !(h > 0)) return null;
     var end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
     var price = Math.max(0, Math.round(+E.price || 0)), gia = vnd(price);
