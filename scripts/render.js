@@ -46,14 +46,14 @@
     const ST = { VSTEP: stat('VSTEP'), APTIS: stat('APTIS') };
     const ALL = { courses: D.courses.length, sessions: ST.VSTEP.sessions + ST.APTIS.sessions, practice: cnt(CN.practice, ((D.practice || {}).VSTEP || 0) + ((D.practice || {}).APTIS || 0)), mocks: cnt(CN.mocks, ((D.mocks || {}).VSTEP || 0) + ((D.mocks || {}).APTIS || 0)) };
     const numB = (v) => { const m = String(v).match(/^(\d+)(\D*)$/); return m ? `<b data-count="${m[1]}"${m[2] ? ` data-suffix="${esc(m[2])}"` : ''}>${esc(v)}</b>` : `<b>${esc(v)}</b>`; };
-    const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.courses.length / 5) * 5; const minsTx = D.minsText || mins;
+    const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.courses.length / 5) * 5; const mR = (L) => { const a = L.map((c) => c.mins || 45), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(lo) : lo + '–' + hi; }; const minsTx = D.minsText || mR(D.courses);
     const perMonth = vnd(Math.min.apply(null, D.plans.map((p) => Math.round(p.price / p.months / 100) * 100)));
 
     /* ---------- Chữ: điền số liệu + định dạng nhẹ ---------- */
     let VARS = {};
     const setVars = (ex) => {
       const s = ex ? ST[ex] : ALL;
-      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
+      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
       /* Giá tự động cho chữ (hỏi đáp, lời dẫn): luôn theo giá đang đặt trong app */
       { const P = (D.plans || []).slice().sort((a, b) => a.months - b.months), Bd = D.bundles || [], M = D.mentor || {}, md = (D.modules || []).map((m) => +m.price).filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
         Object.assign(VARS, { le6: pr(P[0]), le12: pr(P[P.length - 1]), full: pr(Bd.find((b) => !b.mentorMonths) || Bd[0]), fullm: pr(Bd.find((b) => b.mentorMonths)), mentorSession: M.price ? vnd(M.price) : '', mentorMonth: pr((M.monthly || [])[0]), module: md.length ? vnd(Math.min.apply(null, md)) : '' }); }
@@ -107,7 +107,7 @@
 
     const statsBar = (s, ex) => `<div class="stats card rv" role="list">
   <div class="stat" role="listitem">${numB(s.courses)}<span>khóa ${ex || 'VSTEP và APTIS'}</span></div>
-  <div class="stat" role="listitem">${numB(s.sessions)}<span>buổi học, mỗi buổi khoảng ${minsTx} phút</span></div>
+  <div class="stat" role="listitem">${numB(s.sessions)}<span>buổi học, mỗi buổi khoảng ${ex ? mR(byExam(ex)) : minsTx} phút</span></div>
   <div class="stat" role="listitem">${numB(s.practice)}<span>đề luyện theo kỹ năng</span></div>
   <div class="stat" role="listitem">${numB(s.mocks)}<span>đề thi thử đủ kỹ năng</span></div>
 </div>`;

@@ -200,9 +200,10 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 
 **Audit vòng 3 (15/12/2026):**
 - Số đề hiển thị: `counts` (admin › Cài đặt › Số liệu hiển thị), mặc định 100+ / 20+ ở trang chủ, mỗi kỳ thi 50+ / 10+. Ô trống thì đếm đề trong app. Số dạng "100+" vẫn chạy hiệu ứng đếm (`data-suffix`).
-- Thời lượng buổi: web đọc `minsText` của từng khóa hoặc `D.minsText` (chữ, ví dụ "50–60") nếu app có, không thì dùng `mins` (số).
+- Thời lượng buổi: lấy `mins` thật của từng khóa từ app (app 04aee8b). Dải số liệu ghi khoảng min–max theo trang (trang chủ 50–60, APTIS 50–55). `D.minsText` nếu có sẽ thay cho khoảng này.
 - Early bird: `earlyWeb.who` (áp cho ai). Web tự thêm giờ kết thúc theo giờ Việt Nam, hiện trên dải (máy tính) và dưới đồng hồ ở thẻ Học phí. Dải máy tính dùng câu ngắn, không cắt chữ.
 - Popup: đã có Khóa lẻ mà ngoài giờ Early bird thì dòng tổng ghi "Trả phần chênh lệch" (`leadPop.ownPrice`), không hiện số. Báo lỗi nằm trong thanh ghim. Ô có lỗi tự cuộn ra giữa.
 - Ô "Tôi đang là học viên The Tutors" (`leadForm.studentLabel`, để trống để ẩn) có ở cả form và popup. Người tích được ghi vào cột Ghi chú trong Sheet, không cần thêm cột.
 - Lập lộ trình: trong giờ Early bird, nếu Trọn bộ không đắt hơn Khóa lẻ thì gợi ý Trọn bộ.
 - Chân trang liệt kê khóa theo dữ liệu app. Schema hỏi đáp bỏ ký hiệu liên kết. Messenger dẫn về m.me/thetutorseducation.
+- Popup trên điện thoại: khung chi tiết cao theo lựa chọn đang mở (không xếp chồng), dòng mã giới thiệu ẩn ở Chưa chắc, để ô Họ tên, SĐT hiện ngay. Đã có khóa ngoài Early bird: nút Gửi không kèm số.

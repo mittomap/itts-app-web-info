@@ -904,3 +904,5 @@ html,body{overflow-x:clip}
 .pl-pick small.eb-tag,.eb-tag{color:#fff}
 .eb-long .eb-who{font-size:13px}.eb-long .eb-who::before{content:' · '}
 .lp-or a{white-space:nowrap}
+/* Điện thoại: khung chi tiết cao theo lựa chọn đang mở (thanh tổng và nút đã ghim nên không giật), ô Họ tên, SĐT lên gần hơn */
+@media (max-width:520px){.lp-slot{display:block}.lp-slot>.lp-pane:not(.on){display:none}.lp2 .lp-code.off{display:none}}

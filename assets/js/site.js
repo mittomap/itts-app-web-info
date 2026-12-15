@@ -477,7 +477,7 @@
       var cr = $('[data-lp-code]', popEl); if (cr) { cr.classList.toggle('off', isTv()); $$('button,input', cr).forEach(function (x) { if (isTv()) x.tabIndex = -1; else x.removeAttribute('tabindex'); });
         $('.lp-code-ok', cr).hidden = !lpPromo; $('[data-lp-code-name]', cr).textContent = lpPromo ? lpPromo.code + (lpPromo.name ? ' · ' + lpPromo.name : '') : '';
         if (lpPromo) { $('.lp-code-in', cr).hidden = true; $('[data-lp-code-ask]', cr).hidden = true; } }
-      var bt = $('[data-lp-btn]', popEl); if (bt) bt.textContent = isTv() ? (TX.btnTv || 'Gửi yêu cầu tư vấn') : (TX.btnBuy || 'Gửi đăng ký') + (c ? ' · ' + vndJ(c.price) : '');
+      var bt = $('[data-lp-btn]', popEl); if (bt) bt.textContent = isTv() ? (TX.btnTv || 'Gửi yêu cầu tư vấn') : (TX.btnBuy || 'Gửi đăng ký') + (c && !(c.own && !c.eb) ? ' · ' + vndJ(c.price) : '');
       setTimeout(popMore, 0);
     };
     var setEx = function (e, cid) {
