@@ -57,6 +57,7 @@
     const setVars = (ex) => {
       const s = ex ? ST[ex] : ALL;
       VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
+      { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
       /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00", {mentorTurn} = số phút mỗi lượt */
       { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || ''; VARS.mentorTurn = MR.turnMins || 15; }
       /* Giá tự động cho chữ (hỏi đáp, lời dẫn): luôn theo giá đang đặt trong app */
@@ -211,7 +212,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
       return `<div class="buddy card rv" data-buddy>
   <div class="big">${art(DEF, 'hi')}</div>
   <div>
-    <div class="sh-seg" role="radiogroup" aria-label="Chọn bé đồng hành">${D.buddies.map((x) => `<button type="button" role="radio" aria-checked="${x.id === DEF}" data-bd="${x.id}">${art(x.id, 'hi')}<span>${esc(x.name)}<small>${esc(x.style)}</small></span></button>`).join('')}</div>
+    <div class="sh-seg" role="radiogroup" aria-label="Chọn bạn đồng hành">${D.buddies.map((x) => `<button type="button" role="radio" aria-checked="${x.id === DEF}" data-bd="${x.id}">${art(x.id, 'hi')}<span>${esc(x.name)}<small>${esc(x.style)}</small></span></button>`).join('')}</div>
     <h3 data-f="name">${esc(b.name)} <span class="tag ac" data-f="style">${esc(b.style)}</span></h3>
     <p class="muted" data-f="desc">${esc(b.desc)}</p>
     <div class="lines">
@@ -610,7 +611,7 @@ ${fabBlock()}
     <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T(H.btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T(H.btnTry)}</span></a>` : ''}</div>
     <ul class="chk">${(H.checks || []).map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
   </div>
-  <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bé đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
+  <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bạn đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}</div>
 ${gameSec()}
@@ -678,7 +679,7 @@ ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
 <ul>
 <li>Form Đăng ký tư vấn gồm họ tên, số điện thoại, kỳ thi, bậc cần đạt, thời gian dự kiến thi và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang bạn đang xem, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
 <li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
-${S.rememberBuddy === false ? '' : '<li>Lựa chọn bé đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bé. Thông tin này không gửi đi đâu.</li>'}
+${S.rememberBuddy === false ? '' : '<li>Lựa chọn bạn đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bạn đồng hành đó. Thông tin này không gửi đi đâu.</li>'}
 ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}
 <li>Phông chữ Lexend được tải từ Google Fonts; như mọi trang web, máy chủ lưu trữ và Google có thể ghi nhận địa chỉ IP kỹ thuật khi trình duyệt tải trang.</li>
 </ul>

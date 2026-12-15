@@ -929,3 +929,6 @@ html,body{overflow-x:clip}
 .dlg::-webkit-scrollbar-track{margin:22px 0}
 .lp2 .lp-foot .lp-or{font-size:13px;line-height:1.5}
 .cta-mid{margin:28px auto 0}
+/* Thanh chạy dưới thẻ đang phát clip: có rãnh nhạt để đọc ra là tiến độ clip, không giống vệt lỗi */
+.demo-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.demo-tabs .bar{z-index:1}

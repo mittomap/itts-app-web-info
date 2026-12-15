@@ -588,7 +588,7 @@
    "on": true,
    "eyebrow": "Chơi thử",
    "h2": "Học thử 1 phần, chỉ cần 30 giây",
-   "p": "Nối cặp, ghép câu, chọn đáp án, nhận XP và combo y như trong app. Sai cũng không sao, bé giải thích ngay."
+   "p": "Nối cặp, ghép câu, chọn đáp án, nhận XP và combo y như trong app. Sai cũng không sao, bạn đồng hành giải thích ngay."
   },
   "tinh-nang": {
    "on": true,
@@ -614,8 +614,8 @@
    "on": true,
    "eyebrow": "Bạn đồng hành",
    "h2": "Luôn có bạn đồng hành nhắc nhở và động viên bạn",
-   "p": "Trong suốt quá trình học, bé đi cùng bạn: khen khi bạn làm đúng, an ủi khi sai, nhắc khi bạn lỡ bỏ học. Bấm chọn thử từng bé bên dưới.",
-   "note": "Chọn bé nào thì màu của app đổi theo bé đó, như trang này vừa đổi. Đổi bé, đổi tên bé lúc nào cũng được."
+   "p": "App có {buddyCount} bạn đồng hành là {buddyNames}, đi cùng bạn suốt quá trình học: khen khi bạn làm đúng, an ủi khi sai, nhắc khi bạn lỡ bỏ học. Bấm chọn thử từng bạn bên dưới.",
+   "note": "Chọn bạn đồng hành nào thì màu của app đổi theo bạn đó, như trang này vừa đổi. Đổi bạn khác hay đặt tên riêng lúc nào cũng được."
   },
   "lap-lo-trinh": {
    "on": true,
@@ -732,7 +732,7 @@
    "icon": "flameO",
    "tone": "a",
    "h": "Tự học một mình dễ bỏ dở",
-   "p": "Bé đồng hành nhắc học, chuỗi ngày học, điểm XP, danh hiệu. Mỗi buổi chia nhỏ, học như chơi game.",
+   "p": "Bạn đồng hành nhắc học, chuỗi ngày học, điểm XP, danh hiệu. Mỗi buổi chia nhỏ, học như chơi game.",
    "link": "#be-dong-hanh"
   },
   {
@@ -746,11 +746,11 @@
  "demos": [
   {
    "t": "Học một buổi",
-   "d": "Lật thẻ từ, đoán nghĩa, xong là có điểm XP và bé khen."
+   "d": "Lật thẻ từ, đoán nghĩa, xong là có điểm XP và bạn đồng hành khen."
   },
   {
    "t": "Đọc hiểu có gợi ý",
-   "d": "Chọn đáp án, đoạn chứa đáp án sáng lên, bé giải thích vì sao."
+   "d": "Chọn đáp án, đoạn chứa đáp án sáng lên, bạn đồng hành giải thích vì sao."
   },
   {
    "t": "Xem lại câu sai trên điện thoại",
@@ -825,12 +825,12 @@
    "items": [
     "Biết trước mình có kịp ngày thi không, thiếu bao nhiêu giờ",
     "Thời lượng buổi tự chỉnh theo nhịp học thật của bạn",
-    "Bé đồng hành ước tỷ lệ đậu bậc mục tiêu từ điểm làm đề, tiến độ và độ đều đặn (ước tính để tham khảo, không phải cam kết)"
+    "Bạn đồng hành ước tỷ lệ đậu bậc mục tiêu từ điểm làm đề, tiến độ và độ đều đặn (ước tính để tham khảo, không phải cam kết)"
    ],
    "itemsAptis": [
     "Biết trước mình có kịp ngày thi không, thiếu bao nhiêu giờ",
     "Thời lượng buổi tự chỉnh theo nhịp học thật của bạn",
-    "Bé đồng hành nhắc khi bạn làm vội hay chậm bất thường"
+    "Bạn đồng hành nhắc khi bạn làm vội hay chậm bất thường"
    ],
    "img": "may-tinh/lo-trinh",
    "alt": "Lộ trình đến ngày thi: việc hôm nay, 7 ngày tới, cảnh báo nếu chậm",
@@ -1234,7 +1234,7 @@
    "icon": "guide",
    "tone": "b",
    "h": "Có hướng dẫn ngay trong app",
-   "p": "Lần đầu vào, app dẫn đi một vòng các nút chính. Quên cách dùng thì mở Sổ tay hướng dẫn, bé đồng hành nhắc khi bạn bỏ dở."
+   "p": "Lần đầu vào, app dẫn đi một vòng các nút chính. Quên cách dùng thì mở Sổ tay hướng dẫn, bạn đồng hành nhắc khi bạn bỏ dở."
   }
  ],
  "mentorCard": {
