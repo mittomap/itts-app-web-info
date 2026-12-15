@@ -270,14 +270,26 @@
       /* Mỗi khóa là một gói riêng: chọn gói ngắn nhất đủ thời gian học khóa dài nhất trên lộ trình */
       var months = Math.max.apply(null, pk.map(function (c) { return Math.ceil(c.sessions * c.mins / perWeek / 4.3); }));
       var plans = P.plans.slice().sort(function (a, b) { return a.months - b.months; });
+      /* Có ngày thi: gói phải còn hạn tới ngày thi (mua cùng lúc các khóa trên lộ trình), nên lấy số tháng lớn hơn giữa thời gian học và thời gian tới ngày thi */
+      if (left != null && left > 0) months = Math.max(months, Math.ceil(left / 4.3));
       var plan = plans.filter(function (p) { return p.months >= months; })[0] || plans[plans.length - 1];
+      var extend = plan && months > plan.months; /* ngày thi xa hơn gói dài nhất: cần gia hạn thêm */
       var ebp = plan && EB && EB.price < plan.price ? EB.price : null; /* Early bird đang chạy thì tính theo giá ưu đãi */
       var cost = plan ? pk.length + ' khóa × ' + (ebp != null ? vnd(ebp) + ' (' + EB.label + ', giá thường ' + vnd(plan.price) + ')' : vnd(plan.price) + ' (' + plan.name.replace(/^App Tự học /, 'gói ') + ')') : '';
+      if (cost && extend) cost += ', gia hạn thêm khi gói gần hết để còn hạn tới ngày thi';
       if (left == null) { cls = 'mid'; msg = 'Với nhịp ' + min + ' phút × ' + days + ' ngày mỗi tuần, học hết khoảng ' + weeks + ' tuần. Nhập ngày thi để biết có kịp không.'; }
       else if (left <= 0) { cls = 'no'; msg = 'Ngày thi đã qua hoặc là hôm nay. Chọn lại ngày thi nhé.'; }
       else if (weeks <= left * 0.85) { cls = 'ok'; msg = 'Kịp, còn dư khoảng ' + Math.floor(left - weeks) + ' tuần để luyện đề và thi thử.'; }
       else if (weeks <= left) { cls = 'mid'; msg = 'Vừa kịp, gần như không có tuần dự phòng. Nên tăng thời gian học mỗi ngày nếu được.'; }
-      else { var need = Math.ceil(total / (left * days) / 5) * 5; cls = 'no'; msg = 'Chưa kịp với nhịp này. Cần khoảng ' + need + ' phút mỗi ngày (' + days + ' ngày/tuần), hoặc ưu tiên phần thi và đề luyện.'; }
+      else {
+        /* Chưa kịp: đưa phương án thật làm được, không chỉ báo số phút quá sức */
+        var need = Math.ceil(total / (left * days) / 5) * 5, LVN = ['0', 'A2', 'B1', 'B2'], lower = LVN[LV[st.goal] - 1];
+        var later = new Date(d0.getTime() + Math.ceil(weeks / 0.85) * 7 * 864e5), lt = ('0' + later.getDate()).slice(-2) + '/' + ('0' + (later.getMonth() + 1)).slice(-2) + '/' + later.getFullYear();
+        cls = 'no';
+        msg = need <= 180
+          ? 'Chưa kịp với nhịp này. Cần khoảng ' + need + ' phút mỗi ngày (' + days + ' ngày/tuần), hoặc lùi ngày thi tới khoảng ' + lt + '.'
+          : 'Không kịp: cần hơn 3 tiếng mỗi ngày, khó giữ được. Nên lùi ngày thi tới khoảng ' + lt + ' với nhịp hiện tại' + (lower && LV[lower] > LV[st.now] ? ', hoặc đặt mục tiêu ' + lower + ' trước' : '') + '. Tư vấn viên có thể xem cùng bạn.';
+      }
       v.className = 'pl-verdict ' + cls; v.hidden = false; v.textContent = msg + (cost ? ' Học phí tham khảo: ' + cost + '.' : '');
       var say = out('say');
       say.textContent = cls === 'ok' ? line('ok') + ' Lộ trình này ổn áp đó!' : cls === 'no' ? 'Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.' : 'Học đều mỗi ngày một buổi ngắn là về đích. Vào app nhập ngày thi để có lịch chi tiết.';

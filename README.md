@@ -72,7 +72,7 @@ Dùng Formspree hay dịch vụ nhận form khác cũng được: dán đường
 
 ## Sửa nội dung: Quản trị web (`/quan-tri/`)
 
-Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://mittomap.github.io/itts-app-web-info/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này; tắt ở Cài đặt › Liên kết và form khi chạy quảng cáo thật. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ).
+Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://mittomap.github.io/itts-app-web-info/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này; tắt ở Cài đặt › Liên kết và form khi chạy quảng cáo thật. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ). Bánh răng trên menu chỉ hiện trên máy đã từng mở trang Quản trị (đánh dấu `localStorage["itts-web-admin"]`), khách lạ không thấy.
 
 1. Chọn mục bên trái, hoặc bấm thẳng vào chữ trong khung xem trước: admin nhảy tới đúng ô sửa. Khung xem trước đổi ngay, xem được bản máy tính và điện thoại.
 2. **Lưu thay đổi** ở thanh dưới: bản nháp lưu trên máy đang dùng (localStorage `itts-web-admin-draft`).

@@ -20,6 +20,8 @@
 
   /* ---------- Bản nháp ---------- */
   let stale = false, saved;
+  /* Máy đã mở Quản trị web thì web hiện bánh răng trên menu (khách lạ không thấy) */
+  try { localStorage.setItem('itts-web-admin', '1'); } catch (e) { /* chế độ riêng tư */ }
   try { const x = JSON.parse(localStorage.getItem(DK) || 'null'); if (x && x.C) { saved = x.C; stale = x.base !== BH && !same(x.C, BASE); } } catch (e) { /* bỏ qua */ }
   if (!saved) saved = clone(BASE);
   let W = clone(saved);
@@ -96,7 +98,7 @@
       { t: 'Chân trang', f: [['footer.about', 'Giới thiệu ngắn', 'area'], ['footer.legal', 'Ghi chú pháp lý', 'area']] }
     ] },
     { g: 'Cài đặt', id: 'lien-ket', name: 'Liên kết và form', icon: 'link', cards: [
-      { t: 'Liên kết', f: [['settings.adminLink', 'Hiện bánh răng vào Quản trị web trên menu (tắt khi chạy quảng cáo để khách không thấy)', 'sw'], ['settings.appUrl', 'Đường dẫn app học', 'text', { mono: true }], ['settings.zalo', 'Link Zalo ({hotline} = số hotline trong app)', 'text', { mono: true }]] },
+      { t: 'Liên kết', f: [['settings.adminLink', 'Hiện bánh răng vào Quản trị web trên menu (chỉ hiện trên máy đã từng mở trang Quản trị; tắt hẳn khi không cần)', 'sw'], ['settings.appUrl', 'Đường dẫn app học', 'text', { mono: true }], ['settings.zalo', 'Link Zalo ({hotline} = số hotline trong app)', 'text', { mono: true }]] },
       { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Để trống: form chép sẵn nội dung rồi mở Zalo để người học dán và gửi. Có địa chỉ: mỗi lượt đăng ký thành một dòng trong Google Sheet (hướng dẫn ở README, mục Form đăng ký tư vấn). Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Địa chỉ nhận form (…/exec của Google Apps Script, hoặc Formspree)', 'text', { mono: true }]] },
       { t: 'Tên miền', d: 'Điền tên miền riêng (ví dụ thetutors.edu.vn, không có https://) khi đã trỏ tên miền về GitHub Pages; để trống là chạy trên địa chỉ GitHub. Canonical, sitemap, ảnh chia sẻ tự đổi theo.', f: [['settings.domain', 'Tên miền riêng', 'text', { mono: true }], ['settings.githubPagesUrl', 'Địa chỉ GitHub Pages', 'text', { mono: true }], ['settings.siteName', 'Tên trang (hiện khi chia sẻ link)', 'text']] }
     ] },
