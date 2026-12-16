@@ -34,7 +34,7 @@
       "destination": "/api/index?__p=__trang&s=:s&d=1"
     },
     {
-      "source": "/:s([a-z0-9][a-z0-9-]{1,62})/:f(index\\.html|du-lieu\\.js|render\\.js|admin\\.js|admin\\.css|web-admin\\.css)",
+      "source": "/:s([a-z0-9][a-z0-9-]{1,62})/:f(index\\.html|du-lieu\\.js|render\\.js|trang\\.js|trang\\.css)",
       "destination": "/api/index?__p=__trang&s=:s&f=:f&d=1"
     }
   ],

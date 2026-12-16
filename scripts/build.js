@@ -45,18 +45,24 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="admin.css?v=${V}">
-<link rel="stylesheet" href="web-admin.css?v=${V}">
+<link rel="stylesheet" href="trang.css?v=${V}">
 </head>
-<body class="ad">
+<body class="qt">
 <div id="admin"><p style="padding:24px">Đang mở trang quản trị…</p></div>
-<script>/* Mã trang quản trị không tải được (mạng, file lỗi) thì sau 25 giây nói rõ thay vì đứng ở màn chờ */setTimeout(function(){var a=document.getElementById('admin');if(a&&/^Đang mở trang quản trị/.test(a.textContent.trim()))a.innerHTML='<p style="padding:24px;font-family:sans-serif">Chưa mở được trang quản trị. <a href="'+location.pathname.replace(/[/]?$/,'/')+'">Tải lại trang</a>. Vẫn vậy thì chụp màn này gửi kỹ thuật.</p>';},25000);</script>
+<script>${fs.readFileSync(path.join(ROOT, 'assets/admin/canh-gac.js'), 'utf8').replace(/<\/script/gi, '<\\/script')}</script>
 <noscript><p style="padding:24px">Trang quản trị cần bật JavaScript.</p></noscript>
 <script src="du-lieu.js?v=${V}"></script>
 <script src="render.js?v=${V}"></script>
-<script src="admin.js?v=${V}"></script>
+<script src="trang.js?v=${V}"></script>
 </body>
 </html>
 `);
-['admin.js', 'admin.css', 'web-admin.css'].forEach((f) => out('quan-tri/' + f, fs.readFileSync(path.join(ROOT, 'assets/admin', f))));
+/* Tiện ích chặn quảng cáo (AdBlock, uBlock...) ẩn mọi phần tử có class bắt đầu bằng "ad-" (nút, khung trang quản trị bị ẩn, trang trắng).
+   Mã nguồn assets/admin/ giữ tiền tố ad- để đồng bộ với admin của app; bản đăng đổi sang qt- và gộp thành trang.css, trang.js. */
+const AD_CSS = (t) => t.replace(/([.#])ad(?=[-{\s.,:\[>)~+])/g, '$1qt');
+const AD_JS = (t) => t.replace(/\bad-(?=[a-z0-9])/g, 'qt-');
+const rd = (f) => fs.readFileSync(path.join(ROOT, 'assets/admin', f), 'utf8');
+out('quan-tri/trang.css', AD_CSS(rd('admin.css') + '\n' + rd('web-admin.css')));
+out('quan-tri/trang.js', AD_JS(rd('admin.js')));
+['admin.js', 'admin.css', 'web-admin.css'].forEach((f) => { const o = path.join(ROOT, 'quan-tri', f); if (fs.existsSync(o)) fs.unlinkSync(o); });
 console.log('Địa chỉ web:', site, '· Quản trị: đường dẫn bí mật đặt trong Quản trị web (máy dev: /quan-tri/)');

@@ -32,9 +32,13 @@ async function adminPath() {
     const c = await fetch(B + '/api/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); check(c.status === 403, 'thiếu tiêu đề chống CSRF: 403 (' + c.status + ')');
     const pre = await fetch(B + '/api/users', { method: 'OPTIONS', headers: { Origin: 'https://ke-xau.example', 'Access-Control-Request-Method': 'PUT' } }); check(!pre.headers.get('access-control-allow-origin'), 'trang lạ không được phép gọi API quản trị (CORS)'); }
   const b = await chromium.launch();
-  for (const [tag, vp] of [['may-tinh', { width: 1440, height: 900 }], ['dien-thoai', { width: 390, height: 844, isMobile: true }]]) {
-    for (const path of ['/' + AP + '/', '/' + AP]) {
+  /* Nhiều khổ; "chan-qc" giả lập tiện ích chặn quảng cáo (AdBlock, uBlock ẩn mọi class/id bắt đầu bằng "ad-"): nút vẫn phải hiện */
+  const ADBLOCK = '[class^="ad-"],[class*=" ad-"],[id^="ad-"],[class^="ad_"],.ad,.ads,.advert{display:none!important}';
+  for (const [tag, vp] of [['may-tinh', { width: 1440, height: 900 }], ['dien-thoai', { width: 390, height: 844, isMobile: true }],
+    ['may-tinh-1150-chan-qc', { width: 1150, height: 800, adblock: true }], ['dien-thoai-chan-qc', { width: 390, height: 844, isMobile: true, adblock: true }]]) {
+    for (const path of vp.adblock ? ['/' + AP + '/'] : ['/' + AP + '/', '/' + AP]) {
       const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile });
+      if (vp.adblock) await ctx.addInitScript((css) => { const add = () => { const s = document.createElement('style'); s.textContent = css; (document.head || document.documentElement).appendChild(s); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); }, ADBLOCK);
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
       let msg = '';
       try {
