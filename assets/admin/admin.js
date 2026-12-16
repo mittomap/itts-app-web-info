@@ -592,7 +592,7 @@
     const f = document.getElementById(ch ? 'au-p' : 'au-u'); if (f) f.focus();
   }
   function retryView(msg) {
-    root.innerHTML = `<div class="mp-login"><section class="mp-login-card"><img src="../assets/img/logo.png" alt="The Tutors" class="mp-logo"><h1>Chưa mở được trang quản trị</h1><p class="ad-help" role="alert" style="color:var(--red);margin:0">${esc(msg)}</p><button class="ad-btn pri mp-go" data-a="retry">Thử lại</button><p class="ad-mute" style="font-size:13px;margin:0"><a href="#" data-a="logout">Đăng xuất</a></p></section></div>`;
+    root.innerHTML = `<div class="mp-login"><section class="mp-login-card"><img src="../assets/img/logo.png" alt="The Tutors" class="mp-logo"><h1>Chưa mở được trang quản trị</h1><p class="ad-help" role="alert" style="color:var(--red);margin:0">${esc(msg)}</p><button class="ad-btn pri mp-go" data-a="retry">Thử lại</button><button class="ad-btn ghost" data-a="reset-local" style="width:100%">Xóa dữ liệu cũ của trang này trên máy rồi mở lại</button><p class="ad-mute" style="font-size:13px;margin:0"><a href="#" data-a="logout">Đăng xuất</a></p></section></div>`;
   }
   root.addEventListener('submit', (e) => {
     if (e.target.id !== 'auth-f') return;
@@ -629,7 +629,7 @@
     if (!token) return authView();
     loading();
     api('/me').then((x) => { ME = x.user; if (ME.mustChange) return authView('', 'change'); enter(); })
-      .catch((e) => { if (e.status !== 401 && e.code !== 'disabled') retryView(e.message); });
+      .catch((e) => { if (e.status !== 401 && e.code !== 'disabled' && e.code !== 'must_change') retryView(e.message); });
   }
 
   /* ---------- Sự kiện ---------- */
@@ -663,6 +663,7 @@
     if (b.dataset.a === 'pweye') { e.preventDefault(); const inp = b.closest('.pw-box').querySelector('input'), show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); b.innerHTML = ic(show ? 'eyeOff' : 'eye', 18); return; }
     if (b.dataset.a === 'logout') { e.preventDefault(); if (ME && dirty() && !confirm('Còn thay đổi chưa lưu. Vẫn đăng xuất?')) return; if (token) api('/auth/logout', { method: 'POST', body: {} }).catch(() => {}); setToken(''); ME = null; LD.rows = null; UA.rows = null; saved = clone(BASE); W = clone(BASE); authView(); return; }
     if (b.dataset.a === 'retry') { e.preventDefault(); boot(); return; }
+    if (b.dataset.a === 'reset-local') { e.preventDefault(); try { Object.keys(localStorage).filter((k) => /^itts-web-/.test(k) && k !== DK).forEach((k) => localStorage.removeItem(k)); sessionStorage.clear(); } catch (x) { /* riêng tư */ } location.reload(); return; }
     if (b.dataset.a === 'pw-change') { e.preventDefault(); const o = (document.getElementById('pw-old') || {}).value || '', n = (document.getElementById('pw-new') || {}).value || ''; if (n !== ((document.getElementById('pw-new2') || {}).value || '')) { ferr('pw', 'Hai ô mật khẩu mới chưa giống nhau.'); return; } api('/auth/password', { method: 'POST', body: { old: o, password: n } }).then((x) => { ME = x.user; draw(true); toast('Đã đổi mật khẩu.'); }).catch((x) => ferr('pw', x.message)); return; }
     if (/^pub-/.test(b.dataset.a || '')) return pubClick(b.dataset.a, b, e);
     if (/^cf-/.test(b.dataset.a || '')) {

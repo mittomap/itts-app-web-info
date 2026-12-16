@@ -31,5 +31,34 @@
       "maxDuration": 15,
       "includeFiles": "{server/**,src/noi-dung.json}"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/|quan-tri/)(?:index\\.html)?)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/quan-tri/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
 }
