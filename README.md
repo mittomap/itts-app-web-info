@@ -55,7 +55,7 @@ Website vẫn là web tĩnh (không có máy chủ), mọi tính năng dưới �
 - **Quy đổi điểm VSTEP** (trang VSTEP): trung bình 4 kỹ năng làm tròn 0,5, xếp bậc theo bảng Quy đổi điểm của app.
 - **Form Đăng ký tư vấn** (cuối mỗi trang): kiểm tra họ tên, số điện thoại; nút "Gửi lộ trình này" điền sẵn kết quả lập lộ trình vào ghi chú.
 - **Nút nổi Tư vấn** tự ẩn khi người xem đang ở chỗ đã có nút đăng ký: bảng Học phí, Mentor, kết quả Lập lộ trình, form cuối trang (để không che nút "Đăng ký gói này").
-- **Thẻ "Bốn chuyện"** (trang VSTEP/APTIS): bấm thẻ cuộn tới tính năng, kèm nút "Quay lại bốn chuyện" (sửa chữ ở Quản trị web › Vì sao hay bỏ dở). Nút tự ẩn khi đã quay về.
+- **Thẻ "Bốn chuyện"** (trang VSTEP/APTIS): bấm thẻ cuộn tới tính năng, kèm nút "Quay lại 4 khó khăn" (sửa chữ ở Quản trị web › Vì sao hay bỏ dở). Nút tự ẩn khi đã quay về.
 - **Chơi thử** giới hạn 5 lượt tính riêng cho từng trang (trang chủ, VSTEP, APTIS).
 - Trên màn cảm ứng mọi nút, ô nhập trong menu và popup cao tối thiểu 44px.
 - Chọn bé đồng hành đổi màu nhấn, hình và câu thoại của bé trên cả trang.
@@ -142,6 +142,7 @@ Rút ra từ bản đánh giá landing cũ:
 - **Mọi khối trên trang phải giúp người xem quyết định**, không dư mà không thiếu. Đã bỏ khối “12 dạng câu hỏi” (tên dạng câu là chữ của người soạn đề) và 2 thẻ tiện ích trùng ý; module mua thêm đặt sau Học phí để không chen trước giá chính. Thêm khối mới thì tự hỏi: người lần đầu xem có cần nó để quyết định không.
 - Nhãn, tiêu đề nói với người học ("Khi bạn cần", "Học viên nói gì"), không tự khen kiểu "Điểm khác biệt", "Uy tín", "tốt nhất".
 - Gọi thống nhất là **Luyện thi VSTEP**, **Luyện thi APTIS** (không dùng lẫn “ôn thi”).
+- **Lời văn tự nhiên (viết lại 16/12/2026):** viết như người Việt nói, giống các web luyện thi phổ biến: tiêu đề ngắn, hỏi thẳng hoặc nói lợi ích ("Học 1 khóa hay trọn lộ trình?", "Điểm 4 kỹ năng của bạn đạt bậc mấy?"). Tránh câu ép vần, cụm dịch máy ("cho chắc phần", "gỡ rõ ràng", "Bốn chuyện", "Đứng sau app", "gửi câu hỏi bằng chữ", "mỗi lượt", "không áp gia hạn"). Số đếm viết bằng số (4 khó khăn, 5 phần). Dùng "nhắn tin hỏi Mentor", "lần gặp", "thời hạn", "bù phần chênh lệch", "đề thi thử". Chữ sửa ở Quản trị web như cũ (`src/noi-dung.json`); câu dự phòng trong `scripts/render.js` chỉ hiện khi ô admin để trống.
 - Lời giới thiệu khóa trên web viết riêng, không chép câu giới thiệu trong app (trong app còn câu “chữa 1-1”, “đề mẫu chính thức của Hội đồng Anh”). Ảnh chụp cũng tránh trang chi tiết khóa vì lý do này.
 
 ## Thiết kế
