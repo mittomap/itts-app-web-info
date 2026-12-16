@@ -155,6 +155,9 @@ async function liveContent() {
 /* Gửi thêm một bản sang Google Sheet (Apps Script) nếu Quản trị web còn điền đường dẫn ở Liên kết và form:
    giữ Sheet và email báo của Apps Script như trước. Lỗi thì bỏ qua (đăng ký đã nằm trong database). */
 async function copyToSheet(data) {
+  /* CHỈ bản thật trên Vercel production mới chép sang Sheet. Máy dev, kiểm thử, CI, bản preview không chép:
+     16/12/2026 dữ liệu thử lọt vào Sheet thật và bắn email "Đăng ký tư vấn mới" cho anh. */
+  if (process.env.VERCEL_ENV !== 'production') return false;
   try {
     const url = String(((await liveContent()).leadForm || {}).endpoint || '').trim();
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return false;
