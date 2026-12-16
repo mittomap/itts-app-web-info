@@ -9,6 +9,11 @@
       "permanent": true
     },
     {
+      "source": "/landing/:v(v[0-9]+)",
+      "destination": "/landing/:v/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -79,7 +84,7 @@
       ]
     },
     {
-      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/)(?:index\\.html)?)",
+      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/|landing/v[0-9]+/)(?:index\\.html)?)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -93,6 +98,15 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/landing/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     }

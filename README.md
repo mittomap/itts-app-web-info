@@ -6,6 +6,7 @@ Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** 
 - Trang đích VSTEP: `/vstep/`
 - Trang đích APTIS: `/aptis/`
 - Chính sách bảo mật: `/chinh-sach-bao-mat/`
+- 5 landing chạy quảng cáo: `/landing/v1/` … `/landing/v5/` (noindex, chữ viết cứng trong `scripts/render.js`, xem `docs/landing-quang-cao.md`)
 
 Địa chỉ chính: https://thetutors.edu.vn/ (bản dự phòng: https://mittomap.github.io/itts-app-web-info/)
 
@@ -46,6 +47,8 @@ python3 -m http.server 8000                      # xem thử ở http://localhos
 ```
 
 **Kiểm tra tự động (16/12/2026):** `scripts/kiem-tra.js` chạy trong workflow sau bước dựng trang, lỗi thì không đăng. Nó mở từng trang web (không được có lỗi JS) và Quản trị web ở chế độ Sửa trực tiếp cho từng trang (khung xem trước phải dựng được trang, bấm chữ phải mở đúng ô). Lưu ý: `scripts/render.js` chạy cả trong Node (build.js) lẫn trong trình duyệt (khung xem trước), nên không dùng `require`, `fs`, `__dirname` trực tiếp; thứ gì cần đọc đĩa thì build.js tính sẵn rồi truyền qua `env` (vd. `env.small` = danh sách ảnh có bản nhỏ).
+
+**Ảnh APTIS (sửa 16/12/2026):** tài khoản mẫu của app chỉ có khóa VSTEP nên app ẩn nút chọn APTIS; trước đây 4 ảnh `luyen-tap-aptis`, `thi-thu-aptis` thực ra là màn VSTEP (trang APTIS dùng nhầm). `sync-from-app.js` giờ cho tài khoản mẫu tạm có khóa APTIS ngay trong trình duyệt chụp ảnh rồi mới chụp, và báo lỗi nếu màn chưa ra APTIS; nút Quản trị trên thanh đầu app (`.adm-menu`, `.chip-adm`) cũng được ẩn khi chụp.
 
 Khi app thêm màn hình hay tính năng đáng khoe: thêm dòng vào `SHOTS` trong `scripts/sync-from-app.js` và thêm khối giới thiệu trong `scripts/build.js`.
 
@@ -128,7 +131,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 
 Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về toàn bộ trang, chạy được cả trong Node (`scripts/build.js` ghi file) lẫn trình duyệt (khung xem trước admin). `env.edit` gắn `data-ck` vào chữ để bấm là nhảy tới ô sửa. Chữ trong nội dung dùng được `**đậm**`, `*nghiêng*`, `[chữ](link)` và các biến tự điền số thật của app: `{brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {exOr} {hotline} {zalo} {titles} {branches} {courseNames} {privacy} {discount}`.
 
-Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
+Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
 
 ## Máy chủ API (`/api`, từ 16/12/2026)
 
@@ -160,6 +163,7 @@ Viết bằng JavaScript (Node 20) + SQL, chạy như hàm serverless trên chí
 
 ## Vai trò từng trang
 
+- **Landing quảng cáo** `/landing/v1/` … `/v5/`: 5 phong cách (đăng ký nhanh, một buổi học, học phí, VSTEP, APTIS thi gấp), đầu trang không menu, noindex, đăng ký ghi rõ landing nào + UTM. Chi tiết, cách đo, tóm tắt nghiên cứu: `docs/landing-quang-cao.md`.
 - **Trang chủ** ngắn gọn: thương hiệu, chơi thử, học từng bước + Mentor, chọn kỳ thi, bạn đồng hành, cảm nhận học viên, học phí, hỏi đáp chung, đăng ký. Thẻ chọn kỳ thi mở thẳng danh sách khóa của trang kỳ thi.
 - **Trang VSTEP, APTIS** là trang đích chạy quảng cáo, đầy đủ: thêm các khóa, cấu trúc đề, quy đổi điểm (VSTEP), bốn vấn đề, xem app chạy, một buổi học, tính năng chi tiết, tiện ích, lập lộ trình, module. Tiêu đề các khối chung viết theo đúng kỳ thi (`h2Exam`, `pExam` với `{ex}`). Thứ tự đi theo hành trình mua: đầu trang, chơi thử, học từng bước, các khóa, bốn vấn đề, xem app, tính năng (cuối khối có nút Đăng ký học và nút Xem học phí, chữ sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang), lập lộ trình, học phí, Mentor, module, tiện ích, bạn đồng hành (hai khối này dời xuống sau Học phí ngày 16/12/2026 để người xem tới bảng giá sớm hơn khoảng 2.000px trên điện thoại), rồi mới tới phần tra cứu (cấu trúc đề, quy đổi điểm), hỏi đáp và đăng ký.
 - Khối nào hiện ở trang chủ chỉnh bằng công tắc "Hiện cả ở trang chủ" trong Quản trị web (`sections.<khối>.home`). Thẻ cảm nhận học viên gắn được kỳ thi để chỉ hiện ở trang kỳ thi đó. Menu tự ẩn mục nhảy khi trang không có khối tương ứng.

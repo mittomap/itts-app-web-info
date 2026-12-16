@@ -288,19 +288,19 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
        Máy chủ không trả lời thì chép nội dung và mở Zalo. Đường dẫn Apps Script (Google Sheet) KHÔNG đưa vào trang công khai:
        chỉ máy chủ chép sang Sheet, để không ai lấy đường dẫn đó gửi rác thẳng vào Sheet (docs/bao-mat.md). */
     const leadAttrs = () => { const dom = S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : ''; return dom ? ` data-api="https://${esc(dom)}/api/leads" data-dom="${esc(dom)}"` : ''; };
-    const leadBlock = (ex) => { const L = C.leadForm || {}; return `<form class="ldf card" data-lead${leadAttrs()} novalidate>
-  <h3${K('leadForm.title')}>${T(L.title)}</h3>
-  <p class="muted"${K('leadForm.sub')}>${T(L.sub)}</p>
+    const leadBlock = (ex, o = {}) => { const L = C.leadForm || {}; /* o.lean: form ngắn ở màn đầu landing (bỏ Bậc cần đạt, Ghi chú, học viên) */ return `<form class="ldf card${o.lean ? ' ldf-lean' : ''}" data-lead${leadAttrs()}${o.src ? ` data-src="${esc(o.src)}"` : ''} novalidate>
+  <h3${o.title ? '' : K('leadForm.title')}>${T(o.title || L.title)}</h3>
+  <p class="muted"${o.sub ? '' : K('leadForm.sub')}>${T(o.sub || L.sub)}</p>
   <div class="field"><label for="ld-name">Họ và tên</label><input id="ld-name" name="name" autocomplete="name" required maxlength="80"></div>
   <div class="field"><label for="ld-phone">Số điện thoại (Zalo)</label><input id="ld-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="09xx xxx xxx"></div>
-  <div class="row2">
+  <div class="row2${o.lean ? ' lean' : ''}">
     <div class="field"><label for="ld-exam">Kỳ thi</label><select id="ld-exam" name="exam"><option${ex === 'VSTEP' ? ' selected' : ''}>VSTEP</option><option${ex === 'APTIS' ? ' selected' : ''}>APTIS</option><option${ex ? '' : ' selected'}>Chưa biết, cần tư vấn</option></select></div>
-    <div class="field"><label for="ld-goal">Bậc cần đạt</label><select id="ld-goal" name="goal"><option>B1</option><option>B2</option><option>A2</option><option selected>Chưa rõ</option></select></div>
+    ${o.lean ? '' : `<div class="field"><label for="ld-goal">Bậc cần đạt</label><select id="ld-goal" name="goal"><option>B1</option><option>B2</option><option>A2</option><option selected>Chưa rõ</option></select></div>`}
   </div>
   ${(L.whenOptions || []).length ? `<div class="field"><label for="ld-when"${K('leadForm.whenLabel')}>${T(L.whenLabel || 'Dự kiến thi khi nào')}</label><select id="ld-when" name="when"><option value="" selected>Chọn thời gian</option>${L.whenOptions.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>` : ''}
-  <div class="field"><label for="ld-note">Ghi chú <small class="muted">(không bắt buộc)</small></label><textarea id="ld-note" name="note" rows="3" maxlength="600" placeholder="${P(L.notePlaceholder)}"></textarea></div>
+  ${o.lean ? '' : `<div class="field"><label for="ld-note">Ghi chú <small class="muted">(không bắt buộc)</small></label><textarea id="ld-note" name="note" rows="3" maxlength="600" placeholder="${P(L.notePlaceholder)}"></textarea></div>`}
   <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
-  ${L.studentLabel !== '' ? `<label class="agree"><input type="checkbox" name="student"> <span${K('leadForm.studentLabel')}>${T(L.studentLabel || 'Tôi đang là học viên The Tutors')}</span></label>` : ''}
+  ${L.studentLabel !== '' && !o.lean ? `<label class="agree"><input type="checkbox" name="student"> <span${K('leadForm.studentLabel')}>${T(L.studentLabel || 'Tôi đang là học viên The Tutors')}</span></label>` : ''}
   <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>
   <p class="er-msg" data-ld="err" hidden></p>
   <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadForm.btn')}>${T(L.btn)}</span></button>
@@ -495,7 +495,8 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       return env.edit ? '' : s; /* xem trước trong quản trị không gắn mã đo lường */
     };
 
-    function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu' }) {
+    function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu', lean = false, exam = '' }) {
+      /* lean = trang landing chạy quảng cáo (/landing/vN/): đầu trang chỉ logo + gọi + đăng ký (không menu, không bánh răng để người xem không đi lạc), chân trang gọn, noindex */
       const pre = PRE, url = site + slug, F = C.footer || {};
       const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...ld] };
       const navHtml = () => NAV.filter((x) => !x[4] || on(x[4])).map(([href, label, key, ck], i, NL) => {
@@ -513,7 +514,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <title>${P(title)}</title>
 <meta name="description" content="${P(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${lean ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="theme-color" content="#F2F3F6">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
@@ -536,38 +537,38 @@ ${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
 ${analytics()}
 </head>
-<body${navKey === 'vstep' || navKey === 'aptis' ? ` data-exam="${navKey.toUpperCase()}"` : ''}>
+<body${navKey === 'vstep' || navKey === 'aptis' || exam ? ` data-exam="${exam || navKey.toUpperCase()}"` : ''}${lean ? ` class="lan" data-landing="${esc(navKey)}"` : ''}>
 <a class="skip" href="#noi-dung">Bỏ qua menu</a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors"></a>
-    <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
-    <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
+    ${lean ? `<a class="btn b-o lan-call" href="tel:${hotline}" data-track="call" aria-label="${telLabel}">${ic('phone', 18)}<span class="t">${hotlineText}</span></a>` : `<nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
+    <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>`}
     <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
-    ${S.adminLink !== false && !env.edit ? `<details class="nav-gear"><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a data-adm="" rel="nofollow">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a data-adm="?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
+    ${S.adminLink !== false && !env.edit && !lean ? `<details class="nav-gear"><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a data-adm="" rel="nofollow">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a data-adm="?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
   </div>
 </header>
 ${ebStrip()}
 <main id="noi-dung">
 ${body}
 </main>
-<footer class="foot">
+<footer class="foot${lean ? ' lan-foot' : ''}">
   <div class="wrap">
-    <div class="cols">
+    ${lean ? `<div class="lan-fl"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy"><p><a href="tel:${hotline}" data-track="call">${telLabel}</a> · <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="${pre}">Website app ITTs</a> · <a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></p></div>` : `<div class="cols">
       <div>
         <img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
       <div><h2>Khóa học</h2><ul>${['VSTEP', 'APTIS'].map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()])} ${esc(byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${PRE_LAUNCH ? '' : `<li><a href="${appLink()}" data-track="app" rel="noopener">Mở app học</a></li>`}</ul></div>
       <div><h2>Liên hệ</h2><ul><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></li>`).join('')}<li><a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></li></ul></div>
-    </div>
+    </div>`}
     <div class="legal">
       <p>© ${new Date().getFullYear()} ${esc(CT.company)}.</p>
       <p${K('footer.legal')}>${T(F.legal)}</p>
     </div>
   </div>
 </footer>
-${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
+${popBlock(exam || (navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : ''))}
 ${fabBlock()}
 <script src="${pre}assets/js/site.js?v=${V}" defer></script>
 </body>
@@ -613,8 +614,8 @@ ${fabBlock()}
   <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price" data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</b></div>
   <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="fullm"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div></div>`;
       return sec('mentor-them', 'mentor-them', `<div class="feat rev mt-feat">${txt}${pic}</div>`); };
-    const gameSec = () => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return '';
-      return sec('lam-thu', 'lam-thu', html, Object.assign({ center: true }, X.gameH2 ? { h2: X.gameH2, hkey: `exams.${VARS.ex}.gameH2` } : {}, X.gameP ? { p: X.gameP, pkey: `exams.${VARS.ex}.gameP` } : {})); };
+    const gameSec = (h2) => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return '';
+      return sec('lam-thu', 'lam-thu', html, Object.assign({ center: true }, X.gameH2 ? { h2: X.gameH2, hkey: `exams.${VARS.ex}.gameH2` } : {}, X.gameP ? { p: X.gameP, pkey: `exams.${VARS.ex}.gameP` } : {}, h2 ? { h2 } : {})); };
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
     const revSec = () => {
@@ -751,7 +752,129 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
       return layout({ slug: '404.html', navKey: '', title: 'Không tìm thấy trang | App ITTs', desc: 'Trang bạn tìm không có.', body }).replace('content="index,follow,max-image-preview:large"', 'content="noindex"');
     }
 
+    /* ---------- Landing chạy quảng cáo: /landing/v1/ … /landing/v5/ (16/12/2026) ----------
+       5 phong cách khác nhau để thử quảng cáo. TẠM THỜI CHỮ VIẾT CỨNG Ở ĐÂY (anh dặn chưa cần nối Quản trị web);
+       số liệu, giá, khóa, ảnh, Early bird, popup và form vẫn lấy từ app và dùng chung với trang chính.
+       Form gửi /api/leads như mọi trang: cột Trang = /landing/vN/, Nút bấm ghi vị trí form, kèm utm_*, gclid, fbclid.
+       noindex (chỉ dùng cho quảng cáo, không tranh từ khóa với trang VSTEP, APTIS), không nằm trong sitemap. Xem docs/landing-quang-cao.md. */
+    const LAN = {
+      v1: { name: 'Đăng ký nhanh', exam: '', seoTitle: 'Luyện thi VSTEP, APTIS trên app: nhận tư vấn miễn phí | The Tutors', seoDesc: 'Để lại số điện thoại, tư vấn viên The Tutors gọi lại giúp bạn chọn đúng khóa VSTEP, APTIS theo trình độ và ngày thi. Học phí từ {perMonth}/tháng.' },
+      v2: { name: 'Một buổi học', exam: '', seoTitle: 'Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs', seoDesc: 'Mở app là biết hôm nay học gì: một buổi ngắn, đề luyện có giải thích, câu sai tự gom lại, thi thử bấm giờ. Xem một buổi học diễn ra thế nào.' },
+      v3: { name: 'Học phí', exam: '', seoTitle: 'Học phí luyện thi VSTEP, APTIS từ {perMonth}/tháng | App ITTs', seoDesc: 'So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên gọi xác nhận gói rồi mới thanh toán.' },
+      v4: { name: 'VSTEP', exam: 'VSTEP', seoTitle: 'Luyện thi VSTEP B1, B2 trên điện thoại | App ITTs · The Tutors', seoDesc: '{courses} khóa VSTEP từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử quy đổi điểm. Nhận tư vấn chọn khóa miễn phí.' },
+      v5: { name: 'APTIS thi gấp', exam: 'APTIS', seoTitle: 'Sắp thi APTIS? Xem học bao lâu thì kịp | App ITTs · The Tutors', seoDesc: 'Nhập ngày thi, app tính số buổi, số tuần và khóa APTIS nên học. Có khóa B1 rút gọn cho người đã có nền. Nhận tư vấn miễn phí.' }
+    };
+    const lanHero = (cls, txt, side) => `<div class="hero-band lan-hero ${cls}"><div class="wrap"><section class="hero">${txt}${side}</section></div></div>`;
+    const lanTxt = (eb, h1, lead, acts, chk) => `<div class="hero-txt"><div class="eyebrow">${T(eb)}</div><h1>${T(h1)}</h1><p class="lead">${T(lead)}</p>${acts ? `<div class="acts">${acts}</div>` : ''}${chk && chk.length ? `<ul class="chk">${chk.map((t) => `<li>${ic('check')}<span>${T(t)}</span></li>`).join('')}</ul>` : ''}</div>`;
+    const lanBtn = (t, pop = '', ex = '', src = 'đầu trang') => `<a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${pop}"${ex ? ` data-exam="${ex}"` : ''} data-src="${src}">${ic('chat', 18)}<span>${T(t)}</span></a>`;
+    const lanApp = (t, hash = '#/') => PRE_LAUNCH ? '' : `<a class="btn b-o" href="${appLink(hash)}" data-track="app" rel="noopener">${ic('play', 18)}<span>${T(t)}</span></a>`;
+    const lsec = (id, eb, h2, p, inner, o = {}) => `<section class="sec${o.cls ? ' ' + o.cls : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${o.center ? ' c' : ''} rv">${eb ? `<div class="eyebrow">${T(eb)}</div>` : ''}<h2>${T(h2)}</h2>${p ? `<p>${T(p)}</p>` : ''}</div>${inner}</div></section>`;
+    const lanFaq = (L) => `<div class="faq">${L.map((f) => `<details class="card rv"><summary><span>${T(f.q)}</span>${ic('next')}</summary><p>${T(f.a)}</p></details>`).join('')}</div>`;
+    const faqPick = (idx, ex) => idx.map((i) => (C.faq || [])[i]).filter(Boolean).concat(ex ? (((C.exams || {})[ex] || {}).faq || []) : []);
+    const lanEnd = (ex, h2, p, src = 'cuối trang') => `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv lan-end">
+  <div><div class="eyebrow">Nhận tư vấn miễn phí</div><h2>${T(h2)}</h2><p class="muted">${T(p)}</p>${say('ok', (SEC['dang-ky'] || {}).say || 'Cứ hỏi cho kỹ rồi hãy quyết nhé!', 'sections.dang-ky.say')}
+  <ul class="contact"><li><span class="ico">${ic('phone')}</span><div><b>Gọi điện</b><a href="tel:${hotline}" data-track="call">${telLabel}</a></div></li><li><span class="ico">${ic('chat')}</span><div><b>Nhắn tin</b><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></div></li></ul></div>
+  ${leadBlock(ex, { src })}
+</div></div></section>`;
+    /* Dòng tin cậy: chỉ điều có thật (đơn vị biên soạn, cách thanh toán, đổi khóa) */
+    const lanTrust = () => `<ul class="lan-trust rv"><li><span class="ico">${ic('award', 18)}</span><span>Biên soạn bởi đội ngũ giáo viên IELTS The Tutors, ${VARS.branches} cơ sở tại TP.HCM</span></li><li><span class="ico g">${ic('phone', 18)}</span><span>Tư vấn viên gọi xác nhận gói xong mới thanh toán</span></li><li><span class="ico b">${ic('redo', 18)}</span><span>Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)</span></li></ul>`;
+
+    /* V1 · Đăng ký nhanh: một màn, form ngắn ngay đầu trang (người đã biết mình cần gì, ít kiên nhẫn) */
+    function lanV1() {
+      const body = `${lanHero('lan-v1', lanTxt('Luyện thi VSTEP, APTIS trên app ITTs', 'Cần chứng chỉ *B1, B2*? Để lại số, tư vấn viên gọi lại', 'Trung tâm gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi của bạn. Không mất phí, không ép mua.', '', ['{courses} khóa VSTEP, APTIS từ A2 đến B2', 'Mỗi khóa học thử miễn phí {trialSes} buổi đầu', 'Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)']),
+        `<div class="lan-form">${leadBlock('', { lean: true, src: 'đầu trang', title: 'Nhận tư vấn chọn khóa', sub: 'Chỉ cần tên và số điện thoại (có Zalo), các ô còn lại chọn nếu đã biết.' })}</div>`)}
+<div class="wrap">${statsBar(ALL)}</div>
+${lsec('vi-sao', 'Học trên app ITTs', 'Học trên app ITTs thế nào?', '', `<div class="lan-v1g"><div class="grid g3 minis lan-minis">${[['phone', '', 'Mở link là học', 'Không cần cài đặt. Điện thoại hay máy tính đều học được, mỗi buổi khoảng {mins} phút.'], ['redo', 'b', 'Câu sai tự gom lại', 'Làm sai câu nào, câu đó vào Sổ câu sai để ôn lại tới khi nhớ.'], ['timer', 'g', 'Thi thử như thật', 'Đề thi thử bấm giờ, đúng cấu trúc và luật nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích.']].map(([i, t, h, p], k) => `<div class="mini card rv" style="--d:${k * 60}ms"><span class="ico ${t}">${ic(i)}</span><h3>${T(h)}</h3><p>${T(p)}</p></div>`).join('')}</div>
+<div class="lan-pic rv">${device('dien-thoai/buoi-hoc', 'Một buổi học trong app ITTs trên điện thoại', false, false)}</div></div>${lanTrust()}`)}
+${lsec('hoi-dap', '', 'Hỏi nhanh', '', lanFaq(faqPick([4, 1, 10, 5])), { center: true, cls: 'lan-narrow' })}
+<section class="sec lan-last"><div class="wrap"><div class="plan-tv rv"><span>Còn phân vân? Hỏi thẳng tư vấn viên.</span>${lanBtn('Nhận tư vấn miễn phí', '', '', 'cuối trang')}</div></div></section>`;
+      return body;
+    }
+
+    /* V2 · Một buổi học (kể chuyện): đi theo một buổi tối học thật trong app, mỗi bước một ảnh chụp app */
+    function lanV2() {
+      const steps = [
+        ['Bước 1', 'Mở app, biết ngay hôm nay học gì', 'Trang chủ hiện việc hôm nay và số ngày còn lại tới kỳ thi. Không phải tự đi tìm bài.', 'dien-thoai/trang-chu', 'Trang chủ app ITTs: việc hôm nay, đếm ngược tới ngày thi'],
+        ['Bước 2', 'Học một buổi ngắn, như chơi game', 'Từ vựng, ngữ pháp, kỹ năng xen nhau thành từng chặng nhỏ, có XP, combo và bạn đồng hành nhắc học.', 'dien-thoai/buoi-hoc', 'Một buổi học trong app'],
+        ['Bước 3', 'Làm đề đúng dạng đề thi', 'Đề luyện Nghe, Đọc, Viết, Nói theo đúng cấu trúc kỳ thi. Nghe, Đọc chấm ngay và có giải thích; Viết, Nói có bài mẫu và tiêu chí để tự chấm.', 'dien-thoai/doc-hieu', 'Bài đọc hiểu có giải thích'],
+        ['Bước 4', 'Ôn lại đúng câu mình sai', 'Câu sai tự gom vào Sổ câu sai. Lần sau mở app là ôn lại, tới khi làm đúng mới thôi.', 'dien-thoai/so-cau-sai', 'Sổ câu sai trong app'],
+        ['Bước 5', 'Thi thử bấm giờ như thật', 'Đề thi thử đủ kỹ năng, bấm giờ như thi thật. Biết mình đang ở mức nào, còn yếu phần nào.', 'dien-thoai/thi-thu-vstep', 'Thi thử trong app']
+      ];
+      const body = `${lanHero('lan-v2', lanTxt('Một buổi học trên app ITTs', 'Bận cả ngày, tối về vẫn luyện thi *VSTEP*, *APTIS* được', 'Không cần đến lớp, không phải tự soạn lộ trình. Xem một buổi học trong app diễn ra thế nào, rồi tự quyết.', lanBtn('Nhận tư vấn miễn phí') + `<a class="btn b-o" href="#buoi-toi">${ic('down', 18)}<span>Xem một buổi học</span></a>`, []),
+        `<div class="lan-v2pic">${device('dien-thoai/lo-trinh', 'Lộ trình học tới ngày thi trong app ITTs', true, false)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span>Tối nay mình học 1 buổi thôi nha!</span></span></p></div>`)}
+${lsec('buoi-toi', 'Từng bước một', 'Một buổi học trong app', 'Ảnh chụp thật từ app. Một buổi khoảng {mins} phút, học trên điện thoại hay máy tính đều được.', `<ol class="lan-tl">${steps.map(([t, h, p, ref, alt], i) => `<li class="rv${i % 2 ? ' rev' : ''}"><div class="lan-tl-tx"><span class="lan-time">${esc(t)}</span><h3>${T(h)}</h3><p class="muted">${T(p)}</p></div><div class="lan-tl-pic">${device(ref, alt, false, false)}</div></li>`).join('')}</ol>
+<div class="plan-tv cta-mid rv"><span>Muốn học như vậy mỗi tối?</span>${lanBtn('Đăng ký học', 'full', '', 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
+${gameSec('Chơi thử 30 giây trước khi đăng ký')}
+${revSec()}
+${lsec('hoi-dap', '', 'Hỏi nhanh', '', lanFaq(faqPick([1, 4, 10, 5])), { center: true, cls: 'lan-narrow' })}
+${lanEnd('', 'Bắt đầu từ buổi học đầu tiên', 'Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và mở buổi học thử.')}`;
+      return body;
+    }
+
+    /* V3 · Học phí (so sánh giá, ưu đãi): người đã so sánh nhiều nơi, quyết theo giá. Giá, Early bird lấy từ app */
+    function lanV3() {
+      const P6 = (D.plans || []).slice().sort((a, b) => a.months - b.months), pL = P6[0], pH = P6[P6.length - 1], b0 = B0(), bm = BM();
+      const n = PATHN(''), per = (x) => vnd(Math.round(x.price / x.months / 100) * 100);
+      const y = ic('check', 18), no = '<span class="lan-no" aria-label="Không">–</span>';
+      const rows = [
+        ['Số khóa', '1 khóa tùy chọn', `Cả lộ trình (${n} khóa)`, `Cả lộ trình (${n} khóa)`],
+        ['Thời hạn', `${pL.months} hoặc ${pH.months} tháng`, b0 ? b0.months + ' tháng' : '', bm ? bm.months + ' tháng' : ''],
+        ['Buổi học, đề luyện, thi thử của khóa', y, y, y],
+        ['Học thử miễn phí trước khi mua', `${VARS.trialSes} buổi đầu`, `${VARS.trialSes} buổi đầu`, `${VARS.trialSes} buổi đầu`],
+        ['Buổi Mentor định hướng', no, b0 && b0.giftMentor ? 'Tặng ' + b0.giftMentor + ' buổi' : no, bm && bm.giftMentor ? 'Tặng ' + bm.giftMentor + ' buổi' : no],
+        ['Module học thêm', no, b0 && b0.giftModule ? 'Tặng ' + b0.giftModule + ' module' : no, bm && bm.giftModule ? 'Tặng ' + bm.giftModule + ' module' : no],
+        ['Mentor hỏi bài, chữa bài ngắn', 'Mua thêm trong app', 'Mua thêm trong app', bm ? `Không giới hạn ${bm.mentorMonths} tháng` : ''],
+        ['Tính ra mỗi tháng', `từ ${per(pH)}`, b0 ? per(b0) : '', bm ? per(bm) : '']
+      ];
+      const head = ['', `Khóa lẻ<small data-eb-price="${pL.price}" data-eb-kind="le">${vnd(pL.price)}</small>`, b0 ? `Trọn bộ<small data-eb-price="${b0.price}" data-eb-kind="full">${vnd(b0.price)}</small>` : '', bm ? `Trọn bộ + Mentor<small data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</small>` : ''];
+      const table = `<div class="card lan-cmp-wrap rv"><table class="lan-cmp"><caption class="vh">So sánh 3 gói học phí</caption><thead><tr>${head.map((h, i) => `<th scope="col"${i === 2 ? ' class="best"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) => `<td${i === 1 ? ' class="best"' : ''} data-l="${P(head[i + 1].replace(/<small.*$/, ''))}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      const body = `${lanHero('lan-v3', lanTxt('Học phí rõ ràng, trả một lần', 'Luyện thi *VSTEP*, *APTIS* từ {perMonth}/tháng', 'Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Mentor, module chỉ mua thêm khi bạn cần. Tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.', lanBtn('Chọn gói học', 'full') + `<a class="btn b-o" href="#so-sanh">${ic('down', 18)}<span>So sánh 3 gói</span></a>`, ['Học thử {trialSes} buổi đầu mỗi khóa trước khi mua', 'Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)']),
+        `<div class="lan-v3card card"><span class="tag ac">${ic('star', 13)}<span>${T((SEC['hoc-phi'] || {}).bestTag || 'Nên chọn')}</span></span><h3>${esc(planTx(b0 ? b0.name : 'Trọn bộ', ''))}</h3><div class="price" data-eb-price="${b0 ? b0.price : pL.price}" data-eb-kind="${b0 ? 'full' : 'le'}">${vnd(b0 ? b0.price : pL.price)} <small>/ ${b0 ? b0.months : pL.months} tháng</small></div><p class="muted">Cả ${n} khóa của kỳ thi, khoảng ${b0 ? per(b0) : per(pL)}/tháng</p><div class="eb-plan" hidden><span class="up-cd" role="timer"><b class="eb-pl" data-eb-f="label"></b>${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span></div><p class="lan-or">hoặc 1 khóa lẻ <b data-eb-price="${pL.price}" data-eb-kind="le">${vnd(pL.price)}</b> / ${pL.months} tháng</p></div>`)}
+${lsec('hoc-phi', 'Học phí', 'Chọn 1 khóa hay trọn lộ trình?', 'Giá theo app, đổi theo ưu đãi đang chạy (nếu có).', plansBlock(), { center: true })}
+${lsec('so-sanh', 'So sánh', 'Mỗi gói có gì', '', table, { center: true })}
+${lsec('lap-lo-trinh', 'Tính trước khi mua', 'Bạn cần học bao lâu, hết bao nhiêu?', 'Chọn trình độ, bậc cần đạt và ngày thi: app tính số buổi, số tuần và gói hợp với bạn.', plannerBlock())}
+${lsec('hoi-dap', '', 'Hỏi về học phí', '', lanFaq(faqPick([8, 7, 4, 9, 10])), { center: true, cls: 'lan-narrow' })}
+${lanEnd('', 'Chưa chắc gói nào? Để tư vấn viên tính giúp', 'Cho biết bạn thi gì, cần bậc nào và khi nào thi. Tư vấn viên gợi ý gói vừa đủ, không mua thừa.')}`;
+      return body;
+    }
+
+    /* V4 · VSTEP: người tìm đúng VSTEP B1, B2 (tốt nghiệp, cao học, công chức). Đi thẳng vào khóa, quy đổi điểm, cấu trúc đề */
+    function lanV4() {
+      const ex = 'VSTEP';
+      const chain = byExam(ex).map((c, i) => `${i ? ic('next', 16) : ''}<span class="tag${/b1$/.test(c.id) ? ' ac' : ''}">${esc(c.name.replace(ex + ' ', ''))}</span>`).join('');
+      const body = `${lanHero('lan-v4', lanTxt('Luyện thi VSTEP trên app ITTs', 'Cần *VSTEP B1, B2* để tốt nghiệp, học cao học?', 'Luyện đúng 4 kỹ năng theo dạng đề VSTEP, mỗi ngày một buổi khoảng {mins} phút trên điện thoại. Có thi thử quy đổi điểm Nghe, Đọc để biết mình đang ở bậc nào.', lanBtn('Nhận tư vấn chọn khóa', '', ex) + `<a class="btn b-o" href="#khoa-hoc">${ic('down', 18)}<span>Xem các khóa VSTEP</span></a>`, ['Giải thích chi tiết từng câu', 'Phần Nghe chỉ phát 1 lần như thi thật', 'Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)']) .replace('</ul></div>', `</ul><div class="chain lan-chain">${chain}</div></div>`),
+        `<div class="devices">${device('may-tinh/luyen-tap-vstep', 'Trang luyện tập VSTEP trong app', true, false)}${device('dien-thoai/thi-thu-vstep', 'Thi thử VSTEP trên điện thoại', true, false)}</div>`)}
+<div class="wrap">${statsBar(ST[ex], ex)}</div>
+${lsec('khoa-hoc', 'Lộ trình VSTEP', 'Bắt đầu từ trình độ của bạn', 'Không biết mình ở bậc nào? Tư vấn viên giúp bạn chọn khóa đầu tiên.', courseCards(ex) + priceStrip())}
+${lsec('quy-doi', 'Tự kiểm tra', 'Điểm 4 kỹ năng của bạn đạt bậc mấy?', 'Nhập điểm thi thử (hoặc điểm lần thi trước), xem ngay bậc VSTEP theo bảng quy đổi.', scoreBlock() + `<div class="plan-tv cta-mid rv"><span>Biết bậc mình cần rồi?</span>${lanBtn('Chọn khóa vừa sức', 'le', ex, 'giữa trang')}</div>`)}
+${gameSec()}
+${lsec('cau-truc-de', 'Cấu trúc đề', 'Đề VSTEP gồm 4 kỹ năng', 'App luyện đúng từng phần dưới đây.', fmtTable(ex))}
+${lsec('hoc-phi', 'Học phí', 'Học 1 khóa VSTEP hay trọn lộ trình?', '', plansBlock(), { center: true })}
+${lsec('hoi-dap', '', 'Hỏi đáp VSTEP', '', lanFaq(faqPick([1, 2, 3, 10], ex)), { center: true, cls: 'lan-narrow' })}
+${lanEnd(ex, 'Chưa biết chọn khóa VSTEP nào?', 'Cho biết bậc cần đạt và ngày thi, tư vấn viên gọi lại gợi ý khóa và lộ trình.')}`;
+      return body;
+    }
+
+    /* V5 · APTIS thi gấp: người đã có lịch thi, lo không kịp. Mở đầu bằng công cụ tính lộ trình theo ngày thi */
+    function lanV5() {
+      const ex = 'APTIS', ft = byExam(ex).find((c) => /ft$/.test(c.id)), b1 = byExam(ex).find((c) => /b1$/.test(c.id));
+      const body = `${lanHero('lan-v5', lanTxt('Luyện thi APTIS trên app ITTs', 'Sắp thi *APTIS*? Tính xem học bao lâu thì kịp', 'Nhập ngày thi và trình độ hiện tại, app tính ngay số buổi, số tuần và khóa nên học. Luyện đủ Core, Nghe, Đọc, Viết, Nói đúng dạng đề.', `<a class="btn b-f" href="#lap-lo-trinh">${ic('calendar', 18)}<span>Tính lộ trình theo ngày thi</span></a>` + lanBtn('Nhận tư vấn', '', ex).replace('b-f', 'b-o'), [ft ? `Có khóa ${esc(ft.name.replace(ex + ' ', ''))}: ${ft.sessions} buổi cho người đã có nền` : '', 'Thi thử bấm giờ từng phần như thật', 'Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)'].filter(Boolean)),
+        `<div class="lan-v5pic">${device('dien-thoai/thi-thu-aptis', 'Thi thử APTIS trong app: 5 phần Core, Đọc, Nghe, Viết, Nói', true, false)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'think')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span>Cho mình ngày thi, mình tính liền xem kịp không!</span></span></p></div>`)}
+${lsec('lap-lo-trinh', 'Tính lộ trình', 'Còn bao lâu nữa bạn thi?', 'Chọn trình độ, bậc cần đạt, ngày thi và thời gian học mỗi ngày.', plannerBlock(ex))}
+${lsec('khoa-hoc', 'Các khóa APTIS', 'Các khóa APTIS', `${ft && b1 ? `Khóa ${esc(ft.name)} rút gọn còn ${ft.sessions} buổi (khóa B1 đầy đủ ${b1.sessions} buổi), hợp với người đã có nền khá và cần thi sớm.` : ''}`, courseCards(ex) + priceStrip())}
+${lsec('cau-truc-de', 'Cấu trúc đề', 'Đề APTIS gồm 5 phần', 'App luyện đủ Core và 4 kỹ năng, có đề thi thử bấm giờ từng phần.', fmtTable(ex))}
+${gameSec()}
+${lsec('hoc-phi', 'Học phí', 'Học 1 khóa APTIS hay trọn lộ trình?', '', plansBlock(), { center: true })}
+${lsec('hoi-dap', '', 'Hỏi đáp APTIS', '', lanFaq(faqPick([1, 5, 9, 10], ex)), { center: true, cls: 'lan-narrow' })}
+${lanEnd(ex, 'Gửi ngày thi, tư vấn viên lên lộ trình giúp bạn', 'Cho biết bạn thi khi nào và đang ở trình độ nào. Tư vấn viên gọi lại gợi ý khóa và nhịp học để kịp ngày thi.')}`;
+      return body;
+    }
+    const LAN_FN = { v1: lanV1, v2: lanV2, v3: lanV3, v4: lanV4, v5: lanV5 };
+    const landing = (id) => { const X = LAN[id]; PRE = '../../'; PG = 'exam'; setVars(X.exam);
+      return layout({ slug: `landing/${id}/`, navKey: 'landing-' + id, lean: true, exam: X.exam, ogImg: X.exam ? 'og-' + X.exam.toLowerCase() : 'og-trang-chu', title: fill(X.seoTitle), desc: fill(X.seoDesc), body: LAN_FN[id]() }); };
+
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
+    Object.keys(LAN).forEach((id) => { pages[`landing/${id}/index.html`] = landing(id); });
     pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', '1.0'], ['vstep/', '0.9'], ['aptis/', '0.9'], ['chinh-sach-bao-mat/', '0.3']].map(([u, p]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
     /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
     pages['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`;

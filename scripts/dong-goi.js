@@ -16,7 +16,7 @@ const CleanCSS = require('clean-css');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(ROOT, process.argv[2] || 'public');
 const PAGES = process.argv.includes('--pages');
-const PUBLIC = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'vstep', 'aptis', 'chinh-sach-bao-mat'];
+const PUBLIC = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'vstep', 'aptis', 'chinh-sach-bao-mat', 'landing'];
 const ADMIN_OUT = path.join(ROOT, 'server', '_admin');
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);

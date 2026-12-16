@@ -52,7 +52,7 @@ const SHOTS = [
   ['so-tay', '#/so-tay']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
-const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!important}';
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"],.adm-menu,.chip-adm{display:none!important}';
 
 (async () => {
   await new Promise((r) => server.listen(0, r));
@@ -137,7 +137,14 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
         await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300);
         await p.addStyleTag({ content: HIDE });
         try {
-          if (act === 'aptis') await p.locator('[data-ex=APTIS], button:has-text("APTIS")').first().click();
+          /* Tài khoản mẫu chỉ có khóa VSTEP nên app ẩn nút chọn APTIS (A.myExams): ảnh APTIS trước 16/12/2026 vì thế vẫn là màn VSTEP.
+             Cho tài khoản mẫu tạm có khóa APTIS (chỉ trong trình duyệt chụp ảnh) rồi mở lại trang, app tự hiện đúng màn APTIS. */
+          if (act === 'aptis') {
+            await p.evaluate((r) => { const A = window.App; A.COURSES.forEach((c) => { c.owned = c.exam === 'APTIS'; }); A.MAIN_COURSE = (A.COURSES.find((c) => c.exam === 'APTIS' && /b1$/.test(c.id)) || {}).id || A.MAIN_COURSE; location.hash = '#/'; setTimeout(() => { location.hash = r; }, 300); }, route);
+            await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE });
+            const h = await p.evaluate(() => (document.querySelector('h2') || {}).textContent || '');
+            if (!/APTIS/.test(h)) throw new Error('chưa chuyển được sang APTIS');
+          }
           if (act === 'doc') {
             if (mob) await p.getByText('Câu hỏi').first().click();
             await p.getByText('It almost doubled.').click();

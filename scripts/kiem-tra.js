@@ -15,6 +15,8 @@ const FAKE_API = (u) => /\/api\/me/.test(u) ? { user: { id: 'u1', username: 'adm
   : /\/api\/content/.test(u) ? { draft: null, published: null, live: null, versions: [] }
   : /\/api\/leads/.test(u) ? { leads: [] } : /\/api\/users/.test(u) ? { users: [] } : { ok: true };
 const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'chinh-sach-bao-mat/index.html'];
+/* Landing quảng cáo (code cứng, chưa nối Quản trị web): chỉ kiểm không lỗi JS, có form gửi /api/leads, noindex, không có bánh răng */
+const LANDINGS = ['landing/v1/index.html', 'landing/v2/index.html', 'landing/v3/index.html', 'landing/v4/index.html', 'landing/v5/index.html'];
 const srv = http.createServer((q, r) => {
   let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
   if (!f.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
@@ -40,6 +42,11 @@ srv.listen(0, async () => {
         const a = [...d.querySelectorAll('.menu a')].filter((x) => x.getClientRects().length); const r = a.map((x) => x.textContent.trim()).join(' / ');
         return a.length === 2 && /quan-tri\/$/.test(a[0].href) && a[1].href.indexOf('song=1&page=' + encodeURIComponent(pg)) > 0 ? '' : 'sai: ' + r; }, pg);
       check(!g, `${vp.width}px web ${pg}: bánh răng mở 2 lựa chọn Quản trị / Sửa trực tiếp${g ? ' (' + g + ')' : ''}`);
+    }
+    for (const pg of LANDINGS) {
+      errs.length = 0; await p.goto(B + pg); await p.waitForTimeout(400);
+      const r = await p.evaluate(() => ({ form: !!document.querySelector('form[data-lead]'), noidx: /noindex/.test((document.querySelector('meta[name=robots]') || {}).content || ''), gear: !!document.querySelector('.nav-gear'), pop: !!document.querySelector('[data-lead-pop]'), wide: document.documentElement.scrollWidth > innerWidth + 1 }));
+      check(!errs.length && r.form && r.pop && r.noidx && !r.gear && !r.wide, `${vp.width}px landing ${pg}: không lỗi JS, có form + popup đăng ký, noindex, không bánh răng, không tràn ngang${errs.length ? ': ' + errs.join(' | ') : ''}${JSON.stringify(r)}`);
     }
     for (const pg of PAGES) {
       errs.length = 0; await p.goto(B + 'quan-tri/?song=1&page=' + encodeURIComponent(pg)); await p.waitForTimeout(1200);
