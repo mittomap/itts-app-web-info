@@ -1,7 +1,9 @@
 # Đồng bộ website với app: mỗi sáng (8:00 giờ Việt Nam) xem nhánh main của ITTs-Appweb (bản anh đã chốt)
 # có commit mới không; có thì lấy lại dữ liệu, chụp lại ảnh, dựng lại trang và đẩy lên main.
-# Bấm "Run workflow" trong tab Actions để đồng bộ ngay. Đẩy gì lên main thì dựng lại trang và đăng lên GitHub Pages.
-# Cần: Settings › Pages › Source = GitHub Actions.
+# Bấm "Run workflow" trong tab Actions để đồng bộ ngay. Đẩy gì lên main thì dựng lại trang, kiểm tra, rồi đăng lên
+# thetutors.edu.vn (Vercel) và GitHub Pages (bản dự phòng). Kiểm tra lỗi thì dừng, không đăng.
+# Cần: Settings › Pages › Source = GitHub Actions; 3 secret VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# (Settings › Secrets and variables › Actions). Chưa có secret thì bỏ qua bước Vercel, không báo lỗi. Xem README, mục "Triển khai tự động".
 name: Đồng bộ với app
 
 on:
@@ -31,6 +33,10 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
 
@@ -94,6 +100,34 @@ jobs:
           rm -rf _app _site && mkdir _site
           cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets vstep aptis chinh-sach-bao-mat quan-tri _site/
           [ -f CNAME ] && cp CNAME _site/ || true
+
+      # thetutors.edu.vn chạy trên Vercel. Dựng bằng chính vercel.json (npm run build rồi gom vào public/) và đăng bản production.
+      # Chỉ chạy khi đã có đủ 3 secret; chạy trước GitHub Pages để Pages trục trặc cũng không chặn trang chính.
+      - name: Đăng lên thetutors.edu.vn (Vercel)
+        id: vercel
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        run: |
+          npm install -g vercel@latest >/dev/null
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          URL=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "Bản vừa đăng: $URL"
+          echo "url=$URL" >> $GITHUB_OUTPUT
+
+      - name: Mở thử thetutors.edu.vn sau khi đăng
+        if: steps.vercel.outcome == 'success'
+        run: |
+          DOMAIN=$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)
+          sleep 15
+          for p in "" vstep/ aptis/ chinh-sach-bao-mat/ sitemap.xml robots.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/$p")
+            echo "$code https://$DOMAIN/$p"
+            [ "$code" = "200" ] || { echo "::error::https://$DOMAIN/$p trả về $code"; exit 1; }
+          done
+
+      - name: Nhắc cài secret Vercel
+        if: steps.vercel.outcome == 'skipped'
+        run: echo "::notice::Chưa có VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID nên thetutors.edu.vn chưa tự cập nhật (xem README, mục Triển khai tự động)."
 
       - uses: actions/upload-pages-artifact@v3
         with:

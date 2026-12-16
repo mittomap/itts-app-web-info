@@ -1,13 +1,13 @@
 # Website giới thiệu app ITTs
 
-Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** (khóa VSTEP và APTIS), dùng để chạy quảng cáo và lên Google. Không có backend: mọi trang là HTML dựng sẵn, đăng bằng GitHub Pages.
+Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** (khóa VSTEP và APTIS), dùng để chạy quảng cáo và lên Google. Không có backend: mọi trang là HTML dựng sẵn, đăng lên **thetutors.edu.vn** (Vercel) và GitHub Pages (bản dự phòng).
 
 - Trang chủ chung: `/`
 - Trang đích VSTEP: `/vstep/`
 - Trang đích APTIS: `/aptis/`
 - Chính sách bảo mật: `/chinh-sach-bao-mat/`
 
-Địa chỉ hiện tại: https://mittomap.github.io/itts-app-web-info/
+Địa chỉ chính: https://thetutors.edu.vn/ (bản dự phòng: https://mittomap.github.io/itts-app-web-info/)
 
 ## Web luôn đi theo app
 
@@ -32,7 +32,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Early bird: bật/tắt, giờ bắt đầu, số giờ, giá, chữ trên dải | admin app › Bán hàng › Early bird (`A.EARLY`) |
 | Bảng quy đổi điểm VSTEP, điểm XP mỗi câu | `A.VSTEP_LEVELS`, `A.xpRule` (admin app › Cài đặt › Quy tắc học & điểm XP) |
 
-**Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này và đăng lên Pages. Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
+**Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này, kiểm tra rồi đăng lên thetutors.edu.vn và Pages (xem mục Triển khai tự động). Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
 
 **Chạy tay trên máy** (cần Node 18+ và Playwright có Chromium), đặt hai repo cạnh nhau:
 
@@ -90,7 +90,7 @@ Dùng Formspree hay dịch vụ nhận form khác cũng được: dán đường
 
 ## Sửa nội dung: Quản trị web (`/quan-tri/`)
 
-Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://mittomap.github.io/itts-app-web-info/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này; tắt ở Cài đặt › Liên kết và form khi chạy quảng cáo thật. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ). Bánh răng nằm ở góc phải menu, sau nút Đăng ký tư vấn, hiện với mọi người khi công tắc đang bật.
+Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://thetutors.edu.vn/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này; tắt ở Cài đặt › Liên kết và form khi chạy quảng cáo thật. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ). Bánh răng nằm ở góc phải menu, sau nút Đăng ký tư vấn, hiện với mọi người khi công tắc đang bật.
 
 **Menu Quản trị web (16/12/2026, đặt tên theo việc để không lẫn với admin app):**
 - *Hôm nay*: Tổng quan.
@@ -181,23 +181,45 @@ Rút ra từ bản đánh giá landing cũ:
 
 Việc cần làm để SEO tốt hơn:
 
-1. **Gắn tên miền riêng** (dự kiến `thetutors.edu.vn`), xem mục dưới. Trên địa chỉ `github.io/itts-app-web-info/` hiện tại, `robots.txt` không nằm ở gốc tên miền nên Google bỏ qua; có tên miền riêng thì có hiệu lực.
+1. **Tên miền riêng** `thetutors.edu.vn`: đã gắn (16/12/2026), xem mục dưới. Canonical, sitemap, robots đã trỏ về tên miền này.
 2. Thêm trang vào **Google Search Console**, gửi `sitemap.xml`.
 3. Khi chạy quảng cáo có gắn mã đo lường, kiểm tra lại mục 1 của Chính sách bảo mật (trang tự ghi tên công cụ đang dùng).
 
 ## Tên miền riêng
 
-Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạy ở địa chỉ GitHub Pages. Đổi sang tên miền chỉ sửa **một chỗ**: ô Tên miền trong Quản trị web › Cài đặt › Liên kết và form (`settings.domain`).
+Web chạy ở **https://thetutors.edu.vn/**, đặt trên **Vercel** (dev dựng 16/12/2026). Tên miền quản lý ở **PA Việt Nam** (máy chủ tên `ns1.pavietnam.vn`). Tên miền trong trang (canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc, file `CNAME`) lấy từ **một chỗ**: ô Tên miền trong Quản trị web › Cài đặt › Liên kết và form (`settings.domain`, hiện là `thetutors.edu.vn`).
 
-1. **Trỏ DNS** ở nơi quản lý tên miền (nhà đăng ký .edu.vn):
-   - Dùng tên miền gốc `thetutors.edu.vn`: tạo 4 bản ghi **A** trỏ về `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (và nếu có IPv6, 4 bản ghi **AAAA** `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`). Thêm bản ghi **CNAME** `www` → `mittomap.github.io`.
-   - Hoặc dùng tên miền con, ví dụ `app.thetutors.edu.vn`: một bản ghi **CNAME** `app` → `mittomap.github.io`.
-   - Nếu tên miền gốc đang chạy website khác thì không sửa bản ghi A, dùng tên miền con.
-2. **Khai báo trên GitHub:** repo › Settings › Pages › Custom domain, nhập tên miền, bấm Save, đợi kiểm tra DNS xong thì tick **Enforce HTTPS**. Nên xác minh tên miền ở Settings của tài khoản › Pages › Verified domains để không ai khác dùng được.
-3. **Sửa cấu hình:** điền `thetutors.edu.vn` vào ô Tên miền trong Quản trị web rồi Xuất bản. Workflow tự build lại: canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc đổi sang tên miền mới và tạo file `CNAME`.
-4. **Google:** thêm tên miền vào Search Console (xác minh bằng bản ghi TXT), gửi `https://thetutors.edu.vn/sitemap.xml`. Địa chỉ github.io cũ tự chuyển hướng 301 sang tên miền mới nên không mất link đã chia sẻ.
-5. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
+1. **DNS ở PA Việt Nam** (kiểm 16/12/2026: `@` có thêm bản ghi A `127.0.0.1`, `www` chỉ trỏ `127.0.0.1`, cần dev sửa):
+   - `@`: chỉ giữ bản ghi **A** mà Vercel đưa (Vercel › Project › Settings › Domains, hiện là `216.150.1.1`). Xóa bản ghi `127.0.0.1`.
+   - `www`: xóa A `127.0.0.1`, thêm **CNAME** `www` → `cname.vercel-dns.com` (hoặc giá trị Vercel đưa), rồi thêm `www.thetutors.edu.vn` vào Domains của project, đặt chuyển hướng về `thetutors.edu.vn`.
+2. **Google:** thêm tên miền vào Search Console (xác minh bằng bản ghi TXT), gửi `https://thetutors.edu.vn/sitemap.xml`. Địa chỉ github.io vẫn chạy làm bản dự phòng; canonical trỏ về thetutors.edu.vn nên Google tính cho tên miền chính.
+3. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
 
+## Triển khai tự động (CI/CD)
+
+Mỗi lần có commit vào `main` (người sửa code, Quản trị web xuất bản, hoặc lượt đồng bộ với app mỗi sáng), workflow `.github/workflows/dong-bo-app.yml` tự:
+
+1. dựng trang (`scripts/build.js`),
+2. kiểm tra mọi trang và khung xem trước Quản trị web (`scripts/kiem-tra.js`); **lỗi thì dừng, không đăng gì**,
+3. đăng lên **thetutors.edu.vn** bằng Vercel CLI (`vercel pull` → `vercel build --prod` theo `vercel.json` → `vercel deploy --prebuilt --prod`),
+4. mở thử trang chủ, VSTEP, APTIS, chính sách, sitemap, robots trên tên miền thật, phải trả 200,
+5. đăng bản dự phòng lên GitHub Pages.
+
+Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi mail cho người đẩy commit; trang trên mạng giữ nguyên bản trước.
+
+**Cài một lần** (repo › Settings › Secrets and variables › Actions › New repository secret):
+
+| Secret | Lấy ở đâu |
+|---|---|
+| `VERCEL_TOKEN` | vercel.com › Account Settings › Tokens › Create (phạm vi: team chứa project) |
+| `VERCEL_ORG_ID` | file `.vercel/project.json` trên máy đã chạy `vercel link` (khóa `orgId`), hoặc Vercel › Team Settings › Team ID |
+| `VERCEL_PROJECT_ID` | cùng file đó (khóa `projectId`), hoặc Vercel › Project › Settings › Project ID |
+
+Chưa có đủ 3 secret thì bước Vercel tự bỏ qua (có dòng nhắc trong Actions), chỉ GitHub Pages được cập nhật.
+
+**Không đưa tay bằng `vercel --prod` từ máy cá nhân nữa**: bản đưa tay không qua kiểm tra và sẽ bị lượt đẩy sau đè. Nếu project Vercel có nối Git (Settings › Git), có thể để nguyên hoặc tắt; nối Git thì Vercel đăng cả khi kiểm tra lỗi, nên nên tắt để chỉ workflow đăng.
+
+**Quay lại bản trước:** Vercel › Project › Deployments › chọn bản cũ › **Promote to Production** (tức thì), rồi sửa lỗi trên `main`.
 
 **Nhãn nhỏ trên tiêu đề khối** (`.eyebrow`) dạng viên nền nhạt có chấm màu, cỡ 13,5px để dễ thấy. Thanh trên của Quản trị web có nút **Xem web** mở trang chủ ở thẻ mới.
 
