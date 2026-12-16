@@ -139,7 +139,7 @@
 
   /* ---------- Chơi thử: một phần học mini như trong app ----------
      Nối cặp, sắp xếp câu, chọn đáp án, đúng sai, lật thẻ (đã nhớ = đúng). Đúng: +XP, liền 3 câu lên combo (+XP thưởng). Sai: mất 1 tim, bé giải thích.
-     Điểm XP mỗi câu, thưởng combo, số tim lấy đúng quy tắc của app (admin app › Quy tắc học & điểm XP). */
+     Điểm XP mỗi câu, thưởng combo, số tim lấy đúng quy tắc của app (admin app › Cài đặt › Quy tắc học & điểm XP). */
   $$('[data-game]').forEach(function (box) {
     var sets = $$('.gm-set', box), qs = [], fb = $('.gm-fb', box), end = $('.gm-end', box), out = $('.gm-out', box), bar = $('.gm-bar', box);
     var xpR = +box.dataset.xpR || 10, xpC = +box.dataset.xpC || 5, H0 = +box.dataset.hearts || 5;

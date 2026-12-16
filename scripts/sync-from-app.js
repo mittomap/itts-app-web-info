@@ -82,7 +82,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       courses, practice: count(A.PRACTICE), mocks,
       formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
       xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ'), hearts: A.rule ? A.rule('hearts') : 5 } : { right: 10, combo: 5, practiceQ: 5, hearts: 5 },
-      /* Early bird (admin › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
+      /* Early bird (admin app › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
       early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: +A.EARLY.price || 0, priceFull: A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
       /* Cách bán từ 15/12/2026: Khóa lẻ 6/12 tháng (cũng là giá gia hạn) và Trọn bộ của kỳ thi (bundle, có thể kèm mentorMonths tháng Mentor).
@@ -93,9 +93,9 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
       paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
       appBestLabel: A.bestLabel ? A.bestLabel() : '',
-      /* Được tư vấn trước (app: admin › Bán hàng › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */
+      /* Được tư vấn trước (app: admin app › Bán hàng › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */
       consult: A.CONSULT ? { on: A.CONSULT.on !== false, title: A.CONSULT.title || '', sub: A.CONSULT.sub || '', intro: A.CONSULT.intro || '', notePh: A.CONSULT.notePh || '', ok: A.CONSULT.ok || '', doneTitle: A.CONSULT.doneTitle || '', doneText: A.CONSULT.doneText || '' } : null,
-      /* Mentor mua thêm (admin › Bán hàng › Giá Mentor): theo buổi và không giới hạn theo tháng. Gói chấm bài 1-1 (id combo) không đưa lên web */
+      /* Mentor mua thêm (admin app › Bán hàng › Bảng giá, thẻ Mentor): theo buổi và không giới hạn theo tháng. Gói chấm bài 1-1 (id combo) không đưa lên web */
       /* Giờ trực Mentor qua Zoom trong app (admin app › Mentor) */
       trialSes: A.RULES && A.RULES.trialSes != null ? Math.max(0, +A.RULES.trialSes || 0) : 1,
       mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], extra: (A.MENTOR_ROOM.rooms || []).filter((r) => r && r.on !== false && Array.isArray(r.slots) && r.slots.some((x) => x && x.on !== false)).map((r) => ({ name: r.name, slots: r.slots.filter((x) => x && x.on !== false).map((x) => ({ from: x.from, to: x.to })) })), turnMins: A.MENTOR_ROOM.turnMins || 0, freeAsks: A.MENTOR_ROOM.freeAsks == null ? 1 : +A.MENTOR_ROOM.freeAsks || 0 } : null,
@@ -103,7 +103,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
       uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
       contact: A.CONTACT, buddies,
-      /* Module mua thêm (admin › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin › Danh hiệu) */
+      /* Module mua thêm (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
       modules: Object.values(A.MODULES || {}).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
       moduleDiscount: '10%', 
       templates: ((A.qt && A.qt.LIST) || []).map((t) => ({ code: t.code, name: t.name, phase: t.phase, desc: t.desc })),

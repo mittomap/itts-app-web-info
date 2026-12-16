@@ -21,7 +21,7 @@
     const CT = D.contact || {};
     const hotline = String(CT.hotline || '').replace(/\D/g, '');
     const hotlineText = hotline.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
-    /* Số Zalo riêng (Quản trị web › Cài đặt › Số Zalo), trống thì dùng hotline */
+    /* Số Zalo riêng (Quản trị web › Cài đặt › Liên kết và form), trống thì dùng hotline */
     const zaloNum = String(S.zaloPhone || CT.zalo || hotline).replace(/\D/g, '');
     const fanpages = () => { const l = (Array.isArray(S.fanpages) ? S.fanpages : []).map((u) => String(u || '').trim()).filter((u) => /^https?:\/\//.test(u)); return l.length ? l : [CT.facebook].filter(Boolean); };
     const zaloText = zaloNum.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
@@ -29,7 +29,7 @@
     const zalo = String(S.zalo || 'https://zalo.me/{zalo}').replace('{zalo}', zaloNum).replace('{hotline}', hotline);
     const site = (S.domain ? 'https://' + S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : S.githubPagesUrl).replace(/\/?$/, '/');
     const appLink = (hash = '#/') => S.appUrl + hash;
-    /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở admin › Cài đặt › Ra mắt app */
+    /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở Quản trị web › Ưu đãi & ra mắt › Ra mắt app */
     const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
     const launchNote = (cls = '') => PRE_LAUNCH ? `<p class="lp-hold lp-launch${cls ? ' ' + cls : ''}">${ic('calendar', 14)}<span${K('launch.note')}>${T(LN.note)}</span></p>` : '';
 
@@ -253,7 +253,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     };
 
     /* Học phí theo cách bán của app (15/12/2026): Khóa lẻ / Trọn bộ (nổi bật) / Trọn bộ + Mentor, thêm nút "Chưa chắc, cần tư vấn".
-       Giá, tên, quà tặng lấy từ app (A.APP_PLANS); chữ quyền lợi sửa ở Quản trị web › Học phí. {kythi} = kỳ thi của trang, {n} = số khóa trong lộ trình. */
+       Giá, tên, quà tặng lấy từ app (A.APP_PLANS); chữ quyền lợi sửa ở Quản trị web › Khối giá & đăng ký › Học phí. {kythi} = kỳ thi của trang, {n} = số khóa trong lộ trình. */
     const PATHN = (ex) => ex ? ((D.paths || {})[ex] || []).length : Math.max(...Object.values(D.paths || { x: [] }).map((v) => v.length));
     const kyThi = (ex) => ex || 'VSTEP hoặc APTIS';
     const planTx = (t, ex) => String(t || '').replace(/\{kythi\}/g, kyThi(ex)).replace(/\{n\}/g, PATHN(ex)).replace(/\s+/g, ' ').trim();
@@ -305,7 +305,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}<h3>Đã chép nội dung đăng ký</h3><p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}Mở lại Zalo</a></div>
 </form>`; };
 
-    /* Nút liên hệ nổi góc phải (mọi màn hình): bấm mở bảng gồm đăng ký (popup), Zalo, Messenger, gọi. Kênh và chữ sửa trong Quản trị web › Nút liên hệ nổi */
+    /* Nút liên hệ nổi góc phải (mọi màn hình): bấm mở bảng gồm đăng ký (popup), Zalo, Messenger, gọi. Kênh và chữ sửa trong Quản trị web › Cài đặt › Menu và chân trang */
     const fabBlock = () => { const F = C.contactFab || {}; if (F.on === false) return '';
       const KIND = { pop: ['reg', '', 'href="' + zalo + '" target="_blank" rel="noopener" data-pop'], zalo: ['chat', 'b', `href="${zalo}" target="_blank" rel="noopener" data-track="zalo"`], messenger: ['messenger', 'p', ''], call: ['phone', 'g', `href="tel:${hotline}" data-track="call"`], link: ['ext', 'a', ''] };
       const L = (F.items || []).map((x, i) => [x, i]).filter(([x]) => x.on !== false && KIND[x.t]);
@@ -317,7 +317,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 
     /* Popup đăng ký theo cách bán của app: 3 câu hỏi (thi gì → một khóa hay cả lộ trình → có thêm Mentor), hoặc "Chưa chắc, cần tư vấn".
        Bố cục cố định: các phần trả lời đặt chồng trong cùng một ô (.lp-slot), đổi lựa chọn không làm khung đổi chiều cao.
-       Chữ sửa ở Quản trị web › Đăng ký tư vấn › Popup đăng ký; gói, giá, khóa lấy từ app. */
+       Chữ sửa ở Quản trị web › Khối giá & đăng ký › Popup & form đăng ký; gói, giá, khóa lấy từ app. */
     const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, CS = D.consult || {};
       const cs = (k) => Q['tv' + k[0].toUpperCase() + k.slice(1)] || CS[k] || '';
       const EXS = ['VSTEP', 'APTIS'], ex0 = ex || 'VSTEP', CRS = D.courses || [];
@@ -462,7 +462,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <p class="muted sc-foot"${K('sections.quy-doi.foot')}>${T((SEC['quy-doi'] || {}).foot)}</p>
 </div>`;
 
-    /* Early bird trên web (Quản trị web › Early bird): mode 'app' = theo app (mặc định, đọc cả bản app đang chạy),
+    /* Early bird trên web (Quản trị web › Ưu đãi & ra mắt › Early bird trên web): mode 'app' = theo app (mặc định, đọc cả bản app đang chạy),
        'web' = web tự đặt giờ, giá (không đọc app), 'off' = tắt trên web. Chữ điền ở web (label, title, text, btn) thay chữ của app ở cả hai chế độ. */
     const ebData = () => {
       const EW = C.earlyWeb || {}, mode = EW.mode || 'app', txt = {};
@@ -582,7 +582,7 @@ ${fabBlock()}
       on('tien-ich') ? sec('tien-ich', 'tien-ich', `<div class="grid g3 minis">${MINIS()}</div>`) : '',
       on('be-dong-hanh') ? sec('be-dong-hanh', 'be-dong-hanh', buddyBlock()) : ''
     ].join('\n');
-    /* Học từng bước (app dẫn đường) + Mentor mua thêm: giá Mentor lấy từ app (admin app › Bán hàng › Giá Mentor) */
+    /* Học từng bước (app dẫn đường) + Mentor mua thêm: giá Mentor lấy từ app (admin app › Bán hàng › Bảng giá, thẻ Mentor) */
     const guideBlock = () => { const M = C.mentorCard || {}, DM = D.mentor || {};
       const row = (x) => `<div class="mt-row"><span class="sh-tx"><b>${esc(x.name)}</b>${x.sub && !x.unit ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sh-price">${vnd(x.price)}${x.unit ? `<small>/${esc(x.unit)}</small>` : ''}</span></div>`;
       const grp = (k, L) => L && L.length ? `<div class="mt-grp"><span class="lp-l"${K('mentorCard.' + k)}>${T(M[k])}</span>${L.map(row).join('')}</div>` : '';
@@ -591,11 +591,11 @@ ${fabBlock()}
     const guideSec = () => on('dan-buoc') ? sec('dan-buoc', 'dan-buoc', guideBlock()) : '';
     /* Mentor là gói thêm, không bắt buộc: đặt sau Học phí để người xem biết giá app trước (theo audit 15/12) */
     /* Khối Mentor (sau Học phí): giới thiệu theo style các khối tính năng của web (chữ + hình bé), điểm nhấn là gói Trọn bộ + Mentor.
-       Bảng giá Mentor lẻ, chấm Mock chỉ bán trong app. Chữ sửa ở Quản trị web › Học từng bước, Mentor. */
+       Bảng giá Mentor lẻ, chấm Mock chỉ bán trong app. Chữ sửa ở Quản trị web › Khối giới thiệu app › Học từng bước, Mentor. */
     const mentorSec = () => { const M = C.mentorCard || {}, bm = BM(), s = SEC['mentor-them'] || {};
       if (M.on === false || !on('mentor-them') || !bm) return '';
       const ex = VARS.ex || '', pts = (M.points || []);
-      /* Minh họa: màn gọi video với Mentor trong khung điện thoại (dựng bằng HTML, chữ sửa ở Quản trị web › Mentor) */
+      /* Minh họa: màn gọi video với Mentor trong khung điện thoại (dựng bằng HTML, chữ sửa ở Quản trị web › Khối giới thiệu app › Học từng bước, Mentor) */
       const fx = M.callFix || [];
       const callUi = `<div class="phone mt-phone" role="img" aria-label="${esc(M.callTitle || 'Gọi video với Mentor')}"><div class="mc">
         <div class="mc-top"><span class="mc-live"></span><b${K('mentorCard.callTitle')}>${T(M.callTitle || 'Gọi video với Mentor')}</b><span class="mc-time">03:12</span></div>
@@ -624,7 +624,7 @@ ${fabBlock()}
       const all = (C.faq || []).map((f, i) => [f, i, 'faq']).filter(([f]) => !(ex && f.homeOnly));
       return own.concat(all);
     };
-    /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở admin › Đăng ký tư vấn */
+    /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang */
     const ctaRow = (id, ask, btn, pop = '', ex = '', price = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a>${price && on('hoc-phi') && X.price !== '' ? `<a class="btn b-o" href="#hoc-phi" data-src="giữa trang"><span${K('ctas.' + id + '.price')}>${T(X.price || price)}</span></a>` : ''}</div>`; };
     const faqSec = (ex) => { if (!on('hoi-dap')) return ['', []]; const L = faqFor(ex); return [sec('hoi-dap', 'hoi-dap', `<div class="faq">${L.map(([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`, { center: true }), L]; };
 

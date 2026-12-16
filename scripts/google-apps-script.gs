@@ -6,7 +6,7 @@
    2. Xóa mã mẫu, dán toàn bộ file này, bấm Lưu.
    3. Triển khai › Tùy chọn triển khai mới › bánh răng › Ứng dụng web.
       Thực thi với tư cách: Tôi · Người có quyền truy cập: Bất kỳ ai › Triển khai › cấp quyền.
-   4. Chép đường dẫn kết thúc bằng /exec, dán vào Quản trị web › Cài đặt › Nơi nhận form, Lưu và xuất bản.
+   4. Chép đường dẫn kết thúc bằng /exec, dán vào Quản trị web › Cài đặt › Liên kết và form, Lưu và xuất bản.
    Đổi sang Sheet khác: làm lại 4 bước trên ở Sheet mới rồi dán đường dẫn /exec mới vào admin.
    Sửa mã này sau khi đã triển khai: Triển khai › Quản lý triển khai › bút chì › Phiên bản: Phiên bản mới › Triển khai (giữ nguyên đường dẫn).
    Muốn báo qua email mỗi khi có người đăng ký: điền NOTIFY_EMAIL bên dưới.
