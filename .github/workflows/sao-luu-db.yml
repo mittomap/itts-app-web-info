@@ -25,7 +25,8 @@ jobs:
     steps:
       - name: Nhắc cài secret
         if: env.URL_DATABASE == '' || env.BACKUP_PASSPHRASE == ''
-        run: echo "::warning::Chưa sao lưu được: cần secret URL_DATABASE và BACKUP_PASSPHRASE (mật khẩu mã hóa file sao lưu, ít nhất 20 ký tự, cất ở nơi an toàn). Xem docs/bao-mat.md."
+        run: |
+          echo "::warning::Chưa sao lưu được, cần secret URL_DATABASE và BACKUP_PASSPHRASE (mật khẩu mã hóa file sao lưu, ít nhất 20 ký tự, cất ở nơi an toàn). Xem docs/bao-mat.md."
 
       - name: Xuất và mã hóa các bảng web_*
         if: env.URL_DATABASE != '' && env.BACKUP_PASSPHRASE != ''
