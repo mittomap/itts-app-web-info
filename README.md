@@ -216,6 +216,7 @@ Web chạy ở **https://thetutors.edu.vn/**, đặt trên **Vercel** (dev dựn
 1. **DNS ở PA Việt Nam** (kiểm 16/12/2026: `@` có thêm bản ghi A `127.0.0.1`, `www` chỉ trỏ `127.0.0.1`, cần dev sửa):
    - `@`: chỉ giữ bản ghi **A** mà Vercel đưa (Vercel › Project › Settings › Domains, hiện là `216.150.1.1`). Xóa bản ghi `127.0.0.1`.
    - `www`: xóa A `127.0.0.1`, thêm **CNAME** `www` → `cname.vercel-dns.com` (hoặc giá trị Vercel đưa). `www.thetutors.edu.vn` **chuyển hướng 308 về `thetutors.edu.vn`** (anh chốt 16/12/2026): workflow tự gắn `www` vào Domains của project kèm chuyển hướng, và `vercel.json` có thêm luật chuyển hướng theo host để chắc chắn.
+   - Workflow **Kiểm tra tên miền** (`.github/workflows/kiem-tra-ten-mien.yml`) chạy mỗi 3 giờ: in bản ghi DNS của `@` và `www`, mở trang chủ (không mở được thì báo đỏ), báo vàng nếu còn `127.0.0.1` hoặc `www` chưa chuyển hướng.
 2. **Google:** thêm tên miền vào Search Console (xác minh bằng bản ghi TXT), gửi `https://thetutors.edu.vn/sitemap.xml`. Địa chỉ github.io vẫn chạy làm bản dự phòng; canonical trỏ về thetutors.edu.vn nên Google tính cho tên miền chính.
 3. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
 
