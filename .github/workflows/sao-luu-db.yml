@@ -1,0 +1,49 @@
+# Sao lưu database của web mỗi ngày (2 giờ sáng giờ Việt Nam): xuất các bảng web_* (tài khoản quản trị, đăng ký tư vấn, nội dung web...),
+# MÃ HÓA bằng mật khẩu BACKUP_PASSPHRASE rồi lưu vào mục Artifacts của lượt chạy (giữ 30 ngày).
+# Repo công khai: file sao lưu bắt buộc mã hóa; chưa có secret BACKUP_PASSPHRASE thì KHÔNG lưu gì (chỉ nhắc).
+# Không đụng bảng khác trong database dùng chung (bảng users của dev...). Cách khôi phục: docs/bao-mat.md mục Sao lưu.
+name: Sao lưu database web
+
+on:
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sao-luu-db
+  cancel-in-progress: false
+
+jobs:
+  sao-luu:
+    runs-on: ubuntu-latest
+    env:
+      URL_DATABASE: ${{ secrets.URL_DATABASE }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Nhắc cài secret
+        if: env.URL_DATABASE == '' || env.BACKUP_PASSPHRASE == ''
+        run: echo "::warning::Chưa sao lưu được: cần secret URL_DATABASE và BACKUP_PASSPHRASE (mật khẩu mã hóa file sao lưu, ít nhất 20 ký tự, cất ở nơi an toàn). Xem docs/bao-mat.md."
+
+      - name: Xuất và mã hóa các bảng web_*
+        if: env.URL_DATABASE != '' && env.BACKUP_PASSPHRASE != ''
+        run: |
+          set -o pipefail
+          mkdir -p sao-luu
+          F=sao-luu/web-db-$(date -u +%Y%m%d-%H%M).sql.gz.gpg
+          # pg_dump bản mới (chạy trong Docker) đọc được database bản cũ hơn
+          docker run --rm -e URL_DATABASE postgres:17 sh -c 'pg_dump --no-owner --no-privileges -t "public.web_*" "$URL_DATABASE"' \
+            | gzip -9 \
+            | gpg --batch --yes --symmetric --cipher-algo AES256 --pinentry-mode loopback --passphrase-fd 3 -o "$F" 3<<<"$BACKUP_PASSPHRASE"
+          SZ=$(stat -c %s "$F"); echo "Đã sao lưu: $(basename "$F") ($SZ byte, đã mã hóa)"
+          [ "$SZ" -gt 500 ] || { echo "::error::File sao lưu quá nhỏ, có thể chưa xuất được dữ liệu"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        if: env.URL_DATABASE != '' && env.BACKUP_PASSPHRASE != ''
+        with:
+          name: sao-luu-db-${{ github.run_id }}
+          path: sao-luu/
+          retention-days: 30
+          if-no-files-found: error

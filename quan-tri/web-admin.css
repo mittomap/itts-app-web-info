@@ -1,0 +1,133 @@
+/* Trang quản trị website giới thiệu (/quan-tri/).
+   Thành phần ad-* lấy nguyên từ admin app (assets/admin/admin.css, chép từ repo ITTs-Appweb khi đồng bộ).
+   File này chỉ có bộ màu chung (giống app), phần nền cơ bản và các phần riêng của web: khung xem trước, chọn bé, chọn ảnh (tiền tố wa-). */
+:root{
+  --bg:#F2F3F6;--card:#FFFFFF;--ink:#12151C;--ink2:#262B35;--mute:#454C5A;--faint:#646B79;
+  --line:#DADDE3;--line2:#C3C8D1;--soft:#ECEEF2;--soft2:#F6F7F9;
+  --red:#E11D2A;--redD:#A3141F;--redT:#FDECEC;--redI:#B4141F;
+  --grn:#1E9E57;--grnD:#137A42;--grnT:#E3F7EA;--grnI:#11703F;
+  --amb:#B26A00;--ambT:#FFF4E0;--bad:#C2410C;--badT:#FFF1EC;
+  --radius:16px;--shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.5}
+h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:600}
+p{margin:0}
+a{color:var(--redI)}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+
+/* Hai cột: ô sửa | trang thật */
+.wa-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,44%);align-items:start;flex:1}
+.wa-split .ad-content{max-width:none}
+.wa-pv{position:sticky;top:61px;height:calc(100vh - 61px);display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--soft2)}
+.wa-pvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.wa-pvbar select{max-width:220px;height:36px;padding:4px 10px}
+.wa-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--soft);gap:2px}
+.wa-seg button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:8px;background:none;color:var(--mute)}
+.wa-seg button[aria-checked=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.wa-pvx{display:none;margin-left:auto}
+.wa-frame{flex:1;overflow:hidden;position:relative}
+.wa-frame iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+.wa-frame.wa-m{background:var(--soft)}
+.wa-frame.wa-m iframe{left:50%;margin-left:-195px;transform-origin:50% 0;box-shadow:0 0 0 1px var(--line)}
+.wa-pvh{font-size:12.5px;color:var(--faint);padding:6px 12px;border-top:1px solid var(--line);background:var(--card)}
+.wa-pvbtn{display:none}
+@media (max-width:1180px){
+  .wa-split{grid-template-columns:1fr}
+  .wa-pv{display:none;position:fixed;inset:0;top:0;height:100vh;z-index:40;border:0}
+  .wa-pv.open{display:flex}
+  .wa-pvx{display:inline-grid}
+  .wa-pvbtn{display:inline-flex}
+}
+@media (max-width:640px){.wa-pvbtn{padding:0 10px}}
+
+/* Danh sách thẻ con */
+.wa-items{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.wa-items:empty{display:none}
+.wa-it>.ad-grid{padding:4px 18px 16px}
+.wa-it summary b{flex:1;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wa-acts{display:flex;gap:2px;flex:none}
+.ad-f.sw .ad-sw span{font-weight:500}
+
+/* Chọn icon, ảnh */
+.wa-selw{display:flex;gap:8px;align-items:center}
+.wa-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--redT);color:var(--redI);flex:none}
+.wa-img{display:flex;gap:14px;align-items:flex-start}
+.wa-img>img{width:150px;height:96px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:var(--soft2);flex:none}
+.wa-img>div{flex:1;display:flex;flex-direction:column;gap:8px}
+@media (max-width:640px){.wa-img{flex-direction:column}.wa-img>img{width:100%;height:140px}}
+
+/* Chọn bé mặc định: giống thẻ chọn bé của app */
+.wa-bds{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.wa-bd{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.wa-bd:hover{border-color:var(--line2)}
+.wa-bd.on{border-color:var(--bac);background:var(--bacT)}
+.wa-bd input{position:absolute;opacity:0}
+.wa-bd:has(input:focus-visible){outline:3px solid #2563EB;outline-offset:2px}
+.wa-bd b{font-size:15px}.wa-bd small{color:var(--faint);font-size:12.5px}
+.wa-acc{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12px}
+.wa-acc i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.wa-acc em{font-style:normal;font-weight:700;color:var(--bacI);margin-left:4px}
+
+.wa-warn{background:#FFF8F4}
+.wa-toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;transition:.2s;z-index:60;max-width:calc(100vw - 32px)}
+.wa-toast.on{opacity:1;transform:translate(-50%,0)}
+/* Thanh cuộn theo quy chuẩn app cho mọi khung cuộn của quản trị web */
+*{scrollbar-width:auto;scrollbar-color:auto}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}::-webkit-scrollbar-thumb:hover{background:var(--red)}
+
+/* Đăng ký tư vấn: không cần khung xem trước; ô đếm trạng thái gọn */
+.wa-split.nopv{grid-template-columns:minmax(0,1fr)}.wa-split.nopv .wa-pv,.wa-split.nopv~*.wa-pvbtn{display:none}
+.wa-ldst{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.wa-ldst .ad-stat{padding:8px 12px}.wa-ldst .ad-stat b{font-size:20px}
+
+/* Chấm báo, nhãn Ẩn trong menu giữ đúng cỡ (admin.css chép từ app có .ad-ni span{flex:1}) */
+.ad-ni span.ad-dot,.ad-ni span.ad-tag,.ad-gh span.ad-dot{flex:none}
+
+/* Sửa trực tiếp (mở từ nút trên web, ?song=1): trang thật chiếm phần lớn, cột sửa hẹp bên trái */
+@media (min-width:1181px){
+  body.wa-song .ad-side{display:none}
+  body.wa-song #admin{grid-template-columns:minmax(0,1fr)}
+  body.wa-song .wa-split{grid-template-columns:minmax(360px,32%) minmax(0,1fr)}
+}
+/* Nút "Xem trên web" cạnh ô đang sửa */
+.ad-seeapp{margin-top:6px;width:max-content}
+.wa-toast.on{pointer-events:auto}.wa-toast a{color:#fff;font-weight:700;margin-left:6px}
+.ad-ul li>*{min-width:0;overflow-wrap:anywhere}.ad-ul li>b:last-child{text-align:right}
+/* Ô mật khẩu có nút con mắt xem lại (cùng kiểu admin app) */
+.pw-box{position:relative;display:block;width:100%;flex:1 1 200px}
+.pw-box .ad-in{padding-right:42px;width:100%}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;background:none;border-radius:8px;color:var(--mute);cursor:pointer}
+.pw-eye:hover,.pw-eye.on{color:var(--ink);background:var(--redT)}
+.ad-ni>span.ad-tag{overflow:visible}
+/* Máy chủ (16/12/2026): nút tài khoản trên thanh trên, dòng tài khoản đang khóa */
+@media (max-width:640px){.wa-me span{display:none}}
+.ad-tbl tr.ad-off td{opacity:.55}
+.mp-login-card .ad-f{margin:0}
+.ad-f>.pw-box{flex:none}
+.ad-tbl .act .ad-btn+.ad-btn{margin-left:6px}
+.ad-ul li>.ad-btn{flex:none;align-self:center}
+.wa-grow{flex:1}
+.ad-tbl .ad-tag{white-space:nowrap}
+/* Yêu cầu tư vấn: ô lọc đang chọn dùng nền nhạt (không viền màu) */
+.wa-ldst .ad-stat[aria-pressed=true]{background:var(--redT)}.wa-ldst .ad-stat[aria-pressed=true] small{color:var(--ink);font-weight:700}
+/* Lỗi của form hiện ngay dưới form; thông báo hết phiên là chữ thường, không đỏ */
+.wa-ferr{color:var(--red);font-weight:600;margin:10px 0 0}.wa-note{background:var(--soft,#F4F5F7);border-radius:10px;padding:10px 12px}
+/* Bảng trên điện thoại: mỗi dòng thành một thẻ, nhãn cột đứng trước giá trị, nút bấm cao 44px */
+@media (max-width:640px){
+  .ad-tbl.wa-cards thead{display:none}
+  .ad-tbl.wa-cards,.ad-tbl.wa-cards tbody,.ad-tbl.wa-cards tr,.ad-tbl.wa-cards td{display:block;width:auto;max-width:none!important}
+  .ad-tbl.wa-cards tr{padding:12px 16px;border-bottom:1px solid var(--line)}.ad-tbl.wa-cards tr:last-child{border-bottom:0}
+  .ad-tbl.wa-cards td{border:0;padding:3px 0;white-space:normal}
+  .ad-tbl.wa-cards td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:1px}
+  .ad-tbl.wa-cards td[data-l="Người dùng"]::before,.ad-tbl.wa-cards td[data-l="Học viên"]::before{display:none}
+  .ad-tbl.wa-cards td .ad-in{width:100%;min-height:44px}
+  .ad-tbl.wa-cards td.act{text-align:left;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .ad-tbl.wa-cards td.act .ad-btn,.ad-tbl.wa-cards td.act .ad-ib{min-height:44px;min-width:44px;margin:0}
+  .ad-tbl.wa-cards .ad-empty{padding:16px 0}
+}
+@media (max-width:640px){.wa-ldst{display:flex!important;overflow-x:auto;gap:8px;scrollbar-width:none}.wa-ldst .ad-stat{flex:none;min-width:104px}}
+@media (max-width:640px){.ad-tbl.wa-cards td.wa-m-hide{display:none}}

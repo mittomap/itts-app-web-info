@@ -3,7 +3,7 @@
    - Nhận form Đăng ký tư vấn, lưu vào Postgres; Quản trị web xem, sửa, đổi trạng thái, xóa.
    - Nội dung web: bản nháp dùng chung, xuất bản, lịch sử bản (workflow tự dựng lại web từ bản mới nhất).
    Chạy trên Vercel qua api/index.js (vercel.json chuyển mọi /api/* về đây); chạy thử trên máy: node scripts/api-dev.js.
-   Mô tả API và vận hành: README mục "Máy chủ API". */
+   Mô tả API và vận hành: README mục "Máy chủ API"; bảo mật (cookie phiên, CSRF, đường dẫn bí mật của trang quản trị...): docs/bao-mat.md. */
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,10 @@ const db = require('./db');
 
 const ROLES = ['admin', 'editor', 'sales'];
 const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'] };
-const SESSION_DAYS = 30;
+const SESSION_IDLE_DAYS = 7, SESSION_MAX_DAYS = 30; /* phiên tự gia hạn khi còn dùng, tối đa 30 ngày từ lúc đăng nhập */
+const TEMP_PW_DAYS = 3;                              /* mật khẩu tạm phải đổi trong 3 ngày */
+const COOKIE = '__Host-itts_ss';                     /* __Host-: chỉ gửi qua https, đúng tên miền này, Path=/ */
+const CSRF_HEADER = 'x-itts';                        /* trang quản trị gửi kèm; trang lạ không gửi được tiêu đề này mà không qua CORS */
 const LEAD_FIELDS = ['name', 'phone', 'kind', 'plan', 'months', 'price', 'discount', 'promo', 'promoBad', 'owned', 'student', 'exam', 'course', 'goal', 'when', 'note',
   'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref', 'timeVN', 'time'];
 const LEAD_EDIT = ['name', 'phone', 'plan', 'promo', 'exam', 'course', 'when', 'note'];
@@ -33,9 +36,11 @@ const weakPw = (pw, u) => {
 };
 const okUsername = (s) => /^[a-z0-9._-]{3,40}$/i.test(String(s || ''));
 const okEmail = (e) => !e || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+/* Băm giả khi không có tài khoản: trả lời lâu như khi có, để không dò được tên đăng nhập nào tồn tại qua thời gian trả lời */
+const DUMMY_HASH = hashPw(crypto.randomBytes(12).toString('hex'));
 
 const pubUser = (u) => ({ id: u.id, username: u.username, email: u.email, name: u.name, role: u.role, mustChange: !!u.must_change });
-const USER_COLS = 'id, username, email, name, role, disabled, must_change, created_at, last_login_at';
+const USER_COLS = 'id, username, email, name, role, disabled, must_change, temp_until, created_at, last_login_at';
 
 /* ---------- Đọc yêu cầu ---------- */
 async function readBody(req) {
@@ -52,19 +57,37 @@ async function readBody(req) {
   if (!raw) return {};
   try { return JSON.parse(raw); } catch (e) { fail(400, 'bad_json', 'Dữ liệu gửi lên không đúng định dạng'); }
 }
-const ipOf = (req) => String(req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || '').split(',')[0].trim().slice(0, 64);
+/* IP người gọi: Vercel tự ghi x-real-ip / x-vercel-forwarded-for (người ngoài không giả được); máy dev thì lấy x-forwarded-for hoặc socket */
+const ipOf = (req) => String(req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || '').split(',')[0].trim().slice(0, 64);
+
+/* ---------- Cookie phiên ----------
+   Mã phiên nằm trong cookie HttpOnly (JavaScript trên trang không đọc được, lỡ có lỗi XSS cũng không lấy cắp được phiên),
+   Secure (chỉ gửi qua https), SameSite=Strict (trang khác không gửi kèm được: chặn CSRF lớp thứ nhất). */
+const cookieOf = (req) => { const m = new RegExp('(?:^|;\\s*)' + COOKIE + '=([A-Za-z0-9_-]{20,})').exec(String(req.headers.cookie || '')); return m ? m[1] : ''; };
+const setCookie = (res, tok) => res.setHeader('Set-Cookie', tok
+  ? `${COOKIE}=${tok}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_MAX_DAYS * 86400}`
+  : `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+
+/* CSRF lớp thứ hai: yêu cầu thay đổi dữ liệu (và đăng nhập) phải có tiêu đề x-itts và, nếu trình duyệt gửi Origin, Origin phải đúng tên miền này */
+function sameOrigin(req) {
+  if (req.headers[CSRF_HEADER] !== '1') fail(403, 'csrf', 'Yêu cầu không hợp lệ, tải lại trang rồi thử lại');
+  const o = req.headers.origin;
+  if (o && o !== 'null') { let h = ''; try { h = new URL(o).host; } catch (e) { /* sai định dạng */ }
+    if (h !== String(req.headers['x-forwarded-host'] || req.headers.host || '')) fail(403, 'csrf', 'Yêu cầu không hợp lệ, tải lại trang rồi thử lại'); }
+}
 
 async function currentUser(req, { allowMustChange = false } = {}) {
-  const h = String(req.headers.authorization || '');
-  const tok = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
+  const tok = cookieOf(req);
   if (!tok) fail(401, 'no_session', 'Bạn chưa đăng nhập');
   const r = await db.q(
-    `update web_sessions set last_seen_at = now(), expires_at = greatest(expires_at, now() + interval '${SESSION_DAYS} days')
+    `update web_sessions set last_seen_at = now(),
+            expires_at = least(created_at + interval '${SESSION_MAX_DAYS} days', greatest(expires_at, now() + interval '${SESSION_IDLE_DAYS} days'))
        where token_hash = $1 and expires_at > now() returning user_id`, [sha(tok)]);
   if (!r.rows.length) fail(401, 'no_session', 'Phiên đăng nhập đã hết hạn, đăng nhập lại nhé');
   const u = (await db.q('select * from web_users where id = $1', [r.rows[0].user_id])).rows[0];
   if (!u || u.disabled) fail(403, 'disabled', 'Tài khoản đang tạm khóa, liên hệ người quản trị');
   u.tokenHash = sha(tok);
+  if (u.must_change && u.temp_until && new Date(u.temp_until) < new Date()) { await db.q('delete from web_sessions where user_id = $1', [u.id]); fail(401, 'temp_expired', 'Mật khẩu tạm đã quá hạn, nhờ người quản trị đặt mật khẩu tạm mới'); }
   if (u.must_change && !allowMustChange) fail(403, 'must_change', 'Cần đổi mật khẩu tạm trước khi tiếp tục');
   return u;
 }
@@ -72,27 +95,32 @@ const need = (u, what) => { if (!CAN[what].includes(u.role)) fail(403, 'forbidde
 const log = (by, action, target, detail) => db.q('insert into web_admin_log (by_id, action, target, detail) values ($1, $2, $3, $4)', [by, action, String(target || ''), detail ? JSON.stringify(detail) : null]);
 
 /* ---------- Đăng nhập ---------- */
-async function login(req, b) {
+async function login(req, res, b) {
   const name = String(b.login || '').trim().toLowerCase().slice(0, 200), pw = String(b.password || '');
   if (!name || !pw) fail(400, 'bad_login', 'Nhập tên đăng nhập và mật khẩu');
   const ip = ipOf(req);
   const f = (await db.q(
     `select (select count(*) from web_login_fails where login = $1 and at > now() - interval '15 minutes')::int as l,
             (select count(*) from web_login_fails where ip = $2 and $2 <> '' and at > now() - interval '15 minutes')::int as i`, [name, ip])).rows[0];
+  /* Chống dò mật khẩu: một tên đăng nhập sai 8 lần, hoặc một máy sai 30 lần trong 15 phút thì khóa tạm 15 phút */
   if (f.l >= 8 || f.i >= 30) fail(429, 'too_many', 'Sai mật khẩu nhiều lần, đợi 15 phút rồi thử lại');
   const u = (await db.q(`select * from web_users where lower(username) = $1 or (email <> '' and lower(email) = $1) order by (lower(username) = $1) desc limit 1`, [name])).rows[0];
-  if (!u || !checkPw(pw, u.password_hash)) {
+  if (!checkPw(pw, u ? u.password_hash : DUMMY_HASH) || !u) {
     await db.q('insert into web_login_fails (login, ip) values ($1, $2)', [name, ip]);
+    if (f.l + 1 === 8) await log(u ? u.id : null, 'login.locked', name, { ip });
     fail(400, 'wrong_password', 'Tên đăng nhập hoặc mật khẩu chưa đúng');
   }
   if (u.disabled) fail(403, 'disabled', 'Tài khoản đang tạm khóa, liên hệ người quản trị');
+  if (u.must_change && u.temp_until && new Date(u.temp_until) < new Date()) fail(403, 'temp_expired', 'Mật khẩu tạm đã quá hạn, nhờ người quản trị đặt mật khẩu tạm mới');
   const token = crypto.randomBytes(32).toString('base64url');
-  await db.q(`insert into web_sessions (token_hash, user_id, ua, expires_at) values ($1, $2, $3, now() + interval '${SESSION_DAYS} days')`,
+  await db.q(`insert into web_sessions (token_hash, user_id, ua, expires_at) values ($1, $2, $3, now() + interval '${SESSION_IDLE_DAYS} days')`,
     [sha(token), u.id, String(req.headers['user-agent'] || '').slice(0, 200)]);
   await db.q('delete from web_sessions where user_id = $1 and expires_at < now()', [u.id]);
   await db.q('update web_users set last_login_at = now() where id = $1', [u.id]);
   await db.q(`delete from web_login_fails where at < now() - interval '1 day'`);
-  return { token, user: pubUser(u) };
+  await log(u.id, 'login', u.username, { ip });
+  setCookie(res, token);
+  return { user: pubUser(u) };
 }
 
 async function changePassword(u, b) {
@@ -101,7 +129,7 @@ async function changePassword(u, b) {
   if (!u.must_change && !checkPw(String(b.old || ''), u.password_hash)) fail(400, 'wrong_password', 'Mật khẩu hiện tại chưa đúng');
   if (weakPw(nw, u)) fail(400, 'weak_password', 'Mật khẩu mới cần ít nhất 8 ký tự, không trùng tên đăng nhập hay email, không dùng mật khẩu dễ đoán');
   if (checkPw(nw, u.password_hash)) fail(400, 'same_password', 'Mật khẩu mới phải khác mật khẩu cũ');
-  const r = await db.q('update web_users set password_hash = $2, must_change = false where id = $1 returning *', [u.id, hashPw(nw)]);
+  const r = await db.q('update web_users set password_hash = $2, must_change = false, temp_until = null where id = $1 returning *', [u.id, hashPw(nw)]);
   await db.q('delete from web_sessions where user_id = $1 and token_hash <> $2', [u.id, u.tokenHash]); /* đăng xuất các máy khác */
   await log(u.id, 'password.change', u.username);
   return { user: pubUser(r.rows[0]) };
@@ -118,7 +146,7 @@ async function addUser(me, b) {
   if (!ROLES.includes(b.role)) fail(400, 'bad_role', 'Chọn vai trò');
   if (String(b.password || '').length < 8) fail(400, 'weak_password', 'Mật khẩu tạm cần ít nhất 8 ký tự');
   if ((await db.q('select 1 from web_users where lower(username) = lower($1)', [username])).rows.length) fail(400, 'username_taken', 'Tên đăng nhập đã có người dùng');
-  const r = await db.q(`insert into web_users (username, email, name, role, password_hash, must_change) values ($1, $2, $3, $4, $5, true) returning ${USER_COLS}`,
+  const r = await db.q(`insert into web_users (username, email, name, role, password_hash, must_change, temp_until) values ($1, $2, $3, $4, $5, true, now() + interval '${TEMP_PW_DAYS} days') returning ${USER_COLS}`,
     [username, email, String(b.name || '').trim().slice(0, 80), b.role, hashPw(b.password)]);
   await log(me.id, 'user.add', username, { role: b.role });
   return { user: r.rows[0] };
@@ -131,7 +159,7 @@ async function patchUser(me, id, b) {
   if (b.disabled !== undefined) add('disabled', !!b.disabled);
   if (b.name !== undefined) add('name', String(b.name).trim().slice(0, 80));
   if (b.email !== undefined) { const e = String(b.email).trim().toLowerCase(); if (!okEmail(e)) fail(400, 'bad_email', 'Email chưa đúng'); add('email', e); }
-  if (b.password) { if (String(b.password).length < 8) fail(400, 'weak_password', 'Mật khẩu tạm cần ít nhất 8 ký tự'); add('password_hash', hashPw(b.password)); sets.push('must_change = true'); }
+  if (b.password) { if (String(b.password).length < 8) fail(400, 'weak_password', 'Mật khẩu tạm cần ít nhất 8 ký tự'); add('password_hash', hashPw(b.password)); sets.push('must_change = true', `temp_until = now() + interval '${TEMP_PW_DAYS} days'`); }
   if (!sets.length) fail(400, 'nothing', 'Không có gì để sửa');
   if (id === me.id && ((b.role !== undefined && b.role !== 'admin') || b.disabled)) fail(400, 'self', 'Không tự bỏ quyền quản trị hay tự khóa tài khoản của mình');
   const r = await db.q(`update web_users set ${sets.join(', ')} where id = $1 returning ${USER_COLS}`, p);
@@ -171,12 +199,18 @@ async function copyToSheet(data, extra) {
 
 async function addLead(req, b) {
   if (b.website) return { ok: true }; /* ô ẩn chống máy tự điền */
+  if (b._ms !== undefined && +b._ms < 1500) return { ok: true }; /* gửi chưa tới 1,5 giây sau khi mở trang: máy tự điền, bỏ qua lặng lẽ */
   const name = clip(b.name, 80).trim(), phone = String(b.phone || '').replace(/[\s.-]/g, '').replace(/^\+84/, '0');
   if (name.length < 2) fail(400, 'bad_name', 'Bạn nhập họ tên giúp trung tâm nhé');
   if (!/^0\d{9}$/.test(phone)) fail(400, 'bad_phone', 'Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0');
   const ip = ipOf(req);
   const n = +(await db.q(`select count(*) from web_leads where ip = $1 and $1 <> '' and created_at > now() - interval '1 hour'`, [ip])).rows[0].count;
   if (n >= 15) fail(429, 'too_many', 'Bạn đã gửi nhiều lần, trung tâm sẽ gọi lại sớm');
+  /* Một số điện thoại tối đa 5 lượt / ngày; cả web tối đa 300 lượt / giờ (bị gửi rác hàng loạt thì database không bị lấp đầy) */
+  const lim = (await db.q(`select (select count(*) from web_leads where phone = $1 and created_at > now() - interval '1 day')::int as p,
+                                  (select count(*) from web_leads where created_at > now() - interval '1 hour')::int as a`, [phone])).rows[0];
+  if (lim.p >= 5) fail(429, 'too_many', 'Số này đã đăng ký rồi, trung tâm sẽ gọi lại sớm');
+  if (lim.a >= 300) fail(429, 'busy', 'Hệ thống đang nhận quá nhiều đăng ký, bạn nhắn Zalo hoặc gọi hotline giúp trung tâm nhé');
   const dup = (await db.q(`select id from web_leads where phone = $1 and created_at > now() - interval '2 minutes' and coalesce(data->>'plan', '') = $2 and coalesce(data->>'note', '') = $3`, [phone, clip(b.plan), clip(b.note)])).rows[0];
   if (dup) return { ok: true, id: +dup.id, dup: true }; /* bấm gửi 2 lần */
   const data = {}; LEAD_FIELDS.forEach((k) => { if (b[k] !== undefined && b[k] !== '') data[k] = clip(b[k]); });
@@ -191,13 +225,15 @@ async function addLead(req, b) {
    máy chủ đã gửi kèm (người ngoài không đoán được). to = null: Quản trị web chưa đặt, Apps Script dùng NOTIFY_EMAIL của nó. */
 async function notifyTo(query) {
   const id = String(query.id || ''), k = String(query.k || '');
-  if (!/^\d+$/.test(id) || !/^[0-9a-f]{32}$/.test(k)) return { to: [] };
+  /* valid: đăng ký này đúng do máy chủ chép sang. Apps Script bản mới chỉ ghi vào Sheet khi valid, nên ai biết đường dẫn /exec
+     (lộ trong repo công khai) cũng không gửi rác thẳng vào Sheet được. */
+  if (!/^\d+$/.test(id) || !/^[0-9a-f]{32}$/.test(k)) return { valid: false, to: [] };
   const r = await db.q(`update web_leads set sheet_key = null where id = $1 and sheet_key = $2 and created_at > now() - interval '15 minutes' returning id`, [id, k]);
-  if (!r.rows.length) return { to: [] };
+  if (!r.rows.length) return { valid: false, to: [] };
   const L = (await liveContent()).leadForm || {};
-  if (L.notifyOn === false) return { to: [] };
+  if (L.notifyOn === false) return { valid: true, to: [] };
   const to = String(L.notifyEmails || '').split(/[\s,;]+/).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).slice(0, 5);
-  return { to: to.length ? to : null };
+  return { valid: true, to: to.length ? to : null };
 }
 
 async function listLeads(query) {
@@ -283,6 +319,71 @@ async function restore(me, b) {
   return getContent();
 }
 
+/* ---------- Đường dẫn bí mật của trang Quản trị web ----------
+   Trang quản trị không nằm ở thư mục công khai: máy chủ trả trang này chỉ khi đường dẫn đúng bằng admin_path (bảng web_settings,
+   đổi ở Quản trị web › Tài khoản › Địa chỉ trang quản trị). Sai đường dẫn thì trả đúng trang 404 như mọi trang không có,
+   nên không dò ra được. Chưa đặt thì dùng biến ADMIN_PATH trên Vercel, chưa có nữa thì /quan-tri/ (trang quản trị nhắc đổi).
+   Quên địa chỉ: đặt biến ADMIN_PATH_FORCE trên Vercel (thắng database) hoặc đọc trong database, xem docs/bao-mat.md. */
+const RESERVED = ['api', 'assets', 'vstep', 'aptis', 'chinh-sach-bao-mat', 'quan-tri', 'admin', 'administrator', 'login', 'dang-nhap', 'wp-admin', 'quantri', 'quan-ly', 'dashboard', 'cpanel'];
+const okAdminPath = (s) => /^[a-z0-9][a-z0-9-]{7,62}$/.test(s) && !RESERVED.includes(s);
+let pathCache = null;
+const envPath = (k) => /^[a-z0-9][a-z0-9-]{2,62}$/.test(process.env[k] || '') ? process.env[k] : '';
+/* fresh: đọc lại database (đường dẫn gõ vào không khớp bản nhớ: có thể máy chủ khác vừa đổi). Database lỗi thì báo lỗi,
+   không tạm quay về /quan-tri/ (để địa chỉ dễ đoán không tự mở lại khi database trục trặc). */
+async function adminPath(fresh) {
+  if (!fresh && pathCache && Date.now() - pathCache.at < 30000) return pathCache;
+  let v = envPath('ADMIN_PATH_FORCE'), source = v ? 'force' : 'default';
+  if (!v) {
+    try { const r = await db.q(`select value from web_settings where key = 'admin_path'`); if (r.rows[0]) { v = r.rows[0].value; source = 'db'; } }
+    catch (e) { if (e.code !== '42P01') throw new HttpError(503, 'db', 'Máy chủ đang trục trặc, thử lại sau ít phút'); /* 42P01: chưa có bảng (chưa chạy tạo bảng) */ }
+  }
+  if (!v && envPath('ADMIN_PATH')) { v = envPath('ADMIN_PATH'); source = 'env'; }
+  pathCache = { path: v || 'quan-tri', source, at: Date.now() };
+  return pathCache;
+}
+async function getSecurity() { const a = await adminPath(); return { adminPath: a.path, source: a.source }; }
+async function setSecurity(me, b) {
+  if (envPath('ADMIN_PATH_FORCE')) fail(400, 'forced', 'Địa chỉ đang được đặt cố định bằng biến ADMIN_PATH_FORCE trên Vercel. Xóa biến đó rồi mới đổi ở đây được');
+  const v = String(b.adminPath || '').trim().toLowerCase().replace(/^\/+|\/+$/g, '');
+  if (!okAdminPath(v)) fail(400, 'bad_path', 'Đường dẫn 8–63 ký tự: chữ thường không dấu, số, dấu gạch; không dùng từ dễ đoán như admin, quan-tri, login');
+  await db.q(`insert into web_settings (key, value, updated_by) values ('admin_path', $1, $2)
+              on conflict (key) do update set value = excluded.value, updated_by = excluded.updated_by, updated_at = now()`, [v, me.id]);
+  pathCache = null;
+  await log(me.id, 'security.admin_path', '(đã đổi)'); /* không ghi đường dẫn mới vào nhật ký */
+  return getSecurity();
+}
+
+/* File của trang quản trị: bản thu gọn do scripts/dong-goi.js tạo trong server/_admin (lúc dựng trên Vercel), máy dev dùng quan-tri/ */
+const ADMIN_FILES = { '': 'index.html', 'index.html': 'index.html', 'du-lieu.js': 'du-lieu.js', 'render.js': 'render.js', 'admin.js': 'admin.js', 'admin.css': 'admin.css', 'web-admin.css': 'web-admin.css' };
+const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' };
+const readAdminFile = (f) => {
+  for (const d of [path.join(__dirname, '_admin'), path.join(__dirname, '..', 'quan-tri')]) { try { return fs.readFileSync(path.join(d, f)); } catch (e) { /* thử chỗ sau */ } }
+  return null;
+};
+const ADMIN_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://mittomap.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self'; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+function notFound(res) {
+  let html = null; try { html = fs.readFileSync(path.join(__dirname, '..', '404.html')); } catch (e) { /* không có file */ }
+  res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+  res.end(html || 'Không tìm thấy trang');
+}
+async function adminPage(req, res, query) {
+  const slug = String(query.s || ''), f = String(query.f || '');
+  const same = (a) => slug.length === a.path.length && crypto.timingSafeEqual(Buffer.from(slug), Buffer.from(a.path));
+  let a = await adminPath();
+  if (!same(a) && Date.now() - a.at > 2000) a = await adminPath(true);
+  if (!same(a) || !Object.prototype.hasOwnProperty.call(ADMIN_FILES, f)) return notFound(res);
+  if (query.d !== '1') { res.statusCode = 308; res.setHeader('Location', '/' + slug + '/'); return res.end(); } /* thiếu dấu / cuối: file đi kèm tải hỏng */
+  const file = ADMIN_FILES[f], body = readAdminFile(file);
+  if (!body) return notFound(res);
+  res.statusCode = 200;
+  res.setHeader('Content-Type', TYPES[file.split('.').pop()]);
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  res.setHeader('Referrer-Policy', 'no-referrer'); /* không để lộ đường dẫn bí mật qua Referer khi bấm link ra ngoài */
+  res.setHeader('Content-Security-Policy', ADMIN_CSP);
+  res.end(body);
+}
+
 /* ---------- Bộ định tuyến ---------- */
 function send(res, status, obj) {
   res.statusCode = status;
@@ -291,11 +392,17 @@ function send(res, status, obj) {
   res.end(JSON.stringify(obj));
 }
 
-async function route(req) {
+/* Đường dẫn công khai (form trên web, Apps Script, CI): cho mọi trang gọi (CORS *), không cần cookie.
+   Mọi đường dẫn khác chỉ gọi được từ chính tên miền này, kèm cookie phiên và tiêu đề x-itts. */
+const PUBLIC = (p, m) => (p === '/api/health' && m === 'GET') || (p === '/api/leads' && (m === 'POST' || m === 'OPTIONS')) || (p === '/api/leads/notify' && m === 'GET');
+const pathOf = (url) => (url.searchParams.get('__p') !== null ? '/api/' + url.searchParams.get('__p') : url.pathname).replace(/\/+$/, '') || '/';
+
+async function route(req, res) {
   const url = new URL(req.url, 'http://x');
-  const p = (url.searchParams.get('__p') !== null ? '/api/' + url.searchParams.get('__p') : url.pathname).replace(/\/+$/, '') || '/';
+  const p = pathOf(url);
   const query = Object.fromEntries(url.searchParams);
   const m = req.method;
+  if (m !== 'GET' && m !== 'HEAD' && !PUBLIC(p, m)) sameOrigin(req);
   const body = m === 'POST' || m === 'PUT' || m === 'PATCH' ? await readBody(req) : {};
 
   if (p === '/api/health' && m === 'GET') {
@@ -305,14 +412,15 @@ async function route(req) {
   }
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
   if (p === '/api/leads/notify' && m === 'GET') return notifyTo(query);
-  if (p === '/api/auth/login' && m === 'POST') return login(req, body);
+  if (p === '/api/auth/login' && m === 'POST') return login(req, res, body);
   if (p === '/api/auth/logout' && m === 'POST') {
-    const tok = String(req.headers.authorization || '').replace(/^Bearer /, '').trim();
+    const tok = cookieOf(req);
     if (tok) await db.q('delete from web_sessions where token_hash = $1', [sha(tok)]);
+    setCookie(res, '');
     return { ok: true };
   }
   if (p === '/api/auth/password' && m === 'POST') return changePassword(await currentUser(req, { allowMustChange: true }), body);
-  if (p === '/api/me' && m === 'GET') return { user: pubUser(await currentUser(req, { allowMustChange: true })) };
+  if (p === '/api/me' && m === 'GET') return { user: pubUser(await currentUser(req, { allowMustChange: true })), adminPath: (await adminPath()).path }; /* bánh răng trên web luôn trỏ địa chỉ hiện tại */
 
   const u = await currentUser(req);
   if (p === '/api/leads' && m === 'GET') { need(u, 'leads'); return listLeads(query); }
@@ -329,22 +437,32 @@ async function route(req) {
   if (p === '/api/users' && m === 'POST') { need(u, 'users'); return addUser(u, body); }
   mm = p.match(/^\/api\/users\/([^/]+)$/);
   if (mm && m === 'PATCH') { need(u, 'users'); return patchUser(u, mm[1], body); }
+  if (p === '/api/settings/security' && m === 'GET') { need(u, 'users'); return getSecurity(); }
+  if (p === '/api/settings/security' && m === 'PUT') { need(u, 'users'); return setSecurity(u, body); }
   fail(404, 'not_found', 'Không có đường dẫn này');
 }
 
 async function handler(req, res) {
-  /* Đăng nhập bằng mã phiên trong tiêu đề Authorization (không dùng cookie), nên cho mọi trang gọi:
-     thetutors.edu.vn, bản dự phòng GitHub Pages, máy dev */
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Max-Age', '86400');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  const url = new URL(req.url, 'http://x'), p = pathOf(url);
+  if (p === '/api/__trang') {
+    try { return await adminPage(req, res, Object.fromEntries(url.searchParams)); }
+    catch (e) { if (!(e instanceof HttpError)) console.error('Lỗi trang quản trị:', e && e.message); res.statusCode = 503; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Retry-After', '60'); return res.end('Máy chủ đang trục trặc, thử lại sau ít phút.'); }
+  }
+  /* CORS chỉ mở cho đường dẫn công khai (form ở bản dự phòng GitHub Pages gọi sang tên miền chính). Đường dẫn quản trị không có CORS:
+     trang ở tên miền khác không đọc được, không gửi được yêu cầu kèm tiêu đề x-itts. */
+  if (PUBLIC(p, req.method)) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
   if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   try {
-    send(res, 200, await route(req));
+    send(res, 200, await route(req, res));
   } catch (e) {
     const known = e instanceof HttpError;
-    if (!known) console.error(e);
+    if (!known) console.error('Lỗi máy chủ:', e && e.message); /* chỉ ghi lời báo lỗi, không in cả yêu cầu (có thể chứa mật khẩu) ra nhật ký */
     send(res, known ? e.status : 500, known ? { error: e.code, message: e.message } : { error: 'server', message: 'Máy chủ đang trục trặc, thử lại sau ít phút' });
   }
 }

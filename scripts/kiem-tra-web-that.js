@@ -1,16 +1,39 @@
 /* Sau khi đăng: mở Quản trị web trên tên miền thật (máy tính + điện thoại, có và không có dấu / cuối) bằng Chromium,
    phải thấy màn đăng nhập có nút Đăng nhập, thử một mật khẩu sai phải thấy báo lỗi (JS chạy, máy chủ và database trả lời).
+   Trang quản trị ở đường dẫn bí mật (Quản trị web › Tài khoản): script đọc đường dẫn trong database (URL_DATABASE của CI),
+   KHÔNG in đường dẫn ra nhật ký (nhật ký Actions của repo công khai ai cũng xem được).
+   Kiểm thêm bảo mật (chỉ đọc, không gửi form): header bảo mật, /quan-tri/ trả 404 khi đã đặt đường dẫn riêng, API quản trị
+   không cookie trả 401, thiếu tiêu đề chống CSRF trả 403, không mở CORS, robots.txt không nhắc trang quản trị.
    Không đăng nhập thật, không gửi form. Ảnh chụp lưu vào _kiem-tra/ (workflow đưa lên mục Artifacts của lượt chạy).
    Chạy: node scripts/kiem-tra-web-that.js [tên miền]. Lỗi thì thoát mã 1. */
 const fs = require('fs');
 const { chromium } = require('playwright');
 const DOMAIN = process.argv[2] || 'thetutors.edu.vn';
 const ORIGIN = (/^localhost/.test(DOMAIN) ? 'http://' : 'https://') + DOMAIN; /* localhost:8787 để thử trên máy dev */
+async function adminPath() {
+  if (!process.env.URL_DATABASE) return 'quan-tri';
+  const db = require('../server/db');
+  try { const r = await db.q(`select value from web_settings where key = 'admin_path'`); return (r.rows[0] && r.rows[0].value) || process.env.ADMIN_PATH || 'quan-tri'; }
+  catch (e) { return 'quan-tri'; } finally { await db.close().catch(() => {}); }
+}
 (async () => {
   fs.mkdirSync('_kiem-tra', { recursive: true });
-  const b = await chromium.launch(); let fail = 0;
+  let fail = 0; const check = (ok, m) => { console.log((ok ? 'ok   ' : 'FAIL ') + m); if (!ok) fail++; };
+  const AP = await adminPath(), hide = (t) => String(t).split(AP).join('<đường-dẫn-quản-trị>');
+  const B = ORIGIN;
+  /* Bảo mật, kiểm bằng yêu cầu thường */
+  { const r = await fetch(B + '/'); const h = (k) => r.headers.get(k) || '';
+    for (const k of ['strict-transport-security', 'content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy']) check(!!h(k), 'trang chủ có header ' + k);
+    const rb = await (await fetch(B + '/robots.txt')).text(); check(!/quan-tri|admin/i.test(rb), 'robots.txt không nhắc trang quản trị');
+    if (AP !== 'quan-tri') { const q = await fetch(B + '/quan-tri/', { redirect: 'manual' }); check(q.status === 404, '/quan-tri/ trả 404 (trang quản trị đã ở đường dẫn riêng): ' + q.status); }
+    else console.log('CHÚ Ý trang quản trị còn ở /quan-tri/ mặc định: vào Quản trị web › Tài khoản › Địa chỉ trang quản trị để đổi');
+    const ad = await fetch(B + '/' + AP + '/'); check(ad.status === 200 && /noindex/.test(ad.headers.get('x-robots-tag') || ''), 'trang quản trị mở được, có X-Robots-Tag noindex');
+    const u = await fetch(B + '/api/users'); check(u.status === 401 && !u.headers.get('access-control-allow-origin'), 'API quản trị không cookie: 401, không mở CORS (' + u.status + ')');
+    const c = await fetch(B + '/api/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); check(c.status === 403, 'thiếu tiêu đề chống CSRF: 403 (' + c.status + ')');
+    const pre = await fetch(B + '/api/users', { method: 'OPTIONS', headers: { Origin: 'https://ke-xau.example', 'Access-Control-Request-Method': 'PUT' } }); check(!pre.headers.get('access-control-allow-origin'), 'trang lạ không được phép gọi API quản trị (CORS)'); }
+  const b = await chromium.launch();
   for (const [tag, vp] of [['may-tinh', { width: 1440, height: 900 }], ['dien-thoai', { width: 390, height: 844, isMobile: true }]]) {
-    for (const path of ['/quan-tri/', '/quan-tri']) {
+    for (const path of ['/' + AP + '/', '/' + AP]) {
       const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile });
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
       let msg = '';
@@ -22,16 +45,16 @@ const ORIGIN = (/^localhost/.test(DOMAIN) ? 'http://' : 'https://') + DOMAIN; /*
         await p.waitForSelector('[role=alert]', { timeout: 25000 });
         msg = await p.textContent('[role=alert]');
       } catch (e) { errs.push(e.message); }
-      const f = `_kiem-tra/${tag}${path.replace(/\//g, '_')}.png`; await p.screenshot({ path: f }).catch(() => {});
+      const f = `_kiem-tra/${tag}${path.endsWith('/') ? '_co-dau-cuoi' : '_khong-dau-cuoi'}.png`; await p.screenshot({ path: f }).catch(() => {});
       const ok = !errs.length;
-      console.log((ok ? 'ok   ' : 'FAIL ') + `${tag} ${ORIGIN}${path}: ${ok ? 'màn đăng nhập chạy, báo "' + msg.trim() + '"' : errs.join(' | ')}`);
-      if (!ok) fail++;
+      check(ok, hide(`${tag} trang quản trị ${path.endsWith('/') ? '(có / cuối)' : '(không / cuối)'}: ${ok ? 'màn đăng nhập chạy, báo "' + msg.trim() + '"' : errs.join(' | ')}`));
       await ctx.close();
     }
   }
   /* Khách (chưa đăng nhập) không thấy bánh răng Quản trị web */
   { const p = await b.newPage(); await p.goto(ORIGIN + '/', { waitUntil: 'load', timeout: 30000 }).catch(() => {}); await p.waitForTimeout(1500);
     const vis = await p.evaluate(() => [...document.querySelectorAll('.nav-gear')].some((g) => g.getClientRects().length));
-    console.log((vis ? 'FAIL ' : 'ok   ') + 'khách xem trang chủ ' + (vis ? 'VẪN thấy' : 'không thấy') + ' bánh răng Quản trị web'); if (vis) fail++; await p.close(); }
+    check(!vis, 'khách xem trang chủ ' + (vis ? 'VẪN thấy' : 'không thấy') + ' bánh răng Quản trị web');
+    const src = await p.content(); check(!src.includes('/' + AP + '/') && !/\/quan-tri\//.test(src), 'mã trang chủ không chứa đường dẫn trang quản trị'); await p.close(); }
   await b.close(); process.exit(fail ? 1 : 0);
 })();
