@@ -28,7 +28,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
-| Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom |
+| Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom. Trình duyệt đã tự thu nhỏ (Ctrl −, tỉ lệ màn hình nhỏ) thì web bớt phần thu 90% như app (16/12/2026); chữ nhỏ nhất 12px, theo docs/10 của repo app |
 | Early bird: bật/tắt, giờ bắt đầu, số giờ, giá, chữ trên dải | admin › Bán hàng › Early bird (`A.EARLY`) |
 | Bảng quy đổi điểm VSTEP, điểm XP mỗi câu | `A.VSTEP_LEVELS`, `A.xpRule` (admin › Cài đặt) |
 
@@ -154,6 +154,8 @@ Rút ra từ bản đánh giá landing cũ:
 
 ## Thiết kế
 
+**Sidebar Quản trị web (16/12/2026):** cùng kiểu app học viên và admin app: logo, cỡ dòng, bo góc, line icon, màu mục đang chọn. Sửa kiểu ở một chỗ thì sửa cả ba để giữ đồng bộ.
+
 Đồng bộ với app: font Lexend, nền `#F2F3F6`, thẻ trắng bo 16px, nút `.btn.b-r` nền nhạt viền màu nhấn, thanh chọn dạng viên `.sh-seg`, nhãn `.tag`, lời bé `.bd-bub`, line icon nét 2 của app, khối đầu trang (`.hero-band`) và chân trang tràn hết bề ngang màn hình, nền nhạt theo màu bé, nội dung vẫn canh theo khung giữa; khung chào có họa tiết theo bé. Menu: VSTEP, APTIS là trang riêng; Lập lộ trình, Học phí, Hỏi đáp là mục nhảy tới khối trên trang đang xem, ngăn bằng một vạch (điện thoại có nhãn nhóm, sửa ở Quản trị web › Menu). Chọn bé ở mục Bạn đồng hành thì màu nhấn cả trang đổi theo bé (giống app, lưu ở `localStorage['itts-web-bd']`). Góc phải mọi trang có nút liên hệ nổi hình bé mặc định (Quản trị web › Cài đặt chung, đổi theo nếu người xem chọn bé khác ở mục Bạn đồng hành) kèm nhãn ngắn và chấm xanh; nút chính dạng viên bo tròn, bóng mềm. Bấm mở bảng gồm Đăng ký (mở popup), Zalo, Messenger, Gọi; nút tự ẩn khi người xem đang ở form đăng ký cuối trang. Kênh và chữ sửa ở Quản trị web › Menu và chân trang.
 
 ## SEO và quảng cáo
@@ -230,7 +232,7 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - 15/12: anh bỏ chế độ "giữ chỗ, ra mắt" (`launch.on` = false, code giữ lại). Web lại như app đang chạy: "Học ngay", nút Mở app học, hạn tính từ ngày mua.
 - Học từng bước (`guideSteps[].img`): mỗi bước có ảnh chụp thật của app trong khung điện thoại (lộ trình, trang chủ Học tiếp, Sổ tay), cắt phần đầu màn hình. Trên điện thoại ảnh nhỏ nằm bên trái chữ. Đổi ảnh ở admin › Học từng bước. Script đồng bộ chụp thêm màn `so-tay`.
 - Nút đăng ký giữa trang (`ctas`, admin › Cài đặt › Nút đăng ký giữa trang): sau phần tính năng chi tiết (trang VSTEP, APTIS) và sau bảng quy đổi điểm (VSTEP, mở popup chọn sẵn Một khóa). Dùng chung kiểu dòng "Chưa chắc" ở Học phí.
-- Mentor qua Zoom (app 08c48a9): đồng bộ `mentorRoom` (ca trực, phút mỗi lượt) từ `A.MENTOR_ROOM`. Biến `{mentorHours}`, `{mentorTurn}` dùng trong khối Mentor; không hứa trả lời tức thì ngoài giờ.
+- Mentor qua Zoom (app 08c48a9): đồng bộ `mentorRoom` (ca trực, phút mỗi lượt) từ `A.MENTOR_ROOM`. Biến `{mentorHours}`, `{mentorTurn}` dùng trong khối Mentor; không hứa trả lời tức thì ngoài giờ. *Từ 16/12/2026 khối Mentor phía học viên không còn ghi chữ Zoom và giờ trực (xem mục Khối Mentor ở trên); app không còn phân ca.*
 - Chữ trên web gọi các bé là "bạn đồng hành" (khách lần đầu chưa hiểu "bé"); tên riêng Bé Cam, Bé Đào, Bé Dâu giữ nguyên, giới thiệu ở khối Bạn đồng hành qua `{buddyCount}`, `{buddyNames}`. Admin web và app vẫn dùng "bé". Thẻ clip ở Bên trong app có rãnh nhạt dưới thanh tiến độ.
 - Ghi chú dưới bảng giá viết lại ngắn: "Đã có khóa lẻ? Lên Trọn bộ…" (giá thường: chỉ trả phần chênh lệch; Early bird: `earlyWeb.upNote` giá như người mới). "Học phí không hoàn lại" tách thành dòng nhỏ riêng `sections.hoc-phi.fine`.
 
