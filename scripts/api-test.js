@@ -14,13 +14,16 @@ const { handler } = require('../server/app');
 const { pull, markLive } = require('./lay-noi-dung');
 
 let base;
+/* token = cookie phiên ("__Host-itts_ss=..."), lấy từ Set-Cookie lúc đăng nhập (đặt vào body.token cho gọn). Mặc định gửi kèm tiêu đề
+   chống CSRF như trang quản trị; muốn thử thiếu thì truyền headers { 'X-ITTs': '' }. */
 async function call(method, path, body, token, headers = {}) {
-  const r = await fetch(base + path, {
-    method,
-    headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}, headers),
-    body: body === undefined ? undefined : JSON.stringify(body)
-  });
-  return { status: r.status, body: await r.json().catch(() => null) };
+  const h = Object.assign({ 'Content-Type': 'application/json', 'X-ITTs': '1' }, token ? { Cookie: token } : {}, headers);
+  Object.keys(h).forEach((k) => { if (h[k] === '') delete h[k]; });
+  const r = await fetch(base + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body), redirect: 'manual' });
+  const sc = r.headers.get('set-cookie') || '';
+  const text = await r.text(); let j = null; try { j = JSON.parse(text); } catch (e) { /* trang HTML */ }
+  if (j && /^[^=;]+=[^;]+/.test(sc)) j.token = sc.split(';')[0];
+  return { status: r.status, body: j, text, headers: r.headers, setCookie: sc };
 }
 
 (async () => {
@@ -34,19 +37,26 @@ async function call(method, path, body, token, headers = {}) {
 
   r = await call('GET', '/api/health'); assert.deepStrictEqual([r.status, r.body.db], [200, true]); ok('health');
   r = await call('GET', '/api/index?__p=health'); assert.strictEqual(r.body.ok, true); ok('đường dẫn kiểu Vercel (rewrite)');
-  r = await call('OPTIONS', '/api/leads'); assert.strictEqual(r.status, 204); ok('CORS');
+  r = await call('OPTIONS', '/api/leads'); assert.strictEqual(r.status, 204); assert.strictEqual(r.headers.get('access-control-allow-origin'), '*'); ok('CORS mở cho form đăng ký');
+  r = await call('OPTIONS', '/api/users', undefined, null, { Origin: 'https://ke-xau.example', 'Access-Control-Request-Method': 'PUT' }); assert.strictEqual(r.headers.get('access-control-allow-origin'), null); ok('CORS đóng với API quản trị');
   r = await call('GET', '/api/leads'); assert.strictEqual(r.status, 401); ok('chưa đăng nhập thì không xem được đăng ký');
 
   /* Tài khoản admin đầu tiên: admin/admin, bắt đổi mật khẩu */
   r = await call('POST', '/api/auth/login', { login: 'admin', password: 'sai' }); assert.strictEqual(r.body.error, 'wrong_password'); ok('sai mật khẩu');
+  r = await call('POST', '/api/auth/login', { login: 'Admin', password: 'admin' }, null, { 'X-ITTs': '' }); assert.strictEqual(r.body.error, 'csrf'); ok('đăng nhập thiếu tiêu đề chống CSRF: chặn');
   r = await call('POST', '/api/auth/login', { login: 'Admin', password: 'admin' }); assert.strictEqual(r.status, 200, JSON.stringify(r.body));
+  assert.ok(/^__Host-itts_ss=[\w-]{40,}; Path=\/; HttpOnly; Secure; SameSite=Strict; Max-Age=\d+$/.test(r.setCookie), r.setCookie); assert.strictEqual(r.body.user && r.text.includes('itts_ss'), false); ok('phiên nằm trong cookie HttpOnly, Secure, SameSite=Strict; không trả mã phiên cho JavaScript');
   const ad = r.body; assert.deepStrictEqual([ad.user.role, ad.user.mustChange, ad.user.email], ['admin', true, 't8mclub@gmail.com']); ok('admin/admin đăng nhập được, bị bắt đổi mật khẩu');
   r = await call('GET', '/api/users', undefined, ad.token); assert.strictEqual(r.body.error, 'must_change'); ok('chưa đổi mật khẩu thì chưa làm gì được');
   r = await call('GET', '/api/me', undefined, ad.token); assert.strictEqual(r.body.user.mustChange, true); ok('/api/me vẫn đọc được để hiện màn đổi mật khẩu');
+  r = await call('GET', '/api/me', undefined, null, { Authorization: 'Bearer ' + ad.token.split('=')[1] }); assert.strictEqual(r.status, 401); ok('mã phiên gửi kiểu Bearer (cách cũ) không còn dùng được');
   for (const w of ['admin123', 'short', 't8mclub@gmail.com']) { r = await call('POST', '/api/auth/password', { password: w }, ad.token); assert.strictEqual(r.body.error, 'weak_password', w); }
   ok('chặn mật khẩu yếu');
   r = await call('POST', '/api/auth/password', { password: 'Hoa-Sen-2026' }, ad.token); assert.strictEqual(r.body.user.mustChange, false);
   r = await call('GET', '/api/users', undefined, ad.token); assert.strictEqual(r.body.users.length, 1); ok('đổi xong thì vào được');
+  r = await call('PATCH', '/api/users/' + ad.user.id, { name: 'X' }, ad.token, { 'X-ITTs': '' }); assert.strictEqual(r.body.error, 'csrf');
+  r = await call('PATCH', '/api/users/' + ad.user.id, { name: 'X' }, ad.token, { Origin: 'https://ke-xau.example' }); assert.strictEqual(r.body.error, 'csrf');
+  r = await call('PATCH', '/api/users/' + ad.user.id, { name: 'Quản trị' }, ad.token, { Origin: base }); assert.strictEqual(r.status, 200); ok('chống CSRF: thiếu tiêu đề hoặc trang lạ gửi tới thì chặn, đúng tên miền thì cho');
   r = await call('POST', '/api/auth/login', { login: 'admin', password: 'admin' }); assert.strictEqual(r.body.error, 'wrong_password'); ok('mật khẩu tạm hết hiệu lực');
   r = await call('POST', '/api/auth/login', { login: 'T8MCLUB@gmail.com', password: 'Hoa-Sen-2026' }); assert.strictEqual(r.status, 200); const ad2 = r.body.token; ok('đăng nhập bằng email');
   r = await call('POST', '/api/auth/password', { old: 'sai', password: 'Khac-Han-2027' }, ad2); assert.strictEqual(r.body.error, 'wrong_password'); ok('đổi mật khẩu thường phải đúng mật khẩu cũ');
@@ -68,15 +78,24 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('POST', '/api/auth/login', { login: 'sale1', password: 'moi-tam-123' }); assert.strictEqual(r.body.error, 'disabled'); ok('khóa tài khoản');
   for (let i = 0; i < 8; i++) await call('POST', '/api/auth/login', { login: 'nobody', password: 'x' }, null, { 'X-Forwarded-For': '10.9.9.' + i });
   r = await call('POST', '/api/auth/login', { login: 'nobody', password: 'x' }); assert.strictEqual(r.body.error, 'too_many'); ok('chặn dò mật khẩu');
+  { const t0 = Date.now(); await call('POST', '/api/auth/login', { login: 'khong-ton-tai-' + t0, password: 'x' }); const t1 = Date.now(); await call('POST', '/api/auth/login', { login: 'admin', password: 'x' }, null, { 'X-Forwarded-For': '10.8.8.8' }); const t2 = Date.now();
+    assert.ok(t1 - t0 > (t2 - t1) / 4, 'tên không tồn tại phải trả lời lâu gần bằng'); ok('không dò được tên đăng nhập qua thời gian trả lời'); }
+  { await call('POST', '/api/users', { username: 'tre1', role: 'editor', password: 'tam-12345' }, ad.token); await db.q(`update web_users set temp_until = now() - interval '1 minute' where username = 'tre1'`);
+    r = await call('POST', '/api/auth/login', { login: 'tre1', password: 'tam-12345' }); assert.strictEqual(r.body.error, 'temp_expired'); ok('mật khẩu tạm quá hạn thì không đăng nhập được'); }
+  { const x = await call('POST', '/api/auth/login', { login: 'soan1', password: 'soan-noi-dung-1' }); await db.q(`update web_sessions set created_at = now() - interval '31 days' where token_hash = encode(sha256($1::bytea), 'hex')`, [x.body.token.split('=')[1]]);
+    r = await call('GET', '/api/me', undefined, x.body.token); assert.strictEqual(r.body.user.username, 'soan1');
+    r = await call('GET', '/api/me', undefined, x.body.token); assert.strictEqual(r.status, 401); ok('phiên tối đa 30 ngày dù vẫn dùng'); }
 
   /* Đăng ký tư vấn (công khai) */
   r = await call('POST', '/api/leads', { name: 'A', phone: '0901234567' }); assert.strictEqual(r.body.error, 'bad_name');
   r = await call('POST', '/api/leads', { name: 'Lan', phone: '12345' }); assert.strictEqual(r.body.error, 'bad_phone'); ok('kiểm họ tên, số điện thoại');
   r = await call('POST', '/api/leads', { name: 'Bot', phone: '0901234567', website: 'x' }); assert.strictEqual(r.body.ok, true); assert.strictEqual(r.body.id, undefined); ok('ô ẩn chống máy tự điền');
+  r = await call('POST', '/api/leads', { name: 'Bot nhanh', phone: '0901234567', _ms: 300 }); assert.strictEqual(r.body.ok, true); assert.strictEqual(r.body.id, undefined); ok('gửi quá nhanh sau khi mở trang: bỏ qua');
+  r = await call('POST', '/api/leads', { name: 'Không tiêu đề', phone: '0901234560' }, null, { 'X-ITTs': '' }); assert.ok(r.body.id); await db.q('delete from web_leads'); ok('form công khai không cần tiêu đề chống CSRF');
   { const x = await call('POST', '/api/leads', { name: 'Báo email', phone: '0911111111' }); const k = (await db.q('select sheet_key from web_leads where id = $1', [x.body.id])).rows[0].sheet_key;
-    let n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=0000000000000000000000000000000f'); assert.deepStrictEqual(n.body.to, []);
-    n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=' + k); assert.strictEqual(n.body.to, null);
-    n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=' + k); assert.deepStrictEqual(n.body.to, []); ok('Apps Script hỏi người nhận email: đúng mã, một lần'); await db.q('delete from web_leads'); }
+    let n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=0000000000000000000000000000000f'); assert.deepStrictEqual([n.body.valid, n.body.to], [false, []]);
+    n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=' + k); assert.deepStrictEqual([n.body.valid, n.body.to], [true, null]);
+    n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=' + k); assert.deepStrictEqual([n.body.valid, n.body.to], [false, []]); ok('Apps Script hỏi người nhận email: đúng mã, một lần'); await db.q('delete from web_leads'); }
   r = await call('POST', '/api/leads', { name: 'Nguyễn Lan', phone: '+84 901 234 567', plan: 'Trọn bộ VSTEP', exam: 'VSTEP', note: 'thi tháng 3', utm_source: 'facebook', hack: 'x' }, null, { 'X-Forwarded-For': '1.1.1.1' });
   assert.strictEqual(r.body.ok, true); const lid = r.body.id;
   r = await call('POST', '/api/leads', { name: 'Nguyễn Lan', phone: '0901234567', plan: 'Trọn bộ VSTEP', note: 'thi tháng 3' }, null, { 'X-Forwarded-For': '1.1.1.1' }); assert.strictEqual(r.body.dup, true); ok('lưu đăng ký, bấm gửi 2 lần không thành 2 dòng');
@@ -87,6 +106,8 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('PATCH', '/api/leads/' + lid, { fields: { phone: 'abc' } }, ad.token); assert.strictEqual(r.body.error, 'bad_phone');
   for (let i = 0; i < 15; i++) await call('POST', '/api/leads', { name: 'Spam ' + i, phone: '0900000' + String(100 + i) }, null, { 'X-Forwarded-For': '2.2.2.2' });
   r = await call('POST', '/api/leads', { name: 'Spam x', phone: '0909999999' }, null, { 'X-Forwarded-For': '2.2.2.2' }); assert.strictEqual(r.body.error, 'too_many'); ok('chặn gửi dồn dập từ một máy');
+  for (let i = 0; i < 5; i++) await call('POST', '/api/leads', { name: 'Cùng số ' + i, phone: '0977777777', note: String(i) }, null, { 'X-Forwarded-For': '3.3.3.' + i });
+  r = await call('POST', '/api/leads', { name: 'Cùng số 6', phone: '0977777777', note: '6' }, null, { 'X-Forwarded-For': '3.3.4.1' }); assert.strictEqual(r.body.error, 'too_many'); ok('một số điện thoại tối đa 5 lượt/ngày');
   r = await call('DELETE', '/api/leads/' + lid, undefined, ad.token); assert.strictEqual(r.body.ok, true);
   r = await call('DELETE', '/api/leads/' + lid, undefined, ad.token); assert.strictEqual(r.status, 404); ok('xóa đăng ký');
 
@@ -112,7 +133,27 @@ async function call(method, path, body, token, headers = {}) {
   await call('POST', '/api/content/publish', {}, ed);
   r = await call('POST', '/api/content/restore', { id: 1 }, ed); assert.strictEqual(r.body.draft.data.settings.siteName, 'Bản 1'); assert.strictEqual(r.body.versions.length, 2); ok('quay lại bản cũ');
 
-  r = await call('POST', '/api/auth/logout', {}, ed); r = await call('GET', '/api/me', undefined, ed); assert.strictEqual(r.status, 401); ok('đăng xuất');
+  /* Đường dẫn bí mật của trang quản trị */
+  r = await call('GET', '/api/__trang?s=quan-tri&d=1'); assert.strictEqual(r.status, 200); assert.ok(/Quản trị website/.test(r.text)); assert.ok(/noindex/.test(r.headers.get('x-robots-tag'))); assert.ok(/frame-ancestors 'none'/.test(r.headers.get('content-security-policy'))); ok('chưa đặt đường dẫn: trang quản trị ở /quan-tri/, có noindex, CSP');
+  r = await call('GET', '/api/__trang?s=quan-tri'); assert.deepStrictEqual([r.status, r.headers.get('location')], [308, '/quan-tri/']); ok('thiếu / cuối thì chuyển sang có /');
+  r = await call('GET', '/api/__trang?s=quan-trj&d=1'); assert.strictEqual(r.status, 404); assert.ok(/Không tìm thấy/.test(r.text)); ok('sai đường dẫn: trang 404 như mọi trang không có');
+  r = await call('GET', '/api/__trang?s=quan-tri&f=..%2Fserver%2Fapp.js&d=1'); assert.strictEqual(r.status, 404); ok('không đọc được file ngoài danh sách');
+  r = await call('GET', '/api/settings/security', undefined, ed); assert.strictEqual(r.status, 403);
+  r = await call('GET', '/api/settings/security', undefined, ad.token); assert.deepStrictEqual(r.body, { adminPath: 'quan-tri', source: 'default' });
+  for (const bad of ['admin', 'quan-tri', 'ngan', 'co hoa 1234', 'abc/def-1234', 'vstep']) { r = await call('PUT', '/api/settings/security', { adminPath: bad }, ad.token); assert.strictEqual(r.body.error, 'bad_path', bad); }
+  r = await call('PUT', '/api/settings/security', { adminPath: 'qt-bi-mat-123' }, ed); assert.strictEqual(r.status, 403);
+  r = await call('PUT', '/api/settings/security', { adminPath: '/qt-bi-mat-123/' }, ad.token); assert.deepStrictEqual(r.body, { adminPath: 'qt-bi-mat-123', source: 'db' });
+  r = await call('GET', '/api/__trang?s=quan-tri&d=1'); assert.strictEqual(r.status, 404);
+  r = await call('GET', '/api/__trang?s=qt-bi-mat-123&f=trang.js&d=1'); assert.strictEqual(r.status, 200); assert.ok(/javascript/.test(r.headers.get('content-type'))); ok('chỉ Quản trị đổi được đường dẫn; đổi xong đường dẫn cũ 404, đường dẫn mới mở được');
+  r = await call('GET', '/api/me', undefined, ad.token); assert.strictEqual(r.body.adminPath, 'qt-bi-mat-123'); ok('/api/me trả địa chỉ hiện tại cho bánh răng trên web');
+  process.env.ADMIN_PATH_FORCE = 'cuu-ho-2026'; await new Promise((ok2) => setTimeout(ok2, 2100)); r = await call('GET', '/api/__trang?s=cuu-ho-2026&d=1'); assert.strictEqual(r.status, 200);
+  r = await call('PUT', '/api/settings/security', { adminPath: 'qt-khac-12345' }, ad.token); assert.strictEqual(r.body.error, 'forced'); delete process.env.ADMIN_PATH_FORCE; ok('quên địa chỉ: biến ADMIN_PATH_FORCE mở lại được trang quản trị');
+  { await call('POST', '/api/users', { username: 'tre2', role: 'sales', password: 'tam-12345' }, ad.token); const x = await call('POST', '/api/auth/login', { login: 'tre2', password: 'tam-12345' });
+    await db.q(`update web_users set temp_until = now() - interval '1 minute' where username = 'tre2'`);
+    r = await call('POST', '/api/auth/password', { password: 'Mat-Khau-Rieng-9' }, x.body.token); assert.strictEqual(r.body.error, 'temp_expired'); ok('mật khẩu tạm quá hạn: phiên cũ cũng không đổi mật khẩu được'); }
+  r = await db.q(`select target from web_admin_log where action = 'security.admin_path'`); assert.ok(!JSON.stringify(r.rows).includes('qt-bi-mat')); ok('nhật ký không ghi đường dẫn bí mật');
+
+  r = await call('POST', '/api/auth/logout', {}, ed); assert.ok(/Max-Age=0/.test(r.setCookie)); r = await call('GET', '/api/me', undefined, ed); assert.strictEqual(r.status, 401); ok('đăng xuất (xóa cookie)');
   r = await call('GET', '/api/khong-co', undefined, ad.token); assert.strictEqual(r.status, 404); ok('404');
 
   srv.close(); await db.close();

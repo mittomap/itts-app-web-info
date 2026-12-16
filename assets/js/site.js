@@ -100,8 +100,21 @@
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   var clips = $$('video[data-clip]');
+  /* Ảnh chờ của clip: HTML có sẵn bản nhỏ; khi clip sắp lộ ra mà hiện to trên màn nét hơn bản nhỏ thì đổi sang bản lớn (data-poster) */
+  var poster = function (v) {
+    var big = v.dataset.poster; if (!big || v._big) return;
+    var w = v.offsetWidth || 0, sw = +v.dataset.posterW || 0;
+    if (w && w * (window.devicePixelRatio || 1) > sw * 1.15) { v._big = true; v.setAttribute('poster', big); }
+  };
+  /* Tự chạy clip chỉ sau khi trang tải xong, để clip không giành mạng với ảnh và chữ ở màn đầu */
+  var loaded = document.readyState === 'complete';
   var playable = function (v) { return !v.closest('[hidden]') && v.offsetWidth > 0; };
-  var play = function (v) { if (calm || !playable(v)) return; v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); };
+  var play = function (v) { poster(v); if (calm || !playable(v)) return; if (!loaded) { v._wait = true; return; } v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); };
+  if (!loaded) window.addEventListener('load', function () { loaded = true; clips.forEach(function (v) { if (v._wait && v._seen !== false) { v._wait = false; play(v); } }); });
+  if ('IntersectionObserver' in window) {
+    var po = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { poster(e.target); po.unobserve(e.target); } }); }, { rootMargin: '400px 0px' });
+    clips.forEach(function (v) { po.observe(v); });
+  } else clips.forEach(poster);
   if (calm) clips.forEach(function (v) { v.controls = true; v.loop = false; });
   if ('IntersectionObserver' in window) {
     var vo = new IntersectionObserver(function (es) {
@@ -645,7 +658,7 @@
   /* ---------- Form đăng ký tư vấn ---------- */
   var vndJ0 = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; };
   $$('[data-lead]').forEach(function (f) {
-    var err = $('[data-ld=err]', f), btn = $('button[type=submit]', f), url = f.dataset.endpoint;
+    var err = $('[data-ld=err]', f), btn = $('button[type=submit]', f), t0 = Date.now();
     /* Máy chủ của web: trên chính tên miền thì gọi /api cùng trang, ở bản dự phòng (GitHub Pages) thì gọi sang tên miền chính */
     /* Trên tên miền chính (và máy dev localhost) gọi /api cùng trang; ở bản dự phòng GitHub Pages gọi sang tên miền chính */
     var host = location.hostname.replace(/^www\./, '');
@@ -677,39 +690,35 @@
         track(real ? 'lead' : 'zalo', real ? (lp ? 'Popup đăng ký' : 'Form đăng ký') : 'Chép form sang Zalo');
       };
       var btnTx = function (t) { var sp = $('[data-lp-btn]', btn); if (sp) sp.textContent = t; else btn.lastChild.nodeValue = t; };
-      if (api || url) {
+      data._ms = Date.now() - t0; /* chống máy tự điền: người thật cần vài giây để điền form */
+      /* Chưa nối máy chủ hoặc máy chủ không trả lời: chép nội dung rồi mở Zalo của trung tâm */
+      var toZalo = function () {
+        var msg = 'Chào The Tutors, ' + (data.plan ? 'mình muốn đăng ký ' + data.plan + '.' + owned + held : 'mình muốn được tư vấn app ITTs.') + '\nHọ tên: ' + data.name + '\nSĐT: ' + phone + '\nKỳ thi: ' + data.exam + (data.course && !data.plan ? ' (khóa ' + data.course + ')' : '') + (data.goal ? ', cần ' + data.goal : '') + (data.when ? '\nDự kiến thi: ' + data.when : '') + (g('note') ? '\nGhi chú: ' + g('note') : '');
+        /* Chép trước rồi mở Zalo ngay trong cùng lượt bấm để trình duyệt điện thoại không chặn cửa sổ mới */
+        /* Chỉ báo "đã chép" khi chép được thật; chép không được thì mời bấm giữ đoạn tin để chép tay */
+        var zt = $('.ld-zalo h3', f), copied = function (ok) { if (zt) zt.textContent = ok ? (zt.dataset.ok || zt.textContent) : (zt.dataset.no || 'Bạn chép đoạn tin dưới đây rồi dán vào Zalo'); };
+        if (zt && !zt.dataset.ok) zt.dataset.ok = zt.textContent;
+        copied(false);
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function () { copied(true); }, function () { copied(false); }); } catch (x) { /* trình duyệt cũ */ }
+        $('[data-ld=msg]', f).textContent = msg;
+        done('.ld-zalo'); if (zalo) window.open(zalo, '_blank', 'noopener');
+      };
+      if (api) {
         btn.disabled = true; var btn0 = ($('[data-lp-btn]', btn) || btn.lastChild).textContent; btnTx('Đang gửi…');
         var ok = function () { btnTx(btn0); done(':not(.ld-zalo)', true); };
         var bad = function (m) { btn.disabled = false; btnTx(btn0); fail(m || 'Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé.'); };
-        /* Dự phòng: gửi thẳng Google Sheet (Apps Script). Apps Script trả {ok:false} (sai số, Sheet lỗi) thì báo chưa gửi được thay vì báo đã gửi */
-        var toSheet = function () {
-          if (!url) return bad();
-          var body = new FormData(); Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
-          fetch(url, { method: 'POST', body: body, headers: /script\.google\.com/.test(url) ? {} : { Accept: 'application/json' } })
-            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-            .then(function (t) { var j = null; try { j = JSON.parse(t); } catch (x) {} if (j && j.ok === false) throw new Error(j.error || 'fail'); ok(); })
-            .catch(function () { bad(); });
-        };
-        if (!api) return toSheet();
-        /* Máy chủ báo lỗi ô nhập (400, 429) thì hiện đúng lời máy chủ; máy chủ không trả lời (mạng, 5xx) thì gửi qua đường dự phòng */
-        /* Không để nút "Đang gửi" kẹt mãi: máy chủ quá 15 giây không trả lời thì gửi qua đường dự phòng */
+        /* Máy chủ không trả lời (mạng, 5xx, quá 15 giây): chép nội dung và mở Zalo để không mất người đăng ký.
+           Không còn gửi thẳng Google Sheet: đường dẫn Apps Script không đưa ra trang công khai (docs/bao-mat.md). */
+        var toSheet = function () { btn.disabled = false; btnTx(btn0); toZalo(); };
+        /* Máy chủ báo lỗi ô nhập (400, 429) thì hiện đúng lời máy chủ */
         var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 15000);
         fetch(api, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
-          .then(function (x) { if (x.s === 200 && x.j.ok) return ok(); if (x.s >= 400 && x.s < 500 && x.j.message) return bad(x.j.message); toSheet(); })
+          .then(function (x) { if (x.s === 200 && x.j.ok) return ok(); if (x.s >= 400 && x.s < 500 && x.j.message && x.j.error !== 'busy') return bad(x.j.message); toSheet(); })
           .catch(toSheet);
         return;
       }
-      /* Chưa nối dịch vụ nhận form: chép nội dung rồi mở Zalo của trung tâm */
-      var msg = 'Chào The Tutors, ' + (data.plan ? 'mình muốn đăng ký ' + data.plan + '.' + owned + held : 'mình muốn được tư vấn app ITTs.') + '\nHọ tên: ' + data.name + '\nSĐT: ' + phone + '\nKỳ thi: ' + data.exam + (data.course && !data.plan ? ' (khóa ' + data.course + ')' : '') + (data.goal ? ', cần ' + data.goal : '') + (data.when ? '\nDự kiến thi: ' + data.when : '') + (g('note') ? '\nGhi chú: ' + g('note') : '');
-      /* Chép trước rồi mở Zalo ngay trong cùng lượt bấm để trình duyệt điện thoại không chặn cửa sổ mới */
-      /* Chỉ báo "đã chép" khi chép được thật; chép không được thì mời bấm giữ đoạn tin để chép tay */
-      var zt = $('.ld-zalo h3', f), copied = function (ok) { if (zt) zt.textContent = ok ? (zt.dataset.ok || zt.textContent) : (zt.dataset.no || 'Bạn chép đoạn tin dưới đây rồi dán vào Zalo'); };
-      if (zt && !zt.dataset.ok) zt.dataset.ok = zt.textContent;
-      copied(false);
-      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function () { copied(true); }, function () { copied(false); }); } catch (x) { /* trình duyệt cũ */ }
-      $('[data-ld=msg]', f).textContent = msg;
-      done('.ld-zalo'); if (zalo) window.open(zalo, '_blank', 'noopener');
+      toZalo();
     });
   });
 
@@ -799,15 +808,18 @@
   /* Bánh răng trên thanh đầu trang mở menu: "Vào trang quản trị" hoặc "Sửa trực tiếp trên giao diện"
      (mở Quản trị web với trang này lớn bên phải, bấm chữ hay ảnh trên trang là tới đúng ô sửa).
      ?hl=<chữ> (nút "Xem trên web" trong Quản trị web): tô sáng và cuộn tới chỗ hiện chữ đó. */
-  /* Bánh răng Quản trị web chỉ hiện với người đang đăng nhập Quản trị web trên máy này (có phiên còn hạn); khách không thấy */
+  /* Bánh răng Quản trị web chỉ hiện với người đang đăng nhập Quản trị web trên máy này (cookie phiên còn hạn); khách không thấy.
+     Trang không chứa đường dẫn trang quản trị (đường dẫn bí mật): máy đã vào quản trị tự nhớ đường dẫn (localStorage itts-web-admin). */
   (function () {
-    var tk = ''; try { tk = localStorage.getItem('itts-web-token') || ''; } catch (e) { /* chế độ riêng tư */ }
-    if (!tk || !$$('.nav-gear').length) return;
-    $$('.nav-gear').forEach(function (g) { g.classList.add('on'); });
-    if (!window.fetch) return;
-    fetch('/api/me', { headers: { Authorization: 'Bearer ' + tk } }).then(function (r) {
-      if (r.status === 401 || r.status === 403) { $$('.nav-gear').forEach(function (g) { g.classList.remove('on'); }); if (r.status === 401) try { localStorage.removeItem('itts-web-token'); } catch (e) { /* */ } }
-    }).catch(function () { /* mạng lỗi: giữ nguyên */ });
+    var ap = ''; try { ap = localStorage.getItem('itts-web-admin') || ''; } catch (e) { /* chế độ riêng tư */ }
+    if (!/^\/[a-z0-9-]+\/$/.test(ap) || !$$('.nav-gear').length || !window.fetch) return;
+    /* Máy chủ trả kèm địa chỉ hiện tại (Quản trị có thể vừa đổi): dùng địa chỉ đó và nhớ lại. Hết phiên thì chỉ ẩn bánh răng,
+       vẫn giữ địa chỉ đã nhớ để lần sau đăng nhập lại từ đó. */
+    fetch('/api/me', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.user) return;
+      if (j.adminPath && /^[a-z0-9-]+$/.test(j.adminPath)) { ap = '/' + j.adminPath + '/'; try { localStorage.setItem('itts-web-admin', ap); } catch (e) { /* */ } }
+      $$('.nav-gear').forEach(function (g) { $$('a[data-adm]', g).forEach(function (a) { a.href = ap + a.getAttribute('data-adm'); }); g.classList.add('on'); });
+    }).catch(function () { /* mạng lỗi: không hiện */ });
   })();
   document.addEventListener('click', function (e) { $$('.nav-gear[open]').forEach(function (d) { if (!d.contains(e.target) || e.target.closest('a')) d.open = false; }); });
   var hl = q.get('hl');

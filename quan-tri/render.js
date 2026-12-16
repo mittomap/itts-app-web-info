@@ -16,6 +16,8 @@
     const vnd = (n) => Number(n).toLocaleString('de-DE') + 'đ';
     const today = env.today || new Date().toISOString().slice(0, 10);
     const V = env.V || '1';
+    /* Số phiên bản theo nội dung từng file (build.js tính, env.hashes): file không đổi thì giữ nguyên địa chỉ, máy người xem dùng lại bản đã lưu (cache 1 năm) */
+    const HV = env.hashes || {}, vq = (rel) => HV[rel] || V;
     const clips = new Set(env.clips || []);
     const K = (p) => env.edit ? ` data-ck="${esc(p)}"` : ''; /* đánh dấu chữ để bấm trong khung xem trước là mở đúng ô sửa */
     const CT = D.contact || {};
@@ -66,7 +68,7 @@
     };
     let PRE = '';
     const fill = (s) => String(s == null ? '' : s).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m));
-    const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${h}">${t}</a>`);
+    const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => /^(https?:|mailto:|tel:|#|\/|\.\.?\/|[\w-]+\/)/i.test(h) ? `<a href="${h}">${t}</a>` : t); /* chỉ nhận link http(s), mailto, tel, #, đường dẫn trong web: chặn javascript: */
     const P = (s) => esc(fill(s).replace(/\*\*?|\[|\]\([^)]*\)/g, '')); /* chữ thuần cho thẻ meta, alt */
     const SEC = C.sections || {};
     /* PG: trang đang dựng. Trang chủ ngắn gọn (khối có home:false chỉ hiện ở trang kỳ thi); trang VSTEP, APTIS là trang đích đầy đủ */
@@ -84,22 +86,30 @@
     /* ---------- Ảnh: 'may-tinh/ten' hoặc 'dien-thoai/ten' (ảnh chụp app có sẵn), hoặc đường dẫn/https tới ảnh khác ---------- */
     const imgDim = { 'may-tinh': [1600, 1000], 'dien-thoai': [780, 1688] };
     const kindOf = (ref) => (String(ref).startsWith('may-tinh/') ? 'may-tinh' : String(ref).startsWith('dien-thoai/') ? 'dien-thoai' : '');
-    const srcOf = (ref) => kindOf(ref) ? `${PRE}assets/img/app/${ref}.webp?v=${V}` : /^https?:\/\//.test(ref) ? ref : PRE + String(ref).replace(/^\//, '');
+    const srcOf = (ref) => kindOf(ref) ? `${PRE}assets/img/app/${ref}.webp?v=${vq(`assets/img/app/${ref}.webp`)}` : /^https?:\/\//.test(ref) ? ref : PRE + String(ref).replace(/^\//, '');
     /* Ảnh chụp app có thêm bản nhỏ (máy tính 800px, điện thoại 480px, tạo ở scripts/sync-from-app.js): điện thoại và màn nhỏ tải bản nhỏ */
-    const SMALL = { 'may-tinh': [800, '(max-width: 760px) 92vw, 640px'], 'dien-thoai': [480, '(max-width: 760px) 220px, 260px'] };
+    /* Điện thoại có thêm bản 300px (16/12/2026): ảnh điện thoại chỉ hiện rộng 96–230px nên bản 480 vẫn thừa; sizes="auto" để trình duyệt chọn theo bề rộng thật của ảnh tải lười */
+    const SMALL = { 'may-tinh': [[800], '(max-width: 760px) 92vw, 640px'], 'dien-thoai': [[300, 480], 'auto, (max-width: 760px) 180px, 230px'] };
     /* Có bản nhỏ không: build.js (Node) xem file trên đĩa; khung xem trước của Quản trị web (trình duyệt, không có require) dùng danh sách env.small do build.js ghi vào du-lieu.js */
     const hasSmall = Array.isArray(env.small) ? (f) => env.small.includes(f)
       : typeof require === 'function' ? ((fs_, path_) => (f) => fs_.existsSync(path_.join(__dirname, '..', 'assets/img/app', f)))(require('fs'), require('path')) : () => false;
-    const srcset = (ref) => { const k = kindOf(ref), s = SMALL[k]; if (!s || !hasSmall(ref + '-' + s[0] + '.webp')) return '';
-      return ` srcset="${esc(`${PRE}assets/img/app/${ref}-${s[0]}.webp?v=${V} ${s[0]}w, ${srcOf(ref)} ${imgDim[k][0]}w`)}" sizes="${s[1]}"`; };
+    const hasClipSmall = Array.isArray(env.small) ? (f) => env.small.includes('video/' + f)
+      : typeof require === 'function' ? ((fs_, path_) => (f) => fs_.existsSync(path_.join(__dirname, '..', 'assets/video', f)))(require('fs'), require('path')) : () => false;
+    const srcset = (ref, eager) => { const k = kindOf(ref), s = SMALL[k]; const ws = s ? s[0].filter((w) => hasSmall(ref + '-' + w + '.webp')) : []; if (!ws.length) return '';
+      /* sizes="auto" chỉ dùng được với ảnh tải lười; điện thoại ở màn đầu là ảnh nhỏ đặt chồng lên máy tính (rộng ~96–190px) */
+      const sz = eager ? (k === 'dien-thoai' ? '(max-width: 760px) 100px, 190px' : s[1].replace(/^auto,\s*/, '')) : s[1];
+      return ` srcset="${esc(ws.map((w) => `${PRE}assets/img/app/${ref}-${w}.webp?v=${vq(`assets/img/app/${ref}-${w}.webp`)} ${w}w`).concat(`${srcOf(ref)} ${imgDim[k][0]}w`).join(', '))}" sizes="${sz}"`; };
     const img = (ref, alt, eager) => {
       const [w, h] = imgDim[kindOf(ref)] || [1600, 1000];
-      return `<img src="${esc(srcOf(ref))}"${srcset(ref)} width="${w}" height="${h}" alt="${P(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+      return `<img src="${esc(srcOf(ref))}"${srcset(ref, eager)} width="${w}" height="${h}" alt="${P(alt)}"${eager ? (kindOf(ref) === 'dien-thoai' ? ' decoding="async"' : ' fetchpriority="high"') : ' loading="lazy" decoding="async"'}>`; /* chỉ ảnh máy tính màn đầu (ảnh lớn nhất, LCP) được ưu tiên tải */
     };
     const devOf = (ref) => kindOf(ref) === 'dien-thoai' ? 'phone' : 'laptop';
     /* Ảnh chụp nào có clip quay thật thì phát clip */
     const CLIP_OF = { 'dien-thoai/buoi-hoc': 'hoc-buoi-dien-thoai', 'may-tinh/buoi-hoc': 'hoc-buoi-may-tinh', 'may-tinh/doc-hieu': 'doc-hieu-may-tinh', 'dien-thoai/so-cau-sai': 'so-cau-sai-dien-thoai' };
-    const clip = (name, alt) => `<video class="clip" muted loop playsinline preload="none" poster="${PRE}assets/video/${name}.webp?v=${V}" aria-label="${P(alt)}" data-clip><source src="${PRE}assets/video/${name}.mp4?v=${V}" type="video/mp4"></video>`;
+    /* Ảnh chờ của clip: HTML gắn sẵn bản nhỏ (-300 điện thoại, -640 máy tính) để tắt JS vẫn thấy ảnh, Google vẫn có ảnh đại diện; site.js đổi lên bản lớn (data-poster) khi clip hiện to trên màn nét */
+    const posterAttr = (name) => { const w = /dien-thoai/.test(name) ? 300 : 640, big = `${PRE}assets/video/${name}.webp?v=${vq(`assets/video/${name}.webp`)}`;
+      return hasClipSmall(`${name}-${w}.webp`) ? ` poster="${PRE}assets/video/${name}-${w}.webp?v=${vq(`assets/video/${name}-${w}.webp`)}" data-poster="${big}" data-poster-w="${w}"` : ` poster="${big}"`; };
+    const clip = (name, alt) => `<video class="clip" muted loop playsinline preload="none"${posterAttr(name)} aria-label="${P(alt)}" data-clip><source src="${PRE}assets/video/${name}.mp4?v=${vq(`assets/video/${name}.mp4`)}" type="video/mp4"></video>`;
     const device = (ref, alt, eager, useClip = true) => { const c = useClip && CLIP_OF[ref]; return `<div class="${devOf(ref)}">${c && clips.has(c) ? clip(c, alt) : img(ref, alt, eager)}</div>`; };
 
     /* ---------- Khối dùng chung ---------- */
@@ -286,8 +296,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const faqLd = (list) => ({ '@type': 'FAQPage', mainEntity: list.map(([f]) => ({ '@type': 'Question', name: fill(f.q), acceptedAnswer: { '@type': 'Answer', text: fill(f.a).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*?/g, '') } })) });
 
     /* Form đăng ký tư vấn: gửi về máy chủ của web (/api/leads, lưu database, Quản trị web › Yêu cầu tư vấn).
-       Máy chủ không trả lời thì gửi thẳng Google Sheet (nếu có đường dẫn Apps Script), không có nữa thì chép nội dung và mở Zalo. */
-    const leadAttrs = () => { const L = C.leadForm || {}, dom = S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : ''; return (dom ? ` data-api="https://${esc(dom)}/api/leads" data-dom="${esc(dom)}"` : '') + (L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''); };
+       Máy chủ không trả lời thì chép nội dung và mở Zalo. Đường dẫn Apps Script (Google Sheet) KHÔNG đưa vào trang công khai:
+       chỉ máy chủ chép sang Sheet, để không ai lấy đường dẫn đó gửi rác thẳng vào Sheet (docs/bao-mat.md). */
+    const leadAttrs = () => { const dom = S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : ''; return dom ? ` data-api="https://${esc(dom)}/api/leads" data-dom="${esc(dom)}"` : ''; };
     const leadBlock = (ex) => { const L = C.leadForm || {}; return `<form class="ldf card" data-lead${leadAttrs()} novalidate>
   <h3${K('leadForm.title')}>${T(L.title)}</h3>
   <p class="muted"${K('leadForm.sub')}>${T(L.sub)}</p>
@@ -515,7 +526,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#F2F3F6">
-<meta property="og:type" content="website">
+${A.googleVerify && !env.edit ? `<meta name="google-site-verification" content="${esc(String(A.googleVerify).replace(/^.*content="([^"]+)".*$/, '$1').trim())}">\n` : ''}${A.bingVerify && !env.edit ? `<meta name="msvalidate.01" content="${esc(String(A.bingVerify).replace(/^.*content="([^"]+)".*$/, '$1').trim())}">\n` : ''}<meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="${esc(S.siteName)}">
 <meta property="og:title" content="${P(title)}">
@@ -524,13 +535,13 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <meta property="og:image" content="${site}assets/img/${ogImg}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${P(title)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="${pre}assets/img/favicon.png">
 <link rel="apple-touch-icon" href="${pre}assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="${pre}assets/css/site.css?v=${V}">
+<link rel="preload" href="${pre}assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pre}assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${pre}assets/css/site.css?v=${vq('assets/css/site.css')}">
 <style>${themeCss}</style>
 ${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts-web-bd');if(/^(${D.buddies.map((b) => b.id).join('|')})$/.test(b))document.documentElement.dataset.bd=b}catch(e){}</script>`}
 <script type="application/ld+json">${JSON.stringify(graph)}</script>
@@ -544,7 +555,7 @@ ${analytics()}
     <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
     <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
     <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
-    ${S.adminLink !== false && !env.edit ? `<details class="nav-gear"><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a href="${PRE === site ? site : pre}quan-tri/" rel="nofollow">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a href="${PRE === site ? site : pre}quan-tri/?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
+    ${S.adminLink !== false && !env.edit ? `<details class="nav-gear"><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a data-adm="" rel="nofollow">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a data-adm="?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
   </div>
 </header>
 ${ebStrip()}
@@ -569,7 +580,7 @@ ${body}
 </footer>
 ${popBlock(navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : '')}
 ${fabBlock()}
-<script src="${pre}assets/js/site.js?v=${V}" defer></script>
+<script src="${pre}assets/js/site.js?v=${vq('assets/js/site.js')}" defer></script>
 </body>
 </html>
 `;
@@ -720,7 +731,7 @@ ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
 <li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
 ${S.rememberBuddy === false ? '' : '<li>Lựa chọn bạn đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bạn đồng hành đó. Thông tin này không gửi đi đâu.</li>'}
 ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}
-<li>Phông chữ Lexend được tải từ Google Fonts; như mọi trang web, máy chủ lưu trữ và Google có thể ghi nhận địa chỉ IP kỹ thuật khi trình duyệt tải trang.</li>
+<li>Phông chữ, hình ảnh và mã của trang${tools.length ? ' (trừ các công cụ đo lường nêu trên)' : ''} đều tải từ chính máy chủ của website; như mọi trang web, máy chủ lưu trữ có thể ghi nhận địa chỉ IP kỹ thuật khi trình duyệt tải trang.</li>
 </ul>
 <h2>2. Khi bạn liên hệ trung tâm</h2>
 <p>Khi bạn gửi form đăng ký, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, nhu cầu học). Thông tin này chỉ dùng để tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ trong quá trình học; không bán hay chia sẻ cho bên khác vì mục đích quảng cáo.</p>
@@ -743,12 +754,13 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
       PRE = site; PG = 'home'; setVars('');
       const body = `<div class="hero-band"><div class="wrap"><section class="hero" style="grid-template-columns:auto 1fr"><div style="width:140px">${art(DEF, 'think')}</div><div><div class="eyebrow">Lỗi 404</div><h1>Trang này không có</h1><p class="lead">Đường dẫn có thể đã đổi. Về trang chủ hoặc chọn kỳ thi bạn đang luyện.</p><div class="acts"><a class="btn b-f" href="${site}">Về trang chủ</a><a class="btn b-o" href="${site}vstep/">${T(NV.vstep)}</a><a class="btn b-o" href="${site}aptis/">${T(NV.aptis)}</a></div></div></section></div></div>`;
       /* 404 có thể hiện ở bất kỳ đường dẫn nào nên dùng đường dẫn tuyệt đối */
-      return layout({ slug: '404.html', navKey: '', title: 'Không tìm thấy trang | App ITTs', desc: 'Trang bạn tìm không có.', body }).replace('content="index,follow,max-image-preview:large"', 'content="noindex"');
+      return layout({ slug: '404.html', navKey: '', title: 'Không tìm thấy trang | App ITTs', desc: 'Trang bạn tìm không có.', body }).replace('content="index,follow,max-image-preview:large"', 'content="noindex"').replace(/<link rel="canonical"[^>]*>\n/, ''); /* trang lỗi không đặt canonical */
     }
 
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', '1.0'], ['vstep/', '0.9'], ['aptis/', '0.9'], ['chinh-sach-bao-mat/', '0.3']].map(([u, p]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
-    pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /quan-tri/\n\nSitemap: ${site}sitemap.xml\n`;
+    /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
+    pages['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`;
     return { pages, site, domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 

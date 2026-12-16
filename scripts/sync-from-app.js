@@ -195,8 +195,8 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     for (const f of fs.readdirSync(tmp).sort()) {
       const [mode, name] = f.slice(0, -4).split('__');
       const src = 'data:image/png;base64,' + fs.readFileSync(path.join(tmp, f)).toString('base64');
-      /* Bản lớn (máy tính 1600px, điện thoại 780px) và bản nhỏ cho màn nhỏ (800px, 480px, tên có đuôi -800 / -480) */
-      for (const [w, suf] of mode === 'may-tinh' ? [[1600, ''], [800, '-800']] : [[780, ''], [480, '-480']]) {
+      /* Bản lớn (máy tính 1600px, điện thoại 780px) và bản nhỏ cho màn nhỏ (800px; 480px và 300px, tên có đuôi -800 / -480 / -300) */
+      for (const [w, suf] of mode === 'may-tinh' ? [[1600, ''], [800, '-800']] : [[780, ''], [480, '-480'], [300, '-300']]) {
       const b64 = await conv.evaluate(async ([src, w]) => {
         const im = new Image(); im.src = src; await im.decode();
         const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h;

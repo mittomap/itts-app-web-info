@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /quan-tri/
 
 Sitemap: https://thetutors.edu.vn/sitemap.xml

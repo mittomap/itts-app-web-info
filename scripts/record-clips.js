@@ -129,6 +129,9 @@ const CLIPS = {
     const W = C.mob ? 584 : 1280;
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-vf', `scale=${W}:-2:flags=lanczos,fps=24,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', C.mob ? '27' : '29', '-movflags', '+faststart', '-an', path.join(OUT, name + '.mp4')]);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', frames[0][0], '-vf', `scale=${W}:-2`, '-quality', '78', path.join(OUT, name + '.webp')]);
+    /* Ảnh chờ bản nhỏ (điện thoại 300px, máy tính 640px): site.js chọn bản này khi clip hiện nhỏ */
+    const SW = C.mob ? 300 : 640;
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', frames[0][0], '-vf', `scale=${SW}:-2:flags=lanczos`, '-quality', '78', path.join(OUT, name + '-' + SW + '.webp')]);
     const kb = Math.round(fs.statSync(path.join(OUT, name + '.mp4')).size / 1024);
     console.log(`  assets/video/${name}.mp4  ${frames.length} khung, ${((frames[frames.length - 1][1] - t0) / 1000).toFixed(1)} giây, ${kb} KB`);
     fs.rmSync(dir, { recursive: true, force: true });
