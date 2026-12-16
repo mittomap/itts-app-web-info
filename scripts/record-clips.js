@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
 });
-const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!important}';
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,a[href*="admin"]{display:none!important}';
 /* Ngón tay ảo: chấm tròn đi tới chỗ bấm, có gợn sóng khi chạm */
 const FINGER = `#tf{position:fixed;z-index:99999;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(18,21,28,.28);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;transition:left .45s cubic-bezier(.3,.7,.4,1),top .45s cubic-bezier(.3,.7,.4,1),transform .12s;left:70%;top:110%}
 #tf.dn{transform:scale(.78)}#tf i{position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(255,255,255,.95);opacity:0}
@@ -129,6 +129,9 @@ const CLIPS = {
     const W = C.mob ? 584 : 1280;
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'list.txt'), '-vf', `scale=${W}:-2:flags=lanczos,fps=24,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', C.mob ? '27' : '29', '-movflags', '+faststart', '-an', path.join(OUT, name + '.mp4')]);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', frames[0][0], '-vf', `scale=${W}:-2`, '-quality', '78', path.join(OUT, name + '.webp')]);
+    /* Ảnh chờ bản nhỏ (điện thoại 300px, máy tính 640px): site.js chọn bản này khi clip hiện nhỏ */
+    const SW = C.mob ? 300 : 640;
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', frames[0][0], '-vf', `scale=${SW}:-2:flags=lanczos`, '-quality', '78', path.join(OUT, name + '-' + SW + '.webp')]);
     const kb = Math.round(fs.statSync(path.join(OUT, name + '.mp4')).size / 1024);
     console.log(`  assets/video/${name}.mp4  ${frames.length} khung, ${((frames[frames.length - 1][1] - t0) / 1000).toFixed(1)} giây, ${kb} KB`);
     fs.rmSync(dir, { recursive: true, force: true });

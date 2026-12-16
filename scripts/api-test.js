@@ -144,7 +144,7 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('PUT', '/api/settings/security', { adminPath: 'qt-bi-mat-123' }, ed); assert.strictEqual(r.status, 403);
   r = await call('PUT', '/api/settings/security', { adminPath: '/qt-bi-mat-123/' }, ad.token); assert.deepStrictEqual(r.body, { adminPath: 'qt-bi-mat-123', source: 'db' });
   r = await call('GET', '/api/__trang?s=quan-tri&d=1'); assert.strictEqual(r.status, 404);
-  r = await call('GET', '/api/__trang?s=qt-bi-mat-123&f=admin.js&d=1'); assert.strictEqual(r.status, 200); assert.ok(/javascript/.test(r.headers.get('content-type'))); ok('chỉ Quản trị đổi được đường dẫn; đổi xong đường dẫn cũ 404, đường dẫn mới mở được');
+  r = await call('GET', '/api/__trang?s=qt-bi-mat-123&f=trang.js&d=1'); assert.strictEqual(r.status, 200); assert.ok(/javascript/.test(r.headers.get('content-type'))); ok('chỉ Quản trị đổi được đường dẫn; đổi xong đường dẫn cũ 404, đường dẫn mới mở được');
   r = await call('GET', '/api/me', undefined, ad.token); assert.strictEqual(r.body.adminPath, 'qt-bi-mat-123'); ok('/api/me trả địa chỉ hiện tại cho bánh răng trên web');
   process.env.ADMIN_PATH_FORCE = 'cuu-ho-2026'; await new Promise((ok2) => setTimeout(ok2, 2100)); r = await call('GET', '/api/__trang?s=cuu-ho-2026&d=1'); assert.strictEqual(r.status, 200);
   r = await call('PUT', '/api/settings/security', { adminPath: 'qt-khac-12345' }, ad.token); assert.strictEqual(r.body.error, 'forced'); delete process.env.ADMIN_PATH_FORCE; ok('quên địa chỉ: biến ADMIN_PATH_FORCE mở lại được trang quản trị');

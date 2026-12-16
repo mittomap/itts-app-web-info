@@ -54,7 +54,9 @@
   "googleAds": "",
   "googleAdsLead": "",
   "metaPixel": "",
-  "tiktokPixel": ""
+  "tiktokPixel": "",
+  "googleVerify": "",
+  "bingVerify": ""
  },
  "nav": {
   "vstep": "Luyện thi VSTEP",
@@ -1285,26 +1287,21 @@
   "on": true,
   "tag": "Khi bạn cần người kèm",
   "h": "Mentor giải đáp và chữa bài cùng bạn",
-  "p": "App dẫn bạn tự học từng bước. Khi bí một câu, hay muốn biết bài viết sai chỗ nào, bạn gọi video với Mentor ngay trong app. Giờ gặp Mentor: {mentorHours} mỗi ngày.",
+  "p": "App dẫn bạn tự học từng bước. Khi bí một câu, hay muốn biết bài viết sai chỗ nào, bạn xếp hàng gọi video với Mentor ngay trong app. Giờ gặp Mentor: {mentorHours} mỗi ngày, bắt đầu từ tháng 1/2027.",
   "btn": "Chọn Trọn bộ + Mentor",
   "points": [
-   "Gọi video với Mentor ngay trong app, mỗi lần tối đa {mentorTurn} phút",
-   "Sau mỗi buổi gặp, Mentor gửi ghi chú và tài liệu để bạn xem lại trong app",
+   "Xếp hàng gọi video với Mentor ngay trong app, đến lượt app báo bạn vào phòng; mỗi lượt tối đa {mentorTurn} phút",
+   "Sau lượt gặp, Mentor có thể để lại lời dặn và tài liệu để bạn xem lại trong app",
    "Chữa bài ngắn: câu viết, đoạn văn, câu trả lời Nói",
    "Ngoài giờ gặp Mentor: nhắn câu hỏi, Mentor trả lời ngay khi bắt đầu giờ gặp tiếp theo",
    "Tháng Mentor chỉ tính từ lúc bạn bấm Bắt đầu Mentor",
    "Chưa có gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu"
   ],
+  "img": "dien-thoai/hoi-mentor",
+  "alt": "Trang Hỏi Mentor trong app: phòng Mentor đang mở, thời gian chờ để gọi video",
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
-  "offerSub": "Học cả lộ trình, kèm 3 tháng hỏi Mentor không giới hạn",
-  "callTitle": "Gọi video với Mentor",
-  "callName": "Mentor",
-  "callNote": "Mentor sửa câu của bạn",
-  "callFix": [
-   "I look forward to hear from you.",
-   "I look forward to hearing from you."
-  ]
+  "offerSub": "Gặp Mentor không giới hạn số lượt trong 3 tháng"
  },
  "contactFab": {
   "on": true,

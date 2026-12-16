@@ -39,7 +39,7 @@
       "destination": "/api/index?__p=__trang&s=:s&d=1"
     },
     {
-      "source": "/:s([a-z0-9][a-z0-9-]{1,62})/:f(index\\.html|du-lieu\\.js|render\\.js|admin\\.js|admin\\.css|web-admin\\.css)",
+      "source": "/:s([a-z0-9][a-z0-9-]{1,62})/:f(index\\.html|du-lieu\\.js|render\\.js|trang\\.js|trang\\.css)",
       "destination": "/api/index?__p=__trang&s=:s&f=:f&d=1"
     }
   ],
@@ -98,6 +98,42 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js|video|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/app/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/([^/]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(sitemap\\.xml|robots\\.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     },

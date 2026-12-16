@@ -354,7 +354,7 @@ async function setSecurity(me, b) {
 }
 
 /* File của trang quản trị: bản thu gọn do scripts/dong-goi.js tạo trong server/_admin (lúc dựng trên Vercel), máy dev dùng quan-tri/ */
-const ADMIN_FILES = { '': 'index.html', 'index.html': 'index.html', 'du-lieu.js': 'du-lieu.js', 'render.js': 'render.js', 'admin.js': 'admin.js', 'admin.css': 'admin.css', 'web-admin.css': 'web-admin.css' };
+const ADMIN_FILES = { '': 'index.html', 'index.html': 'index.html', 'du-lieu.js': 'du-lieu.js', 'render.js': 'render.js', 'trang.js': 'trang.js', 'trang.css': 'trang.css' };
 const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' };
 const readAdminFile = (f) => {
   for (const d of [path.join(__dirname, '_admin'), path.join(__dirname, '..', 'quan-tri')]) { try { return fs.readFileSync(path.join(d, f)); } catch (e) { /* thử chỗ sau */ } }
