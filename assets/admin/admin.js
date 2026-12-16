@@ -3,27 +3,58 @@
    - Sửa nội dung web (src/noi-dung.json): chữ từng khối, bật tắt khối, hỏi đáp, ảnh, bé mặc định, liên kết, mã quảng cáo.
    - Giá, Early bird, liên hệ, khóa học, bé đồng hành lấy từ app: chỉ xem ở đây, sửa trong admin app (nút mở thẳng mục đó).
    - Xem trước trang thật (dựng bằng scripts/render.js giống hệt bản chạy), bấm chữ trong khung xem trước là mở đúng ô sửa.
-   - Lưu thay đổi = lưu nháp trên máy này. Xuất bản = tải file noi-dung.json, đưa vào thư mục src/ trên GitHub, web tự dựng lại.
+   - Đăng nhập bằng tài khoản (máy chủ /api, server/app.js). Vai trò: Quản trị (mọi việc, tài khoản), Soạn nội dung (sửa, xuất bản), Tư vấn (đăng ký tư vấn).
+   - Lưu thay đổi = lưu bản nháp lên máy chủ (dùng chung mọi máy). Xuất bản = tạo bản mới trên máy chủ; workflow "Xuất bản từ Quản trị web"
+     mỗi 10 phút lấy bản mới về src/noi-dung.json, dựng lại và đăng web. Có lịch sử bản để quay lại.
+   - Yêu cầu tư vấn: đọc, sửa, xóa đăng ký trong database của web.
    Giao diện dùng lại thành phần của admin app (assets/admin/admin.css chép từ repo ITTs-Appweb, tiền tố ad-).
    ========================================================= */
 (function () {
   const DATA = window.ITTS_WEB || {};
   const render = window.ITTS_RENDER;
-  const D = DATA.D, BASE = DATA.C;
+  const D = DATA.D; let BASE = DATA.C;
   const REPO = 'mittomap/itts-app-web-info';
   const DK = 'itts-web-admin-draft';
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const hash = (o) => { const s = JSON.stringify(o); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
-  const BH = hash(BASE);
 
-  /* ---------- Bản nháp ---------- */
-  let stale = false, saved;
-  /* Máy đã mở Quản trị web thì web hiện bánh răng trên menu (khách lạ không thấy) */
-  try { localStorage.setItem('itts-web-admin', '1'); } catch (e) { /* chế độ riêng tư */ }
-  /* Gộp nháp với bản đang chạy: chỉ giữ chỗ anh đã sửa trong nháp, chỗ không sửa thì lấy giá trị mới nhất của web
-     (nháp cũ không lưu bản gốc: ô trống trong nháp lấy giá trị web đang dùng). */
+  /* ---------- Máy chủ (thetutors.edu.vn/api) ----------
+     Trên chính tên miền (hoặc máy dev) gọi /api cùng trang; ở bản dự phòng GitHub Pages gọi sang tên miền chính.
+     Phiên đăng nhập lưu trong localStorage (itts-web-token), gửi kèm tiêu đề Authorization. */
+  const DOM = String((DATA.C.settings || {}).domain || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  const API = !DOM || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.hostname.replace(/^www\./, '') === DOM ? '/api' : 'https://' + DOM + '/api';
+  const TK = 'itts-web-token';
+  let token = ''; try { token = localStorage.getItem(TK) || ''; } catch (e) { /* chế độ riêng tư */ }
+  const setToken = (t) => { token = t || ''; try { if (t) localStorage.setItem(TK, t); else localStorage.removeItem(TK); } catch (e) { /* riêng tư */ } };
+  let ME = null, draftRev = 0, SRV = { published: null, versions: [] }, AUTH = { mode: 'login', err: '', busy: false };
+  const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'] };
+  const can = (w) => !!ME && CAN[w].includes(ME.role);
+  function api(path, opt = {}) {
+    return fetch(API + path, { method: opt.method || 'GET', headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}), body: opt.body === undefined ? undefined : JSON.stringify(opt.body) })
+      .then((r) => r.json().catch(() => ({})).then((j) => { if (!r.ok) { const e = new Error(j.message || 'Máy chủ đang trục trặc, thử lại sau ít phút.'); e.code = j.error; e.status = r.status; throw e; } return j; }),
+        () => { const e = new Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); e.code = 'net'; throw e; })
+      .catch((e) => { if ((e.status === 401 || e.code === 'disabled') && !/^\/auth\/login/.test(path)) {
+          const was = !!ME; keepUnsaved(); setToken(''); ME = null;
+          if (was && e.status === 401) authView('', 'login', 'Phiên đăng nhập đã hết hạn. Đăng nhập lại để làm tiếp' + (KEEP ? ', thay đổi chưa lưu vẫn được giữ.' : '.')); else authView(e.message); } else if (e.code === 'must_change') { ME && (ME.mustChange = true); authView('', 'change'); } throw e; });
+  }
+
+  /* Hết phiên khi đang sửa dở: giữ thay đổi chưa lưu (trong trang và trên máy), đăng nhập lại thì trả về để bấm Lưu */
+  const UK = 'itts-web-unsaved';
+  let KEEP = null;
+  function keepUnsaved() { try { if (ME && CAN.content.includes(ME.role) && dirty()) { KEEP = clone(W); localStorage.setItem(UK, JSON.stringify(KEEP)); } } catch (e) { /* riêng tư */ } }
+
+  /* ---------- Bản nháp ----------
+     Bản nháp nằm trên máy chủ, dùng chung cho mọi người và mọi máy (rev chặn hai người lưu đè nhau).
+     BASE = bản đã xuất bản mới nhất (chưa ai xuất bản thì là bản web đang chạy, dựng từ src/noi-dung.json).
+     Nháp cũ còn trong trình duyệt (trước 16/12/2026, khi nháp lưu trên từng máy) được nạp một lần để lưu lên máy chủ. */
+  let saved = clone(BASE), W = clone(BASE), CONFLICT = null;
+  /* Hai người cùng sửa: người lưu sau thấy thẻ này, tự chọn (không dùng hộp OK/Hủy dễ bấm nhầm) */
+  const conflictCard = () => { if (!CONFLICT) return ''; const d = CONFLICT.draft, who = esc(d.by || 'Người khác');
+    return `<section class="ad-card wa-warn" role="alert"><h2>${who} vừa lưu bản nháp lúc ${esc(ldTime(d.at))}</h2><p class="ad-help">Thay đổi của bạn chưa được lưu. Chọn một cách, hoặc tải bản của bạn về máy trước cho chắc.</p>
+      <div class="ad-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="ad-btn pri" data-a="cf-mine">Ghi đè bằng bản của tôi</button><button class="ad-btn ghost" data-a="cf-dl">${ic('download', 16)} Tải bản của tôi về máy</button><button class="ad-btn ghost" data-a="cf-theirs">Lấy bản của ${who} (bỏ thay đổi của tôi)</button><button class="ad-btn ghost" data-a="cf-later">Để sau</button></div></section>`; };
+  /* Gộp nháp cũ trên máy với bản đang chạy: chỉ giữ chỗ đã sửa trong nháp, chỗ không sửa thì lấy giá trị mới nhất của web */
   const plain = (v) => v && typeof v === 'object' && !Array.isArray(v);
   const merge = (dr, b0, nb, legacy) => {
     if (same(dr, nb)) return clone(nb);
@@ -32,10 +63,28 @@
     if (plain(dr) && plain(nb)) { const o = {}; Object.keys(Object.assign({}, nb, dr)).forEach((k) => { if (k in dr) o[k] = merge(dr[k], b0 && b0[k], nb[k], legacy); else if (legacy || !(b0 && k in b0)) o[k] = clone(nb[k]); }); return o; }
     return dr;
   };
-  try { const x = JSON.parse(localStorage.getItem(DK) || 'null'); if (x && x.C) { saved = x.base === BH ? x.C : merge(x.C, x.B, BASE, !x.B); stale = x.base !== BH && !same(saved, BASE); } } catch (e) { /* bỏ qua */ }
-  if (!saved) saved = clone(BASE);
-  let W = clone(saved);
-  const store = () => { try { if (same(saved, BASE)) localStorage.removeItem(DK); else localStorage.setItem(DK, JSON.stringify({ base: BH, B: BASE, C: saved, at: Date.now() })); } catch (e) { toast('Máy này không cho lưu nháp (chế độ riêng tư?).'); } };
+  const localDraft = () => { try { const x = JSON.parse(localStorage.getItem(DK) || 'null'); if (x && x.C) { const m = x.base === hash(BASE) ? x.C : merge(x.C, x.B, BASE, !x.B); return same(m, BASE) ? null : m; } } catch (e) { /* bỏ qua */ } return null; };
+  function applyContent(x) {
+    SRV = x;
+    if (x.live) BASE = x.live;
+    saved = clone(x.draft ? x.draft.data : BASE); draftRev = x.draft ? x.draft.rev : 0;
+    W = clone(saved);
+    const old = !x.draft && localDraft();
+    if (old) { W = old; setTimeout(() => toast('Đã nạp bản nháp cũ còn lưu trên máy này. Bấm Lưu thay đổi để đưa lên máy chủ.'), 300); }
+    let k = KEEP; try { k = k || JSON.parse(localStorage.getItem(UK) || 'null'); localStorage.removeItem(UK); } catch (e) { /* riêng tư */ }
+    KEEP = null;
+    if (k && !same(k, W)) { W = k; setTimeout(() => toast('Đã giữ lại thay đổi chưa lưu. Bấm Lưu thay đổi ở thanh dưới.'), 300); }
+  }
+  /* Lưu nháp lên máy chủ. Người khác vừa lưu: hỏi ghi đè hay lấy bản của họ */
+  function saveDraft(data, msg, force) {
+    return api('/content/draft', { method: 'PUT', body: { data, rev: draftRev, force: !!force } }).then((x) => {
+      if (x.conflict) { CONFLICT = { draft: x.draft, msg }; draw(true); scrollTo(0, 0); return false; }
+      CONFLICT = null;
+      saved = clone(data); draftRev = x.rev; try { localStorage.removeItem(DK); } catch (e) { /* riêng tư */ }
+      draw(true); if (msg) toast(msg); return true;
+    }).catch((e) => { toast(e.message); return false; });
+  }
+  function loadContent() { return api('/content').then((x) => { applyContent(x); }); }
 
   /* ---------- Đường dẫn trong nội dung: 'sections.van-de.h2', 'faq.2.q' ---------- */
   const seg = (p) => String(p).split('.');
@@ -49,6 +98,7 @@
     up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
     inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>', grid: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
     download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', upload: '<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeOff: '<path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.5M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>',
+    logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="m10 17-5-5 5-5M5 12h11"/>',
     laptop: '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>', mobile: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', layers: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>', link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>'
   });
   const ic = (k, s = 18) => { let svg = (D.icons || {})[k]; if (!svg) svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EXTRA[k] || ''}</svg>`; return svg.replace('<svg ', `<svg width="${s}" height="${s}" `); };
@@ -126,14 +176,16 @@
       { t: 'Số đề hiển thị trên web', d: 'Hiện ở dải số liệu đầu trang, lời dẫn, cấu trúc đề, mô tả cho Google ({practice}, {mocks}). Ghi số tròn như 100+ (số đếm chạy tới 100 rồi thêm dấu +). Để trống ô nào thì web tự đếm đề đang có trong app.', f: [['counts.practice', 'Trang chủ: số đề luyện', 'text', { mono: true }], ['counts.mocks', 'Trang chủ: số đề thi thử', 'text', { mono: true }], ['counts.VSTEP.practice', 'Trang VSTEP: số đề luyện', 'text', { mono: true }], ['counts.VSTEP.mocks', 'Trang VSTEP: số đề thi thử', 'text', { mono: true }], ['counts.APTIS.practice', 'Trang APTIS: số đề luyện', 'text', { mono: true }], ['counts.APTIS.mocks', 'Trang APTIS: số đề thi thử', 'text', { mono: true }]] }] },
     { g: 'Cài đặt', id: 'lien-ket', name: 'Liên kết và form', icon: 'link', cards: [
       { t: 'Liên kết', f: [['settings.adminLink', 'Hiện bánh răng vào Quản trị web ở góc phải menu (tắt khi không cần)', 'sw'], ['settings.appUrl', 'Đường dẫn app học', 'text', { mono: true }], ['settings.zaloPhone', 'Số Zalo của trung tâm (hiện ở chân trang, liên hệ, nút nổi; trống = dùng hotline)', 'text', { mono: true }], ['settings.zalo', 'Link Zalo ({zalo} = số Zalo ở trên, {hotline} = hotline trong app)', 'text', { mono: true }], ['settings.fanpages', 'Fanpage (mỗi dòng một đường dẫn facebook.com/…; hiện ở chân trang và khai báo cho Google; trống = dùng Facebook trong app)', 'list', { mono: true }]] },
-      { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Mỗi lượt đăng ký (popup và form cuối trang) thành một dòng trong Google Sheet. Để trống ô địa chỉ: form chép nội dung rồi mở Zalo để người học tự dán. Đổi sang Sheet khác: 1) mở Sheet mới › Tiện ích mở rộng › Apps Script, xóa mã mẫu, dán mã ở scripts/google-apps-script.gs (nút Xem mã Apps Script), Lưu; 2) Triển khai › Tùy chọn triển khai mới › Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai › Triển khai, cấp quyền; 3) chép đường dẫn kết thúc bằng /exec dán vào ô dưới, Lưu và xuất bản. Mở đường dẫn /exec trên trình duyệt thấy ok:true là đã chạy. Không dán link Google Sheet vào web: Sheet chứa số điện thoại học viên, chỉ chia sẻ cho người trong trung tâm. Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Địa chỉ nhận form (đường dẫn …/exec của Apps Script)', 'text', { mono: true }]], links: [['Xem mã Apps Script', 'https://github.com/mittomap/itts-app-web-info/blob/main/scripts/google-apps-script.gs']] },
-      { t: 'Tên miền', d: 'Điền tên miền riêng (ví dụ thetutors.edu.vn, không có https://) khi đã trỏ tên miền về GitHub Pages; để trống là chạy trên địa chỉ GitHub. Canonical, sitemap, ảnh chia sẻ tự đổi theo.', f: [['settings.domain', 'Tên miền riêng', 'text', { mono: true }], ['settings.githubPagesUrl', 'Địa chỉ GitHub Pages', 'text', { mono: true }], ['settings.siteName', 'Tên trang (hiện khi chia sẻ link)', 'text'], ['settings.mobileMore', 'Chữ nút mở khối thu gọn trên điện thoại', 'text']] }
+      { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Mỗi lượt đăng ký (popup và form cuối trang) lưu vào máy chủ của web, xem và xử lý ở Yêu cầu tư vấn. Máy chủ không trả lời thì form gửi thẳng Google Sheet ở ô dưới; không có cả hai thì form chép nội dung rồi mở Zalo để người học tự dán. Ô Google Sheet (không bắt buộc): mỗi đăng ký có thêm một bản sao trong Sheet, giữ email báo của Apps Script (NOTIFY_EMAIL). Nối Sheet: 1) mở Sheet › Tiện ích mở rộng › Apps Script, dán mã ở scripts/google-apps-script.gs (nút Xem mã Apps Script), Lưu; 2) Triển khai › Tùy chọn triển khai mới › Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai › Triển khai; 3) chép đường dẫn kết thúc bằng /exec dán vào ô dưới, Lưu và xuất bản. Không dán link Google Sheet vào web: Sheet chứa số điện thoại học viên. Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Bản sao sang Google Sheet (đường dẫn …/exec của Apps Script, không bắt buộc)', 'text', { mono: true }], ['leadForm.statuses', 'Các trạng thái Xử lý ở trang Yêu cầu tư vấn', 'list']], links: [['Xem mã Apps Script', 'https://github.com/mittomap/itts-app-web-info/blob/main/scripts/google-apps-script.gs']] },
+      { t: 'Tên miền', d: 'Tên miền chính của web (ví dụ thetutors.edu.vn, không có https://), đang chạy trên Vercel. Canonical, sitemap, ảnh chia sẻ tự đổi theo; máy chủ lưu form và đăng nhập cũng nằm ở tên miền này, nên đổi tên miền thì phải trỏ tên miền mới về đúng project Vercel trước. Địa chỉ GitHub Pages là bản dự phòng.', f: [['settings.domain', 'Tên miền riêng', 'text', { mono: true }], ['settings.githubPagesUrl', 'Địa chỉ GitHub Pages', 'text', { mono: true }], ['settings.siteName', 'Tên trang (hiện khi chia sẻ link)', 'text'], ['settings.mobileMore', 'Chữ nút mở khối thu gọn trên điện thoại', 'text']] }
     ] },
     { g: 'Cài đặt', id: 'do-luong', name: 'Đo lường quảng cáo', icon: 'chart', cards: [
       { t: 'Mã đo lường', d: 'Để trống thì không tải gì, không đặt cookie. Điền mã là trang tự gắn và tự ghi sự kiện khi bấm Zalo, gọi điện, mở app, gửi form. Chính sách bảo mật tự liệt kê công cụ đang dùng.', f: [['analytics.ga4', 'Google Analytics 4 (G-XXXXXXXXXX)', 'text', { mono: true }], ['analytics.googleAds', 'Google Ads (AW-123456789)', 'text', { mono: true }], ['analytics.googleAdsLead', 'Nhãn chuyển đổi Google Ads (AW-123456789/AbCdEf)', 'text', { mono: true }], ['analytics.metaPixel', 'Meta Pixel (Facebook)', 'text', { mono: true }], ['analytics.tiktokPixel', 'TikTok Pixel', 'text', { mono: true }]] }
     ] },
     { g: 'Cài đặt', id: 'tu-app', name: 'Dữ liệu lấy từ app', icon: 'bank', view: () => fromApp() },
-    { g: 'Cài đặt', id: 'xuat-ban', name: 'Xuất bản', icon: 'upload', view: () => publish() }
+    { g: 'Cài đặt', id: 'xuat-ban', name: 'Xuất bản', icon: 'upload', view: () => publish() },
+    { g: 'Cài đặt', id: 'tai-khoan', name: 'Tài khoản', icon: 'users', view: () => usersView() },
+    { g: 'Cài đặt', id: 'toi', name: 'Tài khoản của tôi', icon: 'user', hidden: true, view: () => meView() }
   ];
   const ANCHORS = () => ({ '#lo-trinh': 'Lộ trình đến ngày thi', '#so-cau-sai': 'Sổ câu sai', '#be-dong-hanh': 'Bạn đồng hành', '#thi-thu': 'Thi thử', '#buoi-hoc': 'Một buổi học', '#hoc-nhu-choi': 'Học như chơi', '#lam-thu': 'Làm thử', '#xem-app': 'Bên trong app', '#lap-lo-trinh': 'Lập lộ trình', '#hoc-phi': 'Học phí', '#hoi-dap': 'Hỏi đáp', '#dang-ky': 'Đăng ký tư vấn' });
   const courseName = (id) => (D.courses.find((c) => c.id === id) || {}).name || id || 'Khóa mới';
@@ -195,21 +247,47 @@
     const ch = changed(), secs = Object.entries(W.sections || {}), off = secs.filter(([, s]) => s.on === false);
     const site = (W.settings.domain ? 'https://' + W.settings.domain + '/' : W.settings.githubPagesUrl);
     return `<div class="ad-ph"><div><h1>Quản trị website giới thiệu</h1><p class="ad-mute">Website bán app: trang chủ, trang VSTEP, trang APTIS. Sửa chữ, bật tắt khối, đổi ảnh, bé mặc định ngay ở đây; khung Xem trước là trang thật, bấm vào chữ nào là mở đúng ô sửa chữ đó.</p></div><a class="ad-btn" href="${esc(site)}" target="_blank" rel="noopener">${ic('ext', 16)} Xem web đang chạy</a></div>
-      ${stale ? `<section class="ad-card wa-warn"><h2>Bản đang chạy đã đổi từ lúc soạn nháp</h2><p class="ad-help">Có người vừa xuất bản bản khác. Bản nháp trên máy này vẫn giữ nguyên; xuất bản nó sẽ ghi đè bản đang chạy. Nếu không chắc, bấm Bỏ nháp để soạn tiếp từ bản đang chạy.</p><div class="ad-row"><button class="ad-btn" data-a="drop">${ic('undo', 16)} Bỏ nháp</button></div></section>` : ''}
-      <div class="ad-stats"><a class="ad-stat" href="#/xuat-ban"><small>Khác bản đang chạy</small><b>${ch.length}</b></a><div class="ad-stat"><small>Khối đang hiện</small><b>${secs.length - off.length}/${secs.length}</b></div><a class="ad-stat" href="#/be-giao-dien"><small>Bé mặc định</small><b>${esc((D.buddies.find((b) => b.id === W.settings.buddy) || {}).name || '')}</b></a><a class="ad-stat" href="#/tu-app"><small>Dữ liệu app cập nhật</small><b>${esc(String(D.syncedAt || '').slice(0, 10).split('-').reverse().join('/'))}</b></a></div>
-      <section class="ad-card"><h2>Cách làm</h2><ol class="ad-ol"><li>Chọn mục trong menu (hoặc bấm vào chữ trong khung xem trước), sửa chữ, khung xem trước đổi theo ngay.</li><li>Bấm <b>Lưu thay đổi</b> ở thanh dưới: bản nháp lưu trên máy này.</li><li>Vào <a href="#/xuat-ban">Xuất bản</a>: tải file <code>noi-dung.json</code>, đưa lên GitHub. Khoảng 2 phút sau web đổi theo.</li></ol><p class="ad-help">${esc(VARS_HELP)}</p></section>
+      <div class="ad-stats"><a class="ad-stat" href="#/xuat-ban"><small>Chưa xuất bản</small><b>${ch.length}</b></a><div class="ad-stat"><small>Khối đang hiện</small><b>${secs.length - off.length}/${secs.length}</b></div><a class="ad-stat" href="#/be-giao-dien"><small>Bé mặc định</small><b>${esc((D.buddies.find((b) => b.id === W.settings.buddy) || {}).name || '')}</b></a><a class="ad-stat" href="#/tu-app"><small>Dữ liệu app cập nhật</small><b>${esc(String(D.syncedAt || '').slice(0, 10).split('-').reverse().join('/'))}</b></a></div>
+      <section class="ad-card"><h2>Cách làm</h2><ol class="ad-ol"><li>Chọn mục trong menu (hoặc bấm vào chữ trong khung xem trước), sửa chữ, khung xem trước đổi theo ngay.</li><li>Bấm <b>Lưu thay đổi</b> ở thanh dưới: bản nháp lưu lên máy chủ, ai đăng nhập ở máy nào cũng thấy.</li><li>Vào <a href="#/xuat-ban">Xuất bản</a>, bấm Xuất bản. Khoảng 10 đến 15 phút sau web đổi theo.</li></ol></section>
       <section class="ad-card"><h2>Lấy từ app, không sửa ở đây</h2><p class="ad-help">Giá các gói, Early bird, hotline, email, cơ sở, tên và số buổi các khóa, bé đồng hành, module, đề làm thử, ảnh và clip app đều lấy từ app mỗi ngày, để web và app không bao giờ lệch nhau. <a href="#/tu-app">Xem và mở admin app</a>.</p></section>
       ${off.length ? `<section class="ad-card"><h2>Khối đang ẩn</h2><ul class="ad-ul">${off.map(([k]) => `<li><span>${esc((byId[k] || PAGES.find((p) => (p.cards || []).some((c) => c.on === `sections.${k}.on`)) || {}).name || k)}</span><a href="#/${esc(pageOf(`sections.${k}.on`) || k)}">Mở</a></li>`).join('')}</ul></section>` : ''}`;
   }
+  /* Xuất bản: bản nháp trên máy chủ → bản mới; workflow mỗi 10 phút lấy bản mới nhất, dựng lại và đăng thetutors.edu.vn */
+  const PUB = { busy: false, t: 0 };
+  /* Mở trang Xuất bản: hỏi lại máy chủ (bản nháp người khác vừa lưu, trạng thái lên web); còn bản chờ thì hỏi lại mỗi phút */
+  function pubRefresh() {
+    return api('/content').then((x) => { if (!dirty() && !CONFLICT && (!x.draft || x.draft.rev !== draftRev)) applyContent(x); else { SRV.versions = x.versions; SRV.published = x.published; } if (cur === 'xuat-ban') draw(true); }).catch(() => { /* lỗi mạng: lần sau hỏi lại */ });
+  }
+  function pubPoll() {
+    clearTimeout(PUB.t);
+    if (cur !== 'xuat-ban' || !(SRV.versions || []).some((v) => !v.deployedAt)) return;
+    PUB.t = setTimeout(() => pubRefresh().then(pubPoll), 60000);
+  }
+  const verState = (v) => v.deployedAt ? `<span class="ad-tag grn">Đã lên web ${esc(ldTime(v.deployedAt))}</span>` : `<span class="ad-tag amb">Đang chờ dựng lại web</span>`;
   function publish() {
-    const ch = changed(), groups = {};
+    const ch = changed(), groups = {}, P = SRV.published, V = SRV.versions || [];
     ch.forEach((p) => { const id = pageOf(p) || 'khac'; (groups[id] = groups[id] || []).push(p); });
-    return `<div class="ad-ph"><div><h1>Xuất bản</h1><p class="ad-mute">Website chạy trên GitHub: xuất bản là tải file nội dung đã sửa lên đó, khoảng 2 phút sau web đổi theo. Làm theo 3 bước dưới đây.</p></div></div>
-      ${dirty() ? `<section class="ad-card wa-warn"><h2>Còn thay đổi chưa lưu</h2><p class="ad-help">Bấm Lưu thay đổi ở thanh dưới trước khi tải file.</p></section>` : ''}
-      <section class="ad-card"><div class="ad-ch"><h2>Bản nháp khác bản đang chạy</h2><span class="ad-tag ${ch.length ? 'amb' : 'grn'}">${ch.length ? ch.length + ' chỗ' : 'Giống hệt'}</span></div>${ch.length ? `<ul class="ad-ul">${Object.entries(groups).map(([id, L]) => `<li><span><b>${esc((byId[id] || {}).name || 'Khác')}</b> <span class="ad-mute">· ${L.length} chỗ</span></span>${byId[id] ? `<a href="#/${id}">Xem</a>` : ''}</li>`).join('')}</ul>` : '<p class="ad-help">Chưa có gì để xuất bản.</p>'}</section>
-      <section class="ad-card"><h2>Đưa lên web</h2><ol class="ad-ol"><li>Bấm <b>Tải file noi-dung.json</b> bên dưới.</li><li>Mở <a href="https://github.com/${REPO}/upload/main/src" target="_blank" rel="noopener">trang tải file lên thư mục src của repo</a>, kéo file vừa tải vào, bấm <b>Commit changes</b>.</li><li>Xem tiến trình ở <a href="https://github.com/${REPO}/actions" target="_blank" rel="noopener">GitHub Actions</a> (dấu tích xanh là xong), rồi mở lại trang này: số chỗ khác về 0.</li></ol>
-        <div class="ad-row"><button class="ad-btn pri" data-a="download" ${ch.length && !dirty() ? '' : 'disabled'}>${ic('download', 16)} Tải file noi-dung.json</button><label class="ad-btn">${ic('upload', 16)} Mở file đã lưu<input type="file" accept=".json,application/json" data-a="import" hidden></label>${ch.length ? `<button class="ad-btn danger" data-a="drop">${ic('undo', 16)} Bỏ nháp, quay về bản đang chạy</button>` : ''}</div>
-        <p class="ad-help">Mở file đã lưu: nạp lại một file noi-dung.json (ví dụ soạn ở máy khác) làm bản nháp.</p></section>`;
+    return `<div class="ad-ph"><div><h1>Xuất bản</h1><p class="ad-mute">Bấm Xuất bản là bản nháp thành bản chính thức. Web tự dựng lại và cập nhật sau khoảng 10 đến 15 phút, không cần làm gì thêm.</p></div></div>
+      ${dirty() ? `<section class="ad-card wa-warn"><h2>Còn thay đổi chưa lưu</h2><p class="ad-help">Bấm Lưu thay đổi ở thanh dưới trước khi xuất bản.</p></section>` : ''}
+      <section class="ad-card"><div class="ad-ch"><h2>Thay đổi chờ xuất bản</h2>${ch.length ? `<span class="ad-mute">${ch.length} chỗ</span>` : ''}</div>${ch.length ? `<ul class="ad-ul">${Object.entries(groups).map(([id, L]) => `<li><span><b>${esc((byId[id] || {}).name || 'Khác')}</b> <span class="ad-mute">· ${L.length} chỗ</span></span>${byId[id] ? `<a href="#/${id}">Xem</a>` : ''}</li>`).join('')}</ul>` : '<p class="ad-help">Bản nháp giống hệt bản đã xuất bản, chưa có gì để xuất bản. Sửa ở các mục bên trái rồi bấm Lưu thay đổi.</p>'}
+        ${ch.length ? `<div class="ad-f" style="margin-top:12px"><label for="pub-note">Ghi chú cho bản này (không bắt buộc)</label><input class="ad-in" id="pub-note" maxlength="200" placeholder="Vd. Sửa giá Early bird, thêm câu hỏi đáp"></div>` : ''}
+        <div class="ad-row" style="margin-top:12px"><button class="ad-btn pri" data-a="pub-go" ${ch.length && !dirty() && !PUB.busy ? '' : 'disabled'}>${ic('upload', 16)} ${PUB.busy ? 'Đang xuất bản…' : 'Xuất bản'}</button>${ch.length ? `<button class="ad-btn ghost" data-a="drop" style="margin-left:auto">${ic('undo', 16)} Bỏ nháp</button>` : ''}</div></section>
+      <section class="ad-card"><div class="ad-ch"><h2>Các bản đã xuất bản</h2></div>${V.length ? `<ul class="ad-ul">${V.map((v, i) => `<li><span><b>Bản ${v.id}</b> <span class="ad-mute">· ${esc(ldTime(v.at))}${v.by ? ' · ' + esc(v.by) : ''}${v.note ? ' · ' + esc(v.note) : ''}</span>${i ? '' : ' ' + verState(v)}</span>${i ? `<button class="ad-btn ghost sm" data-a="pub-restore" data-id="${v.id}">Lấy lại bản này</button>` : ''}</li>`).join('')}</ul>${V.length > 1 ? '<p class="ad-help">Lấy lại bản cũ: nội dung bản đó thành bản nháp, xem lại rồi bấm Xuất bản để đưa lên web.</p>' : ''}` : '<p class="ad-help">Chưa có bản nào xuất bản từ Quản trị web. Web đang chạy nội dung gốc.</p>'}</section>
+      <section class="ad-card"><h2>Sao lưu</h2><p class="ad-help">Tải bản nháp về máy để giữ riêng, hoặc mở lại một file đã tải làm bản nháp.</p><div class="ad-row"><button class="ad-btn ghost" data-a="download">${ic('download', 16)} Tải bản sao lưu</button><label class="ad-btn ghost">${ic('upload', 16)} Mở file đã lưu<input type="file" accept=".json,application/json" data-a="import" hidden></label></div></section>`;
+  }
+  function pubClick(a, b, e) {
+    e.preventDefault();
+    if (a === 'pub-go') {
+      const note = String((document.getElementById('pub-note') || {}).value || '').trim();
+      PUB.busy = true; draw(true);
+      api('/content/publish', { method: 'POST', body: { note, rev: draftRev } }).then((x) => { SRV.published = x.version; SRV.versions = [x.version].concat(SRV.versions || []); BASE = clone(saved); toast('Đã xuất bản bản ' + x.version.id + '. Web sẽ cập nhật sau khoảng 10 đến 15 phút.'); pubPoll(); })
+        .catch((x) => { toast(x.message); if (x.code === 'stale') return loadContent(); }).then(() => { PUB.busy = false; draw(true); });
+      return;
+    }
+    if (a === 'pub-restore') {
+      if (dirty() && !confirm('Còn thay đổi chưa lưu sẽ mất. Vẫn lấy lại bản ' + b.dataset.id + '?')) return;
+      api('/content/restore', { method: 'POST', body: { id: +b.dataset.id } }).then((x) => { SRV = x; saved = clone(x.draft.data); W = clone(saved); draftRev = x.draft.rev; draw(true); toast('Bản ' + b.dataset.id + ' đã thành bản nháp. Xem lại rồi bấm Xuất bản.'); }).catch((x) => toast(x.message));
+    }
   }
   function fromApp() {
     const E = D.early || {}, CT = D.contact || {};
@@ -223,57 +301,116 @@
       <section class="ad-card"><div class="ad-ch"><h2>Bạn đồng hành, module</h2>${lk('ban-dong-hanh', 'Bạn đồng hành')}${lk('module', 'Module')}</div><p class="ad-help">Tên, tính cách, câu thoại, màu của ba bé và giá, mô tả các module. Bé hiện đầu tiên trên web chọn ở <a href="#/be-giao-dien">Bé và giao diện</a>.</p></section>`;
   }
 
-  /* ---------- Yêu cầu tư vấn (đọc, sửa, xóa trong Google Sheet qua Apps Script) ----------
-     Web là trang tĩnh công khai nên không giữ dữ liệu học viên: trang này gọi thẳng Apps Script của Sheet (Cài đặt › Nơi nhận form),
-     kèm mật khẩu ADMIN_KEY đặt trong mã Apps Script. Mật khẩu chỉ lưu trên máy này (localStorage), không nằm trong nội dung web. */
-  const LK = 'itts-web-lead-key';
-  const LD = { rows: null, head: [], fields: [], status: [], sheet: '', err: '', busy: false, f: '', edit: null };
-  const ldKey = () => { try { return localStorage.getItem(LK) || ''; } catch (e) { return ''; } };
-  const ldUrl = () => String((W.leadForm || {}).endpoint || '').trim();
-  const LD_ERR = { key: 'Sai mật khẩu. Hỏi lại người phụ trách kỹ thuật mật khẩu xem đăng ký.', off: 'Apps Script chưa bật trang quản lý: điền ADMIN_KEY (ít nhất 8 ký tự) trong mã Apps Script rồi triển khai phiên bản mới.', moved: 'Sheet vừa thay đổi (có dòng mới hoặc bị xóa). Đã tải lại, anh thao tác lại nhé.', row: 'Không tìm thấy dòng này, có thể đã bị xóa. Đã tải lại.', net: 'Không kết nối được Google Sheet. Kiểm tra mạng, rồi kiểm tra đường dẫn form ở Cài đặt › Liên kết và form.' };
-  const ldCall = (params) => { const fd = new FormData(); Object.keys(params).forEach((k) => fd.append(k, params[k])); fd.append('key', ldKey());
-    return fetch(ldUrl(), { method: 'POST', body: fd }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' })); };
-  const ldVal = (r, k) => r.v[LD.fields.indexOf(k)] || '';
-  const ldCheck = (r) => r.v[0] + '|' + r.v[2];
+  /* ---------- Yêu cầu tư vấn (database của web, qua /api/leads) ----------
+     Form trên web gửi về máy chủ; trang này đọc, đổi trạng thái, sửa, xóa ngay trong database (tài khoản vai trò Quản trị hoặc Tư vấn).
+     Danh sách trạng thái sửa ở Cài đặt › Liên kết và form. */
+  const LD_STATUS = ['Mới', 'Đã gọi', 'Hẹn gọi lại', 'Đã chốt', 'Không nghe máy', 'Không mua'];
+  const LD = { rows: null, err: '', busy: false, f: '', edit: null, q: '' };
+  const ldTxt = (r) => (r.name + ' ' + r.phone + ' ' + ldVal(r, 'plan') + ' ' + ldVal(r, 'note') + ' ' + (r.handled || '')).toLowerCase();
+  const PAGE_NAME = { '/': 'Trang chủ', '/vstep/': 'Trang VSTEP', '/aptis/': 'Trang APTIS' };
+  const ldStatuses = () => { const L = ((W && W.leadForm) || {}).statuses; return Array.isArray(L) && L.length ? L : LD_STATUS; };
+  const ldVal = (r, k) => (k === 'name' || k === 'phone' || k === 'status' || k === 'handled' ? r[k] : (r.data || {})[k]) || '';
+  const ldTime = (t) => { try { return new Date(t).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) { return String(t || ''); } };
   function ldLoad() {
-    if (!ldUrl() || !ldKey()) return;
     LD.busy = true; LD.err = ''; if (cur === 'dang-ky-nhan') draw(true);
-    ldCall({ action: 'list' }).then((x) => { LD.busy = false; if (x.ok) Object.assign(LD, { rows: x.rows, head: x.head, fields: x.fields, status: x.status, sheet: x.sheet }); else LD.err = LD_ERR[x.error] || 'Lỗi: ' + x.error; if (cur === 'dang-ky-nhan') draw(true); });
+    api('/leads').then((x) => { LD.rows = x.leads; }).catch((e) => { if (LD.rows) toast(e.message); else LD.err = e.message; }).then(() => { LD.busy = false; if (cur === 'dang-ky-nhan') draw(true); });
   }
-  function ldDo(params, okMsg) {
+  function ldPatch(r, body, okMsg) {
     LD.busy = true; draw(true);
-    return ldCall(params).then((x) => { LD.busy = false; if (x.ok) { toast(okMsg); ldLoad(); } else { toast(LD_ERR[x.error] || 'Lỗi: ' + x.error); if (x.error === 'moved' || x.error === 'row') ldLoad(); else draw(true); } return x; });
+    return api('/leads/' + r.id, { method: 'PATCH', body }).then((x) => { Object.assign(r, x.lead); LD.edit = null; toast(okMsg); })
+      .catch((e) => { if (LD.edit) ferr('ld', e.message); else toast(e.message); }).then(() => { LD.busy = false; draw(true); });
   }
+  /* Xuất Excel: file CSV có BOM để Excel đọc đúng tiếng Việt; ô bắt đầu bằng = + - @ thêm dấu ' để không chạy công thức */
+  function ldCsv() {
+    const cols = [['created_at', 'Thời gian'], ['name', 'Họ tên'], ['phone', 'Số điện thoại'], ['status', 'Xử lý'], ['handled', 'Ghi chú xử lý'], ['kind', 'Loại'], ['plan', 'Gói chọn'], ['months', 'Thời hạn'], ['price', 'Giá'], ['discount', 'Lý do giảm'], ['promo', 'Mã giới thiệu'], ['exam', 'Kỳ thi'], ['course', 'Khóa'], ['goal', 'Bậc cần đạt'], ['when', 'Dự kiến thi'], ['note', 'Ghi chú'], ['student', 'Học viên The Tutors'], ['page', 'Trang'], ['button', 'Nút bấm'], ['source', 'Nguồn'], ['utm_source', 'utm_source'], ['utm_medium', 'utm_medium'], ['utm_campaign', 'utm_campaign'], ['utm_content', 'utm_content'], ['gclid', 'gclid'], ['fbclid', 'fbclid']];
+    const cell = (v) => { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const lines = [cols.map((c) => cell(c[1])).join(',')].concat((LD.rows || []).filter(ldShown).map((r) => cols.map(([k]) => cell(k === 'created_at' ? ldTime(r.created_at) : ldVal(r, k))).join(',')));
+    const u = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    const l = document.createElement('a'); l.href = u; l.download = 'dang-ky-tu-van-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+  }
+  const ldShown = (r) => (!LD.f || (r.status || 'Mới') === LD.f) && (!LD.q || ldTxt(r).includes(LD.q));
   function leadsView() {
-    const head = `<div class="ad-ph"><div><h1>Yêu cầu tư vấn</h1><p class="ad-mute">Danh sách người để lại số trên web (popup và form cuối trang), mới nhất ở trên. Đổi Xử lý, sửa, xóa ở đây là đổi thẳng trong Google Sheet.</p></div>${LD.sheet ? `<a class="ad-btn ghost" href="${esc(LD.sheet)}" target="_blank" rel="noopener">${ic('ext', 16)} Mở Google Sheet</a>` : ''}</div>`;
-    if (!ldUrl()) return head + `<section class="ad-card"><p class="ad-help">Chưa có nơi nhận form. Vào <a href="#/lien-ket">Cài đặt › Liên kết và form</a>, ô Nơi nhận form, dán đường dẫn /exec của Apps Script.</p></section>`;
-    const keyCard = `<section class="ad-card"><div class="ad-ch"><h2>Mật khẩu xem đăng ký</h2></div><p class="ad-help" style="margin:-4px 0 12px">Mật khẩu do người phụ trách kỹ thuật đặt khi nối form với Google Sheet (hỏi họ nếu chưa có). Chỉ lưu trên máy này; máy khác cần nhập lại. Danh sách có số điện thoại học viên, không nhập trên máy dùng chung.</p><div class="ad-row" style="display:flex;gap:8px;flex-wrap:wrap"><span class="pw-box" style="max-width:280px"><input class="ad-in" type="password" id="ld-key" value="${esc(ldKey())}" placeholder="Mật khẩu" autocomplete="off"><button type="button" class="pw-eye" data-a="ld-pweye" aria-label="Hiện mật khẩu">${ic('eye', 18)}</button></span><button class="ad-btn" data-a="ld-key">${ldKey() ? 'Đổi và tải lại' : 'Mở danh sách'}</button>${ldKey() ? `<button class="ad-btn ghost" data-a="ld-forget">Quên mật khẩu trên máy này</button>` : ''}</div></section>`;
-    if (!ldKey()) return head + keyCard;
+    const R = LD.rows || [], cnt = {}; R.forEach((r) => { const s = r.status || 'Mới'; cnt[s] = (cnt[s] || 0) + 1; });
+    const head = `<div class="ad-ph"><div><h1>Yêu cầu tư vấn</h1><p class="ad-mute">Người để lại số trên web, mới nhất ở trên. Cả nhóm tư vấn cùng thấy một danh sách.</p></div><button class="ad-btn ghost" data-a="ld-csv" ${R.filter(ldShown).length ? '' : 'disabled'}>${ic('download', 16)} Xuất Excel</button></div>`;
     if (LD.rows == null && !LD.busy && !LD.err) setTimeout(ldLoad, 0);
-    const R = LD.rows || [], cnt = {}; R.forEach((r) => { const s = ldVal(r, 'status') || 'Mới'; cnt[s] = (cnt[s] || 0) + 1; });
-    const stats = `<div class="ad-stats wa-ldst" style="margin-bottom:12px">${[['', 'Tất cả', R.length]].concat((LD.status || []).map((s) => [s, s, cnt[s] || 0])).map(([v, t, n]) => `<a href="#" class="ad-stat" data-a="ld-f" data-v="${esc(v)}" style="${LD.f === v ? 'border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)' : ''}"><small>${esc(t)}</small><b>${n}</b></a>`).join('')}</div>`;
-    const L = R.filter((r) => !LD.f || (ldVal(r, 'status') || 'Mới') === LD.f);
-    const E = LD.edit && R.find((r) => r.row === LD.edit);
-    const fld = (k, l, t) => `<div class="ad-f${t === 'area' ? ' wide' : ''}"><label>${esc(l)}</label>${t === 'area' ? `<textarea class="ad-in" data-ld-e="${k}" rows="3">${esc(ldVal(E, k))}</textarea>` : `<input class="ad-in" data-ld-e="${k}" value="${esc(ldVal(E, k).replace(/^'/, ''))}">`}</div>`;
-    const editCard = E ? `<section class="ad-card"><div class="ad-ch"><h2>Sửa đăng ký: ${esc(ldVal(E, 'name'))}</h2><span class="ad-tag">${esc(E.v[0])}</span></div><div class="ad-grid">${fld('name', 'Họ tên')}${fld('phone', 'Số điện thoại')}${fld('plan', 'Gói chọn')}${fld('promo', 'Mã giới thiệu')}${fld('exam', 'Kỳ thi')}${fld('course', 'Khóa')}${fld('when', 'Dự kiến thi')}${fld('note', 'Ghi chú của học viên', 'area')}${fld('handled', 'Ghi chú xử lý (của trung tâm)', 'area')}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="ad-btn" data-a="ld-save">${ic('check', 16)} Lưu vào Sheet</button><button class="ad-btn ghost" data-a="ld-cancel">Hủy</button></div></section>` : '';
-    const rows = L.map((r) => { const st = ldVal(r, 'status') || 'Mới', ph = ldVal(r, 'phone').replace(/^'/, ''), src = [ldVal(r, 'utm_source') || ldVal(r, 'source'), ldVal(r, 'utm_campaign')].filter(Boolean).join(' · ');
-      return `<tr data-ld-row="${r.row}" data-ld-txt="${esc((ldVal(r, 'name') + ' ' + ph + ' ' + ldVal(r, 'plan') + ' ' + ldVal(r, 'note')).toLowerCase())}"><td class="ad-nowrap">${esc(r.v[0])}</td><td><b>${esc(ldVal(r, 'name'))}</b><br><a href="tel:${esc(ph)}">${esc(ph)}</a></td><td>${esc(ldVal(r, 'plan') || ldVal(r, 'kind'))}${ldVal(r, 'promo') ? `<br><small class="ad-mute">Mã ${esc(ldVal(r, 'promo'))}</small>` : ''}</td><td>${esc(ldVal(r, 'exam'))}${ldVal(r, 'when') ? `<br><small class="ad-mute">${esc(ldVal(r, 'when'))}</small>` : ''}</td><td style="max-width:280px"><small>${esc(ldVal(r, 'note')).slice(0, 220)}</small>${ldVal(r, 'handled') ? `<br><small class="ad-mute">Xử lý: ${esc(ldVal(r, 'handled'))}</small>` : ''}</td><td><small class="ad-mute">${esc(src || ldVal(r, 'page'))}</small></td><td><select class="ad-in" data-ld-st="${r.row}" aria-label="Xử lý">${(LD.status || []).map((s) => `<option${s === st ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></td><td class="act"><button class="ad-ib" data-a="ld-edit" data-row="${r.row}" title="Sửa" aria-label="Sửa">${ic('edit', 16)}</button><button class="ad-ib" data-a="ld-del" data-row="${r.row}" title="Xóa" aria-label="Xóa">${ic('trash', 16)}</button></td></tr>`; }).join('');
-    const tbl = `<section class="ad-card flush"><div class="ad-tbar"><label class="ad-tsearch">${ic('search', 16)}<input id="ld-q" type="search" placeholder="Tìm tên, số điện thoại, gói…" autocomplete="off"></label><button class="ad-btn ghost" data-a="ld-load">${ic('undo', 16)} Tải lại</button>${LD.busy ? '<span class="ad-mute">Đang tải…</span>' : ''}</div><div class="ad-scroll"><table class="ad-tbl"><thead><tr><th>Thời gian</th><th>Học viên</th><th>Gói chọn</th><th>Kỳ thi</th><th>Ghi chú</th><th>Nguồn</th><th>Xử lý</th><th class="act"></th></tr></thead><tbody>${rows || `<tr><td colspan="8" class="ad-empty">${LD.rows == null ? 'Đang tải danh sách…' : LD.f ? 'Không có đăng ký nào ở mục ' + esc(LD.f) + '.' : 'Chưa có ai đăng ký trên web.'}</td></tr>`}</tbody></table></div></section>`;
-    return head + (LD.err ? `<section class="ad-card"><p class="ad-help" style="color:var(--red)">${esc(LD.err)}</p></section>` : '') + editCard + stats + tbl + keyCard;
+    if (LD.rows == null) return head + (LD.err ? `<section class="ad-card"><h2>Chưa tải được danh sách</h2><p class="ad-help">${esc(LD.err)}</p><div style="margin-top:12px"><button class="ad-btn pri" data-a="ld-load">${ic('undo', 16)} Thử lại</button></div></section>` : '<section class="ad-card"><p class="ad-help">Đang tải danh sách…</p></section>');
+    const ST = ldStatuses().concat(Object.keys(cnt).filter((s) => !ldStatuses().includes(s)));
+    const stats = `<div class="ad-stats wa-ldst" style="margin-bottom:12px">${[['', 'Tất cả', R.length]].concat(ST.map((s) => [s, s, cnt[s] || 0])).map(([v, t, n]) => `<a href="#" class="ad-stat" data-a="ld-f" data-v="${esc(v)}" aria-pressed="${LD.f === v}"><small>${esc(t)}</small><b>${n}</b></a>`).join('')}</div>`;
+    const L = R.filter(ldShown);
+    const E = LD.edit && R.find((r) => r.id === LD.edit);
+    const fld = (k, l, t) => `<div class="ad-f${t === 'area' ? ' wide' : ''}"><label>${esc(l)}</label>${t === 'area' ? `<textarea class="ad-in" data-ld-e="${k}" rows="3">${esc(ldVal(E, k))}</textarea>` : `<input class="ad-in" data-ld-e="${k}" value="${esc(ldVal(E, k))}">`}</div>`;
+    const editCard = E ? `<section class="ad-card"><div class="ad-ch"><h2>Sửa đăng ký: ${esc(E.name)}</h2><span class="ad-tag">${esc(ldTime(E.created_at))}</span></div><div class="ad-grid">${fld('name', 'Họ tên')}${fld('phone', 'Số điện thoại')}${fld('plan', 'Gói chọn')}${fld('promo', 'Mã giới thiệu')}${fld('exam', 'Kỳ thi')}${fld('course', 'Khóa')}${fld('goal', 'Bậc cần đạt')}${fld('when', 'Dự kiến thi')}${fld('note', 'Ghi chú của học viên', 'area')}${fld('handled', 'Ghi chú xử lý (của trung tâm)', 'area')}</div><p class="ad-help wa-ferr" id="fe-ld" role="alert" hidden></p><div style="display:flex;gap:8px;margin-top:12px"><button class="ad-btn pri" data-a="ld-save">${ic('check', 16)} Lưu</button><button class="ad-btn ghost" data-a="ld-cancel">Hủy</button></div></section>` : '';
+    const rows = L.map((r) => { const st = r.status || 'Mới', pg = ldVal(r, 'page'), src = [ldVal(r, 'utm_source') || ldVal(r, 'source'), ldVal(r, 'utm_campaign')].filter(Boolean).join(' · ') || PAGE_NAME[pg] || pg;
+      return `<tr data-ld-row="${r.id}"><td class="ad-nowrap" data-l="Gửi lúc">${esc(ldTime(r.created_at))}</td><td data-l="Học viên"><b>${esc(r.name)}</b><br><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>${ldVal(r, 'student') ? '<br><small class="ad-mute">Học viên The Tutors</small>' : ''}</td><td data-l="Gói chọn">${esc(ldVal(r, 'plan') || 'Chưa chọn gói')}${ldVal(r, 'promo') ? `<br><small class="ad-mute">Mã ${esc(ldVal(r, 'promo'))}</small>` : ''}</td><td data-l="Kỳ thi">${esc([ldVal(r, 'exam'), ldVal(r, 'goal')].filter(Boolean).join(' · '))}${ldVal(r, 'when') ? `<br><small class="ad-mute">${esc(ldVal(r, 'when'))}</small>` : ''}</td><td${ldVal(r, 'note') || r.handled ? ' data-l="Ghi chú"' : ' class="wa-m-hide"'} style="max-width:280px"><small>${esc(ldVal(r, 'note').slice(0, 220))}</small>${r.handled ? `<br><small class="ad-mute">Xử lý: ${esc(r.handled)}${r.updated_by ? ' (' + esc(r.updated_by) + ')' : ''}</small>` : ''}</td><td data-l="Nguồn"><small class="ad-mute">${esc(src)}</small></td><td data-l="Xử lý"><select class="ad-in" data-ld-st="${r.id}" aria-label="Xử lý">${ST.map((s) => `<option${s === st ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></td><td class="act"><button class="ad-ib" data-a="ld-edit" data-row="${r.id}" title="Sửa" aria-label="Sửa">${ic('edit', 16)}</button><button class="ad-ib" data-a="ld-del" data-row="${r.id}" title="Xóa" aria-label="Xóa">${ic('trash', 16)}</button></td></tr>`; }).join('');
+    const empty = LD.q ? 'Không tìm thấy đăng ký nào khớp “' + esc(LD.q) + '”' + (LD.f ? ' ở mục ' + esc(LD.f) : '') + '.' : LD.f ? 'Không có đăng ký nào ở mục ' + esc(LD.f) + '.' : 'Chưa có ai đăng ký trên web. Khi có người gửi form, đăng ký hiện ở đây.';
+    const tbl = `<section class="ad-card flush"><div class="ad-tbar"><label class="ad-tsearch">${ic('search', 16)}<input id="ld-q" type="search" placeholder="Tìm tên, số điện thoại, gói…" autocomplete="off" value="${esc(LD.q)}"></label><button class="ad-btn ghost" data-a="ld-load" ${LD.busy ? 'disabled' : ''}>${ic('undo', 16)} ${LD.busy ? 'Đang tải…' : 'Tải lại'}</button></div><div class="ad-scroll"><table class="ad-tbl wa-cards"><thead><tr><th>Thời gian</th><th>Học viên</th><th>Gói chọn</th><th>Kỳ thi</th><th>Ghi chú</th><th>Nguồn</th><th>Xử lý</th><th class="act"></th></tr></thead><tbody>${rows || `<tr><td colspan="8" class="ad-empty">${empty}</td></tr>`}</tbody></table></div></section>`;
+    return head + editCard + stats + tbl;
   }
   function ldClick(a, b, e) {
     e.preventDefault();
-    if (a === 'ld-pweye') { const inp = b.closest('.pw-box').querySelector('input'), show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); b.innerHTML = ic(show ? 'eyeOff' : 'eye', 18); return; }
-    if (a === 'ld-key') { const v = (document.getElementById('ld-key') || {}).value || ''; try { localStorage.setItem(LK, v.trim()); } catch (x) { /* riêng tư */ } LD.rows = null; ldLoad(); draw(true); return; }
-    if (a === 'ld-forget') { try { localStorage.removeItem(LK); } catch (x) { /* riêng tư */ } Object.assign(LD, { rows: null, sheet: '', edit: null }); draw(true); return; }
     if (a === 'ld-load') return ldLoad();
+    if (a === 'ld-csv') return ldCsv();
     if (a === 'ld-f') { LD.f = b.dataset.v; draw(true); return; }
-    const r = (LD.rows || []).find((x) => x.row === +(b.dataset.row || LD.edit));
-    if (a === 'ld-edit') { LD.edit = r ? r.row : null; draw(true); scrollTo(0, 0); return; }
+    const r = (LD.rows || []).find((x) => x.id === +(b.dataset.row || LD.edit));
+    if (a === 'ld-edit') { LD.edit = r ? r.id : null; draw(true); scrollTo(0, 0); return; }
     if (a === 'ld-cancel') { LD.edit = null; draw(true); return; }
     if (!r) return;
-    if (a === 'ld-del') { if (!confirm('Xóa hẳn đăng ký của ' + ldVal(r, 'name') + ' (' + ldVal(r, 'phone').replace(/^'/, '') + ') khỏi Google Sheet? Không hoàn tác được.')) return; LD.edit = null; ldDo({ action: 'del', row: r.row, check: ldCheck(r) }, 'Đã xóa đăng ký.'); return; }
-    if (a === 'ld-save') { const p = { action: 'edit', row: r.row, check: ldCheck(r) }; root.querySelectorAll('[data-ld-e]').forEach((el) => { const k = el.dataset.ldE; if (k === 'handled') p.handled = el.value; else p['f_' + k] = el.value; }); LD.edit = null; ldDo(p, 'Đã lưu vào Sheet.'); }
+    if (a === 'ld-del') {
+      if (!confirm('Xóa hẳn đăng ký của ' + r.name + ' (' + r.phone + ')? Không hoàn tác được.')) return;
+      LD.busy = true; draw(true);
+      api('/leads/' + r.id, { method: 'DELETE' }).then(() => { LD.rows = LD.rows.filter((x) => x !== r); LD.edit = null; toast('Đã xóa đăng ký.'); }).catch((x) => toast(x.message)).then(() => { LD.busy = false; draw(true); });
+      return;
+    }
+    if (a === 'ld-save') { const fields = {}; let handled; root.querySelectorAll('[data-ld-e]').forEach((el) => { if (el.dataset.ldE === 'handled') handled = el.value; else fields[el.dataset.ldE] = el.value; }); ldPatch(r, { fields, handled }, 'Đã lưu.'); }
+  }
+
+  /* ---------- Tài khoản nhân sự (chỉ Quản trị) và tài khoản của tôi ---------- */
+  const ROLE_NAME = { admin: 'Quản trị', editor: 'Soạn nội dung', sales: 'Tư vấn' };
+  const ROLE_DESC = { admin: 'Mọi việc, kể cả tài khoản', editor: 'Sửa và xuất bản nội dung web', sales: 'Xem và xử lý đăng ký tư vấn' };
+  const UA = { rows: null, err: '', busy: false, add: false, reset: null };
+  function usLoad() { UA.busy = true; api('/users').then((x) => { UA.rows = x.users; UA.err = ''; }).catch((e) => { if (UA.rows) toast(e.message); else UA.err = e.message; }).then(() => { UA.busy = false; if (cur === 'tai-khoan') draw(true); }); }
+  const pwBox = (id, ph, ac) => `<span class="pw-box"><input class="ad-in" type="password" id="${id}" placeholder="${esc(ph || '')}" autocomplete="${ac || 'new-password'}" spellcheck="false"><button type="button" class="pw-eye" data-a="pweye" aria-label="Hiện mật khẩu">${ic('eye', 18)}</button></span>`;
+  const roleSel = (id, v) => `<select class="ad-in" id="${id}" aria-label="Vai trò">${Object.keys(ROLE_NAME).map((k) => `<option value="${k}"${k === v ? ' selected' : ''}>${ROLE_NAME[k]} · ${ROLE_DESC[k]}</option>`).join('')}</select>`;
+  function usersView() {
+    if (UA.rows == null && !UA.busy && !UA.err) setTimeout(usLoad, 0);
+    const R = UA.rows || [];
+    const head = `<div class="ad-ph"><div><h1>Tài khoản</h1><p class="ad-mute">Ai được vào Quản trị web và làm được gì. Quản trị: mọi việc. Soạn nội dung: sửa, xuất bản web. Tư vấn: xem và xử lý đăng ký tư vấn.</p></div>${UA.add || UA.rows == null ? '' : `<button class="ad-btn pri" data-a="us-add">${ic('plus', 16)} Thêm tài khoản</button>`}</div>`;
+    if (UA.rows == null) return head + (UA.err ? `<section class="ad-card"><h2>Chưa tải được danh sách tài khoản</h2><p class="ad-help">${esc(UA.err)}</p><div style="margin-top:12px"><button class="ad-btn pri" data-a="us-reload">${ic('undo', 16)} Thử lại</button></div></section>` : '<section class="ad-card"><p class="ad-help">Đang tải danh sách…</p></section>');
+    const addCard = UA.add ? `<section class="ad-card"><div class="ad-ch"><h2>Thêm tài khoản</h2></div><p class="ad-help" style="margin:-4px 0 12px">Đặt mật khẩu tạm rồi gửi riêng cho người đó (Zalo, gặp trực tiếp). Lần đầu đăng nhập họ phải tự đổi mật khẩu mới.</p>
+      <div class="ad-grid"><div class="ad-f"><label for="us-u">Tên đăng nhập</label><input class="ad-in mono" id="us-u" autocomplete="off" spellcheck="false" placeholder="Vd. lan.tuvan"><span class="ad-hint">Chữ không dấu, số, dấu chấm, gạch</span></div><div class="ad-f"><label for="us-n">Họ tên</label><input class="ad-in" id="us-n" autocomplete="off"></div><div class="ad-f"><label for="us-e">Email (không bắt buộc)</label><input class="ad-in" id="us-e" type="email" autocomplete="off"><span class="ad-hint">Dùng được thay tên đăng nhập khi đăng nhập</span></div><div class="ad-f"><label for="us-r">Vai trò</label>${roleSel('us-r', 'editor')}</div><div class="ad-f"><label for="us-p">Mật khẩu tạm</label>${pwBox('us-p', 'Ít nhất 8 ký tự')}</div></div>
+      <p class="ad-help wa-ferr" id="fe-us" role="alert" hidden></p><div style="display:flex;gap:8px;margin-top:12px"><button class="ad-btn pri" data-a="us-save">${ic('check', 16)} Tạo tài khoản</button><button class="ad-btn ghost" data-a="us-cancel">Hủy</button></div></section>` : '';
+    const RS = UA.reset && R.find((u) => u.id === UA.reset);
+    const resetCard = RS ? `<section class="ad-card"><div class="ad-ch"><h2>Đặt mật khẩu tạm cho ${esc(RS.name || RS.username)}</h2></div><p class="ad-help" style="margin:-4px 0 12px">Dùng khi người đó quên mật khẩu. Họ bị đăng xuất khỏi mọi máy, đăng nhập lại bằng mật khẩu tạm rồi tự đổi.</p><div class="ad-row" style="display:flex;gap:8px;flex-wrap:wrap">${pwBox('us-rp', 'Mật khẩu tạm, ít nhất 8 ký tự')}<button class="ad-btn pri" data-a="us-resetgo">Đặt mật khẩu tạm</button><button class="ad-btn ghost" data-a="us-cancel">Hủy</button></div><p class="ad-help wa-ferr" id="fe-rs" role="alert" hidden></p></section>` : '';
+    const rows = R.map((u) => `<tr${u.disabled ? ' class="ad-off"' : ''}><td data-l="Người dùng"><b>${esc(u.name || u.username)}</b><br><small class="ad-mute mono">${esc(u.username)}</small>${u.email ? `<br><small class="ad-mute">${esc(u.email)}</small>` : ''}</td>
+      <td data-l="Vai trò">${u.id === ME.id ? `<span class="ad-tag">${ROLE_NAME[u.role]}</span>` : `<select class="ad-in" data-us-role="${u.id}" aria-label="Vai trò">${Object.keys(ROLE_NAME).map((k) => `<option value="${k}"${k === u.role ? ' selected' : ''}>${ROLE_NAME[k]}</option>`).join('')}</select>`}</td>
+      <td data-l="Trạng thái"><small>${u.disabled ? '<span class="ad-tag">Đang khóa</span>' : u.must_change ? '<span class="ad-tag amb">Chưa đổi mật khẩu tạm</span>' : '<span class="ad-tag grn">Đang dùng</span>'}</small></td>
+      <td class="ad-nowrap" data-l="Đăng nhập gần nhất"><small class="ad-mute">${u.last_login_at ? esc(ldTime(u.last_login_at)) : 'Chưa đăng nhập'}</small></td>
+      <td class="act">${u.id === ME.id ? '<small class="ad-mute">Bạn</small>' : `<button class="ad-btn ghost sm" data-a="us-reset" data-id="${u.id}">Đặt mật khẩu tạm</button><button class="ad-btn ghost sm" data-a="us-lock" data-id="${u.id}">${u.disabled ? 'Mở khóa' : 'Khóa'}</button>`}</td></tr>`).join('');
+    return `${head}${addCard}${resetCard}
+      <section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl wa-cards"><thead><tr><th>Người dùng</th><th>Vai trò</th><th>Trạng thái</th><th>Đăng nhập gần nhất</th><th class="act"></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  }
+  function meView() {
+    return `<div class="ad-ph"><div><h1>Tài khoản của tôi</h1><p class="ad-mute">${ME.name && ME.name !== ROLE_NAME[ME.role] ? esc(ME.name) + ' · ' : ''}Vai trò ${esc(ROLE_NAME[ME.role] || ME.role)} · đăng nhập bằng <span class="mono">${esc(ME.username)}</span>${ME.email ? ' hoặc ' + esc(ME.email) : ''}</p></div><button class="ad-btn ghost" data-a="logout">${ic('logout', 16)} Đăng xuất</button></div>
+      <section class="ad-card"><div class="ad-ch"><h2>Đổi mật khẩu</h2></div><div class="ad-grid"><div class="ad-f"><label for="pw-old">Mật khẩu hiện tại</label>${pwBox('pw-old', '', 'current-password')}</div><div class="ad-f"><label for="pw-new">Mật khẩu mới</label>${pwBox('pw-new', 'Ít nhất 8 ký tự')}<span class="ad-hint">Không trùng tên đăng nhập, không dùng mật khẩu dễ đoán. Đổi xong, các máy khác đang đăng nhập sẽ bị đăng xuất.</span></div><div class="ad-f"><label for="pw-new2">Nhập lại mật khẩu mới</label>${pwBox('pw-new2', '')}</div></div><p class="ad-help wa-ferr" id="fe-pw" role="alert" hidden></p><div style="margin-top:12px"><button class="ad-btn pri" data-a="pw-change">Đổi mật khẩu</button></div></section>`;
+  }
+  function usClick(a, b, e) {
+    e.preventDefault();
+    const val = (id) => String((document.getElementById(id) || {}).value || '').trim();
+    if (a === 'us-add') { UA.add = true; UA.reset = null; draw(true); setTimeout(() => { const x = document.getElementById('us-u'); if (x) x.focus(); }, 0); return; }
+    if (a === 'us-cancel') { UA.add = false; UA.reset = null; draw(true); return; }
+    if (a === 'us-save') {
+      api('/users', { method: 'POST', body: { username: val('us-u'), name: val('us-n'), email: val('us-e'), role: val('us-r'), password: (document.getElementById('us-p') || {}).value || '' } })
+        .then((x) => { UA.rows = (UA.rows || []).concat([x.user]); UA.add = false; draw(true); toast('Đã tạo tài khoản ' + x.user.username + '. Gửi riêng mật khẩu tạm cho người đó.'); }).catch((x) => ferr('us', x.message));
+      return;
+    }
+    const u = (UA.rows || []).find((x) => x.id === b.dataset.id);
+    if (a === 'us-reset') { UA.reset = b.dataset.id; UA.add = false; draw(true); scrollTo(0, 0); return; }
+    if (a === 'us-resetgo') { const RS = (UA.rows || []).find((x) => x.id === UA.reset); if (!RS) return; api('/users/' + RS.id, { method: 'PATCH', body: { password: (document.getElementById('us-rp') || {}).value || '' } }).then((x) => { Object.assign(RS, x.user); UA.reset = null; draw(true); toast('Đã đặt mật khẩu tạm cho ' + RS.username + '.'); }).catch((x) => ferr('rs', x.message)); return; }
+    if (a === 'us-reload') { UA.err = ''; draw(true); return; }
+    if (a === 'us-lock' && u) {
+      if (!u.disabled && !confirm('Khóa tài khoản ' + u.username + '? Người đó bị đăng xuất và không vào được nữa cho tới khi mở khóa.')) return;
+      api('/users/' + u.id, { method: 'PATCH', body: { disabled: !u.disabled } }).then((x) => { Object.assign(u, x.user); draw(true); toast(u.disabled ? 'Đã khóa ' + u.username + '.' : 'Đã mở khóa ' + u.username + '.'); }).catch((x) => toast(x.message));
+    }
   }
 
   /* ---------- Khung trang ---------- */
@@ -282,7 +419,7 @@
   const GIC = { 'Việc cần xử lý': 'inbox', Trang: 'home', 'Khối giới thiệu app': 'book', 'Khối giá & đăng ký': 'tag', 'Ưu đãi & ra mắt': 'sparkle', 'Khối uy tín & hỏi đáp': 'quote', 'Cài đặt': 'gear' };
   let navOpen = sessionStorage.getItem('itts-web-nav') || '', navShut = '';
   const navOpenG = (g, L) => (L.some((p) => p.id === cur) && navShut !== g) || navOpen === g;
-  const navGroups = () => { const G = []; PAGES.forEach((p) => { let g = G.find((x) => x[0] === p.g); if (!g) G.push(g = [p.g, []]); g[1].push(p); }); return G; };
+  const navGroups = () => { const G = []; PAGES.forEach((p) => { if (p.hidden || !allowed(p)) return; let g = G.find((x) => x[0] === p.g); if (!g) G.push(g = [p.g, []]); g[1].push(p); }); return G; };
   const nav = () => { const ch = changed(); return navGroups().map(([g, L], gi) => { let dot = 0; const items = L.map((p) => { const off = (p.cards || []).some((c) => c.on && get(W, c.on) === false); const has = p.id === 'xuat-ban' ? ch.length : 0; dot += has; return `<a class="ad-ni${p.id === cur ? ' on' : ''}" href="#/${p.id}">${ic(p.icon, 18)}<span>${esc(p.name)}</span>${off ? '<span class="ad-tag">Ẩn</span>' : ''}${has ? `<span class="ad-dot" title="${has} chỗ chưa xuất bản"></span>` : ''}</a>`; }).join('');
     if (!gi) return `<div class="ad-g ad-g0">${items}</div>`;
     const open = navOpenG(g, L);
@@ -296,16 +433,18 @@
   };
   const prevPage = () => (byId[cur] && byId[cur].prev) || PV.page;
   const PV = { page: 'index.html', dev: 'd', open: false };
+  const NOPV = ['dang-ky-nhan', 'tai-khoan', 'toi']; /* trang không cần khung xem trước web */
   function shell() {
-    const P = byId[cur] || byId['tong-quan'];
-    const main = q ? searchView() : P.view ? P.view() : `<div class="ad-ph"><div><h1>${esc(P.name)}</h1>${descHtml(P.d)}</div></div>${P.cards.map(cardHtml).join('')}<p class="ad-help">${esc(VARS_HELP)}</p>`;
+    const P = allowed(byId[cur]) ? byId[cur] : byId[can('content') ? 'tong-quan' : 'dang-ky-nhan'];
+    const main = conflictCard() + (q ? searchView() : P.view ? P.view() : `<div class="ad-ph"><div><h1>${esc(P.name)}</h1>${descHtml(P.d)}</div></div>${P.cards.map(cardHtml).join('')}<p class="ad-help">${esc(VARS_HELP)}</p>`);
     return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="#/tong-quan"><img src="../assets/img/logo.png" alt="The Tutors, về Tổng quan"></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="ad-scrim" data-a="menu"></div>
       <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" aria-label="Mở menu">${ic('menu', 20)}</button>
-        <label class="ad-search">${ic('search', 18)}<input id="ad-q" type="search" placeholder="Tìm chữ trên web…" value="${esc(q)}" autocomplete="off" aria-label="Tìm chữ trên web"></label>
-        <button class="ad-btn ghost wa-pvbtn" data-a="pvopen">${ic('eye', 16)} Xem trước</button>
-        <a class="ad-btn ghost" href="../" target="_blank" rel="noopener" title="Mở trang chủ web ở thẻ mới">${ic('home', 16)} Xem web</a></header>
-        <div class="wa-split${P.id === 'dang-ky-nhan' ? ' nopv' : ''}"><main class="ad-content" id="ad-content">${main}</main>
+        ${can('content') ? `<label class="ad-search">${ic('search', 18)}<input id="ad-q" type="search" placeholder="Tìm chữ trên web…" value="${esc(q)}" autocomplete="off" aria-label="Tìm chữ trên web"></label>` : '<span class="wa-grow"></span>'}
+        ${NOPV.includes(P.id) ? '' : `<button class="ad-btn ghost wa-pvbtn" data-a="pvopen">${ic('eye', 16)} Xem trước</button>`}
+        <a class="ad-btn ghost" href="../" target="_blank" rel="noopener" title="Mở trang chủ web ở thẻ mới">${ic('home', 16)} Xem web</a>
+        <a class="ad-btn ghost wa-me" href="#/toi" title="Tài khoản của tôi: đổi mật khẩu, đăng xuất">${ic('user', 16)} <span>${esc(ME ? ME.username : '')}</span></a></header>
+        <div class="wa-split${NOPV.includes(P.id) ? ' nopv' : ''}"><main class="ad-content" id="ad-content">${main}</main>
           <aside class="wa-pv${PV.open ? ' open' : ''}" aria-label="Xem trước"><div class="wa-pvbar"><select class="ad-in" data-a="pvpage" aria-label="Trang xem trước">${[['index.html', 'Trang chủ'], ['vstep/index.html', 'Trang VSTEP'], ['aptis/index.html', 'Trang APTIS'], ['chinh-sach-bao-mat/index.html', 'Chính sách bảo mật']].map(([v, t]) => `<option value="${v}" ${v === PV.page ? 'selected' : ''}>${t}</option>`).join('')}</select><div class="wa-seg" role="radiogroup" aria-label="Kiểu màn hình"><button type="button" role="radio" aria-checked="${PV.dev === 'd'}" data-a="pvdev" data-v="d" title="Máy tính">${ic('laptop', 16)}</button><button type="button" role="radio" aria-checked="${PV.dev === 'm'}" data-a="pvdev" data-v="m" title="Điện thoại">${ic('mobile', 16)}</button></div><button class="ad-ib wa-pvx" data-a="pvclose" aria-label="Đóng xem trước">${ic('x', 18)}</button></div><div class="wa-frame wa-${PV.dev}"><iframe title="Xem trước trang" id="wa-if"></iframe></div><p class="wa-pvh">Bấm vào chữ trong trang để sửa chữ đó.</p></aside></div>
         ${dirty() ? `<div class="ad-save" role="region" aria-label="Thay đổi chưa lưu"><span><b>${countDirty()}</b> chỗ có thay đổi chưa lưu</span><div><button class="ad-btn ghost" data-a="revert">${ic('undo', 16)} Hoàn tác</button><button class="ad-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
       </div>`;
@@ -427,7 +566,63 @@
   });
 
   /* ---------- Thông báo nhỏ ---------- */
-  function toast(t) { let el = document.getElementById('wa-toast'); if (!el) { el = document.createElement('div'); el.id = 'wa-toast'; el.className = 'wa-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600); }
+  /* Lỗi của một form hiện ngay dưới form (không chỉ thoáng qua), giữ nguyên chữ đã nhập */
+  function ferr(id, msg) { const el = document.getElementById('fe-' + id); if (!el) return toast(msg); el.textContent = msg; el.hidden = !msg; el.scrollIntoView({ block: 'nearest' }); }
+  function toast(t) { if (!ME && root.querySelector('.mp-login')) return; /* màn đăng nhập đã tự báo, không báo trùng */ let el = document.getElementById('wa-toast'); if (!el) { el = document.createElement('div'); el.id = 'wa-toast'; el.className = 'wa-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600); }
+
+  /* ---------- Đăng nhập, đặt mật khẩu mới (màn đăng nhập dùng lại kiểu Cổng Mentor của admin app: .mp-login) ---------- */
+  const LOADING = '<div class="mp-login"><section class="mp-login-card"><img src="../assets/img/logo.png" alt="The Tutors" class="mp-logo"><p class="ad-mute">Đang mở trang quản trị…</p></section></div>';
+  function authView(err, mode, note) {
+    AUTH.mode = mode || (ME && ME.mustChange ? 'change' : 'login'); AUTH.err = err || '';
+    document.body.classList.remove('ad-open');
+    const ch = AUTH.mode === 'change' && ME;
+    root.innerHTML = `<div class="mp-login"><form class="mp-login-card" id="auth-f" novalidate><img src="../assets/img/logo.png" alt="The Tutors" class="mp-logo"><h1>${ch ? 'Đặt mật khẩu mới' : 'Quản trị website'}</h1>
+      <p class="ad-mute" style="margin:0">${ch ? `Chào ${esc(ME.name || ME.username)}, bạn đang dùng mật khẩu tạm. Đặt mật khẩu của riêng bạn để tiếp tục.` : 'Đăng nhập để sửa nội dung web và xử lý đăng ký tư vấn.'}</p>
+      ${ch ? `<div class="ad-f"><label for="au-p">Mật khẩu mới</label>${pwBox('au-p', 'Ít nhất 8 ký tự')}<span class="ad-hint">Không trùng tên đăng nhập, không dùng mật khẩu dễ đoán như 12345678.</span></div><div class="ad-f"><label for="au-p2">Nhập lại mật khẩu mới</label>${pwBox('au-p2', '')}</div>`
+        : `<div class="ad-f"><label for="au-u">Tên đăng nhập hoặc email</label><input class="ad-in" id="au-u" autocomplete="username" spellcheck="false" autocapitalize="off"></div><div class="ad-f"><label for="au-p">Mật khẩu</label>${pwBox('au-p', '', 'current-password')}</div>`}
+      ${note ? `<p class="ad-help wa-note" role="status" style="margin:0">${esc(note)}</p>` : ''}${AUTH.err ? `<p class="ad-help" role="alert" style="color:var(--red);margin:0">${esc(AUTH.err)}</p>` : ''}
+      <button class="ad-btn pri mp-go" type="submit">${ch ? 'Lưu mật khẩu và vào trang quản trị' : 'Đăng nhập'}</button>
+      <p class="ad-mute" style="font-size:13px;margin:0">${ch ? '<a href="#" data-a="logout">Đăng xuất</a>' : 'Chưa có tài khoản hoặc quên mật khẩu? Nhờ người quản trị tạo tài khoản hoặc đặt mật khẩu tạm. Dùng máy chung thì đăng xuất khi xong việc.'}</p></form></div>`;
+    const f = document.getElementById(ch ? 'au-p' : 'au-u'); if (f) f.focus();
+  }
+  function retryView(msg) {
+    root.innerHTML = `<div class="mp-login"><section class="mp-login-card"><img src="../assets/img/logo.png" alt="The Tutors" class="mp-logo"><h1>Chưa mở được trang quản trị</h1><p class="ad-help" role="alert" style="color:var(--red);margin:0">${esc(msg)}</p><button class="ad-btn pri mp-go" data-a="retry">Thử lại</button><p class="ad-mute" style="font-size:13px;margin:0"><a href="#" data-a="logout">Đăng xuất</a></p></section></div>`;
+  }
+  root.addEventListener('submit', (e) => {
+    if (e.target.id !== 'auth-f') return;
+    e.preventDefault();
+    if (AUTH.busy) return;
+    const v = (id) => (document.getElementById(id) || {}).value || '', btn = e.target.querySelector('button[type=submit]');
+    const busy = (on) => { AUTH.busy = on; if (btn) { btn.disabled = on; if (on) btn.textContent = 'Đang kiểm tra…'; } };
+    if (AUTH.mode === 'change' && ME) {
+      if (v('au-p') !== v('au-p2')) return authView('Hai lần nhập mật khẩu mới chưa giống nhau.', 'change');
+      busy(true);
+      api('/auth/password', { method: 'POST', body: { password: v('au-p') } }).then((x) => { ME = x.user; busy(false); enter(); }).catch((x) => { busy(false); if (ME) authView(x.message, 'change'); });
+      return;
+    }
+    const u = v('au-u').trim(), p = v('au-p');
+    if (!u || !p) return authView('Nhập tên đăng nhập và mật khẩu.'), (document.getElementById('au-u').value = u);
+    busy(true);
+    api('/auth/login', { method: 'POST', body: { login: u, password: p } })
+      .then((x) => { busy(false); setToken(x.token); ME = x.user; if (ME.mustChange) return authView('', 'change'); enter(); })
+      .catch((x) => { busy(false); authView(x.message, 'login'); const el = document.getElementById('au-u'); if (el) { el.value = u; const pw = document.getElementById('au-p'); if (pw) pw.focus(); } });
+  });
+  /* Trang được vào theo vai trò: Tư vấn chỉ có Yêu cầu tư vấn; Soạn nội dung không có Yêu cầu tư vấn, Tài khoản */
+  const allowed = (p) => !!p && (p.id === 'dang-ky-nhan' ? can('leads') : p.id === 'tai-khoan' ? can('users') : p.id === 'toi' ? !!ME : can('content'));
+  function enter() {
+    root.innerHTML = LOADING;
+    (can('content') ? loadContent() : Promise.resolve()).then(() => {
+      try { localStorage.setItem('itts-web-admin', '1'); } catch (e) { /* máy đã vào Quản trị web: web hiện bánh răng trên menu */ }
+      if (!allowed(byId[cur])) { cur = can('content') ? 'tong-quan' : 'dang-ky-nhan'; history.replaceState(null, '', '#/' + cur); }
+      draw(); fit(); if (cur === 'xuat-ban') pubPoll();
+    }).catch((e) => { if (e.status !== 401 && e.code !== 'must_change' && e.code !== 'disabled') retryView(e.message); });
+  }
+  function boot() {
+    if (!token) return authView();
+    root.innerHTML = LOADING;
+    api('/me').then((x) => { ME = x.user; if (ME.mustChange) return authView('', 'change'); enter(); })
+      .catch((e) => { if (e.status !== 401 && e.code !== 'disabled') retryView(e.message); });
+  }
 
   /* ---------- Sự kiện ---------- */
   const valOf = (el) => { if (el.type === 'checkbox') return el.checked; if (el.type === 'radio') return el.value; if (el.hasAttribute('data-list')) return el.value.split('\n').map((s) => s.trim()).filter(Boolean); if (el.hasAttribute('data-num')) return +el.value; if (el.type === 'datetime-local') return el.value.replace('T', ' '); return el.value; };
@@ -447,7 +642,8 @@
     const el = e.target;
     if (el.matches('[data-a=import]')) return importFile(el.files[0]);
     if (el.matches('[data-a=pvpage]')) { PV.page = el.value; if (byId[cur]) byId[cur]._prev = el.value; lastHtml = ''; const p = byId[cur]; if (p && p.prev) p.prev = el.value; preview(true); return; }
-    if (el.dataset.ldSt) { const r = (LD.rows || []).find((x) => x.row === +el.dataset.ldSt); if (r) ldDo({ action: 'set', row: r.row, check: ldCheck(r), status: el.value }, 'Đã đổi Xử lý: ' + el.value); return; }
+    if (el.dataset.ldSt) { const r = (LD.rows || []).find((x) => x.id === +el.dataset.ldSt); if (r) ldPatch(r, { status: el.value }, 'Đã đổi Xử lý: ' + el.value); return; }
+    if (el.dataset.usRole) { const u = (UA.rows || []).find((x) => x.id === el.dataset.usRole); if (u) api('/users/' + u.id, { method: 'PATCH', body: { role: el.value } }).then((x) => { Object.assign(u, x.user); toast('Đã đổi vai trò ' + u.username + ': ' + ROLE_NAME[u.role] + '.'); }).catch((x) => { toast(x.message); draw(true); }); return; }
     if (!el.dataset.p) return;
     if (el.hasAttribute('data-img')) { if (el.value === '__own') { set(W, el.dataset.p, 'assets/img/'); } else set(W, el.dataset.p, el.value); draw(true); markBar(); return; }
     if (el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT') { set(W, el.dataset.p, valOf(el)); draw(true); markBar(); }
@@ -455,38 +651,52 @@
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a],[data-go]'); if (!b) return;
     if (/^ld-/.test(b.dataset.a || '')) return ldClick(b.dataset.a, b, e);
+    if (/^us-/.test(b.dataset.a || '')) return usClick(b.dataset.a, b, e);
+    if (b.dataset.a === 'pweye') { e.preventDefault(); const inp = b.closest('.pw-box').querySelector('input'), show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); b.innerHTML = ic(show ? 'eyeOff' : 'eye', 18); return; }
+    if (b.dataset.a === 'logout') { e.preventDefault(); if (ME && dirty() && !confirm('Còn thay đổi chưa lưu. Vẫn đăng xuất?')) return; if (token) api('/auth/logout', { method: 'POST', body: {} }).catch(() => {}); setToken(''); ME = null; LD.rows = null; UA.rows = null; saved = clone(BASE); W = clone(BASE); authView(); return; }
+    if (b.dataset.a === 'retry') { e.preventDefault(); boot(); return; }
+    if (b.dataset.a === 'pw-change') { e.preventDefault(); const o = (document.getElementById('pw-old') || {}).value || '', n = (document.getElementById('pw-new') || {}).value || ''; if (n !== ((document.getElementById('pw-new2') || {}).value || '')) { ferr('pw', 'Hai ô mật khẩu mới chưa giống nhau.'); return; } api('/auth/password', { method: 'POST', body: { old: o, password: n } }).then((x) => { ME = x.user; draw(true); toast('Đã đổi mật khẩu.'); }).catch((x) => ferr('pw', x.message)); return; }
+    if (/^pub-/.test(b.dataset.a || '')) return pubClick(b.dataset.a, b, e);
+    if (/^cf-/.test(b.dataset.a || '')) {
+      e.preventDefault(); const c = b.dataset.a, C = CONFLICT; if (!C) return;
+      if (c === 'cf-mine') { saveDraft(clone(W), C.msg || 'Đã lưu bản nháp lên máy chủ.', true); return; }
+      if (c === 'cf-dl') { const u = URL.createObjectURL(new Blob([JSON.stringify(W, null, 1) + '\n'], { type: 'application/json' })); const l = document.createElement('a'); l.href = u; l.download = 'noi-dung-cua-toi-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Đã tải bản của bạn về máy. Mở lại ở Xuất bản › Sao lưu khi cần.'); return; }
+      if (c === 'cf-theirs') { if (!confirm('Bỏ thay đổi chưa lưu của bạn và lấy bản nháp của ' + (C.draft.by || 'người kia') + '?')) return; saved = clone(C.draft.data); W = clone(saved); draftRev = C.draft.rev; }
+      CONFLICT = null; draw(true); return;
+    }
     if (b.dataset.go) { e.preventDefault(); const p = b.dataset.go; q = ''; const id = pageOf(p); cur = id; history.replaceState(null, '', '#/' + id); draw(); goField(p); return; }
     const a = b.dataset.a, p = b.dataset.p, i = +b.dataset.i;
     if (a === 'setnum') { const inp = b.closest('.ad-f').querySelector('.ad-in[data-p]'); if (!inp) return; inp.value = b.dataset.n; b.parentElement.querySelectorAll('.ad-chip').forEach((y) => y.setAttribute('aria-pressed', y === b)); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (a === 'insvar') { const inp = b.closest('.ad-f').querySelector('.ad-in[data-p]'); if (!inp) return; const v = b.dataset.v, st = inp.dataset.caret != null ? Math.min(+inp.dataset.caret, inp.value.length) : inp.value.length, en = inp.dataset.caretEnd != null ? Math.min(+inp.dataset.caretEnd, inp.value.length) : st; inp.value = inp.value.slice(0, st) + v + inp.value.slice(en); inp.focus(); inp.setSelectionRange(st + v.length, st + v.length); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (['up', 'down', 'del', 'add'].includes(a)) { e.preventDefault(); const L = get(W, p) || []; if (a === 'del') { if (!confirm('Xóa mục này?')) return; L.splice(i, 1); } if (a === 'up' && i > 0) L.splice(i - 1, 0, L.splice(i, 1)[0]); if (a === 'down' && i < L.length - 1) L.splice(i + 1, 0, L.splice(i, 1)[0]); if (a === 'add') { const spec = OWN_ITEMS[p]; L.push(clone(spec ? spec.add : {})); } set(W, p, L); draw(true); if (a === 'add') { const det = root.querySelector(`[data-item="${CSS.escape(p + '.' + (L.length - 1))}"]`); if (det) { det.open = true; det.scrollIntoView({ block: 'center' }); const f = det.querySelector('input,textarea'); if (f) f.focus(); } } markBar(); preview(); return; }
-    if (a === 'save') { saved = clone(W); stale = false; store(); draw(true); toast('Đã lưu nháp trên máy này. Vào Xuất bản để đưa lên web.'); return; }
+    if (a === 'save') { saveDraft(clone(W), 'Đã lưu bản nháp lên máy chủ. Vào Xuất bản để đưa lên web.'); return; }
     if (a === 'revert') { W = clone(saved); draw(true); return; }
-    if (a === 'drop') { if (!confirm('Bỏ bản nháp, quay về bản đang chạy trên web?')) return; saved = clone(BASE); W = clone(BASE); stale = false; store(); draw(); return; }
-    if (a === 'download') { const blob = new Blob([JSON.stringify(saved, null, 1) + '\n'], { type: 'application/json' }); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'noi-dung.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Đã tải noi-dung.json. Tiếp theo: đưa file lên thư mục src trên GitHub.'); return; }
+    if (a === 'drop') { if (!confirm('Bỏ bản nháp, quay về bản đã xuất bản? Bản nháp chung trên máy chủ sẽ bị thay, mọi người cùng thấy.')) return; W = clone(BASE); saveDraft(clone(BASE), 'Đã bỏ nháp, quay về bản đã xuất bản.'); return; }
+    if (a === 'download') { const blob = new Blob([JSON.stringify(saved, null, 1) + '\n'], { type: 'application/json' }); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'noi-dung-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Đã tải bản sao lưu nội dung về máy.'); return; }
     if (a === 'menu') { document.body.classList.toggle('ad-open'); return; }
     if (a === 'navg') { const G = navGroups().find((x) => x[0] === b.dataset.g); if (!G) return; const [g, L] = G; if (navOpenG(g, L)) { if (navOpen === g) navOpen = ''; if (L.some((p) => p.id === cur)) navShut = g; } else { navOpen = g; navShut = ''; } try { sessionStorage.setItem('itts-web-nav', navOpen); } catch (x) { /* riêng tư */ } const el = document.querySelector('.ad-side nav'); if (el) el.innerHTML = nav(); return; }
     if (a === 'pvopen') { PV.open = true; root.querySelector('.wa-pv').classList.add('open'); lastHtml = ''; preview(true); requestAnimationFrame(() => fit()); setTimeout(fit, 350); return; }
     if (a === 'pvclose') { PV.open = false; root.querySelector('.wa-pv').classList.remove('open'); return; }
     if (a === 'pvdev') { PV.dev = b.dataset.v; const fr = root.querySelector('.wa-frame'); fr.className = 'wa-frame wa-' + PV.dev; root.querySelectorAll('[data-a=pvdev]').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.v === PV.dev))); fit(); return; }
   });
-  root.addEventListener('input', (e) => { if (e.target.id !== 'ld-q') return; const k = e.target.value.trim().toLowerCase(); root.querySelectorAll('[data-ld-row]').forEach((tr) => { tr.hidden = !!k && !tr.dataset.ldTxt.includes(k); }); });
+  let ldQT = 0;
+  root.addEventListener('input', (e) => { if (e.target.id !== 'ld-q') return; clearTimeout(ldQT); ldQT = setTimeout(() => { LD.q = e.target.value.trim().toLowerCase(); draw(true); const x = document.getElementById('ld-q'); if (x) { x.focus(); const n = x.value.length; x.setSelectionRange(n, n); } }, 200); });
   const OWN_ITEMS = {}; PAGES.forEach((p) => (p.cards || []).forEach((c) => c.f.forEach((f) => { if (f[2] === 'items') OWN_ITEMS[f[0]] = f[3]; })));
   function importFile(file) {
     if (!file) return; const r = new FileReader();
-    r.onload = () => { try { const x = JSON.parse(r.result); if (!x.settings || !x.sections) throw new Error('không phải file nội dung web'); W = x; saved = clone(x); store(); draw(); toast('Đã nạp file làm bản nháp.'); } catch (e) { toast('Không đọc được file: ' + e.message); } };
+    r.onload = () => { try { const x = JSON.parse(r.result); if (!x.settings || !x.sections) throw new Error('không phải file nội dung web'); W = x; draw(); toast('Đã nạp file. Bấm Lưu thay đổi để thành bản nháp trên máy chủ.'); } catch (e) { toast('Không đọc được file: ' + e.message); } };
     r.readAsText(file);
   }
   /* Thu nhỏ trang trong khung xem trước cho vừa: máy tính rộng 1280, điện thoại 390 */
   function fit() { const fr = root.querySelector('.wa-frame'), f = document.getElementById('wa-if'); if (!fr || !f) return; const w = PV.dev === 'm' ? 390 : 1280, s = Math.min(1, fr.clientWidth / w); f.style.width = w + 'px'; f.style.height = (fr.clientHeight / s) + 'px'; f.style.transform = `scale(${s})`; }
   new ResizeObserver(() => fit()).observe(document.body);
-  window.addEventListener('hashchange', () => { const id = location.hash.replace(/^#\/?/, ''); if (byId[id] && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); } });
+  window.addEventListener('hashchange', () => { const id = location.hash.replace(/^#\/?/, ''); if (ME && !(AUTH.mode === 'change' && ME.mustChange) && byId[id] && allowed(byId[id]) && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); if (id === 'xuat-ban') pubRefresh().then(pubPoll); } });
   window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
   const start = location.hash.replace(/^#\/?/, ''); if (byId[start]) cur = start;
   /* Mở từ nút "Sửa trực tiếp" trên web (?song=1&page=vstep/index.html): khung trang lớn, bấm chữ trên trang để sửa */
   { const sp = new URLSearchParams(location.search); if (sp.get('song')) { document.body.classList.add('wa-song'); const pg = sp.get('page'); if (pg && /^[\w/-]*index\.html$/.test(pg)) { PV.page = pg; if (!location.hash) { const m = PAGES.find((p) => p.prev === pg); if (m) cur = m.id; } } PV.open = true; } }
-  draw();
+  boot();
   const obs = new MutationObserver(() => fit()); obs.observe(root, { childList: true });
   fit();
 })();

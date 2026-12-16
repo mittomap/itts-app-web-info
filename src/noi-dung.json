@@ -1015,6 +1015,14 @@
    "3 đến 6 tháng nữa",
    "Hơn 6 tháng nữa",
    "Chưa có ngày thi"
+  ],
+  "statuses": [
+   "Mới",
+   "Đã gọi",
+   "Hẹn gọi lại",
+   "Đã chốt",
+   "Không nghe máy",
+   "Không mua"
   ]
  },
  "skillIcons": {

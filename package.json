@@ -7,6 +7,15 @@
     "quay-clip": "node scripts/record-clips.js ../ITTs-Appweb",
     "build": "node scripts/build.js",
     "kiem-tra": "node scripts/kiem-tra.js",
-    "xem": "python3 -m http.server 8000"
+    "xem": "python3 -m http.server 8000",
+    "api": "node scripts/api-dev.js",
+    "kiem-tra-api": "node scripts/api-test.js",
+    "tao-bang": "node server/migrate.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -284,8 +284,10 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const faqBlock = (list, key) => `<div class="faq">${list.map(([f, i]) => `<details class="card rv"><summary><span${K(`${key(i)}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${key(i)}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`;
     const faqLd = (list) => ({ '@type': 'FAQPage', mainEntity: list.map(([f]) => ({ '@type': 'Question', name: fill(f.q), acceptedAnswer: { '@type': 'Answer', text: fill(f.a).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*?/g, '') } })) });
 
-    /* Form đăng ký tư vấn: gửi về Google Sheet/Formspree nếu đã cấu hình, chưa cấu hình thì chép nội dung và mở Zalo */
-    const leadBlock = (ex) => { const L = C.leadForm || {}; return `<form class="ldf card" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
+    /* Form đăng ký tư vấn: gửi về máy chủ của web (/api/leads, lưu database, Quản trị web › Yêu cầu tư vấn).
+       Máy chủ không trả lời thì gửi thẳng Google Sheet (nếu có đường dẫn Apps Script), không có nữa thì chép nội dung và mở Zalo. */
+    const leadAttrs = () => { const L = C.leadForm || {}, dom = S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : ''; return (dom ? ` data-api="https://${esc(dom)}/api/leads" data-dom="${esc(dom)}"` : '') + (L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''); };
+    const leadBlock = (ex) => { const L = C.leadForm || {}; return `<form class="ldf card" data-lead${leadAttrs()} novalidate>
   <h3${K('leadForm.title')}>${T(L.title)}</h3>
   <p class="muted"${K('leadForm.sub')}>${T(L.sub)}</p>
   <div class="field"><label for="ld-name">Họ và tên</label><input id="ld-name" name="name" autocomplete="name" required maxlength="80"></div>
@@ -336,7 +338,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <h2 id="lp-t"${K('leadPop.title')}>${T(Q.title)}</h2>
   <p class="muted lp-sub"${K('leadPop.sub')}>${T(Q.sub)}</p>
   <script type="application/json" data-lp-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
-  <form class="lp-f" data-lead${L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''} novalidate>
+  <form class="lp-f" data-lead${leadAttrs()} novalidate>
     <div class="lp-q"><span class="lp-l"><i class="lp-n">1</i><span${K('leadPop.q1')}>${T(Q.q1 || 'Bạn thi gì?')}</span></span>${seg('data-lp-ex', EXS.map((e) => [e, e, '', e === ex0]).concat([['?', T(Q.exUnknown || 'Chưa biết'), '', false]]), 'Kỳ thi')}</div>
     <div class="lp-q"><span class="lp-l"><i class="lp-n">2</i><span${K('leadPop.q2')}>${T(Q.q2 || 'Bạn muốn học')}</span></span>${seg('data-lp-kind', [['le', T(Q.kindLe || 'Một khóa'), '', false], ['full', T(Q.kindFull || 'Cả lộ trình'), '', true, ` class="has-reco" title="${P(Q.kindFullTag || 'Gợi ý cho bạn')}"`], ['tv', T(Q.kindTv || 'Chưa chắc'), '', false]], 'Bạn muốn học', ' lp-kind')}</div>
     <div class="lp-slot">
@@ -718,7 +720,7 @@ ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
 <h2>1. Website này thu thập gì</h2>
 <p>Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.</p>
 <ul>
-<li>Form Đăng ký tư vấn (ở cuối trang và trong cửa sổ đăng ký) gồm họ tên, số điện thoại, kỳ thi, khóa hoặc gói bạn chọn (thời hạn, giá, ưu đãi đang áp dụng), mã giới thiệu nếu bạn nhập, việc bạn đã có khóa lẻ hay đang là học viên The Tutors (nếu bạn đánh dấu), bậc cần đạt, thời gian dự kiến thi và ghi chú. ${lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang và nút bạn bấm, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
+<li>Form Đăng ký tư vấn (ở cuối trang và trong cửa sổ đăng ký) gồm họ tên, số điện thoại, kỳ thi, khóa hoặc gói bạn chọn (thời hạn, giá, ưu đãi đang áp dụng), mã giới thiệu nếu bạn nhập, việc bạn đã có khóa lẻ hay đang là học viên The Tutors (nếu bạn đánh dấu), bậc cần đạt, thời gian dự kiến thi và ghi chú. ${S.domain ? `Khi bấm Gửi, thông tin này cùng trang và nút bạn bấm, nguồn quảng cáo (nếu có), địa chỉ IP và thời điểm gửi được lưu vào máy chủ của website (đặt tại Vercel, cơ sở dữ liệu PostgreSQL)${/script\.google\.com/.test(lf.endpoint || '') ? ' và một bản sao trong bảng tính Google Sheets của trung tâm' : ''}. Chỉ nhân viên tư vấn và người quản trị có tài khoản mới xem được, để liên hệ lại với bạn.` : lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang và nút bạn bấm, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
 <li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
 ${S.rememberBuddy === false ? '' : '<li>Lựa chọn bạn đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bạn đồng hành đó. Thông tin này không gửi đi đâu.</li>'}
 ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}

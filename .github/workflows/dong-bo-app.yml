@@ -4,6 +4,10 @@
 # thetutors.edu.vn (Vercel) và GitHub Pages (bản dự phòng). Kiểm tra lỗi thì dừng, không đăng.
 # Cần: Settings › Pages › Source = GitHub Actions; secret VERCEL_TOKEN, VERCEL_PROJECT_ID (VERCEL_ORG_ID không bắt buộc)
 # (Settings › Secrets and variables › Actions). Chưa có secret thì bỏ qua bước Vercel, không báo lỗi. Xem README, mục "Triển khai tự động".
+# Máy chủ API (/api, README mục "Máy chủ API"): secret URL_DATABASE (Postgres của Vercel).
+# Workflow kiểm thử API trên Postgres tạm, tạo/cập nhật bảng trong database thật, chép URL_DATABASE sang biến môi trường của project Vercel.
+# Nội dung web: mỗi lượt lấy bản Quản trị web vừa xuất bản (database) về src/noi-dung.json, lưu vào main rồi mới dựng.
+# Workflow "Xuất bản từ Quản trị web" (xuat-ban.yml) gọi workflow này mỗi khi có bản mới.
 name: Đồng bộ với app
 
 on:
@@ -33,7 +37,17 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: itts
+          POSTGRES_PASSWORD: itts
+          POSTGRES_DB: itts_test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
+      URL_DATABASE: ${{ secrets.URL_DATABASE }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -49,6 +63,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Cài thư viện
+        run: npm install --no-audit --no-fund
+
+      # Bản Quản trị web đã xuất bản mà chưa lên web (database) → src/noi-dung.json. Chưa có URL_DATABASE thì bỏ qua.
+      - name: Lấy nội dung đã xuất bản
+        id: noidung
+        run: node scripts/lay-noi-dung.js | tee -a $GITHUB_OUTPUT
 
       - name: Xem app có đổi không
         id: check
@@ -80,19 +102,26 @@ jobs:
       - name: Dựng trang
         run: node scripts/build.js
 
+      # Máy chủ API: kiểm thử trên Postgres tạm (không đụng database thật), lỗi thì không đăng
+      - name: Kiểm thử API
+        run: |
+          TEST_DATABASE_URL=postgres://itts:itts@localhost:5432/itts_test URL_DATABASE= node scripts/api-test.js
+
       # Mở từng trang web và khung xem trước của Quản trị web (Sửa trực tiếp) cho mọi trang; lỗi thì dừng, không đăng
       - name: Kiểm tra trang và Quản trị web
         run: node scripts/kiem-tra.js
 
       - name: Lưu bản đồng bộ vào main
-        if: steps.check.outputs.mode == 'sync'
+        if: steps.check.outputs.mode == 'sync' || steps.noidung.outputs.changed == 'true'
         run: |
           rm -rf _app
           git config user.name "itts-dong-bo"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Không có gì thay đổi"; exit 0; fi
-          git commit -m "Đồng bộ với app ($(date -u +%F))"
+          if [ "${{ steps.noidung.outputs.changed }}" = "true" ]; then MSG="Nội dung web: bản xuất bản ${{ steps.noidung.outputs.id }} từ Quản trị web"; else MSG="Đồng bộ với app ($(date -u +%F))"; fi
+          git commit -m "$MSG"
+          git pull --rebase origin main
           git push
 
       - name: Gom file trang web
@@ -101,11 +130,17 @@ jobs:
           cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets vstep aptis chinh-sach-bao-mat quan-tri _site/
           [ -f CNAME ] && cp CNAME _site/ || true
 
+      # Tạo / cập nhật bảng trong database thật (chỉ thêm, không xóa dữ liệu). Chưa có URL_DATABASE thì bỏ qua.
+      - name: Tạo bảng database
+        run: node server/migrate.js
+
       # thetutors.edu.vn chạy trên Vercel. Dựng bằng chính vercel.json (npm run build rồi gom vào public/) và đăng bản production.
       # Chỉ chạy khi đã có VERCEL_TOKEN và VERCEL_PROJECT_ID; chạy trước GitHub Pages để Pages trục trặc cũng không chặn trang chính.
       - name: Đăng lên thetutors.edu.vn (Vercel)
         id: vercel
         if: env.VERCEL_TOKEN != '' && env.VERCEL_PROJECT_ID != ''
+        env:
+          SEC_URL_DATABASE: ${{ secrets.URL_DATABASE }}
         run: |
           # VERCEL_ORG_ID không bắt buộc: thiếu thì hỏi Vercel project này thuộc tài khoản / team nào
           if [ -z "$VERCEL_ORG_ID" ]; then
@@ -115,6 +150,15 @@ jobs:
             [ -n "$ORG" ] || { echo "::error::VERCEL_TOKEN không mở được project VERCEL_PROJECT_ID. Kiểm tra lại 2 secret (token phải thuộc team chứa project)."; exit 1; }
             echo "VERCEL_ORG_ID=$ORG" >> $GITHUB_ENV; export VERCEL_ORG_ID=$ORG
           fi
+          # Chép secret của máy chủ API sang biến môi trường của project Vercel (ghi đè bản cũ), để /api đọc được khi chạy
+          Q=""; case "$VERCEL_ORG_ID" in team_*) Q="?teamId=$VERCEL_ORG_ID";; esac
+          for K in URL_DATABASE; do
+            V=$(printenv "SEC_$K" || true); [ -n "$V" ] || continue
+            jq -n --arg k "$K" --arg v "$V" '{key:$k,value:$v,type:"encrypted",target:["production","preview"]}' |
+              curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
+                "https://api.vercel.com/v10/projects/$VERCEL_PROJECT_ID/env${Q:+$Q&}${Q:-?}upsert=true" --data @- \
+              && echo "Đã cập nhật biến $K trên Vercel" || { echo "::error::Không ghi được biến $K lên Vercel (token cần quyền sửa project)"; exit 1; }
+          done
           npm install -g vercel@latest >/dev/null
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           vercel build --prod --token="$VERCEL_TOKEN"
@@ -132,6 +176,14 @@ jobs:
             echo "$code https://$DOMAIN/$p"
             [ "$code" = "200" ] || { echo "::error::https://$DOMAIN/$p trả về $code"; exit 1; }
           done
+          H=$(curl -s "https://$DOMAIN/api/health"); echo "API: $H"
+          echo "$H" | grep -q '"ok":true' || { echo "::error::https://$DOMAIN/api/health không trả lời"; exit 1; }
+          [ -z "$URL_DATABASE" ] || echo "$H" | grep -q '"db":true' || { echo "::error::API chưa nối được database (URL_DATABASE)"; exit 1; }
+
+      # Quản trị web › Xuất bản hiện "Đã lên web lúc ..." cho bản vừa đăng
+      - name: Ghi bản nội dung đã lên web
+        if: steps.vercel.outcome == 'success'
+        run: node scripts/lay-noi-dung.js --da-len
 
       - name: Nhắc cài secret Vercel
         if: steps.vercel.outcome == 'skipped'

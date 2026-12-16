@@ -646,6 +646,10 @@
   var vndJ0 = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; };
   $$('[data-lead]').forEach(function (f) {
     var err = $('[data-ld=err]', f), btn = $('button[type=submit]', f), url = f.dataset.endpoint;
+    /* Máy chủ của web: trên chính tên miền thì gọi /api cùng trang, ở bản dự phòng (GitHub Pages) thì gọi sang tên miền chính */
+    /* Trên tên miền chính (và máy dev localhost) gọi /api cùng trang; ở bản dự phòng GitHub Pages gọi sang tên miền chính */
+    var host = location.hostname.replace(/^www\./, '');
+    var api = f.dataset.api ? (host === f.dataset.dom || /^(localhost|127\.0\.0\.1)$/.test(host) ? '/api/leads' : f.dataset.api) : '';
     var zalo = ($('.ld-zalo a', f) || {}).href;
     var fail = function (m, el) { err.textContent = m; err.hidden = false; if (el) { el.parentNode.classList.add('bad'); try { el.focus({ preventScroll: true }); } catch (x) { el.focus(); } (el.closest('.field,.agree') || el).scrollIntoView({ block: 'center', behavior: 'smooth' }); } else if (!err.closest('.lp-foot')) err.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     f.addEventListener('input', function (e) { if (e.target.parentNode) e.target.parentNode.classList.remove('bad'); err.hidden = true; });
@@ -673,14 +677,25 @@
         track(real ? 'lead' : 'zalo', real ? (lp ? 'Popup đăng ký' : 'Form đăng ký') : 'Chép form sang Zalo');
       };
       var btnTx = function (t) { var sp = $('[data-lp-btn]', btn); if (sp) sp.textContent = t; else btn.lastChild.nodeValue = t; };
-      if (url) {
+      if (api || url) {
         btn.disabled = true; var btn0 = ($('[data-lp-btn]', btn) || btn.lastChild).textContent; btnTx('Đang gửi…');
-        var body = new FormData(); Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
-        /* Đọc trả lời của nơi nhận: Apps Script trả {ok:false} (sai số, Sheet lỗi) thì báo chưa gửi được thay vì báo đã gửi */
-        fetch(url, { method: 'POST', body: body, headers: /script\.google\.com/.test(url) ? {} : { Accept: 'application/json' } })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-          .then(function (t) { var j = null; try { j = JSON.parse(t); } catch (x) {} if (j && j.ok === false) throw new Error(j.error || 'fail'); btnTx(btn0); done(':not(.ld-zalo)', true); })
-          .catch(function () { btn.disabled = false; btnTx(btn0); fail('Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé.'); });
+        var ok = function () { btnTx(btn0); done(':not(.ld-zalo)', true); };
+        var bad = function (m) { btn.disabled = false; btnTx(btn0); fail(m || 'Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé.'); };
+        /* Dự phòng: gửi thẳng Google Sheet (Apps Script). Apps Script trả {ok:false} (sai số, Sheet lỗi) thì báo chưa gửi được thay vì báo đã gửi */
+        var toSheet = function () {
+          if (!url) return bad();
+          var body = new FormData(); Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
+          fetch(url, { method: 'POST', body: body, headers: /script\.google\.com/.test(url) ? {} : { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function (t) { var j = null; try { j = JSON.parse(t); } catch (x) {} if (j && j.ok === false) throw new Error(j.error || 'fail'); ok(); })
+            .catch(function () { bad(); });
+        };
+        if (!api) return toSheet();
+        /* Máy chủ báo lỗi ô nhập (400, 429) thì hiện đúng lời máy chủ; máy chủ không trả lời (mạng, 5xx) thì gửi qua đường dự phòng */
+        fetch(api, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
+          .then(function (x) { if (x.s === 200 && x.j.ok) return ok(); if (x.s >= 400 && x.s < 500 && x.j.message) return bad(x.j.message); toSheet(); })
+          .catch(toSheet);
         return;
       }
       /* Chưa nối dịch vụ nhận form: chép nội dung rồi mở Zalo của trung tâm */

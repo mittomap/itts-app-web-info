@@ -4,11 +4,16 @@
       (khung này chạy scripts/render.js NGAY TRONG TRÌNH DUYỆT, không phải Node: dùng require, fs, __dirname... là hỏng,
       lỗi 16/12/2026 "require is not defined" lọt qua vì trước đây chỉ kiểm trang build sẵn).
    3) Bấm chữ trong khung xem trước mở đúng ô sửa.
+   Quản trị web cần đăng nhập máy chủ (/api): ở đây giả lời /api ngay trong trình duyệt kiểm tra (tài khoản quản trị,
+   chưa có bản nháp), không đụng database thật, không thêm cửa sau nào vào code chạy thật.
    Chạy: node scripts/kiem-tra.js   (cần Playwright có Chromium). Lỗi thì thoát mã 1. */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.svg': 'image/svg+xml' };
+const FAKE_API = (u) => /\/api\/me/.test(u) ? { user: { id: 'u1', username: 'admin', name: 'Kiểm tra', role: 'admin', mustChange: false } }
+  : /\/api\/content/.test(u) ? { draft: null, published: null, live: null, versions: [] }
+  : /\/api\/leads/.test(u) ? { leads: [] } : /\/api\/users/.test(u) ? { users: [] } : { ok: true };
 const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'chinh-sach-bao-mat/index.html'];
 const srv = http.createServer((q, r) => {
   let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
@@ -25,6 +30,8 @@ srv.listen(0, async () => {
     const p = await b.newPage({ viewport: vp }); const errs = [];
     p.on('pageerror', (e) => errs.push(e.message));
     await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); /* không gọi ra ngoài (app, Google, Apps Script) */
+    await p.route(/\/api\//, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(FAKE_API(r.request().url())) }));
+    await p.addInitScript(() => { try { localStorage.setItem('itts-web-token', 'kiem-tra'); } catch (e) { /* */ } });
     for (const pg of PAGES) {
       errs.length = 0; await p.goto(B + pg); await p.waitForTimeout(400);
       check(!errs.length, `${vp.width}px web ${pg}: không lỗi JS${errs.length ? ': ' + errs.join(' | ') : ''}`);

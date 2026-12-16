@@ -1,5 +1,9 @@
 /* =========================================================
-   Nhận đăng ký từ website vào Google Sheet (miễn phí, không cần máy chủ).
+   BẢN CHÉP PHỤ, KHÔNG BẮT BUỘC (từ 16/12/2026): đăng ký tư vấn đã lưu vào database của web (thetutors.edu.vn/api,
+   xem README mục "Máy chủ API") và xem, xử lý ở Quản trị web › Yêu cầu tư vấn. Mã này chỉ dùng khi muốn có thêm
+   một bản chép trong Google Sheet: máy chủ chép từng lượt sang đây nếu Liên kết và form còn điền đường dẫn /exec;
+   web cũng gửi thẳng đây khi máy chủ không trả lời.
+   Nhận đăng ký từ website vào Google Sheet (miễn phí).
    Mã này gắn vào chính Sheet nhận đăng ký (Tiện ích mở rộng › Apps Script), ghi vào tab "Dang ky".
    Cách dùng:
    1. Mở Google Sheet nhận đăng ký › Tiện ích mở rộng › Apps Script.
@@ -10,8 +14,8 @@
    Đổi sang Sheet khác: làm lại 4 bước trên ở Sheet mới rồi dán đường dẫn /exec mới vào admin.
    Sửa mã này sau khi đã triển khai: Triển khai › Quản lý triển khai › bút chì › Phiên bản: Phiên bản mới › Triển khai (giữ nguyên đường dẫn).
    Muốn báo qua email mỗi khi có người đăng ký: điền NOTIFY_EMAIL bên dưới.
-   Trang "Đăng ký tư vấn" trong Quản trị web đọc và đổi cột Xử lý qua mã này, chỉ khi đúng ADMIN_KEY
-   (mật khẩu anh tự đặt bên dưới, nhập một lần ở trang đó; để trống = tắt trang quản lý).
+   ADMIN_KEY và các action list / set / edit / del: Quản trị web KHÔNG dùng nữa (16/12/2026 chuyển sang database).
+   Giữ lại để bản đã triển khai không lỗi; để trống ADMIN_KEY là tắt hẳn.
    Hỏi Mentor qua Zoom (chạy thử): cùng dự án Apps Script này có thêm file mentor.gs (lấy ở repo app: scripts/apps-script/mentor.gs).
    Cả dự án chỉ được có MỘT doGet và MỘT doPost (ở file này). Yêu cầu có action bắt đầu bằng "mentor_" được chuyển sang
    mentorRoute(e) trong mentor.gs, các yêu cầu khác (đăng ký, trang quản lý đăng ký) chạy như cũ.

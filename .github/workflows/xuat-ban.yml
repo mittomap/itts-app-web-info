@@ -1,0 +1,54 @@
+# Xuất bản từ Quản trị web: mỗi 10 phút xem database có bản nội dung nào vừa bấm "Xuất bản" mà chưa lên web không.
+# Có thì gọi workflow "Đồng bộ với app" (dong-bo-app.yml) để lấy bản đó về src/noi-dung.json, lưu vào main,
+# dựng lại trang, kiểm tra rồi đăng thetutors.edu.vn. Không có gì mới thì dừng ngay (vài giây, không tốn gì).
+# Cần secret URL_DATABASE. Bấm "Run workflow" trong tab Actions để kiểm tra ngay, khỏi chờ 10 phút.
+name: Xuất bản từ Quản trị web
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: xuat-ban
+  cancel-in-progress: false
+
+jobs:
+  xem:
+    runs-on: ubuntu-latest
+    env:
+      URL_DATABASE: ${{ secrets.URL_DATABASE }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.URL_DATABASE != ''
+
+      - uses: actions/setup-node@v4
+        if: env.URL_DATABASE != ''
+        with:
+          node-version: 20
+
+      - name: Có bản xuất bản mới chưa lên web không
+        if: env.URL_DATABASE != ''
+        id: xem
+        run: |
+          npm install --no-audit --no-fund >/dev/null
+          node -e "
+            const db = require('./server/db');
+            db.q('select id from content_versions where deployed_at is null order by id desc limit 1')
+              .then((r) => { console.log('id=' + (r.rows[0] ? r.rows[0].id : '')); return db.close(); })
+              .catch((e) => { console.log('id='); console.error('::warning::' + e.message); });
+          " | tee -a $GITHUB_OUTPUT
+
+      - name: Gọi dựng lại và đăng web
+        if: steps.xem.outputs.id != ''
+        run: |
+          BUSY=$(gh api "repos/${{ github.repository }}/actions/workflows/dong-bo-app.yml/runs?per_page=5" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$BUSY" != "0" ]; then echo "Đang có lượt dựng web chạy, lượt đó (hoặc lượt sau) sẽ lấy bản ${{ steps.xem.outputs.id }}"; exit 0; fi
+          gh workflow run dong-bo-app.yml --ref main
+          echo "Đã gọi dựng web cho bản xuất bản ${{ steps.xem.outputs.id }}"

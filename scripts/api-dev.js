@@ -1,0 +1,20 @@
+/* Chạy thử API và web trên máy:  URL_DATABASE=postgres://... node scripts/api-dev.js [cổng]
+   Mở http://localhost:8787/quan-tri/ (web tĩnh và /api cùng một cổng, giống thetutors.edu.vn). */
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { migrate } = require('../server/migrate');
+const { handler } = require('../server/app');
+const port = +process.argv[2] || 8787;
+const root = path.join(__dirname, '..');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.xml': 'text/xml', '.txt': 'text/plain' };
+migrate().then(() => http.createServer((req, res) => {
+  if (req.url.startsWith('/api/')) return handler(req, res);
+  let f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
+  if (!f.startsWith(root)) { res.statusCode = 403; return res.end(); }
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f)) { res.statusCode = 404; return res.end('404'); }
+  res.setHeader('Content-Type', TYPES[path.extname(f)] || 'application/octet-stream');
+  fs.createReadStream(f).pipe(res);
+}).listen(port, () => console.log('Web + API: http://localhost:' + port + '/quan-tri/')))
+  .catch((e) => { console.error(e.message); process.exit(1); });

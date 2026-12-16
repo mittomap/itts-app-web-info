@@ -1,6 +1,6 @@
 # Website giới thiệu app ITTs
 
-Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** (khóa VSTEP và APTIS), dùng để chạy quảng cáo và lên Google. Không có backend: mọi trang là HTML dựng sẵn, đăng lên **thetutors.edu.vn** (Vercel) và GitHub Pages (bản dự phòng).
+Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** (khóa VSTEP và APTIS), dùng để chạy quảng cáo và lên Google. Mọi trang là HTML dựng sẵn, đăng lên **thetutors.edu.vn** (Vercel) và GitHub Pages (bản dự phòng). Từ 16/12/2026 có thêm **máy chủ API nhỏ** trên chính Vercel (`/api`, database Postgres của Vercel) cho 3 việc: đăng nhập Quản trị web, lưu form Đăng ký tư vấn, lưu nháp và xuất bản nội dung. Xem mục "Máy chủ API".
 
 - Trang chủ chung: `/`
 - Trang đích VSTEP: `/vstep/`
@@ -51,7 +51,7 @@ Khi app thêm màn hình hay tính năng đáng khoe: thêm dòng vào `SHOTS` t
 
 ## Phần tương tác trên trang
 
-Website vẫn là web tĩnh (không có máy chủ), mọi tính năng dưới đây chạy ngay trên trình duyệt người xem (`assets/js/site.js`):
+Trang web vẫn là HTML tĩnh; mọi tính năng dưới đây chạy ngay trên trình duyệt người xem (`assets/js/site.js`), chỉ riêng gửi form Đăng ký tư vấn gọi máy chủ `/api/leads`:
 
 - **Xem app chạy**: clip quay thật, tự chạy khi cuộn tới, xem hết một clip tự sang tab sau. Máy bật giảm chuyển động thì không tự chạy.
 - **Làm thử**: bài đọc thật của app, chấm đúng sai, tô sáng đoạn chứa đáp án, bé đồng hành nói và giải thích, cộng XP như app.
@@ -73,13 +73,15 @@ Chưa cấu hình gì thì form vẫn dùng được: bấm Gửi là trang ché
 
 **Sheet đang dùng (15/12/2026):** "ITTs - Ghi nhận mua app qua web" của anh, tab `Dang ky` đã có sẵn dòng tiêu đề (23 cột khớp `FIELDS` trong script, thêm cột **Xử lý** có danh sách Mới / Đã gọi / Hẹn gọi lại / Đã chốt / Không nghe máy / Không mua; mỗi dòng mới tự ghi "Mới"). Link Sheet không đưa lên web vì Sheet chứa số điện thoại học viên. Apps Script đã triển khai và đường dẫn `/exec` đã đặt ở `leadForm.endpoint`; đã gửi thử từ popup và thấy dòng vào Sheet (dòng thử đã xóa). Mở đường dẫn `/exec` trên trình duyệt thấy `{"ok":true,...}` là script đã chạy. Đổi Sheet: làm lại các bước ở Sheet mới, dán đường dẫn `/exec` mới.
 
-**Cột Sheet từ bản 15/12 (audit vòng 4):** thêm cột riêng *Thời hạn, Giá, Lý do giảm, Mã nhập sai, Đã có khóa lẻ, Học viên The Tutors* (web gửi `months, price, discount, promoBad, owned, student`). Thời gian ghi theo giờ Việt Nam (`Utilities.formatDate(..., 'Asia/Ho_Chi_Minh')`). Cột *Nút bấm* ghi chữ trên nút + vị trí: `@ menu`, `@ đầu trang`, `@ giữa trang`, `@ nút nổi`, `@ thanh Early bird`, `@ <mã khối>`, form cuối trang là `Form đăng ký @ cuối trang`. Web đọc trả lời của Apps Script (không dùng `no-cors`): script trả `{ok:false}` thì người xem thấy báo chưa gửi được. **Việc của anh:** dán lại `scripts/google-apps-script.gs` vào Apps Script (giữ nguyên `ADMIN_KEY` đang đặt), Triển khai › Quản lý triển khai › bút chì › Phiên bản mới. Lần gửi đầu tiên sau đó script tự chèn các cột mới vào đúng chỗ, dữ liệu cũ giữ nguyên. Chưa cập nhật script thì Sheet vẫn nhận như cũ, chỉ chưa có các cột mới.
+**Cột Sheet từ bản 15/12 (audit vòng 4):** thêm cột riêng *Thời hạn, Giá, Lý do giảm, Mã nhập sai, Đã có khóa lẻ, Học viên The Tutors* (web gửi `months, price, discount, promoBad, owned, student`). Thời gian ghi theo giờ Việt Nam (`Utilities.formatDate(..., 'Asia/Ho_Chi_Minh')`). Cột *Nút bấm* ghi chữ trên nút + vị trí: `@ menu`, `@ đầu trang`, `@ giữa trang`, `@ nút nổi`, `@ thanh Early bird`, `@ <mã khối>`, form cuối trang là `Form đăng ký @ cuối trang`. Web đọc trả lời của Apps Script (không dùng `no-cors`): script trả `{ok:false}` thì người xem thấy báo chưa gửi được. **Việc của anh:** dán lại `scripts/google-apps-script.gs` vào Apps Script, Triển khai › Quản lý triển khai › bút chì › Phiên bản mới. Lần gửi đầu tiên sau đó script tự chèn các cột mới vào đúng chỗ, dữ liệu cũ giữ nguyên. Chưa cập nhật script thì Sheet vẫn nhận như cũ, chỉ chưa có các cột mới.
 
 **Nút đăng ký giữa trang** chọn được phần popup mở ra (`ctas.<id>.pop`: tv, le, full, fullm). "Đăng ký học" sau tính năng chi tiết mặc định mở Trọn bộ, "Chọn khóa vừa sức" sau quy đổi điểm mở Khóa lẻ. Tên mã giới thiệu không đồng bộ lên web nữa (chỉ mã băm và mức giảm); popup hiện "MÃ · giảm 100%". "Đã có khóa lẻ" ghi rõ *còn hạn*: khóa đã hết hạn tính đủ giá như app. Web tự đặt Early bird có ô giá Trọn bộ riêng (`earlyWeb.priceFull`, để trống = Trọn bộ không giảm). Biến `{freeAsks}` = số câu hỏi Mentor thử miễn phí (`A.MENTOR_ROOM.freeAsks` của app). Biến `{trialSes}` = số buổi học thử miễn phí mỗi khóa (`A.RULES.trialSes`, app ed706ea): chưa mua hoặc khóa hết hạn chỉ học được bấy nhiêu buổi đầu; hỏi đáp "Có được học thử…" dùng biến này.
 
-**Trang Yêu cầu tư vấn (Quản trị web › Việc cần xử lý):** xem danh sách đăng ký mới nhất (1.000 dòng cuối), đếm và lọc theo cột Xử lý, tìm theo tên/SĐT/gói, đổi Xử lý, sửa thông tin và Ghi chú xử lý (cột Y), xóa dòng (hỏi xác nhận). Trang gọi thẳng Apps Script (`action` list / set / edit / del) kèm mật khẩu `ADMIN_KEY` đặt trong mã Apps Script (ít nhất 8 ký tự; để trống = tắt). Mật khẩu chỉ lưu trên máy đã nhập (localStorage `itts-web-lead-key`), không nằm trong nội dung web; sai mật khẩu thì script chờ 1,5 giây. Mỗi lệnh sửa/xóa gửi kèm thời gian + SĐT của dòng để script kiểm đúng dòng trước khi đổi (Sheet vừa thêm/xóa dòng thì báo và tải lại).
+**Từ 16/12/2026 form lưu vào database của web** (bảng `leads`, xem mục "Máy chủ API"): web gửi `POST /api/leads`, máy chủ kiểm họ tên, số điện thoại (0 + 9 số, +84 tự đổi), chặn gửi dồn (15 lượt/giờ mỗi máy, trùng số trong 2 phút thì không ghi lại), rồi trả lời; người xem chỉ thấy "đã gửi" khi máy chủ đã lưu. Máy chủ lỗi hoặc mất mạng thì web gửi thẳng Apps Script như cũ (nếu còn đường dẫn), không có nữa thì mở Zalo. Đường dẫn Apps Script ở Liên kết và form giờ chỉ là **bản chép phụ không bắt buộc**: còn điền thì máy chủ chép thêm từng lượt sang Sheet (cột như trên), để trống thì thôi.
 
-Muốn nhận thẳng vào **Google Sheet** (miễn phí):
+**Trang Yêu cầu tư vấn (Quản trị web › Việc cần xử lý):** đọc thẳng database (2.000 lượt mới nhất), đếm và lọc theo cột Xử lý, tìm theo tên/SĐT/gói, đổi Xử lý, sửa thông tin và Ghi chú xử lý, xóa (hỏi xác nhận), **Xuất Excel** (file CSV mở bằng Excel, chặn công thức lạ). Các mức Xử lý sửa ở Cài đặt › Liên kết và form (`leadForm.statuses`). Ai đăng nhập tài khoản Quản trị hoặc Tư vấn cũng thấy cùng một danh sách, đổi ở máy này máy kia thấy ngay khi bấm Tải lại. Không còn mật khẩu `ADMIN_KEY` trong Apps Script (bỏ từ 16/12/2026).
+
+Muốn có thêm bản chép trong **Google Sheet** (miễn phí, không bắt buộc):
 
 1. Tạo Google Sheet mới bằng tài khoản của trung tâm.
 2. **Tiện ích mở rộng › Apps Script**, xóa mã mẫu, dán toàn bộ `scripts/google-apps-script.gs`, bấm Lưu. Muốn nhận email báo mỗi lượt đăng ký thì điền `NOTIFY_EMAIL`.
@@ -103,18 +105,19 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 - *Cài đặt*: như cũ.
 Đường dẫn từng trang (`#/<id>`) giữ nguyên nên link cũ vẫn mở đúng chỗ. Tên menu của admin app đổi cùng ngày, xem `docs/02-ghi-chu-tinh-nang.md` mục "Menu quản trị theo việc" ở repo app.
 
+0. **Đăng nhập** bằng tài khoản Quản trị web (tên đăng nhập hoặc email + mật khẩu). Tài khoản đầu tiên `admin` (email t8mclub@gmail.com) có mật khẩu tạm, lần đầu vào phải đổi mật khẩu mới.
 1. Chọn mục bên trái, hoặc bấm thẳng vào chữ trong khung xem trước: admin nhảy tới đúng ô sửa. Khung xem trước đổi ngay, xem được bản máy tính và điện thoại.
-2. **Lưu thay đổi** ở thanh dưới: bản nháp lưu trên máy đang dùng (localStorage `itts-web-admin-draft`).
-3. **Xuất bản**: tải file `noi-dung.json`, tải lên thư mục `src/` của repo trên GitHub (nút mở sẵn trang tải lên). Workflow tự dựng lại, khoảng 2 phút sau web đổi theo.
+2. **Lưu thay đổi** ở thanh dưới: bản nháp lưu lên máy chủ, dùng chung (máy khác đăng nhập thấy ngay). Hai người cùng sửa thì người lưu sau thấy thẻ báo ngay đầu trang: Ghi đè bằng bản của tôi, Tải bản của tôi về máy, Lấy bản của người kia, hoặc Để sau. Phiên đăng nhập hết hạn khi đang sửa dở: đăng nhập lại là thay đổi chưa lưu vẫn còn. Xuất bản gửi kèm số bản nháp đang xem; người khác vừa lưu thì máy chủ từ chối, trang tải bản mới để xem lại. Trang Xuất bản tự hỏi lại mỗi phút cho tới khi bản mới hiện "Đã lên web". Trên điện thoại, bảng Yêu cầu tư vấn và Tài khoản hiện thành từng thẻ.
+3. **Cài đặt › Xuất bản**: ghi chú ngắn (tùy chọn) rồi bấm **Xuất bản**. Workflow `xuat-ban.yml` mỗi 10 phút thấy bản mới, gọi `dong-bo-app.yml` lấy bản đó về `src/noi-dung.json`, lưu vào main, dựng, kiểm tra rồi đăng; khoảng 10 đến 15 phút sau web đổi theo. Danh sách bản hiện "Đang chờ dựng lại web" rồi "Đã lên web lúc …". Bấm **Quay lại bản này** ở bản cũ để đưa bản đó về nháp (xem lại rồi Xuất bản). Vẫn có nút Sao lưu (tải file nội dung về máy) và Nhập từ file.
 
-Web tĩnh nên admin không có máy chủ: không cần đăng nhập, ai có link cũng xem được admin, nhưng chỉ người có quyền ghi repo mới xuất bản được.
+**Tài khoản và vai trò (Cài đặt › Tài khoản, chỉ vai trò Quản trị thấy):** *Quản trị* làm mọi việc và thêm, khóa tài khoản; *Soạn nội dung* sửa và xuất bản web; *Tư vấn* chỉ xem và xử lý Yêu cầu tư vấn. Thêm tài khoản thì đặt mật khẩu tạm, gửi riêng cho người đó, lần đầu đăng nhập họ phải đổi. Quên mật khẩu: Quản trị đặt lại mật khẩu tạm (người đó bị đăng xuất khỏi mọi máy). Mỗi người đổi mật khẩu của mình ở nút tên trên thanh đầu trang (Tài khoản của tôi).
 
 **Sửa trực tiếp trên web (15/12/2026, giống công tắc Sửa trực tiếp của app):** bấm **bánh răng** trên thanh đầu trang (`.nav-gear`, dựng trong `scripts/render.js`, ẩn khi tắt `adminLink`) sẽ hiện 2 lựa chọn: **Vào trang quản trị** và **Sửa trực tiếp trên giao diện** (16/12/2026 gộp nút nổi cũ vào đây cho gọn). Chọn Sửa trực tiếp mở Quản trị web ở chế độ sửa trực tiếp (`quan-tri/?song=1&page=<trang>`): trang thật chiếm phần lớn màn hình, cột sửa bên trái. Hai chiều:
 - Bấm chữ hay ảnh trên trang → cột sửa tới đúng ô (chữ có `data-ck` mở thẳng; chữ, ảnh chưa gắn thì tìm theo chữ / link ảnh trong `noi-dung.json`). Chữ lấy từ app (giá, bé, khóa, liên hệ...) thì báo và có link mở đúng mục trong admin app.
 - Bấm vào một ô → trang tô sáng và cuộn tới chỗ hiện ô đó. Ô đang sửa có nút **Xem trên web**: mở trang thật với `?hl=<chữ>`, web cuộn tới và tô sáng chữ đó.
-- Lưu vẫn vào cùng chỗ với Quản trị web (bản nháp `itts-web-admin-draft`, xuất bản ra `src/noi-dung.json`).
+- Lưu vẫn vào cùng chỗ với Quản trị web (bản nháp chung trên máy chủ, Xuất bản ở Cài đặt › Xuất bản).
 
-**Lưu và xác thực:** giữ cách xuất bản bằng file `noi-dung.json` như trên (15/12/2026 anh quyết định không làm nút Xuất bản qua Apps Script). Ai mở được trang cũng thấy nút sửa và sửa được trên máy mình, nhưng chỉ người có quyền ghi repo mới đưa thay đổi lên web.
+**Lưu và xác thực (đổi 16/12/2026):** phải đăng nhập mới vào được Quản trị web và Sửa trực tiếp; bỏ cách tải file `noi-dung.json` lên GitHub. Nội dung vẫn nằm trong `src/noi-dung.json` của repo (workflow ghi vào khi xuất bản), dev sửa thẳng file này trong git cũng được: bản đã lên web trong database không ghi đè lại.
 
 | Muốn sửa | Sửa ở |
 |---|---|
@@ -126,6 +129,27 @@ Web tĩnh nên admin không có máy chủ: không cần đăng nhập, ai có l
 Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về toàn bộ trang, chạy được cả trong Node (`scripts/build.js` ghi file) lẫn trình duyệt (khung xem trước admin). `env.edit` gắn `data-ck` vào chữ để bấm là nhảy tới ô sửa. Chữ trong nội dung dùng được `**đậm**`, `*nghiêng*`, `[chữ](link)` và các biến tự điền số thật của app: `{brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {exOr} {hotline} {zalo} {titles} {branches} {courseNames} {privacy} {discount}`.
 
 Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
+
+## Máy chủ API (`/api`, từ 16/12/2026)
+
+Viết bằng JavaScript (Node 20) + SQL, chạy như hàm serverless trên chính project Vercel của web (`api/index.js` → `server/app.js`), database Postgres của Vercel (secret `URL_DATABASE`). Không có máy chủ riêng để thuê hay bảo trì.
+
+| Đường dẫn | Ai dùng | Việc |
+|---|---|---|
+| `GET /api/health` | ai cũng gọi được | `{ok, db}`: máy chủ chạy, nối được database chưa |
+| `POST /api/leads` | form trên web | lưu đăng ký tư vấn (kiểm số, chặn gửi dồn, ô bẫy chống bot `website`) |
+| `POST /api/auth/login`, `/logout`, `/password`; `GET /api/me` | Quản trị web | đăng nhập (tên hoặc email), đăng xuất, đổi mật khẩu |
+| `GET/PATCH/DELETE /api/leads[/:id]` | Quản trị, Tư vấn | Yêu cầu tư vấn |
+| `GET /api/content`, `PUT /api/content/draft`, `POST /api/content/publish`, `/restore` | Quản trị, Soạn nội dung | nháp chung, xuất bản, lịch sử bản |
+| `GET/POST/PATCH /api/users[/:id]` | Quản trị | tài khoản, vai trò, khóa, đặt mật khẩu tạm |
+
+**Bảng** (`server/migrations/001_quan-tri-web.sql`, workflow tự chạy `server/migrate.js`, chỉ thêm, không xóa dữ liệu): `users`, `sessions`, `login_fails`, `leads`, `content_draft`, `content_versions`, `admin_log` (ai làm gì: xuất bản, quay lại bản, xóa đăng ký, đổi mật khẩu, thêm hay sửa tài khoản).
+
+**Bảo mật:** mật khẩu chỉ lưu dạng băm scrypt (repo chỉ có mã băm của mật khẩu tạm ban đầu); phiên đăng nhập là mã ngẫu nhiên, database chỉ giữ mã băm, hết hạn sau 30 ngày không dùng; sai mật khẩu quá 8 lần (mỗi tên) hoặc 30 lần (mỗi máy) trong 15 phút thì khóa tạm; tài khoản có mật khẩu tạm phải đổi trước khi làm gì khác; mật khẩu mới ít nhất 8 ký tự, không trùng tên, không dùng kiểu `admin…`, `123…`. Secret chỉ nằm ở GitHub Secrets và biến môi trường Vercel.
+
+**Chạy thử trên máy dev** (cần Postgres): `URL_DATABASE=postgres://... node server/migrate.js` rồi `URL_DATABASE=postgres://... node scripts/api-dev.js 8787`, mở http://localhost:8787/quan-tri/. Kiểm thử: `TEST_DATABASE_URL=postgres://.../db_tam node scripts/api-test.js` (chỉ chạy với database trên localhost, xóa sạch bảng mỗi lần; không bao giờ trỏ vào database thật).
+
+**Việc dev còn có thể làm:** gửi mail báo có đăng ký mới (cần dịch vụ gửi mail, ví dụ Resend), quên mật khẩu tự đặt lại qua email, sao lưu database định kỳ (Vercel Postgres có sao lưu theo gói).
 
 ## Vai trò từng trang
 
@@ -205,6 +229,8 @@ Mỗi lần có commit vào `main` (người sửa code, Quản trị web xuất
 4. mở thử trang chủ, VSTEP, APTIS, chính sách, sitemap, robots trên tên miền thật, phải trả 200,
 5. đăng bản dự phòng lên GitHub Pages.
 
+Từ 16/12/2026 workflow còn: lấy bản Quản trị web vừa xuất bản (database) về `src/noi-dung.json` và lưu vào main trước khi dựng; kiểm thử máy chủ API trên Postgres tạm (`scripts/api-test.js`, không đụng database thật); tạo/cập nhật bảng trong database thật (`server/migrate.js`, chỉ thêm); chép secret `URL_DATABASE` sang biến môi trường của project Vercel; sau khi đăng, mở `/api/health` phải thấy `"db":true`, rồi ghi bản nội dung "đã lên web". Workflow `xuat-ban.yml` chạy mỗi 10 phút, chỉ gọi `dong-bo-app.yml` khi có bản xuất bản mới.
+
 Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi mail cho người đẩy commit; trang trên mạng giữ nguyên bản trước.
 
 **Cài một lần** (repo › Settings › Secrets and variables › Actions › New repository secret):
@@ -214,6 +240,7 @@ Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi
 | `VERCEL_TOKEN` | vercel.com › Account Settings › Tokens › Create (phạm vi: team chứa project) |
 | `VERCEL_ORG_ID` (không bắt buộc, thiếu thì workflow tự hỏi Vercel) | file `.vercel/project.json` trên máy đã chạy `vercel link` (khóa `orgId`), hoặc Vercel › Team Settings › Team ID |
 | `VERCEL_PROJECT_ID` | cùng file đó (khóa `projectId`), hoặc Vercel › Project › Settings › Project ID |
+| `URL_DATABASE` | chuỗi kết nối Postgres (Vercel › Storage › database của project › `.env.local`, khóa `POSTGRES_URL` hoặc `DATABASE_URL`) |
 
 Chưa có `VERCEL_TOKEN` và `VERCEL_PROJECT_ID` thì bước Vercel tự bỏ qua (có dòng nhắc trong Actions), chỉ GitHub Pages được cập nhật.
 
@@ -240,7 +267,7 @@ Lượt đăng thật đầu tiên qua CI: 16/12/2026 (commit `test - deploy`, t
 - *Giá nhất quán*: Lập lộ trình chỉ nói "rẻ hơn mua khóa lẻ" khi đúng và không có Early bird; ngày thi đã qua thì ẩn gói gợi ý; gói gợi ý có nhãn Early bird. Đầu trang "Học phí từ …/tháng" đổi thành câu Early bird trong giờ ưu đãi. Thẻ Học phí có chữ Early bird cạnh đồng hồ; thẻ Khóa lẻ hiện "6 hay 12 tháng đều cùng giá ưu đãi" (`sections.hoc-phi.leEbSub`). "Gia hạn đúng giá này" đổi thành "Gia hạn theo giá thường khi hết hạn". "Học trên điện thoại và máy tính" đổi thành "hoặc".
 - *Trang kỳ thi*: dải giá ngắn dưới các khóa (`.price-strip`, nút xuống Học phí), người đọc lướt thấy giá ở khoảng màn thứ 5 trên điện thoại thay vì màn 23.
 - *Trọn bộ + Mentor trong Early bird*: giá gói trừ đúng phần Trọn bộ được giảm (giống `A.earlyBundle` của app; hiện 1.990.000đ − 1.290.000đ = 700.000đ), áp ở thẻ Học phí, khối Mentor, popup.
-- Còn chờ anh: dán link Google Sheet (Apps Script) vào Cài đặt › Liên kết và form để lead được lưu.
+- ~~Còn chờ anh: dán link Google Sheet~~ Từ 16/12/2026 lead lưu vào database của web, không cần Sheet.
 
 **Số liên hệ (15/12/2026):** Hotline 0907 345 178 lấy từ app (`CONTACT.hotline`). Zalo riêng 0359 253 864 đặt ở Quản trị web › Cài đặt › Liên kết và form (`settings.zaloPhone`, trống thì dùng hotline); link Zalo `settings.zalo` dùng `{zalo}`. Khối Liên hệ tách Hotline và Zalo thành 2 dòng; chân trang, nút liên hệ nổi, chính sách bảo mật hiện đúng số Zalo.
 
