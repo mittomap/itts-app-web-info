@@ -40,8 +40,11 @@ node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --ch
 node scripts/og-image.js                         # ảnh chia sẻ 1200x630 cho Facebook, Zalo
 node scripts/record-clips.js ../ITTs-Appweb     # quay lại 4 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
 node scripts/build.js                            # dựng các trang HTML, sitemap, robots
+node scripts/kiem-tra.js                         # BẮT BUỘC trước khi đẩy: mở mọi trang web và khung xem trước của Quản trị web (máy tính + điện thoại)
 python3 -m http.server 8000                      # xem thử ở http://localhost:8000
 ```
+
+**Kiểm tra tự động (16/12/2026):** `scripts/kiem-tra.js` chạy trong workflow sau bước dựng trang, lỗi thì không đăng. Nó mở từng trang web (không được có lỗi JS) và Quản trị web ở chế độ Sửa trực tiếp cho từng trang (khung xem trước phải dựng được trang, bấm chữ phải mở đúng ô). Lưu ý: `scripts/render.js` chạy cả trong Node (build.js) lẫn trong trình duyệt (khung xem trước), nên không dùng `require`, `fs`, `__dirname` trực tiếp; thứ gì cần đọc đĩa thì build.js tính sẵn rồi truyền qua `env` (vd. `env.small` = danh sách ảnh có bản nhỏ).
 
 Khi app thêm màn hình hay tính năng đáng khoe: thêm dòng vào `SHOTS` trong `scripts/sync-from-app.js` và thêm khối giới thiệu trong `scripts/build.js`.
 

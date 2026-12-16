@@ -28,7 +28,9 @@ if (domain) out('CNAME', domain + '\n'); else if (fs.existsSync(path.join(ROOT, 
 
 /* ---------- Trang quản trị /quan-tri/ ----------
    Không có máy chủ: trang nạp sẵn nội dung đang chạy + dữ liệu app + bộ dựng trang, sửa và xem trước ngay trên trình duyệt. */
-out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, V, today }).replace(/</g, '\\u003c')};\n`);
+/* Danh sách ảnh chụp app có bản nhỏ (srcset), cho khung xem trước của Quản trị web (trình duyệt không đọc được thư mục) */
+const small = []; ['may-tinh', 'dien-thoai'].forEach((k) => { const d = path.join(__dirname, '..', 'assets/img/app', k); if (fs.existsSync(d)) fs.readdirSync(d).filter((f) => /-\d+\.webp$/.test(f)).forEach((f) => small.push(k + '/' + f)); });
+out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, V, today, small }).replace(/</g, '\\u003c')};\n`);
 out('quan-tri/render.js', fs.readFileSync(path.join(__dirname, 'render.js'), 'utf8'));
 out('quan-tri/index.html', `<!DOCTYPE html>
 <html lang="vi">
