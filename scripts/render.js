@@ -556,7 +556,7 @@ ${analytics()}
     ${lean ? `<a class="btn b-o lan-call" href="tel:${hotline}" data-track="call" aria-label="${telLabel}">${ic('phone', 18)}<span class="t">${hotlineText}</span></a>` : `<nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
     <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>`}
     <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
-    ${S.adminLink !== false && !env.edit && !lean ? `<details class="nav-gear"><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a data-adm="" rel="nofollow">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a data-adm="?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
+    ${S.adminLink !== false && !env.edit && !lean ? `<details class="nav-gear"><!-- liên kết quản trị không có href cho tới khi người đăng nhập mở; role=menuitem để công cụ kiểm SEO không tính là link hỏng --><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a data-adm="" rel="nofollow" role="menuitem">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a data-adm="?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow" role="menuitem">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
   </div>
 </header>
 ${ebStrip()}
