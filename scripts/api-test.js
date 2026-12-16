@@ -73,6 +73,10 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('POST', '/api/leads', { name: 'A', phone: '0901234567' }); assert.strictEqual(r.body.error, 'bad_name');
   r = await call('POST', '/api/leads', { name: 'Lan', phone: '12345' }); assert.strictEqual(r.body.error, 'bad_phone'); ok('kiểm họ tên, số điện thoại');
   r = await call('POST', '/api/leads', { name: 'Bot', phone: '0901234567', website: 'x' }); assert.strictEqual(r.body.ok, true); assert.strictEqual(r.body.id, undefined); ok('ô ẩn chống máy tự điền');
+  { const x = await call('POST', '/api/leads', { name: 'Báo email', phone: '0911111111' }); const k = (await db.q('select sheet_key from web_leads where id = $1', [x.body.id])).rows[0].sheet_key;
+    let n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=0000000000000000000000000000000f'); assert.deepStrictEqual(n.body.to, []);
+    n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=' + k); assert.strictEqual(n.body.to, null);
+    n = await call('GET', '/api/leads/notify?id=' + x.body.id + '&k=' + k); assert.deepStrictEqual(n.body.to, []); ok('Apps Script hỏi người nhận email: đúng mã, một lần'); await db.q('delete from web_leads'); }
   r = await call('POST', '/api/leads', { name: 'Nguyễn Lan', phone: '+84 901 234 567', plan: 'Trọn bộ VSTEP', exam: 'VSTEP', note: 'thi tháng 3', utm_source: 'facebook', hack: 'x' }, null, { 'X-Forwarded-For': '1.1.1.1' });
   assert.strictEqual(r.body.ok, true); const lid = r.body.id;
   r = await call('POST', '/api/leads', { name: 'Nguyễn Lan', phone: '0901234567', plan: 'Trọn bộ VSTEP', note: 'thi tháng 3' }, null, { 'X-Forwarded-For': '1.1.1.1' }); assert.strictEqual(r.body.dup, true); ok('lưu đăng ký, bấm gửi 2 lần không thành 2 dòng');

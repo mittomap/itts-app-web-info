@@ -48,6 +48,7 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 </head>
 <body class="ad">
 <div id="admin"><p style="padding:24px">Đang mở trang quản trị…</p></div>
+<script>/* Mã trang quản trị không tải được (mạng, file lỗi) thì sau 25 giây nói rõ thay vì đứng ở màn chờ */setTimeout(function(){var a=document.getElementById('admin');if(a&&/^Đang mở trang quản trị/.test(a.textContent.trim()))a.innerHTML='<p style="padding:24px;font-family:sans-serif">Chưa mở được trang quản trị. <a href="'+location.pathname.replace(/[/]?$/,'/')+'">Tải lại trang</a>. Vẫn vậy thì chụp màn này gửi kỹ thuật.</p>';},25000);</script>
 <noscript><p style="padding:24px">Trang quản trị cần bật JavaScript.</p></noscript>
 <script src="du-lieu.js?v=${V}"></script>
 <script src="render.js?v=${V}"></script>

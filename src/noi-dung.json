@@ -1016,6 +1016,8 @@
    "Hơn 6 tháng nữa",
    "Chưa có ngày thi"
   ],
+  "notifyOn": true,
+  "notifyEmails": "",
   "statuses": [
    "Mới",
    "Đã gọi",

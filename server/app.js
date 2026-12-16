@@ -154,7 +154,7 @@ async function liveContent() {
 
 /* Gửi thêm một bản sang Google Sheet (Apps Script) nếu Quản trị web còn điền đường dẫn ở Liên kết và form:
    giữ Sheet và email báo của Apps Script như trước. Lỗi thì bỏ qua (đăng ký đã nằm trong database). */
-async function copyToSheet(data) {
+async function copyToSheet(data, extra) {
   /* CHỈ bản thật trên Vercel production mới chép sang Sheet. Máy dev, kiểm thử, CI, bản preview không chép:
      16/12/2026 dữ liệu thử lọt vào Sheet thật và bắn email "Đăng ký tư vấn mới" cho anh. */
   if (process.env.VERCEL_ENV !== 'production') return false;
@@ -162,6 +162,7 @@ async function copyToSheet(data) {
     const url = String(((await liveContent()).leadForm || {}).endpoint || '').trim();
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return false;
     const body = new URLSearchParams(); Object.keys(data).forEach((k) => body.append(k, data[k]));
+    Object.keys(extra || {}).forEach((k) => body.append(k, extra[k]));
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
     const r = await fetch(url, { method: 'POST', body, signal: ctl.signal, redirect: 'follow' }); clearTimeout(t);
     return r.ok;
@@ -180,9 +181,23 @@ async function addLead(req, b) {
   if (dup) return { ok: true, id: +dup.id, dup: true }; /* bấm gửi 2 lần */
   const data = {}; LEAD_FIELDS.forEach((k) => { if (b[k] !== undefined && b[k] !== '') data[k] = clip(b[k]); });
   data.phone = phone; data.name = name;
-  const r = await db.q('insert into web_leads (name, phone, data, ip) values ($1, $2, $3, $4) returning id', [name, phone, JSON.stringify(data), ip]);
-  await copyToSheet(data);
+  const key = crypto.randomBytes(16).toString('hex');
+  const r = await db.q('insert into web_leads (name, phone, data, ip, sheet_key) values ($1, $2, $3, $4, $5) returning id', [name, phone, JSON.stringify(data), ip, key]);
+  await copyToSheet(data, { _lead: r.rows[0].id, _k: key });
   return { ok: true, id: +r.rows[0].id };
+}
+
+/* Apps Script hỏi: đăng ký vừa chép sang Sheet thì gửi email báo cho ai. Chỉ trả lời đúng một lần, trong 15 phút, khi có đúng mã
+   máy chủ đã gửi kèm (người ngoài không đoán được). to = null: Quản trị web chưa đặt, Apps Script dùng NOTIFY_EMAIL của nó. */
+async function notifyTo(query) {
+  const id = String(query.id || ''), k = String(query.k || '');
+  if (!/^\d+$/.test(id) || !/^[0-9a-f]{32}$/.test(k)) return { to: [] };
+  const r = await db.q(`update web_leads set sheet_key = null where id = $1 and sheet_key = $2 and created_at > now() - interval '15 minutes' returning id`, [id, k]);
+  if (!r.rows.length) return { to: [] };
+  const L = (await liveContent()).leadForm || {};
+  if (L.notifyOn === false) return { to: [] };
+  const to = String(L.notifyEmails || '').split(/[\s,;]+/).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).slice(0, 5);
+  return { to: to.length ? to : null };
 }
 
 async function listLeads(query) {
@@ -289,6 +304,7 @@ async function route(req) {
     return { ok: true, db: dbOk, v: 1 };
   }
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
+  if (p === '/api/leads/notify' && m === 'GET') return notifyTo(query);
   if (p === '/api/auth/login' && m === 'POST') return login(req, body);
   if (p === '/api/auth/logout' && m === 'POST') {
     const tok = String(req.headers.authorization || '').replace(/^Bearer /, '').trim();

@@ -692,7 +692,9 @@
         };
         if (!api) return toSheet();
         /* Máy chủ báo lỗi ô nhập (400, 429) thì hiện đúng lời máy chủ; máy chủ không trả lời (mạng, 5xx) thì gửi qua đường dự phòng */
-        fetch(api, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
+        /* Không để nút "Đang gửi" kẹt mãi: máy chủ quá 15 giây không trả lời thì gửi qua đường dự phòng */
+        var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 15000);
+        fetch(api, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined })
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
           .then(function (x) { if (x.s === 200 && x.j.ok) return ok(); if (x.s >= 400 && x.s < 500 && x.j.message) return bad(x.j.message); toSheet(); })
           .catch(toSheet);

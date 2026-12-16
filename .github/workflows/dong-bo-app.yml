@@ -185,6 +185,18 @@ jobs:
           echo "$H" | grep -q '"ok":true' || { echo "::error::https://$DOMAIN/api/health không trả lời"; exit 1; }
           [ -z "$URL_DATABASE" ] || echo "$H" | grep -q '"db":true' || { echo "::error::API chưa nối được database (URL_DATABASE)"; exit 1; }
 
+      # Mở Quản trị web trên tên miền thật bằng Chromium (máy tính + điện thoại): phải có màn đăng nhập chạy được
+      - name: Mở thử Quản trị web trên web thật
+        if: steps.vercel.outcome == 'success'
+        run: node scripts/kiem-tra-web-that.js "$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.vercel.outcome == 'success'
+        with:
+          name: anh-quan-tri-web-that
+          path: _kiem-tra/
+          if-no-files-found: ignore
+
       # Quản trị web › Xuất bản hiện "Đã lên web lúc ..." cho bản vừa đăng
       - name: Ghi bản nội dung đã lên web
         if: steps.vercel.outcome == 'success'

@@ -27,6 +27,41 @@ var STATUS = ['Mới', 'Đã gọi', 'Hẹn gọi lại', 'Đã chốt', 'Không
 var FIELDS = ['time', 'name', 'phone', 'kind', 'plan', 'months', 'price', 'discount', 'promo', 'promoBad', 'owned', 'student', 'exam', 'course', 'goal', 'when', 'note', 'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref'];
 var HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Loại', 'Gói chọn', 'Thời hạn', 'Giá', 'Lý do giảm', 'Mã giới thiệu', 'Mã nhập sai', 'Đã có khóa lẻ', 'Học viên The Tutors', 'Kỳ thi', 'Khóa', 'Bậc cần đạt', 'Dự kiến thi', 'Ghi chú', 'Trang', 'Nút bấm', 'Nguồn', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'Trang vào đầu tiên', 'Trang giới thiệu'];
 
+/* Người nhận email báo: đặt ở Quản trị web › Cài đặt › Liên kết và form (từ 16/12/2026).
+   Đăng ký do máy chủ web chép sang kèm _lead + _k (mã dùng một lần): hỏi lại máy chủ người nhận, không tin người nhận ghi trong yêu cầu.
+   Máy chủ trả null (Quản trị web chưa đặt) hoặc web gửi thẳng khi máy chủ lỗi: dùng NOTIFY_EMAIL ở trên. */
+var WEB_API = 'https://thetutors.edu.vn/api';
+function notifyTo(p) {
+  var own = NOTIFY_EMAIL ? [NOTIFY_EMAIL] : [];
+  if (!/^\d+$/.test(String(p._lead || '')) || !/^[0-9a-f]{32}$/.test(String(p._k || ''))) return own;
+  try {
+    var r = UrlFetchApp.fetch(WEB_API + '/leads/notify?id=' + p._lead + '&k=' + p._k, { muteHttpExceptions: true });
+    var j = JSON.parse(r.getContentText() || '{}');
+    if (j.to === null) return own;
+    return (j.to || []).filter(function (x) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x); });
+  } catch (err) { return own; }
+}
+
+/* Dọn một lần (16/12/2026): dòng thử lọt vào Sheet khi kiểm thử máy chủ web trên máy dev (20:00 đến 22:30, đúng các tên thử).
+   Chạy ở lượt mở /exec hoặc lượt đăng ký kế tiếp, xong ghi cờ để không chạy lại. Xóa đoạn này ở bản sau. */
+var TEST_NAMES = ['Nguyễn Thị Lan', 'Trần Minh', 'Lê Văn Hùng', 'Phạm Thu Hà', 'Báo email', 'Bot', 'Lan', 'Nguyễn Lan', 'A'];
+function cleanTest20261216() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('clean_test_20261216')) return -1;
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME), n = 0;
+  if (sh && sh.getLastRow() >= 2) {
+    var v = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getDisplayValues();
+    for (var i = v.length - 1; i >= 0; i--) {
+      var m = String(v[i][0]).match(/^16\/12\/2026 (\d\d):(\d\d)/), name = String(v[i][1]).trim();
+      if (!m) continue;
+      var t = +m[1] * 60 + +m[2];
+      if (t >= 20 * 60 && t <= 22 * 60 + 30 && (/^Spam( \w+)?$/.test(name) || TEST_NAMES.indexOf(name) >= 0)) { sh.deleteRow(i + 2); n++; }
+    }
+  }
+  props.setProperty('clean_test_20261216', String(n));
+  return n;
+}
+
 function doPost(e) {
   if (isMentor(e)) return mentorRoute(e); // Hỏi Mentor: xử lý ở file mentor.gs
   var lock = LockService.getScriptLock();
@@ -34,6 +69,7 @@ function doPost(e) {
   try {
     var p = (e && e.parameter) || {};
     if (p.action) return admin(p);
+    cleanTest20261216();
     if (p.website) return out({ ok: true }); // ô ẩn chống máy tự điền
     var phone = String(p.phone || '').replace(/\D/g, '');
     if (!/^0\d{9}$/.test(phone) || !String(p.name || '').trim()) return out({ ok: false, error: 'invalid' });
@@ -47,7 +83,8 @@ function doPost(e) {
     });
     row[0] = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'); // giờ Việt Nam, không theo múi giờ của Sheet
     sh.appendRow(row.concat(['Mới', '']));
-    if (NOTIFY_EMAIL) MailApp.sendEmail(NOTIFY_EMAIL, 'Đăng ký tư vấn mới: ' + p.name, HEADERS.map(function (h, i) { return h + ': ' + row[i]; }).join('\n'));
+    var to = notifyTo(p);
+    if (to.length) MailApp.sendEmail(to.join(','), 'Đăng ký tư vấn mới: ' + p.name, HEADERS.map(function (h, i) { return h + ': ' + row[i]; }).join('\n'));
     return out({ ok: true });
   } finally {
     lock.releaseLock();
@@ -106,7 +143,8 @@ function out(o) {
 /* Mở đường dẫn /exec trên trình duyệt để kiểm tra: thấy {"ok":true,"sheet":"...","v":"2026-12-15","admin":true} là đúng bản mới và đã đặt ADMIN_KEY */
 function doGet(e) {
   if (isMentor(e)) return mentorRoute(e);
-  return out({ ok: true, sheet: SpreadsheetApp.getActiveSpreadsheet().getName(), v: '2026-12-15', admin: ADMIN_KEY.length >= 8 }); // v = bản mã; admin = đã đặt ADMIN_KEY hợp lệ
+  var cleaned = cleanTest20261216();
+  return out({ ok: true, sheet: SpreadsheetApp.getActiveSpreadsheet().getName(), v: '2026-12-16', admin: ADMIN_KEY.length >= 8, cleaned: cleaned }); // v = bản mã; admin = đã đặt ADMIN_KEY hợp lệ
 }
 
 /* Yêu cầu của Hỏi Mentor (app gửi action mentor_...). Chưa thêm file mentor.gs thì trả lỗi rõ ràng, không làm hỏng phần đăng ký */

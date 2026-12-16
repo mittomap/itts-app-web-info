@@ -32,9 +32,12 @@
   const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'] };
   const can = (w) => !!ME && CAN[w].includes(ME.role);
   function api(path, opt = {}) {
-    return fetch(API + path, { method: opt.method || 'GET', headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}), body: opt.body === undefined ? undefined : JSON.stringify(opt.body) })
+    /* Không để màn chờ kẹt mãi: máy chủ khởi động lâu (lần đầu sau lúc vắng) hoặc mạng treo thì sau 20 giây báo lỗi, có nút Thử lại */
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), 20000);
+    return fetch(API + path, { signal: ctl ? ctl.signal : undefined, method: opt.method || 'GET', headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}), body: opt.body === undefined ? undefined : JSON.stringify(opt.body) })
       .then((r) => r.json().catch(() => ({})).then((j) => { if (!r.ok) { const e = new Error(j.message || 'Máy chủ đang trục trặc, thử lại sau ít phút.'); e.code = j.error; e.status = r.status; throw e; } return j; }),
-        () => { const e = new Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); e.code = 'net'; throw e; })
+        (x) => { const e = new Error(x && x.name === 'AbortError' ? 'Máy chủ trả lời quá lâu. Bấm Thử lại sau vài giây.' : 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); e.code = 'net'; throw e; })
+      .finally(() => clearTimeout(tm))
       .catch((e) => { if ((e.status === 401 || e.code === 'disabled') && !/^\/auth\/login/.test(path)) {
           const was = !!ME; keepUnsaved(); setToken(''); ME = null;
           if (was && e.status === 401) authView('', 'login', 'Phiên đăng nhập đã hết hạn. Đăng nhập lại để làm tiếp' + (KEEP ? ', thay đổi chưa lưu vẫn được giữ.' : '.')); else authView(e.message); } else if (e.code === 'must_change') { ME && (ME.mustChange = true); authView('', 'change'); } throw e; });
@@ -176,7 +179,7 @@
       { t: 'Số đề hiển thị trên web', d: 'Hiện ở dải số liệu đầu trang, lời dẫn, cấu trúc đề, mô tả cho Google ({practice}, {mocks}). Ghi số tròn như 100+ (số đếm chạy tới 100 rồi thêm dấu +). Để trống ô nào thì web tự đếm đề đang có trong app.', f: [['counts.practice', 'Trang chủ: số đề luyện', 'text', { mono: true }], ['counts.mocks', 'Trang chủ: số đề thi thử', 'text', { mono: true }], ['counts.VSTEP.practice', 'Trang VSTEP: số đề luyện', 'text', { mono: true }], ['counts.VSTEP.mocks', 'Trang VSTEP: số đề thi thử', 'text', { mono: true }], ['counts.APTIS.practice', 'Trang APTIS: số đề luyện', 'text', { mono: true }], ['counts.APTIS.mocks', 'Trang APTIS: số đề thi thử', 'text', { mono: true }]] }] },
     { g: 'Cài đặt', id: 'lien-ket', name: 'Liên kết và form', icon: 'link', cards: [
       { t: 'Liên kết', f: [['settings.adminLink', 'Hiện bánh răng vào Quản trị web ở góc phải menu (tắt khi không cần)', 'sw'], ['settings.appUrl', 'Đường dẫn app học', 'text', { mono: true }], ['settings.zaloPhone', 'Số Zalo của trung tâm (hiện ở chân trang, liên hệ, nút nổi; trống = dùng hotline)', 'text', { mono: true }], ['settings.zalo', 'Link Zalo ({zalo} = số Zalo ở trên, {hotline} = hotline trong app)', 'text', { mono: true }], ['settings.fanpages', 'Fanpage (mỗi dòng một đường dẫn facebook.com/…; hiện ở chân trang và khai báo cho Google; trống = dùng Facebook trong app)', 'list', { mono: true }]] },
-      { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Mỗi lượt đăng ký (popup và form cuối trang) lưu vào máy chủ của web, xem và xử lý ở Yêu cầu tư vấn. Máy chủ không trả lời thì form gửi thẳng Google Sheet ở ô dưới; không có cả hai thì form chép nội dung rồi mở Zalo để người học tự dán. Ô Google Sheet (không bắt buộc): mỗi đăng ký có thêm một bản sao trong Sheet, giữ email báo của Apps Script (NOTIFY_EMAIL). Nối Sheet: 1) mở Sheet › Tiện ích mở rộng › Apps Script, dán mã ở scripts/google-apps-script.gs (nút Xem mã Apps Script), Lưu; 2) Triển khai › Tùy chọn triển khai mới › Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai › Triển khai; 3) chép đường dẫn kết thúc bằng /exec dán vào ô dưới, Lưu và xuất bản. Không dán link Google Sheet vào web: Sheet chứa số điện thoại học viên. Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Bản sao sang Google Sheet (đường dẫn …/exec của Apps Script, không bắt buộc)', 'text', { mono: true }], ['leadForm.statuses', 'Các trạng thái Xử lý ở trang Yêu cầu tư vấn', 'list']], links: [['Xem mã Apps Script', 'https://github.com/mittomap/itts-app-web-info/blob/main/scripts/google-apps-script.gs']] },
+      { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Mỗi lượt đăng ký (popup và form cuối trang) lưu vào máy chủ của web, xem và xử lý ở Yêu cầu tư vấn. Máy chủ không trả lời thì form gửi thẳng Google Sheet ở ô dưới; không có cả hai thì form chép nội dung rồi mở Zalo để người học tự dán. Ô Google Sheet (không bắt buộc): mỗi đăng ký có thêm một bản sao trong Sheet, kèm email báo "Đăng ký tư vấn mới" gửi từ tài khoản Google của Sheet tới địa chỉ ở ô Email báo (Lưu và xuất bản là có hiệu lực ngay). Nối Sheet: 1) mở Sheet › Tiện ích mở rộng › Apps Script, dán mã ở scripts/google-apps-script.gs (nút Xem mã Apps Script), Lưu; 2) Triển khai › Tùy chọn triển khai mới › Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai › Triển khai; 3) chép đường dẫn kết thúc bằng /exec dán vào ô dưới, Lưu và xuất bản. Không dán link Google Sheet vào web: Sheet chứa số điện thoại học viên. Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Bản sao sang Google Sheet (đường dẫn …/exec của Apps Script, không bắt buộc)', 'text', { mono: true }], ['leadForm.notifyOn', 'Gửi email báo mỗi khi có đăng ký mới (cần ô Google Sheet ở trên)', 'sw'], ['leadForm.notifyEmails', 'Email nhận báo (nhiều địa chỉ cách nhau dấu phẩy; để trống là dùng địa chỉ đặt sẵn trong Apps Script)', 'text'], ['leadForm.statuses', 'Các trạng thái Xử lý ở trang Yêu cầu tư vấn', 'list']], links: [['Xem mã Apps Script', 'https://github.com/mittomap/itts-app-web-info/blob/main/scripts/google-apps-script.gs']] },
       { t: 'Tên miền', d: 'Tên miền chính của web (ví dụ thetutors.edu.vn, không có https://), đang chạy trên Vercel. Canonical, sitemap, ảnh chia sẻ tự đổi theo; máy chủ lưu form và đăng nhập cũng nằm ở tên miền này, nên đổi tên miền thì phải trỏ tên miền mới về đúng project Vercel trước. Địa chỉ GitHub Pages là bản dự phòng.', f: [['settings.domain', 'Tên miền riêng', 'text', { mono: true }], ['settings.githubPagesUrl', 'Địa chỉ GitHub Pages', 'text', { mono: true }], ['settings.siteName', 'Tên trang (hiện khi chia sẻ link)', 'text'], ['settings.mobileMore', 'Chữ nút mở khối thu gọn trên điện thoại', 'text']] }
     ] },
     { g: 'Cài đặt', id: 'do-luong', name: 'Đo lường quảng cáo', icon: 'chart', cards: [
@@ -462,6 +465,9 @@
 
   /* ---------- Vẽ và xem trước ---------- */
   const root = document.getElementById('admin');
+  /* Lỗi JS bất ngờ lúc đang mở trang thì không để màn trắng hay màn chờ kẹt: báo lỗi kèm nút Thử lại */
+  window.addEventListener('error', (e) => { if (/Đang mở trang quản trị|Máy chủ đang khởi động/.test(root.textContent)) retryView('Trang gặp lỗi khi mở (' + (e.message || 'không rõ') + '). Bấm Thử lại; vẫn lỗi thì chụp màn này gửi kỹ thuật.'); });
+  window.addEventListener('unhandledrejection', (e) => { if (!root.innerHTML.trim() || /Đang mở trang quản trị|Máy chủ đang khởi động/.test(root.textContent)) retryView('Trang gặp lỗi khi mở (' + ((e.reason && e.reason.message) || 'không rõ') + '). Bấm Thử lại.'); });
   let pvTimer = null, lastHtml = '';
   function draw(keepFocus) {
     const a = document.activeElement, fp = a && a.dataset && a.dataset.p, pos = a && a.selectionStart;
@@ -610,16 +616,18 @@
   /* Trang được vào theo vai trò: Tư vấn chỉ có Yêu cầu tư vấn; Soạn nội dung không có Yêu cầu tư vấn, Tài khoản */
   const allowed = (p) => !!p && (p.id === 'dang-ky-nhan' ? can('leads') : p.id === 'tai-khoan' ? can('users') : p.id === 'toi' ? !!ME : can('content'));
   function enter() {
-    root.innerHTML = LOADING;
+    loading();
     (can('content') ? loadContent() : Promise.resolve()).then(() => {
       try { localStorage.setItem('itts-web-admin', '1'); } catch (e) { /* máy đã vào Quản trị web: web hiện bánh răng trên menu */ }
       if (!allowed(byId[cur])) { cur = can('content') ? 'tong-quan' : 'dang-ky-nhan'; history.replaceState(null, '', '#/' + cur); }
       draw(); fit(); if (cur === 'xuat-ban') pubPoll();
     }).catch((e) => { if (e.status !== 401 && e.code !== 'must_change' && e.code !== 'disabled') retryView(e.message); });
   }
+  /* Màn chờ: quá 6 giây thì nói rõ đang đợi gì, để không trông như bị treo */
+  function loading() { root.innerHTML = LOADING; setTimeout(() => { const m = root.querySelector('.mp-login-card .ad-mute'); if (m && m.textContent.indexOf('Đang mở') === 0) m.textContent = 'Máy chủ đang khởi động (lần đầu sau lúc vắng có thể mất 10 đến 20 giây)…'; }, 6000); }
   function boot() {
     if (!token) return authView();
-    root.innerHTML = LOADING;
+    loading();
     api('/me').then((x) => { ME = x.user; if (ME.mustChange) return authView('', 'change'); enter(); })
       .catch((e) => { if (e.status !== 401 && e.code !== 'disabled') retryView(e.message); });
   }

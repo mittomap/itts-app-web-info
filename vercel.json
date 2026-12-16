@@ -4,6 +4,11 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/:dir(quan-tri|vstep|aptis|chinh-sach-bao-mat)",
+      "destination": "/:dir/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
