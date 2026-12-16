@@ -49,15 +49,20 @@ const SHOTS = [
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
   ['luyen-tap-vstep', '#/luyen-tap'],
   ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
-  ['so-tay', '#/so-tay']
+  ['so-tay', '#/so-tay'],
+  /* Hỏi Mentor (gọi video, hàng chờ): chụp ở bản demo của app (không gọi máy chủ thật), đồng hồ đặt 10:05 giờ Việt Nam cho đúng giờ trực,
+     Mentor vào trực cả 2 phòng, hàng trống (xếp hàng là vào ngay). Khối Mentor của web dùng ảnh này (mentorCard.img) */
+  ['hoi-mentor', '#/hoi-mentor', 'mentor']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
-const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!important}';
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,a[href*="admin"]{display:none!important}'; /* .adm-menu: bánh răng Quản trị trên thanh trên cùng của app (16/12/2026) */
+/* Riêng ảnh Hỏi Mentor: ẩn thanh thử tình huống của bản demo và lời báo nhanh */
+const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 
 (async () => {
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}/index.html`;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }); /* mic, camera giả cho ảnh Hỏi Mentor */
 
   /* ---------- 1. Dữ liệu ---------- */
   const page = await browser.newPage();
@@ -125,6 +130,34 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
   console.log('Đã ghi src/app-data.json:', data.courses.length, 'khóa,', Object.entries(data.practice).map((x) => x.join(' ')).join(', '), 'đề luyện');
   await page.close();
 
+  /* Ảnh Hỏi Mentor: ngữ cảnh riêng (giờ Việt Nam 10:05, trong giờ trực; cho phép mic, camera giả), bản demo của app (api = 'demo'), bấm Xếp hàng */
+  const mentorShot = async (mob, file) => {
+    const now = new Date(); const day = new Date(now.getTime() + 7 * 3600e3).toISOString().slice(0, 10);
+    const ctx = await browser.newContext(Object.assign(mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 }, { timezoneId: 'Asia/Ho_Chi_Minh', permissions: ['microphone', 'camera', 'notifications'] }));
+    const p = await ctx.newPage(); p.setDefaultTimeout(5000);
+    await p.clock.install({ time: new Date(day + 'T10:05:00+07:00') });
+    await p.route(/script\.google\.com/, (r) => r.abort());
+    await p.goto(base + '#/'); await p.waitForTimeout(900);
+    /* Bản demo không có Mentor nào vào trực sẵn: cho mỗi phòng một Mentor mẫu vào trực (mỗi phòng một mã máy riêng, như 2 Mentor ở 2 máy) */
+    await p.evaluate(async () => { const A = window.App; A.MENTOR_ROOM.api = 'demo'; A.MENTOR_ROOM.team = []; /* tên trung tính "Mentor", không đưa tên tài khoản Mentor lên web */
+      const old = localStorage.getItem('itts-mq-cid');
+      for (const [i, r] of A.mq.rooms().entries()) { localStorage.setItem('itts-mq-cid', 'shot' + i); await A.mq.setLive(r.id, true); }
+      if (old) localStorage.setItem('itts-mq-cid', old); else localStorage.removeItem('itts-mq-cid');
+      location.hash = '#/hoi-mentor'; });
+    await p.waitForTimeout(1500);
+    await p.addStyleTag({ content: HIDE + HIDE_MENTOR });
+    /* Bản demo tự thêm học viên mẫu đang chờ. Ảnh quảng cáo cho thấy lúc Mentor đang rảnh, xếp hàng là vào ngay: bỏ học viên mẫu khỏi hàng */
+    await p.evaluate(() => { const A = window.App; const d = JSON.parse(localStorage.getItem(A.mq.KEY) || '{}'); d.list = []; d.seeded = true; localStorage.setItem(A.mq.KEY, JSON.stringify(d)); A.mq.read(); });
+    await p.waitForTimeout(900);
+    const st = await p.evaluate(() => ({ live: window.App.mq.liveNow().length, rooms: window.App.mq.rooms().length, waiting: (JSON.parse(localStorage.getItem(window.App.mq.KEY) || '{}').list || []).length }));
+    if (!st.live || st.live < st.rooms || st.waiting) throw new Error('Ảnh Hỏi Mentor: chưa đúng trạng thái muốn chụp (Mentor trực ' + st.live + '/' + st.rooms + ' phòng, ' + st.waiting + ' người trong hàng). App đổi cách chạy bản demo?');
+    /* Máy tính: đầu trang (gói Mentor, các phòng, vị trí của mình). Điện thoại: cuộn tới thẻ Phòng Mentor lúc này (Mentor đang trực, giờ chờ) */
+    await p.evaluate((mob) => { const h = mob && [...document.querySelectorAll('h2,h3')].find((x) => /Phòng Mentor/.test(x.textContent)); const c = h && (h.closest('section,.card') || h); const hd = [...document.querySelectorAll('header')].find((x) => getComputedStyle(x).position === 'sticky' || getComputedStyle(x).position === 'fixed'); scrollTo(0, c ? c.getBoundingClientRect().top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10 : 0); }, mob);
+    await p.waitForTimeout(700);
+    await p.screenshot({ path: file });
+    await ctx.close();
+  };
+
   /* ---------- 2. Ảnh chụp ---------- */
   if (!ONLY_DATA) {
     const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'itts-shot-'));
@@ -134,16 +167,24 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       const p = await ctx.newPage();
       await p.goto(base + '#/'); await p.waitForTimeout(800);
       for (const [name, route, act] of SHOTS) {
+        if (act === 'mentor') { await mentorShot(mob, path.join(tmp, `${mode}__${name}.png`)); continue; }
         await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300);
         await p.addStyleTag({ content: HIDE });
         try {
-          if (act === 'aptis') await p.locator('[data-ex=APTIS], button:has-text("APTIS")').first().click();
+          /* Từ 16/12/2026 app chỉ hiện kỳ thi học viên đã mua (A.myExams); tài khoản mẫu chỉ có VSTEP nên phải cho học viên mẫu có thêm khóa APTIS B1,
+             lúc đó Luyện tập, Thi thử có hàng chọn kỳ thi (nút data-ex). Không bấm được thì DỪNG (ảnh APTIS sẽ trùng ảnh VSTEP) */
+          if (act === 'aptis') {
+            await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
+            await p.waitForTimeout(900);
+            try { await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 }); await p.waitForTimeout(500); } catch (e) { throw new Error('APTIS: không chọn được kỳ thi APTIS ở ' + route + ' (app đổi cách chọn kỳ thi?). Dừng để không chụp nhầm ảnh VSTEP.'); }
+            if (await p.locator('[data-ex=APTIS][aria-pressed=true]').count() === 0) throw new Error('APTIS: đã bấm nhưng app chưa chuyển sang APTIS ở ' + route);
+          }
           if (act === 'doc') {
             if (mob) await p.getByText('Câu hỏi').first().click();
             await p.getByText('It almost doubled.').click();
             if (mob) { await p.waitForTimeout(400); await p.getByRole('button', { name: /Đoạn 2/ }).first().click(); }
           }
-        } catch (e) { console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
+        } catch (e) { if (act === 'aptis') throw e; console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
         await p.waitForTimeout(700);
         await p.screenshot({ path: path.join(tmp, `${mode}__${name}.png`) });
       }
@@ -168,6 +209,11 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
     }
     await conv.close();
     fs.rmSync(tmp, { recursive: true, force: true });
+    /* Ảnh hai kỳ thi phải khác nhau (16/12/2026 từng có ảnh APTIS trùng byte ảnh VSTEP vì không chọn được APTIS) */
+    for (const mode of ['may-tinh', 'dien-thoai']) for (const n of ['luyen-tap', 'thi-thu']) {
+      const f = (ex) => fs.readFileSync(path.join(ROOT, 'assets/img/app', mode, `${n}-${ex}.webp`));
+      if (f('vstep').equals(f('aptis'))) throw new Error(`Ảnh ${mode}/${n}-aptis giống hệt ảnh VSTEP: chưa chọn được kỳ thi APTIS khi chụp`);
+    }
     console.log('Đã chụp lại', SHOTS.length * 2, 'ảnh vào assets/img/app/');
   }
   await browser.close(); server.close();

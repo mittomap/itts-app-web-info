@@ -210,11 +210,12 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 
     /* Khối tính năng chi tiết: chữ, ảnh, chú thích nổi sửa trong quản trị; vị trí chú thích và câu bé nói theo mã khối */
     const DECOR = {
-      'buoi-hoc': { chips: [['tr', 'bolt', 'a'], ['bl', 'cards', 'p']], say: ['ml', 'think', 'think', 3] },
-      'so-cau-sai': { chips: [['tl', 'redo', 'b'], ['br', 'check', 'g']], say: ['mr', 'think', 'tease', 4] },
+      /* Câu bé nói đặt ở góc còn trống (trên/dưới khung), không đè lên ảnh app (16/12/2026: trước nằm giữa cạnh trái/phải, đè vào màn hình) */
+      'buoi-hoc': { chips: [['tr', 'bolt', 'a'], ['bl', 'cards', 'p']], say: ['tl', 'think', 'think', 3] },
+      'so-cau-sai': { chips: [['tl', 'redo', 'b'], ['br', 'check', 'g']], say: ['tr', 'think', 'tease', 4] },
       'lo-trinh': { chips: [['tl', 'clock', ''], ['br', 'check', 'g']] },
       'thi-thu': { chips: [['tr', 'timer', 'g'], ['bl', 'shield', 'b']] },
-      'hoc-nhu-choi': { chips: [['tl', 'flame', 'a'], ['br', 'award', '']], say: ['ml', 'combo', 'combo', 0] }
+      'hoc-nhu-choi': { chips: [['tl', 'flame', 'a'], ['br', 'award', '']], say: ['tr', 'combo', 'combo', 0] }
     };
     const FEATS = (ex) => (C.feats || []).map((f, i) => [f, i]).filter(([f]) => f.on !== false).map(([f, i], n) => {
       const isA = ex === 'APTIS', key = `feats.${i}`;
@@ -599,14 +600,9 @@ ${fabBlock()}
     const mentorSec = () => { const M = C.mentorCard || {}, bm = BM(), s = SEC['mentor-them'] || {};
       if (M.on === false || !on('mentor-them') || !bm) return '';
       const ex = VARS.ex || '', pts = (M.points || []);
-      /* Minh họa: màn gọi video với Mentor trong khung điện thoại (dựng bằng HTML, chữ sửa ở Quản trị web › Khối giới thiệu app › Học từng bước, Mentor) */
-      const fx = M.callFix || [];
-      const callUi = `<div class="phone mt-phone" role="img" aria-label="${esc(M.callTitle || 'Gọi video với Mentor')}"><div class="mc">
-        <div class="mc-top"><span class="mc-live"></span><b${K('mentorCard.callTitle')}>${T(M.callTitle || 'Gọi video với Mentor')}</b><span class="mc-time">03:12</span></div>
-        <div class="mc-vid"><svg class="mc-mentor" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="64" r="30" fill="#F6D2B8"/><path d="M50 60c0-22 14-34 31-34s30 12 30 32c-8-10-22-14-34-12-11 2-20 7-27 14z" fill="#2B2F3A"/><path d="M44 66a36 36 0 0 1 72 0" fill="none" stroke="#2B2F3A" stroke-width="6" stroke-linecap="round"/><rect x="38" y="60" width="12" height="20" rx="6" fill="var(--ac)"/><rect x="110" y="60" width="12" height="20" rx="6" fill="var(--ac)"/><path d="M116 80c0 12-8 18-22 19" fill="none" stroke="#2B2F3A" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="99" r="5" fill="#2B2F3A"/><circle cx="70" cy="66" r="3" fill="#2B2F3A"/><circle cx="90" cy="66" r="3" fill="#2B2F3A"/><path d="M71 78q9 7 18 0" fill="none" stroke="#2B2F3A" stroke-width="3" stroke-linecap="round"/><path d="M30 160c4-30 24-46 50-46s46 16 50 46z" fill="var(--ac)"/><path d="M66 116l14 16 14-16" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span class="mc-name"${K('mentorCard.callName')}>${T(M.callName || 'Mentor')}</span><span class="mc-me">${art(DEF, 'hi')}</span></div>
-        ${fx.length > 1 ? `<div class="mc-note"><small${K('mentorCard.callNote')}>${T(M.callNote || 'Mentor sửa câu của bạn')}</small><s${K('mentorCard.callFix.0')}>${T(fx[0])}</s><b${K('mentorCard.callFix.1')}>${ic('check', 14)}${T(fx[1])}</b></div>` : ''}
-        <div class="mc-bar"><span>${ic('mic', 18)}</span><span>${ic('video', 18)}</span><span class="mc-end">${ic('phoneOff', 18)}</span></div></div></div>`;
-      const pic = `<div class="pic">${stage(callUi, callout('tl', `<span class="ico b">${ic('chat', 18)}</span><span${K('mentorCard.chip1')}>${T(M.chip1 || 'Hỏi bài')}</span>`) + callout('br', `<span class="ico g">${ic('pen', 18)}</span><span${K('mentorCard.chip2')}>${T(M.chip2 || 'Chữa bài ngắn')}</span>`), 'ph')}</div>`;
+      /* Minh họa: ảnh chụp thật trang Hỏi Mentor của app (scripts/sync-from-app.js chụp lại mỗi khi app đổi; đổi ảnh ở Quản trị web › Khối giới thiệu app › Học từng bước, Mentor › Ảnh minh họa) */
+      const ref = M.img || 'dien-thoai/hoi-mentor';
+      const pic = `<div class="pic">${stage(device(ref, M.alt || 'Trang Hỏi Mentor trong app: phòng Mentor đang mở, thời gian chờ để gọi video'), callout('tl', `<span class="ico b">${ic('chat', 18)}</span><span${K('mentorCard.chip1')}>${T(M.chip1 || 'Hỏi bài')}</span>`) + callout('br', `<span class="ico g">${ic('pen', 18)}</span><span${K('mentorCard.chip2')}>${T(M.chip2 || 'Chữa bài ngắn')}</span>`), devOf(ref) === 'laptop' ? 'lap' : 'ph')}</div>`;
       const txt = `<div class="txt rv"><span class="cb-badge"${K('mentorCard.tag')}>${ic('mentor', 14)}${T(M.tag)}</span><h3${K('mentorCard.h')}>${T(M.h)}</h3><p${K('mentorCard.p')}>${T(M.p)}</p>
   ${pts.length ? `<ul>${pts.map((t, i) => `<li>${ic('check')}<span${K('mentorCard.points.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
   <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price" data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</b></div>

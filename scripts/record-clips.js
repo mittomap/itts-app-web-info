@@ -26,7 +26,7 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
 });
-const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!important}';
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,a[href*="admin"]{display:none!important}';
 /* Ngón tay ảo: chấm tròn đi tới chỗ bấm, có gợn sóng khi chạm */
 const FINGER = `#tf{position:fixed;z-index:99999;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(18,21,28,.28);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none;transition:left .45s cubic-bezier(.3,.7,.4,1),top .45s cubic-bezier(.3,.7,.4,1),transform .12s;left:70%;top:110%}
 #tf.dn{transform:scale(.78)}#tf i{position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(255,255,255,.95);opacity:0}
