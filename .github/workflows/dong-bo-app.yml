@@ -133,5 +133,13 @@ jobs:
         with:
           path: _site
 
+      # GitHub Pages chỉ là bản dự phòng (trang chính là thetutors.edu.vn): lỗi ở đây chỉ báo vàng, không làm đỏ cả lượt.
+      # Hay lỗi "No artifacts named github-pages": xem Settings › Pages › Source phải là GitHub Actions.
       - uses: actions/deploy-pages@v4
         id: deploy
+        continue-on-error: true
+
+      - name: Nhắc khi GitHub Pages lỗi
+        if: steps.deploy.outcome == 'failure'
+        run: echo "::warning::Không đăng được bản dự phòng GitHub Pages. thetutors.edu.vn không bị ảnh hưởng. Kiểm tra Settings › Pages › Source = GitHub Actions."
+
