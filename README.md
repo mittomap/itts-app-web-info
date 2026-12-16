@@ -234,3 +234,6 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 
 
 **Chuẩn ô nhập quản trị (16/12/2026):** nhãn ô viết `Tên ngắn (gợi ý)` hoặc `Tên · gợi ý`; phần gợi ý hiện chữ nhỏ dưới ô. Biến `{x} = mô tả` trong nhãn hoặc trong lời mô tả thẻ (`d`) thành nút “Chèn:” dưới các ô chữ. Ô ngày giờ (nhãn có “giờ Việt Nam”) dùng bộ chọn ngày giờ, vẫn lưu `năm-tháng-ngày giờ:phút`. `x.quick` thêm nút chọn nhanh số (vd. số giờ Early bird). Cùng chuẩn với admin app (`splitLabel()` ở `assets/admin/admin.js`).
+
+## Audit giao diện
+Theo quy trình chung ở repo app, `docs/09-quy-trinh-audit-giao-dien.md`: chụp lúc 0,3s/1s/3s ở 375, 390, 1280, 1440, 1920px, với vai khách và admin. Thanh Early bird và nút nổi Tư vấn chỉ hiện khi người xem đã cuộn qua màn đầu (đầu trang đã có dòng Early bird và nút Đăng ký tư vấn), để không đè chữ lúc trang vừa mở. Công cụ dò phần nổi: `scripts/float-audit.js` của repo app.

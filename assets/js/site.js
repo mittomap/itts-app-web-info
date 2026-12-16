@@ -742,7 +742,9 @@
   };
   ebApply(ebCalc(ebRaw.cfg));
   /* Thanh Early bird chỉ trượt lên khi đã cuộn qua màn đầu (đầu trang đã có dòng Early bird), cuộn về đầu thì lặn xuống */
-  var ebShow = function () { document.body.classList.toggle('eb-show', window.scrollY > window.innerHeight * 0.7); };
+  var ebShow = function () { document.body.classList.toggle('eb-show', window.scrollY > window.innerHeight * 0.7);
+    /* Nút nổi Tư vấn cũng chờ người xem cuộn xuống (đầu trang đã có nút Đăng ký tư vấn), để lúc vừa mở trang không đè chữ ở màn đầu */
+    document.body.classList.toggle('fab-show', window.scrollY > window.innerHeight * 0.4); };
   window.addEventListener('scroll', ebShow, { passive: true }); ebShow();
   /* Chờ trang tải xong mới đọc bản đang chạy của app, không làm chậm lần mở trang */
   if (ebRaw.app) window.addEventListener('load', function () {
