@@ -28,6 +28,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
+| Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom |
 | Early bird: bật/tắt, giờ bắt đầu, số giờ, giá, chữ trên dải | admin › Bán hàng › Early bird (`A.EARLY`) |
 | Bảng quy đổi điểm VSTEP, điểm XP mỗi câu | `A.VSTEP_LEVELS`, `A.xpRule` (admin › Cài đặt) |
 

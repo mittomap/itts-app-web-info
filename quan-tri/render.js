@@ -500,6 +500,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className+=' js'</script>
+<script>/* Cỡ hiển thị như app (admin app › Cài đặt › Cỡ hiển thị): thu cả trang bằng zoom trên màn từ 1024px, điện thoại giữ cỡ gốc */window.ITTS_ZOOM=function(v){var d=document.documentElement,m=window.matchMedia&&matchMedia('(min-width:1024px)');if(v!=null)window.ITTS_Z=Math.max(70,Math.min(110,+v||100));var z=m&&m.matches?(window.ITTS_Z||100)/100:1;d.style.zoom=z===1?'':String(z);if(m&&!window.ITTS_ZL){window.ITTS_ZL=1;(m.addEventListener?m.addEventListener('change',function(){window.ITTS_ZOOM()}):m.addListener(function(){window.ITTS_ZOOM()}))}};window.ITTS_ZOOM(${+(D.uiZoom || 100)})</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${P(title)}</title>
 <meta name="description" content="${P(desc)}">

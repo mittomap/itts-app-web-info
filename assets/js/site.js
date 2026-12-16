@@ -746,7 +746,7 @@
   /* Chờ trang tải xong mới đọc bản đang chạy của app, không làm chậm lần mở trang */
   if (ebRaw.app) window.addEventListener('load', function () {
     var sc = document.createElement('script'); sc.async = true; sc.src = ebRaw.app + 'content-data.js?t=' + Math.floor(Date.now() / 3e5);
-    sc.onload = function () { var X = window.ITTS_CONTENT && window.ITTS_CONTENT.EARLY; if (X) { var M = {}, k; for (k in (ebRaw.cfg || {})) M[k] = ebRaw.cfg[k]; for (k in X) if (X[k] != null) M[k] = X[k]; ebApply(ebCalc(M)); } };
+    sc.onload = function () { var DP = window.ITTS_CONTENT && window.ITTS_CONTENT.DISPLAY; if (DP && DP.uiZoom != null && window.ITTS_ZOOM) window.ITTS_ZOOM(DP.uiZoom); /* cỡ hiển thị đang chạy của app */ var X = window.ITTS_CONTENT && window.ITTS_CONTENT.EARLY; if (X) { var M = {}, k; for (k in (ebRaw.cfg || {})) M[k] = ebRaw.cfg[k]; for (k in X) if (X[k] != null) M[k] = X[k]; ebApply(ebCalc(M)); } };
     document.head.appendChild(sc);
   });
 
