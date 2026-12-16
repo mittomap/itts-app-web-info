@@ -2,7 +2,7 @@
 # có commit mới không; có thì lấy lại dữ liệu, chụp lại ảnh, dựng lại trang và đẩy lên main.
 # Bấm "Run workflow" trong tab Actions để đồng bộ ngay. Đẩy gì lên main thì dựng lại trang, kiểm tra, rồi đăng lên
 # thetutors.edu.vn (Vercel) và GitHub Pages (bản dự phòng). Kiểm tra lỗi thì dừng, không đăng.
-# Cần: Settings › Pages › Source = GitHub Actions; 3 secret VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# Cần: Settings › Pages › Source = GitHub Actions; secret VERCEL_TOKEN, VERCEL_PROJECT_ID (VERCEL_ORG_ID không bắt buộc)
 # (Settings › Secrets and variables › Actions). Chưa có secret thì bỏ qua bước Vercel, không báo lỗi. Xem README, mục "Triển khai tự động".
 name: Đồng bộ với app
 
@@ -102,11 +102,19 @@ jobs:
           [ -f CNAME ] && cp CNAME _site/ || true
 
       # thetutors.edu.vn chạy trên Vercel. Dựng bằng chính vercel.json (npm run build rồi gom vào public/) và đăng bản production.
-      # Chỉ chạy khi đã có đủ 3 secret; chạy trước GitHub Pages để Pages trục trặc cũng không chặn trang chính.
+      # Chỉ chạy khi đã có VERCEL_TOKEN và VERCEL_PROJECT_ID; chạy trước GitHub Pages để Pages trục trặc cũng không chặn trang chính.
       - name: Đăng lên thetutors.edu.vn (Vercel)
         id: vercel
-        if: env.VERCEL_TOKEN != '' && env.VERCEL_ORG_ID != '' && env.VERCEL_PROJECT_ID != ''
+        if: env.VERCEL_TOKEN != '' && env.VERCEL_PROJECT_ID != ''
         run: |
+          # VERCEL_ORG_ID không bắt buộc: thiếu thì hỏi Vercel project này thuộc tài khoản / team nào
+          if [ -z "$VERCEL_ORG_ID" ]; then
+            for q in "" $(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v2/teams | jq -r '.teams[].id' | sed 's/^/?teamId=/'); do
+              ORG=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID$q" | jq -r '.accountId // empty') && [ -n "$ORG" ] && break
+            done
+            [ -n "$ORG" ] || { echo "::error::VERCEL_TOKEN không mở được project VERCEL_PROJECT_ID. Kiểm tra lại 2 secret (token phải thuộc team chứa project)."; exit 1; }
+            echo "VERCEL_ORG_ID=$ORG" >> $GITHUB_ENV; export VERCEL_ORG_ID=$ORG
+          fi
           npm install -g vercel@latest >/dev/null
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           vercel build --prod --token="$VERCEL_TOKEN"
@@ -127,7 +135,7 @@ jobs:
 
       - name: Nhắc cài secret Vercel
         if: steps.vercel.outcome == 'skipped'
-        run: echo "::notice::Chưa có VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID nên thetutors.edu.vn chưa tự cập nhật (xem README, mục Triển khai tự động)."
+        run: echo "::notice::Chưa có VERCEL_TOKEN, VERCEL_PROJECT_ID nên thetutors.edu.vn chưa tự cập nhật (xem README, mục Triển khai tự động)."
 
       - uses: actions/upload-pages-artifact@v3
         with:

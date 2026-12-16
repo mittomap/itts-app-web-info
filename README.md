@@ -212,10 +212,10 @@ Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi
 | Secret | Lấy ở đâu |
 |---|---|
 | `VERCEL_TOKEN` | vercel.com › Account Settings › Tokens › Create (phạm vi: team chứa project) |
-| `VERCEL_ORG_ID` | file `.vercel/project.json` trên máy đã chạy `vercel link` (khóa `orgId`), hoặc Vercel › Team Settings › Team ID |
+| `VERCEL_ORG_ID` (không bắt buộc, thiếu thì workflow tự hỏi Vercel) | file `.vercel/project.json` trên máy đã chạy `vercel link` (khóa `orgId`), hoặc Vercel › Team Settings › Team ID |
 | `VERCEL_PROJECT_ID` | cùng file đó (khóa `projectId`), hoặc Vercel › Project › Settings › Project ID |
 
-Chưa có đủ 3 secret thì bước Vercel tự bỏ qua (có dòng nhắc trong Actions), chỉ GitHub Pages được cập nhật.
+Chưa có `VERCEL_TOKEN` và `VERCEL_PROJECT_ID` thì bước Vercel tự bỏ qua (có dòng nhắc trong Actions), chỉ GitHub Pages được cập nhật.
 
 **Không đưa tay bằng `vercel --prod` từ máy cá nhân nữa**: bản đưa tay không qua kiểm tra và sẽ bị lượt đẩy sau đè. Nếu project Vercel có nối Git (Settings › Git), có thể để nguyên hoặc tắt; nối Git thì Vercel đăng cả khi kiểm tra lỗi, nên nên tắt để chỉ workflow đăng.
 
