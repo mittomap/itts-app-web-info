@@ -201,6 +201,19 @@ Rút ra từ bản đánh giá landing cũ:
 - Dữ liệu cấu trúc schema.org: `EducationalOrganization` (các cơ sở, hotline), `WebSite`, `Course` cho từng khóa kèm giá, `FAQPage`, `BreadcrumbList`.
 - Open Graph + ảnh chia sẻ riêng từng trang (`assets/img/og-*.jpg`), `sitemap.xml`, `robots.txt`, trang 404 `noindex`.
 - Ảnh webp có sẵn kích thước, tải lười ngoài màn hình đầu; font `display=swap`; không thư viện JS.
+- Mã xác minh **Google Search Console** và **Bing Webmaster**: Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing (dán nguyên dòng thẻ HTML hoặc chỉ mã; trang tự gắn `google-site-verification`, `msvalidate.01`). Google chọn loại "Tiền tố URL"; loại "Miền" phải xác minh bằng bản ghi TXT ở PA Việt Nam.
+- `og:image:alt` mỗi trang; trang 404 `noindex`, không có canonical.
+
+### Tốc độ (16/12/2026)
+
+Đo Lighthouse trên web thật trước khi tối ưu (điện thoại, mạng 4G giả lập): trang chủ 96 điểm, LCP 2,4 giây; VSTEP 89, LCP 3,4 giây; APTIS 82, LCP 4,1 giây. Máy tính 98–99. Số đo sau tối ưu ghi ở báo cáo của thread.
+
+- **Phông Lexend tự lưu** ở `assets/fonts/` (bản variable 100–900, 3 tệp theo bảng chữ: latin, latin-ext, vietnamese; giấy phép `assets/fonts/OFL.txt`), khai báo `@font-face` đầu `assets/css/site.css` và `assets/admin/web-admin.css`, tải trước (`preload`) tệp latin và vietnamese. Không còn gọi Google Fonts (bớt một vòng chặn hiển thị ~0,7–0,9 giây trên điện thoại, không gửi IP người xem sang Google). **Thay phông thì đặt tên tệp mới**, vì tệp phông được lưu đệm 1 năm.
+- **Số phiên bản theo nội dung**: `scripts/build.js` tính sha1 (8 ký tự) của từng tệp css, js, ảnh app, clip và truyền cho `render.js` (`env.hashes`, cả khung xem trước Quản trị web qua `quan-tri/du-lieu.js`). Tệp không đổi thì địa chỉ `?v=` không đổi, nên lần dựng mới (đồng bộ app mỗi sáng, xuất bản) không làm người xem tải lại mọi thứ.
+- **Cache** (`vercel.json`): `assets/css|js|video|fonts` và `assets/img/app` lưu 1 năm `immutable` (mọi chỗ gọi đều có `?v=` theo nội dung); ảnh khác trong `assets/img` (logo, favicon, ảnh chia sẻ) 1 ngày + dùng tạm bản cũ 7 ngày; `sitemap.xml`, `robots.txt` 1 giờ; HTML và `/api` giữ như cũ (không lưu đệm). GitHub Pages không đọc `vercel.json`, chỉ khác thời gian lưu đệm.
+- **Ảnh điện thoại bản 300px** (`-300.webp`, cạnh `-480`): ảnh điện thoại trên web chỉ rộng 96–230px. Ảnh tải lười dùng `sizes="auto, …"` để trình duyệt chọn theo bề rộng thật; ảnh điện thoại ở màn đầu không còn `fetchpriority="high"` (chỉ ảnh máy tính màn đầu, là phần tử LCP). `scripts/sync-from-app.js` tự tạo bản 300 khi chụp lại.
+- **Ảnh chờ clip**: HTML gắn sẵn bản nhỏ (`-300` clip điện thoại, `-640` clip máy tính, `scripts/record-clips.js` tự tạo), `site.js` đổi lên bản lớn khi clip hiện to trên màn nét. Clip chỉ tự chạy sau khi trang tải xong để không giành mạng với màn đầu.
+- Phần thu gọn mã (minify), header bảo mật: do thread bảo mật làm, xem mục của thread đó.
 - Nút liên hệ / mở app có `data-track`: khi điền mã trong `analytics`, trang tự ghi sự kiện `generate_lead` (GA4), chuyển đổi Google Ads, `Contact` (Meta, TikTok). Tham số `utm_*`, `gclid`, `fbclid` được giữ khi mở app.
 
 Việc cần làm để SEO tốt hơn:

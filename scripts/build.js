@@ -18,7 +18,12 @@ const today = new Date().toISOString().slice(0, 10);
 const vdir = path.join(ROOT, 'assets/video');
 const clips = fs.existsSync(vdir) ? fs.readdirSync(vdir).filter((f) => f.endsWith('.mp4')).map((f) => f.replace(/\.mp4$/, '')) : [];
 
-const { pages, site, domain } = render(C, D, { V, today, clips });
+/* Số phiên bản theo nội dung (8 ký tự đầu của sha1) cho css, js, ảnh app, clip: file không đổi thì địa chỉ không đổi, trình duyệt và Vercel giữ cache được lâu */
+const crypto = require('crypto');
+const hashes = {};
+const walk = (rel) => { const d = path.join(ROOT, rel); if (!fs.existsSync(d)) return; fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const r = rel + '/' + e.name; if (e.isDirectory()) walk(r); else if (/\.(css|js|webp|mp4|png|jpg|woff2)$/.test(e.name)) hashes[r] = crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, r))).digest('hex').slice(0, 8); }); };
+['assets/css', 'assets/js', 'assets/img/app', 'assets/video'].forEach(walk);
+const { pages, site, domain } = render(C, D, { V, today, clips, hashes });
 const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); console.log('  ' + rel); };
 console.log('Dựng trang:');
 Object.entries(pages).forEach(([rel, html]) => out(rel, html));
@@ -30,7 +35,8 @@ if (domain) out('CNAME', domain + '\n'); else if (fs.existsSync(path.join(ROOT, 
    Không có máy chủ: trang nạp sẵn nội dung đang chạy + dữ liệu app + bộ dựng trang, sửa và xem trước ngay trên trình duyệt. */
 /* Danh sách ảnh chụp app có bản nhỏ (srcset), cho khung xem trước của Quản trị web (trình duyệt không đọc được thư mục) */
 const small = []; ['may-tinh', 'dien-thoai'].forEach((k) => { const d = path.join(__dirname, '..', 'assets/img/app', k); if (fs.existsSync(d)) fs.readdirSync(d).filter((f) => /-\d+\.webp$/.test(f)).forEach((f) => small.push(k + '/' + f)); });
-out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, V, today, small }).replace(/</g, '\\u003c')};\n`);
+if (fs.existsSync(vdir)) fs.readdirSync(vdir).filter((f) => /-\d+\.webp$/.test(f)).forEach((f) => small.push('video/' + f)); /* ảnh chờ clip bản nhỏ */
+out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, V, today, small, hashes }).replace(/</g, '\\u003c')};\n`);
 out('quan-tri/render.js', fs.readFileSync(path.join(__dirname, 'render.js'), 'utf8'));
 out('quan-tri/index.html', `<!DOCTYPE html>
 <html lang="vi">
@@ -40,9 +46,6 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 <meta name="robots" content="noindex,nofollow">
 <title>Quản trị website · App ITTs</title>
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/admin/admin.css?v=${V}">
 <link rel="stylesheet" href="../assets/admin/web-admin.css?v=${V}">
 </head>

@@ -100,8 +100,21 @@
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   var clips = $$('video[data-clip]');
+  /* Ảnh chờ của clip: HTML có sẵn bản nhỏ; khi clip sắp lộ ra mà hiện to trên màn nét hơn bản nhỏ thì đổi sang bản lớn (data-poster) */
+  var poster = function (v) {
+    var big = v.dataset.poster; if (!big || v._big) return;
+    var w = v.offsetWidth || 0, sw = +v.dataset.posterW || 0;
+    if (w && w * (window.devicePixelRatio || 1) > sw * 1.15) { v._big = true; v.setAttribute('poster', big); }
+  };
+  /* Tự chạy clip chỉ sau khi trang tải xong, để clip không giành mạng với ảnh và chữ ở màn đầu */
+  var loaded = document.readyState === 'complete';
   var playable = function (v) { return !v.closest('[hidden]') && v.offsetWidth > 0; };
-  var play = function (v) { if (calm || !playable(v)) return; v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); };
+  var play = function (v) { poster(v); if (calm || !playable(v)) return; if (!loaded) { v._wait = true; return; } v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); };
+  if (!loaded) window.addEventListener('load', function () { loaded = true; clips.forEach(function (v) { if (v._wait && v._seen !== false) { v._wait = false; play(v); } }); });
+  if ('IntersectionObserver' in window) {
+    var po = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { poster(e.target); po.unobserve(e.target); } }); }, { rootMargin: '400px 0px' });
+    clips.forEach(function (v) { po.observe(v); });
+  } else clips.forEach(poster);
   if (calm) clips.forEach(function (v) { v.controls = true; v.loop = false; });
   if ('IntersectionObserver' in window) {
     var vo = new IntersectionObserver(function (es) {
