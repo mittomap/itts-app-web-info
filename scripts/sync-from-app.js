@@ -83,7 +83,7 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
       xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ'), hearts: A.rule ? A.rule('hearts') : 5 } : { right: 10, combo: 5, practiceQ: 5, hearts: 5 },
       /* Early bird (admin app › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
-      early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: +A.EARLY.price || 0, priceFull: A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
+      early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: A.ebNum ? (A.ebNum(A.EARLY.price) ?? '') : +A.EARLY.price || 0, priceFull: A.ebNum ? (A.ebNum(A.EARLY.priceFull) ?? '') : A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, /* ô trống = giữ giá thường, không thành 0đ */ label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
       /* Cách bán từ 15/12/2026: Khóa lẻ 6/12 tháng (cũng là giá gia hạn) và Trọn bộ của kỳ thi (bundle, có thể kèm mentorMonths tháng Mentor).
          Tên, mô tả giữ nguyên {kythi}, {n}; web tự điền theo kỳ thi và số khóa trong lộ trình (paths). */

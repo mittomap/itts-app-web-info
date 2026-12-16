@@ -377,7 +377,7 @@
       var extend = plan && months > plan.months; /* ngày thi xa hơn gói dài nhất: cần gia hạn thêm */
       /* Gói gợi ý theo cách bán của app: lộ trình từ 2 khóa trở lên thì Trọn bộ (mở cả lộ trình, một hạn chung) rẻ hơn mua từng Khóa lẻ;
          1 khóa thì Khóa lẻ, đủ hạn tới ngày thi. Early bird đang chạy thì tính theo giá ưu đãi (Khóa lẻ: price, Trọn bộ: priceFull). */
-      var F = P.full, ebSame = !!(F && EB && EB.priceFull != null && plan && EB.priceFull <= Math.min(EB.price, plan.price)), useFull = F && (pk.length >= 2 || ebSame), pkName, pkWhy, pkPrice, pkBase;
+      var F = P.full, ebSame = !!(F && EB && EB.priceFull != null && plan && EB.priceFull <= Math.min(EB.price != null ? EB.price : plan.price, plan.price)), useFull = F && (pk.length >= 2 || ebSame), pkName, pkWhy, pkPrice, pkBase;
       if (useFull) {
         pkBase = F.price; pkPrice = EB && EB.priceFull != null && EB.priceFull < F.price ? EB.priceFull : F.price;
         pkName = 'Trọn bộ ' + st.ex + ' · ' + F.months + ' tháng';
@@ -385,7 +385,7 @@
         /* Chỉ nói "rẻ hơn" khi đúng thật và không có Early bird (đang ưu đãi thì khóa lẻ cũng giảm) */
         pkWhy = 'Mở cả ' + ((F.n || {})[st.ex] || pk.length) + ' khóa, một hạn chung' + (ebSame && pk.length < 2 ? ', cùng giá ' + EB.label + ' với 1 khóa lẻ' : !EB && leSum > pkPrice ? ', rẻ hơn mua ' + pk.length + ' khóa lẻ (' + vnd(leSum) + ')' : ', tặng buổi Mentor định hướng') + (extend ? '. Gia hạn thêm nếu ngày thi xa hơn' : '');
       } else if (plan) {
-        pkBase = plan.price; pkPrice = EB && EB.price < plan.price ? EB.price : plan.price;
+        pkBase = plan.price; pkPrice = EB && EB.price != null && EB.price < plan.price ? EB.price : plan.price;
         pkName = 'Khóa lẻ ' + (pk[0] ? pk[0].name : '') + ' · ' + plan.months + ' tháng';
         pkWhy = (left != null && left > 0 ? 'Đủ hạn tới ngày thi' : 'Đủ thời gian học hết khóa') + (extend ? ', gia hạn thêm khi gần hết' : '');
       }
@@ -706,10 +706,14 @@
     var T = ebRaw.txt || {}, M = {}, k; for (k in E) M[k] = E[k]; for (k in T) M[k] = T[k]; E = M; /* chữ web thay chữ app */
     var t0 = ebStart(E.start), h = +E.hours, now = Date.now(); if (isNaN(t0) || !(h > 0)) return null;
     var end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
-    var price = Math.max(0, Math.round(+E.price || 0)), gia = vnd(price);
-    var pf = E.priceFull === '' || E.priceFull == null || isNaN(+E.priceFull) ? null : Math.max(0, Math.round(+E.priceFull)), giatb = pf != null ? vnd(pf) : ebRaw.full ? vnd(ebRaw.full) : '';
+    /* Ô giá để trống = giữ giá thường (không phải 0đ), đúng A.early() của app; cả hai trống = không có ưu đãi */
+    var num = function (x) { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); var d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
+    var price = num(E.price), pf = num(E.priceFull); if (price == null && pf == null) return null;
+    var gia = price != null ? vnd(price) : '', giatb = pf != null ? vnd(pf) : '';
+    /* Ô nào trống thì bỏ vế câu nói về giá đó (giống A.ebDrop của app), không ghi "Khóa lẻ <giá thường>" như thể đang giảm */
+    var drop = function (x, tok) { if (!tok || x.indexOf(tok) < 0) return x; var K = x.replace(/([,.;])\s+/g, '$1\u0001').split('\u0001').filter(function (p) { return p.indexOf(tok) < 0; }); if (!K.length) return ''; var r = K.map(function (p) { return p.replace(/[,;]$/, '.'); }).join(' '); return r.charAt(0).toUpperCase() + r.slice(1); };
     var ed = new Date(end + 7 * 36e5), p2 = function (n) { return ('0' + n).slice(-2); }, until = p2(ed.getUTCHours()) + ':' + p2(ed.getUTCMinutes()) + ' ngày ' + p2(ed.getUTCDate()) + '/' + p2(ed.getUTCMonth() + 1); /* giờ Việt Nam */
-    var fill = function (x) { return String(x || '').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h); };
+    var fill = function (x) { return drop(drop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{gio\}/g, h); };
     return { end: end, price: price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa', short: fill(E.short), barBtn: fill(E.barBtn) || 'Nhận ưu đãi', hold: fill(E.hold), upNote: fill(E.upNote), start: t0, until: until, who: fill(E.who), whoLine: [fill(E.who), 'đến ' + until, ebRaw.txt && ebRaw.txt.launch].filter(Boolean).join(' · ') };
   };
   var ebFull0 = function () { return ebRaw.full || 0; };

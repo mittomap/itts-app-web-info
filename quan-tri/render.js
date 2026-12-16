@@ -464,11 +464,13 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 
     /* Early bird trên web (Quản trị web › Ưu đãi & ra mắt › Early bird trên web): mode 'app' = theo app (mặc định, đọc cả bản app đang chạy),
        'web' = web tự đặt giờ, giá (không đọc app), 'off' = tắt trên web. Chữ điền ở web (label, title, text, btn) thay chữ của app ở cả hai chế độ. */
+    /* Ô giá Early bird: trống (cả dấu cách) = '' = giữ giá thường; "990.000đ" lấy phần số (giống A.ebNum của app) */
+    const ebNum = (x) => { if (x == null) return ''; if (typeof x === 'number') return isNaN(x) ? '' : Math.max(0, Math.round(x)); const d = String(x).replace(/[^\d]/g, ''); return d === '' ? '' : +d; };
     const ebData = () => {
       const EW = C.earlyWeb || {}, mode = EW.mode || 'app', txt = {};
       ['label', 'title', 'text', 'btn'].forEach((k) => { if (String(EW[k] || '').trim()) txt[k] = EW[k]; });
       txt.short = EW.short || 'Khóa lẻ {gia}, Trọn bộ {giatb}'; txt.barBtn = EW.barBtn || 'Nhận ưu đãi'; txt.hold = EW.hold || 'Gửi trong giờ Early bird là được giữ giá này, kể cả khi trung tâm gọi lại sau giờ.'; txt.launch = (C.launch || {}).on !== false ? ((C.launch || {}).barNote || '') : ''; txt.who = EW.who || 'Áp dụng khi mua mới hoặc nâng lên Trọn bộ, không áp dụng khi gia hạn'; txt.upNote = EW.upNote || 'Đã có khóa lẻ? Lên Trọn bộ lúc này vẫn được giá Early bird như người mới.';
-      const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: +EW.price || 0, priceFull: EW.priceFull === '' || EW.priceFull == null ? '' : +EW.priceFull }) : (env.earlyOverride || D.early || null);
+      const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: ebNum(EW.price), priceFull: ebNum(EW.priceFull) }) : (env.earlyOverride || D.early || null);
       const bf = (D.bundles || []).find((b) => !b.mentorMonths);
       return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? S.appUrl : '' };
     };
