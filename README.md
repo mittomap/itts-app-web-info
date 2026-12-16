@@ -219,6 +219,8 @@ Chưa có `VERCEL_TOKEN` và `VERCEL_PROJECT_ID` thì bước Vercel tự bỏ q
 
 **Không đưa tay bằng `vercel --prod` từ máy cá nhân nữa**: bản đưa tay không qua kiểm tra và sẽ bị lượt đẩy sau đè. Nếu project Vercel có nối Git (Settings › Git), có thể để nguyên hoặc tắt; nối Git thì Vercel đăng cả khi kiểm tra lỗi, nên nên tắt để chỉ workflow đăng.
 
+Lượt đăng thật đầu tiên qua CI: 16/12/2026 (commit `test - deploy`, thử theo yêu cầu anh).
+
 **Quay lại bản trước:** Vercel › Project › Deployments › chọn bản cũ › **Promote to Production** (tức thì), rồi sửa lỗi trên `main`.
 
 **Nhãn nhỏ trên tiêu đề khối** (`.eyebrow`) dạng viên nền nhạt có chấm màu, cỡ 13,5px để dễ thấy. Thanh trên của Quản trị web có nút **Xem web** mở trang chủ ở thẻ mới.
