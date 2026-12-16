@@ -569,7 +569,10 @@ ${fabBlock()}
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
       on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
             on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
-      on('chi-tiet') ? `<section class="sec sec-tight"><div class="wrap">${FEATS(ex)}${ctaRow('chiTiet', 'Thấy hợp với cách học này?', 'Đăng ký học', 'full', ex)}</div></section>` : '',
+      on('chi-tiet') ? `<section class="sec sec-tight"><div class="wrap">${FEATS(ex)}${ctaRow('chiTiet', 'Thấy hợp với cách học này?', 'Đăng ký học', 'full', ex, 'Xem học phí')}</div></section>` : '',
+    ].join('\n');
+    /* Tiện ích, Bạn đồng hành đặt sau Học phí (16/12/2026): người xem tới bảng giá sớm hơn, các khối phụ đọc thêm sau khi đã biết giá */
+    const extras = () => [
       on('tien-ich') ? sec('tien-ich', 'tien-ich', `<div class="grid g3 minis">${MINIS()}</div>`) : '',
       on('be-dong-hanh') ? sec('be-dong-hanh', 'be-dong-hanh', buddyBlock()) : ''
     ].join('\n');
@@ -609,7 +612,7 @@ ${fabBlock()}
       return own.concat(all);
     };
     /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở admin › Đăng ký tư vấn */
-    const ctaRow = (id, ask, btn, pop = '', ex = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a></div>`; };
+    const ctaRow = (id, ask, btn, pop = '', ex = '', price = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a>${price && on('hoc-phi') && X.price !== '' ? `<a class="btn b-o" href="#hoc-phi" data-src="giữa trang"><span${K('ctas.' + id + '.price')}>${T(X.price || price)}</span></a>` : ''}</div>`; };
     const faqSec = (ex) => { if (!on('hoi-dap')) return ['', []]; const L = faqFor(ex); return [sec('hoi-dap', 'hoi-dap', `<div class="faq">${L.map(([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`, { center: true }), L]; };
 
     /* ---------- Trang chủ ---------- */
@@ -644,6 +647,7 @@ ${revSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true }) : ''}
 ${mentorSec()}
 ${modSec()}
+${extras()}
 ${faqHtml}
 ${on('dang-ky') ? endBlock('', '#/') : ''}`;
       return layout({ slug: '', navKey: 'home', title: H.seoTitle, desc: H.seoDesc, body, ld: faqList.length ? [faqLd(faqList)] : [] });
@@ -677,6 +681,7 @@ ${revSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true, h2: X.priceH2, hkey: k + '.priceH2' }) : ''}
 ${mentorSec()}
 ${modSec()}
+${extras()}
 ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
 ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock() + ctaRow('quyDoi', 'Biết bậc mình cần rồi?', 'Chọn khóa vừa sức', 'le', ex)) : ''}
 ${faqHtml}
