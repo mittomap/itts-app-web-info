@@ -1,6 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build && rm -rf public && mkdir -p public && cp -r index.html 404.html robots.txt sitemap.xml assets vstep aptis chinh-sach-bao-mat quan-tri public/",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.thetutors.edu.vn"
+        }
+      ],
+      "destination": "https://thetutors.edu.vn/:path*",
+      "permanent": true
+    }
+  ]
 }
-
