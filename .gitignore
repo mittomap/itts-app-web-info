@@ -1,3 +1,5 @@
 node_modules/
 _app/
+public/
+.vercel/
 .DS_Store
