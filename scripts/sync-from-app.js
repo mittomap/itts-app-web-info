@@ -100,6 +100,8 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.tour,a[href*="admin"]{display:none!i
       trialSes: A.RULES && A.RULES.trialSes != null ? Math.max(0, +A.RULES.trialSes || 0) : 1,
       mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], extra: (A.MENTOR_ROOM.rooms || []).filter((r) => r && r.on !== false && Array.isArray(r.slots) && r.slots.some((x) => x && x.on !== false)).map((r) => ({ name: r.name, slots: r.slots.filter((x) => x && x.on !== false).map((x) => ({ from: x.from, to: x.to })) })), turnMins: A.MENTOR_ROOM.turnMins || 0, freeAsks: A.MENTOR_ROOM.freeAsks == null ? 1 : +A.MENTOR_ROOM.freeAsks || 0 } : null,
       mentor: { price: A.MENTOR_PRICE || 0, session: (A.MENTOR || []).filter((m) => m.id !== 'combo').map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price || A.MENTOR_PRICE || 0, unit: m.qty ? 'buổi' : '' })), monthly: (A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price })) },
+      /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
+      uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
       contact: A.CONTACT, buddies,
       /* Module mua thêm (admin › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin › Danh hiệu) */
       modules: Object.values(A.MODULES || {}).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),

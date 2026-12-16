@@ -28,6 +28,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
+| Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom |
 | Early bird: bật/tắt, giờ bắt đầu, số giờ, giá, chữ trên dải | admin › Bán hàng › Early bird (`A.EARLY`) |
 | Bảng quy đổi điểm VSTEP, điểm XP mỗi câu | `A.VSTEP_LEVELS`, `A.xpRule` (admin › Cài đặt) |
 
@@ -145,6 +146,7 @@ Rút ra từ bản đánh giá landing cũ:
 - **Mọi khối trên trang phải giúp người xem quyết định**, không dư mà không thiếu. Đã bỏ khối “12 dạng câu hỏi” (tên dạng câu là chữ của người soạn đề) và 2 thẻ tiện ích trùng ý; module mua thêm đặt sau Học phí để không chen trước giá chính. Thêm khối mới thì tự hỏi: người lần đầu xem có cần nó để quyết định không.
 - Nhãn, tiêu đề nói với người học ("Khi bạn cần", "Học viên nói gì"), không tự khen kiểu "Điểm khác biệt", "Uy tín", "tốt nhất".
 - Gọi thống nhất là **Luyện thi VSTEP**, **Luyện thi APTIS** (không dùng lẫn “ôn thi”).
+- **Màn đầu không trống (16/12/2026):** khối ngay sau dải số liệu có khoảng trên nhỏ hơn (`.hero-band+.wrap+.sec`) để tiêu đề mục kế tiếp ló ra ở cuối màn đầu; phần `.rv` đã nằm trong màn hình lúc vừa tải thì hiện luôn, không chờ cuộn.
 - **Lời văn tự nhiên (viết lại 16/12/2026):** viết như người Việt nói, giống các web luyện thi phổ biến: tiêu đề ngắn, hỏi thẳng hoặc nói lợi ích ("Học 1 khóa hay trọn lộ trình?", "Điểm 4 kỹ năng của bạn đạt bậc mấy?"). Tránh câu ép vần, cụm dịch máy ("cho chắc phần", "gỡ rõ ràng", "Bốn chuyện", "Đứng sau app", "gửi câu hỏi bằng chữ", "mỗi lượt", "không áp gia hạn"). Số đếm viết bằng số (4 khó khăn, 5 phần). Dùng "nhắn tin hỏi Mentor", "lần gặp", "thời hạn", "bù phần chênh lệch", "đề thi thử". Chữ sửa ở Quản trị web như cũ (`src/noi-dung.json`); câu dự phòng trong `scripts/render.js` chỉ hiện khi ô admin để trống.
 - Lời giới thiệu khóa trên web viết riêng, không chép câu giới thiệu trong app (trong app còn câu “chữa 1-1”, “đề mẫu chính thức của Hội đồng Anh”). Ảnh chụp cũng tránh trang chi tiết khóa vì lý do này.
 
@@ -229,6 +231,9 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - Mentor qua Zoom (app 08c48a9): đồng bộ `mentorRoom` (ca trực, phút mỗi lượt) từ `A.MENTOR_ROOM`. Biến `{mentorHours}`, `{mentorTurn}` dùng trong khối Mentor; không hứa trả lời tức thì ngoài giờ.
 - Chữ trên web gọi các bé là "bạn đồng hành" (khách lần đầu chưa hiểu "bé"); tên riêng Bé Cam, Bé Đào, Bé Dâu giữ nguyên, giới thiệu ở khối Bạn đồng hành qua `{buddyCount}`, `{buddyNames}`. Admin web và app vẫn dùng "bé". Thẻ clip ở Bên trong app có rãnh nhạt dưới thanh tiến độ.
 - Ghi chú dưới bảng giá viết lại ngắn: "Đã có khóa lẻ? Lên Trọn bộ…" (giá thường: chỉ trả phần chênh lệch; Early bird: `earlyWeb.upNote` giá như người mới). "Học phí không hoàn lại" tách thành dòng nhỏ riêng `sections.hoc-phi.fine`.
+
+
+**Chuẩn ô nhập quản trị (16/12/2026):** nhãn ô viết `Tên ngắn (gợi ý)` hoặc `Tên · gợi ý`; phần gợi ý hiện chữ nhỏ dưới ô. Biến `{x} = mô tả` trong nhãn hoặc trong lời mô tả thẻ (`d`) thành nút “Chèn:” dưới các ô chữ. Ô ngày giờ (nhãn có “giờ Việt Nam”) dùng bộ chọn ngày giờ, vẫn lưu `năm-tháng-ngày giờ:phút`. `x.quick` thêm nút chọn nhanh số (vd. số giờ Early bird). Cùng chuẩn với admin app (`splitLabel()` ở `assets/admin/admin.js`).
 
 ## Audit giao diện
 Theo quy trình chung ở repo app, `docs/09-quy-trinh-audit-giao-dien.md`: chụp lúc 0,3s/1s/3s ở 375, 390, 1280, 1440, 1920px, với vai khách và admin. Thanh Early bird và nút nổi Tư vấn chỉ hiện khi người xem đã cuộn qua màn đầu (đầu trang đã có dòng Early bird và nút Đăng ký tư vấn), để không đè chữ lúc trang vừa mở. Công cụ dò phần nổi: `scripts/float-audit.js` của repo app.

@@ -981,3 +981,5 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
   .eb-bar .btn{height:34px;padding:0 12px;font-size:13.5px;align-self:center}
   .eb-x{width:36px;height:36px;align-self:center}
 }
+/* Màn đầu (16/12/2026): khối ngay sau dải số liệu kéo lên gần hơn để tiêu đề mục kế tiếp ló ra ở cuối màn đầu, gợi người xem cuộn tiếp */
+.hero-band+.wrap+.sec{padding-top:clamp(32px,3vw,40px)}

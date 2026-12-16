@@ -88,7 +88,8 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('in'); $$('[data-count]', e.target).forEach(count); io.unobserve(e.target); });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    $$('.rv').forEach(function (el) { io.observe(el); });
+    /* Phần đã ló trong màn đầu lúc vừa tải thì hiện luôn (không chờ cuộn), để cuối màn đầu không bị trống */
+    $$('.rv').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('in'); $$('[data-count]', el).forEach(count); } else io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   var clips = $$('video[data-clip]');
@@ -748,7 +749,7 @@
   /* Chờ trang tải xong mới đọc bản đang chạy của app, không làm chậm lần mở trang */
   if (ebRaw.app) window.addEventListener('load', function () {
     var sc = document.createElement('script'); sc.async = true; sc.src = ebRaw.app + 'content-data.js?t=' + Math.floor(Date.now() / 3e5);
-    sc.onload = function () { var X = window.ITTS_CONTENT && window.ITTS_CONTENT.EARLY; if (X) { var M = {}, k; for (k in (ebRaw.cfg || {})) M[k] = ebRaw.cfg[k]; for (k in X) if (X[k] != null) M[k] = X[k]; ebApply(ebCalc(M)); } };
+    sc.onload = function () { var DP = window.ITTS_CONTENT && window.ITTS_CONTENT.DISPLAY; if (DP && DP.uiZoom != null && window.ITTS_ZOOM) window.ITTS_ZOOM(DP.uiZoom); /* cỡ hiển thị đang chạy của app */ var X = window.ITTS_CONTENT && window.ITTS_CONTENT.EARLY; if (X) { var M = {}, k; for (k in (ebRaw.cfg || {})) M[k] = ebRaw.cfg[k]; for (k in X) if (X[k] != null) M[k] = X[k]; ebApply(ebCalc(M)); } };
     document.head.appendChild(sc);
   });
 
