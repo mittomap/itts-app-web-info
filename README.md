@@ -229,3 +229,6 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - Mentor qua Zoom (app 08c48a9): đồng bộ `mentorRoom` (ca trực, phút mỗi lượt) từ `A.MENTOR_ROOM`. Biến `{mentorHours}`, `{mentorTurn}` dùng trong khối Mentor; không hứa trả lời tức thì ngoài giờ.
 - Chữ trên web gọi các bé là "bạn đồng hành" (khách lần đầu chưa hiểu "bé"); tên riêng Bé Cam, Bé Đào, Bé Dâu giữ nguyên, giới thiệu ở khối Bạn đồng hành qua `{buddyCount}`, `{buddyNames}`. Admin web và app vẫn dùng "bé". Thẻ clip ở Bên trong app có rãnh nhạt dưới thanh tiến độ.
 - Ghi chú dưới bảng giá viết lại ngắn: "Đã có khóa lẻ? Lên Trọn bộ…" (giá thường: chỉ trả phần chênh lệch; Early bird: `earlyWeb.upNote` giá như người mới). "Học phí không hoàn lại" tách thành dòng nhỏ riêng `sections.hoc-phi.fine`.
+
+## Audit giao diện
+Theo quy trình chung ở repo app, `docs/09-quy-trinh-audit-giao-dien.md`: chụp lúc 0,3s/1s/3s ở 375, 390, 1280, 1440, 1920px, với vai khách và admin. Thanh Early bird và nút nổi Tư vấn chỉ hiện khi người xem đã cuộn qua màn đầu (đầu trang đã có dòng Early bird và nút Đăng ký tư vấn), để không đè chữ lúc trang vừa mở. Công cụ dò phần nổi: `scripts/float-audit.js` của repo app.
