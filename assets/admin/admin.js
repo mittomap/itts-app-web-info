@@ -296,7 +296,7 @@
   function shell() {
     const P = byId[cur] || byId['tong-quan'];
     const main = q ? searchView() : P.view ? P.view() : `<div class="ad-ph"><div><h1>${esc(P.name)}</h1>${descHtml(P.d)}</div></div>${P.cards.map(cardHtml).join('')}<p class="ad-help">${esc(VARS_HELP)}</p>`;
-    return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="#/tong-quan"><img src="../assets/img/logo.png" alt="The Tutors"><span>Quản trị website</span></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
+    return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="#/tong-quan"><img src="../assets/img/logo.png" alt="The Tutors, về Tổng quan"></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
       <div class="ad-scrim" data-a="menu"></div>
       <div class="ad-main"><header class="ad-top"><button class="ad-ib ad-menu" data-a="menu" aria-label="Mở menu">${ic('menu', 20)}</button>
         <label class="ad-search">${ic('search', 18)}<input id="ad-q" type="search" placeholder="Tìm chữ trên web…" value="${esc(q)}" autocomplete="off" aria-label="Tìm chữ trên web"></label>
