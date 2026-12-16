@@ -28,6 +28,11 @@ srv.listen(0, async () => {
     for (const pg of PAGES) {
       errs.length = 0; await p.goto(B + pg); await p.waitForTimeout(400);
       check(!errs.length, `${vp.width}px web ${pg}: không lỗi JS${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      /* Bánh răng: bấm hiện 2 lựa chọn, link Sửa trực tiếp trỏ đúng trang này */
+      const g = await p.evaluate(async (pg) => { const d = document.querySelector('.nav-gear'); if (!d) return 'không có bánh răng'; d.querySelector('summary').click(); await new Promise((r) => setTimeout(r, 50));
+        const a = [...d.querySelectorAll('.menu a')].filter((x) => x.getClientRects().length); const r = a.map((x) => x.textContent.trim()).join(' / ');
+        return a.length === 2 && /quan-tri\/$/.test(a[0].href) && a[1].href.indexOf('song=1&page=' + encodeURIComponent(pg)) > 0 ? '' : 'sai: ' + r; }, pg);
+      check(!g, `${vp.width}px web ${pg}: bánh răng mở 2 lựa chọn Quản trị / Sửa trực tiếp${g ? ' (' + g + ')' : ''}`);
     }
     for (const pg of PAGES) {
       errs.length = 0; await p.goto(B + 'quan-tri/?song=1&page=' + encodeURIComponent(pg)); await p.waitForTimeout(1200);

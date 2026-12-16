@@ -77,8 +77,15 @@ ul{margin:0;padding:0}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
 .nav a:hover{background:var(--soft)}
-.nav-gear{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--mute);flex:none;margin-left:-8px}
-.nav-gear:hover{background:var(--soft);color:var(--ink)}
+.nav-gear{position:relative;flex:none;margin-left:-8px}
+.nav-gear summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--mute);cursor:pointer}
+.nav-gear summary::-webkit-details-marker{display:none}
+.nav-gear summary:hover,.nav-gear[open] summary{background:var(--soft);color:var(--ink)}
+.nav-gear .menu{position:absolute;right:0;top:48px;width:max-content;min-width:240px;max-width:86vw;padding:8px;display:flex;flex-direction:column;z-index:70}
+.nav-gear .menu a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+.nav-gear .menu a svg{color:var(--mute);flex:none}
+.nav-gear .menu a:hover{background:var(--acT);color:var(--acI)}
+.nav-gear .menu a:hover svg{color:inherit}
 @media (max-width:980px){.top .mnav{order:1;margin-left:auto}.top .cta{order:2}.top .nav-gear{order:3;margin-left:-8px}}
 .nav .nsep{align-self:center;width:1px;height:20px;background:var(--line);margin:0 8px}
 .nav .nsep span{display:none}
@@ -696,7 +703,7 @@ input[type=checkbox]+.sh-tx{}
 @media (max-width:760px){.mt-wrap{grid-template-columns:1fr}}
 .guide.solo .gd-steps li{flex-direction:column;align-items:flex-start;gap:12px}
 /* Vùng chạm tối thiểu 44px trên màn cảm ứng */
-@media (pointer:coarse){.btn-sm,.nav a,.nav-gear,.top .cta{min-height:44px}.nav-gear{width:44px}.dlg-x{width:44px;height:44px;top:6px;right:6px}.dlg-lead .field input,.dlg-lead .field select{min-height:44px}}
+@media (pointer:coarse){.btn-sm,.nav a,.nav-gear,.top .cta{min-height:44px}.nav-gear summary{width:44px;height:44px}.dlg-x{width:44px;height:44px;top:6px;right:6px}.dlg-lead .field input,.dlg-lead .field select{min-height:44px}}
 /* Nút quay lại "Bốn chuyện" (dùng lại .btn .btn-sm .b-o) */
 .back-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:59;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .back-pill[hidden]{display:none}
@@ -952,10 +959,7 @@ html,body{overflow-x:clip}
 .gch:disabled{cursor:default}.gch:disabled:not(.good):not(.bad){opacity:.55}
 @media (max-width:560px){.gm-fill{flex-direction:column}.gm-fill .gm-in{flex:none}.gm-fill .btn{width:100%;justify-content:center}.gm-gap{margin:2px 0}.gm-para{font-size:14.5px;padding:12px 14px}.gm-gaps{font-size:15.5px}.gch{min-height:34px;padding:3px 8px;font-size:14px}}
 .gm-fill .btn:disabled{display:none}
-/* Sửa trực tiếp trang này (chỉ máy đã mở Quản trị web), cùng kiểu nút nổi Sửa trực tiếp của app */
-.wb-live{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:#1d2230;color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.wb-live:hover{background:#2a3142;color:#fff}
-@media (max-width:640px){.wb-live span{display:none}.wb-live{padding:0 14px;bottom:84px}}
+/* ?hl=: tô sáng chỗ hiện chữ (nút Xem trên web trong Quản trị web) */
 .wb-hl{outline:3px solid #2563EB!important;outline-offset:3px;border-radius:6px;background-color:rgba(37,99,235,.08)!important}
 
 /* Early bird (16/12/2026): không hiện ngay khi trang vừa tải. Thanh nằm ẩn dưới mép màn hình,
