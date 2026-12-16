@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* =========================================================
    Dựng website tĩnh từ:
-   - src/noi-dung.json  nội dung web (sửa trong trang quản trị /quan-tri/ rồi xuất bản)
+   - src/noi-dung.json  nội dung web (sửa trong Quản trị web rồi xuất bản)
    - src/app-data.json  dữ liệu lấy từ app (scripts/sync-from-app.js), KHÔNG sửa tay
    Cách dựng HTML nằm ở scripts/render.js (dùng chung với khung xem trước của trang quản trị).
    Ra: index.html, vstep/, aptis/, chinh-sach-bao-mat/, 404.html, sitemap.xml, robots.txt, quan-tri/
@@ -31,8 +31,10 @@ out('.nojekyll', '');
 /* CNAME cho tên miền riêng (GitHub Pages) */
 if (domain) out('CNAME', domain + '\n'); else if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.unlinkSync(path.join(ROOT, 'CNAME'));
 
-/* ---------- Trang quản trị /quan-tri/ ----------
-   Không có máy chủ: trang nạp sẵn nội dung đang chạy + dữ liệu app + bộ dựng trang, sửa và xem trước ngay trên trình duyệt. */
+/* ---------- Gói trang quản trị (thư mục quan-tri/) ----------
+   Trang nạp sẵn nội dung đang chạy + dữ liệu app + bộ dựng trang, sửa và xem trước ngay trên trình duyệt.
+   Trên web thật thư mục này KHÔNG đăng công khai: máy chủ (server/app.js) trả các file này ở đường dẫn bí mật đặt trong Quản trị web,
+   nên mọi file của trang quản trị nằm chung một thư mục (đường dẫn tương đối) và không nằm trong assets/ công khai. Xem docs/bao-mat.md. */
 /* Danh sách ảnh chụp app có bản nhỏ (srcset), cho khung xem trước của Quản trị web (trình duyệt không đọc được thư mục) */
 const small = []; ['may-tinh', 'dien-thoai'].forEach((k) => { const d = path.join(__dirname, '..', 'assets/img/app', k); if (fs.existsSync(d)) fs.readdirSync(d).filter((f) => /-\d+\.webp$/.test(f)).forEach((f) => small.push(k + '/' + f)); });
 if (fs.existsSync(vdir)) fs.readdirSync(vdir).filter((f) => /-\d+\.webp$/.test(f)).forEach((f) => small.push('video/' + f)); /* ảnh chờ clip bản nhỏ */
@@ -46,17 +48,24 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 <meta name="robots" content="noindex,nofollow">
 <title>Quản trị website · App ITTs</title>
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="../assets/admin/admin.css?v=${V}">
-<link rel="stylesheet" href="../assets/admin/web-admin.css?v=${V}">
+<link rel="stylesheet" href="trang.css?v=${V}">
 </head>
-<body class="ad">
+<body class="qt">
 <div id="admin"><p style="padding:24px">Đang mở trang quản trị…</p></div>
-<script>/* Mã trang quản trị không tải được (mạng, file lỗi) thì sau 25 giây nói rõ thay vì đứng ở màn chờ */setTimeout(function(){var a=document.getElementById('admin');if(a&&/^Đang mở trang quản trị/.test(a.textContent.trim()))a.innerHTML='<p style="padding:24px;font-family:sans-serif">Chưa mở được trang quản trị. <a href="'+location.pathname.replace(/[/]?$/,'/')+'">Tải lại trang</a>. Vẫn vậy thì chụp màn này gửi kỹ thuật.</p>';},25000);</script>
+<script>${fs.readFileSync(path.join(ROOT, 'assets/admin/canh-gac.js'), 'utf8').replace(/<\/script/gi, '<\\/script')}</script>
 <noscript><p style="padding:24px">Trang quản trị cần bật JavaScript.</p></noscript>
 <script src="du-lieu.js?v=${V}"></script>
 <script src="render.js?v=${V}"></script>
-<script src="../assets/admin/admin.js?v=${V}"></script>
+<script src="trang.js?v=${V}"></script>
 </body>
 </html>
 `);
-console.log('Địa chỉ web:', site, '· Quản trị:', site + 'quan-tri/');
+/* Tiện ích chặn quảng cáo (AdBlock, uBlock...) ẩn mọi phần tử có class bắt đầu bằng "ad-" (nút, khung trang quản trị bị ẩn, trang trắng).
+   Mã nguồn assets/admin/ giữ tiền tố ad- để đồng bộ với admin của app; bản đăng đổi sang qt- và gộp thành trang.css, trang.js. */
+const AD_CSS = (t) => t.replace(/([.#])ad(?=[-{\s.,:\[>)~+])/g, '$1qt');
+const AD_JS = (t) => t.replace(/\bad-(?=[a-z0-9])/g, 'qt-');
+const rd = (f) => fs.readFileSync(path.join(ROOT, 'assets/admin', f), 'utf8');
+out('quan-tri/trang.css', AD_CSS(rd('admin.css') + '\n' + rd('web-admin.css')));
+out('quan-tri/trang.js', AD_JS(rd('admin.js')));
+['admin.js', 'admin.css', 'web-admin.css'].forEach((f) => { const o = path.join(ROOT, 'quan-tri', f); if (fs.existsSync(o)) fs.unlinkSync(o); });
+console.log('Địa chỉ web:', site, '· Quản trị: đường dẫn bí mật đặt trong Quản trị web (máy dev: /quan-tri/)');

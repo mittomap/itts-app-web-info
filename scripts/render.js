@@ -68,7 +68,7 @@
     };
     let PRE = '';
     const fill = (s) => String(s == null ? '' : s).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m));
-    const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${h}">${t}</a>`);
+    const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => /^(https?:|mailto:|tel:|#|\/|\.\.?\/|[\w-]+\/)/i.test(h) ? `<a href="${h}">${t}</a>` : t); /* chỉ nhận link http(s), mailto, tel, #, đường dẫn trong web: chặn javascript: */
     const P = (s) => esc(fill(s).replace(/\*\*?|\[|\]\([^)]*\)/g, '')); /* chữ thuần cho thẻ meta, alt */
     const SEC = C.sections || {};
     /* PG: trang đang dựng. Trang chủ ngắn gọn (khối có home:false chỉ hiện ở trang kỳ thi); trang VSTEP, APTIS là trang đích đầy đủ */
@@ -295,8 +295,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const faqLd = (list) => ({ '@type': 'FAQPage', mainEntity: list.map(([f]) => ({ '@type': 'Question', name: fill(f.q), acceptedAnswer: { '@type': 'Answer', text: fill(f.a).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*?/g, '') } })) });
 
     /* Form đăng ký tư vấn: gửi về máy chủ của web (/api/leads, lưu database, Quản trị web › Yêu cầu tư vấn).
-       Máy chủ không trả lời thì gửi thẳng Google Sheet (nếu có đường dẫn Apps Script), không có nữa thì chép nội dung và mở Zalo. */
-    const leadAttrs = () => { const L = C.leadForm || {}, dom = S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : ''; return (dom ? ` data-api="https://${esc(dom)}/api/leads" data-dom="${esc(dom)}"` : '') + (L.endpoint ? ` data-endpoint="${esc(L.endpoint)}"` : ''); };
+       Máy chủ không trả lời thì chép nội dung và mở Zalo. Đường dẫn Apps Script (Google Sheet) KHÔNG đưa vào trang công khai:
+       chỉ máy chủ chép sang Sheet, để không ai lấy đường dẫn đó gửi rác thẳng vào Sheet (docs/bao-mat.md). */
+    const leadAttrs = () => { const dom = S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : ''; return dom ? ` data-api="https://${esc(dom)}/api/leads" data-dom="${esc(dom)}"` : ''; };
     const leadBlock = (ex) => { const L = C.leadForm || {}; return `<form class="ldf card" data-lead${leadAttrs()} novalidate>
   <h3${K('leadForm.title')}>${T(L.title)}</h3>
   <p class="muted"${K('leadForm.sub')}>${T(L.sub)}</p>
@@ -553,7 +554,7 @@ ${analytics()}
     <nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
     <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}</nav></details>
     <a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop aria-label="${P(NV.cta)}">${ic('chat', 18)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>
-    ${S.adminLink !== false && !env.edit ? `<details class="nav-gear"><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a href="${PRE === site ? site : pre}quan-tri/" rel="nofollow">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a href="${PRE === site ? site : pre}quan-tri/?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
+    ${S.adminLink !== false && !env.edit ? `<details class="nav-gear"><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a data-adm="" rel="nofollow">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a data-adm="?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
   </div>
 </header>
 ${ebStrip()}
@@ -762,7 +763,8 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
 
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', '1.0'], ['vstep/', '0.9'], ['aptis/', '0.9'], ['chinh-sach-bao-mat/', '0.3']].map(([u, p]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
-    pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /quan-tri/\n\nSitemap: ${site}sitemap.xml\n`;
+    /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
+    pages['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`;
     return { pages, site, domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 

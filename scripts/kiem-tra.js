@@ -31,7 +31,7 @@ srv.listen(0, async () => {
     p.on('pageerror', (e) => errs.push(e.message));
     await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); /* không gọi ra ngoài (app, Google, Apps Script) */
     await p.route(/\/api\//, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(FAKE_API(r.request().url())) }));
-    await p.addInitScript(() => { try { localStorage.setItem('itts-web-token', 'kiem-tra'); } catch (e) { /* */ } });
+    await p.addInitScript(() => { try { localStorage.setItem('itts-web-admin', '/quan-tri/'); } catch (e) { /* */ } });
     for (const pg of PAGES) {
       errs.length = 0; await p.goto(B + pg); await p.waitForTimeout(400);
       check(!errs.length, `${vp.width}px web ${pg}: không lỗi JS${errs.length ? ': ' + errs.join(' | ') : ''}`);

@@ -130,9 +130,9 @@ jobs:
 
       - name: Gom file trang web
         run: |
-          rm -rf _app _site && mkdir _site
-          cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets vstep aptis chinh-sach-bao-mat quan-tri _site/
-          [ -f CNAME ] && cp CNAME _site/ || true
+          rm -rf _app _site
+          # Chỉ trang công khai, đã thu gọn (bỏ chú thích); bản dự phòng GitHub Pages không có trang quản trị (docs/bao-mat.md)
+          node scripts/dong-goi.js _site --pages
 
       # thetutors.edu.vn chạy trên Vercel. Dựng bằng chính vercel.json (npm run build rồi gom vào public/) và đăng bản production.
       # Chỉ chạy khi đã có VERCEL_TOKEN và VERCEL_PROJECT_ID; chạy trước GitHub Pages để Pages trục trặc cũng không chặn trang chính.

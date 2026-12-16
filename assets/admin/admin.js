@@ -20,27 +20,27 @@
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const hash = (o) => { const s = JSON.stringify(o); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
 
-  /* ---------- Máy chủ (thetutors.edu.vn/api) ----------
-     Trên chính tên miền (hoặc máy dev) gọi /api cùng trang; ở bản dự phòng GitHub Pages gọi sang tên miền chính.
-     Phiên đăng nhập lưu trong localStorage (itts-web-token), gửi kèm tiêu đề Authorization. */
-  const DOM = String((DATA.C.settings || {}).domain || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-  const API = !DOM || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.hostname.replace(/^www\./, '') === DOM ? '/api' : 'https://' + DOM + '/api';
-  const TK = 'itts-web-token';
-  let token = ''; try { token = localStorage.getItem(TK) || ''; } catch (e) { /* chế độ riêng tư */ }
-  const setToken = (t) => { token = t || ''; try { if (t) localStorage.setItem(TK, t); else localStorage.removeItem(TK); } catch (e) { /* riêng tư */ } };
+  /* ---------- Máy chủ (/api cùng tên miền) ----------
+     Trang quản trị chỉ chạy ở tên miền chính, tại đường dẫn bí mật (máy chủ trả trang, xem docs/bao-mat.md).
+     Phiên đăng nhập nằm trong cookie HttpOnly do máy chủ đặt: JavaScript không đọc, không lưu mã phiên.
+     Mọi yêu cầu gửi kèm tiêu đề X-ITTs (chống CSRF). Máy này đã vào Quản trị web thì nhớ đường dẫn (itts-web-admin) để web hiện bánh răng. */
+  const API = '/api';
+  try { localStorage.removeItem('itts-web-token'); } catch (e) { /* mã phiên kiểu cũ (trước 16/12/2026): bỏ */ }
+  const AK = 'itts-web-admin';
+  const markAdmin = (on) => { try { if (on) localStorage.setItem(AK, location.pathname.replace(/[^/]*$/, '')); else localStorage.removeItem(AK); } catch (e) { /* riêng tư */ } };
   let ME = null, draftRev = 0, SRV = { published: null, versions: [] }, AUTH = { mode: 'login', err: '', busy: false };
   const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'] };
   const can = (w) => !!ME && CAN[w].includes(ME.role);
   function api(path, opt = {}) {
     /* Không để màn chờ kẹt mãi: máy chủ khởi động lâu (lần đầu sau lúc vắng) hoặc mạng treo thì sau 20 giây báo lỗi, có nút Thử lại */
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), 20000);
-    return fetch(API + path, { signal: ctl ? ctl.signal : undefined, method: opt.method || 'GET', headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}), body: opt.body === undefined ? undefined : JSON.stringify(opt.body) })
+    return fetch(API + path, { signal: ctl ? ctl.signal : undefined, method: opt.method || 'GET', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-ITTs': '1' }, body: opt.body === undefined ? undefined : JSON.stringify(opt.body) })
       .then((r) => r.json().catch(() => ({})).then((j) => { if (!r.ok) { const e = new Error(j.message || 'Máy chủ đang trục trặc, thử lại sau ít phút.'); e.code = j.error; e.status = r.status; throw e; } return j; }),
         (x) => { const e = new Error(x && x.name === 'AbortError' ? 'Máy chủ trả lời quá lâu. Bấm Thử lại sau vài giây.' : 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); e.code = 'net'; throw e; })
       .finally(() => clearTimeout(tm))
       .catch((e) => { if ((e.status === 401 || e.code === 'disabled') && !/^\/auth\/login/.test(path)) {
-          const was = !!ME; keepUnsaved(); setToken(''); ME = null;
-          if (was && e.status === 401) authView('', 'login', 'Phiên đăng nhập đã hết hạn. Đăng nhập lại để làm tiếp' + (KEEP ? ', thay đổi chưa lưu vẫn được giữ.' : '.')); else authView(e.message); } else if (e.code === 'must_change') { ME && (ME.mustChange = true); authView('', 'change'); } throw e; });
+          const was = !!ME; keepUnsaved(); ME = null;
+          if (was && e.status === 401) authView('', 'login', 'Phiên đăng nhập đã hết hạn. Đăng nhập lại để làm tiếp' + (KEEP ? ', thay đổi chưa lưu vẫn được giữ.' : '.')); else authView(e.code === 'no_session' ? '' : e.message); } else if (e.code === 'must_change') { ME && (ME.mustChange = true); authView('', 'change'); } throw e; });
   }
 
   /* Hết phiên khi đang sửa dở: giữ thay đổi chưa lưu (trong trang và trên máy), đăng nhập lại thì trả về để bấm Lưu */
@@ -179,7 +179,7 @@
       { t: 'Số đề hiển thị trên web', d: 'Hiện ở dải số liệu đầu trang, lời dẫn, cấu trúc đề, mô tả cho Google ({practice}, {mocks}). Ghi số tròn như 100+ (số đếm chạy tới 100 rồi thêm dấu +). Để trống ô nào thì web tự đếm đề đang có trong app.', f: [['counts.practice', 'Trang chủ: số đề luyện', 'text', { mono: true }], ['counts.mocks', 'Trang chủ: số đề thi thử', 'text', { mono: true }], ['counts.VSTEP.practice', 'Trang VSTEP: số đề luyện', 'text', { mono: true }], ['counts.VSTEP.mocks', 'Trang VSTEP: số đề thi thử', 'text', { mono: true }], ['counts.APTIS.practice', 'Trang APTIS: số đề luyện', 'text', { mono: true }], ['counts.APTIS.mocks', 'Trang APTIS: số đề thi thử', 'text', { mono: true }]] }] },
     { g: 'Cài đặt', id: 'lien-ket', name: 'Liên kết và form', icon: 'link', cards: [
       { t: 'Liên kết', f: [['settings.adminLink', 'Hiện bánh răng vào Quản trị web ở góc phải menu (chỉ người đang đăng nhập Quản trị web thấy, khách không thấy)', 'sw'], ['settings.appUrl', 'Đường dẫn app học', 'text', { mono: true }], ['settings.zaloPhone', 'Số Zalo của trung tâm (hiện ở chân trang, liên hệ, nút nổi; trống = dùng hotline)', 'text', { mono: true }], ['settings.zalo', 'Link Zalo ({zalo} = số Zalo ở trên, {hotline} = hotline trong app)', 'text', { mono: true }], ['settings.fanpages', 'Fanpage (mỗi dòng một đường dẫn facebook.com/…; hiện ở chân trang và khai báo cho Google; trống = dùng Facebook trong app)', 'list', { mono: true }]] },
-      { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Mỗi lượt đăng ký (popup và form cuối trang) lưu vào máy chủ của web, xem và xử lý ở Yêu cầu tư vấn. Máy chủ không trả lời thì form gửi thẳng Google Sheet ở ô dưới; không có cả hai thì form chép nội dung rồi mở Zalo để người học tự dán. Ô Google Sheet (không bắt buộc): mỗi đăng ký có thêm một bản sao trong Sheet, kèm email báo "Đăng ký tư vấn mới" gửi từ tài khoản Google của Sheet tới địa chỉ ở ô Email báo (Lưu và xuất bản là có hiệu lực ngay). Nối Sheet: 1) mở Sheet › Tiện ích mở rộng › Apps Script, dán mã ở scripts/google-apps-script.gs (nút Xem mã Apps Script), Lưu; 2) Triển khai › Tùy chọn triển khai mới › Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai › Triển khai; 3) chép đường dẫn kết thúc bằng /exec dán vào ô dưới, Lưu và xuất bản. Không dán link Google Sheet vào web: Sheet chứa số điện thoại học viên. Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Bản sao sang Google Sheet (đường dẫn …/exec của Apps Script, không bắt buộc)', 'text', { mono: true }], ['leadForm.notifyOn', 'Gửi email báo mỗi khi có đăng ký mới (cần ô Google Sheet ở trên)', 'sw'], ['leadForm.notifyEmails', 'Email nhận báo (nhiều địa chỉ cách nhau dấu phẩy; để trống là dùng địa chỉ đặt sẵn trong Apps Script)', 'text'], ['leadForm.statuses', 'Các trạng thái Xử lý ở trang Yêu cầu tư vấn', 'list']], links: [['Xem mã Apps Script', 'https://github.com/mittomap/itts-app-web-info/blob/main/scripts/google-apps-script.gs']] },
+      { t: 'Nơi nhận form Đăng ký tư vấn', d: 'Mỗi lượt đăng ký (popup và form cuối trang) lưu vào máy chủ của web, xem và xử lý ở Yêu cầu tư vấn. Máy chủ không trả lời thì form chép nội dung rồi mở Zalo để người học tự dán (đường dẫn Google Sheet không đưa ra web công khai, tránh bị gửi rác thẳng vào Sheet). Ô Google Sheet (không bắt buộc): mỗi đăng ký có thêm một bản sao trong Sheet, kèm email báo "Đăng ký tư vấn mới" gửi từ tài khoản Google của Sheet tới địa chỉ ở ô Email báo (Lưu và xuất bản là có hiệu lực ngay). Nối Sheet: 1) mở Sheet › Tiện ích mở rộng › Apps Script, dán mã ở scripts/google-apps-script.gs (nút Xem mã Apps Script), Lưu; 2) Triển khai › Tùy chọn triển khai mới › Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai › Triển khai; 3) chép đường dẫn kết thúc bằng /exec dán vào ô dưới, Lưu và xuất bản. Không dán link Google Sheet vào web: Sheet chứa số điện thoại học viên. Chính sách bảo mật tự viết lại theo cài đặt này.', f: [['leadForm.endpoint', 'Bản sao sang Google Sheet (đường dẫn …/exec của Apps Script, không bắt buộc)', 'text', { mono: true }], ['leadForm.notifyOn', 'Gửi email báo mỗi khi có đăng ký mới (cần ô Google Sheet ở trên)', 'sw'], ['leadForm.notifyEmails', 'Email nhận báo (nhiều địa chỉ cách nhau dấu phẩy; để trống là dùng địa chỉ đặt sẵn trong Apps Script)', 'text'], ['leadForm.statuses', 'Các trạng thái Xử lý ở trang Yêu cầu tư vấn', 'list']], links: [['Xem mã Apps Script', 'https://github.com/mittomap/itts-app-web-info/blob/main/scripts/google-apps-script.gs']] },
       { t: 'Tên miền', d: 'Tên miền chính của web (ví dụ thetutors.edu.vn, không có https://), đang chạy trên Vercel. Canonical, sitemap, ảnh chia sẻ tự đổi theo; máy chủ lưu form và đăng nhập cũng nằm ở tên miền này, nên đổi tên miền thì phải trỏ tên miền mới về đúng project Vercel trước. Địa chỉ GitHub Pages là bản dự phòng.', f: [['settings.domain', 'Tên miền riêng', 'text', { mono: true }], ['settings.githubPagesUrl', 'Địa chỉ GitHub Pages', 'text', { mono: true }], ['settings.siteName', 'Tên trang (hiện khi chia sẻ link)', 'text'], ['settings.mobileMore', 'Chữ nút mở khối thu gọn trên điện thoại', 'text']] }
     ] },
     { g: 'Cài đặt', id: 'do-luong', name: 'Đo lường quảng cáo', icon: 'chart', cards: [
@@ -252,6 +252,7 @@
     const site = (W.settings.domain ? 'https://' + W.settings.domain + '/' : W.settings.githubPagesUrl);
     return `<div class="ad-ph"><div><h1>Quản trị website giới thiệu</h1><p class="ad-mute">Website bán app: trang chủ, trang VSTEP, trang APTIS. Sửa chữ, bật tắt khối, đổi ảnh, bé mặc định ngay ở đây; khung Xem trước là trang thật, bấm vào chữ nào là mở đúng ô sửa chữ đó.</p></div><a class="ad-btn" href="${esc(site)}" target="_blank" rel="noopener">${ic('ext', 16)} Xem web đang chạy</a></div>
       <div class="ad-stats"><a class="ad-stat" href="#/xuat-ban"><small>Chưa xuất bản</small><b>${ch.length}</b></a><div class="ad-stat"><small>Khối đang hiện</small><b>${secs.length - off.length}/${secs.length}</b></div><a class="ad-stat" href="#/be-giao-dien"><small>Bé mặc định</small><b>${esc((D.buddies.find((b) => b.id === W.settings.buddy) || {}).name || '')}</b></a><a class="ad-stat" href="#/tu-app"><small>Dữ liệu app cập nhật</small><b>${esc(String(D.syncedAt || '').slice(0, 10).split('-').reverse().join('/'))}</b></a></div>
+      ${can('users') && secWeak() ? `<section class="ad-card"><div class="ad-ch"><h2>Đổi địa chỉ trang quản trị</h2><span class="ad-tag amb">Nên đổi ngay</span></div><p class="ad-help">Trang quản trị đang ở địa chỉ mặc định, ai cũng đoán được. <a href="#/tai-khoan">Đặt địa chỉ riêng</a> (mất chưa tới 1 phút).</p></section>` : ''}
       <section class="ad-card"><h2>Cách làm</h2><ol class="ad-ol"><li>Chọn mục trong menu (hoặc bấm vào chữ trong khung xem trước), sửa chữ, khung xem trước đổi theo ngay.</li><li>Bấm <b>Lưu thay đổi</b> ở thanh dưới: bản nháp lưu lên máy chủ, ai đăng nhập ở máy nào cũng thấy.</li><li>Vào <a href="#/xuat-ban">Xuất bản</a>, bấm Xuất bản. Khoảng 10 đến 15 phút sau web đổi theo.</li></ol></section>
       <section class="ad-card"><h2>Lấy từ app, không sửa ở đây</h2><p class="ad-help">Giá các gói, Early bird, hotline, email, cơ sở, tên và số buổi các khóa, bé đồng hành, module, đề làm thử, ảnh và clip app đều lấy từ app mỗi ngày, để web và app không bao giờ lệch nhau. <a href="#/tu-app">Xem và mở admin app</a>.</p></section>
       ${off.length ? `<section class="ad-card"><h2>Khối đang ẩn</h2><ul class="ad-ul">${off.map(([k]) => `<li><span>${esc((byId[k] || PAGES.find((p) => (p.cards || []).some((c) => c.on === `sections.${k}.on`)) || {}).name || k)}</span><a href="#/${esc(pageOf(`sections.${k}.on`) || k)}">Mở</a></li>`).join('')}</ul></section>` : ''}`;
@@ -380,18 +381,33 @@
     const R = UA.rows || [];
     const head = `<div class="ad-ph"><div><h1>Tài khoản</h1><p class="ad-mute">Ai được vào Quản trị web và làm được gì. Quản trị: mọi việc. Soạn nội dung: sửa, xuất bản web. Tư vấn: xem và xử lý đăng ký tư vấn.</p></div>${UA.add || UA.rows == null ? '' : `<button class="ad-btn pri" data-a="us-add">${ic('plus', 16)} Thêm tài khoản</button>`}</div>`;
     if (UA.rows == null) return head + (UA.err ? `<section class="ad-card"><h2>Chưa tải được danh sách tài khoản</h2><p class="ad-help">${esc(UA.err)}</p><div style="margin-top:12px"><button class="ad-btn pri" data-a="us-reload">${ic('undo', 16)} Thử lại</button></div></section>` : '<section class="ad-card"><p class="ad-help">Đang tải danh sách…</p></section>');
-    const addCard = UA.add ? `<section class="ad-card"><div class="ad-ch"><h2>Thêm tài khoản</h2></div><p class="ad-help" style="margin:-4px 0 12px">Đặt mật khẩu tạm rồi gửi riêng cho người đó (Zalo, gặp trực tiếp). Lần đầu đăng nhập họ phải tự đổi mật khẩu mới.</p>
+    const addCard = UA.add ? `<section class="ad-card"><div class="ad-ch"><h2>Thêm tài khoản</h2></div><p class="ad-help" style="margin:-4px 0 12px">Đặt mật khẩu tạm rồi gửi riêng cho người đó (Zalo, gặp trực tiếp). Lần đầu đăng nhập họ phải tự đổi mật khẩu mới; mật khẩu tạm hết hạn sau 3 ngày.</p>
       <div class="ad-grid"><div class="ad-f"><label for="us-u">Tên đăng nhập</label><input class="ad-in mono" id="us-u" autocomplete="off" spellcheck="false" placeholder="Vd. lan.tuvan"><span class="ad-hint">Chữ không dấu, số, dấu chấm, gạch</span></div><div class="ad-f"><label for="us-n">Họ tên</label><input class="ad-in" id="us-n" autocomplete="off"></div><div class="ad-f"><label for="us-e">Email (không bắt buộc)</label><input class="ad-in" id="us-e" type="email" autocomplete="off"><span class="ad-hint">Dùng được thay tên đăng nhập khi đăng nhập</span></div><div class="ad-f"><label for="us-r">Vai trò</label>${roleSel('us-r', 'editor')}</div><div class="ad-f"><label for="us-p">Mật khẩu tạm</label>${pwBox('us-p', 'Ít nhất 8 ký tự')}</div></div>
       <p class="ad-help wa-ferr" id="fe-us" role="alert" hidden></p><div style="display:flex;gap:8px;margin-top:12px"><button class="ad-btn pri" data-a="us-save">${ic('check', 16)} Tạo tài khoản</button><button class="ad-btn ghost" data-a="us-cancel">Hủy</button></div></section>` : '';
     const RS = UA.reset && R.find((u) => u.id === UA.reset);
-    const resetCard = RS ? `<section class="ad-card"><div class="ad-ch"><h2>Đặt mật khẩu tạm cho ${esc(RS.name || RS.username)}</h2></div><p class="ad-help" style="margin:-4px 0 12px">Dùng khi người đó quên mật khẩu. Họ bị đăng xuất khỏi mọi máy, đăng nhập lại bằng mật khẩu tạm rồi tự đổi.</p><div class="ad-row" style="display:flex;gap:8px;flex-wrap:wrap">${pwBox('us-rp', 'Mật khẩu tạm, ít nhất 8 ký tự')}<button class="ad-btn pri" data-a="us-resetgo">Đặt mật khẩu tạm</button><button class="ad-btn ghost" data-a="us-cancel">Hủy</button></div><p class="ad-help wa-ferr" id="fe-rs" role="alert" hidden></p></section>` : '';
+    const resetCard = RS ? `<section class="ad-card"><div class="ad-ch"><h2>Đặt mật khẩu tạm cho ${esc(RS.name || RS.username)}</h2></div><p class="ad-help" style="margin:-4px 0 12px">Dùng khi người đó quên mật khẩu. Họ bị đăng xuất khỏi mọi máy, đăng nhập lại bằng mật khẩu tạm rồi tự đổi (mật khẩu tạm hết hạn sau 3 ngày).</p><div class="ad-row" style="display:flex;gap:8px;flex-wrap:wrap">${pwBox('us-rp', 'Mật khẩu tạm, ít nhất 8 ký tự')}<button class="ad-btn pri" data-a="us-resetgo">Đặt mật khẩu tạm</button><button class="ad-btn ghost" data-a="us-cancel">Hủy</button></div><p class="ad-help wa-ferr" id="fe-rs" role="alert" hidden></p></section>` : '';
     const rows = R.map((u) => `<tr${u.disabled ? ' class="ad-off"' : ''}><td data-l="Người dùng"><b>${esc(u.name || u.username)}</b><br><small class="ad-mute mono">${esc(u.username)}</small>${u.email ? `<br><small class="ad-mute">${esc(u.email)}</small>` : ''}</td>
       <td data-l="Vai trò">${u.id === ME.id ? `<span class="ad-tag">${ROLE_NAME[u.role]}</span>` : `<select class="ad-in" data-us-role="${u.id}" aria-label="Vai trò">${Object.keys(ROLE_NAME).map((k) => `<option value="${k}"${k === u.role ? ' selected' : ''}>${ROLE_NAME[k]}</option>`).join('')}</select>`}</td>
-      <td data-l="Trạng thái"><small>${u.disabled ? '<span class="ad-tag">Đang khóa</span>' : u.must_change ? '<span class="ad-tag amb">Chưa đổi mật khẩu tạm</span>' : '<span class="ad-tag grn">Đang dùng</span>'}</small></td>
+      <td data-l="Trạng thái"><small>${u.disabled ? '<span class="ad-tag">Đang khóa</span>' : u.must_change ? (u.temp_until && new Date(u.temp_until) < new Date() ? '<span class="ad-tag">Mật khẩu tạm quá hạn, đặt lại</span>' : '<span class="ad-tag amb">Chưa đổi mật khẩu tạm</span>') : '<span class="ad-tag grn">Đang dùng</span>'}</small></td>
       <td class="ad-nowrap" data-l="Đăng nhập gần nhất"><small class="ad-mute">${u.last_login_at ? esc(ldTime(u.last_login_at)) : 'Chưa đăng nhập'}</small></td>
       <td class="act">${u.id === ME.id ? '<small class="ad-mute">Bạn</small>' : `<button class="ad-btn ghost sm" data-a="us-reset" data-id="${u.id}">Đặt mật khẩu tạm</button><button class="ad-btn ghost sm" data-a="us-lock" data-id="${u.id}">${u.disabled ? 'Mở khóa' : 'Khóa'}</button>`}</td></tr>`).join('');
-    return `${head}${addCard}${resetCard}
-      <section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl wa-cards"><thead><tr><th>Người dùng</th><th>Vai trò</th><th>Trạng thái</th><th>Đăng nhập gần nhất</th><th class="act"></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    /* Địa chỉ còn mặc định: thẻ đổi địa chỉ lên đầu (việc cần làm ngay); đã đặt riêng thì xuống dưới danh sách tài khoản */
+    return `${head}${addCard}${resetCard}${secWeak() ? adminPathCard() : ''}
+      <section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl wa-cards"><thead><tr><th>Người dùng</th><th>Vai trò</th><th>Trạng thái</th><th>Đăng nhập gần nhất</th><th class="act"></th></tr></thead><tbody>${rows}</tbody></table></div></section>${secWeak() ? '' : adminPathCard()}`;
+  }
+  /* Địa chỉ trang quản trị (chỉ Quản trị): đường dẫn bí mật, đổi được; mặc định /quan-tri/ ai cũng đoán được nên nhắc đổi */
+  const SEC = { v: null, err: '', busy: false };
+  function secLoad() { SEC.busy = true; api('/settings/security').then((x) => { SEC.v = x; SEC.err = ''; }).catch((e) => { SEC.err = e.message; }).then(() => { SEC.busy = false; if ((cur === 'tai-khoan' && !UA.add && !UA.reset) || cur === 'tong-quan') draw(true); }); }
+  const secWeak = () => SEC.v && SEC.v.source === 'default';
+  const secRand = () => { const a = 'abcdefghijkmnpqrstuvwxyz23456789', r = new Uint8Array(14); crypto.getRandomValues(r); return 'qt-' + Array.from(r, (x) => a[x % a.length]).join(''); };
+  function adminPathCard() {
+    if (!SEC.v) return `<section class="ad-card"><h2>Địa chỉ trang quản trị</h2>${SEC.err ? `<p class="ad-help">Chưa tải được: ${esc(SEC.err)}</p><div style="margin-top:12px"><button class="ad-btn" data-a="us-secload">${ic('undo', 16)} Thử lại</button></div>` : '<p class="ad-help">Đang tải…</p>'}</section>`;
+    const url = location.origin + '/' + SEC.v.adminPath + '/';
+    return `<section class="ad-card"><div class="ad-ch"><h2>Địa chỉ trang quản trị</h2>${secWeak() ? '<span class="ad-tag amb">Nên đổi ngay</span>' : '<span class="ad-tag grn">Đã đặt riêng</span>'}</div>
+      <p class="ad-help" style="margin:-4px 0 12px">${secWeak() ? 'Trang quản trị đang ở địa chỉ mặc định, ai cũng đoán được. Đặt một địa chỉ riêng khó đoán: người ngoài gõ sai chỉ thấy trang “Không tìm thấy”.' : 'Chỉ người có địa chỉ này mới mở được trang đăng nhập. Gửi riêng cho nhân sự, không đăng công khai.'} Đổi xong, địa chỉ cũ ngừng mở được sau khoảng 1 phút. Gửi địa chỉ mới cho nhân sự: dấu trang cũ của họ sẽ ra trang “Không tìm thấy”, còn bánh răng trên web tự trỏ về địa chỉ mới khi họ còn đăng nhập.</p>
+      <div class="ad-f"><label>Địa chỉ hiện tại</label><span class="mono">${esc(url)}</span></div>
+      <div class="ad-f" style="margin-top:10px"><label for="sec-p">Địa chỉ mới</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="ad-mute mono">${esc(location.origin)}/</span><input class="ad-in mono" id="sec-p" style="max-width:280px" autocomplete="off" spellcheck="false" placeholder="vd. qt-7hx2m9kq4p"><button class="ad-btn ghost sm" data-a="us-secrand">Tạo ngẫu nhiên</button></div><span class="ad-mute" style="font-size:13px">8 đến 63 ký tự: chữ thường không dấu, số, dấu gạch. Chép địa chỉ mới cất ở nơi an toàn trước khi bấm Đổi.</span></div>
+      <p class="ad-help wa-ferr" id="fe-sec" role="alert" hidden></p><div style="margin-top:12px"><button class="ad-btn pri" data-a="us-secsave">Đổi địa chỉ</button></div></section>`;
   }
   function meView() {
     return `<div class="ad-ph"><div><h1>Tài khoản của tôi</h1><p class="ad-mute">${ME.name && ME.name !== ROLE_NAME[ME.role] ? esc(ME.name) + ' · ' : ''}Vai trò ${esc(ROLE_NAME[ME.role] || ME.role)} · đăng nhập bằng <span class="mono">${esc(ME.username)}</span>${ME.email ? ' hoặc ' + esc(ME.email) : ''}</p></div><button class="ad-btn ghost" data-a="logout">${ic('logout', 16)} Đăng xuất</button></div>
@@ -411,6 +427,16 @@
     if (a === 'us-reset') { UA.reset = b.dataset.id; UA.add = false; draw(true); scrollTo(0, 0); return; }
     if (a === 'us-resetgo') { const RS = (UA.rows || []).find((x) => x.id === UA.reset); if (!RS) return; api('/users/' + RS.id, { method: 'PATCH', body: { password: (document.getElementById('us-rp') || {}).value || '' } }).then((x) => { Object.assign(RS, x.user); UA.reset = null; draw(true); toast('Đã đặt mật khẩu tạm cho ' + RS.username + '.'); }).catch((x) => ferr('rs', x.message)); return; }
     if (a === 'us-reload') { UA.err = ''; draw(true); return; }
+    if (a === 'us-secload') { SEC.err = ''; draw(true); secLoad(); return; }
+    if (a === 'us-secrand') { const x = document.getElementById('sec-p'); if (x) { x.value = secRand(); x.focus(); } return; }
+    if (a === 'us-secsave') {
+      const v = val('sec-p').toLowerCase();
+      if (!v) return ferr('sec', 'Nhập địa chỉ mới hoặc bấm Tạo ngẫu nhiên.');
+      if (dirty()) return ferr('sec', 'Còn thay đổi nội dung chưa lưu. Bấm Lưu thay đổi ở thanh dưới trước, rồi mới đổi địa chỉ.');
+      if (!confirm('Đổi địa chỉ trang quản trị thành ' + location.origin + '/' + v + '/ ?\nĐã chép địa chỉ mới cất kỹ chưa? Sau khoảng 1 phút địa chỉ cũ ngừng mở được. Nhớ gửi riêng địa chỉ mới cho nhân sự.')) return;
+      api('/settings/security', { method: 'PUT', body: { adminPath: v } }).then((x) => { SEC.v = x; try { localStorage.setItem(AK, '/' + x.adminPath + '/'); } catch (er) { /* riêng tư */ } location.replace('/' + x.adminPath + '/' + location.hash); }).catch((x) => ferr('sec', x.message));
+      return;
+    }
     if (a === 'us-lock' && u) {
       if (!u.disabled && !confirm('Khóa tài khoản ' + u.username + '? Người đó bị đăng xuất và không vào được nữa cho tới khi mở khóa.')) return;
       api('/users/' + u.id, { method: 'PATCH', body: { disabled: !u.disabled } }).then((x) => { Object.assign(u, x.user); draw(true); toast(u.disabled ? 'Đã khóa ' + u.username + '.' : 'Đã mở khóa ' + u.username + '.'); }).catch((x) => toast(x.message));
@@ -611,7 +637,7 @@
     if (!u || !p) return authView('Nhập tên đăng nhập và mật khẩu.'), (document.getElementById('au-u').value = u);
     busy(true);
     api('/auth/login', { method: 'POST', body: { login: u, password: p } })
-      .then((x) => { busy(false); setToken(x.token); ME = x.user; if (ME.mustChange) return authView('', 'change'); enter(); })
+      .then((x) => { busy(false); ME = x.user; if (ME.mustChange) return authView('', 'change'); enter(); })
       .catch((x) => { busy(false); authView(x.message, 'login'); const el = document.getElementById('au-u'); if (el) { el.value = u; const pw = document.getElementById('au-p'); if (pw) pw.focus(); } });
   });
   /* Trang được vào theo vai trò: Tư vấn chỉ có Yêu cầu tư vấn; Soạn nội dung không có Yêu cầu tư vấn, Tài khoản */
@@ -619,7 +645,8 @@
   function enter() {
     loading();
     (can('content') ? loadContent() : Promise.resolve()).then(() => {
-      try { localStorage.setItem('itts-web-admin', '1'); } catch (e) { /* máy đã vào Quản trị web: web hiện bánh răng trên menu */ }
+      markAdmin(true); /* máy đã vào Quản trị web: web hiện bánh răng trên menu, trỏ về đúng đường dẫn bí mật */
+      if (can('users')) secLoad();
       if (!allowed(byId[cur])) { cur = can('content') ? 'tong-quan' : 'dang-ky-nhan'; history.replaceState(null, '', '#/' + cur); }
       draw(); fit(); if (cur === 'xuat-ban') pubPoll();
     }).catch((e) => { if (e.status !== 401 && e.code !== 'must_change' && e.code !== 'disabled') retryView(e.message); });
@@ -627,7 +654,6 @@
   /* Màn chờ: quá 6 giây thì nói rõ đang đợi gì, để không trông như bị treo */
   function loading() { root.innerHTML = LOADING; setTimeout(() => { const m = root.querySelector('.mp-login-card .ad-mute'); if (m && m.textContent.indexOf('Đang mở') === 0) m.textContent = 'Máy chủ đang khởi động (lần đầu sau lúc vắng có thể mất 10 đến 20 giây)…'; }, 6000); }
   function boot() {
-    if (!token) return authView();
     loading();
     api('/me').then((x) => { ME = x.user; if (ME.mustChange) return authView('', 'change'); enter(); })
       .catch((e) => { if (e.status !== 401 && e.code !== 'disabled' && e.code !== 'must_change') retryView(e.message); });
@@ -662,7 +688,7 @@
     if (/^ld-/.test(b.dataset.a || '')) return ldClick(b.dataset.a, b, e);
     if (/^us-/.test(b.dataset.a || '')) return usClick(b.dataset.a, b, e);
     if (b.dataset.a === 'pweye') { e.preventDefault(); const inp = b.closest('.pw-box').querySelector('input'), show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); b.innerHTML = ic(show ? 'eyeOff' : 'eye', 18); return; }
-    if (b.dataset.a === 'logout') { e.preventDefault(); if (ME && dirty() && !confirm('Còn thay đổi chưa lưu. Vẫn đăng xuất?')) return; if (token) api('/auth/logout', { method: 'POST', body: {} }).catch(() => {}); setToken(''); ME = null; LD.rows = null; UA.rows = null; saved = clone(BASE); W = clone(BASE); authView(); return; }
+    if (b.dataset.a === 'logout') { e.preventDefault(); if (ME && dirty() && !confirm('Còn thay đổi chưa lưu. Vẫn đăng xuất?')) return; api('/auth/logout', { method: 'POST', body: {} }).catch(() => {}); markAdmin(false); ME = null; SEC.v = null; LD.rows = null; UA.rows = null; saved = clone(BASE); W = clone(BASE); authView(); return; }
     if (b.dataset.a === 'retry') { e.preventDefault(); boot(); return; }
     if (b.dataset.a === 'reset-local') { e.preventDefault(); try { Object.keys(localStorage).filter((k) => /^itts-web-/.test(k) && k !== DK).forEach((k) => localStorage.removeItem(k)); sessionStorage.clear(); } catch (x) { /* riêng tư */ } location.reload(); return; }
     if (b.dataset.a === 'pw-change') { e.preventDefault(); const o = (document.getElementById('pw-old') || {}).value || '', n = (document.getElementById('pw-new') || {}).value || ''; if (n !== ((document.getElementById('pw-new2') || {}).value || '')) { ferr('pw', 'Hai ô mật khẩu mới chưa giống nhau.'); return; } api('/auth/password', { method: 'POST', body: { old: o, password: n } }).then((x) => { ME = x.user; draw(true); toast('Đã đổi mật khẩu.'); }).catch((x) => ferr('pw', x.message)); return; }

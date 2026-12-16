@@ -2,7 +2,7 @@
    BẢN CHÉP PHỤ, KHÔNG BẮT BUỘC (từ 16/12/2026): đăng ký tư vấn đã lưu vào database của web (thetutors.edu.vn/api,
    xem README mục "Máy chủ API") và xem, xử lý ở Quản trị web › Yêu cầu tư vấn. Mã này chỉ dùng khi muốn có thêm
    một bản chép trong Google Sheet: máy chủ chép từng lượt sang đây nếu Liên kết và form còn điền đường dẫn /exec;
-   web cũng gửi thẳng đây khi máy chủ không trả lời.
+   từ 16/12/2026 web KHÔNG gửi thẳng đây nữa và mã này chỉ nhận lượt do máy chủ chép sang (ONLY_FROM_SERVER bên dưới).
    Nhận đăng ký từ website vào Google Sheet (miễn phí).
    Mã này gắn vào chính Sheet nhận đăng ký (Tiện ích mở rộng › Apps Script), ghi vào tab "Dang ky".
    Cách dùng:
@@ -31,15 +31,20 @@ var HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Loại', 'G�
    Đăng ký do máy chủ web chép sang kèm _lead + _k (mã dùng một lần): hỏi lại máy chủ người nhận, không tin người nhận ghi trong yêu cầu.
    Máy chủ trả null (Quản trị web chưa đặt) hoặc web gửi thẳng khi máy chủ lỗi: dùng NOTIFY_EMAIL ở trên. */
 var WEB_API = 'https://thetutors.edu.vn/api';
-function notifyTo(p) {
+/* Chống gửi rác thẳng vào Sheet (16/12/2026, docs/bao-mat.md của repo web): đường dẫn /exec từng nằm trong trang công khai và repo công khai,
+   ai cũng gửi thẳng vào đây được. ONLY_FROM_SERVER = true: chỉ ghi đăng ký do máy chủ web chép sang (có _lead + _k, máy chủ xác nhận đúng một lần).
+   Đặt false chỉ khi máy chủ web hỏng lâu và cần nhận form thẳng (nhớ bật lại). */
+var ONLY_FROM_SERVER = true;
+function checkServer(p) {
   var own = NOTIFY_EMAIL ? [NOTIFY_EMAIL] : [];
-  if (!/^\d+$/.test(String(p._lead || '')) || !/^[0-9a-f]{32}$/.test(String(p._k || ''))) return own;
+  if (!/^\d+$/.test(String(p._lead || '')) || !/^[0-9a-f]{32}$/.test(String(p._k || ''))) return { valid: false, to: own };
   try {
     var r = UrlFetchApp.fetch(WEB_API + '/leads/notify?id=' + p._lead + '&k=' + p._k, { muteHttpExceptions: true });
     var j = JSON.parse(r.getContentText() || '{}');
-    if (j.to === null) return own;
-    return (j.to || []).filter(function (x) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x); });
-  } catch (err) { return own; }
+    var valid = j.valid === true;
+    if (j.to === null) return { valid: valid, to: own };
+    return { valid: valid, to: (j.to || []).filter(function (x) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x); }) };
+  } catch (err) { return { valid: false, to: own }; }
 }
 
 /* Dọn một lần (16/12/2026): dòng thử lọt vào Sheet khi kiểm thử máy chủ web trên máy dev (20:00 đến 22:30, đúng các tên thử).
@@ -73,6 +78,8 @@ function doPost(e) {
     if (p.website) return out({ ok: true }); // ô ẩn chống máy tự điền
     var phone = String(p.phone || '').replace(/\D/g, '');
     if (!/^0\d{9}$/.test(phone) || !String(p.name || '').trim()) return out({ ok: false, error: 'invalid' });
+    var chk = checkServer(p);
+    if (ONLY_FROM_SERVER && !chk.valid) return out({ ok: false, error: 'not_from_server' });
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) { sh.appendRow(HEADERS.concat(['Xử lý', 'Ghi chú xử lý'])); sh.setFrozenRows(1); }
@@ -83,7 +90,7 @@ function doPost(e) {
     });
     row[0] = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'); // giờ Việt Nam, không theo múi giờ của Sheet
     sh.appendRow(row.concat(['Mới', '']));
-    var to = notifyTo(p);
+    var to = chk.to;
     if (to.length) MailApp.sendEmail(to.join(','), 'Đăng ký tư vấn mới: ' + p.name, HEADERS.map(function (h, i) { return h + ': ' + row[i]; }).join('\n'));
     return out({ ok: true });
   } finally {
