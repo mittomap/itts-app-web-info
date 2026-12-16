@@ -64,5 +64,5 @@ Nguồn: [Prep, Cam kết đầu ra VSTEP](https://prepedu.com/vi/vstep/score-gu
 2. Nhận tham số `?ky-thi=VSTEP|APTIS` cho v1, v2, v3 để chọn sẵn kỳ thi trong form, popup, lập lộ trình theo quảng cáo.
 3. Lập lộ trình: khi "chưa kịp" thì gợi ý khóa APTIS B1 Fast Track (hiện chỉ gợi ý khi trình độ đã B1).
 4. Khi có cảm nhận học viên VSTEP, APTIS thật: bật Cảm nhận học viên (v2 tự hiện).
-5. Thẻ khóa nên chọn, thẻ giá Nên chọn, ô Gói gợi ý (dùng chung với trang chính) đang nhấn bằng viền màu, trái nguyên tắc thiết kế: nên đổi sang nền nhạt + nhãn ở một chỗ cho cả web.
+5. (Đã làm 16/12/2026) Bỏ viền màu dùng để nhấn trên toàn web: thẻ khóa nên chọn có nhãn "Nên chọn" + nền nhạt, thẻ giá Nên chọn chỉ còn nền nhạt + nhãn, module bỏ vạch màu trên, ô Gói gợi ý, dòng tổng popup, chip khóa, thanh Early bird bỏ viền màu.
 6. Mô tả khóa VSTEP B1 dùng chữ "Mini Mock, Full Mock" (lấy từ Quản trị web): nên đổi thành "đề thi thử ngắn / đầy đủ".

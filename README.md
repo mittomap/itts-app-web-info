@@ -202,6 +202,8 @@ Rút ra từ bản đánh giá landing cũ:
 
 ## Thiết kế
 
+**Không viền màu để nhấn (16/12/2026):** thẻ nổi bật (khóa nên chọn, gói Nên chọn, Gói gợi ý, dòng tổng popup, module, Mentor, thanh Early bird) nhấn bằng nền nhạt `var(--acT)` và nhãn chữ, không dùng viền hay vạch màu. Viền màu chỉ còn ở ô nhập đang gõ, ô báo lỗi và nút lựa chọn đang chọn (giống app).
+
 **Sidebar Quản trị web (16/12/2026):** cùng kiểu app học viên và admin app: logo, cỡ dòng, bo góc, line icon, màu mục đang chọn. Sửa kiểu ở một chỗ thì sửa cả ba để giữ đồng bộ.
 
 Đồng bộ với app: font Lexend, nền `#F2F3F6`, thẻ trắng bo 16px, nút `.btn.b-r` nền nhạt viền màu nhấn, thanh chọn dạng viên `.sh-seg`, nhãn `.tag`, lời bé `.bd-bub`, line icon nét 2 của app, khối đầu trang (`.hero-band`) và chân trang tràn hết bề ngang màn hình, nền nhạt theo màu bé, nội dung vẫn canh theo khung giữa; khung chào có họa tiết theo bé. Menu: VSTEP, APTIS là trang riêng; Lập lộ trình, Học phí, Hỏi đáp là mục nhảy tới khối trên trang đang xem, ngăn bằng một vạch (điện thoại có nhãn nhóm, sửa ở Quản trị web › Cài đặt › Menu và chân trang). Chọn bé ở mục Bạn đồng hành thì màu nhấn cả trang đổi theo bé (giống app, lưu ở `localStorage['itts-web-bd']`). Góc phải mọi trang có nút liên hệ nổi hình bé mặc định (Quản trị web › Cài đặt › Bé và giao diện, đổi theo nếu người xem chọn bé khác ở mục Bạn đồng hành) kèm nhãn ngắn và chấm xanh; nút chính dạng viên bo tròn, bóng mềm. Bấm mở bảng gồm Đăng ký (mở popup), Zalo, Messenger, Gọi; nút tự ẩn khi người xem đang ở form đăng ký cuối trang. Kênh và chữ sửa ở Quản trị web › Cài đặt › Menu và chân trang.
