@@ -423,7 +423,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       const [m, i] = courseInfo(ex, c.id), key = `exams.${ex}.courses.${i}`;
       return `<article class="course card rv${m.main ? ' main' : ''}" style="--d:${k * 60}ms">
   <div class="lv"><span class="badge"><span><small>${'MỤC TIÊU'}</small>${esc(c.id.endsWith('-ld') ? 'Đề' : c.target)}</span></span><div><h3>${esc(c.name)}</h3><span class="muted" style="font-size:13.5px"${i >= 0 ? K(key + '.out') : ''}>${T(m.out || '')}</span></div></div>
-  <div class="meta"><span class="tag">${c.sessions} buổi</span><span class="tag">${c.minsText ? esc(c.minsText) : '~' + (c.mins || 45)} phút/buổi</span></div>
+  <div class="meta">${m.main ? `<span class="tag ac">${ic('star', 12)}Nên chọn</span>` : ''}<span class="tag">${c.sessions} buổi</span><span class="tag">${c.minsText ? esc(c.minsText) : '~' + (c.mins || 45)} phút/buổi</span></div>
   <p${i >= 0 ? K(key + '.desc') : ''}>${T(m.desc || '')}</p>
   <a class="lk" href="${zalo}" target="_blank" rel="noopener" data-pop="le" data-exam="${esc(c.exam)}" data-course="${esc(c.id)}"><span${K('sections.khoa-hoc.link')}>${T((SEC['khoa-hoc'] || {}).link)}</span> ${ic('next', 14)}</a>
 </article>`;
