@@ -159,6 +159,11 @@ jobs:
                 "https://api.vercel.com/v10/projects/$VERCEL_PROJECT_ID/env${Q:+$Q&}${Q:-?}upsert=true" --data @- \
               && echo "Đã cập nhật biến $K trên Vercel" || { echo "::error::Không ghi được biến $K lên Vercel (token cần quyền sửa project)"; exit 1; }
           done
+          # www.thetutors.edu.vn gắn vào project, chuyển hướng 308 về tên miền không www (đã có thì bỏ qua)
+          code=$(curl -s -o /tmp/www.json -w '%{http_code}' -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
+            -d '{"name":"www.thetutors.edu.vn","redirect":"thetutors.edu.vn","redirectStatusCode":308}' \
+            "https://api.vercel.com/v10/projects/$VERCEL_PROJECT_ID/domains$Q")
+          echo "Gắn www vào Vercel: $code $(jq -c '.error.code // .name // empty' /tmp/www.json)"
           npm install -g vercel@latest >/dev/null
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           vercel build --prod --token="$VERCEL_TOKEN"
