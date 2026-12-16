@@ -1,20 +1,22 @@
 /* Trang quản trị: dùng chung màu và font với app (app.css), bố cục riêng tiền tố ad- */
 body.ad{background:var(--bg)}
-#admin{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
-.ad-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:16px 12px 24px;scrollbar-width:thin}
-.ad-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);margin-bottom:10px}
-.ad-brand img{height:30px;width:auto}.ad-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
+#admin{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
+/* Sidebar cùng kiểu app học viên (.side, .nav-a trong app.css): cùng bề rộng, logo, cỡ dòng, bo góc, màu mục đang chọn và khi rê chuột.
+   Riêng admin có nhóm thu gọn (nhiều trang hơn app), dòng con thấp hơn một chút để menu không phải cuộn trên laptop. */
+.ad-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;scrollbar-width:thin;display:flex;flex-direction:column}
+.ad-brand{display:flex;align-items:center;justify-content:center;padding:4px 6px;margin:0 0 10px;text-decoration:none;color:var(--ink);border-radius:14px}
+.ad-brand img{display:block;width:100%;max-width:124px;height:auto}.ad-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
 .ad-g{margin-top:2px}.ad-g0{margin-bottom:6px}
-.ad-gh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);padding:7px 10px;border-radius:10px;text-align:left}
-.ad-gh:hover{background:var(--soft2)}.ad-gh svg{flex:none;color:var(--faint)}.ad-gh span{flex:1}
+.ad-gh{display:flex;align-items:center;gap:12px;width:100%;min-height:38px;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);padding:0 14px;border-radius:12px;text-align:left}
+.ad-gh:hover{background:var(--soft)}.ad-gh svg{flex:none;color:currentColor}.ad-g.open>.ad-gh{font-weight:600;color:var(--ink)}.ad-gh span{flex:1}
 .ad-gh>svg:last-child{transition:transform .15s}.ad-g.open>.ad-gh>svg:last-child{transform:rotate(90deg)}
 .ad-g:not(.open)>.ad-gi{display:none}
-.ad-gi{padding:2px 0 6px 14px;margin-left:19px;border-left:1px solid var(--line)}
-.ad-gi .ad-ni{padding:6px 10px;font-size:14px}.ad-gi .ad-ni>svg:first-child{display:none}
-.ad-ni{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:14.5px;font-weight:500}
-.ad-ni svg{flex:none;color:var(--faint)}.ad-ni span{flex:1}
-.ad-ni:hover{background:var(--soft2)}
-.ad-ni.on{background:var(--redT);color:var(--redI);font-weight:600}.ad-ni.on svg{color:var(--red)}
+.ad-gi{padding:0 0 4px 12px;margin-left:24px;border-left:1px solid var(--line)}
+.ad-gi .ad-ni{min-height:30px;padding:0 12px;font-size:14.5px;border-radius:10px}.ad-gi .ad-ni>svg:first-child{display:none}
+.ad-ni{display:flex;align-items:center;gap:12px;min-height:38px;padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+.ad-ni svg{flex:none;color:currentColor}.ad-ni span{flex:1}
+.ad-ni:hover{background:var(--soft)}
+.ad-ni.on{background:var(--acT, var(--redT));color:var(--acI, var(--redI));font-weight:600}.ad-ni.on svg{color:currentColor}
 .ad-dot{width:8px;height:8px;border-radius:50%;background:var(--amb);flex:none}
 .ad-main{min-width:0;display:flex;flex-direction:column}
 .ad-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -295,3 +297,8 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .ad-chip.sm{height:28px;padding:0 11px;font-size:12.5px}
 .ad-dt{max-width:260px}
 .ad-f>span.ad-hint{font-size:12px;font-weight:500;color:var(--faint)}
+
+/* Sidebar cùng kiểu app học viên và admin app (16/12/2026) */
+.ad-gh>svg:first-child,.ad-g0 .ad-ni>svg:first-child{width:20px;height:20px}
+.ad-gh,.ad-ni{padding-left:10px;padding-right:10px;gap:10px}.ad-gh>span,.ad-ni>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ad-gi .ad-ni{padding:0 10px}
