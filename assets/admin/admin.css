@@ -288,3 +288,10 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqh-hl{display:flex;flex-direction:column;gap:6px}
 @keyframes mqh-blink{50%{box-shadow:0 0 0 4px var(--redT, #fee2e2)}}
 @media (prefers-reduced-motion:reduce){.mqh-held.bad{animation:none}}
+
+/* Chuẩn ô nhập (cùng admin app, 16/12/2026) */
+.ad-f>.ad-hint{margin-top:-1px;line-height:1.4}
+.ad-vars{gap:6px;align-items:center}.ad-vars>span{font-size:12px;color:var(--faint)}
+.ad-chip.sm{height:28px;padding:0 11px;font-size:12.5px}
+.ad-dt{max-width:260px}
+.ad-f>span.ad-hint{font-size:12px;font-weight:500;color:var(--faint)}

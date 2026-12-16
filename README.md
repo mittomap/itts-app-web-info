@@ -229,3 +229,6 @@ Tên miền dự kiến: **thetutors.edu.vn**. Trong lúc chưa trỏ, web chạ
 - Mentor qua Zoom (app 08c48a9): đồng bộ `mentorRoom` (ca trực, phút mỗi lượt) từ `A.MENTOR_ROOM`. Biến `{mentorHours}`, `{mentorTurn}` dùng trong khối Mentor; không hứa trả lời tức thì ngoài giờ.
 - Chữ trên web gọi các bé là "bạn đồng hành" (khách lần đầu chưa hiểu "bé"); tên riêng Bé Cam, Bé Đào, Bé Dâu giữ nguyên, giới thiệu ở khối Bạn đồng hành qua `{buddyCount}`, `{buddyNames}`. Admin web và app vẫn dùng "bé". Thẻ clip ở Bên trong app có rãnh nhạt dưới thanh tiến độ.
 - Ghi chú dưới bảng giá viết lại ngắn: "Đã có khóa lẻ? Lên Trọn bộ…" (giá thường: chỉ trả phần chênh lệch; Early bird: `earlyWeb.upNote` giá như người mới). "Học phí không hoàn lại" tách thành dòng nhỏ riêng `sections.hoc-phi.fine`.
+
+
+**Chuẩn ô nhập quản trị (16/12/2026):** nhãn ô viết `Tên ngắn (gợi ý)` hoặc `Tên · gợi ý`; phần gợi ý hiện chữ nhỏ dưới ô. Biến `{x} = mô tả` trong nhãn hoặc trong lời mô tả thẻ (`d`) thành nút “Chèn:” dưới các ô chữ. Ô ngày giờ (nhãn có “giờ Việt Nam”) dùng bộ chọn ngày giờ, vẫn lưu `năm-tháng-ngày giờ:phút`. `x.quick` thêm nút chọn nhanh số (vd. số giờ Early bird). Cùng chuẩn với admin app (`splitLabel()` ở `assets/admin/admin.js`).
