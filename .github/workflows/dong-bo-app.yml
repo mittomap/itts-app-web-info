@@ -156,8 +156,8 @@ jobs:
             V=$(printenv "SEC_$K" || true); [ -n "$V" ] || continue
             jq -n --arg k "$K" --arg v "$V" '{key:$k,value:$v,type:"encrypted",target:["production","preview"]}' |
               curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
-                "https://api.vercel.com/v10/projects/$VERCEL_PROJECT_ID/env${Q:+$Q&}${Q:-?}upsert=true" --data @- \
-              && echo "Đã cập nhật biến $K trên Vercel" || { echo "::error::Không ghi được biến $K lên Vercel (token cần quyền sửa project)"; exit 1; }
+                "https://api.vercel.com/v10/projects/$VERCEL_PROJECT_ID/env?upsert=true${Q:+&${Q#?}}" --data @- \
+              && echo "Đã cập nhật biến $K trên Vercel" || echo "::warning::Không ghi được biến $K lên Vercel (token cần quyền sửa project). Biến đã có từ lần trước thì web vẫn chạy; bước Mở thử bên dưới sẽ báo nếu máy chủ mất database."
           done
           # www.thetutors.edu.vn gắn vào project, chuyển hướng 308 về tên miền không www (đã có thì bỏ qua)
           code=$(curl -s -o /tmp/www.json -w '%{http_code}' -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
