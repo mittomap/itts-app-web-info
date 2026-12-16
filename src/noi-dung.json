@@ -954,7 +954,7 @@
   },
   {
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Nghe, Đọc, Core được chấm ngay và có giải thích. Viết và Nói trong app là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài để nhắn tin hỏi Mentor, hoặc vào hàng chờ gặp Mentor qua Zoom trong giờ trực ({mentorHours}). Chưa mua gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu. Muốn Mentor chấm và chữa cả đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test ngay trong app."
+   "a": "Nghe, Đọc, Core được chấm ngay và có giải thích. Viết và Nói trong app là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài để nhắn câu hỏi cho Mentor, hoặc vào hàng chờ gặp Mentor qua Zoom trong giờ trực ({mentorHours}). Chưa mua gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu. Muốn Mentor chấm và chữa cả đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test ngay trong app."
   },
   {
    "q": "Tôi nên chọn VSTEP hay APTIS?",
@@ -1269,7 +1269,7 @@
    "Gặp Mentor qua Zoom ngay trong app, mỗi lần tối đa {mentorTurn} phút",
    "Sau mỗi buổi gặp, Mentor gửi ghi chú và tài liệu để bạn xem lại trong app",
    "Chữa bài ngắn: câu viết, đoạn văn, câu trả lời Nói",
-   "Ngoài giờ trực: gửi câu hỏi, Mentor trả lời vào ca trực kế tiếp",
+   "Ngoài giờ trực: nhắn câu hỏi cho Mentor, Mentor trả lời vào ca trực kế tiếp",
    "Tháng Mentor chỉ tính từ lúc bạn bấm Bắt đầu Mentor",
    "Chưa có gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu"
   ],
