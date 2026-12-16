@@ -97,3 +97,8 @@ a{color:var(--redI)}
 .ad-seeapp{margin-top:6px;width:max-content}
 .wa-toast.on{pointer-events:auto}.wa-toast a{color:#fff;font-weight:700;margin-left:6px}
 .ad-ul li>*{min-width:0;overflow-wrap:anywhere}.ad-ul li>b:last-child{text-align:right}
+/* Ô mật khẩu có nút con mắt xem lại (cùng kiểu admin app) */
+.pw-box{position:relative;display:block;width:100%;flex:1 1 200px}
+.pw-box .ad-in{padding-right:42px;width:100%}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;background:none;border-radius:8px;color:var(--mute);cursor:pointer}
+.pw-eye:hover,.pw-eye.on{color:var(--ink);background:var(--redT)}
