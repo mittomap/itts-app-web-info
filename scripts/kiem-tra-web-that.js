@@ -28,5 +28,9 @@ const DOMAIN = process.argv[2] || 'thetutors.edu.vn';
       await ctx.close();
     }
   }
+  /* Khách (chưa đăng nhập) không thấy bánh răng Quản trị web */
+  { const p = await b.newPage(); await p.goto('https://' + DOMAIN + '/', { waitUntil: 'load', timeout: 30000 }).catch(() => {}); await p.waitForTimeout(1500);
+    const vis = await p.evaluate(() => [...document.querySelectorAll('.nav-gear')].some((g) => g.getClientRects().length));
+    console.log((vis ? 'FAIL ' : 'ok   ') + 'khách xem trang chủ ' + (vis ? 'VẪN thấy' : 'không thấy') + ' bánh răng Quản trị web'); if (vis) fail++; await p.close(); }
   await b.close(); process.exit(fail ? 1 : 0);
 })();

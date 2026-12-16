@@ -188,7 +188,9 @@ jobs:
       # Mở Quản trị web trên tên miền thật bằng Chromium (máy tính + điện thoại): phải có màn đăng nhập chạy được
       - name: Mở thử Quản trị web trên web thật
         if: steps.vercel.outcome == 'success'
-        run: node scripts/kiem-tra-web-that.js "$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)"
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1 >/dev/null   # bước Vercel cài lại thư viện nên mất Playwright
+          node scripts/kiem-tra-web-that.js "$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)"
 
       - uses: actions/upload-artifact@v4
         if: always() && steps.vercel.outcome == 'success'

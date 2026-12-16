@@ -799,6 +799,16 @@
   /* Bánh răng trên thanh đầu trang mở menu: "Vào trang quản trị" hoặc "Sửa trực tiếp trên giao diện"
      (mở Quản trị web với trang này lớn bên phải, bấm chữ hay ảnh trên trang là tới đúng ô sửa).
      ?hl=<chữ> (nút "Xem trên web" trong Quản trị web): tô sáng và cuộn tới chỗ hiện chữ đó. */
+  /* Bánh răng Quản trị web chỉ hiện với người đang đăng nhập Quản trị web trên máy này (có phiên còn hạn); khách không thấy */
+  (function () {
+    var tk = ''; try { tk = localStorage.getItem('itts-web-token') || ''; } catch (e) { /* chế độ riêng tư */ }
+    if (!tk || !$$('.nav-gear').length) return;
+    $$('.nav-gear').forEach(function (g) { g.classList.add('on'); });
+    if (!window.fetch) return;
+    fetch('/api/me', { headers: { Authorization: 'Bearer ' + tk } }).then(function (r) {
+      if (r.status === 401 || r.status === 403) { $$('.nav-gear').forEach(function (g) { g.classList.remove('on'); }); if (r.status === 401) try { localStorage.removeItem('itts-web-token'); } catch (e) { /* */ } }
+    }).catch(function () { /* mạng lỗi: giữ nguyên */ });
+  })();
   document.addEventListener('click', function (e) { $$('.nav-gear[open]').forEach(function (d) { if (!d.contains(e.target) || e.target.closest('a')) d.open = false; }); });
   var hl = q.get('hl');
   if (hl) {

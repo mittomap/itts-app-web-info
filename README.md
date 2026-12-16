@@ -92,7 +92,7 @@ Dùng Formspree hay dịch vụ nhận form khác cũng được: dán đường
 
 ## Sửa nội dung: Quản trị web (`/quan-tri/`)
 
-Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://thetutors.edu.vn/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này; tắt ở Cài đặt › Liên kết và form khi chạy quảng cáo thật. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ). Bánh răng nằm ở góc phải menu, sau nút Đăng ký tư vấn, hiện với mọi người khi công tắc đang bật.
+Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nhận học viên, câu hỏi chơi thử, liên kết, mã quảng cáo đều sửa ở **Quản trị web**: `https://thetutors.edu.vn/quan-tri/` (không lập chỉ mục Google). Trên menu có biểu tượng bánh răng mở thẳng trang này, **chỉ hiện trên máy đang đăng nhập Quản trị web** (có phiên còn hạn, `site.js` hỏi `/api/me`); khách xem web không thấy. Tắt hẳn ở Cài đặt › Liên kết và form. Giao diện dùng lại bộ khung admin app (`assets/admin/admin.css` chép từ app mỗi lần đồng bộ). Bánh răng nằm ở góc phải menu, sau nút Đăng ký tư vấn; đăng xuất Quản trị web là bánh răng ẩn đi.
 
 **Menu Quản trị web (16/12/2026, đặt tên theo việc để không lẫn với admin app):**
 - *Hôm nay*: Tổng quan.
