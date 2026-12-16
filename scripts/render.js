@@ -87,8 +87,10 @@
     const srcOf = (ref) => kindOf(ref) ? `${PRE}assets/img/app/${ref}.webp?v=${V}` : /^https?:\/\//.test(ref) ? ref : PRE + String(ref).replace(/^\//, '');
     /* Ảnh chụp app có thêm bản nhỏ (máy tính 800px, điện thoại 480px, tạo ở scripts/sync-from-app.js): điện thoại và màn nhỏ tải bản nhỏ */
     const SMALL = { 'may-tinh': [800, '(max-width: 760px) 92vw, 640px'], 'dien-thoai': [480, '(max-width: 760px) 220px, 260px'] };
-    const fs_ = require('fs'), path_ = require('path');
-    const srcset = (ref) => { const k = kindOf(ref), s = SMALL[k]; if (!s || !fs_.existsSync(path_.join(__dirname, '..', 'assets/img/app', ref + '-' + s[0] + '.webp'))) return '';
+    /* Có bản nhỏ không: build.js (Node) xem file trên đĩa; khung xem trước của Quản trị web (trình duyệt, không có require) dùng danh sách env.small do build.js ghi vào du-lieu.js */
+    const hasSmall = Array.isArray(env.small) ? (f) => env.small.includes(f)
+      : typeof require === 'function' ? ((fs_, path_) => (f) => fs_.existsSync(path_.join(__dirname, '..', 'assets/img/app', f)))(require('fs'), require('path')) : () => false;
+    const srcset = (ref) => { const k = kindOf(ref), s = SMALL[k]; if (!s || !hasSmall(ref + '-' + s[0] + '.webp')) return '';
       return ` srcset="${esc(`${PRE}assets/img/app/${ref}-${s[0]}.webp?v=${V} ${s[0]}w, ${srcOf(ref)} ${imgDim[k][0]}w`)}" sizes="${s[1]}"`; };
     const img = (ref, alt, eager) => {
       const [w, h] = imgDim[kindOf(ref)] || [1600, 1000];

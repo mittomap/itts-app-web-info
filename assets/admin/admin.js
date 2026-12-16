@@ -320,7 +320,7 @@
       const f = document.getElementById('wa-if'); if (!f) return;
       PV.page = prevPage(); const sel = root.querySelector('[data-a=pvpage]'); if (sel) sel.value = PV.page;
       let html;
-      try { html = render(W, D, { V: DATA.V, today: DATA.today, clips: DATA.clips, edit: true }).pages[PV.page]; } catch (e) { html = `<p style="font:14px sans-serif;padding:20px;color:#b00">Lỗi dựng trang: ${esc(e.message)}</p>`; }
+      try { html = render(W, D, { V: DATA.V, today: DATA.today, clips: DATA.clips, small: DATA.small || [], edit: true }).pages[PV.page]; } catch (e) { html = `<p style="font:14px sans-serif;padding:20px;color:#b00">Lỗi dựng trang: ${esc(e.message)}</p>`; }
       const base = new URL('../' + PV.page, location.href).href;
       html = html.replace('<head>', `<head><base href="${base}"><style>[data-ck]{cursor:text;border-radius:4px;transition:box-shadow .15s}[data-ck]:hover{box-shadow:0 0 0 2px #FFE066}.rv{opacity:1!important;transform:none!important}</style>`);
       if (html === lastHtml) return; lastHtml = html;

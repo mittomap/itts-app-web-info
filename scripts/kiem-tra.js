@@ -1,0 +1,48 @@
+/* Kiểm tra trước khi đẩy / đăng web (chạy sau node scripts/build.js):
+   1) Mở từng trang web thật (máy tính + điện thoại): không có lỗi JS.
+   2) Mở Quản trị web ở chế độ Sửa trực tiếp cho từng trang: khung xem trước phải dựng được trang
+      (khung này chạy scripts/render.js NGAY TRONG TRÌNH DUYỆT, không phải Node: dùng require, fs, __dirname... là hỏng,
+      lỗi 16/12/2026 "require is not defined" lọt qua vì trước đây chỉ kiểm trang build sẵn).
+   3) Bấm chữ trong khung xem trước mở đúng ô sửa.
+   Chạy: node scripts/kiem-tra.js   (cần Playwright có Chromium). Lỗi thì thoát mã 1. */
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.svg': 'image/svg+xml' };
+const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'chinh-sach-bao-mat/index.html'];
+const srv = http.createServer((q, r) => {
+  let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
+  if (!f.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+});
+srv.listen(0, async () => {
+  const B = 'http://127.0.0.1:' + srv.address().port + '/';
+  const b = await chromium.launch(); let fail = 0;
+  const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
+  for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const p = await b.newPage({ viewport: vp }); const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message));
+    await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); /* không gọi ra ngoài (app, Google, Apps Script) */
+    for (const pg of PAGES) {
+      errs.length = 0; await p.goto(B + pg); await p.waitForTimeout(400);
+      check(!errs.length, `${vp.width}px web ${pg}: không lỗi JS${errs.length ? ': ' + errs.join(' | ') : ''}`);
+    }
+    for (const pg of PAGES) {
+      errs.length = 0; await p.goto(B + 'quan-tri/?song=1&page=' + encodeURIComponent(pg)); await p.waitForTimeout(1200);
+      if (vp.width < 1181) await p.evaluate(() => { const x = document.querySelector('[data-a=pvopen]'); if (x) x.click(); });
+      await p.waitForTimeout(900);
+      const r = await p.evaluate(() => { const f = document.getElementById('wa-if'), d = f && f.contentDocument; const t = d && d.body ? d.body.innerText : ''; return { err: (t.match(/Lỗi dựng trang[^\n]*/) || [''])[0], len: t.length, ck: d ? d.querySelectorAll('[data-ck]').length : 0 }; });
+      check(!r.err && r.len > 500 && !errs.length, `${vp.width}px Quản trị web, xem trước ${pg}: dựng được trang (${r.len} ký tự, ${r.ck} chỗ bấm để sửa)${r.err ? ': ' + r.err : ''}${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      if (vp.width >= 1181 && r.ck) {
+        await p.evaluate(() => document.getElementById('wa-if').contentDocument.querySelector('[data-ck]').click()); await p.waitForTimeout(400);
+        const f = await p.evaluate(() => { const a = document.activeElement; return a && a.dataset ? a.dataset.p || '' : ''; });
+        check(!!f, `${vp.width}px Quản trị web ${pg}: bấm chữ trên trang mở đúng ô sửa (${f || 'không mở'})`);
+      }
+    }
+    await p.close();
+  }
+  await b.close(); srv.close();
+  console.log(fail ? fail + ' lỗi' : 'all passed'); process.exit(fail ? 1 : 0);
+});

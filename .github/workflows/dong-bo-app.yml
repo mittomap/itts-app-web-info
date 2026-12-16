@@ -55,7 +55,6 @@ jobs:
           else echo "mode=build" >> $GITHUB_OUTPUT; fi
 
       - name: Cài Playwright
-        if: steps.check.outputs.mode == 'sync'
         run: |
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
@@ -74,6 +73,10 @@ jobs:
 
       - name: Dựng trang
         run: node scripts/build.js
+
+      # Mở từng trang web và khung xem trước của Quản trị web (Sửa trực tiếp) cho mọi trang; lỗi thì dừng, không đăng
+      - name: Kiểm tra trang và Quản trị web
+        run: node scripts/kiem-tra.js
 
       - name: Lưu bản đồng bộ vào main
         if: steps.check.outputs.mode == 'sync'
