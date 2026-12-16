@@ -431,8 +431,8 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqc-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:8px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 6px 24px rgba(18,21,28,.06)}
 .mqc-id{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
 .mqc-id .mqc-rn small{display:flex;align-items:center;gap:6px}
-.mqc-bar .mqs-clock{flex-direction:row;align-items:baseline;gap:10px;min-width:0;padding:8px 14px}
-.mqc-bar .mqs-clock b{font-size:26px}
+.mqc-bar .mqs-clock{flex-direction:row;align-items:center;gap:10px;min-width:0;padding:8px 14px} /* căn giữa theo chiều dọc (anh: chữ nhỏ lệch xuống so với số lớn) */
+.mqc-bar .mqs-clock b{font-size:26px;line-height:1}.mqc-bar .mqs-clock small{line-height:1.2}
 .mqc-bar .mqs-clock.idle b{font-size:15px;font-weight:600}
 .mqs-clock.pause{background:#E8F1FD;color:#1E4E8C}
 .mqc-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -584,7 +584,7 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .mqs-qs-ask{border:0;background:var(--ambT);color:var(--amb);font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer}.mqs-qs-ask:hover{text-decoration:underline}
 .mqs-qs-b{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;max-height:320px;overflow:auto}
 .mqs-th{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:15px}
-@media (max-width:640px){.mqs-qs-h{gap:8px}.mqs-qs-o{flex-basis:100%;order:5;font-size:12.5px}.mqs-qs-t{flex:1 1 0;font-size:13px}.mqs-qs-t b{max-width:8em}.mqs-qs-av{display:none}}
+@media (max-width:640px){.mqs-qs-h{gap:8px}.mqs-qs-o{flex-basis:100%;order:5;font-size:12.5px}.mqs-qs-t{flex:1 1 0;font-size:13px}.mqs-qs-t b{max-width:8em}.mqs-qs-av .mp-av:not(.first){display:none}}
 .mqh-zcall b{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mqh-zc-bar{max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 /* Trang có thẻ (Khóa học, Module, Bảng giá, Danh hiệu, Chữ trên app, Tour hướng dẫn, Sổ tay): thanh thẻ dùng đúng kiểu .st-tabs của trình soạn */
 .ad-tabs{align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0}
@@ -601,3 +601,45 @@ body.ad-embed .ad-content{padding:12px 14px 80px;max-width:none}
 .ad-mod-acts{display:flex;gap:8px;flex-wrap:wrap}
 .ad-ul.in{padding:4px 20px 12px}.ad-ul.in li{align-items:center}.ad-ul.in li>span:first-child{flex:1}
 .ad-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+/* Hôm nay (16/12/2026, anh góp ý): thẻ Hôm nay luôn ở đầu cột phải, hồ sơ ngay dưới nên bấm không làm danh sách nhảy; danh sách dài thì cuộn trong thẻ.
+   Dòng bấm được có mũi tên bên phải; lần đầu có dòng gợi ý với mũi tên nhích ngang nhẹ như mũi tên ở mỗi dòng, bấm một lượt là tắt */
+.mqs-today{max-height:min(46vh,380px);overflow:auto;scrollbar-width:thin}
+.mqs-trow{align-items:center}.mqs-trow .mp-av{align-self:flex-start}
+.mqs-tgo{margin-left:auto;flex:none;color:var(--mute);opacity:.55;transition:opacity .15s,transform .15s}
+.mqs-trow:hover .mqs-tgo,.mqs-trow.on .mqs-tgo{opacity:1;color:var(--ink2)}.mqs-trow:hover .mqs-tgo{transform:translateX(2px)}
+.mqs-thint{display:flex;align-items:center;gap:6px;margin:-4px 0 8px;font-size:13px;color:var(--ink2)}
+.mqs-thint-i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft2);animation:mqNudge 1.6s ease-in-out infinite}
+@keyframes mqNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.mqs-thint-i{animation:none}}
+/* Có người chờ (16/12/2026, anh góp ý): hiệu ứng "đang chờ" nằm ngay trên dải Hàng chờ, không ở cột phải.
+   Ảnh người mới vào hàng trượt vào từ phải; người đầu hàng có chấm tỏa sóng (nhịp giống mqpulse nhưng màu hổ phách: mqWaitDot); dải thở nhẹ màu vàng (cùng kiểu mqGlow, docs/10 mục 9). Không viền màu */
+.mqs-qs-av .mp-av{animation:mqSlideIn .45s ease-out both}
+.mqs-qs-av .mp-av.first{position:relative}
+.mqs-qs-av .mp-av.first::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--amb,#B7791F);box-shadow:0 0 0 2px var(--card);animation:mqWaitDot 2s ease-out infinite}
+.mqs-qs.has{animation:mqWaitGlow 3.2s ease-in-out infinite}
+@keyframes mqSlideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes mqWaitDot{0%{box-shadow:0 0 0 2px var(--card),0 0 0 2px rgba(183,121,31,.45)}70%{box-shadow:0 0 0 2px var(--card),0 0 0 8px rgba(183,121,31,0)}100%{box-shadow:0 0 0 2px var(--card),0 0 0 2px rgba(183,121,31,0)}}
+@keyframes mqWaitGlow{0%,100%{box-shadow:0 6px 18px rgba(18,21,28,.06),0 0 0 0 rgba(183,121,31,0)}50%{box-shadow:0 6px 18px rgba(18,21,28,.06),0 0 12px 3px rgba(183,121,31,.25)}}
+@media (prefers-reduced-motion:reduce){.mqs-qs-av .mp-av,.mqs-qs.has,.mqs-qs-av .mp-av.first::after{animation:none}}
+/* Kết thúc ca là nút có viền như các nút khác (anh: chữ không nằm trong nút), chữ đỏ; rê chuột nền đỏ nhạt */
+.mqc-acts .ad-btn.ghost.danger{border-color:var(--line2)}
+@media (max-width:900px){.mqs-qs{top:8px}} /* điện thoại: thanh điều khiển không dính nên dải Hàng chờ dính sát mép trên */
+.mqc-bar .mqs-clock.conn b{font-size:15px;font-weight:600} /* học viên đã nhận lời, đang vào phòng: chữ thay số giây, dùng lại ba chấm của màn gọi */
+/* Khung video người nói (cả hai vai, rộng tối đa zoomW): căn giữa như phía học viên (16/12/2026) */
+.mqh-zhost{display:flex;flex-direction:column;align-items:center}
+/* Ghi chú lượt và hồ sơ gọn (16/12/2026, anh: trùng và rối): mức hiểu dạng thanh chọn (.seg dùng chung), nhãn chip nhỏ,
+   tự lưu bằng dòng trạng thái thay nút Lưu, Gửi kèm một hàng; hồ sơ bên phải không lặp tên + trạng thái */
+.mqs-seg{flex-wrap:wrap}.mqs-seg button{height:32px;padding:0 12px;font-size:13px}
+.mqs-autos{display:inline-flex;align-items:center;gap:5px;font-size:12.5px}
+.mqs-sh{font-size:16px;margin:0 0 10px}
+.mqs-sl{font-size:13px;font-weight:600;color:var(--mute)}
+.mqs-hwr{display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;padding:0;border:0;background:none;text-align:left}.mqs-hwr .mqs-hwq{margin:0}
+.mqs-send{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.mqs-send>.mqs-nl,.mqs-send>.mqs-doc,.mqs-send>.mqs-hw:not(.mqs-hwr){flex-basis:100%}
+.mqs-seg{border:0}
+@media (max-width:640px){
+  .mqs-seg{display:grid;grid-template-columns:repeat(5,1fr);width:100%;gap:4px}.mqs-seg button{padding:0 4px;font-size:12px;line-height:1.15;height:40px}
+  .mqs-send>.mqs-hwr,.mqs-send>.mqs-sacts{flex-basis:100%}.mqs-sacts .mqs-pick{flex:1 1 auto}
+}
+
+.mt-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.mt-sel{width:auto;min-width:0;flex:none} /* Tài khoản Mentor: chọn Thầy/Cô, giọng gọi */
