@@ -12,7 +12,8 @@
   ],
   "buddy": "cam",
   "rememberBuddy": true,
-  "adminLink": true
+  "adminLink": true,
+  "mobileMore": "Xem thêm"
  },
  "launch": {
   "on": false,
@@ -578,14 +579,16 @@
   "cau-truc-de": {
    "on": true,
    "eyebrow": "Cấu trúc đề {ex}",
-   "p": "Đề luyện ({practice} đề) và đề thi thử ({mocks} đề) trong app làm theo đúng cấu trúc này: thời gian, số phần và dạng câu."
+   "p": "Đề luyện ({practice} đề) và đề thi thử ({mocks} đề) trong app làm theo đúng cấu trúc này: thời gian, số phần và dạng câu.",
+   "mobile": "fold"
   },
   "quy-doi": {
    "on": true,
    "eyebrow": "Quy đổi điểm VSTEP",
    "h2": "Điểm 4 kỹ năng của bạn đạt bậc mấy?",
    "p": "Nhập điểm thi thử, điểm đề luyện hoặc điểm thi thật để biết bạn đang ở bậc nào.",
-   "foot": "Điểm VSTEP bậc 3–5 là điểm trung bình 4 kỹ năng (mỗi kỹ năng tính trên thang 10), làm tròn đến 0,5. Bảng này giống bảng trong app; kết quả chính thức do đơn vị tổ chức thi công bố."
+   "foot": "Điểm VSTEP bậc 3–5 là điểm trung bình 4 kỹ năng (mỗi kỹ năng tính trên thang 10), làm tròn đến 0,5. Bảng này giống bảng trong app; kết quả chính thức do đơn vị tổ chức thi công bố.",
+   "mobile": "fold"
   },
   "van-de": {
    "on": true,
@@ -595,7 +598,8 @@
    "go": "Xem app giúp thế nào",
    "home": false,
    "h2Exam": "4 khó khăn khiến người tự luyện {ex} hay bỏ giữa chừng",
-   "back": "Quay lại 4 khó khăn"
+   "back": "Quay lại 4 khó khăn",
+   "mobile": "fold"
   },
   "xem-app": {
    "on": true,
@@ -603,7 +607,8 @@
    "h2": "Một ngày học trong app trông thế nào?",
    "p": "Bấm từng mục để xem thử một buổi học, một bài đọc hiểu và cách ôn lại câu sai.",
    "home": false,
-   "h2Exam": "Một ngày luyện {ex} trong app trông thế nào?"
+   "h2Exam": "Một ngày luyện {ex} trong app trông thế nào?",
+   "mobile": "fold"
   },
   "lam-thu": {
    "on": true,
@@ -622,21 +627,24 @@
   },
   "chi-tiet": {
    "on": true,
-   "home": false
+   "home": false,
+   "mobile": "swipe"
   },
   "tien-ich": {
    "on": true,
    "eyebrow": "Tiện ích",
    "h2": "Tiện ích nhỏ giúp tự học dễ hơn",
    "p": "",
-   "home": false
+   "home": false,
+   "mobile": "fold"
   },
   "be-dong-hanh": {
    "on": true,
    "eyebrow": "Bạn đồng hành",
    "h2": "Có bạn đồng hành nhắc học và động viên mỗi ngày",
    "p": "App có {buddyCount} bạn đồng hành là {buddyNames}, theo bạn suốt quá trình học: khen khi bạn làm đúng, an ủi khi sai, nhắc khi bạn lỡ bỏ học. Bấm thử từng bạn bên dưới.",
-   "note": "Chọn bạn đồng hành nào thì màu app đổi theo bạn đó, giống trang này vừa đổi. Bạn có thể đổi bạn khác hoặc đặt tên riêng bất cứ lúc nào."
+   "note": "Chọn bạn đồng hành nào thì màu app đổi theo bạn đó, giống trang này vừa đổi. Bạn có thể đổi bạn khác hoặc đặt tên riêng bất cứ lúc nào.",
+   "mobile": "fold"
   },
   "lap-lo-trinh": {
    "on": true,
@@ -647,7 +655,8 @@
    "btn": "Gửi lộ trình này, nhận tư vấn",
    "home": false,
    "h2Exam": "Học bao lâu thì kịp ngày thi {ex}?",
-   "pickLabel": "Gói gợi ý cho lộ trình này"
+   "pickLabel": "Gói gợi ý cho lộ trình này",
+   "mobile": "fold"
   },
   "hoc-phi": {
    "on": true,
@@ -692,7 +701,8 @@
    "h2": "Học thêm theo module khi bạn cần",
    "p": "Không bắt buộc mua. Module nào cũng có vài bài học thử miễn phí trong app, thấy hợp rồi hãy mua.",
    "note": "Mua một lần, dùng mãi miễn là bạn còn ít nhất một khóa đang trong hạn. Mua từ 2 module được giảm {discount} trên tổng tiền.",
-   "home": false
+   "home": false,
+   "mobile": "fold"
   },
   "hoi-dap": {
    "on": true,
@@ -726,13 +736,15 @@
    "h2": "Mở app là biết hôm nay học gì",
    "p": "App dẫn bạn từng bước, từ buổi học đầu tiên đến ngày thi. Không phải tự đi tìm bài, không bị rối giữa quá nhiều mục.",
    "h2Exam": "Luyện {ex} theo từng bước, không phải tự mò",
-   "pExam": "Từ buổi học đầu tiên đến ngày thi {ex}, app dẫn bạn từng bước. Không phải tự đi tìm bài, không bị rối giữa quá nhiều mục."
+   "pExam": "Từ buổi học đầu tiên đến ngày thi {ex}, app dẫn bạn từng bước. Không phải tự đi tìm bài, không bị rối giữa quá nhiều mục.",
+   "mobile": "fold"
   },
   "mentor-them": {
    "on": true,
    "eyebrow": "Mentor",
    "h2": "Tự học, nhưng không phải một mình",
-   "p": "Cần người kèm thì chọn gói Trọn bộ + Mentor: học cả lộ trình, kèm 3 tháng hỏi Mentor không giới hạn."
+   "p": "Cần người kèm thì chọn gói Trọn bộ + Mentor: học cả lộ trình, kèm 3 tháng hỏi Mentor không giới hạn.",
+   "mobile": "fold"
   }
  },
  "pains": [

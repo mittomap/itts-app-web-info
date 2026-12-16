@@ -983,3 +983,24 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 }
 /* Màn đầu (16/12/2026): khối ngay sau dải số liệu kéo lên gần hơn để tiêu đề mục kế tiếp ló ra ở cuối màn đầu, gợi người xem cuộn tiếp */
 .hero-band+.wrap+.sec{padding-top:clamp(32px,3vw,40px)}
+
+/* Điện thoại gọn hơn (16/12/2026): mỗi khối chọn cách hiện trên điện thoại ở Quản trị web (sections.<khối>.mobile) */
+.m-more{display:none}
+@media (max-width:760px){
+  .m-hide{display:none!important}
+  .m-fold:not(.m-open) .sec-h>p{display:none}
+  .m-fold:not(.m-open) .wrap>:not(.sec-h){display:none!important}
+  .m-fold:not(.m-open) .m-more{display:inline-flex;margin-top:14px;gap:6px}
+  .m-fold:not(.m-open) .sec-h{margin-bottom:0}
+  /* Tính năng chi tiết: thẻ vuốt ngang, mỗi tính năng một thẻ; bỏ dòng đánh dấu và chú thích nổi cho gọn */
+  .m-swipe .feats{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none}
+  .m-swipe .feats::-webkit-scrollbar{display:none}
+  .m-swipe .feat,.m-swipe .feat.rev{flex:0 0 86%;scroll-snap-align:center;display:flex;flex-direction:column;gap:14px;padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+  .m-swipe .feat+.feat{border-top:1px solid var(--line)}
+  .m-swipe .feat .txt{order:0}
+  .m-swipe .feat h3{font-size:20px;margin:6px 0 8px}
+  .m-swipe .feat .txt>p{font-size:15px}
+  .m-swipe .feat ul,.m-swipe .feat .titles,.m-swipe .feat .co{display:none}
+  .m-swipe .feat .pic.ph .phone{max-width:200px}
+  .m-swipe .rv{opacity:1;transform:none}
+}

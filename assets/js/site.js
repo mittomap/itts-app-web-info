@@ -84,6 +84,13 @@
     var t0 = null, step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (el.dataset.suffix || ''); if (k < 1) requestAnimationFrame(step); };
     el.textContent = '0' + (el.dataset.suffix || ''); requestAnimationFrame(step);
   };
+  /* Khối thu gọn trên điện thoại: bấm Xem thêm thì mở; bấm link tới chỗ nằm trong khối thu gọn thì mở khối đó trước */
+  var mOpen = function (el) { var f = el && el.closest && el.closest('.m-fold'); if (f && !f.classList.contains('m-open')) { f.classList.add('m-open'); var b = f.querySelector('[data-m-more]'); if (b) b.setAttribute('aria-expanded', 'true'); } };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-m-more]'); if (b) { mOpen(b); return; }
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { try { mOpen(document.querySelector(a.getAttribute('href'))); } catch (x) {} }
+  }, true);
+  if (location.hash.length > 1) { try { mOpen(document.querySelector(location.hash)); } catch (x) {} }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('in'); $$('[data-count]', e.target).forEach(count); io.unobserve(e.target); });

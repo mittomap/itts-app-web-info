@@ -103,13 +103,16 @@
     const device = (ref, alt, eager, useClip = true) => { const c = useClip && CLIP_OF[ref]; return `<div class="${devOf(ref)}">${c && clips.has(c) ? clip(c, alt) : img(ref, alt, eager)}</div>`; };
 
     /* ---------- Khối dùng chung ---------- */
+    /* Trên điện thoại (admin › từng khối › Trên điện thoại): show = đầy đủ, fold = chỉ tiêu đề + nút Xem thêm, hide = ẩn, swipe = thẻ vuốt ngang (Tính năng chi tiết) */
+    const mob = (k) => ({ fold: ' m-fold', hide: ' m-hide', swipe: ' m-swipe' })[(SEC[k] || {}).mobile] || '';
+    const moreBtn = (k) => (SEC[k] || {}).mobile === 'fold' ? `<button type="button" class="btn btn-sm b-r m-more" data-m-more aria-expanded="false"><span${K('settings.mobileMore')}>${T(S.mobileMore || 'Xem thêm')}</span>${ic('down', 16)}</button>` : '';
     const sec = (id, k, inner, opt = {}) => {
       const s = SEC[k] || {}, ex = VARS.ex;
       const eb = opt.eyebrow != null ? opt.eyebrow : (ex && s.eyebrowExam) || s.eyebrow;
       const h2 = opt.h2 != null ? opt.h2 : (ex && s.h2Exam) || s.h2;
       const p = opt.p != null ? opt.p : (ex && s.pExam) || s.p;
       const kk = (f) => K(`sections.${k}.${ex && s[f + 'Exam'] && opt[f] == null ? f + 'Exam' : f}`);
-      return `<section class="sec${opt.cls ? ' ' + opt.cls : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${opt.center ? ' c' : ''} rv"><div class="eyebrow"${opt.ekey ? K(opt.ekey) : kk('eyebrow')}>${T(eb)}</div><h2${opt.hkey ? K(opt.hkey) : kk('h2')}>${T(h2)}</h2>${p ? `<p${opt.pkey ? K(opt.pkey) : kk('p')}>${T(p)}</p>` : ''}</div>${inner}</div></section>`;
+      return `<section class="sec${opt.cls ? ' ' + opt.cls : ''}${mob(k)}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${opt.center ? ' c' : ''} rv"><div class="eyebrow"${opt.ekey ? K(opt.ekey) : kk('eyebrow')}>${T(eb)}</div><h2${opt.hkey ? K(opt.hkey) : kk('h2')}>${T(h2)}</h2>${p ? `<p${opt.pkey ? K(opt.pkey) : kk('p')}>${T(p)}</p>` : ''}${moreBtn(k)}</div>${inner}</div></section>`;
     };
     const checks = (L, key) => `<ul>${L.map((t, i) => `<li>${ic('check')}<span${K(key + '.' + i)}>${T(t)}</span></li>`).join('')}</ul>`;
     const say = (mood, text, key) => `<div class="say">${art(DEF, mood)}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span${K(key)}>${T(text)}</span></p></div>`;
@@ -572,7 +575,7 @@ ${fabBlock()}
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
       on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
             on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
-      on('chi-tiet') ? `<section class="sec sec-tight"><div class="wrap">${FEATS(ex)}${ctaRow('chiTiet', 'Thấy hợp với cách học này?', 'Đăng ký học', 'full', ex, 'Xem học phí')}</div></section>` : '',
+      on('chi-tiet') ? `<section class="sec sec-tight${mob('chi-tiet')}"><div class="wrap"><div class="feats">${FEATS(ex)}</div>${ctaRow('chiTiet', 'Thấy hợp với cách học này?', 'Đăng ký học', 'full', ex, 'Xem học phí')}</div></section>` : '',
     ].join('\n');
     /* Tiện ích, Bạn đồng hành đặt sau Học phí (16/12/2026): người xem tới bảng giá sớm hơn, các khối phụ đọc thêm sau khi đã biết giá */
     const extras = () => [
@@ -745,6 +748,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
   render.EXTRA_ICONS = {
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
     star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
     tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
