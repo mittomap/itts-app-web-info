@@ -88,7 +88,8 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('in'); $$('[data-count]', e.target).forEach(count); io.unobserve(e.target); });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    $$('.rv').forEach(function (el) { io.observe(el); });
+    /* Phần đã ló trong màn đầu lúc vừa tải thì hiện luôn (không chờ cuộn), để cuối màn đầu không bị trống */
+    $$('.rv').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('in'); $$('[data-count]', el).forEach(count); } else io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   var clips = $$('video[data-clip]');
