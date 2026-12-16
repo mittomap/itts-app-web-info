@@ -102,3 +102,4 @@ a{color:var(--redI)}
 .pw-box .ad-in{padding-right:42px;width:100%}
 .pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;background:none;border-radius:8px;color:var(--mute);cursor:pointer}
 .pw-eye:hover,.pw-eye.on{color:var(--ink);background:var(--redT)}
+.ad-ni>span.ad-tag{overflow:visible}
