@@ -39,7 +39,7 @@ jobs:
           npm install --no-audit --no-fund >/dev/null
           node -e "
             const db = require('./server/db');
-            db.q('select id from content_versions where deployed_at is null order by id desc limit 1')
+            db.q('select id from web_content_versions where deployed_at is null order by id desc limit 1')
               .then((r) => { console.log('id=' + (r.rows[0] ? r.rows[0].id : '')); return db.close(); })
               .catch((e) => { console.log('id='); console.error('::warning::' + e.message); });
           " | tee -a $GITHUB_OUTPUT

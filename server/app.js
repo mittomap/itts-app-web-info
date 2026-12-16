@@ -59,17 +59,17 @@ async function currentUser(req, { allowMustChange = false } = {}) {
   const tok = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
   if (!tok) fail(401, 'no_session', 'Bạn chưa đăng nhập');
   const r = await db.q(
-    `update sessions set last_seen_at = now(), expires_at = greatest(expires_at, now() + interval '${SESSION_DAYS} days')
+    `update web_sessions set last_seen_at = now(), expires_at = greatest(expires_at, now() + interval '${SESSION_DAYS} days')
        where token_hash = $1 and expires_at > now() returning user_id`, [sha(tok)]);
   if (!r.rows.length) fail(401, 'no_session', 'Phiên đăng nhập đã hết hạn, đăng nhập lại nhé');
-  const u = (await db.q('select * from users where id = $1', [r.rows[0].user_id])).rows[0];
+  const u = (await db.q('select * from web_users where id = $1', [r.rows[0].user_id])).rows[0];
   if (!u || u.disabled) fail(403, 'disabled', 'Tài khoản đang tạm khóa, liên hệ người quản trị');
   u.tokenHash = sha(tok);
   if (u.must_change && !allowMustChange) fail(403, 'must_change', 'Cần đổi mật khẩu tạm trước khi tiếp tục');
   return u;
 }
 const need = (u, what) => { if (!CAN[what].includes(u.role)) fail(403, 'forbidden', 'Tài khoản chưa có quyền làm việc này'); };
-const log = (by, action, target, detail) => db.q('insert into admin_log (by_id, action, target, detail) values ($1, $2, $3, $4)', [by, action, String(target || ''), detail ? JSON.stringify(detail) : null]);
+const log = (by, action, target, detail) => db.q('insert into web_admin_log (by_id, action, target, detail) values ($1, $2, $3, $4)', [by, action, String(target || ''), detail ? JSON.stringify(detail) : null]);
 
 /* ---------- Đăng nhập ---------- */
 async function login(req, b) {
@@ -77,21 +77,21 @@ async function login(req, b) {
   if (!name || !pw) fail(400, 'bad_login', 'Nhập tên đăng nhập và mật khẩu');
   const ip = ipOf(req);
   const f = (await db.q(
-    `select (select count(*) from login_fails where login = $1 and at > now() - interval '15 minutes')::int as l,
-            (select count(*) from login_fails where ip = $2 and $2 <> '' and at > now() - interval '15 minutes')::int as i`, [name, ip])).rows[0];
+    `select (select count(*) from web_login_fails where login = $1 and at > now() - interval '15 minutes')::int as l,
+            (select count(*) from web_login_fails where ip = $2 and $2 <> '' and at > now() - interval '15 minutes')::int as i`, [name, ip])).rows[0];
   if (f.l >= 8 || f.i >= 30) fail(429, 'too_many', 'Sai mật khẩu nhiều lần, đợi 15 phút rồi thử lại');
-  const u = (await db.q(`select * from users where lower(username) = $1 or (email <> '' and lower(email) = $1) order by (lower(username) = $1) desc limit 1`, [name])).rows[0];
+  const u = (await db.q(`select * from web_users where lower(username) = $1 or (email <> '' and lower(email) = $1) order by (lower(username) = $1) desc limit 1`, [name])).rows[0];
   if (!u || !checkPw(pw, u.password_hash)) {
-    await db.q('insert into login_fails (login, ip) values ($1, $2)', [name, ip]);
+    await db.q('insert into web_login_fails (login, ip) values ($1, $2)', [name, ip]);
     fail(400, 'wrong_password', 'Tên đăng nhập hoặc mật khẩu chưa đúng');
   }
   if (u.disabled) fail(403, 'disabled', 'Tài khoản đang tạm khóa, liên hệ người quản trị');
   const token = crypto.randomBytes(32).toString('base64url');
-  await db.q(`insert into sessions (token_hash, user_id, ua, expires_at) values ($1, $2, $3, now() + interval '${SESSION_DAYS} days')`,
+  await db.q(`insert into web_sessions (token_hash, user_id, ua, expires_at) values ($1, $2, $3, now() + interval '${SESSION_DAYS} days')`,
     [sha(token), u.id, String(req.headers['user-agent'] || '').slice(0, 200)]);
-  await db.q('delete from sessions where user_id = $1 and expires_at < now()', [u.id]);
-  await db.q('update users set last_login_at = now() where id = $1', [u.id]);
-  await db.q(`delete from login_fails where at < now() - interval '1 day'`);
+  await db.q('delete from web_sessions where user_id = $1 and expires_at < now()', [u.id]);
+  await db.q('update web_users set last_login_at = now() where id = $1', [u.id]);
+  await db.q(`delete from web_login_fails where at < now() - interval '1 day'`);
   return { token, user: pubUser(u) };
 }
 
@@ -101,15 +101,15 @@ async function changePassword(u, b) {
   if (!u.must_change && !checkPw(String(b.old || ''), u.password_hash)) fail(400, 'wrong_password', 'Mật khẩu hiện tại chưa đúng');
   if (weakPw(nw, u)) fail(400, 'weak_password', 'Mật khẩu mới cần ít nhất 8 ký tự, không trùng tên đăng nhập hay email, không dùng mật khẩu dễ đoán');
   if (checkPw(nw, u.password_hash)) fail(400, 'same_password', 'Mật khẩu mới phải khác mật khẩu cũ');
-  const r = await db.q('update users set password_hash = $2, must_change = false where id = $1 returning *', [u.id, hashPw(nw)]);
-  await db.q('delete from sessions where user_id = $1 and token_hash <> $2', [u.id, u.tokenHash]); /* đăng xuất các máy khác */
+  const r = await db.q('update web_users set password_hash = $2, must_change = false where id = $1 returning *', [u.id, hashPw(nw)]);
+  await db.q('delete from web_sessions where user_id = $1 and token_hash <> $2', [u.id, u.tokenHash]); /* đăng xuất các máy khác */
   await log(u.id, 'password.change', u.username);
   return { user: pubUser(r.rows[0]) };
 }
 
 /* ---------- Tài khoản nhân sự ---------- */
 async function listUsers() {
-  return { users: (await db.q(`select ${USER_COLS} from users order by disabled, role, lower(username)`)).rows };
+  return { users: (await db.q(`select ${USER_COLS} from web_users order by disabled, role, lower(username)`)).rows };
 }
 async function addUser(me, b) {
   const username = String(b.username || '').trim(), email = String(b.email || '').trim().toLowerCase();
@@ -117,8 +117,8 @@ async function addUser(me, b) {
   if (!okEmail(email)) fail(400, 'bad_email', 'Email chưa đúng');
   if (!ROLES.includes(b.role)) fail(400, 'bad_role', 'Chọn vai trò');
   if (String(b.password || '').length < 8) fail(400, 'weak_password', 'Mật khẩu tạm cần ít nhất 8 ký tự');
-  if ((await db.q('select 1 from users where lower(username) = lower($1)', [username])).rows.length) fail(400, 'username_taken', 'Tên đăng nhập đã có người dùng');
-  const r = await db.q(`insert into users (username, email, name, role, password_hash, must_change) values ($1, $2, $3, $4, $5, true) returning ${USER_COLS}`,
+  if ((await db.q('select 1 from web_users where lower(username) = lower($1)', [username])).rows.length) fail(400, 'username_taken', 'Tên đăng nhập đã có người dùng');
+  const r = await db.q(`insert into web_users (username, email, name, role, password_hash, must_change) values ($1, $2, $3, $4, $5, true) returning ${USER_COLS}`,
     [username, email, String(b.name || '').trim().slice(0, 80), b.role, hashPw(b.password)]);
   await log(me.id, 'user.add', username, { role: b.role });
   return { user: r.rows[0] };
@@ -134,9 +134,9 @@ async function patchUser(me, id, b) {
   if (b.password) { if (String(b.password).length < 8) fail(400, 'weak_password', 'Mật khẩu tạm cần ít nhất 8 ký tự'); add('password_hash', hashPw(b.password)); sets.push('must_change = true'); }
   if (!sets.length) fail(400, 'nothing', 'Không có gì để sửa');
   if (id === me.id && ((b.role !== undefined && b.role !== 'admin') || b.disabled)) fail(400, 'self', 'Không tự bỏ quyền quản trị hay tự khóa tài khoản của mình');
-  const r = await db.q(`update users set ${sets.join(', ')} where id = $1 returning ${USER_COLS}`, p);
+  const r = await db.q(`update web_users set ${sets.join(', ')} where id = $1 returning ${USER_COLS}`, p);
   if (!r.rows.length) fail(404, 'not_found', 'Không tìm thấy tài khoản');
-  if ((b.disabled || b.password) && id !== me.id) await db.q('delete from sessions where user_id = $1', [id]); /* khóa hay đặt lại mật khẩu: đăng xuất mọi máy */
+  if ((b.disabled || b.password) && id !== me.id) await db.q('delete from web_sessions where user_id = $1', [id]); /* khóa hay đặt lại mật khẩu: đăng xuất mọi máy */
   const d = Object.assign({}, b); if (d.password) d.password = '(đặt mật khẩu tạm)';
   await log(me.id, 'user.update', r.rows[0].username, d);
   return { user: r.rows[0] };
@@ -147,7 +147,7 @@ const clip = (v, n = 600) => String(v == null ? '' : v).slice(0, n);
 
 /* Nội dung web đang chạy (bản xuất bản mới nhất, chưa có thì file src/noi-dung.json đi kèm) */
 async function liveContent() {
-  const r = await db.q('select data from content_versions order by id desc limit 1');
+  const r = await db.q('select data from web_content_versions order by id desc limit 1');
   if (r.rows.length) return r.rows[0].data;
   try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'noi-dung.json'), 'utf8')); } catch (e) { return {}; }
 }
@@ -171,13 +171,13 @@ async function addLead(req, b) {
   if (name.length < 2) fail(400, 'bad_name', 'Bạn nhập họ tên giúp trung tâm nhé');
   if (!/^0\d{9}$/.test(phone)) fail(400, 'bad_phone', 'Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0');
   const ip = ipOf(req);
-  const n = +(await db.q(`select count(*) from leads where ip = $1 and $1 <> '' and created_at > now() - interval '1 hour'`, [ip])).rows[0].count;
+  const n = +(await db.q(`select count(*) from web_leads where ip = $1 and $1 <> '' and created_at > now() - interval '1 hour'`, [ip])).rows[0].count;
   if (n >= 15) fail(429, 'too_many', 'Bạn đã gửi nhiều lần, trung tâm sẽ gọi lại sớm');
-  const dup = (await db.q(`select id from leads where phone = $1 and created_at > now() - interval '2 minutes' and coalesce(data->>'plan', '') = $2 and coalesce(data->>'note', '') = $3`, [phone, clip(b.plan), clip(b.note)])).rows[0];
+  const dup = (await db.q(`select id from web_leads where phone = $1 and created_at > now() - interval '2 minutes' and coalesce(data->>'plan', '') = $2 and coalesce(data->>'note', '') = $3`, [phone, clip(b.plan), clip(b.note)])).rows[0];
   if (dup) return { ok: true, id: +dup.id, dup: true }; /* bấm gửi 2 lần */
   const data = {}; LEAD_FIELDS.forEach((k) => { if (b[k] !== undefined && b[k] !== '') data[k] = clip(b[k]); });
   data.phone = phone; data.name = name;
-  const r = await db.q('insert into leads (name, phone, data, ip) values ($1, $2, $3, $4) returning id', [name, phone, JSON.stringify(data), ip]);
+  const r = await db.q('insert into web_leads (name, phone, data, ip) values ($1, $2, $3, $4) returning id', [name, phone, JSON.stringify(data), ip]);
   await copyToSheet(data);
   return { ok: true, id: +r.rows[0].id };
 }
@@ -186,13 +186,13 @@ async function listLeads(query) {
   const lim = Math.min(5000, Math.max(1, parseInt(query.limit, 10) || 2000));
   const rows = (await db.q(
     `select l.id, l.name, l.phone, l.data, l.status, l.handled, l.created_at, l.updated_at, u.username as updated_by
-       from leads l left join users u on u.id = l.updated_by order by l.created_at desc limit $1`, [lim])).rows;
-  const total = +(await db.q('select count(*) from leads')).rows[0].count;
+       from web_leads l left join web_users u on u.id = l.updated_by order by l.created_at desc limit $1`, [lim])).rows;
+  const total = +(await db.q('select count(*) from web_leads')).rows[0].count;
   return { total, leads: rows.map((r) => Object.assign(r, { id: +r.id })) };
 }
 async function patchLead(me, id, b) {
   if (!/^\d+$/.test(id)) fail(400, 'bad_id', 'Mã đăng ký không hợp lệ');
-  const cur = (await db.q('select * from leads where id = $1', [id])).rows[0];
+  const cur = (await db.q('select * from web_leads where id = $1', [id])).rows[0];
   if (!cur) fail(404, 'not_found', 'Không tìm thấy đăng ký này, có thể đã bị xóa');
   const data = Object.assign({}, cur.data);
   let name = cur.name, phone = cur.phone;
@@ -206,13 +206,13 @@ async function patchLead(me, id, b) {
   const status = b.status !== undefined ? clip(b.status, 40).trim() || 'Mới' : cur.status;
   const handled = b.handled !== undefined ? clip(b.handled, 1000) : cur.handled;
   const r = await db.q(
-    `update leads set name = $2, phone = $3, data = $4, status = $5, handled = $6, updated_at = now(), updated_by = $7 where id = $1
+    `update web_leads set name = $2, phone = $3, data = $4, status = $5, handled = $6, updated_at = now(), updated_by = $7 where id = $1
      returning id, name, phone, data, status, handled, created_at, updated_at`, [id, name, phone, JSON.stringify(data), status, handled, me.id]);
   return { lead: Object.assign(r.rows[0], { id: +r.rows[0].id, updated_by: me.username }) };
 }
 async function deleteLead(me, id) {
   if (!/^\d+$/.test(id)) fail(400, 'bad_id', 'Mã đăng ký không hợp lệ');
-  const r = await db.q('delete from leads where id = $1 returning name, phone', [id]);
+  const r = await db.q('delete from web_leads where id = $1 returning name, phone', [id]);
   if (!r.rows.length) fail(404, 'not_found', 'Không tìm thấy đăng ký này, có thể đã bị xóa');
   await log(me.id, 'lead.delete', r.rows[0].name + ' ' + r.rows[0].phone);
   return { ok: true };
@@ -225,42 +225,42 @@ const okContent = (d) => {
   if (JSON.stringify(d).length > MAX_CONTENT) fail(413, 'too_large', 'Nội dung quá lớn');
 };
 const verRow = (r) => r && { id: +r.id, note: r.note, by: r.by || '', at: r.created_at, deployedAt: r.deployed_at };
-const DRAFT_SQL = 'select d.data, d.rev, d.updated_at, u.username as by from content_draft d left join users u on u.id = d.updated_by where d.id = 1';
+const DRAFT_SQL = 'select d.data, d.rev, d.updated_at, u.username as by from web_content_draft d left join web_users u on u.id = d.updated_by where d.id = 1';
 const draftRow = (d) => d && { data: d.data, rev: d.rev, at: d.updated_at, by: d.by || '' };
 
 async function getContent() {
   const d = (await db.q(DRAFT_SQL)).rows[0];
-  const vs = (await db.q('select v.id, v.note, v.created_at, v.deployed_at, u.username as by from content_versions v left join users u on u.id = v.by_id order by v.id desc limit 30')).rows;
-  const live = vs.length ? (await db.q('select data from content_versions where id = $1', [vs[0].id])).rows[0].data : null;
+  const vs = (await db.q('select v.id, v.note, v.created_at, v.deployed_at, u.username as by from web_content_versions v left join web_users u on u.id = v.by_id order by v.id desc limit 30')).rows;
+  const live = vs.length ? (await db.q('select data from web_content_versions where id = $1', [vs[0].id])).rows[0].data : null;
   return { draft: draftRow(d) || null, published: verRow(vs[0]) || null, live, versions: vs.map(verRow) };
 }
 async function saveDraft(me, b) {
   okContent(b.data);
   return db.tx(async (c) => {
-    const cur = (await c.query('select rev from content_draft where id = 1 for update')).rows[0];
+    const cur = (await c.query('select rev from web_content_draft where id = 1 for update')).rows[0];
     if (cur && (+b.rev || 0) !== cur.rev && !b.force) return { conflict: true, draft: draftRow((await c.query(DRAFT_SQL)).rows[0]) };
     const r = cur
-      ? await c.query('update content_draft set data = $1, rev = rev + 1, updated_by = $2, updated_at = now() where id = 1 returning rev, updated_at', [JSON.stringify(b.data), me.id])
-      : await c.query('insert into content_draft (id, data, updated_by) values (1, $1, $2) returning rev, updated_at', [JSON.stringify(b.data), me.id]);
+      ? await c.query('update web_content_draft set data = $1, rev = rev + 1, updated_by = $2, updated_at = now() where id = 1 returning rev, updated_at', [JSON.stringify(b.data), me.id])
+      : await c.query('insert into web_content_draft (id, data, updated_by) values (1, $1, $2) returning rev, updated_at', [JSON.stringify(b.data), me.id]);
     return { ok: true, rev: r.rows[0].rev, at: r.rows[0].updated_at, by: me.username };
   });
 }
 async function publish(me, b) {
-  const d = (await db.q('select d.data, d.rev, d.updated_at, u.username as by from content_draft d left join users u on u.id = d.updated_by where d.id = 1')).rows[0];
+  const d = (await db.q('select d.data, d.rev, d.updated_at, u.username as by from web_content_draft d left join web_users u on u.id = d.updated_by where d.id = 1')).rows[0];
   if (!d) fail(400, 'no_draft', 'Chưa có bản nháp để xuất bản: bấm Lưu thay đổi trước');
   /* Người xuất bản phải đang xem đúng bản nháp mới nhất (người khác vừa lưu thì xem lại trước) */
   if (b.rev != null && +b.rev !== d.rev) fail(409, 'stale', `Bản nháp vừa được ${d.by || 'người khác'} lưu lúc ${new Date(d.updated_at).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' })}. Đã tải bản mới, xem lại rồi bấm Xuất bản.`);
-  const last = (await db.q('select data from content_versions order by id desc limit 1')).rows[0];
+  const last = (await db.q('select data from web_content_versions order by id desc limit 1')).rows[0];
   if (last && JSON.stringify(last.data) === JSON.stringify(d.data)) fail(400, 'same', 'Bản nháp giống hệt bản đã xuất bản, không có gì để xuất bản');
-  const r = await db.q('insert into content_versions (data, note, by_id) values ($1, $2, $3) returning id, note, created_at, deployed_at', [JSON.stringify(d.data), clip(b.note, 200), me.id]);
+  const r = await db.q('insert into web_content_versions (data, note, by_id) values ($1, $2, $3) returning id, note, created_at, deployed_at', [JSON.stringify(d.data), clip(b.note, 200), me.id]);
   await log(me.id, 'content.publish', 'v' + r.rows[0].id, { note: clip(b.note, 200) });
   return { version: verRow(Object.assign(r.rows[0], { by: me.username })) };
 }
 async function restore(me, b) {
-  const v = (await db.q('select data from content_versions where id = $1', [+b.id || 0])).rows[0];
+  const v = (await db.q('select data from web_content_versions where id = $1', [+b.id || 0])).rows[0];
   if (!v) fail(404, 'not_found', 'Không tìm thấy bản này');
-  await db.q(`insert into content_draft (id, data, updated_by) values (1, $1, $2)
-              on conflict (id) do update set data = excluded.data, rev = content_draft.rev + 1, updated_by = excluded.updated_by, updated_at = now()`, [JSON.stringify(v.data), me.id]);
+  await db.q(`insert into web_content_draft (id, data, updated_by) values (1, $1, $2)
+              on conflict (id) do update set data = excluded.data, rev = web_content_draft.rev + 1, updated_by = excluded.updated_by, updated_at = now()`, [JSON.stringify(v.data), me.id]);
   await log(me.id, 'content.restore', 'v' + b.id);
   return getContent();
 }
@@ -282,14 +282,14 @@ async function route(req) {
 
   if (p === '/api/health' && m === 'GET') {
     let dbOk = false;
-    try { await db.q('select 1 from users limit 1'); dbOk = true; } catch (e) { /* chưa nối database hoặc chưa tạo bảng */ }
+    try { await db.q('select 1 from web_users limit 1'); dbOk = true; } catch (e) { /* chưa nối database hoặc chưa tạo bảng */ }
     return { ok: true, db: dbOk, v: 1 };
   }
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
   if (p === '/api/auth/login' && m === 'POST') return login(req, body);
   if (p === '/api/auth/logout' && m === 'POST') {
     const tok = String(req.headers.authorization || '').replace(/^Bearer /, '').trim();
-    if (tok) await db.q('delete from sessions where token_hash = $1', [sha(tok)]);
+    if (tok) await db.q('delete from web_sessions where token_hash = $1', [sha(tok)]);
     return { ok: true };
   }
   if (p === '/api/auth/password' && m === 'POST') return changePassword(await currentUser(req, { allowMustChange: true }), body);

@@ -11,17 +11,17 @@ const db = require('../server/db');
 const FILE = path.join(__dirname, '..', 'src', 'noi-dung.json');
 
 async function pull(file = FILE) {
-  const r = (await db.q('select id, data, deployed_at from content_versions order by id desc limit 1')).rows[0];
+  const r = (await db.q('select id, data, deployed_at from web_content_versions order by id desc limit 1')).rows[0];
   if (!r || r.deployed_at) return { changed: false, id: r ? +r.id : 0 };
   let cur = null; try { cur = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { /* chưa có file */ }
   const same = JSON.stringify(cur) === JSON.stringify(r.data);
   if (!same) fs.writeFileSync(file, JSON.stringify(r.data, null, 1) + '\n');
   return { changed: !same, id: +r.id };
 }
-const markDeployed = (id) => db.q('update content_versions set deployed_at = now() where id <= $1 and deployed_at is null', [+id || 0]);
+const markDeployed = (id) => db.q('update web_content_versions set deployed_at = now() where id <= $1 and deployed_at is null', [+id || 0]);
 // Ghi "đã lên web" cho bản mới nhất nếu nội dung của nó chính là file vừa đăng
 async function markLive(file = FILE) {
-  const r = (await db.q('select id, data from content_versions where deployed_at is null order by id desc limit 1')).rows[0];
+  const r = (await db.q('select id, data from web_content_versions where deployed_at is null order by id desc limit 1')).rows[0];
   if (!r) return 0;
   let cur = null; try { cur = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return 0; }
   if (JSON.stringify(cur) !== JSON.stringify(r.data)) return 0;
@@ -36,7 +36,7 @@ if (require.main === module) {
     if (!db.dbUrl()) { console.log('changed=false'); console.log('id=0'); return; }
     const i = process.argv.indexOf('--da-len');
     if (i > 0) { const id = await markLive(); console.log(id ? 'Đã ghi bản ' + id + ' lên web' : 'Không có bản xuất bản nào đang chờ'); }
-    else { const r = await pull(); console.log('changed=' + r.changed); console.log('id=' + r.id); }
+    else { const r = await pull().catch((e) => { if (e.code === '42P01') return { changed: false, id: 0 }; throw e; }); /* chưa tạo bảng */ console.log('changed=' + r.changed); console.log('id=' + r.id); }
     await db.close();
   })().catch((e) => { console.error('Lỗi đọc nội dung từ database:', e.message); process.exit(1); });
 }

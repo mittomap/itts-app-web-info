@@ -67,10 +67,14 @@ jobs:
       - name: Cài thư viện
         run: npm install --no-audit --no-fund
 
+      # Tạo / cập nhật bảng trong database thật (chỉ thêm bảng web_*, không xóa, không đụng bảng khác). Chưa có URL_DATABASE thì bỏ qua.
+      - name: Tạo bảng database
+        run: node server/migrate.js
+
       # Bản Quản trị web đã xuất bản mà chưa lên web (database) → src/noi-dung.json. Chưa có URL_DATABASE thì bỏ qua.
       - name: Lấy nội dung đã xuất bản
         id: noidung
-        run: node scripts/lay-noi-dung.js | tee -a $GITHUB_OUTPUT
+        run: set -o pipefail; node scripts/lay-noi-dung.js | tee -a $GITHUB_OUTPUT
 
       - name: Xem app có đổi không
         id: check
@@ -129,10 +133,6 @@ jobs:
           rm -rf _app _site && mkdir _site
           cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets vstep aptis chinh-sach-bao-mat quan-tri _site/
           [ -f CNAME ] && cp CNAME _site/ || true
-
-      # Tạo / cập nhật bảng trong database thật (chỉ thêm, không xóa dữ liệu). Chưa có URL_DATABASE thì bỏ qua.
-      - name: Tạo bảng database
-        run: node server/migrate.js
 
       # thetutors.edu.vn chạy trên Vercel. Dựng bằng chính vercel.json (npm run build rồi gom vào public/) và đăng bản production.
       # Chỉ chạy khi đã có VERCEL_TOKEN và VERCEL_PROJECT_ID; chạy trước GitHub Pages để Pages trục trặc cũng không chặn trang chính.
