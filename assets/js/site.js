@@ -19,17 +19,20 @@
     UTM = Object.keys(got).length ? Object.assign(got, { landing: location.pathname, ref: (document.referrer || '').slice(0, 200) }) : (old || { landing: location.pathname, ref: (document.referrer || '').slice(0, 200) });
     sessionStorage.setItem('itts-utm', JSON.stringify(UTM));
   } catch (e) { /* chế độ riêng tư */ }
+  /* Tên sự kiện đo lường (bảng đầy đủ: docs/do-luong.md): gửi form thành công = generate_lead (sự kiện chính, chuyển đổi quảng cáo);
+     Zalo, gọi, Messenger, fanpage, gửi lộ trình = contact; mở app = select_content; học thử = try_demo (không tính là liên hệ) */
+  var EVN = function (kind) { return kind === 'lead' ? 'generate_lead' : kind === 'app' ? 'select_content' : kind === 'try' ? 'try_demo' : 'contact'; };
   var track = function (kind, label) {
     try {
+      var ev = EVN(kind), base = { method: label, channel: kind, page_path: location.pathname };
       if (window.gtag) {
-        /* Chỉ form gửi thành công mới tính là Lead (chuyển đổi quảng cáo); bấm Zalo, gọi, mở app là sự kiện liên hệ */
-        gtag('event', kind === 'app' ? 'select_content' : kind === 'lead' ? 'generate_lead' : 'contact', Object.assign({ method: label, page_path: location.pathname }, UTM));
+        gtag('event', ev, Object.assign({}, base, UTM));
         if (kind === 'lead' && window.ITTS_ADS_LEAD) gtag('event', 'conversion', { send_to: window.ITTS_ADS_LEAD });
       }
-      /* Có Google Tag Manager thì đẩy sự kiện vào dataLayer để GTM bắt (trigger Custom Event: generate_lead, contact, select_content) */
-      if (window.ITTS_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: kind === 'app' ? 'select_content' : kind === 'lead' ? 'generate_lead' : 'contact', method: label, page_path: location.pathname }, UTM));
-      if (window.fbq) fbq('track', kind === 'app' ? 'ViewContent' : kind === 'lead' ? 'Lead' : 'Contact', { content_name: label });
-      if (window.ttq) ttq.track(kind === 'app' ? 'ViewContent' : kind === 'lead' ? 'SubmitForm' : 'Contact', { content_name: label });
+      /* Có Google Tag Manager thì đẩy sự kiện vào dataLayer để GTM bắt (trigger Custom Event cùng tên) */
+      if (window.ITTS_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, base, UTM));
+      if (window.fbq) fbq('track', ev === 'generate_lead' ? 'Lead' : ev === 'contact' ? 'Contact' : 'ViewContent', { content_name: label });
+      if (window.ttq) ttq.track(ev === 'generate_lead' ? 'SubmitForm' : ev === 'contact' ? 'Contact' : 'ViewContent', { content_name: label });
     } catch (err) { /* không chặn thao tác */ }
   };
 

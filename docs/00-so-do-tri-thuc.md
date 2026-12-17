@@ -68,6 +68,7 @@
 | CI/CD, Vercel, tên miền | README "Triển khai tự động", "Tên miền riêng" |
 | Vận hành lâu dài, báo cáo sức khỏe, sao lưu | `docs/bao-tri.md` |
 | Landing quảng cáo | `docs/landing-quang-cao.md` |
+| Đo lường (GTM, GA4, Search Console, sự kiện, tài khoản máy web-bot) | `docs/do-luong.md` |
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
 | Tải ảnh lên (logo, biểu tượng tab, ảnh chia sẻ, ảnh khối, Thư viện ảnh, bảng `web_images`) | `docs/anh-tai-len.md` |
 | Địa chỉ app (một ô `settings.appUrl`), việc tồn chuyển app sang app.thetutors.edu.vn | `docs/bao-tri.md` mục 7 |
