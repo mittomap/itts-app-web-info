@@ -67,6 +67,7 @@
 | CI/CD, Vercel, tên miền | README "Triển khai tự động", "Tên miền riêng" |
 | Vận hành lâu dài, báo cáo sức khỏe, sao lưu | `docs/bao-tri.md` |
 | Landing quảng cáo | `docs/landing-quang-cao.md` |
+| Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
 
 ## 5. Liên kết web ↔ app (repo `itts-appweb`)
 
