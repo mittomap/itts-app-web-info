@@ -17,7 +17,7 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 | Trang › Trang không tìm thấy (trang mới) | Nhãn, tiêu đề, lời dẫn, nút, tiêu đề tab, mô tả của trang 404 | `notFound.*` |
 | Khối giá & đăng ký › Popup & form đăng ký | Thẻ **Nhãn ô và form** (họ tên, số điện thoại, gợi ý số, kỳ thi, chưa biết, bậc, chưa rõ, dự kiến thi, ghi chú, không bắt buộc) và thẻ **Thông báo khi gửi** (3 báo lỗi, gửi trùng, đang gửi, gửi không được, gửi xong, chép sang Zalo, nút mở lại Zalo) | `leadForm.*` |
 | Khối giá & đăng ký › Lập lộ trình | Thẻ **Nhãn các ô**, **Kết quả và lời bé** (6 trường hợp kịp/chưa kịp, câu bé nói), **Gói gợi ý trong kết quả** (tên gói, lý do gợi ý). Khung xem trước mở trang VSTEP vì khối này không hiện ở trang chủ | `sections.lap-lo-trinh.*` |
-| Khối giá & đăng ký › Học phí | Tên thẻ Khóa lẻ, dòng dưới giá của 3 thẻ (`{gia}`, `{thang}`, `{n}`) | `sections.hoc-phi.leTitle, leSub, fullSub, fullmSub` |
+| Khối giá & đăng ký › Học phí | Tên thẻ Khóa lẻ, chữ nhỏ ngay sau giá (`leUnit` khóa lẻ, `fullUnit` Trọn bộ; `{thang}`; ghi rõ giá một khóa / một gói, trả một lần), dòng dưới giá của 3 thẻ (`{gia}`, `{thang}`, `{n}`) | `sections.hoc-phi.leTitle, leUnit, fullUnit, leSub, fullSub, fullmSub` |
 | Khối giới thiệu app › Các khóa, cấu trúc đề | Nhãn MỤC TIÊU, Nên chọn, chữ sau số buổi, số phút; tên 4 cột bảng cấu trúc đề; Quy đổi điểm: nhãn, kết quả bậc, chưa đạt, gợi ý lên bậc, cột bảng | `sections.khoa-hoc.*`, `sections.cau-truc-de.col*`, `sections.quy-doi.*` |
 | Khối giới thiệu app › Khối Bạn đồng hành | Nhãn ba câu thoại (lúc mở app, làm đúng, làm sai) | `sections.be-dong-hanh.line*` |
 | Khối uy tín & hỏi đáp › Khối Đăng ký cuối trang | Nhãn Gọi điện, Nhắn tin, Email | `sections.dang-ky.*Label` |
