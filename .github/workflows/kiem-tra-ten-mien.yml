@@ -35,3 +35,14 @@ jobs:
           curl -s --max-time 20 "https://www.$D/" | grep -oE '<title>[^<]*|rel="canonical" href="[^"]*"' | head -2 || true
           case "$W" in 30[178]\ https://$D/vstep/*) echo "www chuyển hướng đúng";; *) echo "::warning::www.$D chưa chuyển hướng về $D";; esac
           [ "$code" = "200" ] || { echo "::error::https://$D/ trả về $code"; exit 1; }
+          echo "== CSS, JS của trang (lỗi ở đây là trang hiện chữ trơn, vỡ giao diện)"
+          bad=0
+          for H in $D www.$D; do
+            html=$(curl -sL --max-time 20 "https://$H/")
+            for u in $(echo "$html" | grep -oE '(href|src)="[^"]*\.(css|js)[^"]*"' | sed -E 's/^(href|src)="//; s/"$//' | grep -v '^https\?://' | sort -u); do
+              r=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 20 "https://$H/$u")
+              echo "$H/$u → $r"
+              case "$r" in 200\ text/css*|200\ application/javascript*|200\ text/javascript*) ;; *) echo "::error::https://$H/$u trả về $r"; bad=1;; esac
+            done
+          done
+          [ $bad = 0 ] || exit 1
