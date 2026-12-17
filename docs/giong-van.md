@@ -28,7 +28,7 @@ Viết như người tư vấn am hiểu luyện thi đang trả lời đúng c�
 
 - Đọc riêng tiêu đề và câu đầu: người đọc đã biết câu trả lời chưa?
 - Các cụm cần đọc lại (không phải danh sách cấm, mà là dấu hiệu câu đang rỗng): "Trong bối cảnh hiện nay", "đóng vai trò vô cùng quan trọng", "không chỉ... mà còn..." lặp lại, "hoàn toàn miễn phí", "giúp bạn" ở mọi câu. Thử bỏ cụm đó; câu còn mơ hồ thì thay bằng hành động hoặc hệ quả cụ thể.
-- Không bịa số liệu, lời học viên, kết quả thi. Giá, chính sách, số buổi lấy từ app (biến `{...}`), không ghi cứng. Câu đã được anh duyệt (vd. "Hơn 300 học viên đã đạt mục tiêu IELTS") giữ nguyên ý.
+- Không bịa số liệu, lời học viên, kết quả thi. Giá, chính sách, số buổi lấy từ app (biến `{...}`), không ghi cứng. Câu đã được anh duyệt giữ nguyên ý. Câu "Hơn 300 học viên đã đạt mục tiêu IELTS" đã bỏ (17/12/2026, chưa có số đối chiếu); có số thật từ sale thì mới thêm lại.
 - Bỏ lời mời đăng ký đi, phần còn lại vẫn phải có ích.
 
 ## Ví dụ đã sửa (17/12/2026)
