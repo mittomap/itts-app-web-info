@@ -44,6 +44,13 @@ psql "$URL_DATABASE" -f web-db.sql   # chỉ khôi phục vào database trống 
 ```
 Bản trên GitHub chỉ giữ 90 ngày: mỗi năm tải một bản về cất riêng cùng mật khẩu `BACKUP_PASSPHRASE` (`docs/bao-tri.md`, Lịch bảo trì). Postgres của Vercel (Neon) còn có khôi phục theo thời điểm trong bảng điều khiển của Vercel (tùy gói).
 
+### Tường lửa Vercel (màn "Vercel Security Checkpoint / verifying your browser")
+
+Màn đen "verifying your browser" là **Vercel Firewall** (Attack Challenge Mode hoặc Bot Protection), bật trong bảng điều khiển Vercel, không do code. Ngày 17/12/2026 nó chặn mọi lượt mở trang chủ (kể cả máy đọc link Facebook, Zalo): khách từ quảng cáo phải chờ, link chia sẻ không có ảnh, Google chậm lập chỉ mục.
+- Xem / tắt: Actions › **Tường lửa Vercel** › Run workflow › `xem` hoặc `tat-thu-thach` (tắt Attack Challenge Mode, Bot Protection và AI bots chỉ ghi nhật ký, tắt luật tự đặt có hành động challenge; xong mở thử như trình duyệt, Facebook, Zalo).
+- Làm tay: vercel.com › project › **Firewall** › tắt **Attack Challenge Mode**; mục **Bot Management**: Bot Protection để **Log** (hoặc Off); xem tab **Rules** không có luật Challenge áp cho mọi đường dẫn.
+- Chỉ bật Attack Challenge Mode khi đang bị tấn công thật, và tắt ngay khi hết. Chống spam form và dò mật khẩu đã có ở máy chủ (bảng trên), không cần màn thử thách.
+
 ## Việc còn cần người làm
 
 - **Anh, ngay:** đăng nhập Quản trị web và đổi mật khẩu tài khoản `admin` nếu chưa đổi (mật khẩu tạm `admin` có trong repo công khai). Sau bản này, mật khẩu tạm chưa đổi sẽ hết hạn sau 3 ngày.
