@@ -31,5 +31,7 @@ jobs:
           echo "https://$D/ → $code"
           W=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' --max-time 20 "https://www.$D/vstep/" || echo "lỗi kết nối")
           echo "https://www.$D/vstep/ → $W"
+          echo "-- www trả về:"; curl -sI --max-time 20 "https://www.$D/" | grep -iE '^(HTTP|location|server|x-vercel-id)' || true
+          curl -s --max-time 20 "https://www.$D/" | grep -oE '<title>[^<]*|rel="canonical" href="[^"]*"' | head -2 || true
           case "$W" in 30[178]\ https://$D/vstep/*) echo "www chuyển hướng đúng";; *) echo "::warning::www.$D chưa chuyển hướng về $D";; esac
           [ "$code" = "200" ] || { echo "::error::https://$D/ trả về $code"; exit 1; }
