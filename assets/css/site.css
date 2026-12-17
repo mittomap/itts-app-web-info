@@ -1069,6 +1069,7 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 .lan-v3card h3{font-size:20px;margin-top:4px}
 .lan-v3card .price{font-size:clamp(32px,3.6vw,42px);font-weight:700;line-height:1.1}
 .lan-v3card .price small{font-size:15px;font-weight:500;color:var(--mute)}
+.lan-v3card .price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}.lan-v3card .price small,.price-strip .price small,.lan-or>span{white-space:nowrap}.price-strip>span{text-align:center}@media (max-width:520px){.price-strip .price small{display:block;margin-top:2px}} /* chữ nhỏ sau giá dài hơn (17/12): xuống dòng nguyên cụm, không gãy giữa chừng */
 .lan-or{font-size:14.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 .lan-or b{color:var(--ink)}
 .lan-cmp-wrap{overflow-x:auto;padding:6px}

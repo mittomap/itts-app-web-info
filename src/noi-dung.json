@@ -796,8 +796,10 @@
    "tvAsk": "Chưa biết chọn gói nào?",
    "tvBtn": "Nhận tư vấn miễn phí",
    "leTitle": "Khóa lẻ",
-   "leSub": "hoặc **{gia}** / {thang} tháng",
-   "fullSub": "Cả {n} khóa, khoảng {gia}/tháng",
+   "leUnit": "/ khóa · học trong {thang} tháng",
+   "fullUnit": "/ cả lộ trình · học trong {thang} tháng",
+   "leSub": "hoặc **{gia}** nếu học trong {thang} tháng",
+   "fullSub": "Cả {n} khóa, tương đương khoảng {gia} mỗi tháng học",
    "fullmSub": "Trọn bộ kèm {thang} tháng Mentor"
   },
   "module": {
