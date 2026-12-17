@@ -88,7 +88,7 @@
     const ST = { VSTEP: stat('VSTEP'), APTIS: stat('APTIS') };
     const ALL = { courses: D.courses.length, sessions: ST.VSTEP.sessions + ST.APTIS.sessions, practice: cnt(CN.practice, ((D.practice || {}).VSTEP || 0) + ((D.practice || {}).APTIS || 0)), mocks: cnt(CN.mocks, ((D.mocks || {}).VSTEP || 0) + ((D.mocks || {}).APTIS || 0)) };
     const numB = (v) => { const m = String(v).match(/^(\d+)(\D*)$/); return m ? `<b data-count="${m[1]}"${m[2] ? ` data-suffix="${esc(m[2])}"` : ''}>${esc(v)}</b>` : `<b>${esc(v)}</b>`; };
-    const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.courses.length / 5) * 5; const mR = (L) => { const a = L.map((c) => c.mins || 45), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(lo) : lo + '–' + hi; }; const minsTx = D.minsText || mR(D.courses);
+    const mins = Math.round(D.courses.reduce((s, c) => s + (c.mins || 45), 0) / D.courses.length / 5) * 5; const mR = (L) => { const a = L.map((c) => c.mins || 45), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(lo) : lo + '\u2060–\u2060' + hi; }; const minsTx = D.minsText || mR(D.courses);
     const perMonth = vnd(Math.min.apply(null, D.plans.map((p) => Math.round(p.price / p.months / 100) * 100)));
 
     /* ---------- Chữ: điền số liệu + định dạng nhẹ ---------- */
@@ -157,11 +157,13 @@
     };
     const devOf = (ref) => kindOf(ref) === 'dien-thoai' ? 'phone' : 'laptop';
     /* Ảnh chụp nào có clip quay thật thì phát clip */
-    const CLIP_OF = { 'dien-thoai/buoi-hoc': 'hoc-buoi-dien-thoai', 'may-tinh/buoi-hoc': 'hoc-buoi-may-tinh', 'may-tinh/doc-hieu': 'doc-hieu-may-tinh', 'dien-thoai/so-cau-sai': 'so-cau-sai-dien-thoai', 'dien-thoai/thi-thu-vstep': 'thi-thu-vstep-dien-thoai', 'dien-thoai/thi-thu-aptis': 'thi-thu-aptis-dien-thoai' };
+    const CLIP_OF = { 'dien-thoai/buoi-hoc': 'hoc-buoi-dien-thoai', 'may-tinh/buoi-hoc': 'hoc-buoi-may-tinh', 'may-tinh/doc-hieu': 'doc-hieu-may-tinh', 'dien-thoai/so-cau-sai': 'so-cau-sai-dien-thoai', 'dien-thoai/thi-thu-vstep': 'thi-thu-vstep-dien-thoai', 'dien-thoai/thi-thu-aptis': 'thi-thu-aptis-dien-thoai',
+      'dien-thoai/lo-trinh': 'lo-trinh-dien-thoai', 'may-tinh/lo-trinh': 'lo-trinh-may-tinh', 'dien-thoai/doc-hieu': 'doc-hieu-dien-thoai', 'may-tinh/thi-thu-vstep': 'thi-thu-vstep-may-tinh', 'may-tinh/thi-thu-aptis': 'thi-thu-aptis-may-tinh' };
+    /* Màn đầu (hero) gọi device(..., false) nên luôn là ảnh tĩnh: ảnh lớn nhất màn đầu quyết định điểm tốc độ (LCP). docs/hieu-ung.md mục 3 */
     /* Ảnh chờ của clip: HTML gắn sẵn bản nhỏ (-300 điện thoại, -640 máy tính) để tắt JS vẫn thấy ảnh, Google vẫn có ảnh đại diện; site.js đổi lên bản lớn (data-poster) khi clip hiện to trên màn nét */
     const posterAttr = (name) => { const w = /dien-thoai/.test(name) ? 300 : 640, big = `${PRE}assets/video/${name}.webp?v=${vq(`assets/video/${name}.webp`)}`;
       return hasClipSmall(`${name}-${w}.webp`) ? ` poster="${PRE}assets/video/${name}-${w}.webp?v=${vq(`assets/video/${name}-${w}.webp`)}" data-poster="${big}" data-poster-w="${w}"` : ` poster="${big}"`; };
-    const clip = (name, alt) => `<video class="clip" muted loop playsinline preload="none"${posterAttr(name)} aria-label="${P(alt)}" data-clip><source src="${PRE}assets/video/${name}.mp4?v=${vq(`assets/video/${name}.mp4`)}" type="video/mp4"></video>`;
+    const clip = (name, alt) => `<div class="scr"><video class="clip" muted loop playsinline preload="none"${posterAttr(name)} aria-label="${P(alt)}" data-clip><source src="${PRE}assets/video/${name}.mp4?v=${vq(`assets/video/${name}.mp4`)}" type="video/mp4"></video></div>`;
     const device = (ref, alt, eager, useClip = true) => { const c = useClip && CLIP_OF[ref]; return `<div class="${devOf(ref)}">${c && clips.has(c) ? clip(c, alt) : img(ref, alt, eager)}</div>`; };
 
     /* ---------- Khối dùng chung ---------- */
@@ -928,7 +930,8 @@ ${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2
       return `<div class="demo lan-demo" data-demo>
   <div class="demo-tabs" role="tablist" aria-label="${P(lv('featH2') || 'Học trên app')}">${F.map((x, k) => `<button type="button" role="tab" aria-selected="${k === 0}" aria-controls="demo-lf${k}" id="tab-lf${k}" data-tab="lf${k}"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check')}</span><span><b${LK('feats.' + k + '.h')}>${T(x.h)}</b><small${LK('feats.' + k + '.p')}>${T(x.p)}</small></span><i class="bar"></i></button>`).join('')}</div>
   <div class="demo-stage">${F.map((x, k) => `<div class="demo-pane dev-phone" role="tabpanel" id="demo-lf${k}" aria-labelledby="tab-lf${k}"${k ? ' hidden' : ''}>${device(ref(x, k), fill(x.h) + ' trong app ITTs')}</div>`).join('')}</div>
-</div>${lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-low rv')}${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip rv"').replace('href="#hoc-phi"', 'href="#dang-ky-nhanh"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`; };
+${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip"').replace('href="#hoc-phi"', 'href="#dang-ky-nhanh"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}
+</div>${lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-low rv')}`; };
 
     /* Mẫu Đăng ký nhanh: form ngắn ngay màn đầu */
     const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt('', lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-hero')), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}

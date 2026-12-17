@@ -40,10 +40,20 @@ Mọi chuyển động chỉ dùng `transform`/`opacity` (không làm trang tín
 |---|---|
 | `hoc-buoi-dien-thoai`, `hoc-buoi-may-tinh`, `doc-hieu-may-tinh`, `so-cau-sai-dien-thoai` | Xem app chạy (trang chủ), ảnh điện thoại đầu trang chủ, trang kỳ thi |
 | `thi-thu-vstep-dien-thoai`, `thi-thu-aptis-dien-thoai` (mới 17/12) | Thẻ "Thi thử bấm giờ" landing Đăng ký nhanh, bước Thi thử landing Một buổi học, mọi chỗ dùng ảnh `dien-thoai/thi-thu-*` trừ màn đầu |
+| `thi-thu-vstep-may-tinh`, `thi-thu-aptis-may-tinh`, `lo-trinh-may-tinh` (17/12, lần 3) | Khối tính năng Thi thử, Lộ trình (khung laptop) trang VSTEP, APTIS |
+| `lo-trinh-dien-thoai`, `doc-hieu-dien-thoai` (17/12, lần 3) | Bước 1 (Lộ trình), bước Đọc hiểu landing Một buổi học; mọi chỗ dùng ảnh `dien-thoai/lo-trinh`, `dien-thoai/doc-hieu` trừ màn đầu |
+
+### Nguyên tắc: chỗ nào phải dùng clip (anh dặn 17/12: "chỗ nào cần dùng video hoặc ảnh động là phải dùng")
+
+- **Dùng clip** ở mọi khối minh họa một thao tác thật trong app (học buổi, làm đề, thi thử, sổ câu sai, lộ trình...). Ảnh tĩnh chỉ khi có lý do dưới đây. Thêm khối mới có ảnh app thì kiểm `CLIP_OF` có clip hợp chưa; chưa có thì quay thêm (`CLIPS` + `CLIP_OF`).
+- **Giữ ảnh tĩnh, có lý do**: ảnh màn đầu (hero) mọi trang (tốc độ tải, LCP); 3 điện thoại nhỏ khối "Dẫn bước" trang chủ (3 clip cùng chạy cạnh nhau rối mắt và chữ quá nhỏ); ảnh Mentor (màn tĩnh, không có thao tác); landing v3, v4, v5 (màn đầu tĩnh, v4/v5 đã có trò chơi tương tác thay cho clip).
+- **Nhẹ trang**: clip `preload="none"`, chỉ tải khi cuộn tới, ảnh chờ bản nhỏ; không đặt nhiều clip chạy cùng lúc trong một khung nhìn.
+- **Khung clip**: video nằm trong `.scr` (khung có tỉ lệ cố định, video phủ tuyệt đối) nên không có dải trắng đầu màn và không nhảy khi clip tải. Khung không có ảnh giữ cỡ: chỗ cha là flex căn giữa (thẻ trượt điện thoại `.m-swipe`) phải cho `.pic` giãn hết bề ngang, không thì khung co về 0 (lỗi đã gặp 17/12). Kiểm nhanh: đo mọi `.scr` ở 390px và 1440px, không cái nào đang hiện mà rộng 0.
+- **Còn cần làm**: chữ trong clip khung laptop (trang VSTEP, APTIS, Xem app chạy) nhỏ khó đọc vì quay ở cỡ màn máy tính rồi thu nhỏ; nếu muốn đọc rõ thì quay clip máy tính ở khung hẹp hơn hoặc phóng to vùng nội dung. Chấm chỉ chỗ chạm trong clip đôi khi đè chữ; có thể làm nhạt hơn khi quay lại.
 
 - Ảnh nào có clip thì `device()` trong `render.js` tự phát clip (bảng `CLIP_OF`). Ảnh màn đầu landing (hero) cố ý giữ ảnh tĩnh: ảnh lớn nhất màn đầu quyết định điểm tốc độ (LCP).
 - Landing Đăng ký nhanh: khối "Học trên app ITTs thế nào?" dùng đúng thành phần Xem app chạy của trang chủ (`.demo`, `data-demo`): bấm thẻ ý chính thì điện thoại phát clip của ý đó, hết clip tự sang thẻ sau; trên điện thoại dải thẻ cuộn ngang và tự kéo thẻ đang chọn vào giữa. Ảnh mỗi thẻ chọn ở Quản trị web (Landing › khối Học trên app › Các thẻ › Ảnh app).
-- Clip nhẹ: không tiếng, `preload="none"`, chỉ tải và chạy sau khi trang tải xong và khi lọt khung nhìn, có ảnh chờ bản nhỏ; 200 đến 450 KB mỗi clip.
+- Clip nhẹ: không tiếng, `preload="none"`, chỉ tải và chạy sau khi trang tải xong và khi lọt khung nhìn, có ảnh chờ bản nhỏ; 130 đến 450 KB mỗi clip.
 
 ### Tự đồng bộ khi app đổi (không cần anh nhắc)
 
