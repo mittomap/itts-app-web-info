@@ -15,8 +15,10 @@ const FAKE_API = (u) => /\/api\/me/.test(u) ? { user: { id: 'u1', username: 'adm
   : /\/api\/content/.test(u) ? { draft: null, published: null, live: null, versions: [] }
   : /\/api\/leads/.test(u) ? { leads: [] } : /\/api\/users/.test(u) ? { users: [] } : { ok: true };
 const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'chinh-sach-bao-mat/index.html'];
-/* Landing quảng cáo (code cứng, chưa nối Quản trị web): chỉ kiểm không lỗi JS, có form gửi /api/leads, noindex, không có bánh răng */
-const LANDINGS = ['landing/v1/index.html', 'landing/v2/index.html', 'landing/v3/index.html', 'landing/v4/index.html', 'landing/v5/index.html'];
+/* Landing quảng cáo (Quản trị web › Landing quảng cáo): lấy đúng các landing vừa dựng trong thư mục landing/.
+   Kiểm không lỗi JS, có form gửi /api/leads, noindex, không bánh răng, không tràn ngang; rồi kiểm khung xem trước trong Quản trị web. */
+const LDIR = path.join(ROOT, 'landing');
+const LANDINGS = fs.existsSync(LDIR) ? fs.readdirSync(LDIR).filter((d) => fs.existsSync(path.join(LDIR, d, 'index.html'))).sort().map((d) => `landing/${d}/index.html`) : [];
 const srv = http.createServer((q, r) => {
   let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
   if (!f.startsWith(ROOT)) { r.writeHead(403); return r.end(); }
@@ -48,7 +50,7 @@ srv.listen(0, async () => {
       const r = await p.evaluate(() => ({ form: !!document.querySelector('form[data-lead]'), noidx: /noindex/.test((document.querySelector('meta[name=robots]') || {}).content || ''), gear: !!document.querySelector('.nav-gear'), pop: !!document.querySelector('[data-lead-pop]'), wide: document.documentElement.scrollWidth > innerWidth + 1 }));
       check(!errs.length && r.form && r.pop && r.noidx && !r.gear && !r.wide, `${vp.width}px landing ${pg}: không lỗi JS, có form + popup đăng ký, noindex, không bánh răng, không tràn ngang${errs.length ? ': ' + errs.join(' | ') : ''}${JSON.stringify(r)}`);
     }
-    for (const pg of PAGES) {
+    for (const pg of PAGES.concat(LANDINGS)) {
       errs.length = 0; await p.goto(B + 'quan-tri/?song=1&page=' + encodeURIComponent(pg)); await p.waitForTimeout(1200);
       if (vp.width < 1181) await p.evaluate(() => { const x = document.querySelector('[data-a=pvopen]'); if (x) x.click(); });
       await p.waitForTimeout(900);
@@ -59,6 +61,17 @@ srv.listen(0, async () => {
         const f = await p.evaluate(() => { const a = document.activeElement; return a && a.dataset ? a.dataset.p || '' : ''; });
         check(!!f, `${vp.width}px Quản trị web ${pg}: bấm chữ trên trang mở đúng ô sửa (${f || 'không mở'})`);
       }
+    }
+    /* Quản trị web › Landing quảng cáo: bảng đủ landing, bấm Thêm landing ra trang sửa mới và khung xem trước dựng được landing đó */
+    if (LANDINGS.length) {
+      errs.length = 0; await p.goto(B + 'quan-tri/#/landing'); await p.waitForTimeout(1000);
+      const n = await p.evaluate(() => document.querySelectorAll('#admin table tbody tr').length);
+      await p.evaluate(() => { const s = document.getElementById('lan-style'); s.value = 'thi-gap'; document.querySelector('[data-a=lan-add]').click(); });
+      await p.waitForTimeout(600);
+      if (vp.width < 1181) await p.evaluate(() => { const x = document.querySelector('[data-a=pvopen]'); if (x) x.click(); });
+      await p.waitForTimeout(900);
+      const r = await p.evaluate(() => { const f = document.getElementById('wa-if'), d = f && f.contentDocument; return { hash: location.hash, h1: d && d.querySelector('h1') ? d.querySelector('h1').textContent : '', ck: d ? d.querySelectorAll('[data-ck^="landings."]').length : 0 }; });
+      check(n >= LANDINGS.length && /^#\/lp-\d+$/.test(r.hash) && /APTIS/.test(r.h1) && r.ck > 10 && !errs.length, `${vp.width}px Quản trị web › Landing quảng cáo: bảng ${n} landing, Thêm landing mở ${r.hash}, xem trước "${r.h1}" (${r.ck} chỗ bấm để sửa)${errs.length ? ': ' + errs.join(' | ') : ''}`);
     }
     await p.close();
   }
