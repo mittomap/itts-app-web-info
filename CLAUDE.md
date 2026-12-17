@@ -12,7 +12,7 @@
 ```bash
 node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu từ app (bỏ --chi-du-lieu để chụp lại ảnh); repo app đặt cạnh repo này
 node scripts/build.js                                         # dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
-node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
+node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (đối chiếu đo lường + mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/api-test.js   # khi sửa server/ (cần Postgres TRỐNG, script xóa bảng)
 ```
 
@@ -24,6 +24,10 @@ File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `apt
 2. `build.js` → `kiem-tra.js` → commit cả file sinh ra → `git push origin HEAD:main`. Không mở PR. Workflow `dong-bo-app.yml` tự dựng lại, kiểm tra, đăng Vercel + GitHub Pages. Không `vercel --prod` tay.
 3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **đổi cấu trúc (file, thư mục, khối, mục Quản trị web, workflow) thì sửa docs/00-so-do-tri-thuc.md và file này**. Báo cáo liệt kê file docs đã sửa.
 4. Nội dung chữ do Quản trị web xuất bản nằm ở `src/noi-dung.json` (workflow ghi vào). Sửa tay file này được, nhưng kéo main trước để không đè bản anh vừa xuất bản.
+
+## QUAN TRỌNG: đo lường (GTM, GA4) phải theo kịp web
+
+Thêm, sửa, bỏ nút liên hệ, form, landing, học thử hay sự kiện (`data-track`, `track()`, `EVN` trong `site.js`) thì trong cùng lần đẩy sửa `src/do-luong.json` (nguồn chung cho GTM) và bảng trong `docs/do-luong.md`. `scripts/kiem-tra-do-luong.js` (chạy trong `kiem-tra.js`) chặn đăng web nếu lệch; đẩy `main` có đổi `src/do-luong.json` thì workflow `google.yml` tự xuất bản GTM; 8:00 thứ Hai tự kiểm GTM đang chạy. Chi tiết: `docs/do-luong.md` mục đầu.
 
 ## Nguyên tắc tóm tắt
 
