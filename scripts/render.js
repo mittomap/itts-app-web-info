@@ -881,9 +881,11 @@ ${lanEnd(ex, 'Gửi ngày thi, tư vấn viên lên lộ trình giúp bạn', 'C
 
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     Object.keys(LAN).forEach((id) => { pages[`landing/${id}/index.html`] = landing(id); });
-    pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', '1.0'], ['vstep/', '0.9'], ['aptis/', '0.9'], ['chinh-sach-bao-mat/', '0.3']].map(([u, p]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
+    /* Sitemap chỉ gồm trang muốn lên Google (anh giao chọn, 17/12/2026): trang chủ, VSTEP, APTIS. Bỏ: chính sách bảo mật (vẫn cho Google đọc, không cần đẩy),
+       landing quảng cáo (noindex), 404, trang quản trị, /api. Không ghi lastmod/priority: ngày dựng lại mỗi sáng không phải ngày nội dung đổi, Google bỏ qua priority. */
+    pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'vstep/', 'aptis/'].map((u) => `  <url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
     /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
-    pages['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`;
+    pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}sitemap.xml\n`;
     return { pages, site, domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
