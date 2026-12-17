@@ -62,6 +62,7 @@ Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ m�
 | Xem app chạy (`.demo-tabs`) | Thẻ chưa chọn sáng khi rê chuột |
 | Bạn đồng hành | Bỏ đổ bóng câu nói của bé (không bấm được, trước trông như nút) |
 | Ô chọn (Lập lộ trình...) | Con trỏ bàn tay |
+| Nút Tư vấn nổi (mọi trang) | Tự ẩn khi đang đè lên chỗ bấm (nút, ô nhỏ, ô nhập, khung Học thử, form, video), hiện lại sau 300ms không đè; link chữ trong đoạn văn và thẻ lớn cả khối bỏ qua; đang gõ trong ô nhập thì ẩn. Dò bằng `elementsFromPoint` (`fabAvoid` trong `site.js`) nên khối thêm sau cũng tự đúng. Đo 17/12 ở 390px: nút ẩn ở 14–33% vị trí cuộn (v4 cao nhất); 1280px: 0%. Đo lại bằng cách cuộn từng 180px và đếm lớp `fab-tuck` |
 | Đã ổn, không đổi | Thẻ khó khăn, thẻ khóa (popup Chi tiết), thẻ kỳ thi, bảng gói, Hỏi đáp, nút đổi bé, Xem thêm trên điện thoại |
 
 ## 2. Popup Chi tiết khóa

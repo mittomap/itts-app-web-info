@@ -920,6 +920,38 @@
     /* Nút nổi Tư vấn cũng chờ người xem cuộn xuống (đầu trang đã có nút Đăng ký tư vấn), để lúc vừa mở trang không đè chữ ở màn đầu */
     document.body.classList.toggle('fab-show', window.scrollY > window.innerHeight * 0.4); };
   window.addEventListener('scroll', ebShow, { passive: true }); ebShow();
+  /* Nút nổi không được che chỗ bấm: khi dưới nút có ô bấm, nút, ô nhập, khung Học thử hay form thì nút tạm ẩn (.fab-tuck), cuộn qua là hiện lại.
+     Dò theo hình học (elementsFromPoint) nên đúng cho mọi khối, cả khối thêm sau này. */
+  var fabEl = $('[data-fab]'), fabBtn = fabEl && $('.fab-btn', fabEl), fabRaf = 0, fabT = 0;
+  var FAB_HIT = 'a[href], button, input, select, textarea, label, video, [data-game], form, .tile, .opt, .sh-seg, .demo-tabs';
+  var fabSet = function (hit) {
+    /* Ẩn ngay khi đè lên chỗ bấm; chỉ hiện lại khi đã 300ms không đè gì, để không chớp tắt khi cuộn qua nhiều link */
+    clearTimeout(fabT);
+    if (hit) document.body.classList.add('fab-tuck'); else fabT = setTimeout(function () { document.body.classList.remove('fab-tuck'); }, 300);
+  };
+  var fabAvoid = function () {
+    fabRaf = 0;
+    if (!fabBtn || fabEl.classList.contains('open') || !document.body.classList.contains('fab-show') || fabEl.contains(document.activeElement)) { clearTimeout(fabT); document.body.classList.remove('fab-tuck'); return; }
+    var ae = document.activeElement; if (ae && ae.matches && ae.matches('input, textarea, select') && !ae.closest('[data-fab]')) { fabSet(true); return; } /* đang gõ (bàn phím điện thoại mở) thì cứ ẩn */
+    var r = fabBtn.getBoundingClientRect(), pts = [[r.left + 6, r.top + 6], [r.right - 6, r.top + 6], [r.left + 6, r.bottom - 6], [r.left + r.width / 2, r.top + r.height / 2]], hit = false;
+    pts.forEach(function (q) { if (hit) return; (document.elementsFromPoint(q[0], q[1]) || []).some(function (el) {
+      if (el.closest('[data-fab]')) return false;
+      var t = el.closest(FAB_HIT);
+      if (t) {
+        var b = t.getBoundingClientRect();
+        /* Link chữ trong đoạn văn và thẻ lớn cả khối là link (thẻ kỳ thi...) thì che một góc không sao; chỉ tránh nút, ô nhỏ, khung Học thử, form */
+        var inText = t.matches('a') && !t.classList.contains('btn') && t.parentElement && t.parentElement.matches('p, li, span');
+        if (t.matches('[data-game], form, input, select, textarea, video') || (!inText && (b.width < innerWidth * 0.7 || b.height < 120))) hit = true;
+      }
+      return true;
+    }); });
+    fabSet(hit);
+  };
+  var fabQ = function () { if (!fabRaf) fabRaf = requestAnimationFrame(fabAvoid); };
+  window.addEventListener('scroll', fabQ, { passive: true }); window.addEventListener('resize', fabQ);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fabQ);
+  document.addEventListener('focusin', fabQ); document.addEventListener('focusout', function () { setTimeout(fabQ, 50); });
+  document.addEventListener('click', function () { setTimeout(fabQ, 50); }); fabQ();
   /* Chờ trang tải xong mới đọc bản đang chạy của app, không làm chậm lần mở trang */
   if (ebRaw.app) window.addEventListener('load', function () {
     var sc = document.createElement('script'); sc.async = true; sc.src = ebRaw.app + 'content-data.js?t=' + Math.floor(Date.now() / 3e5);

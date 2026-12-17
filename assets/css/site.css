@@ -1373,3 +1373,5 @@ select{cursor:pointer}
   .sw-dots{display:inline-flex;gap:6px}.sw-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .2s,width .2s}.sw-dots i.on{background:var(--ac);width:18px;border-radius:4px}
 }
 @media (prefers-reduced-motion:reduce){.js .gm.gm-see:not(.gm-on) .gm-try{animation:none}}
+/* Nút nổi tạm ẩn khi đang nằm đè lên chỗ bấm (site.js fabAvoid); docs/hieu-ung.md mục 1c */
+body.fab-tuck .fab:not(.open){opacity:0;transform:translateY(12px);pointer-events:none;visibility:hidden}
