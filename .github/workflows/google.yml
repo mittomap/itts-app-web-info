@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       lenh:
-        description: "kiem-tra = xem vào được gì; lay-ma = xin mã thẻ meta xác minh; xac-minh = xác minh chủ Search Console; gui-sitemap = gửi sitemap"
+        description: "kiem-tra = xem vào được gì; lay-ma = xin mã thẻ meta xác minh; xac-minh = xác minh chủ Search Console; gui-sitemap = gửi sitemap; gtm-xem/gtm-dung/gtm-xuat-ban/gtm-kiem, ga-dung: xem docs/do-luong.md"
         type: choice
-        options: [kiem-tra, lay-ma, xac-minh, gui-sitemap]
+        options: [kiem-tra, lay-ma, xac-minh, gui-sitemap, gtm-xem, gtm-dung, gtm-xuat-ban, gtm-kiem, ga-dung]
         default: kiem-tra
 permissions:
   contents: read

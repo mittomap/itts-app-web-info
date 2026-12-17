@@ -1,0 +1,35 @@
+# Tường lửa Vercel (Firewall) của thetutors.edu.vn: xem cài đặt, hoặc tắt màn "Vercel Security Checkpoint / verifying your browser".
+# Màn đó do Attack Challenge Mode hoặc Bot Protection bật trong bảng điều khiển Vercel (không nằm trong code). Nó làm khách
+# từ quảng cáo phải chờ, chặn máy đọc link của Facebook, Zalo, Google (không hiện ảnh chia sẻ, chậm lập chỉ mục).
+# Chạy tay: Actions › "Tường lửa Vercel" › Run workflow › chọn việc. Cần secret VERCEL_TOKEN, VERCEL_PROJECT_ID (đã có).
+# Xem docs/bao-mat.md mục Tường lửa Vercel.
+name: Tường lửa Vercel
+
+on:
+  workflow_dispatch:
+    inputs:
+      viec:
+        description: 'xem = chỉ xem; tat-thu-thach = tắt Attack Challenge Mode, Bot Protection chỉ ghi nhật ký, tắt luật tự đặt có thử thách cho trang công khai'
+        required: true
+        default: xem
+        type: choice
+        options: [xem, tat-thu-thach]
+
+permissions:
+  contents: read
+
+jobs:
+  tuong-lua:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VIEC: ${{ inputs.viec }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tường lửa
+        run: node scripts/vercel-tuong-lua.js
