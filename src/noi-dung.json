@@ -107,12 +107,12 @@
  },
  "exams": {
   "VSTEP": {
-   "seoTitle": "Luyện thi VSTEP online: khóa A2, B1, B2, luyện đề | App ITTs",
-   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa A2, B1, B2 và Luyện đề, {sessions} buổi học, {practice} đề luyện Nghe Đọc Viết Nói, thi thử quy đổi điểm Nghe, Đọc.",
-   "shareTitle": "Cần VSTEP B1, B2? Luyện đúng dạng đề mỗi ngày trên app",
-   "shareDesc": "Mỗi ngày một buổi đúng dạng đề, {practice} đề luyện 4 kỹ năng, thi thử bấm giờ có quy đổi điểm Nghe, Đọc.",
+   "seoTitle": "Luyện thi VSTEP online: Pre-VSTEP, B1, B2, B1 Cấp tốc | App ITTs",
+   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa Pre-VSTEP, B1, B2 và B1 Cấp tốc, {sessions} buổi học, {practice} đề luyện Nghe Đọc Viết Nói, thi thử quy đổi điểm Nghe, Đọc.",
+   "shareTitle": "Cần VSTEP B1, B2? Luyện đúng dạng đề trên app",
+   "shareDesc": "Lộ trình Pre-VSTEP, B1, B2, B1 Cấp tốc; {practice} đề luyện 4 kỹ năng, thi thử bấm giờ có quy đổi điểm Nghe, Đọc.",
    "ogTag": "Luyện thi VSTEP",
-   "ogH": "Cần *VSTEP B1, B2*? Luyện đúng dạng đề mỗi ngày",
+   "ogH": "Cần *VSTEP B1, B2*? Luyện đúng dạng đề",
    "ogSub": "{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ",
    "ogShot": "luyen-tap-vstep",
    "ogShot2": "thi-thu-vstep",
@@ -128,7 +128,7 @@
    "imgLaptop": "may-tinh/luyen-tap-vstep",
    "imgPhone": "dien-thoai/buoi-hoc",
    "card": "Thi 4 kỹ năng theo Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam. Hay dùng làm chuẩn B1, B2 khi tốt nghiệp, xin việc, học cao học.",
-   "coursesH2": "Lộ trình VSTEP từ A2 đến B2",
+   "coursesH2": "Lộ trình VSTEP: Pre-VSTEP, B1, B2 và B1 Cấp tốc",
    "coursesP": "Bắt đầu từ khóa hợp trình độ. Mỗi khóa chia chặng, xen bài kiểm tra, Mini Mock và Full Mock.",
    "formatH2": "Đề VSTEP gồm 4 kỹ năng",
    "priceH2": "Học 1 khóa VSTEP hay trọn lộ trình?",
@@ -136,25 +136,25 @@
     {
      "g": 1,
      "q": "App có những khóa VSTEP nào?",
-     "a": "Có {courseNames}. A2 để xây nền, B1 và B2 theo bậc mục tiêu, Luyện đề cho giai đoạn nước rút."
+     "a": "Có {courseNames}. Pre-VSTEP để xây nền A2, B1 và B2 theo bậc mục tiêu. B1 Cấp tốc là đường nhanh cho người A1+ đến A2 cần chứng chỉ B1 sớm."
     },
     {
      "g": 2,
      "q": "Điểm thi thử VSTEP trong app được quy đổi thế nào?",
-     "a": "Nghe, Đọc chấm tự động rồi quy đổi theo bảng bậc VSTEP. Viết, Nói tự chấm theo tiêu chí, nên điểm tổng chỉ để tham khảo."
+     "a": "Nghe, Đọc chấm tự động rồi quy đổi theo bảng bậc VSTEP. Viết, Nói khi luyện trên app thì tự chấm theo tiêu chí, nên điểm tổng chỉ để tham khảo; ở các buổi thi thử của khóa, giáo viên chữa 1-1 cho bạn."
     }
    ],
    "courses": [
     {
      "id": "vstep-a2",
-     "out": "Mục tiêu A2",
+     "out": "Mục tiêu A2 vững",
      "desc": "Xây nền ngữ pháp, từ vựng A1–A2 và làm quen dạng đề VSTEP trước khi lên B1.",
      "main": false
     },
     {
      "id": "vstep-b1",
      "out": "Mục tiêu B1",
-     "desc": "Luyện đủ 4 kỹ năng đúng dạng đề VSTEP, có Mini Mock và 2 Full Mock trên máy.",
+     "desc": "Luyện đủ 4 kỹ năng đúng dạng đề VSTEP, có Mini Mock, Full Mock trên máy và chữa 1-1.",
      "main": true
     },
     {
@@ -164,9 +164,9 @@
      "main": false
     },
     {
-     "id": "vstep-ld",
-     "out": "Ôn cấp tốc",
-     "desc": "Luyện đề bấm giờ như thi thật, xen 4 kỹ năng; buổi cuối lên kế hoạch tới ngày thi.",
+     "id": "vstep-b1ct",
+     "out": "Mục tiêu B1",
+     "desc": "Đường nhanh cho người A1+ đến A2 cần chứng chỉ B1 sớm: 12 buổi, 2 lần thi thử, giáo viên chấm 6 bài Viết và 2 lượt Nói. Bài học trên app đang được soạn.",
      "main": false
     }
    ],
@@ -617,6 +617,7 @@
    "mainTag": "Nên chọn",
    "sesUnit": "buổi",
    "minUnit": "phút/buổi",
+   "hourUnit": "giờ/buổi",
    "ciLink": "Xem chi tiết",
    "ciWho": "Hợp với bạn nếu",
    "ciCan": "Học xong, bạn có thể",
@@ -630,7 +631,7 @@
    "ciFrom": "Học phí từ {gia} một khóa, trả một lần",
    "ciTest": "Chưa biết trình độ của mình? Nhắn để được kiểm tra đầu vào",
    "ciPay": "Trả một lần cho cả thời hạn học, không đóng theo tháng.",
-   "ciMock": "Mock là bài thi thử đủ cấu trúc đề thật, làm trên máy, có đáp án và tiêu chí tự chấm."
+   "ciMock": "Mock là bài thi thử đủ cấu trúc đề thật, làm trên máy, có đáp án và tiêu chí chấm."
   },
   "cau-truc-de": {
    "on": true,
@@ -1078,7 +1079,7 @@
   {
    "g": 2,
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Viết và Nói là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để so sánh (Nghe, Đọc và phần Core của APTIS chấm ngay). Muốn có người xem bài, bạn bấm Hỏi Mentor câu này hoặc gọi video với Mentor trong giờ gặp ({mentorHours}); chưa có gói Mentor vẫn được hỏi thử {freeAsks} câu. Muốn Mentor chấm, chữa cả đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test trong app."
+   "a": "Khi luyện trên app, Viết và Nói là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để so sánh (Nghe, Đọc và phần Core của APTIS chấm ngay). Muốn có người xem bài, bạn bấm Hỏi Mentor câu này hoặc gọi video với Mentor trong giờ gặp ({mentorHours}); chưa có gói Mentor vẫn được hỏi thử {freeAsks} câu. Các khóa VSTEP có buổi thi thử được giáo viên chữa 1-1 theo lộ trình khóa. Muốn Mentor chấm, chữa thêm đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test trong app."
   },
   {
    "g": 2,
@@ -1691,12 +1692,12 @@
    "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors",
    "seoDesc": "{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn chọn khóa miễn phí.",
    "shareTitle": "Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app",
-   "shareDesc": "Mỗi ngày một buổi khoảng {mins} phút, {practice} đề luyện đúng dạng {ex}, thi thử bấm giờ.",
+   "shareDesc": "Mỗi buổi khoảng {mins} phút, {practice} đề luyện đúng dạng {ex}, thi thử bấm giờ.",
    "ogTag": "Luyện thi {ex}",
    "ogH": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
    "ogSub": "{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ",
    "h1": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
-   "lead": "Luyện 4 kỹ năng đúng dạng đề {ex}, mỗi ngày một buổi khoảng {mins} phút. Thi thử bấm giờ để biết mình gần bậc nào, còn yếu phần nào.",
+   "lead": "Luyện 4 kỹ năng đúng dạng đề {ex}, mỗi buổi khoảng {mins} phút trên điện thoại hoặc máy tính. Thi thử bấm giờ để biết mình gần bậc nào, còn yếu phần nào.",
    "btn2": "Xem các khóa {ex}",
    "checks": [
     "Nghe, Đọc chấm ngay, giải thích từng câu",

@@ -99,7 +99,7 @@
     const setVars = (ex) => {
       HASTRY = false;
       const s = ex ? ST[ex] : ALL;
-      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
+      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' }; { const L = ex ? byExam(ex) : D.courses, v = L.length && L.every((c) => +c.minsText && c.minsText === L[0].minsText) ? +L[0].minsText : 0; VARS.minsLen = v && v % 60 === 0 ? v / 60 + ' giờ' : ''; }
       { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
       /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00" (+ phòng có giờ riêng, vd. "Phòng đặc biệt mở thêm 12:00–15:00, 20:00–22:00"), {mentorTurn} = số phút mỗi lượt */
       { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.trialSes = D.trialSes == null ? 1 : D.trialSes; VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
@@ -114,7 +114,8 @@
     let PRE = '';
     /* Quà tặng theo app có thể về 0: bỏ vế "và 0 module tự chọn" / "0 buổi Mentor định hướng và" cho câu còn tự nhiên (dòng chỉ còn "Tặng 0 ..." thì checks ẩn) */
     const gift0 = (t) => t.replace(/,?\s*(?:và|,)\s*0 (?:module tự chọn|buổi Mentor định hướng)/g, '').replace(/([Tt]ặng) 0 (?:buổi Mentor định hướng|module tự chọn) và /g, '$1 ');
-    const fill = (s) => gift0(String(s == null ? '' : s).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m)));
+    /* Khóa ghi cố định thời lượng buổi (admin app › Khóa học, vd VSTEP 2 giờ theo chính sách khóa): câu "khoảng {mins} phút" thành "2 giờ", khớp app */
+    const fill = (s) => gift0(String(s == null ? '' : s).replace(/(?:khoảng |chừng |~)?\{mins\} phút/gi, (m) => (VARS.minsLen ? (m[0] === 'K' || m[0] === 'C' ? VARS.minsLen[0].toUpperCase() + VARS.minsLen.slice(1) : VARS.minsLen) : m)).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m)));
     const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => /^(https?:|mailto:|tel:|#|\/|\.\.?\/|[\w-]+\/)/i.test(h) ? `<a href="${h}">${t}</a>` : t); /* chỉ nhận link http(s), mailto, tel, #, đường dẫn trong web: chặn javascript: */
     const P = (s) => esc(fill(s).replace(/\*\*?|\[|\]\([^)]*\)/g, '')); /* chữ thuần cho thẻ meta, alt */
     const SEC = C.sections || {};
@@ -490,7 +491,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const ciOf = (c) => { const I = c.info; return I && (I.who || (I.can || []).length || (I.checks || []).length) ? I : null; };
     const KH = (k, d) => U('sections.khoa-hoc.' + k, d), KHT = (k, d) => `<span${K('sections.khoa-hoc.' + k)}>${T(KH(k, d))}</span>`;
     const badgeOf = (c) => `<span class="badge"><span>${c.id.endsWith('-ld') ? '<small>LUYỆN</small>Đề' : `<small${K('sections.khoa-hoc.goalTag')}>${T(U('sections.khoa-hoc.goalTag', 'MỤC TIÊU'))}</small>${esc(c.target)}`}</span></span>`;
-    const tagsOf = (c, m) => `${m.main ? `<span class="tag ac">${ic('star', 12)}${UT('sections.khoa-hoc.mainTag', 'Nên chọn')}</span>` : ''}<span class="tag">${c.sessions} ${UT('sections.khoa-hoc.sesUnit', 'buổi')}</span><span class="tag">${c.minsText ? esc(c.minsText) : '~' + (c.mins || 45)} ${UT('sections.khoa-hoc.minUnit', 'phút/buổi')}</span>`;
+    const tagsOf = (c, m) => `${m.main ? `<span class="tag ac">${ic('star', 12)}${UT('sections.khoa-hoc.mainTag', 'Nên chọn')}</span>` : ''}<span class="tag">${c.sessions} ${UT('sections.khoa-hoc.sesUnit', 'buổi')}</span><span class="tag">${+c.minsText && c.minsText % 60 === 0 ? c.minsText / 60 + ' ' + UT('sections.khoa-hoc.hourUnit', 'giờ/buổi') : (c.minsText ? esc(c.minsText) : '~' + (c.mins || 45)) + ' ' + UT('sections.khoa-hoc.minUnit', 'phút/buổi')}</span>`;
     const courseCards = (ex) => `<div class="grid g4">${byExam(ex).map((c, k) => {
       const [m, i] = courseInfo(ex, c.id), key = `exams.${ex}.courses.${i}`, I = ciOf(c), sl = slugC(c.id);
       return `<article class="course card rv${m.main ? ' main' : ''}${I ? ' has-ci' : ''}" id="khoa-${esc(sl)}"${I ? ` data-ci-card="${esc(sl)}"` : ''} style="--d:${k * 60}ms">
@@ -532,7 +533,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     };
     const courseLd = (ex) => ({ '@type': 'ItemList', name: `Khóa ${ex} trên app ITTs`, itemListElement: byExam(ex).map((c, i) => {
       const [m] = courseInfo(ex, c.id);
-      return { '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: `Khóa ${c.name} (app tự học)`, description: m.desc || `Khóa ${c.name} trên app ITTs`, inLanguage: 'vi', provider: { '@id': site + '#org' }, url: `${site}${ex.toLowerCase()}/#khoa-${String(c.id).toLowerCase().replace(/[^a-z0-9-]/g, '-')}`, offers: D.plans.map((p) => ({ '@type': 'Offer', category: 'Paid', name: p.name, price: p.price, priceCurrency: 'VND', availability: 'https://schema.org/InStock', url: `${site}${ex.toLowerCase()}/#hoc-phi` })), hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${(c.mins || 45) * c.sessions}M` } } };
+      return { '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: `Khóa ${c.name} trên app ITTs`, description: m.desc || `Khóa ${c.name} trên app ITTs`, inLanguage: 'vi', provider: { '@id': site + '#org' }, url: `${site}${ex.toLowerCase()}/#khoa-${String(c.id).toLowerCase().replace(/[^a-z0-9-]/g, '-')}`, offers: D.plans.map((p) => ({ '@type': 'Offer', category: 'Paid', name: p.name, price: p.price, priceCurrency: 'VND', availability: 'https://schema.org/InStock', url: `${site}${ex.toLowerCase()}/#hoc-phi` })), hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${(c.mins || 45) * c.sessions}M` } } };
     }) });
     const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 
@@ -623,7 +624,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       const OWN = String(ogOwn || '').trim(), ogType = /\.png$/i.test(OWN) ? 'image/png' : /\.webp$/i.test(OWN) ? 'image/webp' : 'image/jpeg';
       const ogUrl = OWN ? (/^https?:\/\//.test(OWN) ? esc(OWN) : site + esc(OWN.replace(/^\//, ''))) : `${site}assets/img/${ogImg}.jpg${HV['assets/img/' + ogImg + '.jpg'] ? '?v=' + HV['assets/img/' + ogImg + '.jpg'] : ''}`;
       const crumb = ld.find((x) => x['@type'] === 'BreadcrumbList');
-      const pageLd = slug === '404.html' ? [] : [{ '@type': 'WebPage', '@id': url + '#page', url, name: title, description: desc, inLanguage: 'vi', isPartOf: { '@id': site + '#web' }, about: { '@id': site + '#org' }, primaryImageOfPage: { '@type': 'ImageObject', url: ogUrl, width: 1200, height: 630 }, ...(crumb ? { breadcrumb: crumb } : {}) }];
+      const pageLd = slug === '404.html' ? [] : [{ '@type': 'WebPage', '@id': url + '#page', url, name: fill(title).replace(/\*\*?|\[|\]\([^)]*\)/g, ''), description: fill(desc).replace(/\*\*?|\[|\]\([^)]*\)/g, '') /* điền {sessions}, {practice}... như thẻ meta description, không để lộ ngoặc nhọn trong dữ liệu có cấu trúc */, inLanguage: 'vi', isPartOf: { '@id': site + '#web' }, about: { '@id': site + '#org' }, primaryImageOfPage: { '@type': 'ImageObject', url: ogUrl, width: 1200, height: 630 }, ...(crumb ? { breadcrumb: crumb } : {}) }];
       const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...pageLd, ...ld.filter((x) => x !== crumb)] };
       const navHtml = () => NAV.filter((x) => !x[4] || on(x[4])).map(([href, label, key, ck], i, NL) => {
         const sep = href.startsWith('#') && !(NL[i - 1] || ['#'])[0].startsWith('#') ? `<span class="nsep" aria-hidden="true"><span${K('nav.jumpLabel')}>${T(NV.jumpLabel || '')}</span></span>` : '';

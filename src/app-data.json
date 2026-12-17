@@ -1,14 +1,16 @@
 {
- "syncedAt": "2026-12-17T09:09:42.962Z",
+ "syncedAt": "2026-12-17T09:51:17.673Z",
  "appVersion": "",
  "courses": [
   {
    "id": "vstep-a2",
    "exam": "VSTEP",
-   "name": "VSTEP A2",
+   "name": "Pre-VSTEP",
    "target": "A2",
    "sessions": 24,
-   "mins": 50,
+   "mins": 120,
+   "minsText": "120",
+   "perWeek": 3,
    "info": {
     "from": "A1",
     "to": "A2",
@@ -43,7 +45,7 @@
       "Tổng kết, xét lên khóa B1"
      ]
     ],
-    "next": "Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng."
+    "next": "Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Chưa đạt: học bổ trợ 2 tuần rồi kiểm tra lại."
    }
   },
   {
@@ -51,12 +53,14 @@
    "exam": "VSTEP",
    "name": "VSTEP B1",
    "target": "B1",
-   "sessions": 30,
-   "mins": 55,
+   "sessions": 27,
+   "mins": 120,
+   "minsText": "120",
+   "perWeek": 3,
    "info": {
     "from": "A2",
     "to": "B1",
-    "who": "Đã hoàn thành Pre-VSTEP, hoặc kiểm tra đầu vào đạt từ 6.5/10 (đề VSTEP.2) hay từ 3.0/10 (đề VSTEP bậc 3–5 rút gọn).",
+    "who": "Đạt Pre-VSTEP (Mini Test VSTEP.2 từ 6.5/10), hoặc kiểm tra đầu vào đạt từ 6.5/10 (đề VSTEP.2) hay từ 3.0/10 (đề VSTEP bậc 3–5 rút gọn).",
     "can": [
      "Nghe hiểu thông báo, hội thoại, bài nói ngắn về chủ đề quen thuộc",
      "Đọc 4 bài trong 60 phút, làm đúng câu hỏi chi tiết, ý chính, quy chiếu, tổng hợp",
@@ -67,7 +71,7 @@
      "Mỗi buổi: nền ngôn ngữ B1 rồi chuyển ngay sang dạng bài VSTEP cùng chủ đề",
      "4 kỹ năng xoay vòng từ buổi đầu tiên",
      "Buổi 16–24 tập trung luận 250 từ và Nói Part 3",
-     "Buổi 25–30: 2 Full Mock trên máy, đáp án và tự chấm"
+     "Buổi 25–27: dừng English File, Full Mock trên máy và chữa 1-1"
     ],
     "checks": [
      [
@@ -76,18 +80,18 @@
      ],
      [
       "Buổi 25",
-      "Full Mock 1 trên máy + đáp án, tự chấm"
+      "Full Mock 1 trên máy"
      ],
      [
-      "Buổi 28",
-      "Full Mock 2 trên máy + đáp án, tự chấm"
+      "Buổi 26",
+      "Full Mock 2: chữa đề, chữa Viết, Nói 1-1"
      ],
      [
-      "Buổi 30",
-      "Tổng kết, xét đăng ký thi / lên B2"
+      "Buổi 27",
+      "Full Mock 3: luyện theo nhóm kỹ năng yếu"
      ]
     ],
-    "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10."
+    "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Chưa đạt: ôn bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần."
    }
   },
   {
@@ -96,7 +100,9 @@
    "name": "VSTEP B2",
    "target": "B2",
    "sessions": 36,
-   "mins": 55,
+   "mins": 120,
+   "minsText": "120",
+   "perWeek": 3,
    "info": {
     "from": "B1",
     "to": "B2",
@@ -112,7 +118,7 @@
      "Ngữ pháp B2 cho bài viết: điều kiện hỗn hợp, đảo ngữ, bị động, mệnh đề quan hệ",
      "Luận 4 dạng: opinion, discussion, advantages–disadvantages, problem–solution",
      "Nói Part 3 lập luận chủ đề xã hội",
-     "3 Mock có đáp án và tự chấm"
+     "3 Mock có chữa 1-1"
     ],
     "checks": [
      [
@@ -121,53 +127,62 @@
      ],
      [
       "Buổi 18",
-      "Mock 1 + đáp án, tự chấm"
+      "Mock 1 + chữa 1-1"
      ],
      [
       "Buổi 30",
-      "Mock 2 + đáp án, tự chấm"
+      "Mock 2 + chữa 1-1"
      ],
      [
       "Buổi 35",
-      "Mock 3 cuối khóa"
+      "Mock 3 cuối khóa + chữa 1-1"
      ]
     ],
-    "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5."
+    "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Chưa đạt: luyện bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần."
    }
   },
   {
-   "id": "vstep-ld",
+   "id": "vstep-b1ct",
    "exam": "VSTEP",
-   "name": "VSTEP Luyện đề",
-   "target": "6",
+   "name": "VSTEP B1 Cấp tốc",
+   "target": "B1",
    "sessions": 12,
-   "mins": 60,
+   "mins": 120,
+   "minsText": "120",
+   "perWeek": 3,
    "info": {
-    "from": "B1/B2",
-    "to": "Thi",
-    "who": "Đã học xong khóa B1 hoặc B2, hoặc đề đầu vào từ 4.0 (thi B1) / từ 5.5 (thi B2). Học ngay trước kỳ thi.",
+    "from": "A1+/A2",
+    "to": "B1",
+    "who": "Trình độ A1+ đến A2 (Mock Test 50 đầu vào trên OLMS, làm trước Buổi 1); cần chứng chỉ B1 để tốt nghiệp, xét tuyển hoặc công việc.",
     "can": [
-     "Làm trọn đề đúng giờ, không bỏ câu",
-     "Phân bổ thời gian hợp lý giữa 4 bài đọc và 2 bài viết",
-     "Điểm 3 đề cuối ổn định ở mức mục tiêu"
+     "Viết thư Task 1 và luận 4 đoạn 3 dạng theo khung",
+     "Nói đủ 3 phần theo khung",
+     "Nghe theo từ khóa, tránh bẫy",
+     "Đọc đúng chiến thuật, phân bổ 60 phút, không bỏ trống câu",
+     "Trung bình 4 kỹ năng từ 4.0"
     ],
     "focus": [
-     "Làm 4 kỹ năng đúng thứ tự và thời gian thi: Nghe → Đọc → Viết → Nói",
-     "Mỗi full test 2 buổi: buổi A Nghe + Đọc, buổi B Viết + thi Nói theo cặp",
-     "Theo dõi điểm từng kỹ năng qua 6 đề",
-     "Vá kỹ năng yếu nhất"
+     "Tuần 1 dựng khung: luận nêu ý kiến, Nói Part 1",
+     "Tuần 2 đủ 4 kỹ năng: thư Task 1, Nghe Part 1–2, luận 2 dạng",
+     "Tuần 3 chiến thuật và thi thử lần 1",
+     "Tuần 4 nước rút: thi Nói 1-1, thi thử lần 2",
+     "Giáo viên chấm 6 bài Viết, 2 lượt Nói"
     ],
     "checks": [
      [
-      "Mỗi 2 buổi",
-      "1 full test, có bài mẫu và tiêu chí tự chấm Nói, Viết"
+      "Trước buổi 1",
+      "Mock Test 50 đầu vào trên OLMS"
+     ],
+     [
+      "Buổi 9",
+      "Thi thử đủ 4 kỹ năng lần 1"
      ],
      [
       "Buổi 12",
-      "Xét sẵn sàng thi"
+      "Thi thử đủ 4 kỹ năng lần 2, báo điểm dự kiến, tư vấn ngày thi"
      ]
     ],
-    "next": "Sẵn sàng thi khi điểm trung bình 3 đề cuối đạt mục tiêu + 0.5."
+    "next": "Sẵn sàng thi: thi thử lần 2 (buổi 12) đạt trung bình 4 kỹ năng từ 4.0, dự thi đủ 4 kỹ năng."
    }
   },
   {
@@ -177,6 +192,8 @@
    "target": "A2",
    "sessions": 24,
    "mins": 50,
+   "minsText": "",
+   "perWeek": 0,
    "info": {
     "from": "A1",
     "to": "A2",
@@ -218,6 +235,8 @@
    "target": "B1",
    "sessions": 24,
    "mins": 55,
+   "minsText": "",
+   "perWeek": 0,
    "info": {
     "from": "A2",
     "to": "B1",
@@ -259,6 +278,8 @@
    "target": "B1",
    "sessions": 16,
    "mins": 55,
+   "minsText": "",
+   "perWeek": 0,
    "info": {
     "from": "A2+",
     "to": "B1",
@@ -291,6 +312,8 @@
    "target": "B2",
    "sessions": 24,
    "mins": 55,
+   "minsText": "",
+   "perWeek": 0,
    "info": {
     "from": "B1",
     "to": "B2",
@@ -481,8 +504,7 @@
   "VSTEP": [
    "vstep-a2",
    "vstep-b1",
-   "vstep-b2",
-   "vstep-ld"
+   "vstep-b2"
   ],
   "APTIS": [
    "aptis-a2",
@@ -1129,7 +1151,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "31b23c846f5370064fecbc2d396407a6a7b2324f",
+ "appCommit": "2105387aa6c5a0f2d659c06d9f36a0f0693a6e4a",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

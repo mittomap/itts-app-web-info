@@ -232,6 +232,7 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
   .qt-tbl[data-tour-at^="mq-"] tr{padding:10px 14px;border-bottom:1px solid var(--line)}
   .qt-tbl[data-tour-at^="mq-"] td{border:0;padding:4px 0;white-space:normal}
   .qt-tbl[data-tour-at^="mq-"] td::before{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute,#666)}
+  .qt-tbl[data-tour-at^="mq-"] td[colspan]::before{content:none!important} /* dòng "chưa có..." của bảng trống: không gắn nhãn cột đầu (trước đây hiện chữ GỬI LÚC lẻ loi) */
   .qt-tbl[data-tour-at="mq-asks"] td:nth-child(1)::before{content:'Gửi lúc'}
   .qt-tbl[data-tour-at="mq-asks"] td:nth-child(2)::before{content:'Học viên'}
   .qt-tbl[data-tour-at="mq-asks"] td:nth-child(3)::before{content:'Câu hỏi'}
@@ -326,7 +327,7 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
 .mp-user{display:flex;align-items:center;gap:10px;margin:12px 8px 6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--soft2)}
 .mp-user>div{flex:1;min-width:0;display:flex;flex-direction:column}
 .mp-user b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mp-user small{font-size:12px;color:var(--faint)}
+.mp-user small{font-size:12px;color:var(--faint);text-wrap:balance}
 .mp-av{position:relative;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--redT);color:var(--redI)}
 .mp-av.sm{width:34px;height:34px;font-size:12px}
 .mp-av.live::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--grn);border:2px solid var(--card)}
@@ -484,14 +485,29 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
 .mqs-grid2{display:flex;gap:22px;align-items:flex-start;margin-top:16px}
 .mqs-main{flex:1 1 auto;min-width:0}
 /* Video treo theo khi cuộn (mqDock trong admin.js): thu nhỏ nổi góc phải dưới, bấm để về khung */
-#mq-zslot>.mqh-zhost.mq-dock{position:fixed;right:20px;bottom:20px;transition:none;z-index:45;transform:scale(var(--dk,.5));transform-origin:100% 100%;border-radius:16px;overflow:hidden;background:#1E2028;box-shadow:0 18px 50px rgba(18,21,28,.35);cursor:pointer}
+#mq-zslot>.mqh-zhost.mq-dock{position:fixed;right:20px;bottom:20px;transition:none;z-index:45;transform:scale(var(--dk,.5));transform-origin:100% 100%;border-radius:0 0 calc(16px / var(--dk,.5)) calc(16px / var(--dk,.5));overflow:hidden;background:#1E2028;cursor:pointer}
 #mq-zslot:has(>.mq-dock){background:var(--bg,#F3F4F7)}
 @media (max-width:900px){#mq-zslot>.mqh-zhost.mq-dock{right:12px;bottom:12px}}
-.mq-dock-bar{position:fixed;z-index:46;display:flex;gap:4px;padding:4px;border-radius:12px;background:#1E2028;box-shadow:0 8px 24px rgba(18,21,28,.3)}
-.mq-dk-b{display:inline-flex;align-items:center;gap:6px;min-width:36px;height:36px;padding:0 10px;justify-content:center;border:0;border-radius:9px;background:transparent;color:#E9EAF0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:none}
+/* Chừa chỗ dưới nội dung bằng đúng chiều cao khung nổi (mqDockFit), để cuộn tới cuối vẫn thấy hết, không bị khung che */
+html.mq-docked .qt-content{padding-bottom:max(120px,var(--mqdkpad,0px))}
+/* Thanh kéo và tay nắm góc, cạnh của khung nổi: lớp phủ trong suốt đè đúng chỗ khung, chỉ thanh và tay nắm nhận chuột */
+.mq-dock-ui{position:fixed;z-index:46;pointer-events:none;border-radius:16px;box-shadow:0 18px 50px rgba(18,21,28,.35)}
+.mq-dk-top{pointer-events:auto;position:absolute;left:0;right:0;top:0;height:36px;display:flex;align-items:center;gap:8px;padding:0 4px 0 12px;border-radius:16px 16px 0 0;background:#2A2D36;color:#C9CCD6;cursor:grab;touch-action:none;user-select:none}
+.mq-dk-top:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.mq-dk-t{flex:1;min-width:0;font-size:13px;font-weight:600;color:#E9EAF0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mq-dk-b{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#E9EAF0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .mq-dk-b:hover,.mq-dk-b:focus-visible{background:rgba(255,255,255,.12);outline:none}
-.mq-dk-b.mv{cursor:grab}.mq-dk-b.sz{cursor:nwse-resize}
-@media (max-width:900px){.mq-dk-b{min-width:44px;height:44px}}
+.mq-dk-h{pointer-events:auto;position:absolute;touch-action:none;z-index:1}
+.mq-dk-h.n,.mq-dk-h.s{left:14px;right:14px;height:10px;cursor:ns-resize}.mq-dk-h.n{top:-5px}.mq-dk-h.s{bottom:-5px}
+.mq-dk-h.e,.mq-dk-h.w{top:14px;bottom:14px;width:10px;cursor:ew-resize}.mq-dk-h.e{right:-5px}.mq-dk-h.w{left:-5px}
+.mq-dk-h.ne,.mq-dk-h.nw,.mq-dk-h.se,.mq-dk-h.sw{width:20px;height:20px}
+.mq-dk-h.nw{left:-6px;top:-6px;cursor:nwse-resize}.mq-dk-h.se{right:-6px;bottom:-6px;cursor:nwse-resize}
+.mq-dk-h.ne{right:-6px;top:-6px;cursor:nesw-resize}.mq-dk-h.sw{left:-6px;bottom:-6px;cursor:nesw-resize}
+/* Dấu tay nắm nhỏ ở góc trái dưới cho người dùng thấy chỗ kéo đổi cỡ (khung neo góc phải dưới nên kéo góc trái) */
+.mq-dk-h.sw::after{content:"";position:absolute;left:11px;bottom:11px;width:9px;height:9px;border-left:2px solid rgba(255,255,255,.7);border-bottom:2px solid rgba(255,255,255,.7);border-bottom-left-radius:3px}
+html.mq-dk-drag,html.mq-dk-drag *{cursor:var(--mqdkcur,grabbing)!important;user-select:none!important}
+html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
+@media (max-width:900px){.mq-dk-top{height:44px}.mq-dk-b{height:36px}.mq-dk-h.ne,.mq-dk-h.nw,.mq-dk-h.se,.mq-dk-h.sw{width:32px;height:32px}.mq-dk-h.sw::after{left:15px;bottom:15px}}
 .mqs-side{position:relative;flex:0 0 var(--mqsw,400px);width:var(--mqsw,400px);min-width:0;display:flex;flex-direction:column;gap:16px}
 .mqs-side .l-grip{left:-15px;right:auto}
 .mqs-min .mqs-side{flex-basis:14px;width:14px}
@@ -699,6 +715,7 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
 /* Thẻ Hàng chờ ở cột phải (17/12/2026): dòng chỉ để đọc, không bấm */
 .mqs-wrow{cursor:default}.mqs-wrow:hover{background:none}
 .mqs-wq .mqs-today{max-height:min(40vh,340px)}
+p.qt-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 
 /* Học viên vắng quá 30 giây, lượt còn giữ (anh 17/12/2026): khối vàng nhạt ngay tại thanh lượt, hàng riêng dưới nút, một chỗ báo duy nhất. Chờ thêm: thu gọn, nền xám */
 .mqs-gone{order:10;flex:1 1 100%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--ambT);color:var(--ink)}
