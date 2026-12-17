@@ -79,7 +79,7 @@
   "h1": "Tự luyện thi *VSTEP*, *APTIS* ngay trên điện thoại",
   "lead": "Bài học chia nhỏ, học như chơi game. Đề luyện đúng dạng đề thi, câu sai được gom lại để ôn, lộ trình đếm ngược tới ngày thi. Mở trình duyệt là học, không cần cài app.",
   "btnZalo": "Đăng ký tư vấn",
-  "btnTry": "Chơi thử 30 giây",
+  "btnTry": "Học thử 30 giây",
   "checks": [
    "{courses} khóa từ A2 đến B2",
    "Giải thích chi tiết từng câu",
@@ -619,8 +619,8 @@
   },
   "lam-thu": {
    "on": true,
-   "eyebrow": "Chơi thử",
-   "h2": "Học thử ngay, chỉ mất 30 giây",
+   "eyebrow": "Học thử",
+   "h2": "Làm thử vài câu, chỉ mất 30 giây",
    "p": "Nối cặp, ghép câu, chọn đáp án, tích XP và combo giống hệt trong app. Sai cũng không sao, bạn đồng hành sẽ giải thích ngay."
   },
   "tinh-nang": {
@@ -972,7 +972,7 @@
   {
    "g": 1,
    "q": "Có được học thử trước khi đóng tiền không?",
-   "a": "Có. Ngay trên trang này bạn đã chơi thử được một phần học để xem app dạy thế nào. Trong app, mỗi khóa cho học thử miễn phí {trialSes} buổi đầu, mỗi module học thêm cho dùng thử vài bài đầu; các buổi sau mở khi bạn có khóa còn hạn. Khóa hết hạn thì quay về chế độ học thử, gia hạn là học tiếp và tiến độ cũ vẫn còn. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn bạn dùng app."
+   "a": "Có. Ngay trên trang này bạn làm thử được vài câu để xem app dạy thế nào. Trong app, mỗi khóa cho học thử miễn phí {trialSes} buổi đầu, mỗi module học thêm cho dùng thử vài bài đầu; các buổi sau mở khi bạn có khóa còn hạn. Khóa hết hạn thì quay về chế độ học thử, gia hạn là học tiếp và tiến độ cũ vẫn còn. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn bạn dùng app."
   },
   {
    "g": 2,
@@ -1066,7 +1066,7 @@
  },
  "game": {
   "flipAsk": "Đọc câu ví dụ, đoán nghĩa rồi lật thẻ xem đáp án",
-  "endTitle": "Bạn đã chơi thử xong!",
+  "endTitle": "Bạn đã học thử xong!",
   "endText": "Trong app, mỗi buổi học có nhiều phần như thế này, cùng với đề luyện, thi thử và sổ câu sai. Xong mỗi phần, mỗi buổi, mỗi khóa, bạn nhận được danh hiệu:",
   "btnApp": "Vào app học tiếp",
   "items": [
@@ -1232,9 +1232,9 @@
    }
   ],
   "maxPlays": 5,
-  "againLeft": "Chơi bộ khác (còn {left} lượt)",
-  "outTitle": "Bạn đã hết lượt chơi thử",
-  "outText": "Bạn đã chơi đủ {max} lượt. Để lại số điện thoại để trung tâm tư vấn khóa phù hợp và hướng dẫn đăng ký, hoặc nhắn Zalo hỏi ngay.",
+  "againLeft": "Làm bộ khác (còn {left} lượt)",
+  "outTitle": "Bạn đã hết lượt học thử",
+  "outText": "Bạn đã làm đủ {max} bộ câu. Để lại số điện thoại để trung tâm tư vấn khóa phù hợp và hướng dẫn đăng ký, hoặc nhắn Zalo hỏi ngay.",
   "btnLead": "Đăng ký học",
   "setNames": [
    "Giới từ đi kèm",

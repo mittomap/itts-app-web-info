@@ -56,7 +56,11 @@
 
     /* ---------- Chữ: điền số liệu + định dạng nhẹ ---------- */
     let VARS = {};
+    /* Trang không có khối Học thử (landing v1, hoặc tắt khối trong quản trị): bỏ câu "Ngay trên trang này..." trong hỏi đáp (cả JSON-LD) để không hứa thứ trang không có */
+    const noTry = (f) => HASTRY || !/Ngay trên trang này/.test(f.a || '') ? f : Object.assign({}, f, { a: String(f.a).replace(/\s*Ngay trên trang này[^.]*\.\s*/, ' ').trim() });
+    let HASTRY = false; // trang đang dựng có khối Học thử chưa (gameSec bật lên; khối này luôn đứng trước Hỏi đáp)
     const setVars = (ex) => {
+      HASTRY = false;
       const s = ex ? ST[ex] : ALL;
       VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
       { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
@@ -157,8 +161,8 @@
 </div>`;
     };
 
-    /* Chơi thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
-       bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Chơi thử. */
+    /* Học thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
+       bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Học thử. */
     const gameBlock = () => {
       /* Trang kỳ thi có bộ câu riêng (exams.<ex>.game) thì dùng bộ đó, không lặp lại câu của trang chủ */
       const XG = VARS.ex && (((C.exams || {})[VARS.ex] || {}).game || {}), own = !!(XG && (XG.items || []).some((x) => x.on !== false)), GP = own ? `exams.${VARS.ex}.game` : 'game';
@@ -210,7 +214,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
     <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>
     <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next><span>Tiếp tục</span> ${ic('next', 16)}</button></div>
-    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('chat', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Chơi bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Chơi bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
+    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('chat', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Làm bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Làm bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
     <div class="gm-out" hidden>${art(DEF, 'think')}<h3${K('game.outTitle')}>${fill(G.outTitle)}</h3><p class="muted"${K('game.outText')}>${fill(G.outText)}</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span>${T(G.btnLead)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span>Nhắn Zalo</span></a></div></div>
   </div>
 </div>`;
@@ -624,7 +628,7 @@ ${fabBlock()}
   <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price" data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</b></div>
   <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="fullm"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div></div>`;
       return sec('mentor-them', 'mentor-them', `<div class="feat rev mt-feat">${txt}${pic}</div>`); };
-    const gameSec = (h2) => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return '';
+    const gameSec = (h2) => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return ''; HASTRY = true;
       return sec('lam-thu', 'lam-thu', html, Object.assign({ center: true }, X.gameH2 ? { h2: X.gameH2, hkey: `exams.${VARS.ex}.gameH2` } : {}, X.gameP ? { p: X.gameP, pkey: `exams.${VARS.ex}.gameP` } : {}, h2 ? { h2 } : {})); };
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
@@ -638,11 +642,11 @@ ${fabBlock()}
     const faqFor = (ex) => {
       const own = ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, i, `exams.${ex}.faq`]) : [];
       const all = (C.faq || []).map((f, i) => [f, i, 'faq']).filter(([f]) => !(ex && f.homeOnly));
-      return own.concat(all);
+      return own.concat(all).map(([f, i, b]) => [noTry(f), i, b]);
     };
     /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang */
     const ctaRow = (id, ask, btn, pop = '', ex = '', price = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a>${price && on('hoc-phi') && X.price !== '' ? `<a class="btn b-o" href="#hoc-phi" data-src="giữa trang"><span${K('ctas.' + id + '.price')}>${T(X.price || price)}</span></a>` : ''}</div>`; };
-    /* Hỏi đáp chia theo chủ đề (thanh .sh-seg như phần chọn bộ câu của Chơi thử): mỗi lúc chỉ hiện một chủ đề, các chủ đề xếp chồng trong cùng một ô nên bố cục không nhảy khi đổi.
+    /* Hỏi đáp chia theo chủ đề (thanh .sh-seg như phần chọn bộ câu của Học thử): mỗi lúc chỉ hiện một chủ đề, các chủ đề xếp chồng trong cùng một ô nên bố cục không nhảy khi đổi.
        Tên chủ đề: sections.hoi-dap.groupNames (dòng 1 = chủ đề 1…); mỗi câu chọn chủ đề ở ô g. Chỉ có 1 chủ đề có câu thì hiện danh sách thường. Sửa ở Quản trị web › Khối uy tín & hỏi đáp › Hỏi đáp */
     const faqSec = (ex) => {
       if (!on('hoi-dap')) return ['', []];
@@ -668,6 +672,7 @@ ${fabBlock()}
     <div class="chain">${L.map((c, i) => `${i ? ic('next') : ''}<span class="tag${i === 1 ? ' ac' : ''}">${esc(c.name.replace(e + ' ', ''))}</span>`).join('')}</div>
     <span class="go"><span${K('sections.chon-ky-thi.go')}>${T(String((SEC['chon-ky-thi'] || {}).go || '').replace('{ex}', e))}</span> ${ic('arrow', 18)}</span>
   </a>`; };
+      HASTRY = on('lam-thu') && !!gameBlock(); // trang chủ, trang kỳ thi dựng Hỏi đáp trước khối Học thử
       const [faqHtml, faqList] = faqSec('');
       const body = `<div class="hero-band"><div class="wrap"><section class="hero">
   <div class="hero-txt">
@@ -700,6 +705,7 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
       PRE = '../'; PG = 'exam'; setVars(ex);
       const X = (C.exams || {})[ex] || {}, slug = ex.toLowerCase() + '/', k = `exams.${ex}`;
       const mainC = byExam(ex).find((c) => courseInfo(ex, c.id)[0].main) || byExam(ex)[0];
+      HASTRY = on('lam-thu') && !!gameBlock(); // trang chủ, trang kỳ thi dựng Hỏi đáp trước khối Học thử
       const [faqHtml, faqList] = faqSec(ex);
       const body = `<div class="hero-band"><div class="wrap">
 <nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${T(X.name)}</span></nav>
@@ -793,7 +799,7 @@ ${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${to
     const lanApp = (t, hash = '#/') => PRE_LAUNCH ? '' : `<a class="btn b-o" href="${appLink(hash)}" data-track="app" rel="noopener">${ic('play', 18)}<span>${T(t)}</span></a>`;
     const lsec = (id, eb, h2, p, inner, o = {}) => `<section class="sec${o.cls ? ' ' + o.cls : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${o.center ? ' c' : ''} rv">${eb ? `<div class="eyebrow">${T(eb)}</div>` : ''}<h2>${T(h2)}</h2>${p ? `<p>${T(p)}</p>` : ''}</div>${inner}</div></section>`;
     const lanFaq = (L) => `<div class="faq">${L.map((f) => `<details class="card rv"><summary><span>${T(f.q)}</span>${ic('next')}</summary><p>${T(f.a)}</p></details>`).join('')}</div>`;
-    const faqPick = (idx, ex) => idx.map((i) => (C.faq || [])[i]).filter(Boolean).concat(ex ? (((C.exams || {})[ex] || {}).faq || []) : []);
+    const faqPick = (idx, ex) => idx.map((i) => (C.faq || [])[i]).filter(Boolean).concat(ex ? (((C.exams || {})[ex] || {}).faq || []) : []).map(noTry);
     const lanEnd = (ex, h2, p, src = 'cuối trang') => `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv lan-end">
   <div><div class="eyebrow">Nhận tư vấn miễn phí</div><h2>${T(h2)}</h2><p class="muted">${T(p)}</p>${say('ok', (SEC['dang-ky'] || {}).say || 'Cứ hỏi cho kỹ rồi hãy quyết nhé!', 'sections.dang-ky.say')}
   <ul class="contact"><li><span class="ico">${ic('phone')}</span><div><b>Gọi điện</b><a href="tel:${hotline}" data-track="call">${telLabel}</a></div></li><li><span class="ico">${ic('chat')}</span><div><b>Nhắn tin</b><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></div></li></ul></div>
@@ -827,7 +833,7 @@ ${lsec('hoi-dap', '', 'Hỏi nhanh', '', lanFaq(faqPick([4, 1, 10, 5])), { cente
         `<div class="lan-v2pic">${device('dien-thoai/lo-trinh', 'Lộ trình học tới ngày thi trong app ITTs', true, false)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span>Tối nay mình học 1 buổi thôi nha!</span></span></p></div>`)}
 ${lsec('buoi-toi', 'Từng bước một', 'Một buổi học trong app', 'Ảnh chụp thật từ app. Một buổi khoảng {mins} phút, học trên điện thoại hay máy tính đều được.', `<ol class="lan-tl">${steps.map(([t, h, p, ref, alt], i) => `<li class="rv${i % 2 ? ' rev' : ''}"><div class="lan-tl-tx"><span class="lan-time">${esc(t)}</span><h3>${T(h)}</h3><p class="muted">${T(p)}</p></div><div class="lan-tl-pic">${device(ref, alt, false, false)}</div></li>`).join('')}</ol>
 <div class="plan-tv cta-mid rv"><span>Muốn học như vậy mỗi tối?</span>${lanBtn('Đăng ký học', 'full', '', 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
-${gameSec('Chơi thử 30 giây trước khi đăng ký')}
+${gameSec('Làm thử vài câu trước khi đăng ký')}
 ${revSec()}
 ${lsec('hoi-dap', '', 'Hỏi nhanh', '', lanFaq(faqPick([1, 4, 10, 5])), { center: true, cls: 'lan-narrow' })}
 ${lanEnd('', 'Bắt đầu từ buổi học đầu tiên', 'Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và mở buổi học thử.')}`;

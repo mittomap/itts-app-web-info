@@ -250,7 +250,7 @@ main{display:block}
 .faq summary svg{flex:none;transition:transform .2s;color:var(--mute)}
 .faq details[open] summary svg{transform:rotate(90deg)}
 .faq details p{padding:0 22px 20px;color:var(--mute)}
-/* Hỏi đáp chia chủ đề: thanh chọn giống phần chọn bộ câu của Chơi thử (.gm-pick .sh-seg). Các chủ đề xếp chồng trong một ô lưới, ô cao bằng chủ đề dài nhất nên đổi chủ đề không làm trang nhảy. Không có JS thì hiện tất cả. */
+/* Hỏi đáp chia chủ đề: thanh chọn giống phần chọn bộ câu của Học thử (.gm-pick .sh-seg). Các chủ đề xếp chồng trong một ô lưới, ô cao bằng chủ đề dài nhất nên đổi chủ đề không làm trang nhảy. Không có JS thì hiện tất cả. */
 .faq-box{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .faq-tabs{display:flex;flex-wrap:wrap;width:100%;border-radius:18px}
 .faq-tabs button{flex:1 1 140px;justify-content:center;padding:8px 12px;border-radius:14px;text-align:center}
@@ -414,7 +414,7 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
   .demo-tabs .ico{width:36px;height:36px}
 }
 
-/* Chơi thử: một phần học mini như trong app (thanh tiến độ, tim, XP, combo, thẻ lật, đáp án, dải phản hồi xanh/đỏ) */
+/* Học thử: một phần học mini như trong app (thanh tiến độ, tim, XP, combo, thẻ lật, đáp án, dải phản hồi xanh/đỏ) */
 .gm{flex-direction:column}
 .gm-box{position:relative;z-index:1;width:min(640px,100%);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px;text-align:left;min-height:440px}
 .gm-top{display:flex;align-items:center;gap:12px}
@@ -733,7 +733,7 @@ input[type=checkbox]+.sh-tx{}
 .back-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:59;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .back-pill[hidden]{display:none}
 @media (max-width:640px){.back-pill{left:max(16px,env(safe-area-inset-left));transform:none}}
-/* Chơi thử v2: cột trái có bé + chọn bộ câu, cột phải là phần học; thêm dạng Nối cặp, Sắp xếp câu (dùng lại .tile như app) */
+/* Học thử v2: cột trái có bé + chọn bộ câu, cột phải là phần học; thêm dạng Nối cặp, Sắp xếp câu (dùng lại .tile như app) */
 .gm.has-side{flex-direction:row;align-items:flex-start;gap:clamp(18px,3vw,32px)}
 .gm-side{position:relative;z-index:1;flex:0 0 250px;display:flex;flex-direction:column;gap:16px}
 .gm-side .gm-co{position:static;max-width:none;animation:none}
@@ -967,7 +967,7 @@ html,body{overflow-x:clip}
 .plan-fine{margin:6px auto 0;font-size:13px;text-align:center}
 #hoc-phi p.note{justify-content:center}
 @media (max-width:640px){#hoc-phi p.note{justify-content:flex-start}.plan-fine{text-align:left;padding-left:30px}}
-/* Chơi thử: dạng Điền từ, Đọc hiểu, Chọn từ cho chỗ trống (dùng lại ô chữ .tile và nút .btn) */
+/* Học thử: dạng Điền từ, Đọc hiểu, Chọn từ cho chỗ trống (dùng lại ô chữ .tile và nút .btn) */
 .gm-blank{display:inline-block;min-width:64px;margin:0 4px;border-bottom:2.5px solid var(--ac);color:transparent;line-height:1.1}
 .gm-fill{display:flex;gap:10px;align-items:stretch;align-self:stretch;width:100%}
 .gm-in{flex:1;min-width:0;height:48px;padding:0 14px;border:2px solid var(--line);border-radius:14px;font:inherit;font-size:16px;color:var(--ink);background:var(--card)}
