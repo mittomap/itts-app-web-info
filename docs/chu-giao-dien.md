@@ -23,14 +23,13 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 | Khối uy tín & hỏi đáp › Khối Đăng ký cuối trang | Nhãn Gọi điện, Nhắn tin, Email | `sections.dang-ky.*Label` |
 | Khối giới thiệu app › Học thử | Thẻ **Nhãn và nút trong lúc làm**: nhãn 7 kiểu câu, chữ trên thẻ lật, ô ghép câu, nút Kiểm tra, Tiếp tục, chữ ở màn xong, nút Zalo khi hết lượt | `game.tags.*`, `game.flipHint, orderPh, checkBtn, nextBtn, statCombo, statHearts, btnZalo` |
 | Cài đặt › Số liệu hiển thị | Thẻ **Chữ cạnh số liệu** (dải 4 con số đầu trang) | `counts.labels.*` |
-| Cài đặt › Menu và chân trang | Tiêu đề cột Khóa học, Liên hệ, liên kết Mở app học; thẻ **Logo** (đường dẫn ảnh) | `footer.*`, `settings.logo` |
+| Cài đặt › Menu và chân trang | Tiêu đề cột Khóa học, Liên hệ, liên kết Mở app học; thẻ **Logo và biểu tượng tab** (tải ảnh lên, xem `docs/anh-tai-len.md`) | `footer.*`, `settings.logo`, `settings.favicon` |
 
 Kiểm tra: dựng lại toàn bộ trang và so chữ người xem thấy với bản trước: không đổi một chữ. `scripts/kiem-tra.js` qua hết.
 
 ## Còn để trong code (có lý do)
 
 - **Landing quảng cáo** (`/landing/…`): do mục Landing quảng cáo quản lý (đã có chữ mặc định từng mẫu trong `LAN_DEF`, sửa được ở Quản trị web).
-- **Schema, sitemap, ảnh chia sẻ (thumbnail)**: thuộc việc SEO đang làm riêng.
+- **Schema, sitemap**: thuộc việc SEO đang làm riêng. Ảnh chia sẻ (thumbnail) thì đã có ô tải ảnh riêng từng trang từ 17/12/2026; để trống vẫn dùng ảnh tự tạo của việc SEO.
 - **Chữ "tháng" sau giá, "Còn" trên đồng hồ Early bird, "Phần 1…" ở Một buổi học, "Bỏ qua menu", nhãn cho trình đọc màn hình (aria-label), "Trang chủ" ở đường dẫn trang**: là đơn vị hay chữ kỹ thuật đi theo số liệu, không có nhu cầu đổi; thêm ô chỉ làm admin rối.
 - **Nội dung tin nhắn chép sang Zalo, dữ liệu gửi về Sheet**: là dữ liệu nội bộ cho tư vấn viên đọc, giữ cố định để cột Sheet không lệch.
-- **Logo**: admin chưa có chỗ tải ảnh lên; đổi logo vẫn cần tải file vào `assets/img/` của repo rồi dán đường dẫn (ghi rõ ở ô). Việc dev có thể làm: nút tải ảnh lên trong Quản trị web (lưu vào database hoặc Vercel Blob).

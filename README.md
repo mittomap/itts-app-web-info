@@ -108,7 +108,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 - *Ưu đãi & ra mắt*: **Early bird trên web** (chế độ theo app hoặc riêng cho web; Early bird của app ở admin app › Bán hàng › Early bird), Ra mắt app.
 - *Khối uy tín & hỏi đáp*: Cảm nhận học viên, Hỏi đáp, Khối Đăng ký cuối trang.
 - *Landing quảng cáo* (17/12/2026): Tất cả landing (`#/landing`: bảng, số đăng ký, thêm theo mẫu, nhân bản, xóa) và mỗi landing một trang sửa (`#/lp-<thứ tự>`). Xem `docs/landing-quang-cao.md`.
-- *Cài đặt*: như cũ.
+- *Cài đặt*: như cũ, thêm **Thư viện ảnh** (17/12/2026). Mọi ô ảnh (logo, biểu tượng tab, ảnh chia sẻ link, ảnh khối, ảnh landing, ảnh học viên) có nút **Tải ảnh lên** và **Ảnh đã tải**: tự nén, cắt đúng cỡ, không phải sửa repo (`docs/anh-tai-len.md`). Ô **Địa chỉ app học** ở Liên kết và form là chỗ duy nhất giữ địa chỉ app (`docs/bao-tri.md` mục 7).
 Đường dẫn từng trang (`#/<id>`) giữ nguyên nên link cũ vẫn mở đúng chỗ. Tên menu của admin app đổi cùng ngày, xem `docs/02-ghi-chu-tinh-nang.md` mục "Menu quản trị theo việc" ở repo app.
 
 0. **Đăng nhập** bằng tài khoản Quản trị web (tên đăng nhập hoặc email + mật khẩu). Tài khoản đầu tiên `admin` (email t8mclub@gmail.com) có mật khẩu tạm, lần đầu vào phải đổi mật khẩu mới.
@@ -152,6 +152,8 @@ Viết bằng JavaScript (Node 26) + SQL, chạy như hàm serverless trên chí
 | `GET/PATCH/DELETE /api/leads[/:id]` | Quản trị, Tư vấn | Yêu cầu tư vấn |
 | `GET /api/content`, `PUT /api/content/draft`, `POST /api/content/publish`, `/restore` | Quản trị, Soạn nội dung | nháp chung, xuất bản, lịch sử bản |
 | `GET/POST/PATCH /api/users[/:id]` | Quản trị | tài khoản, vai trò, khóa, đặt mật khẩu tạm |
+| `GET/POST /api/images`, `DELETE /api/images/:id` | Quản trị, Soạn nội dung | Thư viện ảnh: tải ảnh lên (JPG/PNG/WebP đã nén, tối đa 2 MB), danh sách, xóa ảnh không còn dùng (17/12/2026, `docs/anh-tai-len.md`) |
+| `/assets/img/up/<mã>.<đuôi>` → `/api/__anh` | ai cũng xem được | ảnh tải lên chưa được workflow chép thành file tĩnh: máy chủ trả từ bảng `web_images` |
 
 **Bảng** (`server/migrations/001_quan-tri-web.sql`, workflow tự chạy `server/migrate.js`, chỉ thêm, không xóa dữ liệu): `web_users`, `web_sessions`, `web_login_fails`, `web_leads`, `web_content_draft`, `web_content_versions`, `web_admin_log`, `web_settings` (từ `003_bao-mat.sql`: địa chỉ trang quản trị), `web_schema_migrations` (mọi bảng có tiền tố `web_` vì database dùng chung với bảng sẵn có của dev: không tạo, sửa, xóa bảng nào khác) (ai làm gì: xuất bản, quay lại bản, xóa đăng ký, đổi mật khẩu, thêm hay sửa tài khoản).
 

@@ -786,3 +786,25 @@ a{color:var(--redI)}
   .qt-tbl.wa-lan td[data-l="Landing"]::before{display:none}
   .qt-tbl.wa-lan td[data-l="Trạng thái"],.qt-tbl.wa-lan td[data-l="Đăng ký"]{display:inline-block;margin-right:20px;vertical-align:top}
 }
+/* Ảnh tải lên (17/12/2026): nút Tải ảnh lên, Ảnh đã tải dưới mỗi ô ảnh; ô ảnh riêng (logo, biểu tượng tab, ảnh chia sẻ); hộp và trang Thư viện ảnh */
+.wa-up{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wa-up .qt-hint{flex-basis:100%}
+.wa-upthumb{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--soft2)}
+.wa-photo>img{object-fit:contain;object-position:center;background:var(--soft2)}
+.wa-photo.sq>img,.wa-photo.sq>.wa-noimg{width:96px;height:96px}
+.wa-noimg{width:150px;height:96px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);text-align:center;padding:6px}
+.wa-noimg small{font-size:12px;line-height:1.3}
+.wa-lib{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.wa-lib-d{width:min(920px,100%);max-height:calc(100% - 32px);overflow:auto;margin:0}
+.wa-lib-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.wa-lib-i{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.wa-lib-i>img{width:100%;height:120px;object-fit:contain;background:var(--soft2)}
+.wa-lib-i figcaption{padding:8px 10px 0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wa-lib-i figcaption b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-lib-i figcaption small{font-size:12px;color:var(--mute)}
+.wa-lib-i figcaption .qt-tag{align-self:flex-start;margin-top:4px}
+.wa-lib-a{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 10px;margin-top:auto}
+@media (max-width:640px){.wa-photo>img,.wa-noimg{width:100%;height:120px}.wa-photo.sq>img,.wa-photo.sq>.wa-noimg{width:96px;height:96px}.wa-lib-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wa-lib-h{display:flex;gap:8px;align-items:center}
+body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:progress}
+.wa-photo [data-a=img-clear]{width:auto;align-self:flex-start;justify-self:start}

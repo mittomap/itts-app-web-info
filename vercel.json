@@ -32,6 +32,10 @@
       "destination": "/api/index?__p=:path*"
     },
     {
+      "source": "/assets/img/up/:f",
+      "destination": "/api/index?__p=__anh&f=:f"
+    },
+    {
       "source": "/:s([a-z0-9][a-z0-9-]{1,62})",
       "destination": "/api/index?__p=__trang&s=:s"
     },
@@ -104,6 +108,15 @@
     },
     {
       "source": "/assets/(css|js|video|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/up/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -33,7 +33,8 @@
 | `assets/admin/` | Mã nguồn Quản trị web (`admin.js` là CỦA WEB, khác `src/admin/admin.js` của app; chỉ `admin.css` là chép từ app) |
 | `assets/js/site.js`, `assets/css/site.css`, `assets/fonts/`, `assets/img/`, `assets/video/` | Trang công khai |
 | `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/v*/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt` | SINH RA, không sửa tay |
-| `vercel.json` | Lệnh build Vercel, chuyển hướng (www, dấu `/`), rewrite `/api` và đường dẫn bí mật |
+| `vercel.json` | Lệnh build Vercel, chuyển hướng (www, dấu `/`), rewrite `/api`, ảnh tải lên `/assets/img/up/` (khi chưa có file tĩnh) và đường dẫn bí mật; CSP (gốc app trong `script-src` do `build.js` ghi) |
+| `assets/img/up/` | Ảnh tải lên từ Quản trị web, `lay-noi-dung.js` chép ra khi xuất bản (tên = mã sha256). Xem `docs/anh-tai-len.md` |
 | `CNAME`, `.nojekyll` | GitHub Pages (bản dự phòng) |
 | `.github/workflows/` | `dong-bo-app.yml`: khi đẩy `main` chỉ dựng, kiểm, đăng (không lấy lại dữ liệu, ảnh app); 8:00 VN mỗi sáng hoặc bấm tay thì lấy lại dữ liệu + ảnh nếu `main` app có commit mới (hoặc tick Chụp lại ảnh), commit vào `main` rồi đăng; app và nội dung không đổi thì bỏ qua. `xuat-ban.yml` (10 phút/lần, có bản xuất bản mới thì gọi `dong-bo-app.yml`), `suc-khoe-web.yml` (7:30 VN), `sao-luu-db.yml` (2:00 VN, tự gồm mọi bảng `web_*`), `kiem-tra-ten-mien.yml` (3 giờ/lần) |
 
@@ -68,10 +69,13 @@
 | Vận hành lâu dài, báo cáo sức khỏe, sao lưu | `docs/bao-tri.md` |
 | Landing quảng cáo | `docs/landing-quang-cao.md` |
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
+| Tải ảnh lên (logo, biểu tượng tab, ảnh chia sẻ, ảnh khối, Thư viện ảnh, bảng `web_images`) | `docs/anh-tai-len.md` |
+| Địa chỉ app (một ô `settings.appUrl`), việc tồn chuyển app sang app.thetutors.edu.vn | `docs/bao-tri.md` mục 7 |
 
 ## 5. Liên kết web ↔ app (repo `itts-appweb`)
 
 - Chiều dữ liệu: **app → web**. `sync-from-app.js` mở bản **đã build** của app (`index.html` + `content-data.js`, tức gồm cả phần admin app đã xuất bản) và đọc `window.App` (`A.COURSES`, `A.SYLLABUS`, `A.APP_PLANS`, `A.EARLY`, `A.CONTACT`, `A.CONSULT`, `A.BUDDIES`, `VSTEP_FORMAT`, `APTIS_FORMAT`, `A.PRACTICE`, `A.MOCKS`, `A.MODULES`, `A.DISPLAY.uiZoom`...), rồi chụp ảnh app; workflow lấy nhánh `main` của app. `record-clips.js`, `og-image.js` cũng mở app.
+- **Địa chỉ app là MỘT ô** (`settings.appUrl`, Quản trị web › Cài đặt › Liên kết và form › Địa chỉ app học): nút mở app, Early bird, Lập lộ trình, link admin app, CSP (`build.js` ghi vào `vercel.json`, máy chủ tự thêm cho trang quản trị) đều theo ô này. Chuyển sang `app.thetutors.edu.vn`: các bước ở `docs/bao-tri.md` mục 7.
 - Lúc chạy, `site.js` đọc thêm `content-data.js` của app tại `appUrl` (hiện `https://mittomap.github.io/ITTs-Appweb/`) để Early bird theo ngay bản admin app vừa xuất bản.
 - Nút "Mở app", "xem thử" dẫn tới `appUrl` + hash route của app.
 - App đổi tên biến dữ liệu, class mà `sync-from-app.js` bấm khi chụp, hay `src/admin/admin.css` → kiểm web. Web không ghi gì vào repo app.

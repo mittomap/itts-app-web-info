@@ -23,7 +23,7 @@ Xếp theo mức quan trọng. Cột "Nếu mất" là điều xảy ra với we
 | **Tài khoản Vercel** | Tài khoản còn hoạt động, thẻ thanh toán còn hạn (nếu dùng gói trả phí) | **Web biến mất** | Xem mục 4. Lưu ý: gói miễn phí Hobby của Vercel chỉ cho dùng cá nhân, không thương mại; web bán khóa học nên cân nhắc gói Pro |
 | **Database (Neon qua Vercel)** | Tài khoản còn, chưa vượt 0,5 GB của gói miễn phí | Trang vẫn chạy. Form tư vấn tự chuyển sang Zalo; Quản trị web không vào được | Báo cáo sức khỏe hằng ngày có đo dung lượng |
 | **GitHub** (repo + Actions) | Repo còn, Actions còn bật | Web vẫn chạy **bản cuối cùng**. Sửa trong Quản trị web không lên web được nữa; không còn sao lưu, kiểm tra | Xem issue "Sức khỏe web (tự động)" mỗi tuần |
-| **App học** (`mittomap.github.io/ITTs-Appweb`) | App còn chạy ở địa chỉ đó | Nút "Mở app" trên web dẫn vào trang lỗi | Đổi địa chỉ app thì sửa link (Quản trị web) |
+| **App học** (hiện `mittomap.github.io/ITTs-Appweb`, sắp chuyển `app.thetutors.edu.vn`) | App còn chạy ở địa chỉ trong ô **Địa chỉ app học** | Nút "Mở app" dẫn vào trang lỗi, Early bird chỉ theo bản đồng bộ hằng ngày | Đổi địa chỉ app: chỉ sửa ô Địa chỉ app học rồi Xuất bản (mục 7) |
 | Zalo, hotline | Số còn dùng | Khách không liên hệ được | Đổi số trong Quản trị web › Cài đặt |
 | Google Analytics, Pixel Facebook, TikTok | Không bắt buộc | Chỉ mất số liệu quảng cáo, web vẫn chạy | |
 | Google Sheet (bản chép phụ của form) | Không bắt buộc | Đăng ký vẫn lưu trong database | |
@@ -91,6 +91,33 @@ Web đang chạy luôn được giữ nguyên khi máy chạy tự động lỗi
 **Khôi phục database từ bản sao lưu:** xem `docs/bao-mat.md`, mục Vận hành.
 **Quay về bản web trước:** Vercel › Deployments › Promote to Production (không cần code).
 
+## 7. Việc tồn: chuyển app sang app.thetutors.edu.vn
+
+Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản trị web › Cài đặt › Liên kết và form › Địa chỉ app học** (`settings.appUrl`). Mọi thứ khác tự theo ô này:
+
+| Chỗ dùng địa chỉ app | Tự theo thế nào |
+|---|---|
+| Nút, link "Mở app", "xem thử" (trang chủ, VSTEP, APTIS, landing, chân trang, Học thử) | `render.js`: `APP` + đường dẫn trong app (`#/...`) |
+| Early bird đọc `content-data.js` đang chạy của app | `site.js` lấy từ dữ liệu trong trang (`eb-data`), cũng là `APP` |
+| Lập lộ trình (gói gợi ý, nút mở app) | `planData().app` = `APP` |
+| Sự kiện đo lường bấm mở app (GA4 `select_content`, Pixel `ViewContent`, TikTok) | gắn theo `data-track="app"` trên nút, không theo địa chỉ, nên không phải sửa |
+| CSP trang công khai (`script-src` trong `vercel.json`) | `build.js` ghi gốc của ô vào `vercel.json` mỗi lần dựng (gốc cũ dạng `*.github.io` hoặc `app.*` tự bỏ); `kiem-tra.js` báo lỗi nếu lệch |
+| CSP trang quản trị (khung xem trước) | `server/app.js` `appOrigins()` đọc ô ở bản đã xuất bản và file đi kèm (mỗi phút; không đọc bản nháp để tài khoản Soạn nội dung không tự mở quyền chạy mã lạ) |
+| Link "Sửa trong admin app", "Mở admin app" trong Quản trị web | `APP_ADMIN()` trong `admin.js` = ô + `admin.html#/...` |
+| Đồng bộ dữ liệu, ảnh, clip từ app (`sync-from-app.js`, `og-image.js`, `record-clips.js`) | mở bản build của **repo app** ngay trong workflow, không qua địa chỉ web nên không bị ảnh hưởng |
+
+**Các bước khi chuyển** (chưa làm; địa chỉ thật vẫn là GitHub Pages):
+
+1. [app] Đưa app lên `app.thetutors.edu.vn` (thêm bản ghi CNAME `app` ở PA Việt Nam trỏ về nơi chạy app; chờ có HTTPS). Kiểm: `curl -I https://app.thetutors.edu.vn/` và `https://app.thetutors.edu.vn/content-data.js` đều 200.
+2. [app] Giữ địa chỉ cũ `mittomap.github.io/ITTs-Appweb/` chuyển tiếp sang địa chỉ mới (link cũ trong bài fanpage, quảng cáo, tin nhắn vẫn mở được). Học viên đang đăng nhập ở địa chỉ cũ sẽ phải đăng nhập lại ở địa chỉ mới (trình duyệt tách dữ liệu theo tên miền): báo trước cho học viên.
+3. [web] Quản trị web › Cài đặt › Liên kết và form › **Địa chỉ app học**: đổi thành `https://app.thetutors.edu.vn/` → Lưu thay đổi → Xuất bản. Khoảng 10 đến 15 phút sau web đổi theo (workflow dựng lại, `vercel.json` tự đổi CSP, commit vào main).
+4. [web] Kiểm sau khi lên: `curl -sI https://thetutors.edu.vn/ | grep -i content-security` có `https://app.thetutors.edu.vn`; bấm Mở app ở trang chủ, VSTEP, APTIS, một landing; Early bird bật thử ở admin app thì web hiện ngay (không có lỗi CSP trong Console); link "Sửa trong admin app" mở đúng.
+5. [web] Rà link cũ ngoài web: link trong bài fanpage đã hẹn, mẫu tin nhắn Zalo, quảng cáo đang chạy, Google Business; sửa sang địa chỉ mới (không gấp nếu bước 2 đã chuyển tiếp).
+6. [web] Sửa tài liệu: bảng mục 2 ở file này, `docs/00-so-do-tri-thuc.md` (dòng "hiện `https://mittomap.github.io/ITTs-Appweb/`"), README mục "Web luôn đi theo app".
+
+Nếu tên miền mới không có dạng `app.<tên miền>`, `build.js` vẫn thêm gốc mới vào CSP nhưng không tự bỏ gốc cũ: xóa tay gốc cũ trong `vercel.json` (để lại cũng không hại gì).
+
 ## Nhật ký
 
 - 17/12/2026: nâng Node 20 → 26 (khớp cài đặt project Vercel) và các action GitHub (Node 20 hết hỗ trợ 30/4/2026; Vercel chặn đăng bản Node 20 từ 1/10/2026). Khóa cứng phiên bản thư viện, công cụ; không bật tự cập nhật. Lượt đồng bộ hằng ngày không đổi gì thì không đăng lại. Thêm kiểm tra sức khỏe mỗi sáng có báo cáo, sao lưu giữ 90 ngày kèm thử khôi phục, giữ lịch chạy khi lâu không ai sửa. Ảnh chia sẻ dùng phông tự host.
+- 17/12/2026: Thư viện ảnh (tải ảnh lên Quản trị web, bảng `web_images`, `docs/anh-tai-len.md`); địa chỉ app gom về một ô Địa chỉ app học, CSP tự theo (mục 7).

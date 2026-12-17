@@ -91,3 +91,16 @@ out('quan-tri/trang.css', AD_CSS(rd('admin.css') + '\n' + rd('web-admin.css')));
 out('quan-tri/trang.js', AD_JS(rd('admin.js')));
 ['admin.js', 'admin.css', 'web-admin.css'].forEach((f) => { const o = path.join(ROOT, 'quan-tri', f); if (fs.existsSync(o)) fs.unlinkSync(o); });
 console.log('Địa chỉ web:', site, '· Quản trị: đường dẫn bí mật đặt trong Quản trị web (máy dev: /quan-tri/)');
+/* Địa chỉ app (settings.appUrl) là ô DUY NHẤT: trang web tải content-data.js của app (Early bird theo giá đang chạy), nên gốc của địa chỉ app
+   phải nằm trong CSP script-src. Ở đây ghi gốc đó vào vercel.json (thay gốc app cũ); các máy chủ đo lường khác giữ nguyên.
+   Gốc app cũ nhận ra nhờ dấu CSP_APP_HOSTS: muốn thêm máy chủ đo lường mới thì thêm vào vercel.json, KHÔNG cần sửa ở đây. */
+{
+  const CSP_APP_HOSTS = /^https:\/\/([a-z0-9-]+\.github\.io|app\.[a-z0-9.-]+)$/i; /* gốc app cũ có thể gặp: GitHub Pages, app.<tên miền> */
+  let origin = ''; try { origin = new URL(String(C.settings.appUrl || '').trim()).origin; } catch (e) { /* ô trống hoặc sai */ }
+  if (!/^https:\/\//.test(origin)) console.warn('CẢNH BÁO: Địa chỉ app học (settings.appUrl) không phải https://…, không cập nhật CSP.');
+  else {
+    const VF = path.join(ROOT, 'vercel.json'), raw = fs.readFileSync(VF, 'utf8');
+    const next = raw.replace(/(script-src )([^;"]*)/, (m, a, list) => a + list.split(/\s+/).filter((t) => t && !CSP_APP_HOSTS.test(t) && t !== origin).concat(origin).join(' '));
+    if (next !== raw) { fs.writeFileSync(VF, next); console.log('  vercel.json: CSP script-src cho app ' + origin); }
+  }
+}

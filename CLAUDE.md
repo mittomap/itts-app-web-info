@@ -16,7 +16,7 @@ node scripts/kiem-tra.js                                      # BẮT BUỘC tr�
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/api-test.js   # khi sửa server/ (cần Postgres TRỐNG, script xóa bảng)
 ```
 
-File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`.
+File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`, ảnh tải lên `assets/img/up/` (`lay-noi-dung.js` chép từ database khi xuất bản, `docs/anh-tai-len.md`). Gốc app trong CSP `script-src` của `vercel.json` do `build.js` ghi theo `settings.appUrl` (Địa chỉ app học: ô DUY NHẤT giữ địa chỉ app, không viết cứng địa chỉ app ở chỗ khác).
 
 ## Đẩy code
 

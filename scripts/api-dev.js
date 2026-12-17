@@ -13,6 +13,8 @@ migrate().then(() => http.createServer((req, res) => {
   let f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
   if (!f.startsWith(root)) { res.statusCode = 403; return res.end(); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  const up = /^\/assets\/img\/up\/([^/?]+)/.exec(req.url); /* ảnh tải lên chưa chép vào repo: máy chủ trả từ database (giống rewrite trong vercel.json) */
+  if (up && !fs.existsSync(f)) { req.url = '/api/index?__p=__anh&f=' + encodeURIComponent(up[1]); return handler(req, res); }
   if (!fs.existsSync(f)) { res.statusCode = 404; return res.end('404'); }
   res.setHeader('Content-Type', TYPES[path.extname(f)] || 'application/octet-stream');
   fs.createReadStream(f).pipe(res);

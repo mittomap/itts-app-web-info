@@ -121,17 +121,37 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('POST', '/api/content/publish', { note: 'Sửa tên', rev: 0 }, ed); assert.strictEqual(r.body.error, 'stale'); ok('xuất bản khi đang xem bản nháp cũ: báo người khác vừa lưu');
   r = await call('POST', '/api/content/publish', { note: 'Sửa tên' }, ed); assert.strictEqual(r.body.version.id, 1); assert.strictEqual(r.body.version.deployedAt, null);
   r = await call('POST', '/api/content/publish', {}, ed); assert.strictEqual(r.body.error, 'same'); ok('xuất bản, không xuất bản trùng');
-  const tmp = require('os').tmpdir() + '/noi-dung-test.json'; require('fs').writeFileSync(tmp, '{}');
-  let got = await pull(tmp); assert.strictEqual(got.changed, true); assert.strictEqual(JSON.parse(require('fs').readFileSync(tmp)).settings.siteName, 'Bản 1');
-  got = await pull(tmp); assert.strictEqual(got.changed, false); ok('workflow lấy bản xuất bản về file noi-dung.json');
+  const tmp = require('os').tmpdir() + '/noi-dung-test.json', tmpImg = require('fs').mkdtempSync(require('os').tmpdir() + '/anh-'); require('fs').writeFileSync(tmp, '{}');
+  let got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, true); assert.strictEqual(JSON.parse(require('fs').readFileSync(tmp)).settings.siteName, 'Bản 1');
+  got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, false); ok('workflow lấy bản xuất bản về file noi-dung.json');
   require('fs').writeFileSync(tmp, '{"dev":"sửa tay"}'); assert.strictEqual(await markLive(tmp), 0); ok('file khác bản xuất bản thì không ghi đã lên web');
   require('fs').writeFileSync(tmp, JSON.stringify(C1));
   assert.strictEqual(await markLive(tmp), 1);
   r = await call('GET', '/api/content', undefined, ed); assert.ok(r.body.published.deployedAt); assert.strictEqual(r.body.live.settings.siteName, 'Bản 1'); ok('ghi đã lên web');
-  require('fs').writeFileSync(tmp, '{"dev":"sửa tay"}'); got = await pull(tmp); assert.strictEqual(got.changed, false); ok('dev sửa file trong git: bản đã lên web không ghi đè');
+  require('fs').writeFileSync(tmp, '{"dev":"sửa tay"}'); got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, false); ok('dev sửa file trong git: bản đã lên web không ghi đè');
   r = await call('PUT', '/api/content/draft', { data: Object.assign({}, C1, { settings: { siteName: 'Bản 2' } }), rev: 1 }, ed);
   await call('POST', '/api/content/publish', {}, ed);
   r = await call('POST', '/api/content/restore', { id: 1 }, ed); assert.strictEqual(r.body.draft.data.settings.siteName, 'Bản 1'); assert.strictEqual(r.body.versions.length, 2); ok('quay lại bản cũ');
+  /* Ảnh tải lên: chỉ nhận JPG/PNG/WebP thật, trùng thì một bản, trả ảnh công khai, không xóa ảnh đang dùng, workflow chép ảnh vào repo */
+  { const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    r = await call('POST', '/api/images', { data: 'data:image/png;base64,' + PNG, name: 'logo.png', w: 1, h: 1 }); assert.strictEqual(r.status, 401); ok('tải ảnh: phải đăng nhập');
+    r = await call('POST', '/api/images', { data: 'data:image/svg+xml;base64,' + Buffer.from('<svg onload="alert(1)"/>').toString('base64') }, ed); assert.strictEqual(r.body.error, 'bad_image');
+    r = await call('POST', '/api/images', { data: 'data:image/png;base64,' + Buffer.from('<html>không phải ảnh</html>').toString('base64') }, ed); assert.strictEqual(r.body.error, 'bad_image'); ok('chặn SVG và file giả đuôi ảnh');
+    r = await call('POST', '/api/images', { data: 'data:image/png;base64,' + PNG, name: 'logo.png', w: 1, h: 1 }, ed); const im = r.body.image;
+    assert.ok(/^assets\/img\/up\/[0-9a-f]{20}\.png$/.test(im.path)); assert.strictEqual(im.by, 'soan1');
+    r = await call('POST', '/api/images', { data: 'data:image/png;base64,' + PNG, name: 'lan 2' }, ed); assert.strictEqual(r.body.image.id, im.id);
+    r = await call('GET', '/api/images', undefined, ed); assert.strictEqual(r.body.images.length, 1); ok('lưu ảnh, tải trùng chỉ một bản, danh sách ảnh');
+    let rr = await fetch(base + '/api/index?__p=__anh&f=' + im.id + '.png'); assert.strictEqual(rr.status, 200); assert.strictEqual(rr.headers.get('content-type'), 'image/png'); assert.ok(/immutable/.test(rr.headers.get('cache-control'))); assert.strictEqual(Buffer.from(await rr.arrayBuffer()).toString('base64'), PNG);
+    rr = await fetch(base + '/api/index?__p=__anh&f=' + im.id + '.jpg'); assert.strictEqual(rr.status, 404);
+    rr = await fetch(base + '/api/index?__p=__anh&f=../../etc/passwd'); assert.strictEqual(rr.status, 404); ok('người xem tải ảnh (không cần đăng nhập), sai đuôi hay đường dẫn lạ ra 404');
+    const D0 = (await call('GET', '/api/content', undefined, ed)).body.draft;
+    r = await call('PUT', '/api/content/draft', { data: Object.assign({}, D0.data, { settings: { siteName: 'Có logo', logo: im.path } }), rev: D0.rev }, ed);
+    r = await call('DELETE', '/api/images/' + im.id, undefined, ed); assert.strictEqual(r.body.error, 'in_use'); ok('không xóa ảnh đang dùng');
+    await call('POST', '/api/content/publish', {}, ed);
+    got = await pull(tmp, tmpImg); assert.deepStrictEqual(got.images, [im.id + '.png']); assert.ok(require('fs').existsSync(tmpImg + '/' + im.id + '.png')); ok('workflow chép ảnh đang dùng vào repo');
+    const D1 = (await call('GET', '/api/content', undefined, ed)).body.draft;
+    await call('PUT', '/api/content/draft', { data: Object.assign({}, D1.data, { settings: { siteName: 'Bỏ logo' } }), rev: D1.rev }, ed); await call('POST', '/api/content/publish', {}, ed);
+    r = await call('DELETE', '/api/images/' + im.id, undefined, ed); assert.strictEqual(r.body.ok, true); ok('xóa ảnh không còn dùng'); }
   /* Bản nháp cũ chưa có chủ đề hỏi đáp: máy chủ bổ sung theo src/noi-dung.json khi đọc và khi xuất bản */
   { const R = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'noi-dung.json'), 'utf8')); const q0 = (R.faq || [])[0];
     if (q0 && ((R.sections || {})['hoi-dap'] || {}).groupNames) {
@@ -143,6 +163,8 @@ async function call(method, path, body, token, headers = {}) {
 
   /* Đường dẫn bí mật của trang quản trị */
   r = await call('GET', '/api/__trang?s=quan-tri&d=1'); assert.strictEqual(r.status, 200); assert.ok(/Quản trị website/.test(r.text)); assert.ok(/noindex/.test(r.headers.get('x-robots-tag'))); assert.ok(/frame-ancestors 'none'/.test(r.headers.get('content-security-policy'))); ok('chưa đặt đường dẫn: trang quản trị ở /quan-tri/, có noindex, CSP');
+  { const app = new URL(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'noi-dung.json'), 'utf8')).settings.appUrl).origin;
+    assert.ok(r.headers.get('content-security-policy').includes("script-src 'self' 'unsafe-inline' " + app)); ok('CSP trang quản trị lấy gốc Địa chỉ app học (' + app + ')'); }
   r = await call('GET', '/api/__trang?s=quan-tri'); assert.deepStrictEqual([r.status, r.headers.get('location')], [308, '/quan-tri/']); ok('thiếu / cuối thì chuyển sang có /');
   r = await call('GET', '/api/__trang?s=quan-trj&d=1'); assert.strictEqual(r.status, 404); assert.ok(/Không tìm thấy/.test(r.text)); ok('sai đường dẫn: trang 404 như mọi trang không có');
   r = await call('GET', '/api/__trang?s=quan-tri&f=..%2Fserver%2Fapp.js&d=1'); assert.strictEqual(r.status, 404); ok('không đọc được file ngoài danh sách');

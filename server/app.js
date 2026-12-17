@@ -332,6 +332,58 @@ let pathCache = null;
 const envPath = (k) => /^[a-z0-9][a-z0-9-]{2,62}$/.test(process.env[k] || '') ? process.env[k] : '';
 /* fresh: đọc lại database (đường dẫn gõ vào không khớp bản nhớ: có thể máy chủ khác vừa đổi). Database lỗi thì báo lỗi,
    không tạm quay về /quan-tri/ (để địa chỉ dễ đoán không tự mở lại khi database trục trặc). */
+/* ---------- Ảnh tải lên (Quản trị web, docs/anh-tai-len.md) ----------
+   Trình duyệt đã thu nhỏ, nén trước khi gửi; máy chủ chỉ nhận JPG, PNG, WebP thật (xem byte đầu file, không tin đuôi tên), tối đa 2 MB.
+   Không nhận SVG (có thể chứa mã chạy). Đường dẫn công khai: assets/img/up/<id>.<đuôi>. */
+const IMG_EXT = { 'image/webp': 'webp', 'image/png': 'png', 'image/jpeg': 'jpg' };
+const IMG_MAX = 2 * 1024 * 1024;
+const sniffImg = (b) => b.length > 12 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 ? 'image/png'
+  : b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'image/jpeg'
+  : b.length > 12 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP' ? 'image/webp' : '';
+const imgPath = (r) => 'assets/img/up/' + r.id + '.' + IMG_EXT[r.mime];
+const imgRow = (r) => ({ id: r.id, path: imgPath(r), mime: r.mime, size: r.size, w: r.w, h: r.h, name: r.name, at: r.created_at, by: r.by || null });
+async function addImage(me, b) {
+  const m = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.data || ''));
+  if (!m) fail(400, 'bad_image', 'Chỉ nhận ảnh JPG, PNG hoặc WebP');
+  const buf = Buffer.from(m[2], 'base64');
+  if (!buf.length) fail(400, 'bad_image', 'File ảnh trống');
+  if (buf.length > IMG_MAX) fail(413, 'too_large', 'Ảnh sau khi nén vẫn lớn hơn 2 MB, chọn ảnh nhỏ hơn');
+  const mime = sniffImg(buf);
+  if (!mime) fail(400, 'bad_image', 'File không phải ảnh JPG, PNG hoặc WebP');
+  const id = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 20);
+  const dim = (v) => (Number.isInteger(+v) && +v > 0 && +v <= 10000 ? +v : null);
+  await db.q('insert into web_images (id, mime, bytes, size, w, h, name, by_id) values ($1, $2, $3, $4, $5, $6, $7, $8) on conflict (id) do nothing',
+    [id, mime, buf, buf.length, dim(b.w), dim(b.h), clip(String(b.name || '').replace(/[\u0000-\u001f]/g, ''), 120), me.id]);
+  await log(me.id, 'image.add', id, { size: buf.length });
+  const r = (await db.q('select i.id, i.mime, i.size, i.w, i.h, i.name, i.created_at, u.username as by from web_images i left join web_users u on u.id = i.by_id where i.id = $1', [id])).rows[0];
+  return { image: imgRow(r) };
+}
+async function listImages() {
+  const rows = (await db.q('select i.id, i.mime, i.size, i.w, i.h, i.name, i.created_at, u.username as by from web_images i left join web_users u on u.id = i.by_id order by i.created_at desc limit 500')).rows;
+  return { images: rows.map(imgRow) };
+}
+/* Xóa ảnh: không cho xóa ảnh còn dùng ở bản nháp hoặc bản đang trên web (web sẽ mất ảnh) */
+async function deleteImage(me, id) {
+  if (!/^[0-9a-f]{20}$/.test(id)) fail(404, 'not_found', 'Không tìm thấy ảnh');
+  const used = (await db.q(`select (select count(*) from web_content_draft where data::text like $1) + (select count(*) from (select data from web_content_versions order by id desc limit 1) v where data::text like $1) as n`, ['%assets/img/up/' + id + '.%'])).rows[0];
+  if (+used.n) fail(409, 'in_use', 'Ảnh đang dùng trên web hoặc trong bản nháp: đổi sang ảnh khác, lưu rồi mới xóa được');
+  const r = await db.q('delete from web_images where id = $1', [id]);
+  if (!r.rowCount) fail(404, 'not_found', 'Không tìm thấy ảnh');
+  await log(me.id, 'image.delete', id);
+  return { ok: true };
+}
+/* Trả ảnh cho người xem (ảnh chưa được workflow chép vào repo). Nội dung theo mã băm nên cache được mãi */
+async function serveImage(res, f) {
+  const m = /^([0-9a-f]{20})\.(webp|png|jpg)$/.exec(String(f || ''));
+  const r = m ? (await db.q('select mime, bytes from web_images where id = $1', [m[1]])).rows[0] : null;
+  if (!r || IMG_EXT[r.mime] !== m[2]) { res.statusCode = 404; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); return res.end('Không có ảnh này'); }
+  res.statusCode = 200;
+  res.setHeader('Content-Type', r.mime);
+  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  res.setHeader('Content-Security-Policy', "default-src 'none'");
+  res.end(r.bytes);
+}
+
 async function adminPath(fresh) {
   if (!fresh && pathCache && Date.now() - pathCache.at < 30000) return pathCache;
   let v = envPath('ADMIN_PATH_FORCE'), source = v ? 'force' : 'default';
@@ -362,7 +414,20 @@ const readAdminFile = (f) => {
   for (const d of [path.join(__dirname, '_admin'), path.join(__dirname, '..', 'quan-tri')]) { try { return fs.readFileSync(path.join(d, f)); } catch (e) { /* thử chỗ sau */ } }
   return null;
 };
-const ADMIN_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://mittomap.github.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self'; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+/* CSP trang quản trị: khung xem trước chạy trang web thật, trang đó tải content-data.js của app (Early bird), nên script-src phải có gốc của
+   Địa chỉ app học (settings.appUrl). Chỉ lấy từ bản ĐÃ XUẤT BẢN và file đi kèm (không lấy bản nháp: tài khoản Soạn nội dung không tự mở được
+   quyền chạy mã lạ trên trang quản trị). Đổi địa chỉ app thì sau khi Xuất bản khung xem trước mới đọc được Early bird ở địa chỉ mới. Hỏi database tối đa mỗi phút một lần. */
+const ADMIN_CSP = (apps) => `default-src 'self'; script-src 'self' 'unsafe-inline'${apps.map((o) => ' ' + o).join('')}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self'; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`;
+const APPO = { t: 0, v: [] };
+const originOf = (c) => { try { const o = new URL(String(((c || {}).settings || {}).appUrl || '').trim()).origin; return /^https:\/\/[a-z0-9.-]+$/i.test(o) ? o : ''; } catch (e) { return ''; } };
+async function appOrigins() {
+  if (Date.now() - APPO.t < 60000) return APPO.v;
+  const list = [];
+  try { list.push(await liveContent()); } catch (e) { /* chưa có database */ }
+  try { list.push(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'noi-dung.json'), 'utf8'))); } catch (e) { /* không có file */ }
+  APPO.v = [...new Set(list.map(originOf).filter(Boolean))]; APPO.t = Date.now();
+  return APPO.v;
+}
 function notFound(res) {
   let html = null; try { html = fs.readFileSync(path.join(__dirname, '..', '404.html')); } catch (e) { /* không có file */ }
   res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
@@ -382,7 +447,7 @@ async function adminPage(req, res, query) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
   res.setHeader('Referrer-Policy', 'no-referrer'); /* không để lộ đường dẫn bí mật qua Referer khi bấm link ra ngoài */
-  res.setHeader('Content-Security-Policy', ADMIN_CSP);
+  res.setHeader('Content-Security-Policy', ADMIN_CSP(await appOrigins()));
   res.end(body);
 }
 
@@ -435,6 +500,11 @@ async function route(req, res) {
   if (p === '/api/content/publish' && m === 'POST') { need(u, 'content'); return publish(u, body); }
   if (p === '/api/content/restore' && m === 'POST') { need(u, 'content'); return restore(u, body); }
 
+  if (p === '/api/images' && m === 'GET') { need(u, 'content'); return listImages(); }
+  if (p === '/api/images' && m === 'POST') { need(u, 'content'); return addImage(u, body); }
+  mm = p.match(/^\/api\/images\/([^/]+)$/);
+  if (mm && m === 'DELETE') { need(u, 'content'); return deleteImage(u, mm[1]); }
+
   if (p === '/api/users' && m === 'GET') { need(u, 'users'); return listUsers(); }
   if (p === '/api/users' && m === 'POST') { need(u, 'users'); return addUser(u, body); }
   mm = p.match(/^\/api\/users\/([^/]+)$/);
@@ -447,6 +517,10 @@ async function route(req, res) {
 async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   const url = new URL(req.url, 'http://x'), p = pathOf(url);
+  if (p === '/api/__anh' && (req.method === 'GET' || req.method === 'HEAD')) {
+    try { return await serveImage(res, url.searchParams.get('f')); }
+    catch (e) { console.error('Lỗi trả ảnh:', e && e.message); res.statusCode = 503; res.setHeader('Retry-After', '60'); return res.end(); }
+  }
   if (p === '/api/__trang') {
     try { return await adminPage(req, res, Object.fromEntries(url.searchParams)); }
     catch (e) { if (!(e instanceof HttpError)) console.error('Lỗi trang quản trị:', e && e.message); res.statusCode = 503; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Retry-After', '60'); return res.end('Máy chủ đang trục trặc, thử lại sau ít phút.'); }

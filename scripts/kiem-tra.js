@@ -30,6 +30,12 @@ srv.listen(0, async () => {
   const B = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await chromium.launch(); let fail = 0;
   const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
+  /* Địa chỉ app học là ô duy nhất: gốc của nó phải có trong CSP script-src (build.js ghi vào vercel.json), nút mở app phải trỏ đúng địa chỉ đó */
+  { const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')), app = String(C.settings.appUrl || '').trim().replace(/\/?$/, '/');
+    const csp = (/script-src ([^;"]*)/.exec(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')) || [])[1] || '';
+    check(csp.split(/\s+/).includes(new URL(app).origin), 'vercel.json CSP script-src có gốc Địa chỉ app học (' + new URL(app).origin + ')');
+    const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), links = [...home.matchAll(/href="(https:\/\/[^"]*?)#\//g)].map((m) => m[1]);
+    check(links.length > 0 && links.every((l) => l === app), 'mọi link mở app ở trang chủ trỏ ' + app + ' (' + links.length + ' link)'); }
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); const errs = [];
     p.on('pageerror', (e) => errs.push(e.message));

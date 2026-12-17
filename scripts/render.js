@@ -64,7 +64,10 @@
     const telLabel = 'Hotline ' + hotlineText, zaloLabel = 'Zalo ' + zaloText; /* cách ghi số thống nhất mọi nơi */
     const zalo = String(S.zalo || 'https://zalo.me/{zalo}').replace('{zalo}', zaloNum).replace('{hotline}', hotline);
     const site = (S.domain ? 'https://' + S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : S.githubPagesUrl).replace(/\/?$/, '/');
-    const appLink = (hash = '#/') => S.appUrl + hash;
+    /* Địa chỉ app: MỘT ô duy nhất (Quản trị web › Cài đặt › Liên kết và form › Địa chỉ app học). Mọi nút mở app, Early bird đọc content-data.js của app
+       đều lấy từ đây; build.js lấy gốc (origin) của ô này ghi vào CSP script-src trong vercel.json, máy chủ tự thêm vào CSP trang quản trị. */
+    const APP = /^https:\/\/[^\s"'<>]+$/.test(String(S.appUrl || '').trim()) ? String(S.appUrl).trim().replace(/\/?$/, '/') : ''; /* chỉ nhận https:// (chặn javascript:...); sai thì link về '#/', kiem-tra.js báo lỗi */
+    const appLink = (hash = '#/') => APP + hash;
     /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở Quản trị web › Ưu đãi & ra mắt › Ra mắt app */
     const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
     const launchNote = (cls = '') => PRE_LAUNCH ? `<p class="lp-hold lp-launch${cls ? ' ' + cls : ''}">${ic('calendar', 14)}<span${K('launch.note')}>${T(LN.note)}</span></p>` : '';
@@ -113,7 +116,7 @@
     const U = (p, d) => { const v = String(p).split('.').reduce((a, k) => (a == null ? undefined : a[k]), C); return v == null || v === '' ? d : v; };
     const UT = (p, d) => `<span${K(p)}>${T(U(p, d))}</span>`;
     const UJ = (p, d) => fill(U(p, d)).replace(/\*\*?/g, ''); /* chữ thuần gửi cho site.js (gắn bằng textContent) */
-    const LOGO = String(S.logo || 'assets/img/logo.png').trim(), logoSrc = (pre) => esc(/^(https?:)?\/\//.test(LOGO) ? LOGO : /^\//.test(LOGO) ? (/^https?:/.test(pre) ? pre.replace(/\/$/, '') : '') + LOGO : pre + LOGO); /* logo: Quản trị web › Cài đặt › Menu và chân trang */
+    const LOGO = String(S.logo || 'assets/img/logo.png').trim(), FAV = String(S.favicon || 'assets/img/favicon.png').trim(), FAV_T = /\.webp$/i.test(FAV) ? 'image/webp' : /\.jpe?g$/i.test(FAV) ? 'image/jpeg' : 'image/png', favSrc = (pre) => esc(/^(https?:)?\/\//.test(FAV) ? FAV : pre + FAV.replace(/^\//, '')), logoSrc = (pre) => esc(/^(https?:)?\/\//.test(LOGO) ? LOGO : /^\//.test(LOGO) ? (/^https?:/.test(pre) ? pre.replace(/\/$/, '') : '') + LOGO : pre + LOGO); /* logo: Quản trị web › Cài đặt › Menu và chân trang */
     /* PG: trang đang dựng. Trang chủ ngắn gọn (khối có home:false chỉ hiện ở trang kỳ thi); trang VSTEP, APTIS là trang đích đầy đủ */
     let PG = 'home';
     const on = (id) => !SEC[id] || (SEC[id].on !== false && !(PG === 'home' && SEC[id].home === false));
@@ -493,7 +496,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     /* Chữ kết quả Lập lộ trình (site.js): {tuan} số tuần, {phut} phút mỗi ngày, {ngay} ngày mỗi tuần, {du} tuần dư, {can} phút cần, {lui} ngày thi nên lùi tới, {muctieu} câu gợi ý hạ mục tiêu, {bac} bậc thấp hơn */
     const PL_TX = { vNoDateH: 'Nhập ngày thi để biết có kịp không', vNoDate: 'Học hết khoảng {tuan} tuần với {phut} phút × {ngay} ngày mỗi tuần.', vPastH: 'Chọn lại ngày thi', vPast: 'Ngày thi đã qua hoặc là hôm nay.', vOkH: 'Kịp ngày thi', vOk: 'Còn dư khoảng {du} tuần để luyện đề và thi thử.', vTightH: 'Vừa kịp', vTight: 'Gần như không có tuần dự phòng. Tăng thời gian học mỗi ngày nếu được.', vLateH: 'Chưa kịp với nhịp này', vLate: 'Cần khoảng {can} phút mỗi ngày ({ngay} ngày/tuần), hoặc lùi ngày thi tới khoảng {lui}.', vNoH: 'Không kịp', vNo: 'Cần hơn 3 tiếng mỗi ngày. Nên lùi ngày thi tới khoảng {lui}{muctieu}.', vLower: ', hoặc đặt mục tiêu {bac} trước', sayOk: 'Lộ trình này ổn áp đó!', sayNo: 'Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.', sayMid: 'Học đều mỗi ngày một buổi ngắn là về đích. Vào app nhập ngày thi để có lịch chi tiết.', pkFull: 'Trọn bộ {ex} · {thang} tháng', pkLe: 'Khóa lẻ {khoa} · {thang} tháng', whyFull: 'Mở cả {sokhoa} khóa, một hạn chung', whySame: ', cùng giá {uudai} với 1 khóa lẻ', whyCheaper: ', rẻ hơn mua {sokhoa} khóa lẻ ({tien})', whyGift: ', tặng buổi Mentor định hướng', whyFullExt: '. Gia hạn thêm nếu ngày thi xa hơn', whyDate: 'Đủ hạn tới ngày thi', whyCourse: 'Đủ thời gian học hết khóa', whyLeExt: ', gia hạn thêm khi gần hết' };
     const planTxt = () => Object.fromEntries(Object.keys(PL_TX).map((k) => [k, UJ('sections.lap-lo-trinh.' + k, PL_TX[k])]));
-    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), full: (() => { const b = (D.bundles || []).find((x) => !x.mentorMonths); return b ? { price: b.price, months: b.months, n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') } } : null; })(), app: S.appUrl, tx: planTxt() }).replace(/</g, '\\u003c');
+    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), full: (() => { const b = (D.bundles || []).find((x) => !x.mentorMonths); return b ? { price: b.price, months: b.months, n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') } } : null; })(), app: APP, tx: planTxt() }).replace(/</g, '\\u003c');
     const seg = (name, label, opts, cur) => `<div class="field"><span class="lbl" id="lb-${name}">${label}</span><div class="sh-seg sm" role="radiogroup" aria-labelledby="lb-${name}">${opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-v="${v}" data-k="${name}">${t}</button>`).join('')}</div></div>`;
     const plannerBlock = (ex) => { const s = SEC['lap-lo-trinh'] || {}; return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
   <form class="pl-in" onsubmit="return false" aria-label="Thông tin để lập lộ trình">
@@ -537,7 +540,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       txt.short = EW.short || 'Khóa lẻ {gia}, Trọn bộ {giatb}'; txt.barBtn = EW.barBtn || 'Nhận ưu đãi'; txt.hold = EW.hold || 'Gửi trong giờ Early bird là được giữ giá này, kể cả khi trung tâm gọi lại sau giờ.'; txt.launch = (C.launch || {}).on !== false ? ((C.launch || {}).barNote || '') : ''; txt.who = EW.who || 'Áp dụng khi mua mới hoặc nâng lên Trọn bộ, không áp dụng khi gia hạn'; txt.upNote = EW.upNote || 'Đã có khóa lẻ? Lên Trọn bộ lúc này vẫn được giá Early bird như người mới.';
       const cfg = mode === 'off' ? null : mode === 'web' ? Object.assign({}, D.early || {}, { on: true, start: EW.start || '', hours: +EW.hours || 0, price: ebNum(EW.price), priceFull: ebNum(EW.priceFull) }) : (env.earlyOverride || D.early || null);
       const bf = (D.bundles || []).find((b) => !b.mentorMonths);
-      return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? S.appUrl : '' };
+      return { cfg, txt, full: bf ? bf.price : 0, app: mode === 'app' ? APP : '' };
     };
     /* Early bird: cấu hình lấy từ app (admin app › Bán hàng › Early bird); site.js đọc thêm content-data.js đang chạy của app */
     /* Thanh Early bird mảnh, cố định cạnh dưới màn hình (nút Tư vấn nổi nhích lên trên thanh), có nút đóng; tự ẩn khi tới Học phí, form cuối trang */
@@ -561,11 +564,13 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       return env.edit ? '' : s; /* xem trước trong quản trị không gắn mã đo lường */
     };
 
-    function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu', lean = false, exam = '' }) {
+    function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu', ogOwn = '', lean = false, exam = '' }) {
       /* lean = trang landing chạy quảng cáo (/landing/vN/): đầu trang chỉ logo + gọi + đăng ký (không menu, không bánh răng để người xem không đi lạc), chân trang gọn, noindex */
       const pre = PRE, url = site + slug, F = C.footer || {};
       /* Ảnh chia sẻ có số phiên bản theo nội dung: đổi ảnh thì Facebook, Zalo lấy ảnh mới thay vì ảnh cũ đã lưu */
-      const ogUrl = `${site}assets/img/${ogImg}.jpg${HV['assets/img/' + ogImg + '.jpg'] ? '?v=' + HV['assets/img/' + ogImg + '.jpg'] : ''}`;
+      /* Ảnh chia sẻ tải lên ở Quản trị web (ogOwn, đã cắt 1200 × 630) thay ảnh tự tạo; tên file theo mã băm nên đổi ảnh là đổi đường dẫn */
+      const OWN = String(ogOwn || '').trim(), ogType = /\.png$/i.test(OWN) ? 'image/png' : /\.webp$/i.test(OWN) ? 'image/webp' : 'image/jpeg';
+      const ogUrl = OWN ? (/^https?:\/\//.test(OWN) ? esc(OWN) : site + esc(OWN.replace(/^\//, ''))) : `${site}assets/img/${ogImg}.jpg${HV['assets/img/' + ogImg + '.jpg'] ? '?v=' + HV['assets/img/' + ogImg + '.jpg'] : ''}`;
       const crumb = ld.find((x) => x['@type'] === 'BreadcrumbList');
       const pageLd = slug === '404.html' ? [] : [{ '@type': 'WebPage', '@id': url + '#page', url, name: title, description: desc, inLanguage: 'vi', isPartOf: { '@id': site + '#web' }, about: { '@id': site + '#org' }, primaryImageOfPage: { '@type': 'ImageObject', url: ogUrl, width: 1200, height: 630 }, ...(crumb ? { breadcrumb: crumb } : {}) }];
       const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...pageLd, ...ld.filter((x) => x !== crumb)] };
@@ -593,7 +598,7 @@ ${A.googleVerify && !env.edit ? `<meta name="google-site-verification" content="
 <meta property="og:description" content="${P(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ogUrl}">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:type" content="${ogType}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${P(title)}">
@@ -601,8 +606,8 @@ ${A.googleVerify && !env.edit ? `<meta name="google-site-verification" content="
 <meta name="twitter:title" content="${P(title)}">
 <meta name="twitter:description" content="${P(desc)}">
 <meta name="twitter:image" content="${ogUrl}">
-<link rel="icon" type="image/png" href="${pre}assets/img/favicon.png">
-<link rel="apple-touch-icon" href="${pre}assets/img/favicon.png">
+<link rel="icon" type="${FAV_T}" href="${favSrc(pre)}">
+<link rel="apple-touch-icon" href="${favSrc(pre)}">
 <link rel="preload" href="${pre}assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${pre}assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${pre}assets/css/site.css?v=${vq('assets/css/site.css')}">
@@ -752,7 +757,7 @@ ${modSec()}
 ${extras()}
 ${faqHtml}
 ${on('dang-ky') ? endBlock('', '#/') : ''}`;
-      return layout({ slug: '', navKey: 'home', title: H.seoTitle, desc: H.seoDesc, body, ld: faqList.length ? [faqLd(faqList)] : [] });
+      return layout({ slug: '', navKey: 'home', ogOwn: H.ogImage, title: H.seoTitle, desc: H.seoDesc, body, ld: faqList.length ? [faqLd(faqList)] : [] });
     }
 
     /* ---------- Trang kỳ thi ---------- */
@@ -789,7 +794,7 @@ ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.fo
 ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock() + ctaRow('quyDoi', 'Biết bậc mình cần rồi?', 'Chọn khóa vừa sức', 'le', ex)) : ''}
 ${faqHtml}
 ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
-      return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), title: X.seoTitle, desc: X.seoDesc,
+      return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), ogOwn: X.ogImage, title: X.seoTitle, desc: X.seoDesc,
         body, ld: [courseLd(ex)].concat(faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
     }
 
@@ -940,7 +945,7 @@ ${lanEnd(ex)}`;
       const ft = ex && byExam(ex).find((c) => /ft$/.test(c.id)), full = ex && byExam(ex).find((c) => /b1$/.test(c.id));
       VARS.fastTrack = ft ? `Có khóa ${ft.name.replace(ex + ' ', '')}: ${ft.sessions} buổi cho người đã có nền` : '';
       VARS.fastTrackP = ft && full ? `Khóa ${ft.name} rút gọn còn ${ft.sessions} buổi (khóa ${full.name} đầy đủ ${full.sessions} buổi), hợp với người đã có nền khá và cần thi sớm.` : 'Bắt đầu từ khóa vừa trình độ, tư vấn viên giúp bạn chọn.';
-      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogImg: HV['assets/img/og-lan-' + LS + '.jpg'] ? 'og-lan-' + LS : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: LAN_FN[LS](ex) });
+      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogOwn: lv('ogImage'), ogImg: HV['assets/img/og-lan-' + LS + '.jpg'] ? 'og-lan-' + LS : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: LAN_FN[LS](ex) });
     };
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     /* Landing đang tắt vẫn dựng trong khung xem trước của Quản trị web (env.edit) để sửa trước khi bật */
