@@ -261,6 +261,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
   ${side}
   <div class="gm-box card">
     <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${SETS[0].length}" aria-valuenow="0"><i></i></div><span class="gm-heart" aria-label="Số tim">${ic('heart', 16)}<b data-hearts>${hearts}</b></span><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
+    <p class="gm-hint">${ic('tap', 18)}${UT('game.hint', 'Bấm một ô để thử, không cần đăng ký')}</p>
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
     <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>
     <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next>${UT('game.nextBtn', 'Tiếp tục')} ${ic('next', 16)}</button></div>
@@ -710,7 +711,7 @@ ${fabBlock()}
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
       on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
             on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
-      on('chi-tiet') ? `<section class="sec sec-tight${mob('chi-tiet')}"><div class="wrap"><div class="feats">${FEATS(ex)}</div>${ctaRow('chiTiet', 'Thấy hợp với cách học này?', 'Đăng ký học', 'full', ex, 'Xem học phí')}</div></section>` : '',
+      on('chi-tiet') ? `<section class="sec sec-tight${mob('chi-tiet')}"><div class="wrap"><div class="feats">${FEATS(ex)}</div>${mob('chi-tiet') === ' m-swipe' ? `<div class="sw-nav"><span class="sw-dots" aria-hidden="true"></span><span class="sw-hint">${UT('ui.swipeHint', 'Vuốt ngang để xem thêm')}</span></div>` : ''}${ctaRow('chiTiet', 'Thấy hợp với cách học này?', 'Đăng ký học', 'full', ex, 'Xem học phí')}</div></section>` : '',
     ].join('\n');
     /* Tiện ích, Bạn đồng hành đặt sau Học phí (16/12/2026): người xem tới bảng giá sớm hơn, các khối phụ đọc thêm sau khi đã biết giá */
     const extras = () => [
@@ -1035,6 +1036,7 @@ ${lanEnd(ex)}`;
     zalo: '<path d="M12 3c5 0 9 3.6 9 8.2s-4 8.2-9 8.2c-1 0-2-.1-2.9-.4L4.5 21l1.1-3.6C4 15.9 3 13.7 3 11.2 3 6.6 7 3 12 3z"/><path d="M9 8.5h6l-6 6h6"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    tap: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.6L4.3 15a1.5 1.5 0 0 1 2.5-1.7L9 15.5"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
     tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',

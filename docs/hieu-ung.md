@@ -51,6 +51,19 @@ Làm thử 17/12 (anh bảo "làm thử đi", chờ anh xem clip rồi bỏ cái
 | Nút gửi form cuối trang | Vệt sáng mờ (trắng 28%) chạy qua một lần (`btnShine`) | Khối form hiện ra |
 | Nút tư vấn nổi | Bé Cam vẫy một lần rồi đứng yên (`fabWave`), thay cho nhún 3 đợt | Nút vừa hiện ra |
 
+### 1c. Cho người xem biết chỗ nào bấm được (17/12, anh hỏi "làm sao người ta biết đây là ảnh, hay chỗ có thể tương tác")
+
+Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ mời bấm, hình dạng nút, sáng lên khi rê chuột, một gợi ý chuyển động ngắn khi hiện ra). Khung chữ không bấm được thì không được trông như nút (không đổ bóng như nút). Chuyên gia UX đã rà mọi khối; kết quả:
+
+| Khối | Đã làm |
+|---|---|
+| Học thử (`.gm`) | Dòng mời nền nhạt có icon bàn tay (`game.hint`, ẩn khi bấm ô đầu); ô trả lời đầu tiên sáng nền nhạt 3 lần khi khối hiện ra (`.gm-try`, `tryPulse`); ô sáng khi rê chuột; con trỏ bàn tay |
+| Tính năng chi tiết, thẻ vuốt ngang trên điện thoại (`.m-swipe`) | Chấm vị trí + chữ "Vuốt ngang để xem thêm" (`ui.swipeHint`, Quản trị web › Tính năng chi tiết) |
+| Xem app chạy (`.demo-tabs`) | Thẻ chưa chọn sáng khi rê chuột |
+| Bạn đồng hành | Bỏ đổ bóng câu nói của bé (không bấm được, trước trông như nút) |
+| Ô chọn (Lập lộ trình...) | Con trỏ bàn tay |
+| Đã ổn, không đổi | Thẻ khó khăn, thẻ khóa (popup Chi tiết), thẻ kỳ thi, bảng gói, Hỏi đáp, nút đổi bé, Xem thêm trên điện thoại |
+
 ## 2. Popup Chi tiết khóa
 
 - Ở đâu: thẻ khóa trang VSTEP, APTIS, landing Một kỳ thi, Thi gấp (`courseCards` trong `render.js`). Bấm cả thẻ hoặc "Xem chi tiết" đều mở; "Đăng ký khóa này" trên thẻ vẫn mở thẳng popup đăng ký như cũ.

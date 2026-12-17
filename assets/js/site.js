@@ -110,6 +110,14 @@
     $$('.rv').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) { rvIn(el); $$('[data-count]', el).forEach(count); } else io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
+  /* Thẻ vuốt ngang trên điện thoại: chấm vị trí theo thẻ đang xem */
+  $$('.sw-nav').forEach(function (nav) {
+    var row = nav.previousElementSibling, dots = $('.sw-dots', nav); if (!row || !dots) return;
+    var cards = Array.prototype.slice.call(row.children);
+    cards.forEach(function () { dots.appendChild(document.createElement('i')); });
+    var mark = function () { var w = row.clientWidth || 1, k = Math.round(row.scrollLeft / (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : w)); $$('i', dots).forEach(function (d, n) { d.classList.toggle('on', n === Math.max(0, Math.min(cards.length - 1, k))); }); };
+    row.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true }); mark();
+  });
   var clips = $$('video[data-clip]');
   /* Ảnh chờ của clip: HTML có sẵn bản nhỏ; khi clip sắp lộ ra mà hiện to trên màn nét hơn bản nhỏ thì đổi sang bản lớn (data-poster) */
   var poster = function (v) {
@@ -205,6 +213,12 @@
     var left = function () { return LIM ? Math.max(0, MAX - mem.plays) : MAX; };
     var st, cur = 0, started = false;
     var pop = function (el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+    /* Cho người xem biết khối này bấm được: ô trả lời đầu tiên của câu đang hiện sáng nhẹ vài lần (.gm-try); bấm ô đầu tiên thì tắt gợi ý và dòng mời (.gm-on) */
+    var tryMark = function (q) { $$('.gm-try', box).forEach(function (x) { x.classList.remove('gm-try'); }); var f = q && $('.tile, .opt, .gch, .flip, input', q); if (f) { f.classList.add('gm-try'); if (seeIO && !box.classList.contains('gm-see')) seeIO.observe(f); } };
+    /* Gợi ý chỉ chạy khi chính ô đó đã lọt vào màn hình (điện thoại: ô nằm dưới dòng mời, khối hiện ra trước ô) */
+    var seeIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('gm-see'); seeIO.disconnect(); } }); }, { threshold: 1, rootMargin: '0px 0px -10% 0px' }) : null;
+    if (!seeIO) box.classList.add('gm-see');
+    box.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.gm-body')) box.classList.add('gm-on'); }, true);
     var outView = function () {
       [$('.gm-body', box), $('.gm-top', box), $('.gm-pick', box), fb, end, comboEl].forEach(function (el) { el.hidden = true; });
       out.hidden = false;
@@ -222,6 +236,7 @@
     var progress = function () { var n = Math.min(st.i, qs.length); bar.firstElementChild.style.width = (n / qs.length * 100) + '%'; bar.setAttribute('aria-valuenow', n); };
     var show = function (i) {
       qs.forEach(function (q, k) { q.hidden = k !== i; });
+      tryMark(qs[i]);
       fb.hidden = true; fb.className = 'gm-fb'; out.hidden = true; end.hidden = i < qs.length; $('.gm-body', box).hidden = i >= qs.length; $('.gm-top', box).hidden = i >= qs.length;
       progress();
       if (i >= qs.length) {

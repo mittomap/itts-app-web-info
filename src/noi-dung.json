@@ -1377,7 +1377,8 @@
   "nextBtn": "Tiếp tục",
   "statCombo": "combo dài nhất",
   "statHearts": "tim còn lại",
-  "btnZalo": "Nhắn Zalo"
+  "btnZalo": "Nhắn Zalo",
+  "hint": "Bấm một ô để thử, không cần đăng ký"
  },
  "reviews": [],
  "reviewsSource": "",
@@ -1793,5 +1794,8 @@
   "btn": "Về trang chủ",
   "title": "Không tìm thấy trang | App ITTs",
   "desc": "Trang bạn tìm không có."
+ },
+ "ui": {
+  "swipeHint": "Vuốt ngang để xem thêm"
  }
 }

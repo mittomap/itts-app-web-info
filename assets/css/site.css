@@ -1351,3 +1351,25 @@ html:not(.js) .ci-go{display:none}
 .fab-ic .mascot{animation:none;transform-origin:50% 85%}
 body.fab-show .fab-ic .mascot{animation:fabWave 1.1s ease-in-out .4s 1}
 @media (prefers-reduced-motion:reduce){.js .pain.in:first-child .go svg,.js .end.in .btn[type=submit]::after,body.fab-show .fab-ic .mascot{animation:none}}
+/* Cho người xem biết chỗ nào bấm được (17/12, anh hỏi "làm sao người ta biết đây là ảnh hay chỗ tương tác"; docs/hieu-ung.md mục 1c) */
+/* Học thử: dòng mời bấm thử (ẩn khi người xem bấm ô đầu tiên), ô đầu tiên sáng nền nhạt 3 lần khi khối hiện ra, ô sáng lên khi rê chuột */
+.gm-hint{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:var(--acT);color:var(--acI);font-size:14.5px;font-weight:600;transition:opacity .25s}
+.gm-hint svg{flex:none}
+.gm.gm-on .gm-hint{display:none}
+@keyframes tryPulse{0%,100%{background-color:var(--card);translate:0 0}50%{background-color:var(--acT);translate:0 -2px}}
+.js .gm.gm-see:not(.gm-on) .gm-try{animation:tryPulse 1.1s ease-in-out .5s 3}
+.gm-q>.tag.ac{background:var(--soft2);color:var(--ink2)} /* nhãn kiểu câu nền xám: dòng mời bấm thử là điểm nhấn duy nhất của khung */
+.gm .tile,.gm .opt,.gm .gch{cursor:pointer}
+@media (hover:hover){.gm .tile:not(:disabled):not(.sel):not(.good):not(.bad):not(.ghost):hover,.gm .opt:not(:disabled):not(.good):not(.bad):hover{background:var(--soft2);border-color:var(--line2)}}
+/* Thẻ Xem app chạy: thẻ chưa chọn sáng lên khi rê chuột */
+@media (hover:hover){.demo-tabs button:not([aria-selected=true]):hover{background:var(--soft2);border-color:var(--line2)}}
+/* Câu nói của bé ở khối Bạn đồng hành không bấm được: bỏ đổ bóng để không trông như nút */
+#be-dong-hanh .bd-bub{box-shadow:none}
+select{cursor:pointer}
+/* Thẻ vuốt ngang trên điện thoại: chấm vị trí + chữ mời vuốt */
+.sw-nav{display:none}
+@media (max-width:760px){
+  .m-swipe .sw-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 4px;font-size:13.5px;color:var(--mute)}
+  .sw-dots{display:inline-flex;gap:6px}.sw-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .2s,width .2s}.sw-dots i.on{background:var(--ac);width:18px;border-radius:4px}
+}
+@media (prefers-reduced-motion:reduce){.js .gm.gm-see:not(.gm-on) .gm-try{animation:none}}
