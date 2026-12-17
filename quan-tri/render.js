@@ -591,7 +591,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <link rel="canonical" href="${url}">
 <meta name="robots" content="${lean ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="theme-color" content="#F2F3F6">
-${A.googleVerify && !env.edit ? `<meta name="google-site-verification" content="${esc(String(A.googleVerify).replace(/^.*content="([^"]+)".*$/, '$1').trim())}">\n` : ''}${A.bingVerify && !env.edit ? `<meta name="msvalidate.01" content="${esc(String(A.bingVerify).replace(/^.*content="([^"]+)".*$/, '$1').trim())}">\n` : ''}<meta property="og:type" content="website">
+${A.googleVerify && !env.edit ? String(A.googleVerify).split(/[,\s]+(?=[^"]*(?:"[^"]*"[^"]*)*$)|\n/).map((x) => x.replace(/^.*content="([^"]+)".*$/, '$1').trim()).filter((x) => /^[\w-]{20,}$/.test(x)).map((x) => `<meta name="google-site-verification" content="${esc(x)}">\n`).join('') : ''}${A.bingVerify && !env.edit ? `<meta name="msvalidate.01" content="${esc(String(A.bingVerify).replace(/^.*content="([^"]+)".*$/, '$1').trim())}">\n` : ''}<meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="${esc(S.siteName)}">
 <meta property="og:title" content="${P(title)}">

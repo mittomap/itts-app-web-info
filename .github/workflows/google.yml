@@ -1,0 +1,26 @@
+name: "Google: Search Console, GA4, GTM"
+# Chạy tay (tab Actions › Google: Search Console, GA4, GTM › Run workflow) bằng tài khoản máy của web (khóa ở secret GOOGLE_SA_KEY).
+# REPO CÔNG KHAI: scripts/google-bot.js không in khóa, token, email, mã tài khoản. Xem README mục SEO.
+on:
+  workflow_dispatch:
+    inputs:
+      lenh:
+        description: "kiem-tra = xem vào được gì; lay-ma = xin mã thẻ meta xác minh; xac-minh = xác minh chủ Search Console; gui-sitemap = gửi sitemap"
+        type: choice
+        options: [kiem-tra, lay-ma, xac-minh, gui-sitemap]
+        default: kiem-tra
+permissions:
+  contents: read
+jobs:
+  google:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Chạy lệnh
+        env:
+          GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+        run: node scripts/google-bot.js "${{ inputs.lenh }}"
