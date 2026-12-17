@@ -77,6 +77,9 @@
     let k = KEEP; try { k = k || JSON.parse(localStorage.getItem(UK) || 'null'); localStorage.removeItem(UK); } catch (e) { /* riêng tư */ }
     KEEP = null;
     if (k && !same(k, W)) { W = k; setTimeout(() => toast('Đã giữ lại thay đổi chưa lưu. Bấm Lưu thay đổi ở thanh dưới.'), 300); }
+    /* Bản lưu trên máy chủ trước 17/12/2026 chưa có danh sách landing (lúc đó viết cứng): lấy danh sách đang chạy trên web,
+       để mở Quản trị web, lưu hay xuất bản bản cũ không làm mất landing đang chạy quảng cáo */
+    const L0 = DATA.C && DATA.C.landings; if (Array.isArray(L0)) [BASE, saved, W].forEach((o) => { if (o && !('landings' in o)) o.landings = clone(L0); });
   }
   /* Lưu nháp lên máy chủ. Người khác vừa lưu: hỏi ghi đè hay lấy bản của họ */
   function saveDraft(data, msg, force) {
@@ -200,6 +203,117 @@
   PAGES.forEach((p) => (p.cards || []).forEach((c) => { if (c.on) OWN.push([c.on, p.id]); c.f.forEach((f) => OWN.push([f[0], p.id])); }));
   const pageOf = (path) => { let best = null; OWN.forEach(([k, id]) => { if ((path === k || path.startsWith(k + '.')) && (!best || k.length > best[0].length)) best = [k, id]; }); return best && best[1]; };
 
+  /* ---------- Landing quảng cáo (17/12/2026) ----------
+     Danh sách landing ở W.landings (mỗi landing: id = đường dẫn /landing/<id>/, style = 1 trong 5 mẫu, exam, on, name và các chữ).
+     Nhóm menu "Landing quảng cáo": trang Tất cả landing (bảng, thêm, nhân bản, xóa, số đăng ký) + mỗi landing một trang sửa.
+     Các trang này dựng lại mỗi lần vẽ (syncLan) từ W.landings, nên thêm/xóa/đổi tên là menu đổi theo ngay.
+     Chữ mặc định của mẫu: render.LAN_DEF (ô để trống thì web dùng chữ đó). */
+  const LAN_STYLE = render.LAN_STYLE || {}, LAN_STYLE_D = render.LAN_STYLE_D || {}, LAN_DEF = render.LAN_DEF || {};
+  /* Gõ đường dẫn có dấu, khoảng trắng: đổi ngay thành chữ thường không dấu, gạch ngang (Thi Gấp → thi-gap) */
+  const slugify = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const lanSlug = (X) => String((X || {}).id || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const lanList = () => { const seen = {}; return (Array.isArray(W.landings) ? W.landings : []).map((X, i) => { let slug = lanSlug(X); if (!/[a-z0-9]/.test(slug)) slug = ''; const dup = !!(slug && seen[slug]); if (slug) seen[slug] = 1; const ok = !!slug && !dup && !!LAN_STYLE[(X || {}).style]; return { X: X || {}, i, slug, dup, ok, warn: !slug ? 'Chưa có đường dẫn' : dup ? 'Đường dẫn trùng landing khác' : !ok ? 'Chưa chọn mẫu bố cục' : '' }; }); };
+  const lanName = (X) => (X && X.name) || (LAN_DEF[(X || {}).style] || {}).name || lanSlug(X) || 'Landing mới';
+  const lanUrl = (slug) => (W.settings.domain ? 'https://' + W.settings.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') + '/' : '../') + 'landing/' + slug + '/';
+  const IMG_SEL = (def) => () => Object.assign({ '': def }, ...['dien-thoai', 'may-tinh'].map((k) => Object.fromEntries(IMGS.map((n) => [k + '/' + n, IMG_NAME[n] + (k === 'may-tinh' ? ' (máy tính)' : ' (điện thoại)')]))));
+  const EXAM_OPT = (st) => () => (st === 'ky-thi' || st === 'thi-gap' ? { VSTEP: 'VSTEP', APTIS: 'APTIS' } : { '': 'Cả VSTEP và APTIS', VSTEP: 'Chỉ VSTEP', APTIS: 'Chỉ APTIS' });
+  /* Ô của một khối có nhãn nhỏ, tiêu đề, lời dẫn: tiền tố 'steps' → stepsEyebrow, stepsH2, stepsP */
+  const lsecF = (P, pre, noP) => [[P + pre + 'Eyebrow', 'Nhãn nhỏ trên tiêu đề (để trống để ẩn)', 'text'], [P + pre + 'H2', 'Tiêu đề', 'text']].concat(noP ? [] : [[P + pre + 'P', 'Lời dẫn (để trống để ẩn)', 'area']]);
+  const lanCards = (i, X) => {
+    const P = `landings.${i}.`, st = X.style, ex = st === 'ky-thi' || st === 'thi-gap';
+    const head = [[P + 'eyebrow', 'Nhãn nhỏ trên tiêu đề', 'text'], [P + 'h1', 'Tiêu đề lớn (*chữ* = tô màu nhấn)', 'text'], [P + 'lead', 'Lời dẫn', 'area']];
+    if (st !== 'nhanh') head.push([P + 'btn', st === 'thi-gap' ? 'Nút chính (cuộn xuống Tính lộ trình)' : 'Nút chính (mở popup đăng ký)', 'text'], [P + 'btn2', st === 'thi-gap' ? 'Nút phụ (mở popup đăng ký)' : st === 'buoi-hoc' ? 'Nút phụ (cuộn xuống Một buổi học)' : st === 'hoc-phi' ? 'Nút phụ (cuộn xuống So sánh)' : 'Nút phụ (cuộn xuống Các khóa)', 'text']);
+    if (st !== 'buoi-hoc') head.push([P + 'checks', 'Các dòng đánh dấu dưới tiêu đề', 'list']);
+    if (st === 'nhanh') head.push([P + 'formTitle', 'Form đầu trang: tiêu đề', 'text'], [P + 'formSub', 'Form đầu trang: lời dẫn', 'area']);
+    if (st === 'buoi-hoc' || st === 'thi-gap') head.push([P + 'heroSay', 'Câu bé nói cạnh ảnh', 'text']);
+    if (st === 'buoi-hoc') head.push([P + 'img', 'Ảnh app đầu trang', 'img']);
+    if (st === 'thi-gap') head.push([P + 'img', 'Ảnh app đầu trang', 'sel', { options: IMG_SEL('Mặc định: Thi thử của kỳ thi đã chọn') }]);
+    if (st === 'ky-thi') head.push([P + 'imgLaptop', 'Ảnh máy tính đầu trang', 'sel', { options: IMG_SEL('Mặc định: Luyện tập của kỳ thi đã chọn') }], [P + 'imgPhone', 'Ảnh điện thoại đầu trang', 'sel', { options: IMG_SEL('Mặc định: Thi thử của kỳ thi đã chọn') }]);
+    const C = [
+      { t: 'Cài đặt landing', d: 'Ẩn là landing không có trên web nữa (sau khi xuất bản), vẫn sửa và xem trước được ở đây. Đổi Mẫu bố cục: ô nào còn chữ mặc định của mẫu cũ tự đổi sang chữ mặc định của mẫu mới, chữ bạn đã tự sửa được giữ.', on: P + 'on', links: lanLinks(i), f: [
+        [P + 'name', 'Tên trong quản trị (để phân biệt landing, hiện ở cột Nguồn của Yêu cầu tư vấn)', 'text'],
+        [P + 'id', 'Đường dẫn', 'text', { mono: true, hint: lanIdHint(i) }],
+        [P + 'style', 'Mẫu bố cục', 'sel', { options: () => LAN_STYLE, hint: LAN_STYLE_D[st] ? 'Mẫu này: ' + LAN_STYLE_D[st] + '.' : '' }],
+        [P + 'exam', ex ? 'Kỳ thi của landing' : 'Kỳ thi (chỉ một kỳ thi thì popup, form chọn sẵn kỳ thi đó)', 'sel', { options: EXAM_OPT(st) }],
+        [P + 'seoTitle', 'Tiêu đề thẻ trình duyệt, khi chia sẻ link', 'text', { max: 70 }],
+        [P + 'seoDesc', 'Mô tả khi chia sẻ link', 'area', { max: 170 }]] },
+      { t: 'Đầu trang', f: head }
+    ];
+    if (st === 'nhanh') C.push({ t: 'Khối Học trên app ITTs', f: lsecF(P, 'feat', true).concat([[P + 'feats', 'Các thẻ', 'items', { title: (x) => x.h, f: [['h', 'Tiêu đề', 'text'], ['p', 'Nội dung', 'area'], ['icon', 'Icon', 'icon'], ['tone', 'Màu icon', 'sel', { options: () => TONES }]], add: { icon: 'check', tone: '', h: '', p: '' } }], [P + 'img', 'Ảnh app cạnh các thẻ', 'img']]) },
+      { t: 'Dòng mời cuối trang', f: [[P + 'lastAsk', 'Câu hỏi', 'text'], [P + 'lastBtn', 'Nút (mở popup đăng ký)', 'text']] });
+    if (st === 'buoi-hoc') C.push({ t: 'Khối Một buổi học', d: 'Kể từng bước một buổi học, mỗi bước một ảnh chụp thật từ app.', f: lsecF(P, 'steps').concat([[P + 'steps', 'Các bước', 'items', { title: (x) => (x.t ? x.t + ' · ' : '') + (x.h || ''), f: [['t', 'Nhãn nhỏ (ví dụ Bước 1)', 'text'], ['h', 'Tiêu đề', 'text'], ['p', 'Nội dung', 'area'], ['img', 'Ảnh app', 'img']], add: { t: '', h: '', p: '', img: 'dien-thoai/buoi-hoc' } }], [P + 'midAsk', 'Dòng mời sau các bước: câu hỏi', 'text'], [P + 'midBtn', 'Dòng mời sau các bước: nút', 'text'], [P + 'gameH2', 'Tiêu đề khối Chơi thử', 'text']]) });
+    if (st === 'hoc-phi') C.push({ t: 'Khối Học phí', d: 'Ba thẻ giá dùng chung với trang chủ (sửa ở Khối giá & đăng ký › Học phí). Ở đây sửa tiêu đề trên landing này.', f: lsecF(P, 'plans') }, { t: 'Khối So sánh', d: 'Bảng so sánh 3 gói tự lấy giá, thời hạn, quà tặng từ app.', f: lsecF(P, 'cmp', true) }, { t: 'Khối Tính lộ trình', f: lsecF(P, 'planner') });
+    if (st === 'ky-thi' || st === 'thi-gap') {
+      if (st === 'thi-gap') C.push({ t: 'Khối Tính lộ trình', f: lsecF(P, 'planner') });
+      C.push({ t: 'Khối Các khóa', f: lsecF(P, 'courses') });
+      if (st === 'ky-thi') C.push({ t: 'Khối Quy đổi điểm (chỉ khi kỳ thi là VSTEP)', f: lsecF(P, 'score').concat([[P + 'scoreAsk', 'Dòng mời: câu hỏi', 'text'], [P + 'scoreBtn', 'Dòng mời: nút', 'text']]) });
+      C.push({ t: 'Khối Cấu trúc đề', d: 'Bảng lấy từ app (admin app › Kỳ thi › Thông tin kỳ thi).', f: lsecF(P, 'fmt') }, { t: 'Khối Học phí', f: lsecF(P, 'price', true) });
+    }
+    C.push({ t: 'Hỏi đáp', d: 'Để trống danh sách thì landing tự dùng vài câu hỏi chung hợp với mẫu (sửa ở Khối uy tín & hỏi đáp › Hỏi đáp) và câu hỏi riêng của kỳ thi. Thêm câu ở đây thì landing chỉ hiện các câu này.', f: [[P + 'faqH2', 'Tiêu đề', 'text'], [P + 'faq', 'Câu hỏi riêng của landing', 'items', { title: (x) => x.q, f: FAQ_F, add: { q: '', a: '' } }]] });
+    if (st !== 'nhanh') C.push({ t: 'Khối Đăng ký cuối trang', d: 'Form đăng ký dùng chung (sửa ở Khối giá & đăng ký › Popup & form đăng ký).', f: [[P + 'endEyebrow', 'Nhãn nhỏ', 'text'], [P + 'endH2', 'Tiêu đề', 'text'], [P + 'endP', 'Lời dẫn', 'area']] });
+    C.forEach((c) => c.f.forEach((f) => { if ((!f[2] || f[2] === 'text' || f[2] === 'area') && !/\.(name|id)$/.test(f[0])) f[3] = Object.assign({}, f[3] || {}, { vars: LAN_VARS }); }));
+    return C;
+  };
+  /* Biến tự điền số liệu thật trên landing: hiện thành nút Chèn dưới mỗi ô chữ (cùng kiểu các trang khác) */
+  const LAN_VARS = [['ex', 'tên kỳ thi'], ['perMonth', 'học phí/tháng'], ['courses', 'số khóa'], ['mins', 'phút mỗi buổi']];
+  const lanIdHint = (i) => { const x = lanList()[i] || {}; return x.warn ? x.warn + ': landing chưa lên web được. Dùng chữ thường không dấu, số, gạch ngang.' : 'Link: ' + lanUrl(x.slug) + ' (đổi đường dẫn thì link cũ không mở được nữa, nhớ đổi link trong quảng cáo).'; };
+  const lanLinks = (i) => { const x = lanList()[i] || {}; return [['‹ Tất cả landing', '#/landing']].concat(x.ok && x.X.on !== false ? [['Mở landing trên web ↗', lanUrl(x.slug)]] : []); };
+  const LAN_G = 'Landing quảng cáo';
+  function syncLan() {
+    for (let k = PAGES.length - 1; k >= 0; k--) if (PAGES[k].lan) { delete byId[PAGES[k].id]; PAGES.splice(k, 1); }
+    for (let k = OWN.length - 1; k >= 0; k--) if (/^landings\./.test(OWN[k][0])) OWN.splice(k, 1);
+    Object.keys(OWN_ITEMS).forEach((k) => { if (/^landings\./.test(k)) delete OWN_ITEMS[k]; });
+    const first = lanList().find((x) => x.ok);
+    const L = [{ g: LAN_G, id: 'landing', name: 'Tất cả landing', icon: 'flag', lan: 1, prev: first ? `landing/${first.slug}/index.html` : undefined, view: () => lanView() }];
+    lanList().forEach(({ X, i, ok }) => {
+      if (!LAN_STYLE[X.style]) return;
+      const p = { g: LAN_G, id: 'lp-' + i, lan: 1, name: lanName(X), icon: 'layers', d: 'Mẫu ' + LAN_STYLE[X.style] + '. Khung Xem trước là landing thật; bấm chữ trên trang để sửa chữ đó. Số liệu, giá, khóa, ảnh, popup, form lấy từ chỗ chung như trang chính.', cards: lanCards(i, X), _pv: '', set prev(v) { this._pv = v; }, get prev() { if (this._pv) return this._pv; const x = lanList()[i]; return x && x.ok ? `landing/${x.slug}/index.html` : 'index.html'; } };
+      L.push(p);
+    });
+    const at = PAGES.findIndex((p) => p.g === 'Cài đặt');
+    PAGES.splice(at < 0 ? PAGES.length : at, 0, ...L);
+    L.forEach((p) => { byId[p.id] = p; (p.cards || []).forEach((c) => { if (c.on) OWN.push([c.on, p.id]); c.f.forEach((f) => { OWN.push([f[0], p.id]); if (f[2] === 'items') OWN_ITEMS[f[0]] = f[3]; }); }); });
+    OWN.push(['landings', 'landing']);
+  }
+  const lanNew = (style) => { const D0 = Object.assign({}, LAN_DEF._ || {}, LAN_DEF[style] || {}); const o = { id: '', on: false, name: lanUniqName(D0.name || 'Landing mới'), style, exam: D0.exam || '' }; Object.keys(D0).forEach((k) => { if (!['faqPick', 'name', 'exam'].includes(k)) o[k] = clone(D0[k]); }); o.faq = []; return o; };
+  /* Đường dẫn mới không dùng lại đường dẫn đã có, đã xóa (W.landingsRetired) hay đã có đăng ký: quảng cáo cũ không trỏ nhầm sang landing mới, số đăng ký không cộng lẫn */
+  const lanFreeId = () => { const used = new Set(lanList().map((x) => x.slug).concat(W.landingsRetired || [], (LD.rows || []).map((r) => (/^\/landing\/([a-z0-9-]+)\//.exec(ldVal(r, 'page')) || [])[1]))); let n = 1; while (used.has('v' + n)) n++; return 'v' + n; };
+  const lanUniqName = (n) => { const names = new Set(lanList().map((x) => lanName(x.X))); if (!names.has(n)) return n; let k = 2; while (names.has(n + ' ' + k)) k++; return n + ' ' + k; };
+  /* Đổi mẫu bố cục: ô còn đúng chữ mặc định của mẫu cũ thì lấy chữ mặc định của mẫu mới; ô trống mà mẫu mới có chữ thì điền; kỳ thi theo mẫu mới */
+  function lanRestyle(X, from, to) {
+    const F = Object.assign({}, LAN_DEF._ || {}, LAN_DEF[from] || {}), T2 = Object.assign({}, LAN_DEF._ || {}, LAN_DEF[to] || {});
+    Object.keys(Object.assign({}, F, T2)).forEach((k) => { if (['faqPick', 'name', 'exam'].includes(k)) return; const v = X[k], empty = v == null || v === '' || (Array.isArray(v) && !v.length); if (empty || same(v, F[k])) { if (k in T2) X[k] = clone(T2[k]); else delete X[k]; } });
+    if ((LAN_DEF[from] || {}).name === X.name) X.name = lanUniqName(T2.name || X.name);
+    const ex = to === 'ky-thi' || to === 'thi-gap';
+    if (ex && !['VSTEP', 'APTIS'].includes(X.exam)) X.exam = T2.exam || 'VSTEP';
+  }
+  let lanAddStyle = 'nhanh';
+  function lanView() {
+    const L = lanList(), canLd = can('leads');
+    if (canLd && LD.rows == null && !LD.busy && !LD.err) setTimeout(ldLoad, 0);
+    const cnt = {}; (LD.rows || []).forEach((r) => { const pg = String(ldVal(r, 'page')).replace(/index\.html$/, ''); cnt[pg] = (cnt[pg] || 0) + 1; });
+    const nLd = (slug) => !canLd ? '' : LD.rows == null ? (LD.err ? 'Chưa tải được' : 'Đang tải') : String(cnt['/landing/' + slug + '/'] || 0);
+    const rows = L.map(({ X, i, slug, dup, ok }) => {
+      const warn = lanList()[i].warn, live = ok && X.on !== false;
+      const exT = X.exam || (X.style === 'ky-thi' ? 'VSTEP' : X.style === 'thi-gap' ? 'APTIS' : 'VSTEP và APTIS');
+      return `<tr><td data-l="Landing"><a href="#/lp-${i}"><b>${esc(lanName(X))}</b></a><br>${live ? `<small><a href="${esc(lanUrl(slug))}" target="_blank" rel="noopener" title="Mở landing trên web (đã xuất bản)">/landing/${esc(slug)}/ ${ic('ext', 13)}</a></small>` : ok ? `<small class="ad-mute">/landing/${esc(slug)}/</small>` : `<span class="ad-tag amb">${esc(warn)}</span>`}</td>
+        <td data-l="Mẫu bố cục">${esc((LAN_STYLE[X.style] || '').replace(/\s*\(.*$/, ''))}<br><small class="ad-mute">${esc(exT)}</small></td>
+        <td data-l="Trạng thái"><span class="ad-tag${live ? ' grn' : X.on !== false ? ' amb' : ''}">${live ? 'Đang hiện' : X.on !== false ? 'Chưa lên web' : 'Đang ẩn'}</span></td>${canLd ? `<td data-l="Đăng ký">${esc(nLd(slug))}</td>` : ''}
+        <td class="act"><a class="ad-ib" href="#/lp-${i}" title="Sửa" aria-label="Sửa ${esc(lanName(X))}">${ic('edit', 16)}</a><button class="ad-ib" data-a="lan-dup" data-i="${i}" title="Nhân bản" aria-label="Nhân bản ${esc(lanName(X))}">${ic('copy', 16)}</button><button class="ad-ib danger" data-a="lan-del" data-i="${i}" title="Xóa" aria-label="Xóa ${esc(lanName(X))}">${ic('trash', 16)}</button></td></tr>`; }).join('');
+    const tbl = `<section class="ad-card flush"><div class="ad-scroll"><table class="ad-tbl wa-cards wa-lan"><thead><tr><th>Landing</th><th>Mẫu bố cục · Kỳ thi</th><th>Trạng thái</th>${canLd ? '<th>Đăng ký</th>' : ''}<th class="act"></th></tr></thead><tbody>${rows || `<tr><td colspan="${canLd ? 5 : 4}" class="ad-empty">Chưa có landing nào. Thêm landing đầu tiên ở khung bên dưới.</td></tr>`}</tbody></table></div></section>`;
+    const add = `<section class="ad-card"><h2>Thêm landing</h2><p class="ad-help" style="margin:-4px 0 12px">Landing mới có sẵn chữ mặc định của mẫu và đang ẩn, sửa xong mới bật. Muốn giống một landing đang có thì bấm Nhân bản ở bảng trên.</p><div class="ad-grid"><div class="ad-f wide"><label for="lan-style">Mẫu bố cục</label><select class="ad-in" id="lan-style">${Object.entries(LAN_STYLE).map(([k, t]) => `<option value="${esc(k)}" ${k === lanAddStyle ? 'selected' : ''}>${esc(t + ': ' + (LAN_STYLE_D[k] || ''))}</option>`).join('')}</select></div></div><div style="margin-top:12px"><button class="ad-btn pri" data-a="lan-add">${ic('plus', 16)} Thêm landing</button></div></section>`;
+    const help = `<section class="ad-card"><h2>Gắn link vào quảng cáo</h2><ul class="ad-ul"><li><span>Dán link landing vào quảng cáo. Muốn biết đăng ký đến từ quảng cáo nào thì thêm đuôi ghi nguồn và tên chiến dịch vào cuối link, ví dụ quảng cáo Facebook tháng 12: <b>/landing/v1/?utm_source=facebook&amp;utm_campaign=vstep-thang-12</b>. Cột Nguồn ở Yêu cầu tư vấn hiện tên landing, nguồn và chiến dịch.</span></li><li><span>Landing không hiện trên Google và không có trong menu web (chỉ người bấm quảng cáo mới thấy), nên sửa chữ thoải mái theo từng chiến dịch.</span></li><li><span>Hiện, ẩn, thêm, xóa landing đều cần Lưu thay đổi rồi Xuất bản mới đổi trên web.</span></li></ul></section>`;
+    return `<div class="ad-ph"><div><h1>Landing quảng cáo</h1><p class="ad-mute">Các trang riêng để chạy quảng cáo, mỗi trang một kiểu bố cục, đều có form đăng ký tư vấn. ${canLd ? 'Cột Đăng ký đếm số yêu cầu tư vấn gửi từ landing đó (trong 2000 đăng ký gần nhất), xem chi tiết ở Yêu cầu tư vấn.' : ''}</p></div></div>${tbl}${add}${help}`;
+  }
+  function lanClick(a, b, e) {
+    e.preventDefault();
+    const L = Array.isArray(W.landings) ? W.landings : (W.landings = []), i = +b.dataset.i;
+    if (a === 'lan-add') { const st = (document.getElementById('lan-style') || {}).value || lanAddStyle; lanAddStyle = st; const o = lanNew(st); o.id = lanFreeId(); L.push(o); cur = 'lp-' + (L.length - 1); history.replaceState(null, '', '#/' + cur); draw(); scrollTo(0, 0); markBar(); toast('Đã thêm “' + o.name + '” (đang ẩn). Sửa chữ, bật Đang hiện, rồi Lưu thay đổi.'); return; }
+    const X = L[i]; if (!X) return;
+    if (a === 'lan-dup') { const o = clone(X); o.id = lanFreeId(); o.name = lanUniqName(lanName(X) + ' (bản sao)'); o.on = false; L.push(o); draw(true); markBar(); toast('Đã nhân bản thành “' + o.name + '” (đang ẩn), ở cuối bảng.'); return; }
+    if (a === 'lan-del') { if (!confirm('Xóa landing ' + lanName(X) + ' (/landing/' + lanSlug(X) + '/)? Sau khi xuất bản, link này không mở được nữa; quảng cáo đang trỏ vào nên đổi link trước. Đăng ký đã nhận vẫn còn.')) return; const sl = lanSlug(X); L.splice(i, 1); if (sl) W.landingsRetired = (W.landingsRetired || []).filter((y) => y !== sl).concat(sl); draw(true); markBar(); toast('Đã xóa. Bấm Lưu thay đổi để giữ.'); }
+  }
+
   /* ---------- Trạng thái ---------- */
   let cur = 'tong-quan', q = '';
   const dirty = () => !same(W, saved);
@@ -244,7 +358,7 @@
     const L = get(W, path) || [];
     return `<div class="ad-f wide">${label ? `<label>${esc(label)} <small>${L.length} mục</small></label>` : ''}<div class="wa-items">${L.map((it, i) => `<details class="ad-grp wa-it" data-item="${esc(path)}.${i}"${L.length < 4 ? ' open' : ''}><summary><b>${esc(String(x.title(it) || '').replace(/\*|\[|\]\([^)]*\)/g, '') || 'Mục mới')}</b>${it.on === false ? '<span class="ad-tag">Đang ẩn</span>' : ''}<span class="wa-acts">${x.fixed ? '' : `<button type="button" class="ad-ib" data-a="up" data-p="${esc(path)}" data-i="${i}" aria-label="Lên trên" ${i ? '' : 'disabled'}>${ic('up', 16)}</button><button type="button" class="ad-ib" data-a="down" data-p="${esc(path)}" data-i="${i}" aria-label="Xuống dưới" ${i < L.length - 1 ? '' : 'disabled'}>${ic('down', 16)}</button><button type="button" class="ad-ib danger" data-a="del" data-p="${esc(path)}" data-i="${i}" aria-label="Xóa">${ic('trash', 16)}</button>`}</span></summary><div class="ad-grid">${x.f.filter((f) => !(f[3] && f[3].when) || f[3].when(it)).map(([k, l, t, xx]) => fieldHtml(`${path}.${i}.${k}`, l, t, xx || {})).join('')}</div></details>`).join('')}</div>${x.fixed ? '' : `<div class="ad-row"><button type="button" class="ad-btn sm" data-a="add" data-p="${esc(path)}">${ic('plus', 16)} Thêm</button></div>`}</div>`;
   };
-  const cardHtml = (c) => { const CV = c.d ? splitLabel(c.d.replace(/\.\s*$/, '')) : { vars: [] }, cd = CV.vars.length ? (CV.name + (CV.hint ? ' (' + CV.hint + ')' : '')).replace(/[.\s]*$/, '.') : c.d; return `<section class="ad-card"><div class="ad-ch"><h2>${esc(c.t)}</h2>${c.on ? `<label class="ad-sw"><input type="checkbox" data-p="${esc(c.on)}" ${get(W, c.on) !== false ? 'checked' : ''}><i></i><span>${get(W, c.on) !== false ? 'Đang hiện' : 'Đang ẩn'}</span></label>` : ''}</div>${cd ? `<p class="ad-help" style="margin:-4px 0 12px">${esc(cd)}</p>` : ''}<div class="ad-grid">${c.f.map(([p, l, t, x]) => (t === 'items' ? itemsHtml(p, l, x) : fieldHtml(p, l, t, (!t || t === 'text' || t === 'area') && CV.vars.length ? Object.assign({}, x || {}, { vars: CV.vars }) : (x || {})))).join('')}</div>${c.links ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${c.links.map(([t, u]) => { const h = /^https?:/.test(u) ? u : get(W, u); return h ? `<a class="ad-btn sm" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>` : ''; }).join('')}</div>` : ''}</section>`; };
+  const cardHtml = (c) => { const CV = c.d ? splitLabel(c.d.replace(/\.\s*$/, '')) : { vars: [] }, cd = CV.vars.length ? (CV.name + (CV.hint ? ' (' + CV.hint + ')' : '')).replace(/[.\s]*$/, '.') : c.d; return `<section class="ad-card"><div class="ad-ch"><h2>${esc(c.t)}</h2>${c.on ? `<label class="ad-sw"><input type="checkbox" data-p="${esc(c.on)}" ${get(W, c.on) !== false ? 'checked' : ''}><i></i><span>${get(W, c.on) !== false ? 'Đang hiện' : 'Đang ẩn'}</span></label>` : ''}</div>${cd ? `<p class="ad-help" style="margin:-4px 0 12px">${esc(cd)}</p>` : ''}<div class="ad-grid">${c.f.map(([p, l, t, x]) => (t === 'items' ? itemsHtml(p, l, x) : fieldHtml(p, l, t, (!t || t === 'text' || t === 'area') && CV.vars.length ? Object.assign({}, x || {}, { vars: CV.vars }) : (x || {})))).join('')}</div>${c.links ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${c.links.map(([t, u]) => { const h = /^(https?:|#|\.\.\/)/.test(u) ? u : get(W, u); return h ? `<a class="ad-btn sm" href="${esc(h)}"${/^#/.test(h) ? '' : ' target="_blank" rel="noopener"'}>${esc(t)}</a>` : ''; }).join('')}</div>` : ''}</section>`; };
 
   /* ---------- Các trang riêng ---------- */
   function overview() {
@@ -312,13 +426,15 @@
   const LD_STATUS = ['Mới', 'Đã gọi', 'Hẹn gọi lại', 'Đã chốt', 'Không nghe máy', 'Không mua'];
   const LD = { rows: null, err: '', busy: false, f: '', edit: null, q: '' };
   const ldTxt = (r) => (r.name + ' ' + r.phone + ' ' + ldVal(r, 'plan') + ' ' + ldVal(r, 'note') + ' ' + (r.handled || '')).toLowerCase();
-  const PAGE_NAME = { '/': 'Trang chủ', '/vstep/': 'Trang VSTEP', '/aptis/': 'Trang APTIS', '/landing/v1/': 'Landing v1 · Đăng ký nhanh', '/landing/v2/': 'Landing v2 · Một buổi học', '/landing/v3/': 'Landing v3 · Học phí', '/landing/v4/': 'Landing v4 · VSTEP', '/landing/v5/': 'Landing v5 · APTIS thi gấp' };
+  const PAGE_NAME = { '/': 'Trang chủ', '/vstep/': 'Trang VSTEP', '/aptis/': 'Trang APTIS' };
+  /* Tên trang gửi đăng ký; landing lấy tên đặt ở Landing quảng cáo (landing đã xóa thì giữ đường dẫn) */
+  const pgName = (pg) => { if (PAGE_NAME[pg]) return PAGE_NAME[pg]; const m = /^\/landing\/([a-z0-9-]+)\/$/.exec(pg || ''); const x = m && lanList().find((y) => y.slug === m[1]); return x ? 'Landing ' + x.slug + ' · ' + lanName(x.X) : pg; };
   const ldStatuses = () => { const L = ((W && W.leadForm) || {}).statuses; return Array.isArray(L) && L.length ? L : LD_STATUS; };
   const ldVal = (r, k) => (k === 'name' || k === 'phone' || k === 'status' || k === 'handled' ? r[k] : (r.data || {})[k]) || '';
   const ldTime = (t) => { try { return new Date(t).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) { return String(t || ''); } };
   function ldLoad() {
-    LD.busy = true; LD.err = ''; if (cur === 'dang-ky-nhan') draw(true);
-    api('/leads').then((x) => { LD.rows = x.leads; }).catch((e) => { if (LD.rows) toast(e.message); else LD.err = e.message; }).then(() => { LD.busy = false; if (cur === 'dang-ky-nhan') draw(true); });
+    LD.busy = true; LD.err = ''; if (cur === 'dang-ky-nhan') draw(true); /* trang Landing quảng cáo cũng đếm đăng ký: vẽ lại khi tải xong */
+    api('/leads').then((x) => { LD.rows = x.leads; }).catch((e) => { if (LD.rows) toast(e.message); else LD.err = e.message; }).then(() => { LD.busy = false; if (cur === 'dang-ky-nhan' || cur === 'landing') draw(true); });
   }
   function ldPatch(r, body, okMsg) {
     LD.busy = true; draw(true);
@@ -345,7 +461,7 @@
     const E = LD.edit && R.find((r) => r.id === LD.edit);
     const fld = (k, l, t) => `<div class="ad-f${t === 'area' ? ' wide' : ''}"><label>${esc(l)}</label>${t === 'area' ? `<textarea class="ad-in" data-ld-e="${k}" rows="3">${esc(ldVal(E, k))}</textarea>` : `<input class="ad-in" data-ld-e="${k}" value="${esc(ldVal(E, k))}">`}</div>`;
     const editCard = E ? `<section class="ad-card"><div class="ad-ch"><h2>Sửa đăng ký: ${esc(E.name)}</h2><span class="ad-tag">${esc(ldTime(E.created_at))}</span></div><div class="ad-grid">${fld('name', 'Họ tên')}${fld('phone', 'Số điện thoại')}${fld('plan', 'Gói chọn')}${fld('promo', 'Mã giới thiệu')}${fld('exam', 'Kỳ thi')}${fld('course', 'Khóa')}${fld('goal', 'Bậc cần đạt')}${fld('when', 'Dự kiến thi')}${fld('note', 'Ghi chú của học viên', 'area')}${fld('handled', 'Ghi chú xử lý (của trung tâm)', 'area')}</div><p class="ad-help wa-ferr" id="fe-ld" role="alert" hidden></p><div style="display:flex;gap:8px;margin-top:12px"><button class="ad-btn pri" data-a="ld-save">${ic('check', 16)} Lưu</button><button class="ad-btn ghost" data-a="ld-cancel">Hủy</button></div></section>` : '';
-    const rows = L.map((r) => { const st = r.status || 'Mới', pg = ldVal(r, 'page'), src = [/^\/landing\//.test(pg) ? PAGE_NAME[pg] || pg : '', ldVal(r, 'utm_source') || ldVal(r, 'source'), ldVal(r, 'utm_campaign')].filter(Boolean).join(' · ') || PAGE_NAME[pg] || pg; /* đăng ký từ landing quảng cáo: luôn ghi tên landing trước nguồn để so hiệu quả từng mẫu */
+    const rows = L.map((r) => { const st = r.status || 'Mới', pg = ldVal(r, 'page'), src = [/^\/landing\//.test(pg) ? pgName(pg) : '', ldVal(r, 'utm_source') || ldVal(r, 'source'), ldVal(r, 'utm_campaign')].filter(Boolean).join(' · ') || pgName(pg); /* đăng ký từ landing quảng cáo: luôn ghi tên landing trước nguồn để so hiệu quả từng mẫu */
       return `<tr data-ld-row="${r.id}"><td class="ad-nowrap" data-l="Gửi lúc">${esc(ldTime(r.created_at))}</td><td data-l="Học viên"><b>${esc(r.name)}</b><br><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>${ldVal(r, 'student') ? '<br><small class="ad-mute">Học viên The Tutors</small>' : ''}</td><td data-l="Gói chọn">${esc(ldVal(r, 'plan') || 'Chưa chọn gói')}${ldVal(r, 'promo') ? `<br><small class="ad-mute">Mã ${esc(ldVal(r, 'promo'))}</small>` : ''}</td><td data-l="Kỳ thi">${esc([ldVal(r, 'exam'), ldVal(r, 'goal')].filter(Boolean).join(' · '))}${ldVal(r, 'when') ? `<br><small class="ad-mute">${esc(ldVal(r, 'when'))}</small>` : ''}</td><td${ldVal(r, 'note') || r.handled ? ' data-l="Ghi chú"' : ' class="wa-m-hide"'} style="max-width:280px"><small>${esc(ldVal(r, 'note').slice(0, 220))}</small>${r.handled ? `<br><small class="ad-mute">Xử lý: ${esc(r.handled)}${r.updated_by ? ' (' + esc(r.updated_by) + ')' : ''}</small>` : ''}</td><td data-l="Nguồn"><small class="ad-mute">${esc(src)}</small></td><td data-l="Xử lý"><select class="ad-in" data-ld-st="${r.id}" aria-label="Xử lý">${ST.map((s) => `<option${s === st ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></td><td class="act"><button class="ad-ib" data-a="ld-edit" data-row="${r.id}" title="Sửa" aria-label="Sửa">${ic('edit', 16)}</button><button class="ad-ib" data-a="ld-del" data-row="${r.id}" title="Xóa" aria-label="Xóa">${ic('trash', 16)}</button></td></tr>`; }).join('');
     const empty = LD.q ? 'Không tìm thấy đăng ký nào khớp “' + esc(LD.q) + '”' + (LD.f ? ' ở mục ' + esc(LD.f) : '') + '.' : LD.f ? 'Không có đăng ký nào ở mục ' + esc(LD.f) + '.' : 'Chưa có ai đăng ký trên web. Khi có người gửi form, đăng ký hiện ở đây.';
     const tbl = `<section class="ad-card flush"><div class="ad-tbar"><label class="ad-tsearch">${ic('search', 16)}<input id="ld-q" type="search" placeholder="Tìm tên, số điện thoại, gói…" autocomplete="off" value="${esc(LD.q)}"></label><button class="ad-btn ghost" data-a="ld-load" ${LD.busy ? 'disabled' : ''}>${ic('undo', 16)} ${LD.busy ? 'Đang tải…' : 'Tải lại'}</button></div><div class="ad-scroll"><table class="ad-tbl wa-cards"><thead><tr><th>Thời gian</th><th>Học viên</th><th>Gói chọn</th><th>Kỳ thi</th><th>Ghi chú</th><th>Nguồn</th><th>Xử lý</th><th class="act"></th></tr></thead><tbody>${rows || `<tr><td colspan="8" class="ad-empty">${empty}</td></tr>`}</tbody></table></div></section>`;
@@ -446,7 +562,7 @@
   /* ---------- Khung trang ---------- */
   /* Menu gọn (cùng kiểu admin app): mỗi nhóm thu gọn được, mặc định chỉ mở nhóm đang dùng và nhóm vừa bấm mở. Nhóm đang đóng vẫn báo
      chấm vàng nếu có thay đổi chưa xuất bản. Nhóm đầu (Tổng quan) không có tiêu đề. */
-  const GIC = { 'Việc cần xử lý': 'inbox', Trang: 'home', 'Khối giới thiệu app': 'book', 'Khối giá & đăng ký': 'tag', 'Ưu đãi & ra mắt': 'sparkle', 'Khối uy tín & hỏi đáp': 'quote', 'Cài đặt': 'gear' };
+  const GIC = { 'Việc cần xử lý': 'inbox', Trang: 'home', 'Khối giới thiệu app': 'book', 'Khối giá & đăng ký': 'tag', 'Ưu đãi & ra mắt': 'sparkle', 'Khối uy tín & hỏi đáp': 'quote', 'Landing quảng cáo': 'flag', 'Cài đặt': 'gear' };
   let navOpen = sessionStorage.getItem('itts-web-nav') || '', navShut = '';
   const navOpenG = (g, L) => (L.some((p) => p.id === cur) && navShut !== g) || navOpen === g;
   const navGroups = () => { const G = []; PAGES.forEach((p) => { if (p.hidden || !allowed(p)) return; let g = G.find((x) => x[0] === p.g); if (!g) G.push(g = [p.g, []]); g[1].push(p); }); return G; };
@@ -465,6 +581,7 @@
   const PV = { page: 'index.html', dev: 'd', open: false };
   const NOPV = ['dang-ky-nhan', 'tai-khoan', 'toi']; /* trang không cần khung xem trước web */
   function shell() {
+    syncLan(); if (/^lp-/.test(cur) && !byId[cur]) { cur = 'landing'; history.replaceState(null, '', '#/landing'); }
     const P = allowed(byId[cur]) ? byId[cur] : byId[can('content') ? 'tong-quan' : 'dang-ky-nhan'];
     const main = conflictCard() + (q ? searchView() : P.view ? P.view() : `<div class="ad-ph"><div><h1>${esc(P.name)}</h1>${descHtml(P.d)}</div></div>${P.cards.map(cardHtml).join('')}<p class="ad-help">${esc(VARS_HELP)}</p>`);
     return `<aside class="ad-side" id="ad-side"><a class="ad-brand" href="#/tong-quan"><img src="../assets/img/logo.png" alt="The Tutors, về Tổng quan"></a><nav aria-label="Mục quản trị">${nav()}</nav></aside>
@@ -475,7 +592,7 @@
         <a class="ad-btn ghost" href="../" target="_blank" rel="noopener" title="Mở trang chủ web ở thẻ mới">${ic('home', 16)} Xem web</a>
         <a class="ad-btn ghost wa-me" href="#/toi" title="Tài khoản của tôi: đổi mật khẩu, đăng xuất">${ic('user', 16)} <span>${esc(ME ? ME.username : '')}</span></a></header>
         <div class="wa-split${NOPV.includes(P.id) ? ' nopv' : ''}"><main class="ad-content" id="ad-content">${main}</main>
-          <aside class="wa-pv${PV.open ? ' open' : ''}" aria-label="Xem trước"><div class="wa-pvbar"><select class="ad-in" data-a="pvpage" aria-label="Trang xem trước">${[['index.html', 'Trang chủ'], ['vstep/index.html', 'Trang VSTEP'], ['aptis/index.html', 'Trang APTIS'], ['chinh-sach-bao-mat/index.html', 'Chính sách bảo mật']].map(([v, t]) => `<option value="${v}" ${v === PV.page ? 'selected' : ''}>${t}</option>`).join('')}</select><div class="wa-seg" role="radiogroup" aria-label="Kiểu màn hình"><button type="button" role="radio" aria-checked="${PV.dev === 'd'}" data-a="pvdev" data-v="d" title="Máy tính">${ic('laptop', 16)}</button><button type="button" role="radio" aria-checked="${PV.dev === 'm'}" data-a="pvdev" data-v="m" title="Điện thoại">${ic('mobile', 16)}</button></div><button class="ad-ib wa-pvx" data-a="pvclose" aria-label="Đóng xem trước">${ic('x', 18)}</button></div><div class="wa-frame wa-${PV.dev}"><iframe title="Xem trước trang" id="wa-if"></iframe></div><p class="wa-pvh">Bấm vào chữ trong trang để sửa chữ đó.</p></aside></div>
+          <aside class="wa-pv${PV.open ? ' open' : ''}" aria-label="Xem trước"><div class="wa-pvbar"><select class="ad-in" data-a="pvpage" aria-label="Trang xem trước">${[['index.html', 'Trang chủ'], ['vstep/index.html', 'Trang VSTEP'], ['aptis/index.html', 'Trang APTIS'], ['chinh-sach-bao-mat/index.html', 'Chính sách bảo mật']].concat(lanList().filter((x) => x.ok).map((x) => [`landing/${x.slug}/index.html`, 'Landing · ' + lanName(x.X)])).map(([v, t]) => `<option value="${v}" ${v === PV.page ? 'selected' : ''}>${t}</option>`).join('')}</select><div class="wa-seg" role="radiogroup" aria-label="Kiểu màn hình"><button type="button" role="radio" aria-checked="${PV.dev === 'd'}" data-a="pvdev" data-v="d" title="Máy tính">${ic('laptop', 16)}</button><button type="button" role="radio" aria-checked="${PV.dev === 'm'}" data-a="pvdev" data-v="m" title="Điện thoại">${ic('mobile', 16)}</button></div><button class="ad-ib wa-pvx" data-a="pvclose" aria-label="Đóng xem trước">${ic('x', 18)}</button></div><div class="wa-frame wa-${PV.dev}"><iframe title="Xem trước trang" id="wa-if"></iframe></div><p class="wa-pvh">Bấm vào chữ trong trang để sửa chữ đó.</p></aside></div>
         ${dirty() ? `<div class="ad-save" role="region" aria-label="Thay đổi chưa lưu"><span><b>${countDirty()}</b> chỗ có thay đổi chưa lưu</span><div><button class="ad-btn ghost" data-a="revert">${ic('undo', 16)} Hoàn tác</button><button class="ad-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
       </div>`;
   }
@@ -511,7 +628,7 @@
       const f = document.getElementById('wa-if'); if (!f) return;
       PV.page = prevPage(); const sel = root.querySelector('[data-a=pvpage]'); if (sel) sel.value = PV.page;
       let html;
-      try { html = render(W, D, { V: DATA.V, today: DATA.today, clips: DATA.clips, small: DATA.small || [], hashes: DATA.hashes || {}, edit: true }).pages[PV.page]; } catch (e) { html = `<p style="font:14px sans-serif;padding:20px;color:#b00">Lỗi dựng trang: ${esc(e.message)}</p>`; }
+      try { html = render(W, D, { V: DATA.V, today: DATA.today, clips: DATA.clips, small: DATA.small || [], hashes: DATA.hashes || {}, edit: true }).pages[PV.page]; if (!html) html = '<p style="font:14px sans-serif;padding:20px;color:#b00">Chưa dựng được trang này. Landing cần có Đường dẫn (không trống, không trùng landing khác) và Mẫu bố cục.</p>'; } catch (e) { html = `<p style="font:14px sans-serif;padding:20px;color:#b00">Lỗi dựng trang: ${esc(e.message)}</p>`; }
       const base = new URL('../' + PV.page, location.href).href;
       html = html.replace('<head>', `<head><base href="${base}"><style>[data-ck]{cursor:text;border-radius:4px;transition:box-shadow .15s}[data-ck]:hover{box-shadow:0 0 0 2px #FFE066}.rv{opacity:1!important;transform:none!important}</style>`);
       if (html === lastHtml) return; lastHtml = html;
@@ -681,12 +798,16 @@
     if (el.dataset.usRole) { const u = (UA.rows || []).find((x) => x.id === el.dataset.usRole); if (u) api('/users/' + u.id, { method: 'PATCH', body: { role: el.value } }).then((x) => { Object.assign(u, x.user); toast('Đã đổi vai trò ' + u.username + ': ' + ROLE_NAME[u.role] + '.'); }).catch((x) => { toast(x.message); draw(true); }); return; }
     if (!el.dataset.p) return;
     if (el.hasAttribute('data-img')) { if (el.value === '__own') { set(W, el.dataset.p, 'assets/img/'); } else set(W, el.dataset.p, el.value); draw(true); markBar(); return; }
+    const lm = /^landings\.(\d+)\.(style|id)$/.exec(el.dataset.p), LX0 = lm && (W.landings || [])[+lm[1]];
+    if (LX0 && lm[2] === 'style') { lanRestyle(LX0, LX0.style, el.value); LX0.style = el.value; draw(true); markBar(); preview(true); return; }
+    if (LX0 && lm[2] === 'id') { const nv = slugify(el.value), old = lanSlug((saved.landings || [])[+lm[1]] || {}); LX0.id = nv; draw(true); markBar(); if (old && nv !== old && LX0.on !== false) toast('Sau khi xuất bản, link cũ /landing/' + old + '/ không mở được nữa. Nhớ đổi link trong quảng cáo.'); return; }
     if (el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT') { set(W, el.dataset.p, valOf(el)); draw(true); markBar(); }
   });
   root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-a],[data-go]'); if (!b) return;
     if (/^ld-/.test(b.dataset.a || '')) return ldClick(b.dataset.a, b, e);
     if (/^us-/.test(b.dataset.a || '')) return usClick(b.dataset.a, b, e);
+    if (/^lan-/.test(b.dataset.a || '')) return lanClick(b.dataset.a, b, e);
     if (b.dataset.a === 'pweye') { e.preventDefault(); const inp = b.closest('.pw-box').querySelector('input'), show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; b.classList.toggle('on', show); b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'); b.innerHTML = ic(show ? 'eyeOff' : 'eye', 18); return; }
     if (b.dataset.a === 'logout') { e.preventDefault(); if (ME && dirty() && !confirm('Còn thay đổi chưa lưu. Vẫn đăng xuất?')) return; api('/auth/logout', { method: 'POST', body: {} }).catch(() => {}); markAdmin(false); ME = null; SEC.v = null; LD.rows = null; UA.rows = null; saved = clone(BASE); W = clone(BASE); authView(); return; }
     if (b.dataset.a === 'retry') { e.preventDefault(); boot(); return; }
@@ -729,6 +850,7 @@
   window.addEventListener('hashchange', () => { const id = location.hash.replace(/^#\/?/, ''); if (ME && !(AUTH.mode === 'change' && ME.mustChange) && byId[id] && allowed(byId[id]) && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); if (id === 'xuat-ban') pubRefresh().then(pubPoll); } });
   window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
+  syncLan(); /* trang Landing quảng cáo từ bản nội dung đang chạy (nạp bản nháp xong vẽ lại theo nháp) */
   const start = location.hash.replace(/^#\/?/, ''); if (byId[start]) cur = start;
   /* Mở từ nút "Sửa trực tiếp" trên web (?song=1&page=vstep/index.html): khung trang lớn, bấm chữ trên trang để sửa */
   { const sp = new URLSearchParams(location.search); if (sp.get('song')) { document.body.classList.add('wa-song'); const pg = sp.get('page'); if (pg && /^[\w/-]*index\.html$/.test(pg)) { PV.page = pg; if (!location.hash) { const m = PAGES.find((p) => p.prev === pg); if (m) cur = m.id; } } PV.open = true; } }

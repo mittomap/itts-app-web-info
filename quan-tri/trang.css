@@ -781,3 +781,8 @@ a{color:var(--redI)}
 }
 @media (max-width:640px){.wa-ldst{display:flex!important;overflow-x:auto;gap:8px;scrollbar-width:none}.wa-ldst .qt-stat{flex:none;min-width:104px}}
 @media (max-width:640px){.qt-tbl.wa-cards td.wa-m-hide{display:none}}
+/* Landing quảng cáo trên điện thoại: thẻ gọn, Trạng thái và Đăng ký nằm chung một hàng */
+@media (max-width:640px){
+  .qt-tbl.wa-lan td[data-l="Landing"]::before{display:none}
+  .qt-tbl.wa-lan td[data-l="Trạng thái"],.qt-tbl.wa-lan td[data-l="Đăng ký"]{display:inline-block;margin-right:20px;vertical-align:top}
+}

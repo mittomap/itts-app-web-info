@@ -25,6 +25,8 @@ const walk = (rel) => { const d = path.join(ROOT, rel); if (!fs.existsSync(d)) r
 ['assets/css', 'assets/js', 'assets/img/app', 'assets/video'].forEach(walk);
 const { pages, site, domain } = render(C, D, { V, today, clips, hashes });
 const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); console.log('  ' + rel); };
+/* Landing quảng cáo: xóa thư mục landing/ cũ trước khi dựng, để landing đã xóa hoặc tắt trong Quản trị web không còn trên web */
+if (Array.isArray(C.landings)) fs.rmSync(path.join(ROOT, 'landing'), { recursive: true, force: true }); /* chưa có danh sách (bản cũ): giữ nguyên */
 console.log('Dựng trang:');
 Object.entries(pages).forEach(([rel, html]) => out(rel, html));
 out('.nojekyll', '');

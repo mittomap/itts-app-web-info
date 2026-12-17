@@ -9,7 +9,7 @@
       "permanent": true
     },
     {
-      "source": "/landing/:v(v[0-9]+)",
+      "source": "/landing/:v([a-z0-9-]+)",
       "destination": "/landing/:v/",
       "permanent": true
     },
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/|landing/v[0-9]+/)(?:index\\.html)?)",
+      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/|landing/[a-z0-9-]+/)(?:index\\.html)?)",
       "headers": [
         {
           "key": "Cache-Control",

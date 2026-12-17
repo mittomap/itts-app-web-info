@@ -6,7 +6,7 @@ Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** 
 - Trang đích VSTEP: `/vstep/`
 - Trang đích APTIS: `/aptis/`
 - Chính sách bảo mật: `/chinh-sach-bao-mat/`
-- 5 landing chạy quảng cáo: `/landing/v1/` … `/landing/v5/` (noindex, chữ viết cứng trong `scripts/render.js`, xem `docs/landing-quang-cao.md`)
+- Landing chạy quảng cáo: `/landing/<đường dẫn>/` (đang có v1 … v5; noindex; thêm, sửa, ẩn ở Quản trị web › Landing quảng cáo; xem `docs/landing-quang-cao.md`)
 
 Địa chỉ chính: https://thetutors.edu.vn/ (bản dự phòng: https://mittomap.github.io/itts-app-web-info/)
 
@@ -105,6 +105,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 - *Khối giá & đăng ký*: Học phí, Lập lộ trình, Module mua thêm, Popup & form đăng ký, Nút đăng ký giữa trang.
 - *Ưu đãi & ra mắt*: **Early bird trên web** (chế độ theo app hoặc riêng cho web; Early bird của app ở admin app › Bán hàng › Early bird), Ra mắt app.
 - *Khối uy tín & hỏi đáp*: Cảm nhận học viên, Hỏi đáp, Khối Đăng ký cuối trang.
+- *Landing quảng cáo* (17/12/2026): Tất cả landing (`#/landing`: bảng, số đăng ký, thêm theo mẫu, nhân bản, xóa) và mỗi landing một trang sửa (`#/lp-<thứ tự>`). Xem `docs/landing-quang-cao.md`.
 - *Cài đặt*: như cũ.
 Đường dẫn từng trang (`#/<id>`) giữ nguyên nên link cũ vẫn mở đúng chỗ. Tên menu của admin app đổi cùng ngày, xem `docs/02-ghi-chu-tinh-nang.md` mục "Menu quản trị theo việc" ở repo app.
 
@@ -163,7 +164,7 @@ Viết bằng JavaScript (Node 20) + SQL, chạy như hàm serverless trên chí
 
 ## Vai trò từng trang
 
-- **Landing quảng cáo** `/landing/v1/` … `/v5/`: 5 phong cách (đăng ký nhanh, một buổi học, học phí, VSTEP, APTIS thi gấp), đầu trang không menu, noindex, đăng ký ghi rõ landing nào + UTM. Chi tiết, cách đo, tóm tắt nghiên cứu: `docs/landing-quang-cao.md`.
+- **Landing quảng cáo** `/landing/<đường dẫn>/` (Quản trị web › Landing quảng cáo: thêm theo mẫu, nhân bản, ẩn/hiện, sửa chữ, đếm đăng ký): 5 mẫu bố cục (đăng ký nhanh, một buổi học, học phí, VSTEP, APTIS thi gấp), đầu trang không menu, noindex, đăng ký ghi rõ landing nào + UTM. Chi tiết, cách đo, tóm tắt nghiên cứu: `docs/landing-quang-cao.md`.
 - **Trang chủ** ngắn gọn: thương hiệu, chơi thử, học từng bước + Mentor, chọn kỳ thi, bạn đồng hành, cảm nhận học viên, học phí, hỏi đáp chung, đăng ký. Thẻ chọn kỳ thi mở thẳng danh sách khóa của trang kỳ thi.
 - **Trang VSTEP, APTIS** là trang đích chạy quảng cáo, đầy đủ: thêm các khóa, cấu trúc đề, quy đổi điểm (VSTEP), bốn vấn đề, xem app chạy, một buổi học, tính năng chi tiết, tiện ích, lập lộ trình, module. Tiêu đề các khối chung viết theo đúng kỳ thi (`h2Exam`, `pExam` với `{ex}`). Thứ tự đi theo hành trình mua: đầu trang, chơi thử, học từng bước, các khóa, bốn vấn đề, xem app, tính năng (cuối khối có nút Đăng ký học và nút Xem học phí, chữ sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang), lập lộ trình, học phí, Mentor, module, tiện ích, bạn đồng hành (hai khối này dời xuống sau Học phí ngày 16/12/2026 để người xem tới bảng giá sớm hơn khoảng 2.000px trên điện thoại), rồi mới tới phần tra cứu (cấu trúc đề, quy đổi điểm), hỏi đáp và đăng ký.
 - Khối nào hiện ở trang chủ chỉnh bằng công tắc "Hiện cả ở trang chủ" trong Quản trị web (`sections.<khối>.home`). Thẻ cảm nhận học viên gắn được kỳ thi để chỉ hiện ở trang kỳ thi đó. Menu tự ẩn mục nhảy khi trang không có khối tương ứng.
