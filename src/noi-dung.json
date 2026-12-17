@@ -96,7 +96,7 @@
   "h1": "Tự luyện thi *VSTEP*, *APTIS* ngay trên điện thoại",
   "lead": "Bài học chia nhỏ, học như chơi game. Đề luyện đúng dạng đề thi, câu sai được gom lại để ôn, lộ trình đếm ngược tới ngày thi. Mở trình duyệt là học, không cần cài app.",
   "btnZalo": "Đăng ký tư vấn",
-  "btnTry": "Học thử 30 giây",
+  "btnTry": "Học thử vài câu",
   "checks": [
    "{courses} khóa từ A2 đến B2",
    "Giải thích chi tiết từng câu",
@@ -141,7 +141,7 @@
     {
      "g": 2,
      "q": "Điểm thi thử VSTEP trong app được quy đổi thế nào?",
-     "a": "Nghe và Đọc được chấm tự động, rồi quy đổi theo bảng điểm VSTEP của trung tâm. Viết và Nói là tự chấm theo tiêu chí, nên điểm tổng chỉ để bạn tham khảo."
+     "a": "Nghe và Đọc được chấm tự động, rồi quy đổi theo bảng quy đổi bậc VSTEP. Viết và Nói là tự chấm theo tiêu chí, nên điểm tổng chỉ để bạn tham khảo."
     }
    ],
    "courses": [
@@ -170,7 +170,7 @@
      "main": false
     }
    ],
-   "gameH2": "Làm thử vài câu VSTEP, chỉ mất 30 giây",
+   "gameH2": "Làm thử vài câu VSTEP ngay trên trang này",
    "gameP": "Từ vựng hay gặp, đọc thông báo ngắn và viết thư, đúng dạng đề VSTEP. Tích XP, combo giống hệt trong app.",
    "game": {
     "setNames": [
@@ -439,7 +439,7 @@
      "main": false
     }
    ],
-   "gameH2": "Làm thử vài câu APTIS, chỉ mất 30 giây",
+   "gameH2": "Làm thử vài câu APTIS ngay trên trang này",
    "gameP": "Ngữ pháp, từ vựng phần Core và sắp xếp câu phần Đọc, đúng dạng đề APTIS. Tích XP, combo giống hệt trong app.",
    "game": {
     "setNames": [
@@ -668,7 +668,7 @@
   "lam-thu": {
    "on": true,
    "eyebrow": "Học thử",
-   "h2": "Làm thử vài câu, chỉ mất 30 giây",
+   "h2": "Làm thử vài câu ngay trên trang này",
    "p": "Nối cặp, ghép câu, chọn đáp án, tích XP và combo giống hệt trong app. Sai cũng không sao, bạn đồng hành sẽ giải thích ngay."
   },
   "tinh-nang": {
@@ -770,7 +770,7 @@
     "Tư vấn viên gọi xác nhận gói xong mới thanh toán",
     "Chọn nhầm bậc được đổi khóa trong 7 ngày",
     "Không cần cài đặt, mở link là học",
-    "Nội dung do đội ngũ giáo viên IELTS The Tutors biên soạn"
+    "Nội dung do giáo viên The Tutors biên soạn"
    ],
    "note": "Đã có khóa lẻ còn hạn của kỳ thi này? Nâng lên Trọn bộ chỉ cần bù phần chênh lệch.",
    "fine": "Học phí không hoàn lại.",
@@ -787,7 +787,7 @@
    ],
    "fullmItems": [
     "Đầy đủ quyền lợi của gói Trọn bộ",
-    "Mentor không giới hạn trong 3 tháng",
+    "Hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt trong 3 tháng (trong giờ Mentor)",
     "3 tháng Mentor chỉ tính từ lúc bạn bấm Bắt đầu Mentor trong app"
    ],
    "leBtn": "Chọn Khóa lẻ",
@@ -828,7 +828,7 @@
    "say": "Cứ hỏi cho kỹ rồi hãy quyết, không ai ép mua liền đâu!",
    "appLink": "Hoặc mở app xem thử trước",
    "trustLabel": "Đơn vị biên soạn",
-   "trustTitle": "IELTS The Tutors: {branches} cơ sở luyện thi IELTS tại TP.HCM",
+   "trustTitle": "The Tutors: {branches} cơ sở luyện thi IELTS tại TP.HCM",
    "trustText": "Hơn 300 học viên đã đạt mục tiêu IELTS. Lộ trình VSTEP, APTIS trên app do chính đội ngũ giáo viên của trung tâm biên soạn.",
    "trustLink": "Xem website trung tâm",
    "h2Exam": "Chưa biết chọn khóa {ex} nào? Để lại số điện thoại, trung tâm sẽ gọi lại.",
@@ -856,7 +856,7 @@
    "on": true,
    "eyebrow": "Mentor",
    "h2": "Tự học, nhưng không phải một mình",
-   "p": "Cần người kèm thì chọn gói Trọn bộ + Mentor: học cả lộ trình, kèm 3 tháng hỏi Mentor không giới hạn.",
+   "p": "Cần người kèm thì chọn gói Trọn bộ + Mentor: học cả lộ trình, kèm 3 tháng hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt.",
    "mobile": "fold"
   }
  },
@@ -1083,7 +1083,7 @@
   {
    "g": 2,
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Nghe, Đọc, Core được chấm ngay và có giải thích. Viết và Nói trong app là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài để nhắn câu hỏi cho Mentor, hoặc gọi video với Mentor ngay trong app vào giờ gặp Mentor ({mentorHours}). Chưa mua gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu. Muốn Mentor chấm và chữa cả đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test ngay trong app."
+   "a": "Nghe, Đọc (với APTIS có thêm Core) được chấm ngay và có giải thích. Viết và Nói trong app là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài để nhắn câu hỏi cho Mentor, hoặc gọi video với Mentor ngay trong app vào giờ gặp Mentor ({mentorHours}). Chưa mua gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu. Muốn Mentor chấm và chữa cả đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test ngay trong app."
   },
   {
    "g": 2,
@@ -1387,6 +1387,8 @@
  "leadPop": {
   "badge": "Đăng ký học",
   "title": "Chọn gói học, trung tâm sẽ gọi để kích hoạt cho bạn",
+  "badgeTv": "Tư vấn miễn phí",
+  "titleTv": "Để lại số, tư vấn viên gọi lại giúp bạn chọn khóa",
   "sub": "Trả lời 3 câu là thấy gói và giá hợp với bạn. Chưa chắc thì chọn nhận tư vấn, không mất phí.",
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
@@ -1459,7 +1461,7 @@
   "alt": "Trang Hỏi Mentor trong app: phòng Mentor đang mở, thời gian chờ để gọi video",
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
-  "offerSub": "Gặp Mentor không giới hạn số lượt trong 3 tháng"
+  "offerSub": "Hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt trong 3 tháng"
  },
  "contactFab": {
   "on": true,
@@ -1527,16 +1529,16 @@
    "ogTag": "Tư vấn chọn khóa",
    "ogH": "Cần *B1, B2*? Để lại số, tư vấn viên gọi lại",
    "ogSub": "Khóa vừa trình độ · Kịp ngày thi · Không ép mua",
-   "h1": "Cần chứng chỉ *B1, B2*? Để lại số, tư vấn viên gọi lại",
-   "lead": "Trung tâm gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi của bạn. Không mất phí, không ép mua.",
+   "h1": "Cần *B1, B2*? Chọn đúng khóa ngay từ đầu",
+   "lead": "Để lại số điện thoại, tư vấn viên sẽ gọi lại và gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.",
    "checks": [
     "{courses} khóa VSTEP, APTIS từ A2 đến B2",
     "Mỗi khóa học thử miễn phí {trialSes} buổi đầu",
-    "Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)"
+    "Từ {perMonth}/tháng, trả 1 lần cho 12 tháng"
    ],
    "formTitle": "Nhận tư vấn chọn khóa",
    "formSub": "Chỉ cần tên và số điện thoại (có Zalo), các ô còn lại chọn nếu đã biết.",
-   "featEyebrow": "Học trên app ITTs",
+   "featEyebrow": "Cách học",
    "featH2": "Học trên app ITTs thế nào?",
    "img": "dien-thoai/buoi-hoc",
    "feats": [
@@ -1555,15 +1557,15 @@
     {
      "icon": "timer",
      "tone": "g",
-     "h": "Thi thử như thật",
-     "p": "Đề thi thử bấm giờ, đúng cấu trúc và luật nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích."
+     "h": "Thi thử bấm giờ",
+     "p": "Đề thi thử bấm giờ theo đúng cấu trúc và số lần được nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích."
     }
    ],
    "lastAsk": "Còn phân vân? Hỏi thẳng tư vấn viên.",
    "lastBtn": "Nhận tư vấn miễn phí",
    "faq": [],
    "trustItems": [
-    "Biên soạn bởi đội ngũ giáo viên IELTS The Tutors, {branches} cơ sở tại TP.HCM",
+    "Do giáo viên The Tutors biên soạn, trung tâm có {branches} cơ sở tại TP.HCM",
     "Tư vấn viên gọi xác nhận gói xong mới thanh toán",
     "Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)"
    ]
@@ -1577,8 +1579,8 @@
    "eyebrow": "Một buổi học trên app ITTs",
    "faqH2": "Hỏi nhanh",
    "endEyebrow": "Nhận tư vấn miễn phí",
-   "endH2": "Bắt đầu từ buổi học đầu tiên",
-   "endP": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và mở buổi học thử.",
+   "endH2": "Học thử buổi đầu, thấy hợp rồi hãy đăng ký",
+   "endP": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và chỉ cách vào học thử buổi đầu.",
    "btn": "Nhận tư vấn miễn phí",
    "seoTitle": "Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs",
    "seoDesc": "Mở app là biết hôm nay học gì: một buổi ngắn, đề luyện có giải thích, câu sai tự gom lại, thi thử bấm giờ. Xem một buổi học diễn ra thế nào.",
@@ -1590,7 +1592,7 @@
    "h1": "Bận cả ngày, tối về vẫn luyện thi *VSTEP*, *APTIS* được",
    "lead": "Không cần đến lớp, không phải tự soạn lộ trình. Xem một buổi học trong app diễn ra thế nào, rồi tự quyết.",
    "btn2": "Xem một buổi học",
-   "img": "dien-thoai/lo-trinh",
+   "img": "dien-thoai/trang-chu",
    "heroSay": "Tối nay mình học 1 buổi thôi nha!",
    "stepsEyebrow": "Từng bước một",
    "stepsH2": "Một buổi học trong app",
@@ -1599,12 +1601,12 @@
     {
      "t": "Bước 1",
      "h": "Mở app, biết ngay hôm nay học gì",
-     "p": "Trang chủ hiện việc hôm nay và số ngày còn lại tới kỳ thi. Không phải tự đi tìm bài.",
-     "img": "dien-thoai/trang-chu"
+     "p": "App chia sẵn việc mỗi ngày theo ngày thi của bạn, đếm ngược số ngày còn lại. Không phải tự đi tìm bài.",
+     "img": "dien-thoai/lo-trinh"
     },
     {
      "t": "Bước 2",
-     "h": "Học một buổi ngắn, như chơi game",
+     "h": "Học theo từng chặng nhỏ, như chơi game",
      "p": "Từ vựng, ngữ pháp, kỹ năng xen nhau thành từng chặng nhỏ, có XP, combo và bạn đồng hành nhắc học.",
      "img": "dien-thoai/buoi-hoc"
     },
@@ -1630,7 +1632,11 @@
    "midAsk": "Muốn học như vậy mỗi tối?",
    "midBtn": "Đăng ký học",
    "gameH2": "Làm thử vài câu trước khi đăng ký",
-   "faq": []
+   "faq": [],
+   "checks": [
+    "Ngày mệt thì luyện nhanh 5 phút, vẫn giữ chuỗi ngày học",
+    "App chia việc theo ngày thi, không phải tự soạn lộ trình"
+   ]
   },
   {
    "id": "v3",
@@ -1652,15 +1658,16 @@
    "ogH": "3 gói học phí, từ *{perMonth}/tháng*",
    "ogSub": "Gói 12 tháng, trả một lần · Tư vấn xác nhận rồi mới trả",
    "h1": "Luyện thi *VSTEP*, *APTIS* từ {perMonth}/tháng",
-   "lead": "Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Mentor, module chỉ mua thêm khi bạn cần. Tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.",
+   "lead": "Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Học thử buổi đầu rồi mới quyết, tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.",
    "btn2": "So sánh 3 gói",
    "checks": [
-    "Học thử {trialSes} buổi đầu mỗi khóa trước khi mua",
-    "Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)"
+    "Giá theo tháng tính trên gói 12 tháng, trả 1 lần",
+    "Học phí không hoàn lại; chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)",
+    "Muốn có người hỏi bài, chữa bài ngắn thì thêm Mentor, không bắt buộc"
    ],
    "plansEyebrow": "Học phí",
    "plansH2": "Chọn 1 khóa hay trọn lộ trình?",
-   "plansP": "Giá theo app, đổi theo ưu đãi đang chạy (nếu có).",
+   "plansP": "Giá giống trong app. Khi có ưu đãi, giá giảm hiện ngay trong bảng này.",
    "cmpEyebrow": "So sánh",
    "cmpH2": "Mỗi gói có gì",
    "plannerEyebrow": "Tính trước khi mua",
@@ -1688,12 +1695,12 @@
    "ogH": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
    "ogSub": "{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ",
    "h1": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
-   "lead": "Luyện đúng các kỹ năng theo dạng đề {ex}, mỗi ngày một buổi khoảng {mins} phút trên điện thoại. Có thi thử bấm giờ để biết mình đang ở mức nào.",
+   "lead": "Luyện đủ 4 kỹ năng theo dạng đề {ex}, mỗi ngày một buổi khoảng {mins} phút trên điện thoại hoặc máy tính. Thi thử bấm giờ để biết mình đang gần bậc nào, còn yếu phần nào.",
    "btn2": "Xem các khóa {ex}",
    "checks": [
-    "Giải thích chi tiết từng câu",
-    "Thi thử bấm giờ như thi thật",
-    "Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)"
+    "Nghe, Đọc chấm ngay, giải thích từng câu",
+    "Thi thử bấm giờ theo đúng cấu trúc đề {ex}",
+    "Từ {perMonth}/tháng, trả 1 lần cho 12 tháng"
    ],
    "imgLaptop": "",
    "imgPhone": "",
@@ -1732,12 +1739,12 @@
    "ogH": "Sắp thi *{ex}*? Xem nên học mỗi ngày bao lâu",
    "ogSub": "Nhập ngày thi · Biết số buổi, số tuần · Đúng dạng đề",
    "h1": "Sắp thi *{ex}*? Tính xem học bao lâu thì kịp",
-   "lead": "Nhập ngày thi và trình độ hiện tại, app tính ngay số buổi, số tuần và khóa nên học. Luyện đủ các phần thi đúng dạng đề.",
+   "lead": "Nhập ngày thi và trình độ hiện tại, xem ngay cần bao nhiêu buổi, bao nhiêu tuần và nên học khóa nào. Luyện đủ các phần thi đúng dạng đề {ex}.",
    "btn2": "Nhận tư vấn",
    "checks": [
     "{fastTrack}",
-    "Thi thử bấm giờ từng phần như thật",
-    "Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)"
+    "Thi thử bấm giờ từng phần theo cấu trúc đề {ex}",
+    "Từ {perMonth}/tháng, trả 1 lần cho 12 tháng"
    ],
    "img": "",
    "heroSay": "Cho mình ngày thi, mình tính liền xem kịp không!",
@@ -1745,7 +1752,7 @@
    "plannerH2": "Còn bao lâu nữa bạn thi?",
    "plannerP": "Chọn trình độ, bậc cần đạt, ngày thi và thời gian học mỗi ngày.",
    "coursesEyebrow": "Các khóa {ex}",
-   "coursesH2": "Các khóa {ex}",
+   "coursesH2": "Chọn khóa theo trình độ và ngày thi",
    "coursesP": "{fastTrackP}",
    "fmtEyebrow": "Cấu trúc đề",
    "fmtH2": "Đề {ex} gồm những phần nào",

@@ -1137,3 +1137,52 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 }
 
 /* 16/12/2026: không dùng viền màu để nhấn (thẻ khóa nên học, thẻ giá Nên chọn, module, Mentor, dòng tổng trong popup, Gói gợi ý, thanh Early bird): nhấn bằng nền nhạt + nhãn chữ, theo nguyên tắc thiết kế docs/10 repo app */
+/* Landing, soát 17/12/2026: v1 đặt 3 dòng yên tâm ngay dưới tiêu đề (máy tính dùng chỗ trống cạnh form), bản dưới chỉ còn trên điện thoại;
+   Một buổi học: thẻ bước gọn hơn; điện thoại: họa tiết nền đầu trang không đè lên chữ */
+.lan-trust-hero{grid-template-columns:1fr;gap:8px;margin-top:22px;max-width:460px}
+.lan-trust-hero li{background:color-mix(in srgb,var(--card) 80%,transparent);padding:9px 12px;font-size:13.5px}
+.lan-trust-low{display:none}
+.lan-tl li{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);padding:clamp(16px,2.4vw,24px) clamp(18px,3vw,32px)}
+.lan-tl li.rev{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.lan-tl-pic .phone{width:min(180px,60%)}
+.lan-tl{gap:clamp(16px,2.4vw,24px)}
+@media (max-width:900px){
+  .lan-trust-hero{display:none}.lan-trust-low{display:grid}
+  .lan .hero-band::before{height:150px}
+  .lan-v3.hero-band::before{display:none}
+}
+@media (max-width:760px){
+  .lan-tl li,.lan-tl li.rev{grid-template-columns:1fr}
+  .lan-tl-pic .phone{width:min(180px,56%)}
+}
+/* Soát đợt 2: 3 dòng yên tâm ở cột trái khối đăng ký cuối trang; dòng đánh dấu ở đầu landing xếp dọc cho đều; v4 điện thoại chỉ hiện ảnh điện thoại */
+.lan-trust-end{grid-template-columns:1fr;gap:8px;margin-top:18px}
+.lan-trust-end li{background:var(--soft,#F6F7F9);padding:9px 12px;font-size:13.5px}
+.lan .hero-txt ul.chk{display:grid;gap:6px;justify-items:start}
+#dang-ky-nhanh{scroll-margin-top:90px}
+@media (max-width:760px){
+  .lan-v4 .devices>:first-child{display:none}
+  .lan-v4 .devices{padding:0;display:flex;justify-content:center}
+  .lan-v4 .devices .phone{position:static;width:min(220px,60%);max-width:none}
+}
+/* Soát đợt 3 (chuyên gia giao diện, 17/12/2026) */
+/* Dấu tích nằm ở dòng đầu khi chữ xuống 2 dòng (cả web) */
+.hero .chk li,.lan-trust li{align-items:flex-start}
+.hero .chk li>svg,.lan-trust li>.ico{margin-top:.15em;flex:none}
+/* Tên gói dài 2 dòng không đẩy giá lệch hàng (cả web, máy tính) */
+@media (min-width:861px){.plan>h3{min-height:2.6em}}
+/* Nút chọn trong Lập lộ trình, link Đăng ký khóa này: vùng bấm 44px trên điện thoại (cả web) */
+@media (max-width:560px){.sh-seg.sm button{min-height:44px}.course .lk{display:inline-flex;align-items:center;min-height:44px}}
+/* Landing: 3 dòng yên tâm ở đầu v1 thành danh sách cùng nhịp dòng đánh dấu; họa tiết nền nhẹ hơn để không tranh với form, ảnh */
+.lan-trust-hero li{background:none;padding:2px 0;font-size:14px}
+.lan .hero-band::before{opacity:.5}
+.lan-tl{max-width:none}
+.lan-tl-pic .phone{width:min(200px,60%)}
+.lan-fl p a{display:inline-flex;align-items:center;min-height:36px}
+/* v3 điện thoại: hiện lại thẻ giá ở màn đầu (người so giá cần thấy giá ngay) */
+@media (max-width:860px){.lan-v3card{display:flex;margin-top:18px}}
+@media (max-width:760px){
+  .lan-end{padding:18px 0;background:none;box-shadow:none;border:0}
+  .lan-end .eyebrow{width:fit-content}
+  .lan .lan-time{font-size:14px}
+}
