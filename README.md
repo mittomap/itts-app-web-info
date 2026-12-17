@@ -254,10 +254,9 @@ Việc cần làm để SEO tốt hơn:
 
 Web chạy ở **https://thetutors.edu.vn/**, đặt trên **Vercel** (dev dựng 16/12/2026). Tên miền quản lý ở **PA Việt Nam** (máy chủ tên `ns1.pavietnam.vn`). Tên miền trong trang (canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc, file `CNAME`) lấy từ **một chỗ**: ô Tên miền trong Quản trị web › Cài đặt › Liên kết và form (`settings.domain`, hiện là `thetutors.edu.vn`).
 
-1. **DNS ở PA Việt Nam** (kiểm 16/12/2026: `@` có thêm bản ghi A `127.0.0.1`, `www` chỉ trỏ `127.0.0.1`, cần dev sửa): **17/12/2026 vẫn còn, và đây là lý do share link lên Facebook, Zalo không hiện ảnh và nội dung:** máy lấy xem trước của Facebook có lúc gọi vào 127.0.0.1 (chính máy của nó) nên không đọc được trang. Trình duyệt tự thử địa chỉ còn lại nên người xem vẫn vào được, che mất lỗi. Xóa xong thì vào Facebook Sharing Debugger bấm Scrape Again cho từng link.
-   - `@`: chỉ giữ bản ghi **A** mà Vercel đưa (Vercel › Project › Settings › Domains, hiện là `216.150.1.1`). Xóa bản ghi `127.0.0.1`.
-   - `www`: xóa A `127.0.0.1`, thêm **CNAME** `www` → `cname.vercel-dns.com` (hoặc giá trị Vercel đưa). `www.thetutors.edu.vn` **chuyển hướng 308 về `thetutors.edu.vn`** (anh chốt 16/12/2026): workflow tự gắn `www` vào Domains của project kèm chuyển hướng, và `vercel.json` có thêm luật chuyển hướng theo host để chắc chắn.
-   - Workflow **Kiểm tra tên miền** (`.github/workflows/kiem-tra-ten-mien.yml`) chạy mỗi 3 giờ: in bản ghi DNS của `@` và `www`, mở trang chủ (không mở được thì báo đỏ), báo vàng nếu còn `127.0.0.1` hoặc `www` chưa chuyển hướng.
+1. **DNS ở PA Việt Nam** (xong 17/12/2026): `@` bản ghi **A** `216.150.1.1` (Vercel), `www` **CNAME** → `cname.vercel-dns.com`. Không thêm bản ghi `127.0.0.1`.
+   - `www.thetutors.edu.vn` **chuyển hướng 308 cả trang về `thetutors.edu.vn`** (anh chốt 16/12/2026), bằng 2 luật đầu trong `redirects` của `vercel.json` (`/` và `/(.*)` theo host www). Phải chuyển hướng cả trang: nếu trang hiện ở www mà chỉ file CSS, JS bị chuyển sang tên chính thì CSP (`style-src 'self'`) chặn, trang vỡ thành chữ trơn (lỗi 17/12/2026).
+   - Workflow **Kiểm tra tên miền** (`.github/workflows/kiem-tra-ten-mien.yml`) chạy mỗi 3 giờ: in bản ghi DNS của `@` và `www`, mở trang chủ và mọi file CSS, JS của trang (không mở được thì báo đỏ), báo vàng nếu có `127.0.0.1` hoặc `www` chưa chuyển hướng.
 2. **Google:** đã xác minh bằng thẻ HTML (thuộc tính Tiền tố URL, mã ở Quản trị web, 17/12/2026); gửi sitemap là việc tồn, xem mục SEO. Địa chỉ github.io vẫn chạy làm bản dự phòng; canonical trỏ về thetutors.edu.vn nên Google tính cho tên miền chính.
 3. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
 
