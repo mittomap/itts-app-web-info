@@ -150,6 +150,33 @@
     });
   });
 
+  /* ---------- Hỏi đáp chia chủ đề: bấm thanh chọn đổi chủ đề, đóng câu đang mở ở chủ đề cũ để ô không cao thừa ---------- */
+  $$('[data-faq]').forEach(function (box) {
+    var tabs = $$('[role=tab]', box), panes = $$('[role=tabpanel]', box);
+    var show = function (k) {
+      tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === k)); t.tabIndex = i === k ? 0 : -1; });
+      panes.forEach(function (p, i) {
+        var on = i === k; p.classList.toggle('off', !on);
+        if (on) { p.removeAttribute('inert'); p.removeAttribute('aria-hidden'); $$('.rv', p).forEach(function (el) { el.classList.add('in'); }); }
+        else { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); $$('details[open]', p).forEach(function (d) { d.open = false; }); }
+      });
+    };
+    panes.forEach(function (p, i) { if (i) { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); } });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var L = tabs.length, n = e.key === 'ArrowRight' ? (i + 1) % L : e.key === 'ArrowLeft' ? (i + L - 1) % L : e.key === 'Home' ? 0 : e.key === 'End' ? L - 1 : -1;
+        if (n < 0) return; tabs[n].focus(); show(n); e.preventDefault();
+      });
+    });
+    /* Có chỗ khác mở một câu ở chủ đề đang ẩn (nút Xem trên web ?hl=, bấm chữ trong Sửa trực tiếp): tự chuyển sang chủ đề đó */
+    box.addEventListener('toggle', function (e) {
+      var d = e.target; if (!d.open) return;
+      var k = panes.indexOf(d.closest('[role=tabpanel]'));
+      if (k >= 0 && panes[k].classList.contains('off')) { show(k); d.open = true; }
+    }, true);
+  });
+
   /* ---------- Chơi thử: một phần học mini như trong app ----------
      Nối cặp, sắp xếp câu, chọn đáp án, đúng sai, lật thẻ (đã nhớ = đúng). Đúng: +XP, liền 3 câu lên combo (+XP thưởng). Sai: mất 1 tim, bé giải thích.
      Điểm XP mỗi câu, thưởng combo, số tim lấy đúng quy tắc của app (admin app › Cài đặt › Quy tắc học & điểm XP). */

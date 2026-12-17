@@ -638,7 +638,20 @@ ${fabBlock()}
     };
     /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang */
     const ctaRow = (id, ask, btn, pop = '', ex = '', price = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a>${price && on('hoc-phi') && X.price !== '' ? `<a class="btn b-o" href="#hoc-phi" data-src="giữa trang"><span${K('ctas.' + id + '.price')}>${T(X.price || price)}</span></a>` : ''}</div>`; };
-    const faqSec = (ex) => { if (!on('hoi-dap')) return ['', []]; const L = faqFor(ex); return [sec('hoi-dap', 'hoi-dap', `<div class="faq">${L.map(([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`, { center: true }), L]; };
+    /* Hỏi đáp chia theo chủ đề (thanh .sh-seg như phần chọn bộ câu của Chơi thử): mỗi lúc chỉ hiện một chủ đề, các chủ đề xếp chồng trong cùng một ô nên bố cục không nhảy khi đổi.
+       Tên chủ đề: sections.hoi-dap.groupNames (dòng 1 = chủ đề 1…); mỗi câu chọn chủ đề ở ô g. Chỉ có 1 chủ đề có câu thì hiện danh sách thường. Sửa ở Quản trị web › Khối uy tín & hỏi đáp › Hỏi đáp */
+    const faqSec = (ex) => {
+      if (!on('hoi-dap')) return ['', []];
+      const L = faqFor(ex), item = ([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`;
+      /* Số chủ đề theo đúng dòng trong Tên các chủ đề (dòng trống vẫn giữ số); câu chưa gán hoặc gán chủ đề đã xóa thì vào chủ đề 1 */
+      const names = ((SEC['hoi-dap'] || {}).groupNames || []).map((x) => String(x || '').trim());
+      const gOf = ([f]) => { const g = +f.g || 1; return g >= 1 && g <= names.length && names[g - 1] ? g : (names.findIndex(Boolean) + 1 || 1); };
+      const G = names.map((n, k) => [n, L.filter((x) => gOf(x) === k + 1)]).filter(([n, l]) => n && l.length);
+      const sid = 'faq' + (ex ? '-' + ex.toLowerCase() : '');
+      const body = G.length < 2 ? `<div class="faq">${L.map(item).join('')}</div>`
+        : `<div class="faq-box" data-faq><div class="sh-seg faq-tabs" role="tablist" aria-label="Chủ đề câu hỏi">${G.map(([n, l], k) => `<button type="button" role="tab" id="${sid}-t${k}" aria-controls="${sid}-p${k}" aria-selected="${!k}"${k ? ' tabindex="-1"' : ''}><span>${esc(n)} <small>${l.length} câu</small></span></button>`).join('')}</div><div class="faq-panes">${G.map(([n, l], k) => `<div class="faq${k ? ' off' : ''}" role="tabpanel" id="${sid}-p${k}" aria-labelledby="${sid}-t${k}"><h3 class="faq-h">${esc(n)}</h3>${l.map(item).join('')}</div>`).join('')}</div></div>`;
+      return [sec('hoi-dap', 'hoi-dap', body, { center: true }), L];
+    };
 
     /* ---------- Trang chủ ---------- */
     function home() {
