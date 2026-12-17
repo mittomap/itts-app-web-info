@@ -77,8 +77,10 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 </html>
 `);
 /* Tiện ích chặn quảng cáo (AdBlock, uBlock...) ẩn mọi phần tử có class bắt đầu bằng "ad-" (nút, khung trang quản trị bị ẩn, trang trắng).
-   Mã nguồn assets/admin/ giữ tiền tố ad- để đồng bộ với admin của app; bản đăng đổi sang qt- và gộp thành trang.css, trang.js. */
-const AD_CSS = (t) => t.replace(/([.#])ad(?=[-{\s.,:\[>)~+])/g, '$1qt');
+   Mã nguồn assets/admin/ (admin.js, web-admin.css) giữ tiền tố ad-; bản đăng đổi sang qt- và gộp thành trang.css, trang.js.
+   assets/admin/admin.css chép từ app (scripts/sync-from-app.js): từ 16/12/2026 app đã đổi ad- thành qtr- ngay trong mã nguồn,
+   nên CSS đổi cả .ad- lẫn .qtr- về .qt- (thiếu bước này thì lần đồng bộ sau Quản trị web mất hết kiểu). */
+const AD_CSS = (t) => t.replace(/([.#])(?:ad|qtr)(?=[-{\s.,:\[>)~+])/g, '$1qt');
 const AD_JS = (t) => t.replace(/(?<![-\w])ad-(?=[a-z0-9])/g, 'qt-');
 const rd = (f) => fs.readFileSync(path.join(ROOT, 'assets/admin', f), 'utf8');
 out('quan-tri/trang.css', AD_CSS(rd('admin.css') + '\n' + rd('web-admin.css')));
