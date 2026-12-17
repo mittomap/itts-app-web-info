@@ -250,7 +250,7 @@ Việc cần làm để SEO tốt hơn:
 
 Web chạy ở **https://thetutors.edu.vn/**, đặt trên **Vercel** (dev dựng 16/12/2026). Tên miền quản lý ở **PA Việt Nam** (máy chủ tên `ns1.pavietnam.vn`). Tên miền trong trang (canonical, sitemap, robots, ảnh chia sẻ, dữ liệu cấu trúc, file `CNAME`) lấy từ **một chỗ**: ô Tên miền trong Quản trị web › Cài đặt › Liên kết và form (`settings.domain`, hiện là `thetutors.edu.vn`).
 
-1. **DNS ở PA Việt Nam** (kiểm 16/12/2026: `@` có thêm bản ghi A `127.0.0.1`, `www` chỉ trỏ `127.0.0.1`, cần dev sửa):
+1. **DNS ở PA Việt Nam** (kiểm 16/12/2026: `@` có thêm bản ghi A `127.0.0.1`, `www` chỉ trỏ `127.0.0.1`, cần dev sửa): **17/12/2026 vẫn còn, và đây là lý do share link lên Facebook, Zalo không hiện ảnh và nội dung:** máy lấy xem trước của Facebook có lúc gọi vào 127.0.0.1 (chính máy của nó) nên không đọc được trang. Trình duyệt tự thử địa chỉ còn lại nên người xem vẫn vào được, che mất lỗi. Xóa xong thì vào Facebook Sharing Debugger bấm Scrape Again cho từng link.
    - `@`: chỉ giữ bản ghi **A** mà Vercel đưa (Vercel › Project › Settings › Domains, hiện là `216.150.1.1`). Xóa bản ghi `127.0.0.1`.
    - `www`: xóa A `127.0.0.1`, thêm **CNAME** `www` → `cname.vercel-dns.com` (hoặc giá trị Vercel đưa). `www.thetutors.edu.vn` **chuyển hướng 308 về `thetutors.edu.vn`** (anh chốt 16/12/2026): workflow tự gắn `www` vào Domains của project kèm chuyển hướng, và `vercel.json` có thêm luật chuyển hướng theo host để chắc chắn.
    - Workflow **Kiểm tra tên miền** (`.github/workflows/kiem-tra-ten-mien.yml`) chạy mỗi 3 giờ: in bản ghi DNS của `@` và `www`, mở trang chủ (không mở được thì báo đỏ), báo vàng nếu còn `127.0.0.1` hoặc `www` chưa chuyển hướng.
