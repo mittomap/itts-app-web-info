@@ -217,6 +217,7 @@ Rút ra từ bản đánh giá landing cũ:
 - Dữ liệu cấu trúc schema.org: `EducationalOrganization` (các cơ sở, hotline), `WebSite`, `Course` cho từng khóa kèm giá, `FAQPage`, `BreadcrumbList`.
 - Open Graph + ảnh chia sẻ riêng từng trang (`assets/img/og-*.jpg`), `sitemap.xml`, `robots.txt`, trang 404 `noindex`.
 - Ảnh webp có sẵn kích thước, tải lười ngoài màn hình đầu; font `display=swap`; không thư viện JS.
+- **Google Tag Manager** (17/12/2026, mã `GTM-PDNMTF9N`): Quản trị web › Cài đặt › Đo lường quảng cáo › ô Google Tag Manager. Gắn đoạn mã chuẩn của GTM ở `<head>` và khung `noscript` ngay sau `<body>` trên mọi trang công khai, landing và 404; không gắn khung xem trước trong Quản trị web và trang quản trị. `site.js` đẩy sự kiện vào `dataLayer`: `generate_lead` (gửi form thành công), `contact` (Zalo, gọi, Messenger), `select_content` (mở app), kèm `method`, `page_path`, UTM. Trong GTM tạo trigger Custom Event theo các tên này. GA4 nên đặt trong GTM và để trống ô GA4 riêng để khỏi đếm hai lần. CSP trong `vercel.json` đã cho phép googletagmanager.com.
 - Mã xác minh **Google Search Console** và **Bing Webmaster**: Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing (dán nguyên dòng thẻ HTML hoặc chỉ mã; trang tự gắn `google-site-verification`, `msvalidate.01`). Google chọn loại "Tiền tố URL"; loại "Miền" phải xác minh bằng bản ghi TXT ở PA Việt Nam.
 - `og:image:alt` mỗi trang; trang 404 `noindex`, không có canonical.
 
@@ -235,7 +236,7 @@ Rút ra từ bản đánh giá landing cũ:
 Việc cần làm để SEO tốt hơn:
 
 1. **Tên miền riêng** `thetutors.edu.vn`: đã gắn (16/12/2026), xem mục dưới. Canonical, sitemap, robots đã trỏ về tên miền này.
-2. **Google Search Console (17/12/2026):** đã gắn mã xác minh (thuộc tính Tiền tố URL, mã `okEop2xJhUI0JfK2D-E-HiSo6kZ8EdkxyFkSp9iXE8g`, ở Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing; đừng xóa ô này, xóa là Google mất xác minh) để anh tự bấm Xác minh. **Việc tồn, chờ anh báo web code xong:** gửi `https://thetutors.edu.vn/sitemap.xml` ở mục Sơ đồ trang web của Search Console, xin lập chỉ mục các trang chính.
+2. **Google Search Console (17/12/2026):** đã gắn mã xác minh (thuộc tính Tiền tố URL, mã `okEop2xJhUI0JfK2D-E-HiSo6kZ8EdkxyFkSp9iXE8g`, ở Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing; đừng xóa ô này, xóa là Google mất xác minh) để anh tự bấm Xác minh. **Việc tồn, chờ anh báo web code xong:** gửi `https://thetutors.edu.vn/sitemap.xml` ở mục Sơ đồ trang web của Search Console, xin lập chỉ mục các trang chính. Sitemap đã rà (17/12/2026), **giữ**: trang chủ, `/vstep/`, `/aptis/`. **Bỏ**: `/chinh-sach-bao-mat/` (vẫn cho Google đọc, không đẩy), 5 landing quảng cáo `/landing/v1–v5/` (noindex, tránh tranh từ khóa với trang chính), trang 404 (noindex), trang quản trị (đường dẫn bí mật), `/api/` (robots.txt chặn). Không ghi lastmod, priority. Thêm trang mới muốn lên Google (vd Cẩm nang) thì thêm vào danh sách trong `scripts/render.js` (tìm `sitemap.xml`).
 3. Khi chạy quảng cáo có gắn mã đo lường, kiểm tra lại mục 1 của Chính sách bảo mật (trang tự ghi tên công cụ đang dùng).
 
 ## Tên miền riêng
@@ -246,7 +247,7 @@ Web chạy ở **https://thetutors.edu.vn/**, đặt trên **Vercel** (dev dựn
    - `@`: chỉ giữ bản ghi **A** mà Vercel đưa (Vercel › Project › Settings › Domains, hiện là `216.150.1.1`). Xóa bản ghi `127.0.0.1`.
    - `www`: xóa A `127.0.0.1`, thêm **CNAME** `www` → `cname.vercel-dns.com` (hoặc giá trị Vercel đưa). `www.thetutors.edu.vn` **chuyển hướng 308 về `thetutors.edu.vn`** (anh chốt 16/12/2026): workflow tự gắn `www` vào Domains của project kèm chuyển hướng, và `vercel.json` có thêm luật chuyển hướng theo host để chắc chắn.
    - Workflow **Kiểm tra tên miền** (`.github/workflows/kiem-tra-ten-mien.yml`) chạy mỗi 3 giờ: in bản ghi DNS của `@` và `www`, mở trang chủ (không mở được thì báo đỏ), báo vàng nếu còn `127.0.0.1` hoặc `www` chưa chuyển hướng.
-2. **Google:** thêm tên miền vào Search Console (xác minh bằng bản ghi TXT), gửi `https://thetutors.edu.vn/sitemap.xml`. Địa chỉ github.io vẫn chạy làm bản dự phòng; canonical trỏ về thetutors.edu.vn nên Google tính cho tên miền chính.
+2. **Google:** đã xác minh bằng thẻ HTML (thuộc tính Tiền tố URL, mã ở Quản trị web, 17/12/2026); gửi sitemap là việc tồn, xem mục SEO. Địa chỉ github.io vẫn chạy làm bản dự phòng; canonical trỏ về thetutors.edu.vn nên Google tính cho tên miền chính.
 3. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
 
 ## Triển khai tự động (CI/CD)
