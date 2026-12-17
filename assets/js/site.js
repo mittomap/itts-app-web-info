@@ -415,13 +415,13 @@
     var path = function () {
       var L = P.courses.filter(function (c) { return c.exam === st.ex; });
       var by = function (id) { return L.filter(function (c) { return c.id === id; })[0]; };
-      var main = L.filter(function (c) { return /^[AB][12]$/.test(c.target) && !/ft$|ld$/.test(c.id); });
+      var main = L.filter(function (c) { return /^[AB][12]$/.test(c.target) && !c.altOf && !/ft$|ld$|ct$/.test(c.id); }); /* khóa đi nhanh (altOf) thay cho khóa chính, không cộng thêm */
       var from = LV[st.now], to = LV[st.goal];
       var pick = main.filter(function (c) { var t = LV[c.target]; return t > from && t <= to; });
       if (!pick.length) {
-        /* Đã ở bậc cần đạt: VSTEP luyện đề cấp tốc, APTIS B1 rút gọn, nếu không có thì khóa bậc mục tiêu */
-        var fast = by(st.ex.toLowerCase() + (st.ex === 'VSTEP' ? '-ld' : '-b1ft'));
-        if (fast && (st.ex === 'VSTEP' || st.goal === 'B1')) pick = [fast];
+        /* Đã ở bậc cần đạt: khóa đi nhanh (altOf) của khóa bậc mục tiêu (VSTEP B1 Cấp tốc, APTIS B1 Fast Track), nếu không có thì khóa bậc mục tiêu */
+        var fast = L.filter(function (c) { var o = c.altOf && by(c.altOf); return o && o.target === st.goal; })[0];
+        if (fast) pick = [fast];
         else pick = main.filter(function (c) { return c.target === st.goal; });
       }
       return pick;

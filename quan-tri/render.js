@@ -321,7 +321,8 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 
     /* Học phí theo cách bán của app (15/12/2026): Khóa lẻ / Trọn bộ (nổi bật) / Trọn bộ + Mentor, thêm nút "Chưa chắc, cần tư vấn".
        Giá, tên, quà tặng lấy từ app (A.APP_PLANS); chữ quyền lợi sửa ở Quản trị web › Khối giá & đăng ký › Học phí. {kythi} = kỳ thi của trang, {n} = số khóa trong lộ trình. */
-    const PATHN = (ex) => ex ? ((D.paths || {})[ex] || []).length : Math.max(...Object.values(D.paths || { x: [] }).map((v) => v.length));
+    /* Không chọn kỳ thi (trang chủ): hai kỳ thi khác số khóa thì ghi khoảng "3–4", không lấy số lớn nhất (Trọn bộ VSTEP không có 4 khóa) */
+    const PATHN = (ex) => { if (ex) return ((D.paths || {})[ex] || []).length; const n = Object.values(D.paths || { x: [] }).map((v) => v.length).filter(Boolean); const lo = Math.min(...n), hi = Math.max(...n); return n.length && lo !== hi ? lo + '–' + hi : (n.length ? hi : 0); };
     const kyThi = (ex) => ex || 'VSTEP hoặc APTIS';
     const planTx = (t, ex) => String(t || '').replace(/\{kythi\}/g, kyThi(ex)).replace(/\{n\}/g, PATHN(ex)).replace(/\s+/g, ' ').trim();
     /* Chữ nhỏ sau giá (17/12/2026 anh duyệt): giá trả một lần cho một khóa / một gói, {thang} là thời hạn học; tránh "/ 6 tháng" bị hiểu là trả theo kỳ. Sửa ở Quản trị web › Học phí */
@@ -541,7 +542,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     /* Chữ kết quả Lập lộ trình (site.js): {tuan} số tuần, {phut} phút mỗi ngày, {ngay} ngày mỗi tuần, {du} tuần dư, {can} phút cần, {lui} ngày thi nên lùi tới, {muctieu} câu gợi ý hạ mục tiêu, {bac} bậc thấp hơn */
     const PL_TX = { vNoDateH: 'Nhập ngày thi để biết có kịp không', vNoDate: 'Học hết khoảng {tuan} tuần với {phut} phút × {ngay} ngày mỗi tuần.', vPastH: 'Chọn lại ngày thi', vPast: 'Ngày thi đã qua hoặc là hôm nay.', vOkH: 'Kịp ngày thi', vOk: 'Còn dư khoảng {du} tuần để luyện đề và thi thử.', vTightH: 'Vừa kịp', vTight: 'Gần như không có tuần dự phòng. Tăng thời gian học mỗi ngày nếu được.', vLateH: 'Chưa kịp với nhịp này', vLate: 'Cần khoảng {can} phút mỗi ngày ({ngay} ngày/tuần), hoặc lùi ngày thi tới khoảng {lui}.', vNoH: 'Không kịp', vNo: 'Cần hơn 3 tiếng mỗi ngày. Nên lùi ngày thi tới khoảng {lui}{muctieu}.', vLower: ', hoặc đặt mục tiêu {bac} trước', sayOk: 'Nhịp này vừa sức, mình bắt đầu thôi nha!', sayNo: 'Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.', sayMid: 'Giữ đều mỗi ngày một buổi ngắn nha. Vào app nhập ngày thi để có lịch chi tiết.', pkFull: 'Trọn bộ {ex} · {thang} tháng', pkLe: 'Khóa lẻ {khoa} · {thang} tháng', whyFull: 'Mở cả {sokhoa} khóa, một hạn chung', whySame: ', cùng giá {uudai} với 1 khóa lẻ', whyCheaper: ', rẻ hơn mua {sokhoa} khóa lẻ ({tien})', whyGift: ', tặng buổi Mentor định hướng', whyFullExt: '. Gia hạn thêm nếu ngày thi xa hơn', whyDate: 'Đủ hạn tới ngày thi', whyCourse: 'Đủ thời gian học hết khóa', whyLeExt: ', gia hạn thêm khi gần hết' };
     const planTxt = () => Object.fromEntries(Object.keys(PL_TX).map((k) => [k, UJ('sections.lap-lo-trinh.' + k, PL_TX[k])]));
-    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), full: (() => { const b = (D.bundles || []).find((x) => !x.mentorMonths); return b ? { price: b.price, months: b.months, n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') } } : null; })(), app: APP, tx: planTxt() }).replace(/</g, '\\u003c');
+    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, altOf: c.altOf || '', sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), full: (() => { const b = (D.bundles || []).find((x) => !x.mentorMonths); return b ? { price: b.price, months: b.months, n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') } } : null; })(), app: APP, tx: planTxt() }).replace(/</g, '\\u003c');
     const seg = (name, label, opts, cur) => `<div class="field"><span class="lbl" id="lb-${name}">${label}</span><div class="sh-seg sm" role="radiogroup" aria-labelledby="lb-${name}">${opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-v="${v}" data-k="${name}">${t}</button>`).join('')}</div></div>`;
     const plannerBlock = (ex) => { const s = SEC['lap-lo-trinh'] || {}; return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
   <form class="pl-in" onsubmit="return false" aria-label="Thông tin để lập lộ trình">
@@ -665,7 +666,7 @@ ${A.googleVerify && !env.edit ? String(A.googleVerify).split(/[,\s]+(?=[^"]*(?:"
 <link rel="stylesheet" href="${pre}assets/css/site.css?v=${vq('assets/css/site.css')}">
 <style>${themeCss}</style>
 ${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts-web-bd');if(/^(${D.buddies.map((b) => b.id).join('|')})$/.test(b))document.documentElement.dataset.bd=b}catch(e){}</script>`}
-<script type="application/ld+json">${JSON.stringify(graph)}</script>
+<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 ${analytics()}
 </head>
 <body${navKey === 'vstep' || navKey === 'aptis' || exam ? ` data-exam="${exam || navKey.toUpperCase()}"` : ''}${lean ? ` class="lan" data-landing="${esc(navKey)}"` : ''}>

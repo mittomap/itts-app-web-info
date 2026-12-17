@@ -67,3 +67,4 @@ Màn đen "verifying your browser" là **Vercel Firewall** (Attack Challenge Mod
 - **Anh / dev:** thêm secret `BACKUP_PASSPHRASE` (≥ 20 ký tự, cất ở nơi an toàn) ở GitHub › Settings › Secrets and variables › Actions để bật sao lưu.
 - **Anh / dev:** dán lại `scripts/google-apps-script.gs` vào Apps Script của Sheet và triển khai phiên bản mới (giữ đường dẫn), để Sheet chỉ nhận lượt do máy chủ chép. Chưa làm thì ai biết đường dẫn `/exec` cũ vẫn gửi thẳng vào Sheet được.
 - **Tùy chọn:** captcha nhẹ (Cloudflare Turnstile, miễn phí) nếu sau này vẫn bị spam; xác thực 2 bước cho tài khoản Quản trị; email báo đăng nhập lạ.
+- 17/12/2026: JSON-LD trong <head> đổi `<` thành `\u003c` (trước có thể chèn </script> qua câu Hỏi đáp: XSS trên trang công khai và khung xem trước Quản trị web). Mọi JSON chèn vào <script> phải làm vậy.
