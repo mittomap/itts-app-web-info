@@ -6,7 +6,7 @@ Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** 
 - Trang đích VSTEP: `/vstep/`
 - Trang đích APTIS: `/aptis/`
 - Chính sách bảo mật: `/chinh-sach-bao-mat/`
-- 5 landing chạy quảng cáo: `/landing/v1/` … `/landing/v5/` (noindex, chữ viết cứng trong `scripts/render.js`, xem `docs/landing-quang-cao.md`)
+- Landing chạy quảng cáo: `/landing/<đường dẫn>/` (đang có v1 … v5; noindex; thêm, sửa, ẩn ở Quản trị web › Landing quảng cáo; xem `docs/landing-quang-cao.md`)
 
 Địa chỉ chính: https://thetutors.edu.vn/ (bản dự phòng: https://mittomap.github.io/itts-app-web-info/)
 
@@ -35,7 +35,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 
 **Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này, kiểm tra rồi đăng lên thetutors.edu.vn và Pages (xem mục Triển khai tự động). Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
 
-**Chạy tay trên máy** (cần Node 18+ và Playwright có Chromium), đặt hai repo cạnh nhau:
+**Chạy tay trên máy** (cần Node 26 và Playwright có Chromium; cài thư viện bằng `npm ci`), đặt hai repo cạnh nhau:
 
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
@@ -105,6 +105,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 - *Khối giá & đăng ký*: Học phí, Lập lộ trình, Module mua thêm, Popup & form đăng ký, Nút đăng ký giữa trang.
 - *Ưu đãi & ra mắt*: **Early bird trên web** (chế độ theo app hoặc riêng cho web; Early bird của app ở admin app › Bán hàng › Early bird), Ra mắt app.
 - *Khối uy tín & hỏi đáp*: Cảm nhận học viên, Hỏi đáp, Khối Đăng ký cuối trang.
+- *Landing quảng cáo* (17/12/2026): Tất cả landing (`#/landing`: bảng, số đăng ký, thêm theo mẫu, nhân bản, xóa) và mỗi landing một trang sửa (`#/lp-<thứ tự>`). Xem `docs/landing-quang-cao.md`.
 - *Cài đặt*: như cũ.
 Đường dẫn từng trang (`#/<id>`) giữ nguyên nên link cũ vẫn mở đúng chỗ. Tên menu của admin app đổi cùng ngày, xem `docs/02-ghi-chu-tinh-nang.md` mục "Menu quản trị theo việc" ở repo app.
 
@@ -135,7 +136,7 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landi
 
 ## Máy chủ API (`/api`, từ 16/12/2026)
 
-Viết bằng JavaScript (Node 20) + SQL, chạy như hàm serverless trên chính project Vercel của web (`api/index.js` → `server/app.js`), database Postgres của Vercel (secret `URL_DATABASE`). Không có máy chủ riêng để thuê hay bảo trì.
+Viết bằng JavaScript (Node 26) + SQL, chạy như hàm serverless trên chính project Vercel của web (`api/index.js` → `server/app.js`), database Postgres của Vercel (secret `URL_DATABASE`). Không có máy chủ riêng để thuê hay bảo trì.
 
 | Đường dẫn | Ai dùng | Việc |
 |---|---|---|
@@ -163,7 +164,7 @@ Viết bằng JavaScript (Node 20) + SQL, chạy như hàm serverless trên chí
 
 ## Vai trò từng trang
 
-- **Landing quảng cáo** `/landing/v1/` … `/v5/`: 5 phong cách (đăng ký nhanh, một buổi học, học phí, VSTEP, APTIS thi gấp), đầu trang không menu, noindex, đăng ký ghi rõ landing nào + UTM. Chi tiết, cách đo, tóm tắt nghiên cứu: `docs/landing-quang-cao.md`.
+- **Landing quảng cáo** `/landing/<đường dẫn>/` (Quản trị web › Landing quảng cáo: thêm theo mẫu, nhân bản, ẩn/hiện, sửa chữ, đếm đăng ký): 5 mẫu bố cục (đăng ký nhanh, một buổi học, học phí, VSTEP, APTIS thi gấp), đầu trang không menu, noindex, đăng ký ghi rõ landing nào + UTM. Chi tiết, cách đo, tóm tắt nghiên cứu: `docs/landing-quang-cao.md`.
 - **Trang chủ** ngắn gọn: thương hiệu, học thử, học từng bước + Mentor, chọn kỳ thi, bạn đồng hành, cảm nhận học viên, học phí, hỏi đáp chung, đăng ký. Thẻ chọn kỳ thi mở thẳng danh sách khóa của trang kỳ thi.
 - **Trang VSTEP, APTIS** là trang đích chạy quảng cáo, đầy đủ: thêm các khóa, cấu trúc đề, quy đổi điểm (VSTEP), bốn vấn đề, xem app chạy, một buổi học, tính năng chi tiết, tiện ích, lập lộ trình, module. Tiêu đề các khối chung viết theo đúng kỳ thi (`h2Exam`, `pExam` với `{ex}`). Thứ tự đi theo hành trình mua: đầu trang, học thử, học từng bước, các khóa, bốn vấn đề, xem app, tính năng (cuối khối có nút Đăng ký học và nút Xem học phí, chữ sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang), lập lộ trình, học phí, Mentor, module, tiện ích, bạn đồng hành (hai khối này dời xuống sau Học phí ngày 16/12/2026 để người xem tới bảng giá sớm hơn khoảng 2.000px trên điện thoại), rồi mới tới phần tra cứu (cấu trúc đề, quy đổi điểm), hỏi đáp và đăng ký.
 - Khối nào hiện ở trang chủ chỉnh bằng công tắc "Hiện cả ở trang chủ" trong Quản trị web (`sections.<khối>.home`). Thẻ cảm nhận học viên gắn được kỳ thi để chỉ hiện ở trang kỳ thi đó. Menu tự ẩn mục nhảy khi trang không có khối tương ứng.
@@ -178,8 +179,8 @@ Viết bằng JavaScript (Node 20) + SQL, chạy như hàm serverless trên chí
 
 - **Học thử 30 giây** (ngay dưới màn chào): 5 câu ngắn lật thẻ, chọn đáp án, đúng sai, có XP, combo, tim y như app (số XP, tim lấy từ app). Hết lượt hiện danh hiệu thật của app và nút Mở app học tiếp. Câu hỏi sửa ở Quản trị web › Khối giới thiệu app › Học thử.
 - **Cảm nhận học viên** (trước Học phí; ĐANG TRỐNG VÀ TẮT: dữ liệu mẫu và ảnh đã xóa theo yêu cầu, chỉ giữ code; nhập thẻ mới rồi bật ở Quản trị web › Khối uy tín & hỏi đáp › Cảm nhận học viên): trích **nguyên văn** từ bảng vàng IELTS The Tutors, mỗi thẻ có ảnh học viên (ảnh ở `assets/img/hoc-vien/`, đổi trong Quản trị web › Khối uy tín & hỏi đáp › Cảm nhận học viên, ô Ảnh) và điểm nổi trên ảnh; điện thoại vuốt ngang, ghi rõ là học viên IELTS học trên OLMS, có link bài gốc. Không sửa lời học viên thành lời khen app (sẽ thành đánh giá giả). Khi có học viên VSTEP, APTIS thật thì thay dần trong Quản trị web › Khối uy tín & hỏi đáp › Cảm nhận học viên.
-- **"Chơi thử" đổi thành "Học thử" (17/12/2026, anh góp ý):** web luyện thi chứng chỉ nên không gọi việc người học là "chơi". Nút đầu trang "Học thử 30 giây", nhãn khối "Học thử", tiêu đề "Làm thử vài câu…", màn xong "Bạn đã học thử xong!", nút "Làm bộ khác", hết lượt "Bạn đã hết lượt học thử / Bạn đã làm đủ {max} bộ câu", quản trị web mục "Học thử"; nhãn sự kiện đo lường thành "Bắt đầu học thử / Học thử xong / Hết lượt học thử" (tên sự kiện `try` giữ nguyên, báo cáo lọc theo nhãn cũ cần lọc thêm nhãn mới). Giữ "học như chơi game" vì là so sánh cách học. Câu hỏi đáp "Ngay trên trang này bạn làm thử…" tự bỏ ở trang không có khối Học thử (landing v1, v3 hoặc khi tắt khối), kể cả JSON-LD (`noTry` trong `scripts/render.js`). Nguyên tắc ghi ở docs/10 mục 17 của repo app.
-- **Dev sửa chữ trong git không bị bản nháp cũ đè (17/12/2026):** Quản trị web so bản xuất bản mới nhất (đã lên web) với bản đang chạy; nếu bản đang chạy được commit sau đó và khác (dev sửa thẳng `src/noi-dung.json`), quản trị gộp ba bên vào bản đang sửa và nhắc bấm Lưu thay đổi. Thời điểm so là giờ commit của `src/noi-dung.json` (`builtAt` trong `quan-tri/du-lieu.js`), nên tab mở từ trước lần đăng web không gộp ngược chữ cũ. Danh sách mà nháp đã thêm, bớt mục thì giữ bản nháp. Việc tồn: chưa thử trên database thật (cần ai đó xuất bản một lần rồi mở lại quản trị).
+- **"Chơi thử" đổi thành "Học thử" (17/12/2026, anh góp ý):** web luyện thi chứng chỉ nên không gọi việc người học là "chơi". Nút đầu trang "Học thử 30 giây", nhãn khối "Học thử", tiêu đề "Làm thử vài câu…" (cả mặc định landing mẫu Một buổi học), màn xong "Bạn đã học thử xong!", nút "Làm bộ khác", hết lượt "Bạn đã hết lượt học thử / Bạn đã làm đủ {max} bộ câu", quản trị web mục "Học thử"; nhãn sự kiện đo lường thành "Bắt đầu học thử / Học thử xong / Hết lượt học thử" (tên sự kiện `try` giữ nguyên, báo cáo lọc theo nhãn cũ cần lọc thêm nhãn mới). Giữ "học như chơi game" vì là so sánh cách học. Câu hỏi đáp "Ngay trên trang này bạn làm thử…" tự bỏ ở trang không có khối Học thử (landing không có khối này, hoặc khi tắt khối), kể cả JSON-LD (`noTry` trong `scripts/render.js`). Nguyên tắc ghi ở docs/10 mục 17 của repo app.
+- **Dev sửa chữ trong git không bị bản nháp cũ đè (17/12/2026):** Quản trị web so bản xuất bản mới nhất (đã lên web) với bản đang chạy; nếu `src/noi-dung.json` được commit sau lúc bản đó lên web và khác nó (dev sửa thẳng file), quản trị gộp ba bên vào bản đang sửa và nhắc bấm Lưu thay đổi. Thời điểm so là giờ commit của `src/noi-dung.json` (`builtAt` trong `quan-tri/du-lieu.js`), nên tab mở từ trước lần đăng web không gộp ngược chữ cũ. Danh sách mà nháp đã thêm, bớt mục thì giữ bản nháp. Việc tồn: chưa thử trên database thật (cần xuất bản một lần rồi mở lại quản trị).
 - **Hỏi đáp chia chủ đề (17/12/2026):** trang chủ, VSTEP, APTIS có 11 đến 12 câu nên không xếp dọc một mạch nữa. Đầu khối có thanh chọn dạng viên (cùng kiểu phần chọn bộ câu của Học thử, `.sh-seg`) gồm *Về khóa học*, *Đề và thi cử*, *Học phí*, mỗi nút ghi số câu; mỗi lúc chỉ hiện 3 đến 4 câu của một chủ đề. Các chủ đề xếp chồng trong cùng một ô lưới (`.faq-panes`), ô cao bằng chủ đề dài nhất nên đổi chủ đề không làm trang nhảy; đổi chủ đề thì câu đang mở ở chủ đề cũ tự đóng. Câu riêng của trang kỳ thi đứng đầu chủ đề của nó. Mọi câu vẫn nằm trong HTML và trong `FAQPage` cho Google. Nút "Xem trên web" (`?hl=`) và bấm chữ trong Sửa trực tiếp mở đúng câu ở chủ đề đang ẩn thì tự chuyển sang chủ đề đó. Không có JS thì hiện hết, có tiêu đề từng chủ đề. Phím mũi tên, Home, End đổi chủ đề. Sửa ở Quản trị web › Khối uy tín & hỏi đáp › Hỏi đáp: ô *Tên các chủ đề* (`sections.hoi-dap.groupNames`, dòng 1 = chủ đề 1) và ô *Chủ đề* của từng câu (`g`, cả câu riêng VSTEP, APTIS ở Trang › VSTEP/APTIS). Câu chưa chọn hoặc chọn chủ đề đã xóa thì vào chủ đề đầu (admin ghi rõ "Chủ đề N không còn"); chủ đề không có câu thì ẩn (admin ghi "chưa có câu, đang ẩn"); chỉ còn 1 chủ đề có câu thì hiện danh sách thường. Landing quảng cáo giữ 4 đến 5 câu nên không chia. Lưu ý dev: nếu Quản trị web đã có bản nháp hoặc bản xuất bản cũ trong database thì bản đó chưa có `groupNames`, `g`; xuất bản từ bản cũ sẽ về lại danh sách một mạch cho tới khi điền lại hai ô này.
 - **Uy tín trung tâm** (khối Đăng ký tư vấn): thay cho danh sách 5 cơ sở, nói rõ đứng sau app là trung tâm IELTS The Tutors và dẫn tới website trung tâm. Địa chỉ các cơ sở vẫn nằm trong dữ liệu cấu trúc cho Google (SEO địa phương), không hiện trên trang.
 
@@ -222,6 +223,8 @@ Rút ra từ bản đánh giá landing cũ:
 - **Google Tag Manager** (17/12/2026, mã `GTM-PDNMTF9N`): Quản trị web › Cài đặt › Đo lường quảng cáo › ô Google Tag Manager. Gắn đoạn mã chuẩn của GTM ở `<head>` và khung `noscript` ngay sau `<body>` trên mọi trang công khai, landing và 404; không gắn khung xem trước trong Quản trị web và trang quản trị. `site.js` đẩy sự kiện vào `dataLayer`: `generate_lead` (gửi form thành công), `contact` (Zalo, gọi, Messenger), `select_content` (mở app), kèm `method`, `page_path`, UTM. Trong GTM tạo trigger Custom Event theo các tên này. GA4 nên đặt trong GTM và để trống ô GA4 riêng để khỏi đếm hai lần. CSP trong `vercel.json` đã cho phép googletagmanager.com.
 - Mã xác minh **Google Search Console** và **Bing Webmaster**: Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing (dán nguyên dòng thẻ HTML hoặc chỉ mã; trang tự gắn `google-site-verification`, `msvalidate.01`). Google chọn loại "Tiền tố URL"; loại "Miền" phải xác minh bằng bản ghi TXT ở PA Việt Nam.
 - `og:image:alt` mỗi trang; trang 404 `noindex`, không có canonical.
+- **Ảnh chia sẻ và schema (17/12/2026):** `og:image` có `?v=` theo nội dung ảnh (đổi ảnh thì Facebook, Zalo lấy ảnh mới), thêm `og:image:type`, `twitter:title/description/image`. Landing kiểu Một buổi học và Học phí có ảnh riêng (`og-lan-buoi-hoc.jpg`, `og-lan-hoc-phi.jpg`, tạo ở `scripts/og-image.js`; `render.js` tự dùng `og-lan-<kiểu>.jpg` nếu có), các landing khác dùng ảnh trang chủ / VSTEP / APTIS. Schema: thêm `WebPage` mỗi trang (kèm ảnh chính, breadcrumb), `ContactPoint` và `areaServed` cho tổ chức; `Course` có đường dẫn riêng từng khóa (`#khoa-<mã khóa>`, thẻ khóa có id tương ứng), `Offer` ghi `category: Paid`, tên gói, `availability`. Lưu ý: Google đã ngừng hiện kết quả nổi bật cho Course (từ 2025) và FAQ chỉ hiện cho trang chính phủ, y tế; schema vẫn giữ vì đúng chuẩn, giúp Google và công cụ AI hiểu trang.
+- **Sitemap tự lập:** mỗi lần dựng, mọi trang `…/index.html` không có `noindex` tự vào sitemap (trang mới thêm cũng vậy); landing quảng cáo, 404, trang quản trị tự bị loại; danh sách bỏ riêng `SITEMAP_SKIP` trong `render.js` (hiện là chính sách bảo mật). `lastmod` là ngày nội dung trang thật sự đổi: `build.js` so dấu nội dung từng trang với `src/sitemap-ngay.json` (workflow tự lưu file này). `robots.txt`: cho đọc tất cả, chặn `/api/`, trỏ sitemap; không ghi đường dẫn quản trị (bí mật). Landing không chặn trong robots để Google đọc được thẻ `noindex`.
 
 ### Tốc độ (16/12/2026)
 
@@ -238,7 +241,7 @@ Rút ra từ bản đánh giá landing cũ:
 Việc cần làm để SEO tốt hơn:
 
 1. **Tên miền riêng** `thetutors.edu.vn`: đã gắn (16/12/2026), xem mục dưới. Canonical, sitemap, robots đã trỏ về tên miền này.
-2. **Google Search Console (17/12/2026):** đã gắn mã xác minh (thuộc tính Tiền tố URL, mã `okEop2xJhUI0JfK2D-E-HiSo6kZ8EdkxyFkSp9iXE8g`, ở Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing; đừng xóa ô này, xóa là Google mất xác minh) để anh tự bấm Xác minh. **Việc tồn, chờ anh báo web code xong:** gửi `https://thetutors.edu.vn/sitemap.xml` ở mục Sơ đồ trang web của Search Console, xin lập chỉ mục các trang chính. Sitemap đã rà (17/12/2026), **giữ**: trang chủ, `/vstep/`, `/aptis/`. **Bỏ**: `/chinh-sach-bao-mat/` (vẫn cho Google đọc, không đẩy), 5 landing quảng cáo `/landing/v1–v5/` (noindex, tránh tranh từ khóa với trang chính), trang 404 (noindex), trang quản trị (đường dẫn bí mật), `/api/` (robots.txt chặn). Không ghi lastmod, priority. Thêm trang mới muốn lên Google (vd Cẩm nang) thì thêm vào danh sách trong `scripts/render.js` (tìm `sitemap.xml`).
+2. **Google Search Console (17/12/2026):** đã gắn mã xác minh (thuộc tính Tiền tố URL, mã `okEop2xJhUI0JfK2D-E-HiSo6kZ8EdkxyFkSp9iXE8g`, ở Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing; đừng xóa ô này, xóa là Google mất xác minh) để anh tự bấm Xác minh. **Anh đồng ý gửi (17/12/2026), dev làm sau khi xác minh:** gửi `https://thetutors.edu.vn/sitemap.xml` ở mục Sơ đồ trang web của Search Console, xin lập chỉ mục các trang chính. Sitemap đã rà (17/12/2026, nay tự lập, xem trên), hiện **giữ**: trang chủ, `/vstep/`, `/aptis/`. **Bỏ**: `/chinh-sach-bao-mat/` (vẫn cho Google đọc, không đẩy), 5 landing quảng cáo `/landing/v1–v5/` (noindex, tránh tranh từ khóa với trang chính), trang 404 (noindex), trang quản trị (đường dẫn bí mật), `/api/` (robots.txt chặn). Không ghi lastmod, priority. Thêm trang mới muốn lên Google (vd Cẩm nang) thì thêm vào danh sách trong `scripts/render.js` (tìm `sitemap.xml`).
 3. Khi chạy quảng cáo có gắn mã đo lường, kiểm tra lại mục 1 của Chính sách bảo mật (trang tự ghi tên công cụ đang dùng).
 
 ## Tên miền riêng
@@ -263,6 +266,8 @@ Mỗi lần có commit vào `main` (người sửa code, Quản trị web xuất
 5. đăng bản dự phòng lên GitHub Pages.
 
 Từ 16/12/2026 workflow còn: lấy bản Quản trị web vừa xuất bản (database) về `src/noi-dung.json` và lưu vào main trước khi dựng; kiểm thử máy chủ API trên Postgres tạm (`scripts/api-test.js`, không đụng database thật); tạo/cập nhật bảng trong database thật (`server/migrate.js`, chỉ thêm); chép secret `URL_DATABASE` sang biến môi trường của project Vercel; sau khi đăng, mở `/api/health` phải thấy `"db":true`, rồi ghi bản nội dung "đã lên web". Workflow `xuat-ban.yml` chạy mỗi 10 phút, chỉ gọi `dong-bo-app.yml` khi có bản xuất bản mới.
+
+**Bền lâu, ít đụng (17/12/2026, xem `docs/bao-tri.md`):** phiên bản thư viện và công cụ khóa cứng, cài bằng `npm ci`, không tự cập nhật; lượt đồng bộ mỗi sáng mà app và nội dung không đổi thì **không dựng, không đăng lại**. Workflow **Sức khỏe web** (`suc-khoe-web.yml`) mỗi sáng 7:30 kiểm web, form, đăng nhập, database, sao lưu, Node trên Vercel và ghi báo cáo vào issue "Sức khỏe web (tự động)".
 
 Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi mail cho người đẩy commit; trang trên mạng giữ nguyên bản trước.
 

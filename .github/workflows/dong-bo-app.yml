@@ -52,20 +52,20 @@ jobs:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: mittomap/ITTs-Appweb
           ref: main
           path: _app
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 26
 
       - name: Cài thư viện
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       # Tạo / cập nhật bảng trong database thật (chỉ thêm bảng web_*, không xóa, không đụng bảng khác). Chưa có URL_DATABASE thì bỏ qua.
       - name: Tạo bảng database
@@ -84,11 +84,15 @@ jobs:
           echo "App main: $NEW (lần trước: $OLD)"
           if [ "${{ github.event_name }}" = "push" ]; then echo "mode=build" >> $GITHUB_OUTPUT
           elif [ "$NEW" != "$OLD" ] || [ "${{ inputs.chup_lai }}" = "true" ]; then echo "mode=sync" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.noidung.outputs.changed }}" != "true" ]; then
+            # Lượt hằng ngày mà app và nội dung đều không đổi: KHÔNG dựng và đăng lại (ít lần đăng = ít dịp hỏng, docs/bao-tri.md)
+            echo "mode=skip" >> $GITHUB_OUTPUT; echo "::notice::App và nội dung không đổi, giữ nguyên bản đang chạy trên web."
           else echo "mode=build" >> $GITHUB_OUTPUT; fi
 
       - name: Cài Playwright
+        if: steps.check.outputs.mode != 'skip'
         run: |
-          npm install --no-save playwright@1
+          npm install --no-save --no-audit --no-fund playwright@1.66.0
           npx playwright install --with-deps chromium
 
       - name: Lấy dữ liệu, chụp ảnh từ app
@@ -104,15 +108,18 @@ jobs:
           node scripts/record-clips.js _app || echo "::warning::Không quay lại được clip (app đổi giao diện?). Giữ clip cũ, xem scripts/record-clips.js"
 
       - name: Dựng trang
+        if: steps.check.outputs.mode != 'skip'
         run: node scripts/build.js
 
       # Máy chủ API: kiểm thử trên Postgres tạm (không đụng database thật), lỗi thì không đăng
       - name: Kiểm thử API
+        if: steps.check.outputs.mode != 'skip'
         run: |
           TEST_DATABASE_URL=postgres://itts:itts@localhost:5432/itts_test URL_DATABASE= node scripts/api-test.js
 
       # Mở từng trang web và khung xem trước của Quản trị web (Sửa trực tiếp) cho mọi trang; lỗi thì dừng, không đăng
       - name: Kiểm tra trang và Quản trị web
+        if: steps.check.outputs.mode != 'skip'
         run: node scripts/kiem-tra.js
 
       - name: Lưu bản đồng bộ vào main
@@ -129,6 +136,7 @@ jobs:
           git push
 
       - name: Gom file trang web
+        if: steps.check.outputs.mode != 'skip'
         run: |
           rm -rf _app _site
           # Chỉ trang công khai, đã thu gọn (bỏ chú thích); bản dự phòng GitHub Pages không có trang quản trị (docs/bao-mat.md)
@@ -138,7 +146,7 @@ jobs:
       # Chỉ chạy khi đã có VERCEL_TOKEN và VERCEL_PROJECT_ID; chạy trước GitHub Pages để Pages trục trặc cũng không chặn trang chính.
       - name: Đăng lên thetutors.edu.vn (Vercel)
         id: vercel
-        if: env.VERCEL_TOKEN != '' && env.VERCEL_PROJECT_ID != ''
+        if: steps.check.outputs.mode != 'skip' && env.VERCEL_TOKEN != '' && env.VERCEL_PROJECT_ID != ''
         env:
           SEC_URL_DATABASE: ${{ secrets.URL_DATABASE }}
         run: |
@@ -164,7 +172,7 @@ jobs:
             -d '{"name":"www.thetutors.edu.vn","redirect":"thetutors.edu.vn","redirectStatusCode":308}' \
             "https://api.vercel.com/v10/projects/$VERCEL_PROJECT_ID/domains$Q")
           echo "Gắn www vào Vercel: $code $(jq -c '.error.code // .name // empty' /tmp/www.json)"
-          npm install -g vercel@latest >/dev/null
+          npm install -g vercel@69.4.0 >/dev/null
           vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
           vercel build --prod --token="$VERCEL_TOKEN"
           URL=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
@@ -176,7 +184,8 @@ jobs:
         run: |
           DOMAIN=$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)
           sleep 15
-          for p in "" vstep/ aptis/ chinh-sach-bao-mat/ landing/v1/ landing/v2/ landing/v3/ landing/v4/ landing/v5/ sitemap.xml robots.txt; do
+          LANDS=$(ls -d landing/*/ 2>/dev/null | tr '\n' ' ')  # landing đang bật, lấy từ bản vừa dựng (Quản trị web › Landing quảng cáo)
+          for p in "" vstep/ aptis/ chinh-sach-bao-mat/ $LANDS sitemap.xml robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/$p")
             echo "$code https://$DOMAIN/$p"
             [ "$code" = "200" ] || { echo "::error::https://$DOMAIN/$p trả về $code"; exit 1; }
@@ -189,10 +198,10 @@ jobs:
       - name: Mở thử Quản trị web trên web thật
         if: steps.vercel.outcome == 'success'
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1 >/dev/null   # bước Vercel cài lại thư viện nên mất Playwright
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 >/dev/null   # bước Vercel cài lại thư viện nên mất Playwright
           node scripts/kiem-tra-web-that.js "$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always() && steps.vercel.outcome == 'success'
         with:
           name: anh-quan-tri-web-that
@@ -205,17 +214,19 @@ jobs:
         run: node scripts/lay-noi-dung.js --da-len
 
       - name: Nhắc cài secret Vercel
-        if: steps.vercel.outcome == 'skipped'
+        if: steps.check.outputs.mode != 'skip' && (env.VERCEL_TOKEN == '' || env.VERCEL_PROJECT_ID == '')
         run: echo "::notice::Chưa có VERCEL_TOKEN, VERCEL_PROJECT_ID nên thetutors.edu.vn chưa tự cập nhật (xem README, mục Triển khai tự động)."
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.check.outputs.mode != 'skip'
         with:
           path: _site
 
       # GitHub Pages chỉ là bản dự phòng (trang chính là thetutors.edu.vn): lỗi ở đây chỉ báo vàng, không làm đỏ cả lượt.
       # Hay lỗi "No artifacts named github-pages": xem Settings › Pages › Source phải là GitHub Actions.
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deploy
+        if: steps.check.outputs.mode != 'skip'
         continue-on-error: true
 
       - name: Nhắc khi GitHub Pages lỗi

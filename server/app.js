@@ -360,7 +360,7 @@ const readAdminFile = (f) => {
   for (const d of [path.join(__dirname, '_admin'), path.join(__dirname, '..', 'quan-tri')]) { try { return fs.readFileSync(path.join(d, f)); } catch (e) { /* thử chỗ sau */ } }
   return null;
 };
-const ADMIN_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://mittomap.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self'; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+const ADMIN_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://mittomap.github.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self'; frame-src 'self' https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 function notFound(res) {
   let html = null; try { html = fs.readFileSync(path.join(__dirname, '..', '404.html')); } catch (e) { /* không có file */ }
   res.statusCode = 404; res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');

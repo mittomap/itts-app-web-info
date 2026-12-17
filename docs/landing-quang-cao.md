@@ -1,8 +1,10 @@
-# Landing chạy quảng cáo (/landing/v1/ … /landing/v5/)
+# Landing chạy quảng cáo (/landing/<đường dẫn>/)
 
 Làm ngày 16/12/2026 theo yêu cầu của anh: 5 mẫu landing nhiều phong cách để chạy quảng cáo Facebook, Google, TikTok, đo xem mẫu nào ra đăng ký tốt nhất rồi giữ lại, sửa tiếp.
 
-## Năm mẫu
+## Năm mẫu bố cục (5 landing đầu tiên v1 … v5)
+
+Từ 17/12/2026 landing quản lý trong **Quản trị web › Landing quảng cáo**: thêm landing mới theo 1 trong 5 mẫu dưới đây, nhân bản, ẩn/hiện, xóa, sửa mọi chữ. Bảng là 5 landing tạo sẵn ngày 16/12.
 
 | Đường dẫn | Phong cách | Dành cho ai | Bố cục |
 |---|---|---|---|
@@ -16,14 +18,17 @@ Chung cho cả 5: đầu trang chỉ có logo, nút gọi hotline, nút Đăng k
 
 ## Nội dung ở đâu, sửa thế nào
 
-- **Chữ riêng của landing đang viết cứng** trong `scripts/render.js` (tìm "Landing chạy quảng cáo": `LAN`, `lanV1` … `lanV5`). Anh dặn tạm thời chưa nối Quản trị web. Muốn đổi chữ thì sửa ở đó rồi build như mọi lần.
-- **Số liệu, giá, khóa, ảnh app, Early bird, popup, form, hỏi đáp lấy từ chỗ chung**: giá và khóa theo admin app (đồng bộ hằng sáng), câu hỏi đáp chọn từ danh sách hỏi đáp của Quản trị web (`faqPick([số thứ tự])`), chữ trong form và popup theo Quản trị web › Popup & form đăng ký.
+- **Quản trị web › Landing quảng cáo › Tất cả landing**: bảng mọi landing (tên, link, mẫu, kỳ thi, trạng thái, số đăng ký tư vấn từ landing đó), nút Sửa / Nhân bản / Xóa, khung Thêm landing (chọn mẫu). Mỗi landing có một trang sửa riêng trong menu; khung Xem trước là landing thật, bấm chữ để sửa.
+- Dữ liệu ở `src/noi-dung.json` khóa `landings` (mảng). Mỗi landing: `id` (đường dẫn, chữ thường không dấu, số, gạch ngang), `on`, `name` (tên trong quản trị, hiện ở cột Nguồn của Yêu cầu tư vấn), `style` (`nhanh`, `buoi-hoc`, `hoc-phi`, `ky-thi`, `thi-gap`), `exam` (trống = cả hai; mẫu ky-thi, thi-gap bắt buộc VSTEP hoặc APTIS), các ô chữ, `faq` (trống = dùng câu hỏi chung chọn sẵn của mẫu + câu của kỳ thi). `landingsRetired`: đường dẫn đã xóa, để landing mới không dùng lại.
+- Chữ mặc định của từng mẫu: `LAN_DEF` đầu `scripts/render.js` (dùng chung build và Quản trị web). Ô để trống thì web dùng chữ mặc định. Landing mới chép sẵn chữ mặc định vào ô cho dễ sửa. Đổi mẫu bố cục: ô còn đúng chữ mặc định của mẫu cũ đổi sang chữ của mẫu mới, chữ đã tự sửa giữ nguyên.
+- Landing mới, bản nhân bản luôn bắt đầu ở trạng thái ẩn. Ẩn, xóa, đổi đường dẫn chỉ có hiệu lực sau Lưu thay đổi + Xuất bản. Đổi đường dẫn landing đang hiện thì admin nhắc đổi link trong quảng cáo (link cũ sẽ 404).
+- `scripts/build.js` xóa thư mục `landing/` rồi dựng lại các landing đang hiện, nên landing ẩn/xóa biến khỏi web. Bản nội dung cũ không có khóa `landings` (lưu trước 17/12) thì không xóa: `lay-noi-dung.js` giữ danh sách landing đang có trong file, Quản trị web cũng tự lấy danh sách đang chạy khi mở bản cũ.
+- **Số liệu, giá, khóa, ảnh app, Early bird, popup, form lấy từ chỗ chung**: giá và khóa theo admin app (đồng bộ hằng sáng), popup và form sửa ở Khối giá & đăng ký.
 - CSS riêng ở cuối `assets/css/site.css` (tiền tố `.lan-`).
-- Trang landing hiện cả trong khung xem trước của Quản trị web nhưng chưa có ô sửa.
 
 ## Đo hiệu quả
 
-- Form và popup gửi `/api/leads` như mọi trang, lưu vào Quản trị web › Yêu cầu tư vấn. Cột *Trang* là `/landing/vN/`, cột nguồn hiện "Landing vN · tên mẫu · utm_source · utm_campaign". Form đầu trang (v1) ghi *Loại* = "Form đầu trang", *Nút bấm* = "Form đăng ký @ đầu trang".
+- Form và popup gửi `/api/leads` như mọi trang, lưu vào Quản trị web › Yêu cầu tư vấn. Cột *Trang* là `/landing/<đường dẫn>/`, cột nguồn hiện "Landing <đường dẫn> · tên landing · utm_source · utm_campaign". Form đầu trang (v1) ghi *Loại* = "Form đầu trang", *Nút bấm* = "Form đăng ký @ đầu trang".
 - Link quảng cáo nên gắn UTM, ví dụ: `https://thetutors.edu.vn/landing/v4/?utm_source=facebook&utm_medium=cpc&utm_campaign=vstep-b1-thang12&utm_content=v4`. Facebook tự thêm `fbclid`, Google tự thêm `gclid`; web giữ các mã này trong phiên và gửi kèm đăng ký. Tên chiến dịch có tên khóa (vd `vstep-b1`) thì popup chọn sẵn khóa đó.
 - Mã đo lường (GA4, Google Ads, Meta Pixel, TikTok Pixel) điền ở Quản trị web như trang chính; landing dùng chung, nút liên hệ ghi sự kiện `generate_lead` / `Contact`.
 - So sánh mẫu: lọc Yêu cầu tư vấn theo trang, chia cho số lượt click quảng cáo của từng link.
@@ -34,7 +39,7 @@ Landing có `<meta name="robots" content="noindex,follow">` và header `X-Robots
 
 ## Kiểm tra
 
-`scripts/kiem-tra.js` mở cả 5 landing trên máy tính và điện thoại: không lỗi JS, có form và popup, có noindex, không có bánh răng, không tràn ngang. Workflow sau khi đăng mở thử `/landing/v1/` … `/landing/v5/` trên tên miền thật, phải trả 200.
+`scripts/kiem-tra.js` mở mọi landing vừa dựng (thư mục `landing/`) trên máy tính và điện thoại: không lỗi JS, có form và popup, có noindex, không có bánh răng, không tràn ngang; mở từng landing trong khung xem trước Quản trị web (dựng được, bấm chữ mở đúng ô); mở Landing quảng cáo › Tất cả landing, bấm Thêm landing, khung xem trước phải dựng được landing mới. Workflow sau khi đăng mở thử mọi `landing/*/` vừa dựng trên tên miền thật, phải trả 200. `vercel.json` nhận mọi đường dẫn `[a-z0-9-]+` (chuyển `/landing/x` sang `/landing/x/`, noindex).
 
 ## Tóm tắt nghiên cứu (16/12/2026)
 
@@ -60,7 +65,7 @@ Nguồn: [Prep, Cam kết đầu ra VSTEP](https://prepedu.com/vi/vstep/score-gu
 
 ## Việc dev còn có thể làm
 
-1. Nối chữ landing vào Quản trị web (nhóm "Landing quảng cáo", mỗi mẫu một trang sửa) khi anh muốn tự sửa.
+1. (Đã làm 17/12/2026) Nối landing vào Quản trị web: nhóm "Landing quảng cáo". Còn có thể làm: id cố định cho từng landing (trang sửa hiện đánh theo thứ tự `#/lp-<số>`, xóa landing thì số các landing sau dời), ô tạo link UTM có nút chép, đếm đăng ký theo khoảng ngày.
 2. Nhận tham số `?ky-thi=VSTEP|APTIS` cho v1, v2, v3 để chọn sẵn kỳ thi trong form, popup, lập lộ trình theo quảng cáo.
 3. Lập lộ trình: khi "chưa kịp" thì gợi ý khóa APTIS B1 Fast Track (hiện chỉ gợi ý khi trình độ đã B1).
 4. Khi có cảm nhận học viên VSTEP, APTIS thật: bật Cảm nhận học viên (v2 tự hiện).

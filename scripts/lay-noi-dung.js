@@ -10,12 +10,16 @@ const path = require('path');
 const db = require('../server/db');
 const FILE = path.join(__dirname, '..', 'src', 'noi-dung.json');
 
+/* Bản xuất bản lưu trước 17/12/2026 (lúc landing còn viết cứng) không có khóa landings: giữ danh sách landing đang có trong file,
+   để xuất bản bản cũ không làm mất các landing đang chạy quảng cáo */
+const withLandings = (data, cur) => (data && !('landings' in data) && cur && Array.isArray(cur.landings) ? Object.assign({}, data, { landings: cur.landings }) : data);
 async function pull(file = FILE) {
   const r = (await db.q('select id, data, deployed_at from web_content_versions order by id desc limit 1')).rows[0];
   if (!r || r.deployed_at) return { changed: false, id: r ? +r.id : 0 };
   let cur = null; try { cur = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { /* chưa có file */ }
-  const same = JSON.stringify(cur) === JSON.stringify(r.data);
-  if (!same) fs.writeFileSync(file, JSON.stringify(r.data, null, 1) + '\n');
+  const data = withLandings(r.data, cur);
+  const same = JSON.stringify(cur) === JSON.stringify(data);
+  if (!same) fs.writeFileSync(file, JSON.stringify(data, null, 1) + '\n');
   return { changed: !same, id: +r.id };
 }
 const markDeployed = (id) => db.q('update web_content_versions set deployed_at = now() where id <= $1 and deployed_at is null', [+id || 0]);
@@ -24,7 +28,7 @@ async function markLive(file = FILE) {
   const r = (await db.q('select id, data from web_content_versions where deployed_at is null order by id desc limit 1')).rows[0];
   if (!r) return 0;
   let cur = null; try { cur = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return 0; }
-  if (JSON.stringify(cur) !== JSON.stringify(r.data)) return 0;
+  if (JSON.stringify(cur) !== JSON.stringify(withLandings(r.data, cur))) return 0;
   await markDeployed(r.id);
   return +r.id;
 }

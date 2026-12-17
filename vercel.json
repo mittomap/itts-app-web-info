@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci --no-audit --no-fund",
   "buildCommand": "npm run build && node scripts/dong-goi.js public",
   "outputDirectory": "public",
   "redirects": [
@@ -9,7 +10,7 @@
       "permanent": true
     },
     {
-      "source": "/landing/:v(v[0-9]+)",
+      "source": "/landing/:v([a-z0-9-]+)",
       "destination": "/landing/:v/",
       "permanent": true
     },
@@ -79,12 +80,12 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://connect.facebook.net https://analytics.tiktok.com https://mittomap.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; frame-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https:; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://connect.facebook.net https://analytics.tiktok.com https://mittomap.github.io; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; frame-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https:; object-src 'none'; upgrade-insecure-requests"
         }
       ]
     },
     {
-      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/|landing/v[0-9]+/)(?:index\\.html)?)",
+      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/|landing/[a-z0-9-]+/)(?:index\\.html)?)",
       "headers": [
         {
           "key": "Cache-Control",

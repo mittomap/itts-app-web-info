@@ -1369,5 +1369,224 @@
   "title": "",
   "text": "",
   "btn": ""
- }
+ },
+ "landings": [
+  {
+   "id": "v1",
+   "on": true,
+   "name": "Đăng ký nhanh",
+   "style": "nhanh",
+   "exam": "",
+   "eyebrow": "Luyện thi VSTEP, APTIS trên app ITTs",
+   "faqH2": "Hỏi nhanh",
+   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endH2": "Chưa biết chọn khóa nào?",
+   "endP": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa vừa trình độ và kịp ngày thi.",
+   "btn": "Nhận tư vấn miễn phí",
+   "seoTitle": "Luyện thi VSTEP, APTIS trên app: nhận tư vấn miễn phí | The Tutors",
+   "seoDesc": "Để lại số điện thoại, tư vấn viên The Tutors gọi lại giúp bạn chọn đúng khóa VSTEP, APTIS theo trình độ và ngày thi. Học phí từ {perMonth}/tháng.",
+   "h1": "Cần chứng chỉ *B1, B2*? Để lại số, tư vấn viên gọi lại",
+   "lead": "Trung tâm gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi của bạn. Không mất phí, không ép mua.",
+   "checks": [
+    "{courses} khóa VSTEP, APTIS từ A2 đến B2",
+    "Mỗi khóa học thử miễn phí {trialSes} buổi đầu",
+    "Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)"
+   ],
+   "formTitle": "Nhận tư vấn chọn khóa",
+   "formSub": "Chỉ cần tên và số điện thoại (có Zalo), các ô còn lại chọn nếu đã biết.",
+   "featEyebrow": "Học trên app ITTs",
+   "featH2": "Học trên app ITTs thế nào?",
+   "img": "dien-thoai/buoi-hoc",
+   "feats": [
+    {
+     "icon": "phone",
+     "tone": "",
+     "h": "Mở link là học",
+     "p": "Không cần cài đặt. Điện thoại hay máy tính đều học được, mỗi buổi khoảng {mins} phút."
+    },
+    {
+     "icon": "redo",
+     "tone": "b",
+     "h": "Câu sai tự gom lại",
+     "p": "Làm sai câu nào, câu đó vào Sổ câu sai để ôn lại tới khi nhớ."
+    },
+    {
+     "icon": "timer",
+     "tone": "g",
+     "h": "Thi thử như thật",
+     "p": "Đề thi thử bấm giờ, đúng cấu trúc và luật nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích."
+    }
+   ],
+   "trust": true,
+   "lastAsk": "Còn phân vân? Hỏi thẳng tư vấn viên.",
+   "lastBtn": "Nhận tư vấn miễn phí",
+   "faq": []
+  },
+  {
+   "id": "v2",
+   "on": true,
+   "name": "Một buổi học",
+   "style": "buoi-hoc",
+   "exam": "",
+   "eyebrow": "Một buổi học trên app ITTs",
+   "faqH2": "Hỏi nhanh",
+   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endH2": "Bắt đầu từ buổi học đầu tiên",
+   "endP": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và mở buổi học thử.",
+   "btn": "Nhận tư vấn miễn phí",
+   "seoTitle": "Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs",
+   "seoDesc": "Mở app là biết hôm nay học gì: một buổi ngắn, đề luyện có giải thích, câu sai tự gom lại, thi thử bấm giờ. Xem một buổi học diễn ra thế nào.",
+   "h1": "Bận cả ngày, tối về vẫn luyện thi *VSTEP*, *APTIS* được",
+   "lead": "Không cần đến lớp, không phải tự soạn lộ trình. Xem một buổi học trong app diễn ra thế nào, rồi tự quyết.",
+   "btn2": "Xem một buổi học",
+   "img": "dien-thoai/lo-trinh",
+   "heroSay": "Tối nay mình học 1 buổi thôi nha!",
+   "stepsEyebrow": "Từng bước một",
+   "stepsH2": "Một buổi học trong app",
+   "stepsP": "Ảnh chụp thật từ app. Một buổi khoảng {mins} phút, học trên điện thoại hay máy tính đều được.",
+   "steps": [
+    {
+     "t": "Bước 1",
+     "h": "Mở app, biết ngay hôm nay học gì",
+     "p": "Trang chủ hiện việc hôm nay và số ngày còn lại tới kỳ thi. Không phải tự đi tìm bài.",
+     "img": "dien-thoai/trang-chu"
+    },
+    {
+     "t": "Bước 2",
+     "h": "Học một buổi ngắn, như chơi game",
+     "p": "Từ vựng, ngữ pháp, kỹ năng xen nhau thành từng chặng nhỏ, có XP, combo và bạn đồng hành nhắc học.",
+     "img": "dien-thoai/buoi-hoc"
+    },
+    {
+     "t": "Bước 3",
+     "h": "Làm đề đúng dạng đề thi",
+     "p": "Đề luyện Nghe, Đọc, Viết, Nói theo đúng cấu trúc kỳ thi. Nghe, Đọc chấm ngay và có giải thích; Viết, Nói có bài mẫu và tiêu chí để tự chấm.",
+     "img": "dien-thoai/doc-hieu"
+    },
+    {
+     "t": "Bước 4",
+     "h": "Ôn lại đúng câu mình sai",
+     "p": "Câu sai tự gom vào Sổ câu sai. Lần sau mở app là ôn lại, tới khi làm đúng mới thôi.",
+     "img": "dien-thoai/so-cau-sai"
+    },
+    {
+     "t": "Bước 5",
+     "h": "Thi thử bấm giờ như thật",
+     "p": "Đề thi thử đủ kỹ năng, bấm giờ như thi thật. Biết mình đang ở mức nào, còn yếu phần nào.",
+     "img": "dien-thoai/thi-thu-vstep"
+    }
+   ],
+   "midAsk": "Muốn học như vậy mỗi tối?",
+   "midBtn": "Đăng ký học",
+   "gameH2": "Làm thử vài câu trước khi đăng ký",
+   "faq": []
+  },
+  {
+   "id": "v3",
+   "on": true,
+   "name": "Học phí",
+   "style": "hoc-phi",
+   "exam": "",
+   "eyebrow": "Học phí rõ ràng, trả một lần",
+   "faqH2": "Hỏi về học phí",
+   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endH2": "Chưa chắc gói nào? Để tư vấn viên tính giúp",
+   "endP": "Cho biết bạn thi gì, cần bậc nào và khi nào thi. Tư vấn viên gợi ý gói vừa đủ, không mua thừa.",
+   "btn": "Chọn gói học",
+   "seoTitle": "Học phí luyện thi VSTEP, APTIS từ {perMonth}/tháng | App ITTs",
+   "seoDesc": "So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên gọi xác nhận gói rồi mới thanh toán.",
+   "h1": "Luyện thi *VSTEP*, *APTIS* từ {perMonth}/tháng",
+   "lead": "Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Mentor, module chỉ mua thêm khi bạn cần. Tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.",
+   "btn2": "So sánh 3 gói",
+   "checks": [
+    "Học thử {trialSes} buổi đầu mỗi khóa trước khi mua",
+    "Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)"
+   ],
+   "plansEyebrow": "Học phí",
+   "plansH2": "Chọn 1 khóa hay trọn lộ trình?",
+   "plansP": "Giá theo app, đổi theo ưu đãi đang chạy (nếu có).",
+   "cmpEyebrow": "So sánh",
+   "cmpH2": "Mỗi gói có gì",
+   "plannerEyebrow": "Tính trước khi mua",
+   "plannerH2": "Bạn cần học bao lâu, hết bao nhiêu?",
+   "plannerP": "Chọn trình độ, bậc cần đạt và ngày thi: app tính số buổi, số tuần và gói hợp với bạn.",
+   "faq": []
+  },
+  {
+   "id": "v4",
+   "on": true,
+   "name": "Kỳ thi VSTEP",
+   "style": "ky-thi",
+   "exam": "VSTEP",
+   "eyebrow": "Luyện thi {ex} trên app ITTs",
+   "faqH2": "Hỏi đáp {ex}",
+   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endH2": "Chưa biết chọn khóa {ex} nào?",
+   "endP": "Cho biết bậc cần đạt và ngày thi, tư vấn viên gọi lại gợi ý khóa và lộ trình.",
+   "btn": "Nhận tư vấn chọn khóa",
+   "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors",
+   "seoDesc": "{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử có chấm điểm. Nhận tư vấn chọn khóa miễn phí.",
+   "h1": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
+   "lead": "Luyện đúng các kỹ năng theo dạng đề {ex}, mỗi ngày một buổi khoảng {mins} phút trên điện thoại. Có thi thử bấm giờ để biết mình đang ở mức nào.",
+   "btn2": "Xem các khóa {ex}",
+   "checks": [
+    "Giải thích chi tiết từng câu",
+    "Thi thử bấm giờ như thi thật",
+    "Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)"
+   ],
+   "imgLaptop": "",
+   "imgPhone": "",
+   "coursesEyebrow": "Lộ trình {ex}",
+   "coursesH2": "Bắt đầu từ trình độ của bạn",
+   "coursesP": "Không biết mình ở bậc nào? Tư vấn viên giúp bạn chọn khóa đầu tiên.",
+   "scoreEyebrow": "Tự kiểm tra",
+   "scoreH2": "Điểm 4 kỹ năng của bạn đạt bậc mấy?",
+   "scoreP": "Nhập điểm thi thử (hoặc điểm lần thi trước), xem ngay bậc VSTEP theo bảng quy đổi.",
+   "scoreAsk": "Biết bậc mình cần rồi?",
+   "scoreBtn": "Chọn khóa vừa sức",
+   "fmtEyebrow": "Cấu trúc đề",
+   "fmtH2": "Đề {ex} gồm những phần nào",
+   "fmtP": "App luyện đúng từng phần dưới đây.",
+   "priceEyebrow": "Học phí",
+   "priceH2": "Học 1 khóa {ex} hay trọn lộ trình?",
+   "faq": []
+  },
+  {
+   "id": "v5",
+   "on": true,
+   "name": "APTIS thi gấp",
+   "style": "thi-gap",
+   "exam": "APTIS",
+   "eyebrow": "Luyện thi {ex} trên app ITTs",
+   "faqH2": "Hỏi đáp {ex}",
+   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endH2": "Gửi ngày thi, tư vấn viên lên lộ trình giúp bạn",
+   "endP": "Cho biết bạn thi khi nào và đang ở trình độ nào. Tư vấn viên gọi lại gợi ý khóa và nhịp học để kịp ngày thi.",
+   "btn": "Tính lộ trình theo ngày thi",
+   "seoTitle": "Sắp thi {ex}? Xem học bao lâu thì kịp | App ITTs · The Tutors",
+   "seoDesc": "Nhập ngày thi, app tính số buổi, số tuần và khóa {ex} nên học. Nhận tư vấn miễn phí.",
+   "h1": "Sắp thi *{ex}*? Tính xem học bao lâu thì kịp",
+   "lead": "Nhập ngày thi và trình độ hiện tại, app tính ngay số buổi, số tuần và khóa nên học. Luyện đủ các phần thi đúng dạng đề.",
+   "btn2": "Nhận tư vấn",
+   "checks": [
+    "{fastTrack}",
+    "Thi thử bấm giờ từng phần như thật",
+    "Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)"
+   ],
+   "img": "",
+   "heroSay": "Cho mình ngày thi, mình tính liền xem kịp không!",
+   "plannerEyebrow": "Tính lộ trình",
+   "plannerH2": "Còn bao lâu nữa bạn thi?",
+   "plannerP": "Chọn trình độ, bậc cần đạt, ngày thi và thời gian học mỗi ngày.",
+   "coursesEyebrow": "Các khóa {ex}",
+   "coursesH2": "Các khóa {ex}",
+   "coursesP": "{fastTrackP}",
+   "fmtEyebrow": "Cấu trúc đề",
+   "fmtH2": "Đề {ex} gồm những phần nào",
+   "fmtP": "App luyện đủ từng phần, có đề thi thử bấm giờ.",
+   "priceEyebrow": "Học phí",
+   "priceH2": "Học 1 khóa {ex} hay trọn lộ trình?",
+   "faq": []
+  }
+ ]
 }
