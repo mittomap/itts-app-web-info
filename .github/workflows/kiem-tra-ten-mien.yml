@@ -37,8 +37,10 @@ jobs:
           [ "$code" = "200" ] || { echo "::error::https://$D/ trả về $code"; exit 1; }
           echo "== CSS, JS của trang (lỗi ở đây là trang hiện chữ trơn, vỡ giao diện)"
           bad=0
-          for H in $D www.$D; do
-            html=$(curl -sL --max-time 20 "https://$H/")
+          # www đã chuyển hướng cả trang thì người xem luôn ở tên chính; www chưa chuyển hướng thì soát cả file của www
+          HOSTS=$D; case "$W" in 30[178]\ https://$D/*) ;; *) HOSTS="$D www.$D";; esac
+          for H in $HOSTS; do
+            html=$(curl -s --max-time 20 "https://$H/")
             for u in $(echo "$html" | grep -oE '(href|src)="[^"]*\.(css|js)[^"]*"' | sed -E 's/^(href|src)="//; s/"$//' | grep -v '^https\?://' | sort -u); do
               r=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 20 "https://$H/$u")
               echo "$H/$u → $r"
