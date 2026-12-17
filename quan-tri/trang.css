@@ -1,4 +1,4 @@
-/* Trang quản trị: dùng chung màu và font với app (app.css), bố cục riêng tiền tố ad- */
+/* Trang quản trị: dùng chung màu và font với app (app.css), bố cục riêng tiền tố qtr- (không dùng ad-: tiện ích chặn quảng cáo ẩn, docs/10 mục 15) */
 body.qt{background:var(--bg)}
 #admin{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
 #admin>.mp-login{grid-column:1/-1}
@@ -170,15 +170,15 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
 .qt-cv-ctl .qt-in{flex:1;min-width:200px}
 .qt-f:has(.qt-cover){grid-column:1/-1}
 /* Hồ sơ đăng ký thi */
-.er-ad-grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.3fr);gap:16px;align-items:start}
-.er-ad-grid .qt-card{display:flex;flex-direction:column;gap:12px}
-.er-ad-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.er-qtr-grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.3fr);gap:16px;align-items:start}
+.er-qtr-grid .qt-card{display:flex;flex-direction:column;gap:12px}
+.er-qtr-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qt-f>span{font-size:13px;font-weight:600;color:var(--mute)}
 .qt-chk{flex-direction:row;align-items:center;gap:8px}.qt-chk input{width:18px;height:18px}
 .er-alert{border-color:#F2C46D;background:#FFF8EA;font-size:14px}
 .er-img{border:0;background:none;padding:0;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;font:inherit;color:var(--mute)}
 .er-img img{width:150px;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-@media (max-width:900px){.er-ad-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.er-qtr-grid{grid-template-columns:1fr}}
 /* Mở trong ngăn "Sửa trang này" của app: chỉ phần nội dung, tự lưu nháp */
 body.qt-embed #admin{display:block}
 body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
