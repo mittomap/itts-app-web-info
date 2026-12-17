@@ -169,3 +169,10 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .ad-save[data-st=pub]{padding-top:10px;padding-bottom:10px}
 @media (max-width:640px){.ad-save[data-st=pub]{flex-direction:row;align-items:center}.ad-save[data-st=pub]>div>.ad-btn{flex:none}}
 .wa-has-bar .wa-pv{height:calc(100vh - 61px - 64px)}
+/* Chia trang bảng dài (Đăng ký tư vấn), cùng dáng thanh .pgr của app (docs/10 mục 20 repo app) */
+.ad-pgr{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line)}
+.ad-pgr-r{font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ad-pgr-b{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ad-pgr-p{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:86px;text-align:center;white-space:nowrap}
+.ad-pgr .ad-btn[disabled]{opacity:.4;pointer-events:none}
+@media (max-width:560px){.ad-pgr{justify-content:center}.ad-pgr-r{width:100%;text-align:center}.ad-pgr-b{margin:0}}
