@@ -92,7 +92,14 @@ async function gtmFind() {
       return { c, w };
     }
   }
-  throw new Error('GTM: web-bot chưa được thêm vào vùng chứa ' + GTM_PUBLIC);
+  /* Quyền GTM kế thừa từ GA4 (quản lý người dùng hợp nhất) không hiện trong accounts.list: thử thẳng đường dẫn vùng chứa */
+  const c = await api('GET', GT + 'accounts/6438532708/containers/328227928');
+  if (c.ok && c.j.publicId === GTM_PUBLIC) {
+    const ws = await api('GET', GT + c.j.path + '/workspaces');
+    if (!ws.ok) throw new Error('GTM workspace: ' + err(ws));
+    return { c: c.j, w: (ws.j.workspace || []).find((x) => x.name === 'Default Workspace') || (ws.j.workspace || [])[0] };
+  }
+  throw new Error('GTM: web-bot chưa vào được vùng chứa ' + GTM_PUBLIC + ' (' + err(c) + ')');
 }
 const gtmList = async (w, kind) => { const r = await api('GET', GT + w.path + '/' + kind + 's'); if (!r.ok) throw new Error('GTM ' + kind + ': ' + err(r)); return r.j[kind] || []; };
 const pv = (o, key) => ((o.parameter || []).find((p) => p.key === key) || {}).value;
@@ -202,6 +209,7 @@ async function main() {
     console.log('GA4 Admin:', ga.ok ? `vào được API, thấy ${(ga.j.accountSummaries || []).length} tài khoản GA, ${(ga.j.accountSummaries || []).reduce((n, a) => n + (a.propertySummaries || []).length, 0)} thuộc tính` : 'lỗi ' + err(ga));
     const tm = await api('GET', 'https://tagmanager.googleapis.com/tagmanager/v2/accounts');
     console.log('Tag Manager:', tm.ok ? `vào được API, thấy ${(tm.j.account || []).length} tài khoản GTM` : 'lỗi ' + err(tm));
+    try { const g = await gtmFind(); console.log('Tag Manager vùng chứa ' + g.c.publicId + ': vào được, không gian làm việc "' + g.w.name + '"'); } catch (e) { console.log(String(e.message)); }
   } else if (cmd === 'lay-ma') {
     const r = await api('POST', 'https://www.googleapis.com/siteVerification/v1/token', { site: { type: 'SITE', identifier: SITE }, verificationMethod: 'META' });
     if (!r.ok) throw new Error('Không xin được mã: ' + err(r));
