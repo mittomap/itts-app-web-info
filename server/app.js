@@ -205,11 +205,11 @@ async function addLead(req, b) {
   if (!/^0\d{9}$/.test(phone)) fail(400, 'bad_phone', 'Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0');
   const ip = ipOf(req);
   const n = +(await db.q(`select count(*) from web_leads where ip = $1 and $1 <> '' and created_at > now() - interval '1 hour'`, [ip])).rows[0].count;
-  if (n >= 15) fail(429, 'too_many', 'Bạn đã gửi nhiều lần, trung tâm sẽ gọi lại sớm');
+  if (n >= 15) fail(429, 'too_many', 'Bạn đã gửi nhiều lần, trung tâm sẽ liên hệ lại sớm');
   /* Một số điện thoại tối đa 5 lượt / ngày; cả web tối đa 300 lượt / giờ (bị gửi rác hàng loạt thì database không bị lấp đầy) */
   const lim = (await db.q(`select (select count(*) from web_leads where phone = $1 and created_at > now() - interval '1 day')::int as p,
                                   (select count(*) from web_leads where created_at > now() - interval '1 hour')::int as a`, [phone])).rows[0];
-  if (lim.p >= 5) fail(429, 'too_many', 'Số này đã đăng ký rồi, trung tâm sẽ gọi lại sớm');
+  if (lim.p >= 5) fail(429, 'too_many', 'Số này đã đăng ký rồi, trung tâm sẽ liên hệ lại sớm');
   if (lim.a >= 300) fail(429, 'busy', 'Hệ thống đang nhận quá nhiều đăng ký, bạn nhắn Zalo hoặc gọi hotline giúp trung tâm nhé');
   const dup = (await db.q(`select id from web_leads where phone = $1 and created_at > now() - interval '2 minutes' and coalesce(data->>'plan', '') = $2 and coalesce(data->>'note', '') = $3`, [phone, clip(b.plan), clip(b.note)])).rows[0];
   if (dup) return { ok: true, id: +dup.id, dup: true }; /* bấm gửi 2 lần */
