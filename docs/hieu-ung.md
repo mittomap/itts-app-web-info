@@ -26,6 +26,25 @@
 
 Mọi chuyển động chỉ dùng `transform`/`opacity` (không làm trang tính lại bố cục), dài tối đa .3s (riêng hiện dần khi cuộn .6s có sẵn).
 
+### 1b. Hiệu ứng "wow" đúng chỗ (17/12, anh hỏi có nên thêm nhiều chỗ; chuyên gia motion rà cả web)
+
+Nguyên tắc:
+- **Một điểm động tự chạy mỗi khung nhìn.** Clip đang chạy cũng tính. Cạnh clip thì nhãn nổi đứng yên, lời bé chỉ lắc 2 đợt ngắn.
+- **Tự chạy thì dừng sau vài đợt** (WCAG 2.2.2): nhãn nổi 3 đợt, nút tư vấn nổi 3 đợt, chấm xanh 5 đợt, lời bé 5 đợt (cạnh form cuối trang 2 đợt).
+- **Ưu tiên hiệu ứng gắn với hành động** (bấm, trả lời), chạy một lần, không tính vào quy tắc tự chạy. Lấy từ ngôn ngữ chuyển động của app (`camWiggle`, `drHop`, `pop`), biên độ nhỏ hơn trên web.
+- Dùng thuộc tính `rotate`, `scale`, `translate` riêng để không đè `transform` sẵn có. Giảm chuyển động thì tắt hết.
+- **Không thêm** ở: ảnh màn đầu và clip (đã là điểm động), bảng giá ngoài nhãn "Nên chọn", Hỏi đáp, bảng cấu trúc đề, chân trang, thẻ khóa (nhiều thẻ cạnh nhau), form khi đang gõ, 3 điện thoại nhỏ khối Dẫn bước.
+
+Đã làm:
+| Chỗ | Hiệu ứng | Kích hoạt |
+|---|---|---|
+| Trang chủ, khối Bạn đồng hành | Bé lớn nhảy một lần (`drHop` .45s) | Bấm đổi bé |
+| Thẻ gói gợi ý | Nhãn "Nên chọn" nảy một lần (`tagPop` .45s) | Thẻ hiện ra khi cuộn tới |
+| Trò chơi thử | Bé trong lời phản hồi lắc nhanh một đợt (`wigQ` .6s) | Mỗi lần trả lời |
+| Cuối mọi trang, lời bé cạnh form | Lắc 2 đợt (`sayWig`) | Khối hiện ra khi cuộn tới |
+
+Còn phân vân, chờ anh chọn: số liệu màn đầu đếm từ 0 lên một lần; mũi tên "Xem app giúp thế nào" ở thẻ đầu nhích 2 lần; vệt sáng một lần trên nút gửi form (dễ thành thúc ép); Bé Cam ở nút nổi vẫy một lần rồi đứng yên hẳn thay cho nhún 3 đợt.
+
 ## 2. Popup Chi tiết khóa
 
 - Ở đâu: thẻ khóa trang VSTEP, APTIS, landing Một kỳ thi, Thi gấp (`courseCards` trong `render.js`). Bấm cả thẻ hoặc "Xem chi tiết" đều mở; "Đăng ký khóa này" trên thẻ vẫn mở thẳng popup đăng ký như cũ.
