@@ -58,6 +58,7 @@
 | Menu và trang của Quản trị web | `assets/admin/admin.js` (`web-admin.css` cho kiểu riêng) |
 | Giá, gói, khóa, Early bird của app, liên hệ, bé, cấu trúc đề | **Admin app (repo app)** (code: `src/js/account.js`, `src/js/data/settings.js`, `courses.js`), app phải build, rồi đồng bộ (8:00 VN hoặc bấm tay `dong-bo-app.yml`). Không sửa `src/app-data.json` tay |
 | Ảnh chụp app trên web | Thêm dòng `SHOTS` trong `scripts/sync-from-app.js`, chạy không `--chi-du-lieu`; thêm tên ảnh vào `IMGS`, `IMG_NAME` trong `assets/admin/admin.js` (ô chọn ảnh); chọn ảnh trong `noi-dung.json` hoặc `render.js`; `og-image.js` nếu ảnh chia sẻ cần đổi |
+| **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
 | SEO, schema, sitemap | `scripts/render.js`, `scripts/build.js` |
 | Tiêu đề, mô tả, ảnh khi chia sẻ link (Facebook, Zalo) | Chữ: Quản trị web, thẻ "Chia sẻ link …" (`shareTitle`, `shareDesc`, `ogTag`, `ogH`, `ogSub`, `ogShot`, `ogShot2`; kiểu ảnh `settings.ogLook`), mặc định landing ở `LAN_DEF`; bố cục ảnh `render.ogHtml` trong `scripts/render.js`; dựng ảnh `scripts/og-image.js`. README mục "Khung chia sẻ link" |
 
