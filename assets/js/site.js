@@ -26,6 +26,8 @@
         gtag('event', kind === 'app' ? 'select_content' : kind === 'lead' ? 'generate_lead' : 'contact', Object.assign({ method: label, page_path: location.pathname }, UTM));
         if (kind === 'lead' && window.ITTS_ADS_LEAD) gtag('event', 'conversion', { send_to: window.ITTS_ADS_LEAD });
       }
+      /* Có Google Tag Manager thì đẩy sự kiện vào dataLayer để GTM bắt (trigger Custom Event: generate_lead, contact, select_content) */
+      if (window.ITTS_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: kind === 'app' ? 'select_content' : kind === 'lead' ? 'generate_lead' : 'contact', method: label, page_path: location.pathname }, UTM));
       if (window.fbq) fbq('track', kind === 'app' ? 'ViewContent' : kind === 'lead' ? 'Lead' : 'Contact', { content_name: label });
       if (window.ttq) ttq.track(kind === 'app' ? 'ViewContent' : kind === 'lead' ? 'SubmitForm' : 'Contact', { content_name: label });
     } catch (err) { /* không chặn thao tác */ }
