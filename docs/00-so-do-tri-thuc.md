@@ -63,7 +63,7 @@
 | Form tư vấn, Sheet | README "Form đăng ký tư vấn" |
 | Quản trị web, Sửa trực tiếp, xuất bản, vai trò | README "Sửa nội dung: Quản trị web" |
 | API, bảng, bảo mật | README "Máy chủ API", `docs/bao-mat.md` |
-| Lời văn, điều được nói / không được nói | README "Nguyên tắc nội dung" |
+| Lời văn, điều được nói / không được nói | README "Nguyên tắc nội dung" + `docs/giong-van.md` (giọng văn The Tutors, xưng hô, cụm cần rà) |
 | Kiểu dáng | README "Thiết kế" + `docs/10-nguyen-tac-hien-thi.md` của repo app |
 | CI/CD, Vercel, tên miền | README "Triển khai tự động", "Tên miền riêng" |
 | Vận hành lâu dài, báo cáo sức khỏe, sao lưu | `docs/bao-tri.md` |

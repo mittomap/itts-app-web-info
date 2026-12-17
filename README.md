@@ -191,6 +191,8 @@ Viết bằng JavaScript (Node 26) + SQL, chạy như hàm serverless trên chí
 
 ## Nguyên tắc nội dung
 
+**Giọng văn và tên thương hiệu:** xem [`docs/giong-van.md`](docs/giong-van.md) (viết tự nhiên, trả lời trước, có chừng mực, không thúc ép, xưng "bạn"; tên thương hiệu của app, web là **The Tutors**; câu nói về nguồn gốc nội dung như "đội ngũ giáo viên IELTS The Tutors biên soạn" là cố ý, giữ nguyên). Landing Đăng ký nhanh: ba dòng uy tín dưới khối Học trên app sửa được ở Quản trị web (`landings.<i>.trustItems`, 17/12/2026).
+
 Rút ra từ bản đánh giá landing cũ:
 
 - Chỉ nói tính năng **app đang có thật**. Không hứa khóa C1, giáo viên chấm bài, cam kết đậu hay “trọn đời”. Mentor chỉ nói đúng như app bán: hỏi bài và chữa bài ngắn, có trong gói Trọn bộ + Mentor (tháng Mentor bắt đầu khi học viên bấm Bắt đầu Mentor); Trọn bộ tặng 1 buổi Mentor định hướng.

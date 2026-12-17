@@ -28,6 +28,7 @@ File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `apt
 ## Nguyên tắc tóm tắt
 
 - Web chỉ nói điều app **đang có thật**; không để web hứa thứ app không có. Ảnh minh họa phải chụp từ app thật.
+- Viết theo giọng văn The Tutors: `docs/giong-van.md` (tên thương hiệu của app, web là **The Tutors**; câu nói nguồn gốc nội dung "đội ngũ giáo viên IELTS The Tutors" là cố ý, giữ; xưng "bạn"; không hứa chắc, không thúc ép).
 - Mọi chữ, khối mới phải sửa được trong Quản trị web (`src/noi-dung.json` + ô trong `assets/admin/admin.js`), không code cứng trong `render.js` (câu trong `render.js` chỉ là dự phòng khi ô trống; dùng `U`/`UT`/`UJ`, xem `docs/chu-giao-dien.md`).
 - Đồng bộ kiểu với app (Lexend, `.sh-seg`, `.tag`, line icon nét 2, không viền màu để nhấn). Nguyên tắc hiển thị chung: `docs/10-nguyen-tac-hien-thi.md` của **repo app**.
 - `scripts/render.js` chạy cả trong Node lẫn trình duyệt (khung xem trước): không dùng `require`, `fs`, `__dirname` trực tiếp; cần đọc đĩa thì `build.js` tính sẵn rồi truyền qua `env` (chỗ cũ có dùng thì phải sau kiểm `typeof require === 'function'`).

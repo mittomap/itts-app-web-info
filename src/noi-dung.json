@@ -654,7 +654,7 @@
    "eyebrow": "Một buổi học trong app",
    "eyebrowExam": "Một buổi học {ex}",
    "h2": "Mỗi buổi khoảng {mins} phút, gồm 5 phần",
-   "p": "Học xong một buổi, bạn có cả kiến thức lẫn kỹ năng làm bài.",
+   "p": "Mỗi buổi đi từ từ vựng, ngữ pháp tới bài làm đúng dạng đề, nên học xong là làm thử được ngay dạng câu đó.",
    "pExam": "4 phần đầu giúp bạn nắm kiến thức, phần cuối luyện đúng dạng câu {ex} kèm mẹo làm bài.",
    "home": false
   },
@@ -718,9 +718,9 @@
    "vNoH": "Không kịp",
    "vNo": "Cần hơn 3 tiếng mỗi ngày. Nên lùi ngày thi tới khoảng {lui}{muctieu}.",
    "vLower": ", hoặc đặt mục tiêu {bac} trước",
-   "sayOk": "Lộ trình này ổn áp đó!",
+   "sayOk": "Nhịp này vừa sức, mình bắt đầu thôi nha!",
    "sayNo": "Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.",
-   "sayMid": "Học đều mỗi ngày một buổi ngắn là về đích. Vào app nhập ngày thi để có lịch chi tiết.",
+   "sayMid": "Giữ đều mỗi ngày một buổi ngắn nha. Vào app nhập ngày thi để có lịch chi tiết.",
    "nowNames": [
     "Mới bắt đầu",
     "Khoảng A2",
@@ -1071,8 +1071,8 @@
   },
   {
    "g": 2,
-   "q": "Học xong có chắc chắn đậu không?",
-   "a": "Không ai cam kết thay bạn kết quả thi được. App giúp bạn học đều mỗi ngày, biết mình sai ở đâu và còn cách mục tiêu bao xa; phần còn lại nằm ở sự chăm chỉ của bạn."
+   "q": "Học xong có chắc đậu không?",
+   "a": "Không ai bảo đảm được kết quả thi thay bạn. App giúp bạn học đều mỗi ngày, biết mình sai ở đâu và còn cách mục tiêu bao xa. Trước ngày thi, làm vài đề thi thử bấm giờ để thấy phần nào còn yếu và ôn thêm đúng phần đó."
   },
   {
    "g": 1,
@@ -1103,7 +1103,7 @@
  "leadForm": {
   "endpoint": "https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec",
   "title": "Đăng ký tư vấn",
-  "sub": "Để lại số điện thoại, tư vấn viên sẽ gọi lại giúp bạn chọn khóa. Hoàn toàn miễn phí.",
+  "sub": "Để lại số điện thoại, tư vấn viên sẽ gọi lại giúp bạn chọn khóa. Tư vấn không mất phí.",
   "notePlaceholder": "Ví dụ: thi tháng 3, cần B1 để tốt nghiệp",
   "studentLabel": "Tôi đang là học viên The Tutors",
   "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
@@ -1365,7 +1365,7 @@
  "leadPop": {
   "badge": "Đăng ký học",
   "title": "Chọn gói học, trung tâm sẽ gọi để kích hoạt cho bạn",
-  "sub": "Trả lời 3 câu là thấy ngay gói và giá phù hợp. Chưa chắc thì chọn nhận tư vấn, hoàn toàn miễn phí.",
+  "sub": "Trả lời 3 câu là thấy gói và giá hợp với bạn. Chưa chắc thì chọn nhận tư vấn, không mất phí.",
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
   "moreLabel": "Xem thêm bên dưới",
@@ -1443,7 +1443,7 @@
   "on": true,
   "label": "Tư vấn",
   "title": "Bạn cần tư vấn hay hỗ trợ gì?",
-  "sub": "Chọn cách liên hệ tiện nhất, trung tâm trả lời ngay trong giờ làm việc.",
+  "sub": "Chọn cách liên hệ tiện nhất, trung tâm trả lời trong giờ làm việc.",
   "items": [
    {
     "on": true,
@@ -1532,10 +1532,14 @@
      "p": "Đề thi thử bấm giờ, đúng cấu trúc và luật nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích."
     }
    ],
-   "trust": true,
    "lastAsk": "Còn phân vân? Hỏi thẳng tư vấn viên.",
    "lastBtn": "Nhận tư vấn miễn phí",
-   "faq": []
+   "faq": [],
+   "trustItems": [
+    "Biên soạn bởi đội ngũ giáo viên IELTS The Tutors, {branches} cơ sở tại TP.HCM",
+    "Tư vấn viên gọi xác nhận gói xong mới thanh toán",
+    "Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)"
+   ]
   },
   {
    "id": "v2",
@@ -1640,7 +1644,7 @@
    "endP": "Cho biết bậc cần đạt và ngày thi, tư vấn viên gọi lại gợi ý khóa và lộ trình.",
    "btn": "Nhận tư vấn chọn khóa",
    "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors",
-   "seoDesc": "{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử có chấm điểm. Nhận tư vấn chọn khóa miễn phí.",
+   "seoDesc": "{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn chọn khóa miễn phí.",
    "h1": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
    "lead": "Luyện đúng các kỹ năng theo dạng đề {ex}, mỗi ngày một buổi khoảng {mins} phút trên điện thoại. Có thi thử bấm giờ để biết mình đang ở mức nào.",
    "btn2": "Xem các khóa {ex}",
