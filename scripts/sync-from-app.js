@@ -90,12 +90,13 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       /* Early bird (admin app › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
       early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: A.ebNum ? (A.ebNum(A.EARLY.price) ?? '') : +A.EARLY.price || 0, priceFull: A.ebNum ? (A.ebNum(A.EARLY.priceFull) ?? '') : A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, /* ô trống = giữ giá thường, không thành 0đ */ label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
-      /* Cách bán từ 15/12/2026: Khóa lẻ 6/12 tháng (cũng là giá gia hạn) và Trọn bộ của kỳ thi (bundle, có thể kèm mentorMonths tháng Mentor).
+      /* Dòng phụ gói: app tự tính số ({moiThang}, {tietKiem}, {goc}...) bằng A.priceSub; chép bản đã điền, giữ {kythi} {n} cho web.
+         Cách bán từ 15/12/2026: Khóa lẻ 6/12 tháng (cũng là giá gia hạn) và Trọn bộ của kỳ thi (bundle, có thể kèm mentorMonths tháng Mentor).
          Tên, mô tả giữ nguyên {kythi}, {n}; web tự điền theo kỳ thi và số khóa trong lộ trình (paths). */
-      plans: (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months })),
+      plans: (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, months: p.months })),
       /* Mã giới thiệu (A.PROMOS): web chỉ giữ mã băm (FNV-1a của mã viết hoa), không để lộ mã gốc trong trang */
       promos: (A.PROMOS || []).filter((x) => x && x.code).map((x) => { let h = 2166136261; for (const ch of String(x.code).trim().toUpperCase()) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return { h: (h >>> 0).toString(36), pct: +x.pct || 0, amount: +x.amount || 0, until: x.until || '', active: x.active !== false }; }),
-      bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: p.sub, price: p.price, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
+      bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
       paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
       appBestLabel: A.bestLabel ? A.bestLabel() : '',
       /* Được tư vấn trước (app: admin app › Bán hàng › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */
@@ -104,7 +105,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       /* Giờ trực Mentor qua Zoom trong app (admin app › Mentor) */
       trialSes: A.RULES && A.RULES.trialSes != null ? Math.max(0, +A.RULES.trialSes || 0) : 1,
       mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], extra: (A.MENTOR_ROOM.rooms || []).filter((r) => r && r.on !== false && Array.isArray(r.slots) && r.slots.some((x) => x && x.on !== false)).map((r) => ({ name: r.name, slots: r.slots.filter((x) => x && x.on !== false).map((x) => ({ from: x.from, to: x.to })) })), turnMins: A.MENTOR_ROOM.turnMins || 0, freeAsks: A.MENTOR_ROOM.freeAsks == null ? 1 : +A.MENTOR_ROOM.freeAsks || 0 } : null,
-      mentor: { price: A.MENTOR_PRICE || 0, session: (A.MENTOR || []).filter((m) => m.id !== 'combo').map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price || A.MENTOR_PRICE || 0, unit: m.qty ? 'buổi' : '' })), monthly: (A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: m.name, sub: m.sub, price: m.price })) },
+      mentor: { price: A.MENTOR_PRICE || 0, session: (A.MENTOR || []).filter((m) => m.id !== 'combo').map((m) => ({ id: m.id, name: m.name, sub: A.priceSub ? A.priceSub(m, false) : m.sub, price: m.price || A.MENTOR_PRICE || 0, unit: m.qty ? 'buổi' : '' })), monthly: (A.MENTOR_MONTHLY || []).map((m) => ({ id: m.id, name: m.name, sub: A.priceSub ? A.priceSub(m, false) : m.sub, price: m.price })) },
       /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
       uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
       contact: A.CONTACT, buddies,

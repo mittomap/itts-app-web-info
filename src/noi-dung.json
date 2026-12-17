@@ -18,7 +18,7 @@
  },
  "launch": {
   "on": false,
-  "note": "Đăng ký hôm nay là giữ được chỗ và giá Early bird. App ra mắt tháng 1/2027; trung tâm sẽ kích hoạt tài khoản, thời hạn gói (6 hoặc 12 tháng) tính từ ngày kích hoạt.",
+  "note": "Đăng ký hôm nay là giữ được chỗ và giá Early bird. App ra mắt tháng 1/2027; trung tâm sẽ kích hoạt tài khoản, thời hạn gói ({thangLe} hoặc {thangLeDai} tháng) tính từ ngày kích hoạt.",
   "doneNote": "Bạn đã giữ được chỗ và giá. Khi app ra mắt tháng 1/2027, trung tâm sẽ gọi để kích hoạt tài khoản; thời hạn gói tính từ ngày kích hoạt.",
   "barNote": "App ra mắt 1/2027, hạn gói tính từ ngày kích hoạt",
   "gameBtn": "Đăng ký giữ giá"
@@ -100,7 +100,7 @@
   "checks": [
    "{courses} khóa từ A2 đến B2",
    "Giải thích chi tiết từng câu",
-   "[Học phí từ {perMonth}/tháng](#hoc-phi)"
+   "[Học phí từ {leFrom} một khóa](#hoc-phi)"
   ],
   "imgLaptop": "may-tinh/trang-chu",
   "imgPhone": "dien-thoai/buoi-hoc"
@@ -122,7 +122,7 @@
    "lead": "{courses} khóa VSTEP với {sessions} buổi học ngắn và {practice} đề luyện Nghe, Đọc, Viết, Nói đúng dạng đề thi. Có thi thử quy đổi điểm Nghe, Đọc và lộ trình học tới ngày thi.",
    "checks": [
     "Giải thích chi tiết từng câu",
-    "[Học phí từ {perMonth}/tháng](#hoc-phi)",
+    "[Học phí từ {leFrom} một khóa](#hoc-phi)",
     "Phần Nghe chỉ phát 1 lần như thi thật"
    ],
    "imgLaptop": "may-tinh/luyen-tap-vstep",
@@ -391,7 +391,7 @@
    "lead": "{courses} khóa APTIS với {sessions} buổi học ngắn và {practice} đề luyện đúng 5 phần thi: Core, Đọc, Nghe, Viết, Nói. Có thi thử bấm giờ từng phần và sổ câu sai.",
    "checks": [
     "Giải thích chi tiết từng câu",
-    "[Học phí từ {perMonth}/tháng](#hoc-phi)",
+    "[Học phí từ {leFrom} một khóa](#hoc-phi)",
     "Mỗi bài Nghe được nghe tối đa 2 lần như thi thật"
    ],
    "imgLaptop": "may-tinh/luyen-tap-aptis",
@@ -781,14 +781,14 @@
    ],
    "fullItems": [
     "Học cả {n} khóa {kythi} trong lộ trình",
-    "Dùng chung thời hạn 12 tháng",
-    "Tặng 1 buổi Mentor định hướng",
-    "Tặng 1 module tự chọn"
+    "Dùng chung thời hạn {thangFull} tháng",
+    "Tặng {quaMentor} buổi Mentor định hướng",
+    "Tặng {quaModule} module tự chọn"
    ],
    "fullmItems": [
     "Đầy đủ quyền lợi của gói Trọn bộ",
-    "Hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt trong 3 tháng (trong giờ Mentor)",
-    "3 tháng Mentor chỉ tính từ lúc bạn bấm Bắt đầu Mentor trong app"
+    "Hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt trong {thangMentor} tháng (trong giờ Mentor)",
+    "{thangMentor} tháng Mentor chỉ tính từ lúc bạn bấm Bắt đầu Mentor trong app"
    ],
    "leBtn": "Chọn Khóa lẻ",
    "fullBtn": "Chọn Trọn bộ",
@@ -858,7 +858,7 @@
    "on": true,
    "eyebrow": "Mentor",
    "h2": "Tự học, nhưng không phải một mình",
-   "p": "Cần người kèm thì chọn gói Trọn bộ + Mentor: học cả lộ trình, kèm 3 tháng hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt.",
+   "p": "Cần người kèm thì chọn gói Trọn bộ + Mentor: học cả lộ trình, kèm {thangMentor} tháng hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt.",
    "mobile": "fold"
   }
  },
@@ -1106,12 +1106,12 @@
   {
    "g": 3,
    "q": "Nên mua Khóa lẻ hay Trọn bộ?",
-   "a": "Nếu chỉ cần một khóa (ví dụ đã có A2, giờ cần lên B1) thì Khóa lẻ là đủ. Nếu cần học từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: học cả lộ trình của kỳ thi, chung thời hạn 12 tháng, tặng 1 buổi Mentor định hướng và 1 module tự chọn. Đang có Khóa lẻ còn hạn mà muốn nâng lên Trọn bộ thì chỉ cần bù phần chênh lệch."
+   "a": "Nếu chỉ cần một khóa (ví dụ đã có A2, giờ cần lên B1) thì Khóa lẻ là đủ. Nếu cần học từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: học cả lộ trình của kỳ thi, chung thời hạn {thangFull} tháng, tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn. Đang có Khóa lẻ còn hạn mà muốn nâng lên Trọn bộ thì chỉ cần bù phần chênh lệch."
   },
   {
    "g": 3,
    "q": "Tổng chi phí học là bao nhiêu, có phát sinh không?",
-   "a": "Học phí trả một lần, đủ dùng cả thời hạn gói: Khóa lẻ {le6} cho 6 tháng hoặc {le12} cho 12 tháng; Trọn bộ cả lộ trình {full} cho 12 tháng; Trọn bộ kèm Mentor 3 tháng {fullm} (giá thường; khi có ưu đãi, giá giảm hiện ở [Học phí](#hoc-phi)). Ngoài ra chỉ tốn thêm khi bạn tự chọn: Mentor {mentorSession} một buổi hoặc {mentorMonth} một tháng, module học thêm {module} một module. Hết hạn muốn học tiếp thì gia hạn theo giá thường. Lệ phí thi do nơi tổ chức thi thu riêng, không nằm trong học phí app."
+   "a": "Học phí trả một lần, đủ dùng cả thời hạn gói: Khóa lẻ {le6} cho {thangLe} tháng hoặc {le12} cho {thangLeDai} tháng; Trọn bộ cả lộ trình {full} cho {thangFull} tháng; Trọn bộ kèm Mentor {thangMentor} tháng {fullm} (giá thường; khi có ưu đãi, giá giảm hiện ở [Học phí](#hoc-phi)). Ngoài ra chỉ tốn thêm khi bạn tự chọn: Mentor {mentorSession} một buổi hoặc {mentorMonth} một tháng, module học thêm {module} một module. Hết hạn muốn học tiếp thì gia hạn theo giá thường. Lệ phí thi do nơi tổ chức thi thu riêng, không nằm trong học phí app."
   },
   {
    "g": 3,
@@ -1414,7 +1414,7 @@
   "q3": "Thêm Mentor kèm riêng?",
   "mNo": "Không cần",
   "mYes": "Thêm Mentor {m} tháng",
-  "fullGift": "Tặng 1 buổi Mentor định hướng và 1 module tự chọn.",
+  "fullGift": "Tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn.",
   "fullNote": "Đã có khóa lẻ còn hạn của kỳ thi này? Chỉ cần bù phần chênh lệch.",
   "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
   "cartFull": "{goi} · {n} khóa, {thang} tháng",
@@ -1463,7 +1463,7 @@
   "alt": "Trang Hỏi Mentor trong app: phòng Mentor đang mở, thời gian chờ để gọi video",
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
-  "offerSub": "Hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt trong 3 tháng"
+  "offerSub": "Hỏi bài, chữa bài ngắn với Mentor không giới hạn lượt trong {thangMentor} tháng"
  },
  "contactFab": {
   "on": true,
@@ -1525,7 +1525,7 @@
    "endP": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa vừa trình độ và kịp ngày thi.",
    "btn": "Nhận tư vấn miễn phí",
    "seoTitle": "Cần B1, B2? Chọn đúng khóa VSTEP, APTIS | The Tutors",
-   "seoDesc": "Tư vấn viên The Tutors gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi. Học thử buổi đầu, học phí từ {perMonth}/tháng.",
+   "seoDesc": "Tư vấn viên The Tutors gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi. Học thử buổi đầu, học phí từ {leFrom} một khóa.",
    "shareTitle": "Cần chứng chỉ B1, B2? Chọn đúng khóa ngay từ đầu",
    "shareDesc": "Tư vấn viên gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.",
    "ogTag": "Tư vấn chọn khóa",
@@ -1536,7 +1536,7 @@
    "checks": [
     "{courses} khóa VSTEP, APTIS từ A2 đến B2",
     "Mỗi khóa học thử miễn phí {trialSes} buổi đầu",
-    "Từ {perMonth}/tháng, trả 1 lần cho 12 tháng"
+    "Từ {leFrom} một khóa, trả một lần"
    ],
    "formTitle": "Nhận tư vấn chọn khóa",
    "formSub": "Chỉ cần tên và số điện thoại (có Zalo), các ô còn lại chọn nếu đã biết.",
@@ -1652,18 +1652,18 @@
    "endH2": "Chưa chắc gói nào? Để tư vấn viên tính giúp",
    "endP": "Cho biết bạn thi gì, cần bậc nào và khi nào thi. Tư vấn viên gợi ý gói vừa đủ, không mua thừa.",
    "btn": "Chọn gói học",
-   "seoTitle": "Học phí luyện thi VSTEP, APTIS từ {perMonth}/tháng | App ITTs",
+   "seoTitle": "Học phí luyện thi VSTEP, APTIS từ {leFrom} một khóa | App ITTs",
    "seoDesc": "So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên gọi xác nhận gói rồi mới thanh toán.",
-   "shareTitle": "Học phí luyện thi VSTEP, APTIS: 3 gói, từ {perMonth}/tháng",
-   "shareDesc": "Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Giá tháng tính theo gói 12 tháng, trả một lần.",
+   "shareTitle": "Học phí luyện thi VSTEP, APTIS: 3 gói, từ {leFrom} một khóa",
+   "shareDesc": "Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần cho cả thời hạn học.",
    "ogTag": "Học phí VSTEP, APTIS",
-   "ogH": "3 gói học phí, từ *{perMonth}/tháng*",
-   "ogSub": "Gói 12 tháng, trả một lần · Học thử buổi đầu",
-   "h1": "Luyện thi *VSTEP*, *APTIS* từ {perMonth}/tháng",
+   "ogH": "3 gói học phí, từ *{leFrom}* một khóa",
+   "ogSub": "Trả một lần · Học thử buổi đầu",
+   "h1": "Luyện thi *VSTEP*, *APTIS* từ {leFrom} một khóa",
    "lead": "Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Học thử buổi đầu rồi mới quyết, tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.",
    "btn2": "So sánh 3 gói",
    "checks": [
-    "Giá theo tháng tính trên gói 12 tháng, trả 1 lần",
+    "Trả một lần, học trong {thangLe} hoặc {thangLeDai} tháng",
     "Học phí không hoàn lại; chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)",
     "Muốn có người hỏi bài, chữa bài ngắn thì thêm Mentor, không bắt buộc"
    ],
@@ -1702,7 +1702,7 @@
    "checks": [
     "Nghe, Đọc chấm ngay, giải thích từng câu",
     "Thi thử bấm giờ theo đúng cấu trúc đề {ex}",
-    "Từ {perMonth}/tháng, trả 1 lần cho 12 tháng"
+    "Từ {leFrom} một khóa, trả một lần"
    ],
    "imgLaptop": "",
    "imgPhone": "",
@@ -1746,7 +1746,7 @@
    "checks": [
     "{fastTrack}",
     "Thi thử bấm giờ từng phần theo cấu trúc đề {ex}",
-    "Từ {perMonth}/tháng, trả 1 lần cho 12 tháng"
+    "Từ {leFrom} một khóa, trả một lần"
    ],
    "img": "",
    "heroSay": "Cho mình ngày thi, mình tính liền xem kịp không!",

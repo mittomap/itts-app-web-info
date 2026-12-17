@@ -799,7 +799,7 @@
     $$('[data-eb-off]').forEach(function (el) { el.hidden = on; });
     $$('[data-eb-on]').forEach(function (el) { el.hidden = !on; });
     /* "Học phí từ …/tháng" ở đầu trang: trong giờ Early bird đổi thành câu ưu đãi ngắn */
-    $$('a[href="#hoc-phi"]').forEach(function (a) { if (a.closest('.nav,.jump,nav')) return; if (a.dataset.pm == null) { if (!/\/tháng/.test(a.textContent)) return; a.dataset.pm = a.textContent; } a.textContent = on ? E.label + ': ' + (E.short || '') : a.dataset.pm; }); /* giá theo tháng không còn đúng khi đang 0đ */
+    $$('a[href="#hoc-phi"]').forEach(function (a) { if (a.closest('.nav,.jump,nav')) return; if (a.dataset.pm == null) { if (!/\/tháng|một khóa/.test(a.textContent)) return; a.dataset.pm = a.textContent; } a.textContent = on ? E.label + ': ' + (E.short || '') : a.dataset.pm; }); /* giá theo tháng không còn đúng khi đang 0đ */
     $$('[data-eb-alt]').forEach(function (el) { var best = !!el.closest('.best'); el.classList.toggle('b-f', !on && best); el.classList.toggle('b-r', !on && !best); el.classList.toggle('b-o', on); });
     $$('[data-eb-price]').forEach(function (el) {
       var full = +el.getAttribute('data-eb-price'), kd = el.getAttribute('data-eb-kind'), v = on ? (kd === 'full' ? E.priceFull : kd === 'fullm' ? ebFullm(full) : E.price) : null;

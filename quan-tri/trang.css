@@ -104,7 +104,7 @@ select.qt-in{appearance:auto}
 .qt-list>.qt-btn{align-self:flex-start}
 .qt-rad{display:flex;align-items:center;gap:4px;padding-top:6px;cursor:pointer;flex:none}
 .qt-rad input{width:18px;height:18px;accent-color:var(--grn)}.qt-rad span{font-weight:700;width:16px;color:var(--mute)}
-.qt-opts .qt-li:has(input[type=radio]:checked)>.qt-in{border-color:var(--grn);background:var(--grnT)}
+.qt-opts .qt-li:has(input[type=radio]:checked)>.qt-in{border-color:transparent;background:var(--grnT)}
 .qt-addkey{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}.qt-addkey .qt-in{max-width:280px}
 .qt-groups{display:flex;flex-direction:column}
 .qt-grp{border-bottom:1px solid var(--line)}.qt-grp:last-child{border-bottom:0}
@@ -158,7 +158,7 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
 .qt-chips{display:flex;gap:8px;flex-wrap:wrap}
 .qt-chip{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .qt-chip small{min-width:20px;height:20px;border-radius:999px;background:var(--soft);display:inline-grid;place-items:center;font-size:11.5px;padding:0 6px}
-.qt-chip[aria-pressed=true]{border-color:var(--red);background:var(--redT);color:var(--redI)}
+.qt-chip[aria-pressed=true]{border-color:transparent;background:var(--redT);color:var(--redI)}
 .qt-rp td{vertical-align:top}.qt-rp .qt-st{min-width:130px}
 .qt-ra{display:flex;gap:4px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 
@@ -479,10 +479,18 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
 .mqc-srv{padding:10px 16px}.mqc-srv summary{cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;list-style:none}
 .mqc-srv summary::-webkit-details-marker{display:none}.mqc-srv-m{margin-left:auto;font-size:12.5px}
 .mqc-srv[open] summary{margin-bottom:10px}
-.mp-more{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}
 /* Điều hành buổi khi đang trực: 2 cột, Zoom to bên trái dính theo khi cuộn, sidebar phải kéo dãn (--mqsw, nhớ trên máy) */
 .mqs-grid2{display:flex;gap:22px;align-items:flex-start;margin-top:16px}
 .mqs-main{flex:1 1 auto;min-width:0}
+/* Video treo theo khi cuộn (mqDock trong admin.js): thu nhỏ nổi góc phải dưới, bấm để về khung */
+#mq-zslot>.mqh-zhost.mq-dock{position:fixed;right:20px;bottom:20px;transition:none;z-index:45;transform:scale(var(--dk,.5));transform-origin:100% 100%;border-radius:16px;overflow:hidden;background:#1E2028;box-shadow:0 18px 50px rgba(18,21,28,.35);cursor:pointer}
+#mq-zslot:has(>.mq-dock){background:var(--bg,#F3F4F7)}
+@media (max-width:900px){#mq-zslot>.mqh-zhost.mq-dock{right:12px;bottom:12px}}
+.mq-dock-bar{position:fixed;z-index:46;display:flex;gap:4px;padding:4px;border-radius:12px;background:#1E2028;box-shadow:0 8px 24px rgba(18,21,28,.3)}
+.mq-dk-b{display:inline-flex;align-items:center;gap:6px;min-width:36px;height:36px;padding:0 10px;justify-content:center;border:0;border-radius:9px;background:transparent;color:#E9EAF0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;touch-action:none}
+.mq-dk-b:hover,.mq-dk-b:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.mq-dk-b.mv{cursor:grab}.mq-dk-b.sz{cursor:nwse-resize}
+@media (max-width:900px){.mq-dk-b{min-width:44px;height:44px}}
 .mqs-side{position:relative;flex:0 0 var(--mqsw,400px);width:var(--mqsw,400px);min-width:0;display:flex;flex-direction:column;gap:16px}
 .mqs-side .l-grip{left:-15px;right:auto}
 .mqs-min .mqs-side{flex-basis:14px;width:14px}
