@@ -31,6 +31,22 @@ Viết như người tư vấn am hiểu luyện thi đang trả lời đúng c�
 - Không bịa số liệu, lời học viên, kết quả thi. Giá, chính sách, số buổi lấy từ app (biến `{...}`), không ghi cứng. Câu đã được anh duyệt giữ nguyên ý. Câu "Hơn 300 học viên đã đạt mục tiêu IELTS" đã bỏ (17/12/2026, chưa có số đối chiếu); có số thật từ sale thì mới thêm lại.
 - Bỏ lời mời đăng ký đi, phần còn lại vẫn phải có ích.
 
+## Độ dài cho người đọc lướt (gọt toàn web 17/12/2026)
+
+Học viên lướt trên điện thoại, nhiều khối thu lại chỉ còn nhãn + tiêu đề. Đo chữ bằng cách đếm tiếng hiển thị từng khối (trang chủ 1.523 → 1.273, VSTEP 3.171 → 2.711, APTIS 3.063 → 2.642; phần chữ được gọt giảm 25%, trò chơi Học thử, bảng đề, bảng quy đổi, lời các bé giữ nguyên).
+
+| Thành phần | Tối đa |
+|---|---|
+| Tiêu đề khối | khoảng 10 chữ, không quá 2 dòng ở 390px |
+| Đoạn dưới tiêu đề | 1 câu, khoảng 20 chữ; tiêu đề đã đủ ý thì để trống (ô trống = không hiện) |
+| Mô tả thẻ, bước | 1 câu, khoảng 15 chữ |
+| Gạch đầu dòng | khoảng 10 chữ; danh sách 3 đến 4 mục |
+
+- **Mỗi cam kết nói một lần, ở chỗ người xem cần:** đổi khóa và không hoàn lại nằm trong dòng tin cậy ngay dưới bảng giá (không để chữ nhỏ cuối khối); "không mất phí, không ép mua" nằm cạnh form; "tháng Mentor tính từ lúc bấm Bắt đầu" ở thẻ giá.
+- Không lặp ý giữa tiêu đề và đoạn dưới, giữa dòng phụ dưới giá và gạch đầu dòng, giữa câu bé nói và chữ quanh nó.
+- Không gọt: giá, thời hạn, đổi khóa 7 ngày / 3 buổi, học phí không hoàn lại, xác nhận gói rồi mới thanh toán, giờ Mentor, các câu "chỉ để tham khảo", chữ "tự chấm", đoạn pháp lý chân trang, câu nguồn gốc nội dung.
+- Liên hệ ưu tiên Zalo: nút liên hệ nổi để Nhắn Zalo đầu tiên; câu trả lời nhắc kênh liên hệ thì nói Zalo trước.
+
 ## Ví dụ đã sửa (17/12/2026)
 
 | Trước | Sau | Vì sao |
@@ -41,3 +57,6 @@ Viết như người tư vấn am hiểu luyện thi đang trả lời đúng c�
 | … thi thử có chấm điểm (landing kỳ thi) | … thi thử bấm giờ, Nghe Đọc chấm ngay | Viết, Nói trong app là tự chấm |
 | Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ (app, Early bird) | Giá ưu đãi trong {gio} giờ | Bỏ giọng thúc ép |
 | Thầy tạm nghỉ chút, quay lại ngay (app, Hỏi Mentor) | Mentor tạm nghỉ một lát, sẽ quay lại | Mentor có thể là cô |
+| Chưa biết chọn khóa nào? Để lại số điện thoại, tư vấn viên sẽ nhắn Zalo cho bạn. (4 dòng trên điện thoại) | Chưa biết chọn khóa nào? Tư vấn viên nhắn Zalo giúp bạn. | Việc "để lại số" đã có ở câu dưới và form |
+| Thêm Mentor kèm riêng? (popup) | Thêm Mentor? | Mentor là xếp hàng gọi video, không phải kèm riêng |
+| SVTEP & APTIS by The Tutors | VSTEP & APTIS by The Tutors | Lỗi chính tả ở màn đầu trang chủ |
