@@ -1,0 +1,75 @@
+# Danh sách việc kèm theo: repo WEB (itts-app-web-info) và FANPAGE
+
+> Lập 17/12/2026 theo yêu cầu của anh: "đừng chờ anh nhắc mấy cái hiển nhiên cần làm để mọi thứ đồng bộ". Rút từ các lần anh phải nhắc (commit, README, docs/, project chat). Ví dụ gốc: sửa nội dung landing mà không kiểm lại tiêu đề, mô tả, ảnh chia sẻ.
+> **Trước khi báo xong**, thread chạy hết phần A, rồi mọi dòng ở phần B (web) hoặc C (fanpage) khớp với việc vừa làm. Báo cáo ghi ngắn đã làm dòng nào, dòng nào không áp dụng vì sao.
+> App học, admin app, Cổng Mentor: danh sách riêng ở `docs/checklist-dong-bo.md` của repo `itts-appweb`.
+> **Việc kèm theo là tự làm, không hỏi anh** (anh dặn 17/12), **nhưng phải báo**: tin báo xong luôn có mục ngắn **"Đã đồng bộ kèm theo"** liệt kê việc kèm đã tự làm (clip, ảnh, SEO, đo lường, giá, tour, Sổ tay...). Riêng việc công khai ra ngoài (đăng, sửa bài fanpage, gửi tin) vẫn chờ anh duyệt.
+> **Thấy việc kèm theo mới** (anh phải nhắc thêm một lần, hoặc tự phát hiện) thì thêm một dòng vào bảng trong cùng lần đẩy. Kiểm được bằng máy thì thêm vào `scripts/kiem-tra-seo.js` / `kiem-tra.js` / `kiem-tra-fanpage.js` thay vì chỉ ghi chữ.
+> Repo CÔNG KHAI: không ghi mật khẩu, token, số điện thoại học viên, link Sheet, đường dẫn Quản trị web vào file này.
+
+**Gợi ý nhanh từ những file vừa đổi:** `node scripts/viec-kem-theo.js` (đọc `git diff` so với `origin/main`, in các dòng phần B liên quan). Chỉ là lời nhắc, vẫn đọc bảng.
+
+**Thứ tự khi việc chạm nhiều nơi:** app đẩy xong → đồng bộ web (`node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu`, hoặc chạy tay `dong-bo-app.yml`; đẩy `main` web KHÔNG lấy lại dữ liệu app, tự chờ thì 8:00 sáng hôm sau) → `kiem-tra.js` → fanpage `kiem-tra-fanpage.js`. Kiểm trước khi đồng bộ thì so dữ liệu cũ với dữ liệu cũ, báo ok giả.
+
+**Mẫu báo cáo** (chép vào tin báo xong):
+```
+Đã đồng bộ kèm theo: <việc kèm đã tự làm: clip ..., ảnh ..., SEO/og ..., đo lường ..., giá ..., tour/Sổ tay ...>
+Việc kèm theo (docs/checklist-dong-bo.md): đã làm B/C: <dòng...>; không áp dụng: <dòng> vì <...>
+Kiểm: kiem-tra.js <all passed>; kiem-tra-fanpage.js <số LỆCH / XEM LẠI>; sau khi đăng: Sharing Debugger <link đã Scrape Again>
+Ảnh máy tính + điện thoại: <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
+docs đã sửa: <danh sách file>
+```
+
+## A. Mọi lần đẩy web (không có ngoại lệ)
+
+| Bước | Kiểm bằng |
+|---|---|
+| Kéo `main` ngay trước khi đẩy: `git fetch origin main && git merge origin/main` (thread song song, bot đồng bộ và nút Xuất bản của Quản trị web cũng ghi `main`, nhất là `src/noi-dung.json`) | `git log origin/main..HEAD` |
+| `node scripts/build.js` rồi `node scripts/kiem-tra.js` (gồm `kiem-tra-seo.js`) | in `all passed`; commit cả file sinh ra |
+| `git push origin HEAD:main`; workflow `dong-bo-app.yml` tự dựng ảnh chia sẻ, kiểm, đăng Vercel. Không `vercel --prod` tay | xem lượt workflow xanh; sau khi đăng `curl -sI https://thetutors.edu.vn/<trang>` 200 |
+| Cập nhật README (mục tương ứng) / `docs/`; đổi cấu trúc thì `docs/00-so-do-tri-thuc.md` + `CLAUDE.md` | báo cáo liệt kê **file docs đã sửa** |
+| Thay đổi giao diện: chụp **máy tính + điện thoại**, tự xem tận mắt; **người duyệt độc lập** (subagent mới) soát; chuyên gia đúng lĩnh vực góp ý | docs/09 repo app (`float-audit.js` 0,3s/1s/3s, 5 cỡ màn, vai khách + admin) |
+
+Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày rà README, docs/ và bảng theo dõi cho khớp web thật.
+
+## B. Web: khi bạn đổi X → làm kèm Y → kiểm bằng Z
+
+| Khi đổi | Phải làm kèm | Kiểm bằng |
+|---|---|---|
+| **Nội dung trang, landing** (tiêu đề, chữ lớn, ưu đãi, đối tượng, giá nhắc trong chữ) | Kiểm lại **SEO và khung chia sẻ**: `seoTitle`, `seoDesc`, `shareTitle` (≤ 60), `shareDesc` (≤ 110), chữ ảnh chia sẻ `ogTag`/`ogH`/`ogSub`/`ogShot` còn khớp nội dung mới (landing để trống thì xem `LAN_DEF`); schema (Course, Offer, FAQ) khớp; ảnh `og-*.jpg` dựng lại (`node scripts/og-image.js`, workflow cũng tự dựng); **sau khi đăng**: Facebook Sharing Debugger từng link, bấm Scrape Again; xem trước link Zalo; gửi anh ảnh xem trước. Giọng văn `docs/giong-van.md` | `kiem-tra-seo.js` (title, description, og, twitter, canonical, ảnh 1200×630 và `?v=` khớp file, landing có ảnh riêng, một h1, JSON-LD); mở `assets/img/og-*.jpg` xem tận mắt |
+| **Thêm, bỏ, đổi đường dẫn trang hoặc landing** | `sitemap.xml` tự lập (trang `noindex` tự bị loại; bỏ riêng thì `SITEMAP_SKIP`); landing phải `noindex` và có `og-lan-<đường dẫn>.jpg`; link nội bộ, nút trong Quản trị web; quảng cáo, bài fanpage đang trỏ link cũ; `docs/landing-quang-cao.md` | `kiem-tra-seo.js` (sitemap khớp, noindex); `kiem-tra.js` (landing có form, popup, không tràn); `node scripts/kiem-tra-fanpage.js` (link trong bài hẹn giờ có trang thật) |
+| **Nút, form, popup, liên hệ, landing** (thêm, bỏ, đổi chỗ, đổi kênh Zalo / gọi) | **Đo lường đi theo** (anh dặn 17/12): nút có `data-track` (hoặc `data-pop`), sự kiện trong `track(...)` / `EVN` của `assets/js/site.js`, `EVENTS` trong `scripts/google-bot.js`, trigger và thẻ GTM / GA4 (chạy `gtm-xuat-ban` của workflow Google), bảng trong `docs/do-luong.md`; đổi `channel` thì kiểm trigger GTM / Ads đang đếm kênh cũ | `kiem-tra-seo.js` (mọi nút tel:, Zalo, Messenger, mở app có `data-track`/`data-pop`); GTM Preview / GA4 DebugView theo `docs/do-luong.md` mục Cách kiểm |
+| **Tên gọi, nhãn, câu khẳng định, số liệu** (đã xảy ra: "Chơi thử" → "Học thử"; câu số học viên phải gỡ) | Sửa cả `src/noi-dung.json` **và bản nháp đang có trong database Quản trị web** (nếu không, lần Xuất bản sau đưa chữ cũ trở lại: báo anh hoặc sửa trong Quản trị web), nhãn `method` của sự kiện GA4, ảnh chia sẻ, bài fanpage hẹn giờ; số liệu lấy từ biến app hoặc có nguồn thật | `grep -rn "<chữ cũ>"` cả hai repo; xem bản nháp trong Quản trị web |
+| **Chữ mới, khối mới** | Sửa được trong Quản trị web: `src/noi-dung.json` + ô trong `assets/admin/admin.js`; câu trong `render.js` chỉ là dự phòng (`U`/`UT`/`UJ`, `docs/chu-giao-dien.md`); bấm chữ trong khung xem trước mở đúng ô | `kiem-tra.js` (khung xem trước dựng được, bấm chữ mở ô sửa) |
+| **Giá, gói, quà, số tháng** | Không sửa ở web: sửa ở **admin app › Bán hàng › Bảng giá**, app build, rồi đồng bộ (8:00 hoặc bấm tay `dong-bo-app.yml`). Chữ web không ghi tay số: dùng biến `{leFrom}` `{le6}` `{le12}` `{full}` `{fullm}` `{thangLe}` `{thangLeDai}` `{thangFull}` `{thangMentor}` `{quaMentor}` `{quaModule}` `{perMonth}`. Kèm: **đồng bộ web ngay** (Thứ tự ở trên), tên gói, schema Offer, ảnh chia sẻ, landing có giá, bài fanpage hẹn giờ có nhắc giá | sau đồng bộ: `curl -s https://thetutors.edu.vn/ \| grep -o '[0-9.]*đ'` thấy giá mới; `kiem-tra-fanpage.js` (giá trong bài có nhắc app); xem trang học phí, popup trên điện thoại |
+| **Liên hệ** (hotline, Zalo, email, cơ sở), **tên thương hiệu** | Sửa ở admin app (`A.CONTACT`), không viết tay số trong `noi-dung.json`; rà `grep -rn "<số cũ>"` cả hai repo; schema `ContactPoint`, chân trang, landing, form lỗi chép sang Zalo; **fanpage** (thông tin trang, nút CTA, bài hẹn giờ, phần C); thương hiệu là **The Tutors** | `kiem-tra-seo.js` (mọi số, Zalo, email trên mọi trang khớp app); `kiem-tra-fanpage.js` |
+| **App đổi tính năng, giao diện** (thread app báo) | Web không hứa điều app không có; ảnh chụp lại từ app thật (`node scripts/sync-from-app.js ../itts-appweb`, bỏ `--chi-du-lieu`), clip `record-clips.js` nếu cảnh quay đổi; `IMGS`/`IMG_NAME` trong `assets/admin/admin.js` nếu thêm ảnh | xem `assets/img/app/` mới; tìm từ khóa tính năng trong `noi-dung.json`, `render.js` |
+| **App đổi giao diện, luồng có trong clip** (học buổi, sổ câu sai, luyện tập, thi thử, Hỏi Mentor...) | Tự quay lại clip từ app thật (`scripts/record-clips.js`, hoặc script quay clip mới khi có; cần ffmpeg): clip ngắn, tự lặp, không tiếng, nhẹ để trang tải nhanh; ảnh chờ `-300`/`-640` tự tạo; xem trên máy tính + điện thoại; báo trong mục "Đã đồng bộ kèm theo" | xem `assets/video/` mới tận mắt; `kiem-tra.js` |
+| **App đổi biến dữ liệu, route, class, `admin.css`** | `sync-from-app.js` (`SHOTS`, `HIDE`), `record-clips.js`, `og-image.js`, tiền tố `AD_CSS`/`AD_JS` trong `build.js` | `kiem-tra.js` (kiểu dáng Quản trị web đủ, không còn `.ad-`/`.qtr-`) |
+| **Máy chủ `server/`, bảng database** | Bảng mới tiền tố `web_`, thêm vào `LEAK` trong `dong-goi.js`, README "Máy chủ API"; `docs/bao-mat.md` nếu đụng đăng nhập | `TEST_DATABASE_URL=... node scripts/api-test.js` |
+| **Địa chỉ app** | Chỉ ô `settings.appUrl`; CSP `vercel.json` do `build.js` ghi; `docs/bao-tri.md` mục 7 | `kiem-tra.js` (CSP có gốc app, mọi link mở app trỏ đúng) |
+| **Mã đo lường, xác minh Google / Bing** | Chính sách bảo mật mục 1 tự ghi công cụ đang dùng (kiểm lại); không xóa mã xác minh đang dùng | xem `/chinh-sach-bao-mat/` |
+| **Workflow, phút GitHub Actions** | `docs/bao-tri.md` mục 8 (giữ miễn phí); không in bí mật ra nhật ký (repo công khai) | |
+| **Anh báo lỗi / góp ý ở một chỗ** | Tìm nguyên nhân gốc, rà web, Quản trị web, landing, app, fanpage cùng loại; thiết kế thì đúc vào docs/10 repo app | báo cáo ghi đã rà những đâu |
+
+## C. Fanpage ([page], không có repo; Graph API trang `1480702765125621` The Tutors Education, `2099160833665158` IELTS The Tutors)
+
+Tư liệu, ảnh đã làm: `/mnt/project-files/fanpage-tuan-thu/`. Lịch bài trên bảng theo dõi (`/mnt/project-files/bang-theo-doi/CACH-CAP-NHAT.md`). **Đăng, sửa, xóa bài, đổi ảnh bìa, đổi thông tin trang là việc công khai: cần anh duyệt nội dung trước.**
+
+| Khi đổi | Phải làm kèm | Kiểm bằng |
+|---|---|---|
+| **Ảnh bìa, ảnh đại diện** | Xem cả **điện thoại và máy tính** (Facebook cắt bìa khác nhau: chữ, logo nằm trong vùng an toàn giữa ảnh), độ nét (tải ảnh đủ lớn, bìa ≥ 1640 × 924, ảnh đại diện ≥ 720 × 720, PNG nếu có chữ nhỏ); thông tin liên hệ trên ảnh (ưu tiên **Zalo**) khớp app, web; tên thương hiệu The Tutors | người: chụp trang thật ở 390px và 1440px, xem tận mắt (script không kiểm ảnh) |
+| **Đăng bài, hẹn giờ bài** | Giọng The Tutors (`docs/giong-van.md`: không hứa chắc, không thúc ép, xưng "bạn"); không nói tính năng app **không có thật**, số liệu lấy từ app (số khóa, buổi, đề, giá); link về web / landing **đúng trang, có UTM** (`?utm_source=facebook&utm_medium=social&utm_campaign=...`); ảnh, video chụp từ app thật; **đặt lịch theo dõi** bình luận, tin nhắn sau khi bài lên (lượt nào cũng báo, kể cả khi ổn); cập nhật lịch trên bảng theo dõi | máy: `kiem-tra-fanpage.js` (số lạ, link không có trang, link thiếu UTM, giá ngoài bảng giá ở bài nhắc app, cụm thúc ép); người: đọc lại bài trên điện thoại |
+| **Giá, liên hệ, thương hiệu, tính năng đổi trên app / web** | Cập nhật fanpage: phần Giới thiệu, số điện thoại, email, website, **nút CTA** (Nhắn tin / Gọi / Zalo / Tìm hiểu thêm trỏ đúng), bài ghim, **bài đã hẹn giờ** còn nhắc cách cũ; bài đã đăng sai thông tin quan trọng thì báo anh để chọn sửa hay ẩn | máy: `kiem-tra-fanpage.js` (số điện thoại, email, website, địa chỉ trang; bài hẹn giờ); người: nút CTA, bài ghim, bài đã đăng (script chưa đọc) |
+| **Chạy quảng cáo trỏ về web** | Landing đúng (`noindex`, có ảnh chia sẻ riêng), UTM, sự kiện GTM / Pixel đếm được (`docs/do-luong.md`) | web `kiem-tra-seo.js`; GTM Preview |
+| **Việc theo dõi** (bài đã hẹn, bình luận, tin nhắn) | Thread tự đặt lịch kiểm định kỳ, lượt nào cũng báo | lịch đã tạo |
+
+Lệnh: `node scripts/kiem-tra-fanpage.js` (chỉ đọc; cần quyền đọc Graph API của trang, máy Claude có sẵn qua proxy; máy khác in "BỎ QUA"). Dòng **LỆCH** phải sửa (báo anh duyệt trước khi sửa trên Facebook), **XEM LẠI** là người đọc quyết định.
+
+## D. Kiểm tự động đang có
+
+- `scripts/kiem-tra-seo.js` (kiem-tra.js gọi đầu tiên, chạy riêng được): mỗi trang công khai, landing, 404 có title, description, og, twitter; canonical = og:url đúng tên miền; trang chính index, landing và 404 noindex; ảnh chia sẻ có thật, 1200×630, `?v=` khớp file, landing có ảnh riêng; một h1; JSON-LD đọc được; sitemap khớp trang cho lập chỉ mục; robots.txt; **số, Zalo, email khớp liên hệ app**; **nút liên hệ / mở app có `data-track` hoặc `data-pop`**. Cảnh báo độ dài tiêu đề, mô tả, tiêu đề chia sẻ trùng.
+- `scripts/kiem-tra.js`: lỗi JS từng trang (máy tính, điện thoại), bánh răng, landing có form + popup + không tràn, khung xem trước Quản trị web dựng được và bấm chữ mở ô sửa, kiểu dáng Quản trị web, CSP có gốc app.
+- `scripts/kiem-tra-fanpage.js` (chỉ đọc): số điện thoại, email, website, địa chỉ của trang; bài hẹn giờ (số lạ, link không có trang, thiếu UTM, giá, cụm thúc ép). Không kiểm ảnh bìa, ảnh đại diện, nút CTA, bài ghim, bài đã đăng.
+- `scripts/viec-kem-theo.js`: in việc kèm theo theo file vừa đổi.
+- Sau khi đăng: `kiem-tra-web-that.js` (workflow), `suc-khoe.js` (hằng ngày).

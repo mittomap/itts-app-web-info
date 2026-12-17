@@ -2,7 +2,7 @@
 
 > Phạm vi: **[web]** = web giới thiệu thetutors.edu.vn + Quản trị web + máy chủ `/api`. Repo `mittomap/itts-app-web-info` (công khai).
 > App học, admin app (`admin.html`), Cổng Mentor nằm ở repo khác: `mittomap/itts-appweb` (xem `docs/00-so-do-tri-thuc.md` bên đó).
-> File này là mục lục trỏ tới file thật, không thay README / docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 17/12/2026.
+> File này là mục lục trỏ tới file thật, không thay README / docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 17/12/2026 (thêm `docs/checklist-dong-bo.md`, `kiem-tra-seo.js`, `kiem-tra-fanpage.js`, `viec-kem-theo.js`).
 
 ## 1. Kiến trúc trong 6 dòng
 
@@ -24,7 +24,10 @@
 | `scripts/build.js` | Ghi `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `sitemap.xml`, `robots.txt`, `quan-tri/`; đổi tiền tố cho Quản trị web: CSS `.ad-`/`.qtr-` → `.qt-` (`AD_CSS`), JS `ad-` → `qt-` (`AD_JS`) |
 | `scripts/sync-from-app.js` | Mở `index.html` **đã build** của repo app trong Chromium (tham số đường dẫn; mặc định `../ITTs-Appweb` sai hoa thường trên Linux, luôn truyền `../itts-appweb`), đọc `window.App` → `src/app-data.json`, chép `src/admin/admin.css`, chụp ảnh `SHOTS` (ẩn phần tử theo `HIDE`) vào `assets/img/app/{may-tinh,dien-thoai}/` |
 | `scripts/og-image.js`, `scripts/record-clips.js` | Ảnh chia sẻ link `assets/img/og-*.jpg` (trang chủ, `og-vstep`, `og-aptis`, `og-lan-<đường dẫn landing>`; chữ lấy qua `render(...).og`, bố cục `render.ogHtml`, dựng mỗi lượt workflow); clip thao tác `assets/video/` (cần ffmpeg) |
-| `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database); có bước kiểm kiểu dáng Quản trị web (class `qt-` nào cũng có luật CSS) |
+| `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database); có bước kiểm kiểu dáng Quản trị web (class `qt-` nào cũng có luật CSS); gọi `kiem-tra-seo.js` trước |
+| `scripts/kiem-tra-seo.js` | Kiểm tĩnh trang đã dựng: title, description, og, twitter, canonical, ảnh chia sẻ (1200×630, `?v=` khớp file, landing ảnh riêng), h1, JSON-LD, sitemap, robots, liên hệ khớp app, nút liên hệ / mở app có `data-track`/`data-pop` |
+| `scripts/kiem-tra-fanpage.js` | Fanpage, CHỈ ĐỌC Graph API: số điện thoại, email, website, địa chỉ trang; bài hẹn giờ (số lạ, link, UTM, giá, cụm thúc ép). Máy không có quyền thì in BỎ QUA |
+| `scripts/viec-kem-theo.js` | In việc kèm theo (theo `docs/checklist-dong-bo.md`) từ các file vừa đổi so với `origin/main` |
 | `scripts/kiem-tra-web-that.js` | Sau khi đăng: mở Quản trị web trên tên miền thật, có lượt giả lập chặn quảng cáo |
 | `scripts/api-test.js`, `scripts/api-dev.js` | Kiểm thử API trên Postgres trống; chạy API + web trên máy dev |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`); kiểm sức khỏe hằng ngày (chỉ đọc) |
@@ -59,6 +62,7 @@
 
 | Loại việc | Đọc (`grep -n '^#' README.md` để tìm mục) |
 |---|---|
+| **Trước khi báo xong mọi việc (web, landing, đo lường, fanpage)** | **`docs/checklist-dong-bo.md`** (Danh sách việc kèm theo, mẫu báo cáo) |
 | Dữ liệu nào lấy từ app | README "Web luôn đi theo app" |
 | Tương tác trên trang, popup, Early bird | README "Phần tương tác trên trang", "Các khối bán hàng mới" |
 | Form tư vấn, Sheet | README "Form đăng ký tư vấn" |
@@ -89,4 +93,4 @@
 
 - Nơi chạy: https://thetutors.edu.vn (Vercel), dự phòng https://mittomap.github.io/itts-app-web-info/. Quản trị web: đường dẫn bí mật (`docs/bao-mat.md` nói cách tìm lại), không ghi vào repo.
 - Ảnh audit, báo cáo web: `/mnt/project-files/audit-web-gioi-thieu/`, `/mnt/project-files/web-gioi-thieu/`, `/mnt/project-files/landing-quang-cao/`. Bảng theo dõi: `/mnt/project-files/bang-theo-doi/`.
-- Fanpage ([page]) không thuộc repo này.
+- Fanpage ([page]) không có repo riêng; danh sách việc kèm theo của fanpage ở `docs/checklist-dong-bo.md` mục C và script chỉ đọc `scripts/kiem-tra-fanpage.js` nằm ở repo này.

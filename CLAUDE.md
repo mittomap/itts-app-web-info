@@ -12,13 +12,16 @@
 ```bash
 node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu từ app (bỏ --chi-du-lieu để chụp lại ảnh); repo app đặt cạnh repo này
 node scripts/build.js                                         # dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
-node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
+node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (SEO/og/sitemap/liên hệ qua kiem-tra-seo.js, mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/api-test.js   # khi sửa server/ (cần Postgres TRỐNG, script xóa bảng)
 ```
 
 File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`, ảnh tải lên `assets/img/up/` (`lay-noi-dung.js` chép từ database khi xuất bản, `docs/anh-tai-len.md`). Gốc app trong CSP `script-src` của `vercel.json` do `build.js` ghi theo `settings.appUrl` (Địa chỉ app học: ô DUY NHẤT giữ địa chỉ app, không viết cứng địa chỉ app ở chỗ khác).
 
 ## Đẩy code
+
+**Trước khi báo xong: chạy hết [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md)** (Danh sách việc kèm theo cho web, Quản trị web, landing, SEO, đo lường GTM/GA4 và **fanpage**; có mẫu báo cáo). Gợi ý nhanh: `node scripts/viec-kem-theo.js`; fanpage: `node scripts/kiem-tra-fanpage.js` (chỉ đọc). App: `docs/checklist-dong-bo.md` của repo app.
+
 
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song, và bot `itts-dong-bo` / Quản trị web cũng ghi vào `main`).
 2. `build.js` → `kiem-tra.js` → commit cả file sinh ra → `git push origin HEAD:main`. Không mở PR. Workflow `dong-bo-app.yml` tự dựng lại, kiểm tra, đăng Vercel + GitHub Pages. Không `vercel --prod` tay.

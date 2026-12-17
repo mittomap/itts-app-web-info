@@ -846,7 +846,7 @@ ${((U('privacy.s4', []) || []).length ? U('privacy.s4', []) : ['Yêu cầu trung
 </ul>
 ${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2${PK('extra.' + i + '.h')}>${T(x.h || '')}</h2><p${PK('extra.' + i + '.p')}>${T(String(x.p || '').replace(/\{company\}/g, CT.company || ''))}</p>`).join('\n')}
 <h2${PK('s5h')}>${PV('s5h', '5. Liên hệ về dữ liệu cá nhân')}</h2>
-<p>${esc(CT.company)}<br><a href="${zalo}">${zaloLabel}</a> · <a href="tel:${hotline}">${telLabel}</a> · ${PV('mailLabel', 'Email:')} <a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></p>
+<p>${esc(CT.company)}<br><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="tel:${hotline}" data-track="call">${telLabel}</a> · ${PV('mailLabel', 'Email:')} <a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></p>
 <p class="muted" style="font-size:14px;margin-top:24px"${PK('foot')}>${PV('foot', 'Trung tâm xử lý dữ liệu cá nhân theo quy định hiện hành của Việt Nam về bảo vệ dữ liệu cá nhân. Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo.')}</p>
 </article></div>`;
       return layout({ slug: 'chinh-sach-bao-mat/', navKey: 'privacy', title: String(U('privacy.seoTitle', 'Chính sách bảo mật | App ITTs · The Tutors')).replace(/\{company\}/g, CT.company || ''), desc: String(U('privacy.seoDesc', 'Website và app ITTs thu thập thông tin gì, dùng vào việc gì, lưu ở đâu và quyền của bạn với dữ liệu cá nhân.')).replace(/\{company\}/g, CT.company || ''), body, ld: [crumbLd([['Trang chủ', site], [fill(String(U('privacy.h1', 'Chính sách bảo mật')).replace(/\{company\}/g, CT.company || '')), site + 'chinh-sach-bao-mat/']])] });

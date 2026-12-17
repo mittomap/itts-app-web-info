@@ -4,6 +4,7 @@
       (khung này chạy scripts/render.js NGAY TRONG TRÌNH DUYỆT, không phải Node: dùng require, fs, __dirname... là hỏng,
       lỗi 16/12/2026 "require is not defined" lọt qua vì trước đây chỉ kiểm trang build sẵn).
    3) Bấm chữ trong khung xem trước mở đúng ô sửa.
+   0) Trước hết: SEO, ảnh chia sẻ, sitemap, liên hệ trên trang đã dựng (scripts/kiem-tra-seo.js, không cần trình duyệt).
    Quản trị web cần đăng nhập máy chủ (/api): ở đây giả lời /api ngay trong trình duyệt kiểm tra (tài khoản quản trị,
    chưa có bản nháp), không đụng database thật, không thêm cửa sau nào vào code chạy thật.
    Chạy: node scripts/kiem-tra.js   (cần Playwright có Chromium). Lỗi thì thoát mã 1. */
@@ -30,6 +31,8 @@ srv.listen(0, async () => {
   const B = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await chromium.launch(); let fail = 0;
   const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
+  /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
+  fail += require('./kiem-tra-seo.js').run(console.log).fail;
   /* Địa chỉ app học là ô duy nhất: gốc của nó phải có trong CSP script-src (build.js ghi vào vercel.json), nút mở app phải trỏ đúng địa chỉ đó */
   { const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')), app = String(C.settings.appUrl || '').trim().replace(/\/?$/, '/');
     const csp = (/script-src ([^;"]*)/.exec(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')) || [])[1] || '';

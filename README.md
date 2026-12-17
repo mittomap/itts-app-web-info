@@ -253,6 +253,8 @@ Rút ra từ bản đánh giá landing cũ:
 - Phần thu gọn mã (minify), header bảo mật: do thread bảo mật làm, xem mục của thread đó.
 - Nút liên hệ / mở app có `data-track`: khi điền mã trong `analytics`, trang tự ghi sự kiện `generate_lead` (GA4), chuyển đổi Google Ads, `Contact` (Meta, TikTok). Tham số `utm_*`, `gclid`, `fbclid` được giữ khi mở app.
 
+- **Kiểm tự động (17/12/2026):** `scripts/kiem-tra-seo.js` (kiem-tra.js gọi, CI chạy mỗi lần dựng) chặn khi trang thiếu title, description, og, twitter, canonical sai, ảnh chia sẻ không đúng 1200×630 hoặc `?v=` lệch file, landing thiếu ảnh riêng hay mất noindex, sitemap lệch, số điện thoại / Zalo / email khác liên hệ app, nút liên hệ / mở app thiếu `data-track`. Phần phải xem tận mắt (ảnh chia sẻ, Sharing Debugger sau khi đăng): `docs/checklist-dong-bo.md`.
+
 Việc cần làm để SEO tốt hơn:
 
 1. **Tên miền riêng** `thetutors.edu.vn`: đã gắn (16/12/2026), xem mục dưới. Canonical, sitemap, robots đã trỏ về tên miền này.
