@@ -45,7 +45,7 @@ Kể cả khi quá hạn, web **đang chạy vẫn sống**: Vercel chỉ chặn
 ## 4. Lịch bảo trì
 
 **Mỗi sáng, tự động (7:30 giờ Việt Nam):** workflow **Sức khỏe web** (`.github/workflows/suc-khoe-web.yml`) kiểm và ghi báo cáo vào issue **"Sức khỏe web (tự động)"** của repo (tab Issues). Mỗi lượt đều ghi, kể cả khi ổn. Có mục đỏ thì issue có thêm bình luận và GitHub gửi mail.
-Báo cáo gồm: tên miền trỏ đúng Vercel không (còn bản ghi sai 127.0.0.1 là đỏ), các trang mở được không, `www` chuyển hướng, máy chủ và database, đường nhận form (gửi thử một form thiếu tên, máy chủ phải từ chối, không tạo đăng ký giả), cổng đăng nhập Quản trị web, chứng chỉ HTTPS còn bao nhiêu ngày, dung lượng database và số đăng ký 7 ngày qua, lượt Actions đỏ trong 24 giờ, sao lưu gần nhất, phiên bản Node trên Vercel và ngày hết hỗ trợ, lỗ hổng thư viện.
+Báo cáo gồm: tên miền trỏ đúng Vercel không (còn bản ghi sai 127.0.0.1 là đỏ), các trang mở được không, `www` chuyển hướng, máy chủ và database, đường nhận form (gửi thử một form thiếu tên, máy chủ phải từ chối, không tạo đăng ký giả), cổng đăng nhập Quản trị web, chứng chỉ HTTPS còn bao nhiêu ngày, dung lượng database và số đăng ký 7 ngày qua, phút GitHub Actions (mục 8), lượt Actions đỏ trong 24 giờ, sao lưu gần nhất, phiên bản Node trên Vercel và ngày hết hỗ trợ, lỗ hổng thư viện.
 
 **Mỗi tuần (1 phút, ai cũng làm được):** mở issue "Sức khỏe web (tự động)". Đầu issue có 🟢 / 🟡 / 🔴. Xanh thì thôi. Vàng hay đỏ: xem mục 6.
 
@@ -117,7 +117,30 @@ Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản 
 
 Nếu tên miền mới không có dạng `app.<tên miền>`, `build.js` vẫn thêm gốc mới vào CSP nhưng không tự bỏ gốc cũ: xóa tay gốc cũ trong `vercel.json` (để lại cũng không hại gì).
 
+## 8. Giữ GitHub miễn phí (đo 17/12/2026)
+
+**Cả 2 repo (`itts-app-web-info` và `ITTs-Appweb`) đang CÔNG KHAI**, nên máy chạy tự động (GitHub Actions, máy chuẩn) **miễn phí, không giới hạn phút**. Đây là lý do chính GitHub đang tốn 0đ. **Đừng chuyển repo sang riêng tư** nếu không có kế hoạch giảm lịch chạy: gói Free của repo riêng tư chỉ có 2.000 phút/tháng cho cả tài khoản, mỗi việc làm tròn lên 1 phút.
+
+Đo thực tế 2 ngày 15–17/12/2026 (lúc đang sửa web và app liên tục), quy ra một tháng:
+
+| Repo | Việc chạy nhiều nhất | Phút/tháng (ước) |
+|---|---|---|
+| Web | Đồng bộ với app (chạy mỗi lần đẩy code, khoảng 60 lượt/ngày khi đang sửa nhiều) | ~4.400 |
+| Web | Các việc còn lại (tên miền, Google, sao lưu, sức khỏe, tường lửa, xuất bản, canh tấn công) | ~400 |
+| App | Dựng GitHub Pages + Kiểm tra và đưa lên (mỗi lần đẩy code) | ~6.100 |
+| App | Cập nhật mã Apps Script | ~400 |
+| **Cộng** | | **~11.300** (gấp hơn 5 lần 2.000 phút của repo riêng tư) |
+
+Khi **không ai sửa code** (đúng mục tiêu của tài liệu này), chỉ còn các lịch chạy: đồng bộ mỗi sáng (không đổi gì thì bỏ qua, khoảng 1–2 phút), sao lưu, sức khỏe, Apps Script mỗi ngày; kiểm tên miền mỗi 3 giờ; xuất bản và canh tấn công mỗi 10 phút. Nếu GitHub chạy đủ mọi lượt thì khoảng **9.000 phút/tháng**, chủ yếu do 2 việc mỗi 10 phút (mỗi lượt dù chỉ vài giây vẫn tính 1 phút). Với repo công khai con số này không tốn tiền.
+
+**Báo cáo sức khỏe mỗi sáng có mục "Phút GitHub Actions":** báo xanh khi cả 2 repo công khai. Nếu repo nào bị chuyển sang riêng tư, nó đếm phút 30 ngày qua: vàng khi quá 60% (1.200 phút), đỏ khi quá 1.800.
+
+**Nếu buộc phải chuyển sang riêng tư**, giảm theo thứ tự (dev làm): 1) "Xuất bản từ Quản trị web" và "Canh tấn công web" từ mỗi 10 phút xuống mỗi giờ (`cron` trong `.github/workflows/xuat-ban.yml`, `giam-sat-tan-cong.yml`); 2) "Kiểm tra tên miền" từ 3 giờ xuống 1 lần/ngày (báo cáo sức khỏe đã kiểm tên miền mỗi sáng); 3) app: tắt "pages-build-deployment" nếu GitHub Pages của app không còn dùng.
+
+**Lưu ý về lịch chạy của GitHub:** lịch dày (mỗi 10 phút, mỗi 3 giờ) là "cố gắng", GitHub hay trễ hoặc bỏ lượt khi quá tải. Đo 16–17/12/2026: "Xuất bản từ Quản trị web" chỉ tự chạy khoảng 2 lượt trong 14 giờ. Nên bấm Xuất bản trong Quản trị web có thể mất tới vài giờ mới lên web. Muốn lên ngay: tab Actions › Xuất bản từ Quản trị web › Run workflow.
+
 ## Nhật ký
 
 - 17/12/2026: nâng Node 20 → 26 (khớp cài đặt project Vercel) và các action GitHub (Node 20 hết hỗ trợ 30/4/2026; Vercel chặn đăng bản Node 20 từ 1/10/2026). Khóa cứng phiên bản thư viện, công cụ; không bật tự cập nhật. Lượt đồng bộ hằng ngày không đổi gì thì không đăng lại. Thêm kiểm tra sức khỏe mỗi sáng có báo cáo, sao lưu giữ 90 ngày kèm thử khôi phục, giữ lịch chạy khi lâu không ai sửa. Ảnh chia sẻ dùng phông tự host.
 - 17/12/2026: Thư viện ảnh (tải ảnh lên Quản trị web, bảng `web_images`, `docs/anh-tai-len.md`); địa chỉ app gom về một ô Địa chỉ app học, CSP tự theo (mục 7).
+- 17/12/2026: đo phút GitHub Actions của 2 repo (mục 8). Cả 2 công khai nên miễn phí; báo cáo sức khỏe thêm mục cảnh báo nếu repo bị chuyển riêng tư.
