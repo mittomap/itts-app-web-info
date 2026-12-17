@@ -179,14 +179,14 @@
     }, true);
   });
 
-  /* ---------- Chơi thử: một phần học mini như trong app ----------
+  /* ---------- Học thử: một phần học mini như trong app ----------
      Nối cặp, sắp xếp câu, chọn đáp án, đúng sai, lật thẻ (đã nhớ = đúng). Đúng: +XP, liền 3 câu lên combo (+XP thưởng). Sai: mất 1 tim, bé giải thích.
      Điểm XP mỗi câu, thưởng combo, số tim lấy đúng quy tắc của app (admin app › Cài đặt › Quy tắc học & điểm XP). */
   $$('[data-game]').forEach(function (box) {
     var sets = $$('.gm-set', box), qs = [], fb = $('.gm-fb', box), end = $('.gm-end', box), out = $('.gm-out', box), bar = $('.gm-bar', box);
     var xpR = +box.dataset.xpR || 10, xpC = +box.dataset.xpC || 5, H0 = +box.dataset.hearts || 5;
     var xpEl = $('[data-xp]', box), hEl = $('[data-hearts]', box), comboEl = $('.gm-combo', box), again = $('[data-again]', box);
-    /* Mỗi lượt chơi một bộ câu; chơi lại là sang bộ kế tiếp. Mỗi máy chơi tối đa data-max lượt (đếm khi trả lời câu đầu của bộ). */
+    /* Mỗi lượt làm một bộ câu; làm lại là sang bộ kế tiếp. Mỗi máy làm tối đa data-max lượt (đếm khi trả lời câu đầu của bộ). */
     var MAX = +box.dataset.max || 5, LIM = !box.hasAttribute('data-nolimit'), KEY = 'itts-web-game' + (document.body.dataset.exam ? '-' + document.body.dataset.exam : '');
     var mem = { plays: 0, next: 0 };
     try { mem = Object.assign(mem, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
@@ -221,7 +221,7 @@
         again.hidden = LIM && L <= 0;
         var last = $('.gm-last', end); if (last) last.hidden = !(LIM && L <= 0);
         if (sp) sp.textContent = (again.dataset.tpl || '').replace(/\{left\}/g, L);
-        track('try', 'Chơi thử xong ' + st.right + '/' + qs.length);
+        track('try', 'Học thử xong ' + st.right + '/' + qs.length);
       }
     };
     var say = function (ok, extra) {
@@ -235,7 +235,7 @@
       var nx = $('[data-next]', fb); nx.focus({ preventScroll: true });
     };
     var answer = function (ok, q, ext) {
-      if (!started) { started = true; mem.plays++; mem.next = cur + 1; save(); var pb = $('[data-pick="' + cur + '"]', box); if (pb) pb.classList.add('done'); track('try', 'Bắt đầu chơi thử, lượt ' + mem.plays); }
+      if (!started) { started = true; mem.plays++; mem.next = cur + 1; save(); var pb = $('[data-pick="' + cur + '"]', box); if (pb) pb.classList.add('done'); track('try', 'Bắt đầu học thử, lượt ' + mem.plays); }
       if (ok) {
         st.right++; st.streak++; st.best = Math.max(st.best, st.streak);
         st.xp += xpR + (st.streak >= 3 ? xpC : 0); xpEl.textContent = st.xp; pop(xpEl.parentNode);
@@ -362,11 +362,11 @@
     });
     $('[data-next]', fb).addEventListener('click', function () { show(st.i); var f = qs[st.i] && $('.gm-in,.opt,.gm-card,.tile,.gch', qs[st.i]); if (f) f.focus({ preventScroll: true }); });
     again.addEventListener('click', function () {
-      if (LIM && left() <= 0) { outView(); track('try', 'Hết lượt chơi thử'); return; }
+      if (LIM && left() <= 0) { outView(); track('try', 'Hết lượt học thử'); return; }
       useSet(cur + 1); show(0);
       var f = $('.gm-in,.opt,.gm-card,.tile,.gch', qs[0]); if (f) f.focus({ preventScroll: true });
     });
-    /* Người xem tự chọn bộ câu muốn chơi; đang chơi dở mà đổi bộ thì lượt đó vẫn tính */
+    /* Người xem tự chọn bộ câu muốn làm; đang làm dở mà đổi bộ thì lượt đó vẫn tính */
     $$('[data-pick]', box).forEach(function (b) {
       b.addEventListener('click', function () {
         if (LIM && left() <= 0) { outView(); return; }

@@ -7,7 +7,7 @@
 ## 1. Kiến trúc trong 6 dòng
 
 - Trang công khai là HTML tĩnh dựng sẵn: `scripts/build.js` gọi hàm thuần `render(C, D, env)` trong `scripts/render.js` với `C` = `src/noi-dung.json` (chữ của web) và `D` = `src/app-data.json` (dữ liệu lấy từ app).
-- Tương tác phía người xem (chơi thử, lập lộ trình, popup đăng ký, Early bird, hỏi đáp...): một file `assets/js/site.js`. Kiểu: `assets/css/site.css`.
+- Tương tác phía người xem (học thử, lập lộ trình, popup đăng ký, Early bird, hỏi đáp...): một file `assets/js/site.js`. Kiểu: `assets/css/site.css`.
 - Máy chủ: `api/index.js` (hàm Vercel) → `server/app.js` (mọi route `/api/*` và trang quản trị ở đường dẫn bí mật), `server/db.js`, bảng ở `server/migrations/*.sql` (chỉ bảng `web_*`, database dùng chung với dev).
 - Quản trị web: mã nguồn `assets/admin/admin.js` + `web-admin.css` + `admin.css` (chép từ app) + `canh-gac.js`; `build.js` gói thành `quan-tri/` (`trang.js`, `trang.css`, `render.js`, `du-lieu.js`, `index.html`). Xem trước = chạy `render.js` ngay trong trình duyệt.
 - Đăng: `vercel.json` (`npm run build && node scripts/dong-goi.js public`); `dong-goi.js` chỉ chép trang công khai, thu gọn, bỏ chú thích; trang quản trị do máy chủ trả.
@@ -17,7 +17,7 @@
 
 | Đường dẫn | Lo việc gì |
 |---|---|
-| `src/noi-dung.json` | Mọi chữ, khối, hỏi đáp, chơi thử, landing (`landings`), liên kết, mã quảng cáo, `earlyWeb`, `appUrl` |
+| `src/noi-dung.json` | Mọi chữ, khối, hỏi đáp, học thử, landing (`landings`), liên kết, mã quảng cáo, `earlyWeb`, `appUrl` |
 | `src/app-data.json` | SINH RA bởi `sync-from-app.js`: khóa, buổi, giá, Early bird, liên hệ, bé, cấu trúc đề... của app (`appCommit` = commit app đã lấy) |
 | `src/sitemap-ngay.json` | SINH RA bởi `build.js`: ngày sửa từng trang cho sitemap |
 | `scripts/render.js` | Bố cục mọi trang, khối, landing (chạy cả Node và trình duyệt) |
@@ -41,11 +41,11 @@
 
 | Muốn đổi | Sửa ở |
 |---|---|
-| Chữ, ảnh, bật tắt khối, chơi thử, landing | Quản trị web (`src/noi-dung.json`) + ô tương ứng trong `assets/admin/admin.js` nếu là trường mới |
+| Chữ, ảnh, bật tắt khối, học thử, landing | Quản trị web (`src/noi-dung.json`) + ô tương ứng trong `assets/admin/admin.js` nếu là trường mới |
 | Hỏi đáp | `faq` (chung) và `exams.<VSTEP\|APTIS>.faq` (riêng trang kỳ thi) trong `src/noi-dung.json`; tên chủ đề `sections.hoi-dap.groupNames` |
 | Bố cục một khối / trang / landing | `scripts/render.js` (+ `site.css`, `site.js` nếu có tương tác) |
 | Chữ popup đăng ký, form | `leadPop`, `leadForm` trong `src/noi-dung.json` (Quản trị web › Khối giá & đăng ký › Popup & form đăng ký); câu dự phòng ở `popBlock` trong `render.js`; ý "Chưa chắc, cần tư vấn" để trống thì lấy `A.CONSULT` của app (admin app › Bán hàng › Được tư vấn trước) |
-| Hành vi popup, form, chơi thử, lập lộ trình, Early bird trên trang | `assets/js/site.js` |
+| Hành vi popup, form, học thử, lập lộ trình, Early bird trên trang | `assets/js/site.js` |
 | Early bird trên web | Mặc định theo app (`A.EARLY`, admin app › Bán hàng › Early bird); Quản trị web › Ưu đãi & ra mắt › Early bird trên web chọn Theo app / Web tự đặt / Tắt (`earlyWeb`) |
 | Lưu form, đăng nhập, tài khoản, xuất bản, Yêu cầu tư vấn (bảng `web_leads`) | `server/app.js`; bảng mới: thêm `server/migrations/00N_*.sql` (tên bảng bắt buộc tiền tố `web_`), thêm tên vào `LEAK` trong `scripts/dong-goi.js`, cập nhật bảng trong README mục "Máy chủ API" |
 | Menu và trang của Quản trị web | `assets/admin/admin.js` (`web-admin.css` cho kiểu riêng) |

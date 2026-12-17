@@ -7,7 +7,7 @@
 
 Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)**. README dài (hơn 340 dòng): dùng `grep -n` tìm mục, đừng đọc hết.
 
-## Lệnh (Node 24, `npm ci`; Playwright KHÔNG có trong package.json: `npm install --no-save playwright@1.66.0` như CI, máy có sẵn Chromium thì khỏi `playwright install`)
+## Lệnh (Node theo `engines` trong package.json, hiện 26.x; `npm ci`; Playwright KHÔNG có trong package.json: `npm install --no-save playwright@1.66.0` như CI, máy có sẵn Chromium thì khỏi `playwright install`)
 
 ```bash
 node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu từ app (bỏ --chi-du-lieu để chụp lại ảnh); repo app đặt cạnh repo này
