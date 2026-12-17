@@ -17,6 +17,8 @@ const call = async (method, path, body) => {
   if (!proj.ok) { console.log('::error::Không mở được project (' + proj.status + ')'); process.exit(1); }
   const amp = q ? '&' + q.slice(1) : '';
   const sec = proj.j.security || {};
+  { const tid = q ? q.slice(8) : ''; const acc = tid ? await call('GET', `/v2/teams/${tid}`) : await call('GET', '/v2/user');
+    const b = tid ? (acc.j || {}).billing : ((acc.j || {}).user || {}).billing; console.log('Gói Vercel:', (b && b.plan) || '(không đọc được)', tid ? '(team)' : '(tài khoản cá nhân)'); }
   console.log('Attack Challenge Mode:', sec.attackModeEnabled ? 'ĐANG BẬT' + (sec.attackModeActiveUntil ? ' tới ' + new Date(sec.attackModeActiveUntil).toISOString() : '') : 'tắt');
   const fw = await call('GET', `/v1/security/firewall/config/active?projectId=${P}${amp}`);
   const cfg = fw.ok ? fw.j || {} : {};

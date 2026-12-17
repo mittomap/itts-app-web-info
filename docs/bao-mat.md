@@ -51,6 +51,15 @@ Màn đen "verifying your browser" là **Vercel Firewall** (Attack Challenge Mod
 - Làm tay: vercel.com › project › **Firewall** › tắt **Attack Challenge Mode**; mục **Bot Management**: Bot Protection để **Log** (hoặc Off); xem tab **Rules** không có luật Challenge áp cho mọi đường dẫn.
 - Chỉ bật Attack Challenge Mode khi đang bị tấn công thật, và tắt ngay khi hết. Chống spam form và dò mật khẩu đã có ở máy chủ (bảng trên), không cần màn thử thách.
 
+### Tự canh tấn công (workflow `giam-sat-tan-cong.yml`, 10 phút/lần)
+
+- **Vercel tự chống DDoS sẵn** (mọi gói, không cần bật): lọc tấn công tầng mạng và lượng truy cập dồn dập ở tầng web trước khi tới trang. Trang công khai là file tĩnh trên CDN của Vercel nên rất khó làm sập.
+- **Lớp của mình:** mỗi 10 phút mở trang chủ và `/api/health` (trục trặc = lỗi 5xx, không mở được, hoặc chậm quá 8 giây), đọc database 15 phút gần nhất: lượt đăng nhập sai (ngưỡng 150), số máy đăng nhập sai (30), lượt gửi form (80). Ngưỡng đặt cao để ngày chạy quảng cáo đông khách không bật nhầm; đổi bằng biến `NG_DANG_NHAP_SAI`, `NG_MAY_DANG_NHAP_SAI`, `NG_DANG_KY` trong workflow.
+- Có dấu hiệu dồn dập: mở issue **Cảnh báo tấn công web (tự động)** (GitHub gửi mail). Máy chủ vốn đã tự chặn (khóa dò mật khẩu, giới hạn form) nên chỉ báo.
+- Web trục trặc 2 lượt liền **và** có dấu hiệu dồn dập: tự bật Attack Challenge Mode 60 phút, Vercel tự tắt khi hết hạn; còn bị thì lượt sau bật tiếp. Web trục trặc mà không có dấu hiệu tấn công (lỗi code, database, Vercel) thì không bật màn chặn, chỉ mở issue **Web trục trặc (tự động)**.
+- Không đọc được lượng truy cập trang tĩnh của Vercel qua API ở gói hiện tại, nên tín hiệu lấy từ máy chủ của mình. Nhật ký công khai không in IP, số điện thoại.
+- Giới hạn: repo công khai nên phút GitHub Actions miễn phí, không hết; lịch chạy của GitHub có thể trễ vài phút lúc đông. Attack Challenge Mode, Bot Protection có ở mọi gói Vercel; luật tường lửa tự đặt (vd. giới hạn tần suất riêng cho `/api`) gói Hobby có ít luật hơn Pro, hiện chưa cần vì máy chủ đã tự giới hạn.
+
 ## Việc còn cần người làm
 
 - **Anh, ngay:** đăng nhập Quản trị web và đổi mật khẩu tài khoản `admin` nếu chưa đổi (mật khẩu tạm `admin` có trong repo công khai). Sau bản này, mật khẩu tạm chưa đổi sẽ hết hạn sau 3 ngày.

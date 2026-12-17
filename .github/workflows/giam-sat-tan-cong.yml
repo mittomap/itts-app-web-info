@@ -1,0 +1,37 @@
+# Tự canh tấn công, 10 phút một lượt: web còn sống không, có dồn dập đăng nhập sai hay gửi form không.
+# Có dấu hiệu thì mở issue "Cảnh báo tấn công web (tự động)" (GitHub gửi mail). Web trục trặc 2 lượt liền VÀ có dấu hiệu thì
+# tự bật Attack Challenge Mode của Vercel 60 phút (Vercel tự tắt khi hết hạn). Chi tiết, ngưỡng: docs/bao-mat.md, scripts/giam-sat-tan-cong.js.
+# Nhật ký công khai: script không in IP, số điện thoại.
+name: Canh tấn công web
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: giam-sat-tan-cong
+  cancel-in-progress: false
+
+jobs:
+  canh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      URL_DATABASE: ${{ secrets.URL_DATABASE }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --omit=dev --no-audit --no-fund >/dev/null
+      - name: Canh
+        run: node scripts/giam-sat-tan-cong.js
