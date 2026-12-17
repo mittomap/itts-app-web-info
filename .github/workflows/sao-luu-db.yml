@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:   # database tạm để thử khôi phục, mất khi lượt chạy xong
-        image: postgres:17
+        image: postgres:18
         env:
           POSTGRES_USER: thu
           POSTGRES_PASSWORD: thu
@@ -44,8 +44,8 @@ jobs:
           set -o pipefail
           mkdir -p sao-luu
           F=sao-luu/web-db-$(date -u +%Y%m%d-%H%M).sql.gz.gpg
-          # pg_dump bản mới (chạy trong Docker) đọc được database bản cũ hơn
-          docker run --rm -e URL_DATABASE postgres:17 sh -c 'pg_dump --no-owner --no-privileges -t "public.web_*" "$URL_DATABASE"' \
+          # pg_dump phải cùng hoặc mới hơn bản Postgres của database (Neon đang chạy 18, 12/2026). Neon nâng lên 19 thì đổi các dòng postgres:18 thành postgres:19
+          docker run --rm -e URL_DATABASE postgres:18 sh -c 'pg_dump --no-owner --no-privileges -t "public.web_*" "$URL_DATABASE"' \
             | gzip -9 \
             | gpg --batch --yes --symmetric --cipher-algo AES256 --pinentry-mode loopback --passphrase-fd 3 -o "$F" 3<<<"$BACKUP_PASSPHRASE"
           SZ=$(stat -c %s "$F"); echo "Đã sao lưu: $(basename "$F") ($SZ byte, đã mã hóa)"
@@ -57,12 +57,12 @@ jobs:
           set -o pipefail
           F=$(ls sao-luu/*.gpg)
           gpg --batch --quiet --decrypt --pinentry-mode loopback --passphrase-fd 3 "$F" 3<<<"$BACKUP_PASSPHRASE" | gunzip > /tmp/khoi-phuc.sql
-          docker run --rm --network host -v /tmp/khoi-phuc.sql:/k.sql postgres:17 \
+          docker run --rm --network host -v /tmp/khoi-phuc.sql:/k.sql postgres:18 \
             psql -q -v ON_ERROR_STOP=1 "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -f /k.sql >/dev/null
-          docker run --rm --network host postgres:17 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c \
+          docker run --rm --network host postgres:18 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c \
             "select string_agg(table_name || ': ' || (xpath('/row/c/text()', query_to_xml('select count(*) as c from ' || quote_ident(table_name), false, true, '')))[1]::text, ', ' order by table_name) from information_schema.tables where table_schema = 'public'" > /tmp/dem.txt
-          NB=$(docker run --rm --network host postgres:17 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c "select count(*) from information_schema.tables where table_schema = 'public' and table_name like 'web\_%'")
-          NU=$(docker run --rm --network host postgres:17 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c "select count(*) from web_users")
+          NB=$(docker run --rm --network host postgres:18 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c "select count(*) from information_schema.tables where table_schema = 'public' and table_name like 'web\_%'")
+          NU=$(docker run --rm --network host postgres:18 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c "select count(*) from web_users")
           echo "Khôi phục thử: $NB bảng web_*; số dòng: $(cat /tmp/dem.txt)"
           echo "### Sao lưu và thử khôi phục: được ($NB bảng web_*, $NU tài khoản quản trị)" >> $GITHUB_STEP_SUMMARY
           [ "$NB" -ge 3 ] && [ "$NU" -ge 1 ] || { echo "::error::Bản sao lưu khôi phục ra thiếu bảng hoặc không có tài khoản quản trị"; exit 1; }
