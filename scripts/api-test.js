@@ -132,6 +132,14 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('PUT', '/api/content/draft', { data: Object.assign({}, C1, { settings: { siteName: 'Bản 2' } }), rev: 1 }, ed);
   await call('POST', '/api/content/publish', {}, ed);
   r = await call('POST', '/api/content/restore', { id: 1 }, ed); assert.strictEqual(r.body.draft.data.settings.siteName, 'Bản 1'); assert.strictEqual(r.body.versions.length, 2); ok('quay lại bản cũ');
+  /* Bản nháp cũ chưa có chủ đề hỏi đáp: máy chủ bổ sung theo src/noi-dung.json khi đọc và khi xuất bản */
+  { const R = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'noi-dung.json'), 'utf8')); const q0 = (R.faq || [])[0];
+    if (q0 && ((R.sections || {})['hoi-dap'] || {}).groupNames) {
+      const old = { settings: { siteName: 'Bản cũ' }, sections: { 'hoi-dap': { on: true } }, faq: [{ q: q0.q, a: 'x' }] };
+      r = await call('GET', '/api/content', undefined, ed); r = await call('PUT', '/api/content/draft', { data: old, rev: r.body.draft.rev }, ed);
+      r = await call('GET', '/api/content', undefined, ed); assert.deepStrictEqual(r.body.draft.data.sections['hoi-dap'].groupNames, R.sections['hoi-dap'].groupNames); assert.strictEqual(r.body.draft.data.faq[0].g, q0.g);
+      await call('POST', '/api/content/publish', {}, ed); r = await call('GET', '/api/content', undefined, ed); assert.strictEqual(r.body.live.faq[0].g, q0.g); ok('bản nháp cũ thiếu chủ đề hỏi đáp: tự bổ sung khi đọc và khi xuất bản');
+    } }
 
   /* Đường dẫn bí mật của trang quản trị */
   r = await call('GET', '/api/__trang?s=quan-tri&d=1'); assert.strictEqual(r.status, 200); assert.ok(/Quản trị website/.test(r.text)); assert.ok(/noindex/.test(r.headers.get('x-robots-tag'))); assert.ok(/frame-ancestors 'none'/.test(r.headers.get('content-security-policy'))); ok('chưa đặt đường dẫn: trang quản trị ở /quan-tri/, có noindex, CSP');

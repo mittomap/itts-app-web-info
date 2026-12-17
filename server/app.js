@@ -280,12 +280,13 @@ const okContent = (d) => {
 };
 const verRow = (r) => r && { id: +r.id, note: r.note, by: r.by || '', at: r.created_at, deployedAt: r.deployed_at };
 const DRAFT_SQL = 'select d.data, d.rev, d.updated_at, u.username as by from web_content_draft d left join web_users u on u.id = d.updated_by where d.id = 1';
-const draftRow = (d) => d && { data: d.data, rev: d.rev, at: d.updated_at, by: d.by || '' };
+const { upgrade } = require('./nang-cap-noi-dung');
+const draftRow = (d) => d && { data: upgrade(d.data), rev: d.rev, at: d.updated_at, by: d.by || '' };
 
 async function getContent() {
   const d = (await db.q(DRAFT_SQL)).rows[0];
   const vs = (await db.q('select v.id, v.note, v.created_at, v.deployed_at, u.username as by from web_content_versions v left join web_users u on u.id = v.by_id order by v.id desc limit 30')).rows;
-  const live = vs.length ? (await db.q('select data from web_content_versions where id = $1', [vs[0].id])).rows[0].data : null;
+  const live = vs.length ? upgrade((await db.q('select data from web_content_versions where id = $1', [vs[0].id])).rows[0].data) : null;
   return { draft: draftRow(d) || null, published: verRow(vs[0]) || null, live, versions: vs.map(verRow) };
 }
 async function saveDraft(me, b) {
@@ -304,6 +305,7 @@ async function publish(me, b) {
   if (!d) fail(400, 'no_draft', 'Chưa có bản nháp để xuất bản: bấm Lưu thay đổi trước');
   /* Người xuất bản phải đang xem đúng bản nháp mới nhất (người khác vừa lưu thì xem lại trước) */
   if (b.rev != null && +b.rev !== d.rev) fail(409, 'stale', `Bản nháp vừa được ${d.by || 'người khác'} lưu lúc ${new Date(d.updated_at).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' })}. Đã tải bản mới, xem lại rồi bấm Xuất bản.`);
+  d.data = upgrade(d.data); /* bản nháp cũ thiếu trường mới (chủ đề hỏi đáp…): bổ sung trước khi xuất bản */
   const last = (await db.q('select data from web_content_versions order by id desc limit 1')).rows[0];
   if (last && JSON.stringify(last.data) === JSON.stringify(d.data)) fail(400, 'same', 'Bản nháp giống hệt bản đã xuất bản, không có gì để xuất bản');
   const r = await db.q('insert into web_content_versions (data, note, by_id) values ($1, $2, $3) returning id, note, created_at, deployed_at', [JSON.stringify(d.data), clip(b.note, 200), me.id]);
