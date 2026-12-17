@@ -28,7 +28,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`) |
 | Bộ line icon | `A.icon` |
 | 12 ảnh máy tính + 12 ảnh điện thoại (gồm Sổ tay, Hỏi Mentor) | chụp thật từ app (tài khoản mẫu; ảnh APTIS chụp khi học viên mẫu có thêm khóa APTIS), ẩn nút sửa trực tiếp, bánh răng Quản trị và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
-| 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
+| 6 clip thao tác (học một buổi, đọc hiểu, sổ câu sai, thi thử VSTEP + APTIS) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
 | Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom. Trình duyệt đã tự thu nhỏ (Ctrl −, tỉ lệ màn hình nhỏ) thì web bớt phần thu 90% như app (16/12/2026); chữ nhỏ nhất 12px, theo docs/10 của repo app |
@@ -42,7 +42,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
 node scripts/og-image.js                         # ảnh chia sẻ 1200x630 cho Facebook, Zalo (chữ từ noi-dung.json; --thu DIR: trang chủ ở 3 kiểu)
-node scripts/record-clips.js ../ITTs-Appweb     # quay lại 4 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
+node scripts/record-clips.js ../ITTs-Appweb     # quay lại 6 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
 node scripts/build.js                            # dựng các trang HTML, sitemap, robots
 node scripts/kiem-tra.js                         # BẮT BUỘC trước khi đẩy: mở mọi trang web và khung xem trước của Quản trị web (máy tính + điện thoại)
 python3 -m http.server 8000                      # xem thử ở http://localhost:8000
@@ -58,7 +58,8 @@ Khi app thêm màn hình hay tính năng đáng khoe: thêm dòng vào `SHOTS` t
 
 Trang web vẫn là HTML tĩnh; mọi tính năng dưới đây chạy ngay trên trình duyệt người xem (`assets/js/site.js`), chỉ riêng gửi form Đăng ký tư vấn gọi máy chủ `/api/leads`:
 
-- **Xem app chạy**: clip quay thật, tự chạy khi cuộn tới, xem hết một clip tự sang tab sau. Máy bật giảm chuyển động thì không tự chạy.
+- **Xem app chạy**: clip quay thật, tự chạy khi cuộn tới, xem hết một clip tự sang tab sau. Máy bật giảm chuyển động thì không tự chạy. Landing Đăng ký nhanh dùng cùng thành phần cho khối "Học trên app ITTs thế nào?" (17/12/2026).
+- **Chi tiết khóa** (17/12/2026): bấm thẻ khóa hoặc "Xem chi tiết" mở popup (điện thoại trượt từ dưới lên): hợp với ai, học xong làm được gì, học phí, mốc kiểm tra, bước tiếp theo, nút Đăng ký khóa này. Nội dung lấy từ Trang giới thiệu khóa của admin app. Chi tiết, bảng hiệu ứng tương tác: `docs/hieu-ung.md`.
 - **Làm thử**: bài đọc thật của app, chấm đúng sai, tô sáng đoạn chứa đáp án, bé đồng hành nói và giải thích, cộng XP như app.
 - **Lập lộ trình thử**: chọn kỳ thi, trình độ, bậc cần đạt, ngày thi, phút học mỗi ngày; tính khóa nên học, số buổi, số tuần, kịp hay không và học phí tham khảo từ đúng số buổi, giá gói của app.
 - **Quy đổi điểm VSTEP** (trang VSTEP): trung bình 4 kỹ năng làm tròn 0,5, xếp bậc theo bảng Quy đổi điểm của app.

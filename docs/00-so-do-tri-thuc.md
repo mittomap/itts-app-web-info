@@ -51,6 +51,8 @@
 | Bố cục một khối / trang / landing | `scripts/render.js` (+ `site.css`, `site.js` nếu có tương tác) |
 | Chữ popup đăng ký, form | `leadPop`, `leadForm` trong `src/noi-dung.json` (Quản trị web › Khối giá & đăng ký › Popup & form đăng ký); câu dự phòng ở `popBlock` trong `render.js`; ý "Chưa chắc, cần tư vấn" để trống thì lấy `A.CONSULT` của app (admin app › Bán hàng › Được tư vấn trước) |
 | Hành vi popup, form, học thử, lập lộ trình, Early bird trên trang | `assets/js/site.js` |
+| Popup Chi tiết khóa (thẻ khóa) | Nội dung: **admin app** › Khóa học › khóa › Trang giới thiệu (`courses[].info`); chữ tiêu đề: Quản trị web › Các khóa, cấu trúc đề (`sections.khoa-hoc.ci*`); bố cục `coursePop` trong `render.js`. `docs/hieu-ung.md` |
+| Clip minh họa (`assets/video/`) | Kịch bản `CLIPS` trong `scripts/record-clips.js` (workflow tự quay lại khi app đổi); ảnh nào phát clip: `CLIP_OF` trong `render.js` |
 | Early bird trên web | Mặc định theo app (`A.EARLY`, admin app › Bán hàng › Early bird); Quản trị web › Ưu đãi & ra mắt › Early bird trên web chọn Theo app / Web tự đặt / Tắt (`earlyWeb`) |
 | Lưu form, đăng nhập, tài khoản, xuất bản, Yêu cầu tư vấn (bảng `web_leads`) | `server/app.js`; bảng mới: thêm `server/migrations/00N_*.sql` (tên bảng bắt buộc tiền tố `web_`), thêm tên vào `LEAK` trong `scripts/dong-goi.js`, cập nhật bảng trong README mục "Máy chủ API" |
 | Menu và trang của Quản trị web | `assets/admin/admin.js` (`web-admin.css` cho kiểu riêng) |
@@ -74,6 +76,7 @@
 | CI/CD, Vercel, tên miền | README "Triển khai tự động", "Tên miền riêng" |
 | Vận hành lâu dài, báo cáo sức khỏe, sao lưu, phút GitHub Actions (giữ miễn phí) | `docs/bao-tri.md` (mục 8: phút Actions) |
 | Landing quảng cáo | `docs/landing-quang-cao.md` |
+| Hiệu ứng tương tác (hover, nhấn, đang gửi, popup), popup Chi tiết khóa, clip minh họa quay từ app (dùng ở đâu, tự quay lại khi app đổi) | `docs/hieu-ung.md` |
 | Đo lường (GTM, GA4, Search Console, sự kiện, tài khoản máy web-bot) | `docs/do-luong.md`; danh sách sự kiện, tham số dùng chung: `src/do-luong.json`; kiểm khớp với web: `scripts/kiem-tra-do-luong.js` (chạy trong `kiem-tra.js`) |
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
 | Tải ảnh lên (logo, biểu tượng tab, ảnh chia sẻ, ảnh khối, Thư viện ảnh, bảng `web_images`) | `docs/anh-tai-len.md` |

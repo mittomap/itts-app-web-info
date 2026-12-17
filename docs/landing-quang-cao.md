@@ -66,7 +66,7 @@ Nguồn: [Prep, Cam kết đầu ra VSTEP](https://prepedu.com/vi/vstep/score-gu
 ## v1 thêm ảnh app và dải giá (17/12/2026, anh chọn)
 
 Anh hỏi sao v1 ngắn: v1 cố ý ngắn cho người đã biết trung tâm (quảng cáo nhắm lại, quảng cáo lấy số). Anh chọn thêm cho người lạ:
-- Khối "Học trên app ITTs thế nào?": 3 thẻ, mỗi thẻ một ảnh app thật trong khung điện thoại (dùng lại thẻ `.gd-steps .has-shot` của khối Học từng bước trang chủ), thay cho 1 ảnh lớn đơn lẻ. Ảnh sửa ở Quản trị web › Landing › v1 › Các thẻ › Ảnh app (`feats[].img`; `{exImg}` = vstep/aptis theo kỳ thi của landing, ảnh thi thử đúng kỳ thi). Bỏ ô cũ "Ảnh app cạnh các thẻ".
+- Khối "Học trên app ITTs thế nào?" (17/12/2026, lần 2): 3 thẻ ý chính bấm được, điện thoại bên cạnh phát **clip quay thật từ app** của thẻ đang chọn (buổi học, sổ câu sai, thi thử theo kỳ thi), hết clip tự sang thẻ sau; dùng đúng thành phần Xem app chạy của trang chủ (`.demo`). Thay cho bản 3 ảnh tĩnh làm cùng ngày, theo yêu cầu landing có video / ảnh động. Ảnh/clip mỗi thẻ: Quản trị web › Landing › v1 › Khối Học trên app › Các thẻ › Ảnh app (`{exImg}` = vstep/aptis). Landing Một buổi học: các bước có clip thì phát clip. Màn đầu mọi landing giữ ảnh tĩnh (điểm tốc độ). Chi tiết: `docs/hieu-ung.md`.
 - Dải giá (`priceStrip`, giá tự lấy từ bảng giá chung, ghi theo khóa và cả lộ trình, không "/tháng") ngay dưới, rộng bằng hàng thẻ; nút "Hỏi gói hợp với bạn" cuộn về form đầu trang.
 - Câu yên tâm chọn icon theo nội dung (Zalo, gọi, đổi khóa) thay vì theo vị trí.
 - Người duyệt độc lập lưu ý: khi Early bird chạy, dải giá đổi sang giá ưu đãi còn dòng "Từ … một khóa" đầu trang vẫn là giá thường (không sai, vì là "từ" giá gốc) — cần xem lại lúc bật Early bird; nút dải giá chưa ghi nguồn riêng cho lead.

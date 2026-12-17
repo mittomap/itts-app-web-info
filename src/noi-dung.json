@@ -616,7 +616,21 @@
    "goalTag": "MỤC TIÊU",
    "mainTag": "Nên chọn",
    "sesUnit": "buổi",
-   "minUnit": "phút/buổi"
+   "minUnit": "phút/buổi",
+   "ciLink": "Xem chi tiết",
+   "ciWho": "Hợp với bạn nếu",
+   "ciCan": "Học xong, bạn có thể",
+   "ciChecks": "Kiểm tra và thi thử trong khóa",
+   "ciNext": "Học xong thì đi tiếp",
+   "ciPrice": "Học phí",
+   "ciFull": "Hoặc cả lộ trình {n} khóa ({goi})",
+   "ciBtn": "Đăng ký khóa này",
+   "ciPlans": "So sánh các gói học phí",
+   "ciLevel": "{from} → {to}",
+   "ciFrom": "Học phí từ {gia} một khóa, trả một lần",
+   "ciTest": "Chưa biết trình độ của mình? Nhắn để được kiểm tra đầu vào",
+   "ciPay": "Trả một lần cho cả thời hạn học, không đóng theo tháng.",
+   "ciMock": "Mock là bài thi thử đủ cấu trúc đề thật, làm trên máy, có đáp án và tiêu chí tự chấm."
   },
   "cau-truc-de": {
    "on": true,

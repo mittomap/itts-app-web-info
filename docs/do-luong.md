@@ -34,13 +34,14 @@ Web tự đẩy sự kiện vào GTM khi người xem làm các việc sau. GTM 
 | `contact` | Bấm Nhắn Zalo, Gọi hotline, Messenger, fanpage, Gửi lộ trình; hoặc form lỗi phải chép sang Zalo | Người quan tâm nhưng chưa để lại số |
 | `select_content` | Bấm Mở app học | |
 | `try_demo` | Học thử trên web: bắt đầu, làm xong, hết lượt | Không tính là liên hệ |
+| `view_item` | Mở popup Chi tiết khóa (bấm thẻ khóa hoặc "Xem chi tiết" ở trang VSTEP, APTIS, landing Một kỳ thi, Thi gấp); `method` = tên khóa | Từ 17/12/2026. Đo khóa nào được xem nhiều, không phải chuyển đổi. Trigger, thẻ `ITTs · GA4 view_item` do bot tự tạo khi đẩy |
 
 Mỗi sự kiện gửi kèm các thông tin sau (tham số). Ô trống thì không gửi.
 
 | Tham số | Nghĩa | Ví dụ |
 |---|---|---|
 | `method` | Nút hoặc form cụ thể | Popup đăng ký, Form đăng ký, Nhắn Zalo, Gọi hotline, Học thử xong 4/5 |
-| `channel` | Loại thao tác | lead, zalo, call, app, try, plan (từ 17/12 nút đầu landing là `zalo`, không còn `call`; nếu GTM/Ads đếm `call` ở landing thì đổi trigger) |
+| `channel` | Loại thao tác | lead, zalo, call, app, try, plan, course (từ 17/12 nút đầu landing là `zalo`, không còn `call`; nếu GTM/Ads đếm `call` ở landing thì đổi trigger) |
 | `landing` | Trang đầu tiên người xem vào trong phiên | /landing/v4/ |
 | `landing_variant` | Sự kiện xảy ra trên landing quảng cáo nào (đường dẫn landing), để so hiệu quả từng landing | v4 |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (và `gclid`, `fbclid`, `ttclid` của TikTok, cột riêng trong Yêu cầu tư vấn) | Nguồn quảng cáo lấy từ link (giữ suốt phiên, kể cả khi người xem chuyển trang) | facebook, cpc, vstep-b1-thang12, v4 |
