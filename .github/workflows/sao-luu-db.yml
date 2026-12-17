@@ -1,5 +1,6 @@
 # Sao lưu database của web mỗi ngày (2 giờ sáng giờ Việt Nam): xuất các bảng web_* (tài khoản quản trị, đăng ký tư vấn, nội dung web...),
-# MÃ HÓA bằng mật khẩu BACKUP_PASSPHRASE rồi lưu vào mục Artifacts của lượt chạy (giữ 30 ngày).
+# MÃ HÓA bằng mật khẩu BACKUP_PASSPHRASE rồi lưu vào mục Artifacts của lượt chạy (giữ 90 ngày, mức tối đa của repo công khai).
+# Mỗi lượt còn THỬ KHÔI PHỤC: giải mã bản vừa lưu, nạp vào một Postgres tạm, đếm bảng và dòng. Không khôi phục được thì lượt chạy đỏ.
 # Repo công khai: file sao lưu bắt buộc mã hóa; chưa có secret BACKUP_PASSPHRASE thì KHÔNG lưu gì (chỉ nhắc).
 # Không đụng bảng khác trong database dùng chung (bảng users của dev...). Cách khôi phục: docs/bao-mat.md mục Sao lưu.
 name: Sao lưu database web
@@ -19,6 +20,15 @@ concurrency:
 jobs:
   sao-luu:
     runs-on: ubuntu-latest
+    services:
+      postgres:   # database tạm để thử khôi phục, mất khi lượt chạy xong
+        image: postgres:17
+        env:
+          POSTGRES_USER: thu
+          POSTGRES_PASSWORD: thu
+          POSTGRES_DB: thu_khoi_phuc
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       URL_DATABASE: ${{ secrets.URL_DATABASE }}
       BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
@@ -41,10 +51,27 @@ jobs:
           SZ=$(stat -c %s "$F"); echo "Đã sao lưu: $(basename "$F") ($SZ byte, đã mã hóa)"
           [ "$SZ" -gt 500 ] || { echo "::error::File sao lưu quá nhỏ, có thể chưa xuất được dữ liệu"; exit 1; }
 
-      - uses: actions/upload-artifact@v4
+      - name: Thử khôi phục bản vừa lưu vào database tạm
+        if: env.URL_DATABASE != '' && env.BACKUP_PASSPHRASE != ''
+        run: |
+          set -o pipefail
+          F=$(ls sao-luu/*.gpg)
+          gpg --batch --quiet --decrypt --pinentry-mode loopback --passphrase-fd 3 "$F" 3<<<"$BACKUP_PASSPHRASE" | gunzip > /tmp/khoi-phuc.sql
+          docker run --rm --network host -v /tmp/khoi-phuc.sql:/k.sql postgres:17 \
+            psql -q -v ON_ERROR_STOP=1 "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -f /k.sql >/dev/null
+          docker run --rm --network host postgres:17 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c \
+            "select string_agg(table_name || ': ' || (xpath('/row/c/text()', query_to_xml('select count(*) as c from ' || quote_ident(table_name), false, true, '')))[1]::text, ', ' order by table_name) from information_schema.tables where table_schema = 'public'" > /tmp/dem.txt
+          NB=$(docker run --rm --network host postgres:17 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c "select count(*) from information_schema.tables where table_schema = 'public' and table_name like 'web\_%'")
+          NU=$(docker run --rm --network host postgres:17 psql -At "postgres://thu:thu@localhost:5432/thu_khoi_phuc" -c "select count(*) from web_users")
+          echo "Khôi phục thử: $NB bảng web_*; số dòng: $(cat /tmp/dem.txt)"
+          echo "### Sao lưu và thử khôi phục: được ($NB bảng web_*, $NU tài khoản quản trị)" >> $GITHUB_STEP_SUMMARY
+          [ "$NB" -ge 3 ] && [ "$NU" -ge 1 ] || { echo "::error::Bản sao lưu khôi phục ra thiếu bảng hoặc không có tài khoản quản trị"; exit 1; }
+          rm -f /tmp/khoi-phuc.sql
+
+      - uses: actions/upload-artifact@v6
         if: env.URL_DATABASE != '' && env.BACKUP_PASSPHRASE != ''
         with:
           name: sao-luu-db-${{ github.run_id }}
           path: sao-luu/
-          retention-days: 30
+          retention-days: 90
           if-no-files-found: error

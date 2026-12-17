@@ -13,12 +13,12 @@
     "tao-bang": "node server/migrate.js"
   },
   "dependencies": {
-    "clean-css": "^5.3.3",
-    "html-minifier-terser": "^7.2.0",
-    "pg": "^8.23.1",
-    "terser": "^5.51.4"
+    "clean-css": "5.3.3",
+    "html-minifier-terser": "7.2.0",
+    "pg": "8.23.1",
+    "terser": "5.51.4"
   },
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   }
 }

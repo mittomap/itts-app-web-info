@@ -24,19 +24,19 @@ jobs:
       URL_DATABASE: ${{ secrets.URL_DATABASE }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: env.URL_DATABASE != ''
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: env.URL_DATABASE != ''
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Có bản xuất bản mới chưa lên web không
         if: env.URL_DATABASE != ''
         id: xem
         run: |
-          npm install --no-audit --no-fund >/dev/null
+          npm ci --no-audit --no-fund >/dev/null
           node -e "
             const db = require('./server/db');
             db.q('select id from web_content_versions where deployed_at is null order by id desc limit 1')

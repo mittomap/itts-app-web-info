@@ -1,0 +1,87 @@
+# Kiểm tra sức khỏe web mỗi sáng 7:30 giờ Việt Nam (hoặc bấm "Run workflow"). CHỈ ĐỌC: không đăng web, không sửa database,
+# không gửi form thật. Kiểm: các trang, máy chủ + database, đường nhận form, cổng đăng nhập Quản trị web, chứng chỉ HTTPS,
+# dung lượng database, lượt Actions đỏ trong 24 giờ, sao lưu gần nhất, phiên bản Node trên Vercel, lỗ hổng thư viện.
+# Báo cáo MỖI LƯỢT (kể cả khi mọi thứ ổn): tóm tắt của lượt chạy + issue "Sức khỏe web (tự động)" luôn ghi bản mới nhất.
+# Có mục đỏ thì lượt chạy đỏ (GitHub gửi mail) và issue có thêm bình luận. Cách đọc báo cáo: docs/bao-tri.md.
+name: Sức khỏe web
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # chỉ để ghi nhật ký giữ lịch khi repo quá 40 ngày không ai sửa
+  issues: write
+  actions: read
+
+concurrency:
+  group: suc-khoe
+  cancel-in-progress: false
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL_DATABASE: ${{ secrets.URL_DATABASE }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Cài thư viện (đúng bản đã khóa)
+        run: npm ci --no-audit --no-fund
+
+      - name: Kiểm tra
+        id: kiem
+        run: |
+          set +e
+          node scripts/suc-khoe.js "$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)"
+          echo "loi=$?" >> $GITHUB_OUTPUT
+          cat suc-khoe.md >> $GITHUB_STEP_SUMMARY
+
+      # Một issue cố định, nội dung luôn là báo cáo mới nhất (sửa issue không gửi mail). Có lỗi thì bình luận thêm (có mail báo).
+      - name: Ghi báo cáo vào issue
+        continue-on-error: true
+        run: |
+          T="Sức khỏe web (tự động)"
+          N=$(gh api "repos/${{ github.repository }}/issues?state=all&per_page=100" --jq "[.[] | select(.title == \"$T\" and .pull_request == null)][0].number // empty")
+          BODY="$(cat suc-khoe.md)
+
+          ---
+          Lượt chạy: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Issue này do workflow \`suc-khoe-web.yml\` tự cập nhật mỗi sáng, đừng đóng hay sửa tay."
+          if [ -z "$N" ]; then
+            gh api "repos/${{ github.repository }}/issues" -f title="$T" -f body="$BODY" --jq .html_url
+          else
+            gh api -X PATCH "repos/${{ github.repository }}/issues/$N" -f body="$BODY" -f state=open --jq .html_url
+            if [ "${{ steps.kiem.outputs.loi }}" != "0" ]; then
+              gh api "repos/${{ github.repository }}/issues/$N/comments" -f body="$(cat .suc-khoe-tom-tat). Chi tiết ở đầu issue và ở lượt chạy ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Cách xử lý: docs/bao-tri.md mục \"Khi có lỗi\"." --jq .html_url
+            fi
+          fi
+
+      # GitHub tự tắt lịch chạy (sao lưu, kiểm tra...) của repo công khai sau 60 ngày không có commit.
+      # Quá 40 ngày thì ghi một dòng nhật ký; [skip ci] để không dựng và đăng lại web.
+      - name: Giữ lịch chạy khi lâu không ai sửa
+        if: hashFiles('.giu-lich') != ''
+        run: |
+          [ "$(cat .giu-lich)" = "1" ] || exit 0
+          mkdir -p docs
+          echo "- $(TZ=Asia/Ho_Chi_Minh date '+%d/%m/%Y'): $(cat .suc-khoe-tom-tat)" >> docs/nhat-ky-suc-khoe.md
+          git config user.name "itts-suc-khoe"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/nhat-ky-suc-khoe.md
+          git commit -m "Nhật ký sức khỏe web (giữ lịch chạy tự động) [skip ci]"
+          git pull --rebase origin main && git push
+
+      - name: Báo đỏ khi có mục lỗi
+        if: steps.kiem.outputs.loi != '0'
+        run: |
+          echo "::error::$(cat .suc-khoe-tom-tat). Xem tóm tắt lượt chạy và docs/bao-tri.md"
+          exit 1

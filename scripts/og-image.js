@@ -7,6 +7,9 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8'));
 const b64 = (f) => 'data:image/' + path.extname(f).slice(1) + ';base64,' + fs.readFileSync(path.join(ROOT, f)).toString('base64');
+/* Phông Lexend lấy từ assets/fonts (tự host), không gọi Google Fonts: dịch vụ ngoài đổi hay chặn thì ảnh vẫn dựng được */
+const font = (f, range) => `@font-face{font-family:Lexend;font-weight:100 900;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64')}) format('woff2')${range ? ';unicode-range:' + range : ''}}`;
+const FONTS = font('lexend-vietnamese-wght-normal.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB') + font('lexend-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF') + font('lexend-latin-wght-normal.woff2', '');
 const cam = D.buddies.find((b) => b.id === 'cam');
 const count = (ex) => D.courses.filter((c) => c.exam === ex);
 const ses = (ex) => count(ex).reduce((s, c) => s + c.sessions, 0);
@@ -21,7 +24,7 @@ const CARDS = [
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   for (const [file, eyebrow, title, sub, shot] of CARDS) {
-    await page.setContent(`<!DOCTYPE html><html><head><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet"><style>
+    await page.setContent(`<!DOCTYPE html><html><head><style>${FONTS}
       *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;font-family:Lexend,sans-serif;background:linear-gradient(115deg,#fff 40%,${cam.accent.acT});color:#12151C;position:relative;overflow:hidden}
       body::before{content:"";position:absolute;inset:0 0 0 50%;background-image:${D.patterns.cam || 'none'};background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%)}
       .l{position:absolute;left:64px;top:56px;width:560px}

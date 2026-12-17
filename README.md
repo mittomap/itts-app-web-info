@@ -35,7 +35,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 
 **Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này, kiểm tra rồi đăng lên thetutors.edu.vn và Pages (xem mục Triển khai tự động). Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
 
-**Chạy tay trên máy** (cần Node 18+ và Playwright có Chromium), đặt hai repo cạnh nhau:
+**Chạy tay trên máy** (cần Node 24 và Playwright có Chromium; cài thư viện bằng `npm ci`), đặt hai repo cạnh nhau:
 
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
@@ -135,7 +135,7 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landi
 
 ## Máy chủ API (`/api`, từ 16/12/2026)
 
-Viết bằng JavaScript (Node 20) + SQL, chạy như hàm serverless trên chính project Vercel của web (`api/index.js` → `server/app.js`), database Postgres của Vercel (secret `URL_DATABASE`). Không có máy chủ riêng để thuê hay bảo trì.
+Viết bằng JavaScript (Node 24) + SQL, chạy như hàm serverless trên chính project Vercel của web (`api/index.js` → `server/app.js`), database Postgres của Vercel (secret `URL_DATABASE`). Không có máy chủ riêng để thuê hay bảo trì.
 
 | Đường dẫn | Ai dùng | Việc |
 |---|---|---|
@@ -261,6 +261,8 @@ Mỗi lần có commit vào `main` (người sửa code, Quản trị web xuất
 5. đăng bản dự phòng lên GitHub Pages.
 
 Từ 16/12/2026 workflow còn: lấy bản Quản trị web vừa xuất bản (database) về `src/noi-dung.json` và lưu vào main trước khi dựng; kiểm thử máy chủ API trên Postgres tạm (`scripts/api-test.js`, không đụng database thật); tạo/cập nhật bảng trong database thật (`server/migrate.js`, chỉ thêm); chép secret `URL_DATABASE` sang biến môi trường của project Vercel; sau khi đăng, mở `/api/health` phải thấy `"db":true`, rồi ghi bản nội dung "đã lên web". Workflow `xuat-ban.yml` chạy mỗi 10 phút, chỉ gọi `dong-bo-app.yml` khi có bản xuất bản mới.
+
+**Bền lâu, ít đụng (17/12/2026, xem `docs/bao-tri.md`):** phiên bản thư viện và công cụ khóa cứng, cài bằng `npm ci`, không tự cập nhật; lượt đồng bộ mỗi sáng mà app và nội dung không đổi thì **không dựng, không đăng lại**. Workflow **Sức khỏe web** (`suc-khoe-web.yml`) mỗi sáng 7:30 kiểm web, form, đăng nhập, database, sao lưu, Node trên Vercel và ghi báo cáo vào issue "Sức khỏe web (tự động)".
 
 Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi mail cho người đẩy commit; trang trên mạng giữ nguyên bản trước.
 

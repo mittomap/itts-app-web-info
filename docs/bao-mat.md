@@ -20,7 +20,7 @@ Cập nhật 16/12/2026. Repo này **công khai** trên GitHub: mọi thứ tron
 | Header bảo mật | Mọi trang: HSTS 2 năm, CSP, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`. Trang quản trị có CSP riêng chặt hơn (`frame-ancestors 'none'`, chỉ gọi `/api` cùng tên miền). | `vercel.json`, `server/app.js` (`ADMIN_CSP`) |
 | Bản build không lộ ghi chú | `scripts/dong-goi.js` thu gọn HTML/CSS/JS, bỏ chú thích cho bản đăng (Vercel và GitHub Pages); soát lại không còn chú thích, `/quan-tri/`, tên bảng `web_*`, tên secret. Mã nguồn trong repo giữ nguyên chú thích cho dev. | `scripts/dong-goi.js` |
 | Secret | Không có secret trong repo (đã rà cả lịch sử git 16/12/2026: chỉ có URL Postgres thử trên localhost). Nhật ký máy chủ chỉ ghi lời báo lỗi, không in yêu cầu. Nhật ký quản trị không ghi đường dẫn bí mật. CI không in đường dẫn trang quản trị. | |
-| Sao lưu | Workflow `sao-luu-db.yml` mỗi ngày 2 giờ sáng: xuất các bảng `web_*`, nén, **mã hóa AES-256** bằng `BACKUP_PASSPHRASE`, giữ 30 ngày ở mục Artifacts. Chưa có secret thì không lưu gì (repo công khai, không bao giờ lưu bản không mã hóa). | `.github/workflows/sao-luu-db.yml` |
+| Sao lưu | Workflow `sao-luu-db.yml` mỗi ngày 2 giờ sáng: xuất các bảng `web_*`, nén, **mã hóa AES-256** bằng `BACKUP_PASSPHRASE`, giữ 90 ngày ở mục Artifacts, mỗi lượt **tự thử khôi phục** vào một Postgres tạm (phải ra đủ bảng `web_*` và có tài khoản quản trị, không thì lượt chạy đỏ). Chưa có secret thì không lưu gì (repo công khai, không bao giờ lưu bản không mã hóa). | `.github/workflows/sao-luu-db.yml` |
 | Kiểm tra tự động | `scripts/api-test.js` (58 kiểm tra, trong đó cookie, CSRF, CORS, khóa dò, mật khẩu tạm quá hạn, phiên 30 ngày, đường dẫn bí mật, spam). Sau mỗi lần đăng, `scripts/kiem-tra-web-that.js` kiểm trên web thật (chỉ đọc, không gửi form): header, robots, `/quan-tri/` 404 khi đã đổi, API 401/403, CORS, màn đăng nhập. | |
 
 ## Vận hành
@@ -42,7 +42,7 @@ rồi đăng nhập bằng mật khẩu tạm đó và đặt mật khẩu mới
 gpg --decrypt web-db-....sql.gz.gpg | gunzip > web-db.sql
 psql "$URL_DATABASE" -f web-db.sql   # chỉ khôi phục vào database trống hoặc sau khi đã xóa các bảng web_* hỏng
 ```
-Postgres của Vercel (Neon) còn có khôi phục theo thời điểm trong bảng điều khiển của Vercel (tùy gói).
+Bản trên GitHub chỉ giữ 90 ngày: mỗi năm tải một bản về cất riêng cùng mật khẩu `BACKUP_PASSPHRASE` (`docs/bao-tri.md`, Lịch bảo trì). Postgres của Vercel (Neon) còn có khôi phục theo thời điểm trong bảng điều khiển của Vercel (tùy gói).
 
 ## Việc còn cần người làm
 
