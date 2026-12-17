@@ -66,7 +66,7 @@
 | Lời văn, điều được nói / không được nói | README "Nguyên tắc nội dung" + `docs/giong-van.md` (giọng văn The Tutors, xưng hô, cụm cần rà) |
 | Kiểu dáng | README "Thiết kế" + `docs/10-nguyen-tac-hien-thi.md` của repo app |
 | CI/CD, Vercel, tên miền | README "Triển khai tự động", "Tên miền riêng" |
-| Vận hành lâu dài, báo cáo sức khỏe, sao lưu | `docs/bao-tri.md` |
+| Vận hành lâu dài, báo cáo sức khỏe, sao lưu, phút GitHub Actions (giữ miễn phí) | `docs/bao-tri.md` (mục 8: phút Actions) |
 | Landing quảng cáo | `docs/landing-quang-cao.md` |
 | Đo lường (GTM, GA4, Search Console, sự kiện, tài khoản máy web-bot) | `docs/do-luong.md` |
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |

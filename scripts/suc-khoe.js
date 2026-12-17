@@ -140,6 +140,34 @@ async function actions() {
   } catch (e) { warn('Lần sửa gần nhất trên main', e.message); }
 }
 
+/* Phút GitHub Actions: repo CÔNG KHAI dùng máy chạy chuẩn miễn phí, không giới hạn. Repo RIÊNG TƯ (gói Free) chỉ có 2.000 phút/tháng
+   cho cả tài khoản, mỗi việc làm tròn lên 1 phút. Nếu repo nào bị chuyển sang riêng tư thì đếm phút 30 ngày qua và báo. docs/bao-tri.md mục 8 */
+const REPOS = [REPO, 'mittomap/ITTs-Appweb'];
+async function minutes() {
+  if (!process.env.GITHUB_TOKEN) return;
+  const H = { headers: { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, Accept: 'application/vnd.github+json' } };
+  let priv = 0, used = 0, err = 0;
+  for (const repo of REPOS) {
+    try {
+      const r = await get('https://api.github.com/repos/' + repo, H); if (!r.ok) throw new Error('GitHub trả ' + r.status);
+      if (!(await r.json()).private) continue;
+      priv++;
+      const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+      for (let page = 1; page <= 10; page++) {
+        const j = await (await get('https://api.github.com/repos/' + repo + '/actions/runs?per_page=100&status=completed&created=>' + since + '&page=' + page, H)).json();
+        const runs = j.workflow_runs || []; if (!runs.length) break;
+        for (const x of runs) if (x.run_started_at) used += Math.max(1, Math.ceil((new Date(x.updated_at) - new Date(x.run_started_at)) / 6e4));
+      }
+    } catch (e) { err++; warn('Phút GitHub Actions', repo + ': ' + e.message); }
+  }
+  if (err) return;
+  if (!priv) return ok('Phút GitHub Actions', 'cả 2 repo đều công khai: máy chạy tự động miễn phí, không giới hạn phút');
+  const msg = priv + ' repo đang RIÊNG TƯ, 30 ngày qua dùng khoảng ' + used + ' / 2.000 phút miễn phí';
+  if (used > 1800) bad('Phút GitHub Actions', msg + '. Sắp hết: chuyển repo về công khai hoặc giảm lịch chạy (docs/bao-tri.md mục 8)');
+  else if (used > 1200) warn('Phút GitHub Actions', msg + ', đã quá 60%. Xem docs/bao-tri.md mục 8');
+  else ok('Phút GitHub Actions', msg);
+}
+
 async function vercel() {
   const T = process.env.VERCEL_TOKEN, P = process.env.VERCEL_PROJECT_ID;
   if (!T || !P) return warn('Vercel', 'chưa có VERCEL_TOKEN, VERCEL_PROJECT_ID nên không xem được');
@@ -175,7 +203,7 @@ function versions() {
 }
 
 (async () => {
-  await dns(); await pages(); await api(); await cert(); await database(); await actions(); await vercel(); versions();
+  await dns(); await pages(); await api(); await cert(); await database(); await actions(); await minutes(); await vercel(); versions();
   const now = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const nBad = rows.filter((r) => r[0] === 'loi').length, nWarn = rows.filter((r) => r[0] === 'chu-y').length;
   const head = nBad ? '🔴 Có ' + nBad + ' mục LỖI' + (nWarn ? ', ' + nWarn + ' mục cần chú ý' : '') : nWarn ? '🟡 Web chạy bình thường, ' + nWarn + ' mục cần chú ý' : '🟢 Mọi thứ bình thường';
