@@ -520,7 +520,7 @@
        Các phần trả lời nằm chồng trong .lp-slot nên đổi lựa chọn không làm khung đổi chiều cao. */
     var LD = {}; try { LD = JSON.parse($('[data-lp-data]', popEl).textContent); } catch (x) {}
     var TX = LD.txt || {}; ['ownTx', 'sent', 'pickEx', 'pickExCart'].forEach(function (k) { if (LD[k]) TX[k] = LD[k]; });
-    var lpEx = (document.body.dataset.exam || '?').toUpperCase(), lpKind = 'full', lpOwn = false, lpTouched = false, lpCid = '', lpM = ((LD.plans || [])[0] || {}).m || 6, lpMt = '0', lpSlim = false;
+    var lpEx = (document.body.dataset.exam || '?').toUpperCase(), lpKind = 'full', lpOwn = false, lpTouched = false, lpCid = '', lpM = ((LD.plans || [])[0] || {}).m || 6, lpMt = '0', lpSlim = false, lpExp = false, lpWasSlim = false;
     var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
     var vndJ = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; };
     var isTv = function () { return lpKind === 'tv'; };
@@ -561,7 +561,7 @@
     };
     var mark = function () {
       /* Form gọn: mở từ nút tư vấn thì chỉ hỏi tên, số Zalo, kỳ thi (không bắt buộc); bấm Xem giá và chọn gói thì hiện đủ câu hỏi */
-      var dlg = $('.dlg', popEl); if (dlg) dlg.classList.toggle('lp-slim', lpSlim && lpKind === 'tv'); if (lpSlim && lpKind === 'tv' && popF.elements.student) popF.elements.student.checked = false;
+      var dlg = $('.dlg', popEl); if (dlg) { dlg.classList.toggle('lp-slim', lpSlim && lpKind === 'tv'); dlg.classList.toggle('lp-exp', lpWasSlim && !lpSlim); dlg.classList.toggle('lp-pickable', lpWasSlim); } var pk = $('[data-lp-pick]', popEl); if (pk) pk.checked = !lpSlim; if (lpSlim && lpKind === 'tv' && popF.elements.student) popF.elements.student.checked = false;
       /* Mở từ nút tư vấn (Chưa chắc) thì tiêu đề nói chuyện tư vấn; chọn gói thì nói chuyện đăng ký học (leadPop.titleTv, badgeTv) */
       $$('[data-lp-swap]', popEl).forEach(function (t) { if (t.dataset.buy == null) t.dataset.buy = t.innerHTML; var h = lpKind === 'tv' ? t.dataset.tv : t.dataset.buy; if (t.innerHTML !== h) t.innerHTML = h; });
       $$('[data-lp-ex]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpEx === lpEx)); });
@@ -604,7 +604,7 @@
         return; }
       var w = e.target.closest && e.target.closest('[data-lp-when]');
       if (w) { e.preventDefault(); popF.elements.when.value = popF.elements.when.value === w.dataset.lpWhen ? '' : w.dataset.lpWhen; mark(); return; }
-      if (e.target.closest && e.target.closest('[data-lp-price]')) { lpSlim = false; lpKind = 'full'; lpMt = '0'; lpTouched = true; mark(); var dg = $('.dlg', popEl); if (dg) dg.scrollTop = 0; return; }
+      /* Ô tích Xem giá và chọn gói luôn: xử lý ở sự kiện change bên dưới */
       var c = e.target.closest && e.target.closest('[data-lp-ex],[data-lp-kind],[data-lp-cid],[data-lp-m],[data-lp-mt]'); if (!c) return;
       e.preventDefault(); lpTouched = true;
       if (c.dataset.lpEx) setEx(c.dataset.lpEx);
@@ -637,12 +637,29 @@
       var sec = btn.closest('section[id]'), at = btn.dataset.src || (btn.closest('header') ? 'menu' : btn.closest('[data-fab]') ? 'nút nổi' : btn.closest('.eb-bar') ? 'thanh Early bird' : btn.closest('.hero-band') ? 'đầu trang' : sec ? sec.id : 'trang');
       return tx.replace(/\s+/g, ' ').trim().slice(0, 60) + ' @ ' + at;
     };
-    var popHist = false, popSkip = 0;
-    window.addEventListener('popstate', function () { if (popSkip) { popSkip--; return; } if (!popEl.hidden) { popHist = false; popClose(); } });
+    var popHist = false, popSkip = 0, popUnwind = false, popPend = false;
+    var pushLp = function () { try { if (history.state && history.state.ci) history.replaceState({ lp: 1 }, ''); else history.pushState({ lp: 1 }, ''); popHist = true; } catch (x) { popHist = false; } };
+    /* Ô tích Xem giá và chọn gói luôn (form gọn, anh duyệt 17/12): tích = mở rộng tại chỗ, bỏ tích = thu gọn; chữ đã gõ giữ nguyên. Mở rộng đẩy thêm mục lịch sử để nút Quay lại (điện thoại) thu về dạng gọn */
+    popEl.addEventListener('change', function (e) {
+      if (!e.target.matches || !e.target.matches('[data-lp-pick]')) return;
+      if (e.target.checked) { if (lpSlim && popHist && !lpExp) try { history.pushState({ lp: 2 }, ''); lpExp = true; } catch (x) { /* */ } lpSlim = false; lpKind = 'full'; lpMt = '0'; lpTouched = true; mark(); }
+      else if (lpExp) history.back(); else lpUnslim();
+    });
+    var lpUnslim = function () { lpSlim = true; lpKind = 'tv'; mark(); var dg = $('.dlg', popEl); if (dg) dg.scrollTop = 0; };
+    window.addEventListener('popstate', function () {
+      if (popSkip) { popSkip--; popUnwind = false; if (popPend) { popPend = false; pushLp(); } return; } /* mở lại ngay khi đang lùi lịch sử: đẩy mục mới sau khi lùi xong */
+      if (popEl.hidden) return;
+      if (lpExp && $('.ld-done:not([hidden])', popF)) { lpExp = false; popClose(); return; } /* đã gửi xong: Quay lại đóng luôn */
+      if (lpExp) { lpExp = false; lpUnslim(); return; } /* form đang mở rộng từ dạng gọn: Quay lại thu về dạng gọn, chưa đóng */
+      var st = history.state || {};
+      if (st.lp === 2 && lpWasSlim) { lpExp = true; lpSlim = false; lpKind = 'full'; mark(); return; } /* nút Tới sau khi thu gọn: mở rộng lại */
+      popHist = false; popClose();
+    });
     var popClose = function () {
       if (popEl.hidden) return;
       popEl.hidden = true; document.body.classList.remove('pop-on');
-      if (popHist) { popHist = false; try { if (history.state && history.state.lp) { popSkip++; history.back(); } } catch (x) { /* */ } }
+      if (popHist) { popHist = false; try { if (history.state && history.state.lp) { popSkip++; popUnwind = true; history.go(lpExp && history.state.lp === 2 ? -2 : -1); } } catch (x) { /* */ } }
+      lpExp = false;
       var ret = popPrev && popPrev._ret && popPrev._ret.isConnected ? popPrev._ret : popPrev; /* mở từ popup Chi tiết khóa: trả về nút đã mở popup đó */
       if (ret && ret.focus) ret.focus({ preventScroll: true });
     };
@@ -663,15 +680,16 @@
         else if (want === 'fullm' || want === 'mentor') { lpKind = 'full'; lpMt = '1'; }
         else if (want === 'full') { lpKind = 'full'; lpMt = '0'; }
         else lpKind = 'tv';
-        lpSlim = popEl.dataset.slim === '1' && lpKind === 'tv';
+        lpSlim = popEl.dataset.slim === '1' && lpKind === 'tv'; lpWasSlim = lpSlim || (popEl.dataset.slim === '1' && btn.hasAttribute('data-lp-pickfrom')); /* tích ô Xem giá ở form trên trang: popup mở rộng, bỏ tích thì thu gọn */
         mark();
       }
       if ($('.ld-done:not([hidden])', popF)) { $$('.ld-done', popF).forEach(function (d) { d.hidden = true; }); var sb = $('button[type=submit]', popF); sb.disabled = false; }
       popEl.hidden = false; document.body.classList.add('pop-on');
       /* Nút Quay lại của điện thoại đóng popup thay vì rời trang; mở từ popup Chi tiết khóa thì dùng lại mục lịch sử của popup đó */
-      if (!popHist) try { if (history.state && history.state.ci) history.replaceState({ lp: 1 }, ''); else history.pushState({ lp: 1 }, ''); popHist = true; } catch (x) { popHist = false; }
+      if (!popHist) { if (popUnwind) { popPend = true; popHist = true; } else pushLp(); }
+      if (lpWasSlim && !lpSlim && popHist && !popPend && !lpExp) try { history.pushState({ lp: 2 }, ''); lpExp = true; } catch (x) { /* */ } /* mở rộng từ ô tích ở form trên trang: Quay lại cũng thu về dạng gọn trước */
       setTimeout(popMore, 40);
-      var nm = $('[name=name]', popEl); setTimeout(function () { if (nm) nm.focus({ preventScroll: true }); }, 30);
+      var nm = btn && btn.hasAttribute && btn.hasAttribute('data-lp-pickfrom') ? $('[data-lp-ex][aria-checked=true]', popEl) || $('[data-lp-pick]', popEl) : $('[name=name]', popEl); setTimeout(function () { if (nm) nm.focus({ preventScroll: true }); }, 30);
     };
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-pop]');

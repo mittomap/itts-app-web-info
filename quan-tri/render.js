@@ -357,9 +357,10 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const leadAttrs = () => { const dom = S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : ''; return dom ? ` data-api="https://${esc(dom)}/api/leads" data-dom="${esc(dom)}"` : ''; };
     const formTx = () => { const d = { errName: 'Bạn nhập họ tên giúp trung tâm nhé.', errPhone: 'Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0.', errAgree: 'Bạn tích ô đồng ý để trung tâm được liên hệ tư vấn nhé.', sentAgain: 'Bạn đã gửi đúng nội dung này rồi, trung tâm sẽ liên hệ lại sớm.', sending: 'Đang gửi…', sendFail: 'Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé.' }; return ` data-tx="${esc(JSON.stringify(Object.fromEntries(Object.keys(d).map((k) => [k, UJ('leadForm.' + k, d[k])]))))}"`; }; /* thông báo của form (site.js), sửa ở Quản trị web › Popup & form đăng ký */
     const zaloH3 = () => `<h3${K('leadForm.zaloTitle')} data-no="${P(U('leadForm.zaloNoCopy', 'Bạn chép đoạn tin dưới đây rồi dán vào Zalo'))}">${T(U('leadForm.zaloTitle', 'Đã chép nội dung đăng ký'))}</h3>`;
-    const leadBlock = (ex, o = {}) => { const L = C.leadForm || {}, slim = L.slim !== false; /* o.lean: form ngắn ở màn đầu landing (bỏ Bậc cần đạt, Ghi chú, học viên). slim (Quản trị web › Popup & form đăng ký › Form gọn, mặc định bật, anh duyệt 17/12): chỉ tên, số Zalo, kỳ thi không bắt buộc; muốn xem giá thì link mở popup chọn gói */ return `<form class="ldf card${o.lean ? ' ldf-lean' : ''}" data-lead${leadAttrs()}${formTx()}${o.src ? ` data-src="${esc(o.src)}"` : ''} novalidate>
+    const leadBlock = (ex, o = {}) => { const L = C.leadForm || {}, slim = L.slim !== false; /* o.lean: form ngắn ở màn đầu landing (bỏ Bậc cần đạt, Ghi chú, học viên). slim (Quản trị web › Popup & form đăng ký › Form gọn, mặc định bật, anh duyệt 17/12): chỉ tên, số Zalo, kỳ thi không bắt buộc; muốn xem giá thì tích ô Xem giá và chọn gói luôn ở đầu form (mở popup chọn gói) */ return `<form class="ldf card${o.lean ? ' ldf-lean' : ''}" data-lead${leadAttrs()}${formTx()}${o.src ? ` data-src="${esc(o.src)}"` : ''} novalidate>
   <h3${o.title ? '' : K('leadForm.title')}>${T(o.title || L.title)}</h3>
   <p class="muted"${o.sub ? '' : K('leadForm.sub')}>${T(o.sub || L.sub)}</p>
+  ${slim ? `<button type="button" class="agree lp-pick lp-pick-b" aria-haspopup="dialog" data-pop="full" data-lp-pickfrom${ex ? ` data-exam="${ex}"` : ''}><span class="lp-box" aria-hidden="true"></span><span${K('leadForm.priceLink')}>${T(U('leadForm.priceLink', 'Xem giá và chọn gói luôn'))}</span></button>` : ''}
   <div class="field"><label for="ld-name">${UT('leadForm.nameLabel', 'Họ và tên')}</label><input id="ld-name" name="name" autocomplete="name" required maxlength="80"></div>
   <div class="field"><label for="ld-phone">${UT('leadForm.phoneLabel', 'Số điện thoại (Zalo)')}</label><input id="ld-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="15" placeholder="${P(U('leadForm.phonePh', '09xx xxx xxx'))}"></div>
   <div class="row2${o.lean || slim ? ' lean' : ''}">
@@ -373,7 +374,6 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>
   <p class="er-msg" data-ld="err" hidden></p>
   <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadForm.btn')}>${T(L.btn)}</span></button>
-  ${slim ? `<p class="ld-price"><span${K('leadForm.priceAsk')}>${T(U('leadForm.priceAsk', 'Muốn xem giá chi tiết?'))}</span> <a href="#hoc-phi" data-pop="full"${ex ? ` data-exam="${ex}"` : ''}><span${K('leadForm.priceLink')}>${T(U('leadForm.priceLink', 'Xem giá và chọn gói'))}</span> ${ic('next', 14)}</a></p>` : ''}
   <div class="ld-done" hidden>${art(DEF, 'win')}<h3${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}</div>
   <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở lại Zalo')}</a></div>
 </form>`; };
@@ -410,9 +410,10 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <p class="muted lp-sub"${K('leadPop.sub')} data-lp-swap data-tv="${P(T(Q.subTv || Q.sub))}">${T(Q.sub)}</p>
   <script type="application/json" data-lp-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <form class="lp-f" data-lead${leadAttrs()}${formTx()} novalidate>
+    ${Q.slim !== false ? `<label class="agree lp-pick"><input type="checkbox" data-lp-pick aria-controls="lp-slot"> <span${K('leadForm.priceLink')}>${T(U('leadForm.priceLink', 'Xem giá và chọn gói luôn'))}</span></label>` : ''}
     <div class="lp-q"><span class="lp-l"><i class="lp-n">1</i><span${K('leadPop.q1')}>${T(Q.q1 || 'Bạn thi gì?')}</span></span>${seg('data-lp-ex', EXS.map((e) => [e, e, '', e === ex0]).concat([['?', T(Q.exUnknown || 'Chưa biết'), '', false]]), 'Kỳ thi')}</div>
     <div class="lp-q"><span class="lp-l"><i class="lp-n">2</i><span${K('leadPop.q2')}>${T(Q.q2 || 'Bạn muốn học')}</span></span>${seg('data-lp-kind', [['le', T(Q.kindLe || 'Một khóa'), '', false], ['full', T(Q.kindFull || 'Cả lộ trình'), '', true, ' class="has-reco"'], ['tv', T(Q.kindTv || 'Chưa chắc'), '', false]], 'Bạn muốn học', ' lp-kind')}</div>
-    <div class="lp-slot">
+    <div class="lp-slot" id="lp-slot">
       <div class="lp-pane" data-lp-pane="le">
         <div class="lp-q"><span class="lp-l"><i class="lp-n">3</i><span${K('leadPop.courseLabel')}>${T(Q.courseLabel || 'Khóa')}</span></span>${seg('data-lp-cid', CRS.map((c) => [c.id, esc(c.name.replace(c.exam + ' ', '')), '', c.id === cDef(ex0), ` data-ex="${esc(c.exam)}" data-short="${esc(c.name)}"${c.exam === ex0 ? '' : ' hidden'}`]), 'Khóa', ' lp-crs')}<p class="lp-pickex" data-lp-pickex hidden${K('leadPop.pickEx')}>${T(Q.pickEx || 'Chọn kỳ thi ở câu 1 để thấy các khóa')}</p></div>
         <div class="lp-q"><span class="lp-l lp-l2"><span${K('leadPop.termLabel')}>${T(Q.termLabel || 'Thời hạn')}</span></span>${seg('data-lp-m', P6.map((p, k) => [String(p.months), p.months + ' tháng', vnd(p.price), k === 0]), 'Thời hạn')}</div>
@@ -452,7 +453,6 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       <p class="er-msg" data-ld="err" hidden></p>
       <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
       <button type="submit" class="btn b-f">${ic('check', 18)}<span data-lp-btn>${T(Q.btn)}</span></button>
-      <p class="lp-price"><span${K('leadForm.priceAsk')}>${T(U('leadForm.priceAsk', 'Muốn xem giá chi tiết?'))}</span> <button type="button" class="b-link" data-lp-price><span${K('leadForm.priceLink')}>${T(U('leadForm.priceLink', 'Xem giá và chọn gói'))}</span> ${ic('next', 14)}</button></p>
       <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="tel:${hotline}" data-track="call">${telLabel}</a></p>
     </div>
     <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t"${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}</div>

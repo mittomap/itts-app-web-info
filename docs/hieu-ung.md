@@ -31,7 +31,7 @@ Mọi chuyển động chỉ dùng `transform`/`opacity` (không làm trang tín
 - Nội dung lấy từ **admin app › Khóa học › khóa › Trang giới thiệu** (`A.COURSE_INFO`: dành cho ai, học xong làm được gì, mốc kiểm tra, bước tiếp theo, từ bậc → bậc), `sync-from-app.js` chép vào `src/app-data.json` (`courses[].info`). Web không tự viết lại nội dung khóa để không lệch app. Khóa chưa có Trang giới thiệu thì thẻ giữ như cũ, không có nút chi tiết.
 - Học phí lấy từ gói của app (Khóa lẻ 6/12 tháng, Trọn bộ), tự đổi theo Early bird (`data-eb-price`).
 - Chữ tiêu đề, nút, ghi chú trong popup: **Quản trị web › Các khóa, cấu trúc đề › Khối Các khóa** (`sections.khoa-hoc.ci*`). Ô để trống thì ẩn dòng đó (trừ các tiêu đề).
-- Nút Quay lại điện thoại đóng popup (popup Chi tiết khóa và popup đăng ký đều đẩy một mục lịch sử). Mở popup đăng ký từ popup chi tiết thì dùng lại mục lịch sử đó, nên Quay lại chỉ đóng popup đăng ký, không rời trang.
+- Nút Quay lại điện thoại đóng popup (popup Chi tiết khóa và popup đăng ký đều đẩy một mục lịch sử). Mở popup đăng ký từ popup chi tiết thì dùng lại mục lịch sử đó, nên Quay lại chỉ đóng popup đăng ký, không rời trang. Popup đăng ký đang mở rộng từ dạng gọn (tích ô Xem giá và chọn gói luôn): Quay lại thu về dạng gọn trước, lần sau mới đóng.
 - Đo lường: mở popup gửi `view_item` (method = tên khóa), xem `docs/do-luong.md`. Lead gửi từ popup có vị trí nút "chi tiết khóa" trong cột nút bấm của Yêu cầu tư vấn.
 
 ## 3. Clip minh họa quay từ app thật

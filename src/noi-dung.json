@@ -1187,8 +1187,7 @@
   "sending": "Đang gửi…",
   "sendFail": "Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé.",
   "slim": true,
-  "priceAsk": "Muốn xem giá chi tiết?",
-  "priceLink": "Xem giá và chọn gói"
+  "priceLink": "Xem giá và chọn gói luôn"
  },
  "skillIcons": {
   "listening": "ear",
