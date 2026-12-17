@@ -90,7 +90,7 @@
   /* ---------- Hiện dần, số đếm, clip tự chạy ---------- */
   var count = function (el) {
     var to = +el.dataset.count; if (calm || !to) return;
-    var t0 = null, step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (el.dataset.suffix || ''); if (k < 1) requestAnimationFrame(step); };
+    var t0 = null, step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (el.dataset.suffix || ''); if (k < 1) requestAnimationFrame(step); };
     el.textContent = '0' + (el.dataset.suffix || ''); requestAnimationFrame(step);
   };
   /* Khối thu gọn trên điện thoại: bấm Xem thêm thì mở; bấm link tới chỗ nằm trong khối thu gọn thì mở khối đó trước */

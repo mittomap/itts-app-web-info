@@ -43,7 +43,13 @@ Nguyên tắc:
 | Trò chơi thử | Bé trong lời phản hồi lắc nhanh một đợt (`wigQ` .6s) | Mỗi lần trả lời |
 | Cuối mọi trang, lời bé cạnh form | Lắc 2 đợt (`sayWig`) | Khối hiện ra khi cuộn tới |
 
-Còn phân vân, chờ anh chọn: số liệu màn đầu đếm từ 0 lên một lần; mũi tên "Xem app giúp thế nào" ở thẻ đầu nhích 2 lần; vệt sáng một lần trên nút gửi form (dễ thành thúc ép); Bé Cam ở nút nổi vẫy một lần rồi đứng yên hẳn thay cho nhún 3 đợt.
+Làm thử 17/12 (anh bảo "làm thử đi", chờ anh xem clip rồi bỏ cái nào không hợp; mỗi cái là vài dòng cuối `site.css`, khối "Làm thử 17/12"):
+| Chỗ | Hiệu ứng | Kích hoạt |
+|---|---|---|
+| Số liệu màn đầu (8 khóa, 190 buổi...) | Đếm từ 0 lên một lần, 1,2 giây (đã có từ trước, kéo dài từ 0,9 giây cho rõ) | Lúc tải trang / cuộn tới |
+| Thẻ khó khăn đầu tiên trang kỳ thi | Mũi tên "Xem app giúp thế nào" nhích 2 lần (`goNudge`), chỉ thẻ đầu | Thẻ hiện ra |
+| Nút gửi form cuối trang | Vệt sáng mờ (trắng 28%) chạy qua một lần (`btnShine`) | Khối form hiện ra |
+| Nút tư vấn nổi | Bé Cam vẫy một lần rồi đứng yên (`fabWave`), thay cho nhún 3 đợt | Nút vừa hiện ra |
 
 ## 2. Popup Chi tiết khóa
 
