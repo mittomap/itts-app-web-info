@@ -64,7 +64,7 @@
     var b = BD[id];
     $$('[data-buddy]').forEach(function (box) {
       $$('.sh-seg button', box).forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.bd === id)); });
-      var big = $('.big', box); if (big) big.innerHTML = save ? b.arts.win : b.arts.hi;
+      var big = $('.big', box); if (big) { big.innerHTML = save ? b.arts.win : b.arts.hi; if (save) { big.classList.remove('hop'); void big.offsetWidth; big.classList.add('hop'); } } /* bé nhảy một lần khi bấm đổi */
       ['desc', 'ok', 'no'].forEach(function (k) { var el = $('[data-f=' + k + ']', box); if (el) el.textContent = b[k]; });
       var nm = $('[data-f=name]', box); if (nm) nm.firstChild.nodeValue = b.name + ' ';
       var st = $('[data-f=style]', box); if (st) st.textContent = b.style;
@@ -237,7 +237,7 @@
     };
     var say = function (ok, extra) {
       var mood = ok ? (st.streak >= 3 ? 'combo' : 'ok') : 'sad';
-      var svg = $('.say svg.mascot', fb); if (svg) swapArt(svg, mood);
+      var svg = $('.say svg.mascot', fb); if (svg) { swapArt(svg, mood); svg = $('.say svg.mascot', fb); if (svg) svg.classList.add('wig'); } /* bé lắc nhanh một đợt theo câu trả lời */
       var t = BD ? (ok ? (st.streak >= 3 ? line('combo') : line('ok')) : line('no')) : '';
       $('[data-say]', fb).innerHTML = '';
       $('[data-say]', fb).appendChild(document.createTextNode(t ? t + (/[.!?…]$/.test(t) ? ' ' : '. ') : ''));

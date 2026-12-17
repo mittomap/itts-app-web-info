@@ -1319,3 +1319,21 @@ html:not(.js) .ci-go{display:none}
 .devices .bd-bub,.lan-v2pic .bd-bub,.lan-v5pic .bd-bub,.co-say{transform-origin:12% 100%;animation:sayWig 8s ease-in-out -4s 5}
 .co-say{animation:bob 5s ease-in-out infinite,sayWig 8s ease-in-out -3s 5}
 @media (prefers-reduced-motion:reduce){.devices .bd-bub,.lan-v2pic .bd-bub,.lan-v5pic .bd-bub,.co-say{animation:none}}
+/* Hiệu ứng "wow" đúng chỗ (17/12, chuyên gia motion duyệt; nguyên tắc: docs/hieu-ung.md mục 1b)
+   - Hiệu ứng tự chạy chạy vài đợt rồi dừng (WCAG 2.2.2): nhãn nổi 3 đợt, nút tư vấn nổi 3 đợt, chấm xanh 5 đợt.
+   - Một điểm động mỗi khung nhìn: khung có clip app thì clip là điểm động, nhãn nổi quanh nó đứng yên. */
+.co{animation-iteration-count:3}.co-say{animation-iteration-count:3,5} /* thứ tự theo animation của .co-say: bob, sayWig; đảo thứ tự thì đảo cả số này */
+.fab-ic .mascot{animation-iteration-count:3}.fab-dot{animation-iteration-count:5}
+.stage:has(video.clip) .co{animation:none}.stage:has(video.clip) .co-say{animation:sayWig 8s ease-in-out -3s 2} /* lời bé cạnh clip vẫn lắc, chỉ 2 đợt ngắn */
+/* Lời trấn an cạnh form cuối trang: lắc 2 đợt khi cuộn tới */
+.end .say .bd-bub{transform-origin:12% 100%}
+.js .end.in .say .bd-bub{animation:sayWig 4s ease-in-out -1.8s 2}
+/* Nhãn "Nên chọn" của gói gợi ý nảy một lần khi thẻ hiện ra (dùng scale riêng, không đè transform căn giữa) */
+@keyframes tagPop{0%,100%{scale:1}40%{scale:1.12}}
+.js .plan.best.in>.tag{animation:tagPop .45s ease-out .55s 1}
+/* Bé nhảy một lần khi bấm đổi bé (drHop của app); bé trong phản hồi trò chơi lắc nhanh một đợt theo câu trả lời */
+@keyframes drHop{0%,100%{translate:0 0;scale:1}40%{translate:0 -8px;scale:1.06}70%{translate:0 1px;scale:1}}
+.buddy .big.hop .mascot{animation:drHop .45s ease-out 1}
+@keyframes wigQ{0%,100%{rotate:0deg}20%{rotate:-8deg}45%{rotate:6deg}70%{rotate:-3deg}}
+.gm-fb .say .mascot.wig{transform-origin:50% 90%;animation:wigQ .6s ease-in-out 1}
+@media (prefers-reduced-motion:reduce){.js .end.in .say .bd-bub,.js .plan.best.in>.tag,.buddy .big.hop .mascot,.gm-fb .say .mascot.wig{animation:none}}
