@@ -22,8 +22,22 @@ const clips = fs.existsSync(vdir) ? fs.readdirSync(vdir).filter((f) => f.endsWit
 const crypto = require('crypto');
 const hashes = {};
 const walk = (rel) => { const d = path.join(ROOT, rel); if (!fs.existsSync(d)) return; fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const r = rel + '/' + e.name; if (e.isDirectory()) walk(r); else if (/\.(css|js|webp|mp4|png|jpg|woff2)$/.test(e.name)) hashes[r] = crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, r))).digest('hex').slice(0, 8); }); };
-['assets/css', 'assets/js', 'assets/img/app', 'assets/video'].forEach(walk);
-const { pages, site, domain } = render(C, D, { V, today, clips, hashes });
+['assets/css', 'assets/js', 'assets/img', 'assets/video'].forEach(walk);
+/* Ngày sửa từng trang cho sitemap: dựng lần 1 để lấy HTML, so dấu nội dung (bỏ số phiên bản ?v=, mã chống cache) với lần trước ghi ở src/sitemap-ngay.json;
+   trang đổi thì ghi ngày hôm nay, không đổi thì giữ ngày cũ. Rồi dựng lại có ngày. */
+const SMF = path.join(ROOT, 'src/sitemap-ngay.json');
+let SM = {}; try { SM = JSON.parse(fs.readFileSync(SMF, 'utf8')); } catch (e) { /* lần đầu */ }
+const first = render(C, D, { V, today, clips, hashes }).pages;
+const sitemapDates = {}, SM2 = {};
+Object.keys(first).filter((f) => /(^|\/)index\.html$/.test(f)).forEach((f) => {
+  const u = f.replace(/index\.html$/, '');
+  const h = crypto.createHash('sha1').update(first[f].replace(/\?v=[\w.-]+/g, '').replace(/[\d]{4}-[\d]{2}-[\d]{2}T[\d:.]+Z?/g, '')).digest('hex').slice(0, 12);
+  const old = SM[u];
+  SM2[u] = old && old.h === h ? old : { h, d: today };
+  sitemapDates[u] = SM2[u].d;
+});
+if (JSON.stringify(SM2) !== JSON.stringify(SM)) fs.writeFileSync(SMF, JSON.stringify(SM2, null, 1) + '\n');
+const { pages, site, domain } = render(C, D, { V, today, clips, hashes, sitemapDates });
 const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); console.log('  ' + rel); };
 /* Landing quảng cáo: xóa thư mục landing/ cũ trước khi dựng, để landing đã xóa hoặc tắt trong Quản trị web không còn trên web */
 if (Array.isArray(C.landings)) fs.rmSync(path.join(ROOT, 'landing'), { recursive: true, force: true }); /* chưa có danh sách (bản cũ): giữ nguyên */

@@ -455,7 +455,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const courseInfo = (ex, id) => (((C.exams || {})[ex] || {}).courses || []).map((x, i) => [x, i]).find(([x]) => x.id === id) || [{}, -1];
     const courseCards = (ex) => `<div class="grid g4">${byExam(ex).map((c, k) => {
       const [m, i] = courseInfo(ex, c.id), key = `exams.${ex}.courses.${i}`;
-      return `<article class="course card rv${m.main ? ' main' : ''}" style="--d:${k * 60}ms">
+      return `<article class="course card rv${m.main ? ' main' : ''}" id="khoa-${esc(String(c.id).toLowerCase().replace(/[^a-z0-9-]/g, '-'))}" style="--d:${k * 60}ms">
   <div class="lv"><span class="badge"><span><small>${'MỤC TIÊU'}</small>${esc(c.id.endsWith('-ld') ? 'Đề' : c.target)}</span></span><div><h3>${esc(c.name)}</h3><span class="muted" style="font-size:13.5px"${i >= 0 ? K(key + '.out') : ''}>${T(m.out || '')}</span></div></div>
   <div class="meta">${m.main ? `<span class="tag ac">${ic('star', 12)}Nên chọn</span>` : ''}<span class="tag">${c.sessions} buổi</span><span class="tag">${c.minsText ? esc(c.minsText) : '~' + (c.mins || 45)} phút/buổi</span></div>
   <p${i >= 0 ? K(key + '.desc') : ''}>${T(m.desc || '')}</p>
@@ -468,11 +468,12 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const orgLd = {
       '@type': 'EducationalOrganization', '@id': site + '#org', name: CT.brand || 'The Tutors', legalName: CT.company, url: site, logo: site + 'assets/img/logo.png',
       telephone: '+84' + hotline.replace(/^0/, ''), email: CT.email, sameAs: [CT.website].concat(fanpages()).filter(Boolean),
+      areaServed: 'VN', contactPoint: hotline ? [{ '@type': 'ContactPoint', telephone: '+84' + hotline.replace(/^0/, ''), contactType: 'customer service', areaServed: 'VN', availableLanguage: ['vi'] }] : undefined,
       address: (CT.branches || []).map((b) => ({ '@type': 'PostalAddress', streetAddress: b.replace(/\s*\(cũ:[^)]*\)/, ''), addressLocality: 'TP. Hồ Chí Minh', addressCountry: 'VN' }))
     };
     const courseLd = (ex) => ({ '@type': 'ItemList', name: `Khóa ${ex} trên app ITTs`, itemListElement: byExam(ex).map((c, i) => {
       const [m] = courseInfo(ex, c.id);
-      return { '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: `Khóa ${c.name} (app tự học)`, description: m.desc || `Khóa ${c.name} trên app ITTs`, inLanguage: 'vi', provider: { '@id': site + '#org' }, url: `${site}${ex.toLowerCase()}/#khoa-hoc`, offers: D.plans.map((p) => ({ '@type': 'Offer', category: p.name, price: p.price, priceCurrency: 'VND' })), hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${(c.mins || 45) * c.sessions}M` } } };
+      return { '@type': 'ListItem', position: i + 1, item: { '@type': 'Course', name: `Khóa ${c.name} (app tự học)`, description: m.desc || `Khóa ${c.name} trên app ITTs`, inLanguage: 'vi', provider: { '@id': site + '#org' }, url: `${site}${ex.toLowerCase()}/#khoa-${String(c.id).toLowerCase().replace(/[^a-z0-9-]/g, '-')}`, offers: D.plans.map((p) => ({ '@type': 'Offer', category: 'Paid', name: p.name, price: p.price, priceCurrency: 'VND', availability: 'https://schema.org/InStock', url: `${site}${ex.toLowerCase()}/#hoc-phi` })), hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${(c.mins || 45) * c.sessions}M` } } };
     }) });
     const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 
@@ -547,7 +548,11 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu', lean = false, exam = '' }) {
       /* lean = trang landing chạy quảng cáo (/landing/vN/): đầu trang chỉ logo + gọi + đăng ký (không menu, không bánh răng để người xem không đi lạc), chân trang gọn, noindex */
       const pre = PRE, url = site + slug, F = C.footer || {};
-      const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...ld] };
+      /* Ảnh chia sẻ có số phiên bản theo nội dung: đổi ảnh thì Facebook, Zalo lấy ảnh mới thay vì ảnh cũ đã lưu */
+      const ogUrl = `${site}assets/img/${ogImg}.jpg${HV['assets/img/' + ogImg + '.jpg'] ? '?v=' + HV['assets/img/' + ogImg + '.jpg'] : ''}`;
+      const crumb = ld.find((x) => x['@type'] === 'BreadcrumbList');
+      const pageLd = slug === '404.html' ? [] : [{ '@type': 'WebPage', '@id': url + '#page', url, name: title, description: desc, inLanguage: 'vi', isPartOf: { '@id': site + '#web' }, about: { '@id': site + '#org' }, primaryImageOfPage: { '@type': 'ImageObject', url: ogUrl, width: 1200, height: 630 }, ...(crumb ? { breadcrumb: crumb } : {}) }];
+      const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...pageLd, ...ld.filter((x) => x !== crumb)] };
       const navHtml = () => NAV.filter((x) => !x[4] || on(x[4])).map(([href, label, key, ck], i, NL) => {
         const sep = href.startsWith('#') && !(NL[i - 1] || ['#'])[0].startsWith('#') ? `<span class="nsep" aria-hidden="true"><span${K('nav.jumpLabel')}>${T(NV.jumpLabel || '')}</span></span>` : '';
         const h = href.startsWith('#') ? (['home', 'vstep', 'aptis'].includes(navKey) ? href : pre + href) : (pre + href || './');
@@ -571,11 +576,15 @@ ${A.googleVerify && !env.edit ? `<meta name="google-site-verification" content="
 <meta property="og:title" content="${P(title)}">
 <meta property="og:description" content="${P(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site}assets/img/${ogImg}.jpg">
+<meta property="og:image" content="${ogUrl}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${P(title)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${P(title)}">
+<meta name="twitter:description" content="${P(desc)}">
+<meta name="twitter:image" content="${ogUrl}">
 <link rel="icon" type="image/png" href="${pre}assets/img/favicon.png">
 <link rel="apple-touch-icon" href="${pre}assets/img/favicon.png">
 <link rel="preload" href="${pre}assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -910,14 +919,18 @@ ${lanEnd(ex)}`;
       const ft = ex && byExam(ex).find((c) => /ft$/.test(c.id)), full = ex && byExam(ex).find((c) => /b1$/.test(c.id));
       VARS.fastTrack = ft ? `Có khóa ${ft.name.replace(ex + ' ', '')}: ${ft.sessions} buổi cho người đã có nền` : '';
       VARS.fastTrackP = ft && full ? `Khóa ${ft.name} rút gọn còn ${ft.sessions} buổi (khóa ${full.name} đầy đủ ${full.sessions} buổi), hợp với người đã có nền khá và cần thi sớm.` : 'Bắt đầu từ khóa vừa trình độ, tư vấn viên giúp bạn chọn.';
-      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogImg: ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: LAN_FN[LS](ex) });
+      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogImg: HV['assets/img/og-lan-' + LS + '.jpg'] ? 'og-lan-' + LS : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: LAN_FN[LS](ex) });
     };
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     /* Landing đang tắt vẫn dựng trong khung xem trước của Quản trị web (env.edit) để sửa trước khi bật */
     LANS().forEach(([X, i, slug]) => { if (X.on !== false || env.edit) pages[`landing/${slug}/index.html`] = landing(X, i, slug); });
-    /* Sitemap chỉ gồm trang muốn lên Google (anh giao chọn, 17/12/2026): trang chủ, VSTEP, APTIS. Bỏ: chính sách bảo mật (vẫn cho Google đọc, không cần đẩy),
-       landing quảng cáo (noindex), 404, trang quản trị, /api. Không ghi lastmod/priority: ngày dựng lại mỗi sáng không phải ngày nội dung đổi, Google bỏ qua priority. */
-    pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'vstep/', 'aptis/'].map((u) => `  <url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
+    /* Sitemap tự lập mỗi lần dựng (17/12/2026): mọi trang .../index.html cho Google lập chỉ mục (không có noindex) đều vào sitemap, trang mới thêm cũng tự vào.
+       Tự loại: landing quảng cáo, 404 (noindex), trang quản trị (không nằm trong pages), /api. SITEMAP_SKIP: trang vẫn cho Google đọc nhưng không đẩy (chính sách bảo mật).
+       Ngày sửa (lastmod) do build.js ghi theo lúc nội dung trang thật sự đổi (src/sitemap-ngay.json), không phải ngày dựng. */
+    const SITEMAP_SKIP = ['chinh-sach-bao-mat/'];
+    const smUrls = Object.keys(pages).filter((f) => /(^|\/)index\.html$/.test(f) && !/<meta name="robots" content="noindex/.test(pages[f])).map((f) => f.replace(/index\.html$/, '')).filter((u) => !SITEMAP_SKIP.includes(u)).sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
+    const smDate = env.sitemapDates || {};
+    pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${smUrls.map((u) => `  <url><loc>${site}${u}</loc>${smDate[u] ? `<lastmod>${smDate[u]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
     /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
     pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}sitemap.xml\n`;
     return { pages, site, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };

@@ -17,6 +17,9 @@ const ses = (ex) => count(ex).reduce((s, c) => s + c.sessions, 0);
 const CARDS = [
   ['og-trang-chu', 'App tự học của The Tutors', 'Ôn thi <em>VSTEP</em> và <em>APTIS</em> mỗi ngày một buổi ngắn', `${D.courses.length} khóa · ${ses('VSTEP') + ses('APTIS')} buổi học · thi thử · sổ câu sai`, 'trang-chu'],
   ['og-vstep', 'Ôn thi VSTEP', 'Ôn thi <em>VSTEP</em> online: A2, B1, B2 và luyện đề', `${count('VSTEP').length} khóa · ${ses('VSTEP')} buổi học · ${D.practice.VSTEP || 0} đề luyện`, 'luyen-tap-vstep'],
+  /* Landing quảng cáo có ảnh riêng khi nội dung khác trang chính (render.js tự dùng og-lan-<kiểu>.jpg nếu có) */
+  ['og-lan-buoi-hoc', 'Bận cả ngày vẫn ôn thi được', 'Ôn <em>VSTEP, APTIS</em> mỗi ngày một buổi ngắn', `${D.courses.length} khóa · bài chia nhỏ · học tiếp đúng chỗ dừng`, 'buoi-hoc'],
+  ['og-lan-hoc-phi', 'Học phí App ITTs', 'Học phí <em>rõ ràng</em>, chọn gói hợp lộ trình', 'Khóa lẻ · Trọn bộ cả lộ trình · Trọn bộ + Mentor', 'lo-trinh'],
   ['og-aptis', 'Luyện thi APTIS', 'Luyện thi <em>APTIS</em>: Core và 4 kỹ năng, A2 đến B2', `${count('APTIS').length} khóa · ${ses('APTIS')} buổi học · ${D.practice.APTIS || 0} đề luyện`, 'luyen-tap-aptis']
 ];
 
