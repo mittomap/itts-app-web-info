@@ -5,6 +5,28 @@
   "outputDirectory": "public",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.thetutors.edu.vn"
+        }
+      ],
+      "destination": "https://thetutors.edu.vn/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.thetutors.edu.vn"
+        }
+      ],
+      "destination": "https://thetutors.edu.vn/$1",
+      "permanent": true
+    },
+    {
       "source": "/:dir(vstep|aptis|chinh-sach-bao-mat)",
       "destination": "/:dir/",
       "permanent": true
@@ -12,17 +34,6 @@
     {
       "source": "/landing/:v([a-z0-9-]+)",
       "destination": "/landing/:v/",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.thetutors.edu.vn"
-        }
-      ],
-      "destination": "https://thetutors.edu.vn/:path*",
       "permanent": true
     }
   ],
