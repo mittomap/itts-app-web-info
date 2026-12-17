@@ -479,7 +479,7 @@
     return `<div class="qt-ph"><div><h1>Quản trị website giới thiệu</h1><p class="qt-mute">Website bán app: trang chủ, trang VSTEP, trang APTIS. Sửa chữ, bật tắt khối, đổi ảnh, bé mặc định ngay ở đây; khung Xem trước là trang thật, bấm vào chữ nào là mở đúng ô sửa chữ đó.</p></div><a class="qt-btn" href="${esc(site)}" target="_blank" rel="noopener">${ic('ext', 16)} Xem web đang chạy</a></div>
       <div class="qt-stats"><a class="qt-stat" href="#/xuat-ban"><small>Chưa xuất bản</small><b>${ch.length}</b></a><div class="qt-stat"><small>Khối đang hiện</small><b>${secs.length - off.length}/${secs.length}</b></div><a class="qt-stat" href="#/be-giao-dien"><small>Bé mặc định</small><b>${esc((D.buddies.find((b) => b.id === W.settings.buddy) || {}).name || '')}</b></a><a class="qt-stat" href="#/tu-app"><small>Dữ liệu app cập nhật</small><b>${esc(String(D.syncedAt || '').slice(0, 10).split('-').reverse().join('/'))}</b></a></div>
       ${can('users') && secWeak() ? `<section class="qt-card"><div class="qt-ch"><h2>Đổi địa chỉ trang quản trị</h2><span class="qt-tag amb">Nên đổi ngay</span></div><p class="qt-help">Trang quản trị đang ở địa chỉ mặc định, ai cũng đoán được. <a href="#/tai-khoan">Đặt địa chỉ riêng</a> (mất chưa tới 1 phút).</p></section>` : ''}
-      <section class="qt-card"><h2>Cách làm</h2><ol class="qt-ol"><li>Chọn mục trong menu (hoặc bấm vào chữ trong khung xem trước), sửa chữ, khung xem trước đổi theo ngay.</li><li>Bấm <b>Lưu thay đổi</b> ở thanh dưới: bản nháp lưu lên máy chủ, ai đăng nhập ở máy nào cũng thấy.</li><li>Vào <a href="#/xuat-ban">Xuất bản</a>, bấm Xuất bản. Khoảng 4 đến 6 phút sau web đổi theo.</li></ol></section>
+      <section class="qt-card"><h2>Cách làm</h2><ol class="qt-ol"><li>Chọn mục trong menu (hoặc bấm vào chữ trong khung xem trước), sửa chữ, khung xem trước đổi theo ngay.</li><li>Bấm <b>Lưu thay đổi</b> ở thanh dưới: bản nháp lưu lên máy chủ, ai đăng nhập ở máy nào cũng thấy.</li><li>Bấm <b>Xuất bản</b> ở thanh dưới (hoặc vào <a href="#/xuat-ban">Xuất bản</a>), rồi bấm Xuất bản. Khoảng 4 đến 6 phút sau web đổi theo.</li></ol></section>
       <section class="qt-card"><h2>Lấy từ app, không sửa ở đây</h2><p class="qt-help">Giá các gói, Early bird, hotline, email, cơ sở, tên và số buổi các khóa, bé đồng hành, module, đề làm thử, ảnh và clip app đều lấy từ app mỗi ngày, để web và app không bao giờ lệch nhau. <a href="#/tu-app">Xem và mở admin app</a>.</p></section>
       ${off.length ? `<section class="qt-card"><h2>Khối đang ẩn</h2><ul class="qt-ul">${off.map(([k]) => `<li><span>${esc((byId[k] || PAGES.find((p) => (p.cards || []).some((c) => c.on === `sections.${k}.on`)) || {}).name || k)}</span><a href="#/${esc(pageOf(`sections.${k}.on`) || k)}">Mở</a></li>`).join('')}</ul></section>` : ''}`;
   }
@@ -491,7 +491,7 @@
     const was = (SRV.versions || [])[0];
     return api('/content').then((x) => {
       PUB.net = 0;
-      if (!dirty() && !CONFLICT && (!x.draft || x.draft.rev !== draftRev)) applyContent(x); else { SRV.versions = x.versions; SRV.published = x.published; }
+      if (!dirty() && !CONFLICT && (!x.draft || x.draft.rev !== draftRev || (x.published || {}).id !== (SRV.published || {}).id)) applyContent(x); else { SRV.versions = x.versions; SRV.published = x.published; }
       const now = (SRV.versions || [])[0];
       /* Vừa lên web trong lúc đang mở trang: báo và giữ thẻ xanh tới khi rời trang (bố cục không nhảy) */
       if (was && now && was.id === now.id && !was.deployedAt && now.deployedAt) { PUB.done = now.id; toast('Bản ' + now.id + ' đã lên web lúc ' + hhmm(now.deployedAt) + '.'); }
@@ -737,11 +737,15 @@
         ${NOPV.includes(P.id) ? '' : `<button class="qt-btn ghost wa-pvbtn" data-a="pvopen">${ic('eye', 16)} Xem trước</button>`}
         <a class="qt-btn ghost" href="../" target="_blank" rel="noopener" title="Mở trang chủ web ở thẻ mới">${ic('home', 16)} Xem web</a>
         <a class="qt-btn ghost wa-me" href="#/toi" title="Tài khoản của tôi: đổi mật khẩu, đăng xuất">${ic('user', 16)} <span>${esc(ME ? ME.username : '')}</span></a></header>
-        <div class="wa-split${NOPV.includes(P.id) ? ' nopv' : ''}"><main class="qt-content" id="qt-content">${main}</main>
+        <div class="wa-split${NOPV.includes(P.id) ? ' nopv' : ''}${barState() ? ' wa-has-bar' : ''}"><main class="qt-content" id="qt-content">${main}</main>
           <aside class="wa-pv${PV.open ? ' open' : ''}" aria-label="Xem trước"><div class="wa-pvbar"><select class="qt-in" data-a="pvpage" aria-label="Trang xem trước">${[['index.html', 'Trang chủ'], ['vstep/index.html', 'Trang VSTEP'], ['aptis/index.html', 'Trang APTIS'], ['chinh-sach-bao-mat/index.html', 'Chính sách bảo mật'], ['404.html', 'Trang không tìm thấy']].concat(lanList().filter((x) => x.ok).map((x) => [`landing/${x.slug}/index.html`, 'Landing · ' + lanName(x.X)])).map(([v, t]) => `<option value="${v}" ${v === PV.page ? 'selected' : ''}>${t}</option>`).join('')}</select><div class="wa-seg" role="radiogroup" aria-label="Kiểu màn hình"><button type="button" role="radio" aria-checked="${PV.dev === 'd'}" data-a="pvdev" data-v="d" title="Máy tính">${ic('laptop', 16)}</button><button type="button" role="radio" aria-checked="${PV.dev === 'm'}" data-a="pvdev" data-v="m" title="Điện thoại">${ic('mobile', 16)}</button></div><button class="qt-ib wa-pvx" data-a="pvclose" aria-label="Đóng xem trước">${ic('x', 18)}</button></div><div class="wa-frame wa-${PV.dev}"><iframe title="Xem trước trang" id="wa-if"></iframe></div><p class="wa-pvh">Bấm vào chữ trong trang để sửa chữ đó.</p></aside></div>
-        ${dirty() ? `<div class="qt-save" role="region" aria-label="Thay đổi chưa lưu"><span><b>${countDirty()}</b> chỗ có thay đổi chưa lưu</span><div><button class="qt-btn ghost" data-a="revert">${ic('undo', 16)} Hoàn tác</button><button class="qt-btn pri" data-a="save">Lưu thay đổi</button></div></div>` : ''}
+        ${barState() === 'dirty' ? `<div class="qt-save" data-st="dirty" role="region" aria-label="Thay đổi chưa lưu"><span><b>${countDirty()}</b> chỗ có thay đổi chưa lưu</span><div><button class="qt-btn ghost" data-a="revert">${ic('undo', 16)} Hoàn tác</button><button class="qt-btn pri" data-a="save">Lưu thay đổi</button></div></div>`
+          : barState() === 'pub' ? `<div class="qt-save" data-st="pub" role="region" aria-label="Thay đổi chưa xuất bản"><span><b>${changed().length}</b> chỗ đã lưu nháp, chưa xuất bản</span><div><button class="qt-btn ghost sm" data-a="bar-pub">${ic('upload', 16)} Xuất bản</button></div></div>` : ''}
       </div>`;
   }
+  /* Thanh dưới: còn thay đổi chưa lưu thì Lưu thay đổi; đã lưu mà chưa xuất bản thì nút Xuất bản dẫn sang trang Xuất bản
+     (không hiện ở trang Xuất bản, các trang không có khung xem trước, lúc đang xuất bản dở, và với tài khoản không sửa được nội dung) */
+  const barState = () => dirty() ? 'dirty' : can('content') && cur !== 'xuat-ban' && !NOPV.includes(cur) && !PUB.busy && changed().length ? 'pub' : '';
   const countDirty = () => { const out = []; const walk = (a, b, p) => { if (same(a, b)) return; if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) Object.keys(Object.assign({}, a, b)).forEach((k) => walk(a[k], b[k], p + '.' + k)); else out.push(p); }; walk(W, saved, ''); return out.length; };
 
   /* Tìm chữ trong toàn bộ nội dung */
@@ -935,7 +939,7 @@
 
   /* ---------- Sự kiện ---------- */
   const valOf = (el) => { if (el.type === 'checkbox') return el.checked; if (el.type === 'radio') return el.value; if (el.hasAttribute('data-list')) return el.value.split('\n').map((s) => s.trim()).filter(Boolean); if (el.hasAttribute('data-num')) return +el.value; if (el.type === 'datetime-local') return el.value.replace('T', ' '); return el.value; };
-  const markBar = () => { const bar = root.querySelector('.qt-save'); const n = dirty(); if (!!bar !== n) draw(true); else if (bar) bar.querySelector('b').textContent = countDirty(); const nv = root.querySelector('#qt-side nav'); if (nv) nv.innerHTML = nav(); };
+  const markBar = () => { const bar = root.querySelector('.qt-save'); const st = barState(); if ((bar ? bar.dataset.st : '') !== st) draw(true); else if (bar && st === 'dirty') bar.querySelector('b').textContent = countDirty(); const nv = root.querySelector('#qt-side nav'); if (nv) nv.innerHTML = nav(); };
   root.addEventListener('input', (e) => {
     const el = e.target;
     if (el.id === 'qt-q') { q = el.value.trim(); const c = document.getElementById('qt-content'); const p = byId[cur]; c.innerHTML = q ? searchView() : p.view ? p.view() : root.querySelector('.qt-content').innerHTML; if (!q) draw(true); return; }
@@ -990,7 +994,9 @@
     if (a === 'setnum') { const inp = b.closest('.qt-f').querySelector('.qt-in[data-p]'); if (!inp) return; inp.value = b.dataset.n; b.parentElement.querySelectorAll('.qt-chip').forEach((y) => y.setAttribute('aria-pressed', y === b)); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (a === 'insvar') { const inp = b.closest('.qt-f').querySelector('.qt-in[data-p]'); if (!inp) return; const v = b.dataset.v, st = inp.dataset.caret != null ? Math.min(+inp.dataset.caret, inp.value.length) : inp.value.length, en = inp.dataset.caretEnd != null ? Math.min(+inp.dataset.caretEnd, inp.value.length) : st; inp.value = inp.value.slice(0, st) + v + inp.value.slice(en); inp.focus(); inp.setSelectionRange(st + v.length, st + v.length); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (['up', 'down', 'del', 'add'].includes(a)) { e.preventDefault(); const L = get(W, p) || []; if (a === 'del') { if (!confirm('Xóa mục này?')) return; L.splice(i, 1); } if (a === 'up' && i > 0) L.splice(i - 1, 0, L.splice(i, 1)[0]); if (a === 'down' && i < L.length - 1) L.splice(i + 1, 0, L.splice(i, 1)[0]); if (a === 'add') { const spec = OWN_ITEMS[p]; L.push(clone(spec ? spec.add : {})); } set(W, p, L); draw(true); if (a === 'add') { const det = root.querySelector(`[data-item="${CSS.escape(p + '.' + (L.length - 1))}"]`); if (det) { det.open = true; det.scrollIntoView({ block: 'center' }); const f = det.querySelector('input,textarea'); if (f) f.focus(); } } markBar(); preview(); return; }
-    if (a === 'save') { saveDraft(clone(W), 'Đã lưu bản nháp lên máy chủ. Vào Xuất bản để đưa lên web.'); return; }
+    if (a === 'save') { saveDraft(clone(W), 'Đã lưu nháp. Bấm Xuất bản ở thanh dưới khi muốn đưa lên web.'); return; }
+    /* Nút Xuất bản trên thanh dưới: sang trang Xuất bản, cuộn tới ô ghi chú + nút Xuất bản thật (không phải tìm) */
+    if (a === 'bar-pub') { e.preventDefault(); location.hash = '#/xuat-ban'; setTimeout(() => { const n = document.getElementById('pub-note'); if (n) { n.scrollIntoView({ block: 'center' }); n.focus({ preventScroll: true }); } }, 120); return; }
     if (a === 'revert') { W = clone(saved); draw(true); return; }
     if (a === 'drop') { if (!confirm('Bỏ bản nháp, quay về bản đã xuất bản? Bản nháp chung trên máy chủ sẽ bị thay, mọi người cùng thấy.')) return; W = clone(BASE); saveDraft(clone(BASE), 'Đã bỏ nháp, quay về bản đã xuất bản.'); return; }
     if (a === 'download') { const blob = new Blob([JSON.stringify(saved, null, 1) + '\n'], { type: 'application/json' }); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'noi-dung-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Đã tải bản sao lưu nội dung về máy.'); return; }
@@ -1013,6 +1019,8 @@
   new ResizeObserver(() => fit()).observe(document.body);
   /* Hộp Chọn ảnh đã tải: đóng khi chuyển trang, bấm Esc hoặc bấm ra ngoài hộp */
   window.addEventListener('hashchange', () => libClose());
+  /* Quay lại thẻ này (người khác có thể vừa lưu hay xuất bản): hỏi lại máy chủ để thanh dưới và trang Xuất bản không báo theo dữ liệu cũ */
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ME && can('content')) pubRefresh().then(() => markBar()); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('wa-lib')) libClose(); });
   document.addEventListener('click', (e) => { if (e.target && e.target.id === 'wa-lib') libClose(); });
   window.addEventListener('hashchange', () => { const id = location.hash.replace(/^#\/?/, ''); if (ME && !(AUTH.mode === 'change' && ME.mustChange) && byId[id] && allowed(byId[id]) && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); if (id === 'xuat-ban') pubRefresh().then(pubPoll); else PUB.done = 0; } });

@@ -841,3 +841,8 @@ a{color:var(--redI)}
 .wa-lib-h{display:flex;gap:8px;align-items:center}
 body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:progress}
 .wa-photo [data-a=img-clear]{width:auto;align-self:flex-start;justify-self:start}
+/* Thanh dưới khi đã lưu mà chưa xuất bản (data-st=pub): nhẹ hơn thanh chưa lưu (nút viền, một dòng cả trên điện thoại);
+   khung xem trước trên máy tính chừa chỗ cho thanh để không bị che đáy (dòng "Bấm vào chữ…") */
+.qt-save[data-st=pub]{padding-top:10px;padding-bottom:10px}
+@media (max-width:640px){.qt-save[data-st=pub]{flex-direction:row;align-items:center}.qt-save[data-st=pub]>div>.qt-btn{flex:none}}
+.wa-has-bar .wa-pv{height:calc(100vh - 61px - 64px)}
