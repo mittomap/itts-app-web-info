@@ -19,7 +19,7 @@
  "launch": {
   "on": false,
   "note": "Đăng ký hôm nay là giữ được chỗ và giá Early bird. App ra mắt tháng 1/2027; trung tâm sẽ kích hoạt tài khoản, thời hạn gói ({thangLe} hoặc {thangLeDai} tháng) tính từ ngày kích hoạt.",
-  "doneNote": "Bạn đã giữ được chỗ và giá. Khi app ra mắt tháng 1/2027, trung tâm sẽ gọi để kích hoạt tài khoản; thời hạn gói tính từ ngày kích hoạt.",
+  "doneNote": "Bạn đã giữ được chỗ và giá. Khi app ra mắt tháng 1/2027, trung tâm sẽ nhắn Zalo để kích hoạt tài khoản; thời hạn gói tính từ ngày kích hoạt.",
   "barNote": "App ra mắt 1/2027, hạn gói tính từ ngày kích hoạt",
   "gameBtn": "Đăng ký giữ giá"
  },
@@ -767,7 +767,7 @@
    "pExam": "Gói nào cũng có đủ buổi học, đề luyện và đề thi thử {ex}. Học trên điện thoại hay máy tính đều được, tiến độ lưu trên máy bạn đang học.",
    "bestTag": "Nên chọn",
    "trust": [
-    "Tư vấn viên gọi xác nhận gói xong mới thanh toán",
+    "Tư vấn viên nhắn Zalo xác nhận gói xong mới thanh toán",
     "Chọn nhầm bậc được đổi khóa trong 7 ngày",
     "Không cần cài đặt, mở link là học",
     "Nội dung do giáo viên The Tutors biên soạn"
@@ -825,7 +825,7 @@
   "dang-ky": {
    "on": true,
    "eyebrow": "Bắt đầu học",
-   "h2": "Chưa biết chọn khóa nào? Để lại số điện thoại, tư vấn viên sẽ gọi lại.",
+   "h2": "Chưa biết chọn khóa nào? Để lại số điện thoại, tư vấn viên sẽ nhắn Zalo cho bạn.",
    "p": "Bạn chỉ cần cho biết mình thi {exOr}, cần bậc nào và còn bao lâu nữa thì thi. Trung tâm sẽ gợi ý khóa phù hợp và hướng dẫn đăng ký.",
    "say": "Cứ hỏi cho kỹ rồi hãy quyết, không ai ép mua liền đâu!",
    "appLink": "Hoặc mở app xem thử trước",
@@ -833,9 +833,9 @@
    "trustTitle": "The Tutors: {branches} cơ sở luyện thi IELTS tại TP.HCM",
    "trustText": "Hơn 300 học viên đã đạt mục tiêu IELTS. Lộ trình VSTEP, APTIS trên app do chính đội ngũ giáo viên của trung tâm biên soạn.",
    "trustLink": "Xem website trung tâm",
-   "h2Exam": "Chưa biết chọn khóa {ex} nào? Để lại số điện thoại, trung tâm sẽ gọi lại.",
+   "h2Exam": "Chưa biết chọn khóa {ex} nào? Để lại số điện thoại, trung tâm sẽ nhắn Zalo cho bạn.",
    "callLabel": "Gọi điện",
-   "chatLabel": "Nhắn tin",
+   "chatLabel": "Nhắn Zalo",
    "mailLabel": "Email"
   },
   "hoc-vien": {
@@ -1075,7 +1075,7 @@
   {
    "g": 1,
    "q": "Có được học thử trước khi đóng tiền không?",
-   "a": "Có. Ngay trên trang này bạn làm thử được vài câu để xem app dạy thế nào. Trong app, mỗi khóa cho học thử miễn phí {trialSes} buổi đầu, mỗi module học thêm cho dùng thử vài bài đầu; các buổi sau mở khi bạn có khóa còn hạn. Khóa hết hạn thì quay về chế độ học thử, gia hạn là học tiếp và tiến độ cũ vẫn còn. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn bạn dùng app."
+   "a": "Có. Ngay trên trang này bạn làm thử được vài câu để xem app dạy thế nào. Trong app, mỗi khóa cho học thử miễn phí {trialSes} buổi đầu, mỗi module học thêm cho dùng thử vài bài đầu; các buổi sau mở khi bạn có khóa còn hạn. Khóa hết hạn thì quay về chế độ học thử, gia hạn là học tiếp và tiến độ cũ vẫn còn. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ nhắn Zalo hướng dẫn bạn dùng app."
   },
   {
    "g": 2,
@@ -1121,18 +1121,18 @@
   {
    "g": 3,
    "q": "Đăng ký và thanh toán thế nào?",
-   "a": "Bấm Đăng ký tư vấn hoặc nút Chọn ở bảng Học phí, chọn gói rồi để lại họ tên, số điện thoại (hoặc nhắn Zalo, gọi hotline). Tư vấn viên sẽ gọi xác nhận gói, báo giá, hướng dẫn thanh toán rồi mở khóa học cho bạn."
+   "a": "Bấm Đăng ký tư vấn hoặc nút Chọn ở bảng Học phí, chọn gói rồi để lại họ tên, số điện thoại (hoặc nhắn Zalo, gọi hotline). Tư vấn viên sẽ nhắn Zalo xác nhận gói, báo giá, hướng dẫn thanh toán rồi mở khóa học cho bạn."
   }
  ],
  "leadForm": {
   "endpoint": "https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec",
   "title": "Đăng ký tư vấn",
-  "sub": "Để lại số điện thoại, tư vấn viên sẽ gọi lại giúp bạn chọn khóa. Tư vấn không mất phí.",
+  "sub": "Để lại số điện thoại, tư vấn viên sẽ nhắn Zalo giúp bạn chọn khóa. Tư vấn không mất phí.",
   "notePlaceholder": "Ví dụ: thi tháng 3, cần B1 để tốt nghiệp",
   "studentLabel": "Tôi đang là học viên The Tutors",
   "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
   "btn": "Gửi đăng ký",
-  "thanks": "Trung tâm đã nhận thông tin của bạn. Tư vấn viên sẽ gọi hoặc nhắn Zalo trong giờ làm việc.",
+  "thanks": "Trung tâm đã nhận thông tin của bạn. Tư vấn viên sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện).",
   "zaloDone": "Zalo của trung tâm đã mở. Bạn dán nội dung (giữ ngón tay hoặc bấm Ctrl+V) vào khung chat rồi gửi là xong.",
   "whenLabel": "Dự kiến thi khi nào",
   "whenOptions": [
@@ -1169,7 +1169,7 @@
   "errName": "Bạn nhập họ tên giúp trung tâm nhé.",
   "errPhone": "Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0.",
   "errAgree": "Bạn tích ô đồng ý để trung tâm được liên hệ tư vấn nhé.",
-  "sentAgain": "Bạn đã gửi đúng nội dung này rồi, trung tâm sẽ gọi lại sớm.",
+  "sentAgain": "Bạn đã gửi đúng nội dung này rồi, trung tâm sẽ liên hệ lại sớm.",
   "sending": "Đang gửi…",
   "sendFail": "Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé."
  },
@@ -1388,9 +1388,9 @@
  "reviewsSource": "",
  "leadPop": {
   "badge": "Đăng ký học",
-  "title": "Chọn gói học, trung tâm sẽ gọi để kích hoạt cho bạn",
+  "title": "Chọn gói học, trung tâm sẽ nhắn Zalo để kích hoạt cho bạn",
   "badgeTv": "Tư vấn miễn phí",
-  "titleTv": "Để lại số, tư vấn viên gọi lại giúp bạn chọn khóa",
+  "titleTv": "Để lại số, tư vấn viên nhắn Zalo giúp bạn chọn khóa",
   "sub": "Trả lời 3 câu là thấy gói và giá hợp với bạn. Chưa chắc thì chọn nhận tư vấn, không mất phí.",
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
@@ -1475,13 +1475,13 @@
     "on": true,
     "t": "pop",
     "h": "Đăng ký tư vấn, mua gói",
-    "s": "Để lại số điện thoại, trung tâm gọi lại",
+    "s": "Để lại số điện thoại, trung tâm nhắn Zalo cho bạn",
     "href": ""
    },
    {
     "on": true,
     "t": "zalo",
-    "h": "Nhắn tin qua Zalo",
+    "h": "Nhắn Zalo",
     "s": "Zalo {zalo}",
     "href": ""
    },
@@ -1522,7 +1522,7 @@
    "faqH2": "Hỏi nhanh",
    "endEyebrow": "Nhận tư vấn miễn phí",
    "endH2": "Chưa biết chọn khóa nào?",
-   "endP": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa vừa trình độ và kịp ngày thi.",
+   "endP": "Để lại số điện thoại, tư vấn viên nhắn Zalo giúp bạn chọn khóa vừa trình độ và kịp ngày thi.",
    "btn": "Nhận tư vấn miễn phí",
    "seoTitle": "Cần B1, B2? Chọn đúng khóa VSTEP, APTIS | The Tutors",
    "seoDesc": "Tư vấn viên The Tutors gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi. Học thử buổi đầu, học phí từ {leFrom} một khóa.",
@@ -1532,7 +1532,7 @@
    "ogH": "Cần *B1, B2*? Chọn đúng khóa ngay từ đầu",
    "ogSub": "Khóa vừa trình độ · Kịp ngày thi · Không ép mua",
    "h1": "Cần *B1, B2*? Chọn đúng khóa ngay từ đầu",
-   "lead": "Để lại số điện thoại, tư vấn viên sẽ gọi lại và gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.",
+   "lead": "Để lại số điện thoại, tư vấn viên sẽ nhắn Zalo và gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.",
    "checks": [
     "{courses} khóa VSTEP, APTIS từ A2 đến B2",
     "Mỗi khóa học thử miễn phí {trialSes} buổi đầu",
@@ -1568,7 +1568,7 @@
    "faq": [],
    "trustItems": [
     "Do giáo viên The Tutors biên soạn, trung tâm có {branches} cơ sở tại TP.HCM",
-    "Tư vấn viên gọi xác nhận gói xong mới thanh toán",
+    "Tư vấn viên nhắn Zalo xác nhận gói xong mới thanh toán",
     "Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)"
    ]
   },
@@ -1582,7 +1582,7 @@
    "faqH2": "Hỏi nhanh",
    "endEyebrow": "Nhận tư vấn miễn phí",
    "endH2": "Học thử buổi đầu, thấy hợp rồi hãy đăng ký",
-   "endP": "Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và chỉ cách vào học thử buổi đầu.",
+   "endP": "Để lại số điện thoại, tư vấn viên nhắn Zalo giúp bạn chọn khóa và chỉ cách vào học thử buổi đầu.",
    "btn": "Nhận tư vấn miễn phí",
    "seoTitle": "Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs",
    "seoDesc": "Mở app là biết hôm nay học gì: một buổi khoảng {mins} phút, đề luyện có giải thích, câu sai tự gom lại. Xem một buổi học diễn ra thế nào.",
@@ -1653,14 +1653,14 @@
    "endP": "Cho biết bạn thi gì, cần bậc nào và khi nào thi. Tư vấn viên gợi ý gói vừa đủ, không mua thừa.",
    "btn": "Chọn gói học",
    "seoTitle": "Học phí luyện thi VSTEP, APTIS từ {leFrom} một khóa | App ITTs",
-   "seoDesc": "So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên gọi xác nhận gói rồi mới thanh toán.",
+   "seoDesc": "So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên nhắn Zalo xác nhận gói rồi mới thanh toán.",
    "shareTitle": "Học phí luyện thi VSTEP, APTIS: 3 gói, từ {leFrom} một khóa",
    "shareDesc": "Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần cho cả thời hạn học.",
    "ogTag": "Học phí VSTEP, APTIS",
    "ogH": "3 gói học phí, từ *{leFrom}* một khóa",
    "ogSub": "Trả một lần · Học thử buổi đầu",
    "h1": "Luyện thi *VSTEP*, *APTIS* từ {leFrom} một khóa",
-   "lead": "Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Học thử buổi đầu rồi mới quyết, tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.",
+   "lead": "Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Học thử buổi đầu rồi mới quyết, tư vấn viên nhắn Zalo xác nhận gói xong bạn mới thanh toán.",
    "btn2": "So sánh 3 gói",
    "checks": [
     "Trả một lần, học trong {thangLe} hoặc {thangLeDai} tháng",
@@ -1687,7 +1687,7 @@
    "faqH2": "Hỏi đáp {ex}",
    "endEyebrow": "Nhận tư vấn miễn phí",
    "endH2": "Chưa biết chọn khóa {ex} nào?",
-   "endP": "Cho biết bậc cần đạt và ngày thi, tư vấn viên gọi lại gợi ý khóa và lộ trình.",
+   "endP": "Cho biết bậc cần đạt và ngày thi, tư vấn viên nhắn Zalo gợi ý khóa và lộ trình.",
    "btn": "Nhận tư vấn chọn khóa",
    "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors",
    "seoDesc": "{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn chọn khóa miễn phí.",
@@ -1731,7 +1731,7 @@
    "faqH2": "Hỏi đáp {ex}",
    "endEyebrow": "Nhận tư vấn miễn phí",
    "endH2": "Gửi ngày thi, tư vấn viên lên lộ trình giúp bạn",
-   "endP": "Cho biết bạn thi khi nào và đang ở trình độ nào. Tư vấn viên gọi lại gợi ý khóa và nhịp học để kịp ngày thi.",
+   "endP": "Cho biết bạn thi khi nào và đang ở trình độ nào. Tư vấn viên nhắn Zalo gợi ý khóa và nhịp học để kịp ngày thi.",
    "btn": "Tính lộ trình theo ngày thi",
    "seoTitle": "Sắp thi {ex}? Nhập ngày thi, xem nên học bao lâu | The Tutors",
    "seoDesc": "Nhập ngày thi và trình độ, app tính số buổi, số tuần và khóa {ex} nên học (để tham khảo). Nhận tư vấn miễn phí.",

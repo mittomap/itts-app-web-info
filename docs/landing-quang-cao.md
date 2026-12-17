@@ -14,7 +14,7 @@ Từ 17/12/2026 landing quản lý trong **Quản trị web › Landing quảng 
 | `/landing/v4/` | Tập trung VSTEP | Người tìm VSTEP B1/B2 (tốt nghiệp, cao học) | Các khóa VSTEP + dải giá, quy đổi điểm, học thử VSTEP, cấu trúc đề, học phí, hỏi đáp VSTEP, form |
 | `/landing/v5/` | APTIS thi gấp | Người đã có lịch thi APTIS, sợ không kịp | Nút đầu là tính lộ trình theo ngày thi, các khóa APTIS (có B1 Fast Track), cấu trúc đề, học thử APTIS, học phí, hỏi đáp, form |
 
-Chung cho cả 5: đầu trang chỉ có logo, nút gọi hotline, nút Đăng ký tư vấn (không menu, không bánh răng quản trị, để người xem không đi lạc); chân trang gọn (hotline, Zalo, website app, chính sách bảo mật, lời miễn trừ không phải đơn vị tổ chức thi); vẫn có popup đăng ký chọn gói và nút Tư vấn nổi như trang chính; Early bird (nếu đang chạy) tự hiện thanh và đổi giá như trang chính.
+Chung cho cả 5: đầu trang chỉ có logo, nút Zalo (từ 17/12, trước là nút gọi hotline), nút Đăng ký tư vấn (không menu, không bánh răng quản trị, để người xem không đi lạc); chân trang gọn (Zalo, hotline, website app, chính sách bảo mật, lời miễn trừ không phải đơn vị tổ chức thi); vẫn có popup đăng ký chọn gói và nút Tư vấn nổi như trang chính; Early bird (nếu đang chạy) tự hiện thanh và đổi giá như trang chính.
 
 ## Nội dung ở đâu, sửa thế nào
 
@@ -62,6 +62,16 @@ Landing có `<meta name="robots" content="noindex,follow">` và header `X-Robots
 - Đo được: UTM, gclid, fbclid, trang và vị trí nút đi theo từng đăng ký.
 
 Nguồn: [Prep, Cam kết đầu ra VSTEP](https://prepedu.com/vi/vstep/score-guarantee-programme), [Tuổi Trẻ, Từ IELTS, TOEIC sinh viên rẽ sang thi VSTEP](https://tuoitre.vn/tu-ielts-toeic-sinh-vien-re-sang-thi-vstep-20240525083525688.htm), [Prep, Lệ phí thi Aptis](https://prepedu.com/vi/blog/le-phi-thi-aptis), [Aptis Trainer trên App Store](https://apps.apple.com/app/id6756222548), [Meta, Unrealistic outcomes](https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes), [Meta, Non-functional landing page](https://transparency.meta.com/policies/ad-standards/product-format-specific-policies/non-functional-landing-page/), [Google Ads, Evaluate the performance of your landing pages](https://support.google.com/google-ads/answer/7543502), [Google Ads, Mobile speed score](https://support.google.com/google-ads/answer/9238823). Ghi chú: một số trang (prepedu.com, transparency.meta.com) không mở được từ máy làm việc, phần tóm tắt dựa trên kết quả tìm kiếm.
+
+## Ưu tiên Zalo (17/12/2026, anh yêu cầu)
+
+Nguyên tắc: **liên hệ ưu tiên Zalo, không phải gọi điện. Chỗ nào chỉ hiện 1 số thì là Zalo; chỗ có 2 số thì Zalo đứng trước, hotline sau.** Áp dụng cho cả trang chính, 5 landing, nút Tư vấn nổi, chân trang, chính sách bảo mật.
+
+- Đầu landing: nút `.lan-call` mở `zalo.me/<số Zalo>` (`data-track="zalo"`), icon line `zalo` (bong bóng chữ Z, `render.EXTRA_ICONS.zalo`). Máy tính: "Zalo <số>"; điện thoại: "Zalo"; màn hẹp dưới 360px: chỉ icon (có `aria-label`, `title`). Số lấy từ Quản trị web › Cài đặt (Số Zalo), không viết cứng.
+- Khối liên hệ trang chính, landing: "Nhắn Zalo" trước "Gọi điện" (nhãn sửa ở Quản trị web › Khối Đăng ký: `chatLabel`, `callLabel`).
+- Chữ hứa liên hệ: "tư vấn viên sẽ gọi lại" → "tư vấn viên sẽ nhắn Zalo…" (lead, tiêu đề popup, form cuối, mô tả SEO/chia sẻ, Hỏi đáp, Early bird). Câu cảm ơn: "sẽ nhắn Zalo… (chưa thấy bạn trên Zalo thì gọi điện)". Câu dự phòng khi gửi trùng: "liên hệ lại sớm".
+- Chuyên gia CRO + người duyệt độc lập góp ý: giữ hotline ở chân trang cho người không dùng Zalo; giữ chữ "Zalo" trên điện thoại (icon Z đơn độc khó nhận ra); sự kiện đầu landing đổi từ `call` sang `zalo` nên **kiểm lại trigger chuyển đổi trong GTM/Ads** nếu đang đếm `call`.
+- Còn lại (chưa làm): chữ `consult.intro`, `consult.doneText` ("trung tâm gọi lại tư vấn…") nằm trong dữ liệu **admin app** (`src/app-data.json` chép từ app), phải sửa ở admin app rồi đồng bộ; dòng phụ dưới ô số điện thoại "Không dùng Zalo? Tư vấn viên sẽ gọi"; trạng thái lead nội bộ thêm "Đã nhắn Zalo".
 
 ## Soát lại 17/12/2026 (anh yêu cầu xem nội dung, thiết kế đủ tốt chưa)
 

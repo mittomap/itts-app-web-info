@@ -1098,8 +1098,9 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
   .lan-v2pic,.lan-v5pic{padding-top:56px}
 }
 @media (max-width:520px){
-  .lan .lan-call .t{display:none}
-  .lan .lan-call{padding:0;width:44px;justify-content:center}
+  .lan .lan-call .n{display:none}
+  .lan .lan-call{padding:0 12px;min-height:44px;gap:6px;font-size:14px}
+  .lan .top .cta svg{display:none}
   .lan-v1 .hero-txt .chk{margin-top:14px}
   .lan-cmp{font-size:14px}
 }
@@ -1187,3 +1188,6 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
   .lan-end .eyebrow{width:fit-content}
   .lan .lan-time{font-size:14px}
 }
+/* Điện thoại hẹp: nút Zalo đầu landing chỉ còn icon để không đè nút Đăng ký tư vấn */
+@media (max-width:374px){.lan .top .wrap{gap:8px}.lan .top .cta{padding:0 12px;font-size:14px}.lan .lan-call{padding:0 10px;flex:none}}
+@media (max-width:359px){.lan .lan-call .t{display:none}.lan .lan-call{width:44px;padding:0;justify-content:center}}
