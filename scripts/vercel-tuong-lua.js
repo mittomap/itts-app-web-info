@@ -28,7 +28,7 @@ const call = async (method, path, body) => {
   if (!rules.length) console.log('Không có luật tự đặt');
   if (VIEC === 'tat-thu-thach') {
     if (sec.attackModeEnabled) { const x = await call('POST', `/v1/security/attack-mode${q}`, { projectId: P, attackModeEnabled: false }); console.log('Tắt Attack Challenge Mode:', x.status, x.ok ? 'xong' : x.t); }
-    for (const id of ['bot_protection', 'ai_bots']) {
+    for (const id of ['bot_protection']) /* ai_bots đặt hành động theo nhóm, vốn đã là log */ {
       const m = (cfg.managedRules || {})[id];
       if (m && m.active && m.action !== 'log') { const x = await call('PATCH', `/v1/security/firewall/config?projectId=${P}${amp}`, { action: 'managedRules.update', id, value: { active: true, action: 'log' } }); console.log(`${id} chuyển sang chỉ ghi nhật ký:`, x.status, x.ok ? 'xong' : x.t); }
     }
