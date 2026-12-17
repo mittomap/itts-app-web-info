@@ -30,6 +30,6 @@ Kiểm tra: dựng lại toàn bộ trang và so chữ người xem thấy với
 ## Còn để trong code (có lý do)
 
 - **Landing quảng cáo** (`/landing/…`): do mục Landing quảng cáo quản lý (đã có chữ mặc định từng mẫu trong `LAN_DEF`, sửa được ở Quản trị web).
-- **Schema, sitemap**: thuộc việc SEO đang làm riêng. Ảnh chia sẻ (thumbnail) thì đã có ô tải ảnh riêng từng trang từ 17/12/2026; để trống vẫn dùng ảnh tự tạo của việc SEO.
+- **Schema, sitemap**: thuộc việc SEO đang làm riêng. Ảnh chia sẻ (thumbnail), tiêu đề và mô tả khi chia sẻ link: thẻ Chia sẻ link của từng trang, landing (chữ trên ảnh tự tạo, ô xem trước, ô tải ảnh riêng); README mục Khung chia sẻ link.
 - **Chữ "tháng" sau giá, "Còn" trên đồng hồ Early bird, "Phần 1…" ở Một buổi học, "Bỏ qua menu", nhãn cho trình đọc màn hình (aria-label), "Trang chủ" ở đường dẫn trang**: là đơn vị hay chữ kỹ thuật đi theo số liệu, không có nhu cầu đổi; thêm ô chỉ làm admin rối.
 - **Nội dung tin nhắn chép sang Zalo, dữ liệu gửi về Sheet**: là dữ liệu nội bộ cho tư vấn viên đọc, giữ cố định để cột Sheet không lệch.

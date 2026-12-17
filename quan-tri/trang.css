@@ -735,6 +735,8 @@ a{color:var(--redI)}
 /* Chọn icon, ảnh */
 .wa-selw{display:flex;gap:8px;align-items:center}
 .wa-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--redT);color:var(--redI);flex:none}
+.wa-og{position:relative;width:100%;max-width:600px;aspect-ratio:1200/630;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--soft2)}
+.wa-og iframe{position:absolute;left:0;top:0;width:1200px;height:630px;border:0;transform-origin:0 0;pointer-events:none}
 .wa-img{display:flex;gap:14px;align-items:flex-start}
 .wa-img>img{width:150px;height:96px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:var(--soft2);flex:none}
 .wa-img>div{flex:1;display:flex;flex-direction:column;gap:8px}

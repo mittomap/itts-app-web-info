@@ -140,13 +140,27 @@
   const FAQ_G = () => { const o = {}, A = FAQ_ALL(); (FAQ_N().length ? FAQ_N() : ['']).forEach((t, i) => { const c = A.filter((f) => (+f.g || 1) === i + 1).length; o[i + 1] = (i + 1) + ' · ' + (String(t || '').trim() ? t + (c ? '' : ' (chưa có câu, đang ẩn)') : 'Dòng trống, câu sẽ vào chủ đề đầu'); }); return o; };
   const FAQ_T = (x) => { const g = +x.g || 1, n = String(FAQ_N()[g - 1] || '').trim(); return (n ? n : 'Chủ đề ' + g + ' không còn, đang hiện ở chủ đề đầu') + ' · ' + (x.q || ''); };
   const FAQ_F = [['g', 'Chủ đề', 'sel', { num: true, options: FAQ_G }], ['q', 'Câu hỏi', 'text'], ['a', 'Trả lời', 'area']];
+  /* Khung chia sẻ link (Facebook, Zalo, Messenger): tiêu đề, mô tả riêng và chữ trên ảnh chia sẻ tự dựng (scripts/og-image.js dựng lại khi xuất bản) */
+  const PHONE_SEL = (def) => () => Object.assign(def ? { '': def } : {}, Object.fromEntries(IMGS.map((n) => [n, IMG_NAME[n]])));
+  const OG_LOOK = { a: 'Nền sáng, một điện thoại (gần với web nhất)', b: 'Nền đỏ thương hiệu, chữ trắng (nổi nhất trong feed, nên dùng)', c: 'Nền xám như app, hai điện thoại xòe' };
+  const SHARE_F = (P, def, file) => [
+    ['', 'Xem trước ảnh chia sẻ tự tạo', 'ogprev', { file }],
+    [P + 'shareTitle', 'Tiêu đề khi chia sẻ link', 'text', { max: 60, wide: true, hint: 'Để trống thì dùng tiêu đề trang. Một lợi ích rõ cho người lướt feed; logo đã có trên ảnh nên không cần thêm "| The Tutors".' }],
+    [P + 'shareDesc', 'Mô tả khi chia sẻ link', 'area', { max: 110, hint: 'Để trống thì dùng mô tả trang. Facebook hay ẩn dòng này (Zalo, Messenger vẫn hiện), nên chữ trên ảnh phải tự đủ ý.' }],
+    [P + 'ogTag', 'Ảnh tự tạo: nhãn nhỏ', 'text', { max: 28 }],
+    [P + 'ogH', 'Ảnh tự tạo: chữ lớn (một thông điệp)', 'text', { max: 60, wide: true, hint: 'Để trống thì dùng tiêu đề lớn của trang. Đặt chữ trong *dấu sao* để nhấn. Nên dưới 45 ký tự: chữ dài tự thu nhỏ (tối đa 3 dòng) nên khó đọc trên điện thoại; xem ô Xem trước ở trên.' }],
+    [P + 'ogSub', 'Ảnh tự tạo: ý ngắn (ngăn bằng ·, tối đa 3)', 'text', { max: 80, wide: true, hint: 'Ví dụ: {mins} phút/buổi · {courses} khóa A2–B2 · Thi thử bấm giờ. Mỗi ý vài chữ; từ ý thứ 4 trở đi không hiện. Để trống thì ảnh không có dòng ý ngắn.' }],
+    [P + 'ogShot', 'Ảnh tự tạo: ảnh điện thoại (chụp thật từ app)', 'sel', { options: PHONE_SEL(def[0]) }],
+    [P + 'ogShot2', 'Ảnh điện thoại thứ hai (kiểu Hai điện thoại)', 'sel', { options: PHONE_SEL(def[1]) }]];
+  const SHARE_D = 'Ảnh 1200 × 630, tiêu đề, mô tả hiện khi dán link lên Facebook, Zalo, Messenger. Ảnh tự tạo từ chữ ở đây, logo, ảnh chụp thật của app và bé Cam, dựng lại khi xuất bản. Xuất bản xong, mở Facebook Sharing Debugger (developers.facebook.com/tools/debug), dán link, bấm Scrape Again.';
   const PAGES = [
     { g: 'Hôm nay', id: 'tong-quan', name: 'Tổng quan', icon: 'grid', view: () => overview() },
     { g: 'Việc cần xử lý', id: 'dang-ky-nhan', name: 'Yêu cầu tư vấn', icon: 'chat', view: () => leadsView() },
     { g: 'Trang', id: 'trang-chu', name: 'Trang chủ', icon: 'home', prev: 'index.html', d: 'Phần đầu trang chủ: câu chào, tiêu đề lớn, hai nút, ba dòng điểm mạnh và ảnh app. Các khối bên dưới sửa ở các nhóm Khối giới thiệu app, Khối giá & đăng ký, Khối uy tín & hỏi đáp.', cards: [
       { t: 'Đầu trang', f: [['home.eyebrow', 'Nhãn nhỏ', 'text'], ['home.h1', 'Tiêu đề lớn', 'text', { hint: 'Đặt chữ trong *dấu sao* để tô màu nhấn, ví dụ *VSTEP*.' }], ['home.lead', 'Lời dẫn', 'area'], ['home.btnZalo', 'Nút đăng ký, mở popup (dùng chung cho trang kỳ thi)', 'text'], ['home.btnTry', 'Nút làm thử (dùng chung)', 'text'], ['home.checks', 'Ba dòng điểm mạnh', 'list']] },
       { t: 'Ảnh app ở đầu trang', d: 'Ảnh chụp thật từ app, tự chụp lại mỗi khi app đổi. Ảnh học một buổi trên điện thoại có clip quay thật nên tự phát.', f: [['home.imgLaptop', 'Ảnh máy tính', 'img'], ['home.imgPhone', 'Ảnh điện thoại', 'img', { up: 'phone' }]] },
-      { t: 'SEO trang chủ', d: 'Tiêu đề và mô tả hiện trên Google, Facebook khi chia sẻ link.', f: [['home.seoTitle', 'Tiêu đề trang (khoảng 60 ký tự)', 'text', { max: 70 }], ['home.ogImage', 'Ảnh khi chia sẻ link lên Facebook, Zalo', 'photo', { up: 'og', empty: 'Đang dùng ảnh tự tạo', ph: 'Để trống: dùng ảnh chia sẻ tự tạo', clear: 'Dùng lại ảnh tự tạo' }], ['home.seoDesc', 'Mô tả (khoảng 155 ký tự)', 'area', { max: 170 }]] }
+      { t: 'SEO trang chủ', d: 'Tiêu đề và mô tả hiện trên Google (và tab trình duyệt).', f: [['home.seoTitle', 'Tiêu đề trang (khoảng 60 ký tự)', 'text', { max: 70 }], ['home.seoDesc', 'Mô tả (khoảng 155 ký tự)', 'area', { max: 170 }]] },
+      { t: 'Chia sẻ link trang chủ', d: SHARE_D, f: [['settings.ogLook', 'Kiểu ảnh chia sẻ (dùng cho mọi trang, mọi landing)', 'sel', { options: () => OG_LOOK }], ['home.ogImage', 'Ảnh riêng khi chia sẻ link (thay ảnh tự tạo)', 'photo', { up: 'og', empty: 'Đang dùng ảnh tự tạo', ph: 'Để trống: dùng ảnh chia sẻ tự tạo', clear: 'Dùng lại ảnh tự tạo' }]].concat(SHARE_F('home.', ['Mặc định: Trang chủ app', 'Mặc định: Học một buổi'], 'og-trang-chu')) }
     ] },
     ...['VSTEP', 'APTIS'].map((ex) => ({ g: 'Trang', id: 'trang-' + ex.toLowerCase(), name: 'Trang ' + ex, icon: ex === 'VSTEP' ? 'cap' : 'globe', prev: ex.toLowerCase() + '/index.html', d: `Trang riêng cho người tìm ${ex}: đầu trang, lời giới thiệu từng khóa, tiêu đề các khối riêng, hỏi đáp riêng. Khối dùng chung (Vì sao bỏ dở, Bên trong app…) sửa ở các nhóm Khối giới thiệu app, Khối giá & đăng ký, Khối uy tín & hỏi đáp.`, cards: [
       { t: 'Đầu trang', f: [[`exams.${ex}.name`, 'Tên gọi (menu, đường dẫn, thẻ ở trang chủ)', 'text'], [`exams.${ex}.eyebrow`, 'Nhãn nhỏ', 'text'], [`exams.${ex}.h1`, 'Tiêu đề lớn', 'text'], [`exams.${ex}.lead`, 'Lời dẫn', 'area'], [`exams.${ex}.checks`, 'Ba dòng điểm mạnh', 'list']] },
@@ -156,7 +170,8 @@
       { t: 'Học thử riêng trang ' + ex, d: 'Trang chủ đã có Học thử chung, nên trang ' + ex + ' dùng bộ câu riêng theo dạng đề ' + ex + '. Để trống danh sách câu thì trang này dùng lại câu của trang chủ. Số lượt học thử tính riêng cho trang này. Dạng Sắp xếp câu: ngăn các câu bằng dấu | để sắp thứ tự câu thay vì thứ tự chữ. Nên dùng dạng câu khác trang chủ (Điền từ, Đọc hiểu, Chọn từ cho chỗ trống) để mỗi trang có một kiểu.', f: [[`exams.${ex}.gameH2`, 'Tiêu đề khối Học thử trên trang này', 'text'], [`exams.${ex}.gameP`, 'Lời dẫn', 'area'], [`exams.${ex}.game.setNames`, 'Tên các bộ (dòng 1 = Bộ 1…)', 'list'], [`exams.${ex}.game.items`, '', 'items', GAME_ITEM]] },
       { t: 'Tiêu đề khối riêng', f: [[`exams.${ex}.formatH2`, 'Tiêu đề khối Cấu trúc đề', 'text'], [`exams.${ex}.priceH2`, 'Tiêu đề khối Học phí', 'text']] },
       { t: 'Hỏi đáp riêng ' + ex, d: 'Mỗi câu hiện ở đầu chủ đề đã chọn, trước các câu hỏi chung cùng chủ đề.', f: [[`exams.${ex}.faq`, '', 'items', { title: FAQ_T, f: FAQ_F, add: { q: '', a: '', g: 1 } }]] },
-      { t: 'SEO trang ' + ex, f: [[`exams.${ex}.seoTitle`, 'Tiêu đề trang', 'text', { max: 70 }], [`exams.${ex}.ogImage`, 'Ảnh khi chia sẻ link lên Facebook, Zalo', 'photo', { up: 'og', empty: 'Đang dùng ảnh tự tạo', ph: 'Để trống: dùng ảnh chia sẻ tự tạo', clear: 'Dùng lại ảnh tự tạo' }], [`exams.${ex}.seoDesc`, 'Mô tả', 'area', { max: 170 }]] }
+      { t: 'SEO trang ' + ex, d: 'Tiêu đề và mô tả hiện trên Google (và tab trình duyệt).', f: [[`exams.${ex}.seoTitle`, 'Tiêu đề trang', 'text', { max: 70 }], [`exams.${ex}.seoDesc`, 'Mô tả', 'area', { max: 170 }]] },
+      { t: 'Chia sẻ link trang ' + ex, d: SHARE_D + ' Kiểu ảnh chọn ở Trang chủ › Chia sẻ link trang chủ.', f: [[`exams.${ex}.ogImage`, 'Ảnh riêng khi chia sẻ link (thay ảnh tự tạo)', 'photo', { up: 'og', empty: 'Đang dùng ảnh tự tạo', ph: 'Để trống: dùng ảnh chia sẻ tự tạo', clear: 'Dùng lại ảnh tự tạo' }]].concat(SHARE_F(`exams.${ex}.`, ['Mặc định: Luyện tập ' + ex, 'Mặc định: Thi thử ' + ex], 'og-' + ex.toLowerCase())) }
     ] })),
     { g: 'Trang', id: 'chinh-sach', name: 'Chính sách bảo mật', icon: 'shield', prev: 'chinh-sach-bao-mat/index.html', d: 'Trang /chinh-sach-bao-mat/. Các đoạn cố định sửa ở đây ({company} = tên công ty trong app, admin app › Cài đặt › Thông tin trung tâm). Danh sách những gì website thu thập ở mục 1 vẫn tự viết theo cài đặt (form gửi về đâu, có gắn mã đo lường nào, có nhớ bé đã chọn không) để luôn đúng sự thật; ngày cập nhật tự đổi mỗi lần dựng trang.', cards: [
       { t: 'Đầu trang', f: [['privacy.updated', 'Dòng ngày cập nhật ({ngay} = ngày dựng trang)', 'text'], ['privacy.h1', 'Tiêu đề', 'text'], ['privacy.intro', 'Lời mở đầu', 'area'], ['privacy.link', 'Chữ liên kết ở chân trang', 'text']] },
@@ -260,8 +275,9 @@
         [P + 'id', 'Đường dẫn', 'text', { mono: true, hint: lanIdHint(i) }],
         [P + 'style', 'Mẫu bố cục', 'sel', { options: () => LAN_STYLE, hint: LAN_STYLE_D[st] ? 'Mẫu này: ' + LAN_STYLE_D[st] + '.' : '' }],
         [P + 'exam', ex ? 'Kỳ thi của landing' : 'Kỳ thi (chỉ một kỳ thi thì popup, form chọn sẵn kỳ thi đó)', 'sel', { options: EXAM_OPT(st) }],
-        [P + 'seoTitle', 'Tiêu đề thẻ trình duyệt, khi chia sẻ link', 'text', { max: 70 }], [P + 'ogImage', 'Ảnh khi chia sẻ link lên Facebook, Zalo', 'photo', { up: 'og', empty: 'Đang dùng ảnh tự tạo', ph: 'Để trống: dùng ảnh chia sẻ tự tạo', clear: 'Dùng lại ảnh tự tạo' }],
-        [P + 'seoDesc', 'Mô tả khi chia sẻ link', 'area', { max: 170 }]] },
+        [P + 'seoTitle', 'Tiêu đề thẻ trình duyệt (và khi chia sẻ link nếu ô tiêu đề chia sẻ bên dưới để trống)', 'text', { max: 70 }],
+        [P + 'seoDesc', 'Mô tả trang', 'area', { max: 170 }]] },
+      { t: 'Chia sẻ link landing', d: SHARE_D + ' Mỗi landing một ảnh riêng theo góc quảng cáo của nó. Kiểu ảnh chọn ở Trang chủ › Chia sẻ link trang chủ.', f: [[P + 'ogImage', 'Ảnh riêng khi chia sẻ link (thay ảnh tự tạo)', 'photo', { up: 'og', empty: 'Đang dùng ảnh tự tạo', ph: 'Để trống: dùng ảnh chia sẻ tự tạo', clear: 'Dùng lại ảnh tự tạo' }]].concat(SHARE_F(P, ['Mặc định theo mẫu landing', 'Mặc định theo mẫu landing'], () => 'og-lan-' + ((lanList()[i] || {}).slug || ''))) },
       { t: 'Đầu trang', f: head }
     ];
     if (st === 'nhanh') C.push({ t: 'Khối Học trên app ITTs', f: lsecF(P, 'feat', true).concat([[P + 'feats', 'Các thẻ', 'items', { title: (x) => x.h, f: [['h', 'Tiêu đề', 'text'], ['p', 'Nội dung', 'area'], ['icon', 'Icon', 'icon'], ['tone', 'Màu icon', 'sel', { options: () => TONES }]], add: { icon: 'check', tone: '', h: '', p: '' } }], [P + 'img', 'Ảnh app cạnh các thẻ', 'img']]) },
@@ -366,6 +382,8 @@
   const isUp = (v) => /^assets\/img\/up\/[0-9a-f]{20}\.(webp|png|jpg)$/.test(String(v || ''));
   const upBox = (path, kind, v, thumb) => { const k = UPK[kind] || UPK.def; return `<div class="wa-up">${thumb && isUp(v) ? `<img src="../${esc(v)}" alt="" class="wa-upthumb">` : ''}<button type="button" class="ad-btn sm" data-a="img-up" data-p="${esc(path)}" data-k="${esc(kind || 'def')}">${ic('image', 16)}<span>Tải ảnh lên</span></button><button type="button" class="ad-btn sm" data-a="img-lib" data-p="${esc(path)}" data-k="${esc(kind || 'def')}">${ic('grid', 16)}<span>Ảnh đã tải</span></button><span class="ad-hint">Ảnh JPG, PNG, WebP; ${esc(k.d)}.</span></div>`; };
   const fieldHtml = (path, label, type, x = {}) => {
+    /* Ô xem trước ảnh chia sẻ: preview() vẽ lại theo chữ đang sửa (render.ogHtml, cùng bố cục với scripts/og-image.js) */
+    if (type === 'ogprev') { const f = typeof x.file === 'function' ? x.file() : x.file; return `<div class="ad-f wide"><label>${esc(label)}</label><div class="wa-og"><iframe data-ogprev="${esc(f)}" title="${esc(label)}" tabindex="-1"></iframe></div><span class="ad-hint">Theo chữ đang sửa. Ảnh thật (1200 × 630) dựng lại khi xuất bản. Đã tải ảnh riêng lên thì web dùng ảnh riêng.</span></div>`; }
     const v = get(W, path), id = 'f-' + path.replace(/[^\w-]/g, '_'), full = label, L = type === 'sw' ? { name: label, hint: '', vars: [] } : splitLabel(label), vars = L.vars.concat(x.vars || []);
     if (type !== 'sw') { label = L.name; if (L.hint && !x.hint) x = Object.assign({}, x, { hint: L.hint }); }
     const lab = label ? `<label for="${id}">${esc(label)}${x.max ? ` <small data-len="${id}">${String(v || '').length}/${x.max}</small>` : ''}</label>` : '';
@@ -716,13 +734,24 @@
     lastHtml = ''; preview(true);
     void y;
   }
+  /* Vẽ các ô Xem trước ảnh chia sẻ đang mở (thu 1200 × 630 vừa bề ngang ô) */
+  let ogLast = {};
+  function ogPrev(list) {
+    const A = { D, fonts: render.ogFonts((f) => new URL('../assets/fonts/' + f, location.href).href), logo: new URL('../assets/img/logo.png', location.href).href, logoWhite: new URL('../assets/img/logo-white.png', location.href).href, shot: (n) => new URL('../assets/img/app/dien-thoai/' + (IMGS.includes(n) ? n : 'trang-chu') + '.webp', location.href).href };
+    root.querySelectorAll('iframe[data-ogprev]').forEach((f) => {
+      const sp = list.find((x) => x.file === f.dataset.ogprev), w = f.parentNode.clientWidth || 600;
+      f.style.transform = 'scale(' + (w / 1200) + ')';
+      const html = sp ? render.ogHtml(Object.assign({ shot2: 'buoi-hoc' }, sp), A) : '<p style="font:28px sans-serif;padding:40px;color:#666">Landing cần có Đường dẫn và Mẫu bố cục (và đang bật) thì mới có ảnh chia sẻ.</p>';
+      if (ogLast[f.dataset.ogprev] === html && f.srcdoc) return; ogLast[f.dataset.ogprev] = html; f.srcdoc = html;
+    });
+  }
   function preview(now) {
     clearTimeout(pvTimer);
     pvTimer = setTimeout(() => {
       const f = document.getElementById('wa-if'); if (!f) return;
       PV.page = prevPage(); const sel = root.querySelector('[data-a=pvpage]'); if (sel) sel.value = PV.page;
       let html;
-      try { html = render(W, D, { V: DATA.V, today: DATA.today, clips: DATA.clips, small: DATA.small || [], hashes: DATA.hashes || {}, edit: true }).pages[PV.page]; if (!html) html = '<p style="font:14px sans-serif;padding:20px;color:#b00">Chưa dựng được trang này. Landing cần có Đường dẫn (không trống, không trùng landing khác) và Mẫu bố cục.</p>'; } catch (e) { html = `<p style="font:14px sans-serif;padding:20px;color:#b00">Lỗi dựng trang: ${esc(e.message)}</p>`; }
+      try { const R = render(W, D, { V: DATA.V, today: DATA.today, clips: DATA.clips, small: DATA.small || [], hashes: DATA.hashes || {}, edit: true }); ogPrev(R.og || []); html = R.pages[PV.page]; if (!html) html = '<p style="font:14px sans-serif;padding:20px;color:#b00">Chưa dựng được trang này. Landing cần có Đường dẫn (không trống, không trùng landing khác) và Mẫu bố cục.</p>'; } catch (e) { html = `<p style="font:14px sans-serif;padding:20px;color:#b00">Lỗi dựng trang: ${esc(e.message)}</p>`; }
       const base = new URL('../' + PV.page, location.href).href;
       html = html.replace('<head>', `<head><base href="${base}"><style>[data-ck]{cursor:text;border-radius:4px;transition:box-shadow .15s}[data-ck]:hover{box-shadow:0 0 0 2px #FFE066}.rv{opacity:1!important;transform:none!important}</style>`);
       if (html === lastHtml) return; lastHtml = html;

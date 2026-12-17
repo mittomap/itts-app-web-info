@@ -14,30 +14,30 @@
   const LAN_STYLE_D = { nhanh: 'form đăng ký ngay màn đầu, rồi vài điểm mạnh của app', 'buoi-hoc': 'kể từng bước một buổi học, mỗi bước một ảnh chụp app', 'hoc-phi': 'thẻ gói nên chọn, 3 thẻ giá, bảng so sánh, tính học phí', 'ky-thi': 'các khóa, quy đổi điểm (VSTEP), cấu trúc đề, học phí của một kỳ thi', 'thi-gap': 'mở đầu bằng tính lộ trình theo ngày thi' };
   const LAN_DEF = {
     _: { eyebrow: 'Luyện thi {exOr} trên app ITTs', faqH2: 'Hỏi nhanh', endEyebrow: 'Nhận tư vấn miễn phí', endH2: 'Chưa biết chọn khóa nào?', endP: 'Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa vừa trình độ và kịp ngày thi.', btn: 'Nhận tư vấn miễn phí', faqPick: [1, 10, 5] },
-    nhanh: { name: 'Đăng ký nhanh', seoTitle: 'Luyện thi VSTEP, APTIS trên app: nhận tư vấn miễn phí | The Tutors', seoDesc: 'Để lại số điện thoại, tư vấn viên The Tutors gọi lại giúp bạn chọn đúng khóa VSTEP, APTIS theo trình độ và ngày thi. Học phí từ {perMonth}/tháng.',
+    nhanh: { name: 'Đăng ký nhanh', shareTitle: 'Cần chứng chỉ B1, B2? Để lại số, tư vấn viên gọi lại', shareDesc: 'Gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi của bạn. Không mất phí, không ép mua.', ogTag: 'Tư vấn chọn khóa', ogH: 'Cần *B1, B2*? Để lại số, tư vấn viên gọi lại', ogSub: 'Khóa vừa trình độ · Kịp ngày thi · Không ép mua', seoTitle: 'Luyện thi VSTEP, APTIS trên app: nhận tư vấn miễn phí | The Tutors', seoDesc: 'Để lại số điện thoại, tư vấn viên The Tutors gọi lại giúp bạn chọn đúng khóa VSTEP, APTIS theo trình độ và ngày thi. Học phí từ {perMonth}/tháng.',
       eyebrow: 'Luyện thi VSTEP, APTIS trên app ITTs', h1: 'Cần chứng chỉ *B1, B2*? Để lại số, tư vấn viên gọi lại', lead: 'Trung tâm gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi của bạn. Không mất phí, không ép mua.',
       checks: ['{courses} khóa VSTEP, APTIS từ A2 đến B2', 'Mỗi khóa học thử miễn phí {trialSes} buổi đầu', 'Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)'],
       formTitle: 'Nhận tư vấn chọn khóa', formSub: 'Chỉ cần tên và số điện thoại (có Zalo), các ô còn lại chọn nếu đã biết.',
       featEyebrow: 'Học trên app ITTs', featH2: 'Học trên app ITTs thế nào?', img: 'dien-thoai/buoi-hoc',
       feats: [{ icon: 'phone', tone: '', h: 'Mở link là học', p: 'Không cần cài đặt. Điện thoại hay máy tính đều học được, mỗi buổi khoảng {mins} phút.' }, { icon: 'redo', tone: 'b', h: 'Câu sai tự gom lại', p: 'Làm sai câu nào, câu đó vào Sổ câu sai để ôn lại tới khi nhớ.' }, { icon: 'timer', tone: 'g', h: 'Thi thử như thật', p: 'Đề thi thử bấm giờ, đúng cấu trúc và luật nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích.' }],
       trustItems: ['Biên soạn bởi đội ngũ giáo viên IELTS The Tutors, {branches} cơ sở tại TP.HCM', 'Tư vấn viên gọi xác nhận gói xong mới thanh toán', 'Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)'], faqPick: [4, 1, 10, 5], lastAsk: 'Còn phân vân? Hỏi thẳng tư vấn viên.', lastBtn: 'Nhận tư vấn miễn phí' },
-    'buoi-hoc': { name: 'Một buổi học', seoTitle: 'Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs', seoDesc: 'Mở app là biết hôm nay học gì: một buổi ngắn, đề luyện có giải thích, câu sai tự gom lại, thi thử bấm giờ. Xem một buổi học diễn ra thế nào.',
+    'buoi-hoc': { name: 'Một buổi học', shareTitle: 'Bận cả ngày, tối về vẫn luyện thi VSTEP, APTIS được', shareDesc: 'Mở app là biết hôm nay học gì: một buổi khoảng {mins} phút, câu sai tự gom lại để làm lại.', ogTag: 'Một buổi học trên app', ogH: 'Bận cả ngày, tối về vẫn *luyện thi* được', ogSub: '{mins} phút/buổi · Học tiếp chỗ dừng · Câu sai tự gom lại', seoTitle: 'Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs', seoDesc: 'Mở app là biết hôm nay học gì: một buổi ngắn, đề luyện có giải thích, câu sai tự gom lại, thi thử bấm giờ. Xem một buổi học diễn ra thế nào.',
       eyebrow: 'Một buổi học trên app ITTs', h1: 'Bận cả ngày, tối về vẫn luyện thi *VSTEP*, *APTIS* được', lead: 'Không cần đến lớp, không phải tự soạn lộ trình. Xem một buổi học trong app diễn ra thế nào, rồi tự quyết.', btn2: 'Xem một buổi học',
       img: 'dien-thoai/lo-trinh', heroSay: 'Tối nay mình học 1 buổi thôi nha!', stepsEyebrow: 'Từng bước một', stepsH2: 'Một buổi học trong app', stepsP: 'Ảnh chụp thật từ app. Một buổi khoảng {mins} phút, học trên điện thoại hay máy tính đều được.',
       steps: [{ t: 'Bước 1', h: 'Mở app, biết ngay hôm nay học gì', p: 'Trang chủ hiện việc hôm nay và số ngày còn lại tới kỳ thi. Không phải tự đi tìm bài.', img: 'dien-thoai/trang-chu' }, { t: 'Bước 2', h: 'Học một buổi ngắn, như chơi game', p: 'Từ vựng, ngữ pháp, kỹ năng xen nhau thành từng chặng nhỏ, có XP, combo và bạn đồng hành nhắc học.', img: 'dien-thoai/buoi-hoc' }, { t: 'Bước 3', h: 'Làm đề đúng dạng đề thi', p: 'Đề luyện Nghe, Đọc, Viết, Nói theo đúng cấu trúc kỳ thi. Nghe, Đọc chấm ngay và có giải thích; Viết, Nói có bài mẫu và tiêu chí để tự chấm.', img: 'dien-thoai/doc-hieu' }, { t: 'Bước 4', h: 'Ôn lại đúng câu mình sai', p: 'Câu sai tự gom vào Sổ câu sai. Lần sau mở app là ôn lại, tới khi làm đúng mới thôi.', img: 'dien-thoai/so-cau-sai' }, { t: 'Bước 5', h: 'Thi thử bấm giờ như thật', p: 'Đề thi thử đủ kỹ năng, bấm giờ như thi thật. Biết mình đang ở mức nào, còn yếu phần nào.', img: 'dien-thoai/thi-thu-vstep' }],
       midAsk: 'Muốn học như vậy mỗi tối?', midBtn: 'Đăng ký học', gameH2: 'Làm thử vài câu trước khi đăng ký', faqPick: [1, 4, 10, 5], endH2: 'Bắt đầu từ buổi học đầu tiên', endP: 'Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và mở buổi học thử.' },
-    'hoc-phi': { name: 'Học phí', seoTitle: 'Học phí luyện thi VSTEP, APTIS từ {perMonth}/tháng | App ITTs', seoDesc: 'So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên gọi xác nhận gói rồi mới thanh toán.',
+    'hoc-phi': { name: 'Học phí', shareTitle: 'Học phí luyện thi VSTEP, APTIS: 3 gói, từ {perMonth}/tháng', shareDesc: 'Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Giá tháng tính theo gói 12 tháng, trả một lần.', ogTag: 'Học phí VSTEP, APTIS', ogH: '3 gói học phí, từ *{perMonth}/tháng*', ogSub: 'Gói 12 tháng, trả một lần · Tư vấn xác nhận rồi mới trả', seoTitle: 'Học phí luyện thi VSTEP, APTIS từ {perMonth}/tháng | App ITTs', seoDesc: 'So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên gọi xác nhận gói rồi mới thanh toán.',
       eyebrow: 'Học phí rõ ràng, trả một lần', h1: 'Luyện thi *VSTEP*, *APTIS* từ {perMonth}/tháng', lead: 'Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Mentor, module chỉ mua thêm khi bạn cần. Tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.', btn: 'Chọn gói học', btn2: 'So sánh 3 gói',
       checks: ['Học thử {trialSes} buổi đầu mỗi khóa trước khi mua', 'Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)'],
       plansEyebrow: 'Học phí', plansH2: 'Chọn 1 khóa hay trọn lộ trình?', plansP: 'Giá theo app, đổi theo ưu đãi đang chạy (nếu có).', cmpEyebrow: 'So sánh', cmpH2: 'Mỗi gói có gì', plannerEyebrow: 'Tính trước khi mua', plannerH2: 'Bạn cần học bao lâu, hết bao nhiêu?', plannerP: 'Chọn trình độ, bậc cần đạt và ngày thi: app tính số buổi, số tuần và gói hợp với bạn.',
       faqH2: 'Hỏi về học phí', faqPick: [8, 7, 4, 9, 10], endH2: 'Chưa chắc gói nào? Để tư vấn viên tính giúp', endP: 'Cho biết bạn thi gì, cần bậc nào và khi nào thi. Tư vấn viên gợi ý gói vừa đủ, không mua thừa.' },
-    'ky-thi': { name: 'Một kỳ thi', exam: 'VSTEP', seoTitle: 'Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors', seoDesc: '{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn chọn khóa miễn phí.',
+    'ky-thi': { name: 'Một kỳ thi', exam: 'VSTEP', shareTitle: 'Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app', shareDesc: 'Mỗi ngày một buổi khoảng {mins} phút, {practice} đề luyện đúng dạng {ex}, thi thử bấm giờ.', ogTag: 'Luyện thi {ex}', ogH: 'Cần *{ex} B1, B2* để tốt nghiệp, học cao học?', ogSub: '{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ', seoTitle: 'Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors', seoDesc: '{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn chọn khóa miễn phí.',
       eyebrow: 'Luyện thi {ex} trên app ITTs', h1: 'Cần *{ex} B1, B2* để tốt nghiệp, học cao học?', lead: 'Luyện đúng các kỹ năng theo dạng đề {ex}, mỗi ngày một buổi khoảng {mins} phút trên điện thoại. Có thi thử bấm giờ để biết mình đang ở mức nào.', btn: 'Nhận tư vấn chọn khóa', btn2: 'Xem các khóa {ex}',
       checks: ['Giải thích chi tiết từng câu', 'Thi thử bấm giờ như thi thật', 'Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)'], imgLaptop: '', imgPhone: '',
       coursesEyebrow: 'Lộ trình {ex}', coursesH2: 'Bắt đầu từ trình độ của bạn', coursesP: 'Không biết mình ở bậc nào? Tư vấn viên giúp bạn chọn khóa đầu tiên.',
       scoreEyebrow: 'Tự kiểm tra', scoreH2: 'Điểm 4 kỹ năng của bạn đạt bậc mấy?', scoreP: 'Nhập điểm thi thử (hoặc điểm lần thi trước), xem ngay bậc VSTEP theo bảng quy đổi.', scoreAsk: 'Biết bậc mình cần rồi?', scoreBtn: 'Chọn khóa vừa sức',
       fmtEyebrow: 'Cấu trúc đề', fmtH2: 'Đề {ex} gồm những phần nào', fmtP: 'App luyện đúng từng phần dưới đây.', priceEyebrow: 'Học phí', priceH2: 'Học 1 khóa {ex} hay trọn lộ trình?', faqH2: 'Hỏi đáp {ex}', faqPick: [1, 2, 3, 10], endH2: 'Chưa biết chọn khóa {ex} nào?', endP: 'Cho biết bậc cần đạt và ngày thi, tư vấn viên gọi lại gợi ý khóa và lộ trình.' },
-    'thi-gap': { name: 'Thi gấp', exam: 'APTIS', seoTitle: 'Sắp thi {ex}? Xem học bao lâu thì kịp | App ITTs · The Tutors', seoDesc: 'Nhập ngày thi, app tính số buổi, số tuần và khóa {ex} nên học. Nhận tư vấn miễn phí.',
+    'thi-gap': { name: 'Thi gấp', exam: 'APTIS', shareTitle: 'Sắp thi {ex}? Nhập ngày thi, xem nên học mỗi ngày bao lâu', shareDesc: 'App tính số buổi, số tuần và khóa {ex} nên học theo ngày thi, trình độ của bạn (để tham khảo).', ogTag: 'Sắp thi {ex}', ogH: 'Sắp thi *{ex}*? Xem nên học mỗi ngày bao lâu', ogSub: 'Nhập ngày thi · Biết số buổi, số tuần · Đúng dạng đề', seoTitle: 'Sắp thi {ex}? Xem học bao lâu thì kịp | App ITTs · The Tutors', seoDesc: 'Nhập ngày thi, app tính số buổi, số tuần và khóa {ex} nên học. Nhận tư vấn miễn phí.',
       eyebrow: 'Luyện thi {ex} trên app ITTs', h1: 'Sắp thi *{ex}*? Tính xem học bao lâu thì kịp', lead: 'Nhập ngày thi và trình độ hiện tại, app tính ngay số buổi, số tuần và khóa nên học. Luyện đủ các phần thi đúng dạng đề.', btn: 'Tính lộ trình theo ngày thi', btn2: 'Nhận tư vấn',
       checks: ['{fastTrack}', 'Thi thử bấm giờ từng phần như thật', 'Học phí từ {perMonth}/tháng (gói 12 tháng, trả 1 lần)'], img: '', heroSay: 'Cho mình ngày thi, mình tính liền xem kịp không!',
       plannerEyebrow: 'Tính lộ trình', plannerH2: 'Còn bao lâu nữa bạn thi?', plannerP: 'Chọn trình độ, bậc cần đạt, ngày thi và thời gian học mỗi ngày.', coursesEyebrow: 'Các khóa {ex}', coursesH2: 'Các khóa {ex}', coursesP: '{fastTrackP}',
@@ -564,7 +564,14 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       return env.edit ? '' : s; /* xem trước trong quản trị không gắn mã đo lường */
     };
 
-    function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu', ogOwn = '', lean = false, exam = '' }) {
+    /* Khung chia sẻ link (Facebook, Zalo, Messenger, Google): tiêu đề, mô tả riêng cho người lướt feed (để trống thì dùng tiêu đề, mô tả SEO)
+       và chữ trên ảnh chia sẻ tự dựng. OG = danh sách ảnh cần dựng, scripts/og-image.js đọc qua render(...).og rồi chụp 1200 × 630 */
+    const OG = [], OG_LOOKS = ['a', 'b', 'c'];
+    const ogSpec = (file, X, d) => { const g = (k) => { const v = X && X[k]; return v != null && String(v).trim() !== '' ? v : d[k]; }; const sh = (v) => String(v || '').replace(/^dien-thoai\//, '');
+      return { file, look: OG_LOOKS.includes(S.ogLook) ? S.ogLook : 'b', tag: fill(g('ogTag') || ''), h: fill(g('ogH') || ''), sub: fill(g('ogSub') || ''), shot: sh(g('ogShot')), shot2: sh(g('ogShot2')), title: fill(g('shareTitle') || ''), desc: fill(g('shareDesc') || '') }; };
+    function layout({ slug, title, desc, body, ld = [], navKey, ogImg = 'og-trang-chu', ogOwn = '', lean = false, exam = '', og = null }) {
+      if (og && !OG.some((x) => x.file === og.file)) OG.push(og);
+      const shTitle = og && og.title || title, shDesc = og && og.desc || desc, ogAlt = og && og.h ? og.h + (og.sub ? (/[.?!:]$/.test(og.h) ? ' ' : '. ') + og.sub.split(/\s*·\s*/).join(', ') : '') : title;
       /* lean = trang landing chạy quảng cáo (/landing/vN/): đầu trang chỉ logo + gọi + đăng ký (không menu, không bánh răng để người xem không đi lạc), chân trang gọn, noindex */
       const pre = PRE, url = site + slug, F = C.footer || {};
       /* Ảnh chia sẻ có số phiên bản theo nội dung: đổi ảnh thì Facebook, Zalo lấy ảnh mới thay vì ảnh cũ đã lưu */
@@ -594,17 +601,17 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 ${A.googleVerify && !env.edit ? String(A.googleVerify).split(/[,\s]+(?=[^"]*(?:"[^"]*"[^"]*)*$)|\n/).map((x) => x.replace(/^.*content="([^"]+)".*$/, '$1').trim()).filter((x) => /^[\w-]{20,}$/.test(x)).map((x) => `<meta name="google-site-verification" content="${esc(x)}">\n`).join('') : ''}${A.bingVerify && !env.edit ? `<meta name="msvalidate.01" content="${esc(String(A.bingVerify).replace(/^.*content="([^"]+)".*$/, '$1').trim())}">\n` : ''}<meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="${esc(S.siteName)}">
-<meta property="og:title" content="${P(title)}">
-<meta property="og:description" content="${P(desc)}">
+<meta property="og:title" content="${P(shTitle)}">
+<meta property="og:description" content="${P(shDesc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${ogUrl}">
 <meta property="og:image:type" content="${ogType}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${P(title)}">
+<meta property="og:image:alt" content="${P(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${P(title)}">
-<meta name="twitter:description" content="${P(desc)}">
+<meta name="twitter:title" content="${P(shTitle)}">
+<meta name="twitter:description" content="${P(shDesc)}">
 <meta name="twitter:image" content="${ogUrl}">
 <link rel="icon" type="${FAV_T}" href="${favSrc(pre)}">
 <link rel="apple-touch-icon" href="${favSrc(pre)}">
@@ -757,7 +764,7 @@ ${modSec()}
 ${extras()}
 ${faqHtml}
 ${on('dang-ky') ? endBlock('', '#/') : ''}`;
-      return layout({ slug: '', navKey: 'home', ogOwn: H.ogImage, title: H.seoTitle, desc: H.seoDesc, body, ld: faqList.length ? [faqLd(faqList)] : [] });
+      return layout({ slug: '', navKey: 'home', ogOwn: H.ogImage, og: ogSpec('og-trang-chu', H, { ogH: H.h1, ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), title: H.seoTitle, desc: H.seoDesc, body, ld: faqList.length ? [faqLd(faqList)] : [] });
     }
 
     /* ---------- Trang kỳ thi ---------- */
@@ -794,7 +801,7 @@ ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.fo
 ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock() + ctaRow('quyDoi', 'Biết bậc mình cần rồi?', 'Chọn khóa vừa sức', 'le', ex)) : ''}
 ${faqHtml}
 ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
-      return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), ogOwn: X.ogImage, title: X.seoTitle, desc: X.seoDesc,
+      return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), ogOwn: X.ogImage, og: ogSpec('og-' + ex.toLowerCase(), X, { ogH: X.h1, ogShot: 'luyen-tap-' + ex.toLowerCase(), ogShot2: 'thi-thu-' + ex.toLowerCase() }), title: X.seoTitle, desc: X.seoDesc,
         body, ld: [courseLd(ex)].concat(faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
     }
 
@@ -937,6 +944,12 @@ ${lanFaqSec(ex)}
 ${lanEnd(ex)}`;
 
     const LAN_FN = { nhanh: lanNhanh, 'buoi-hoc': lanBuoi, 'hoc-phi': lanPhi, 'ky-thi': lanKyThi, 'thi-gap': lanGap };
+    /* Ảnh chia sẻ riêng từng landing: og-lan-<đường dẫn>.jpg (mỗi landing một góc quảng cáo nên một ảnh) */
+    const ogLan = (slug) => 'og-lan-' + String(slug).toLowerCase().replace(/[^a-z0-9-]/g, '-');
+    /* Ảnh điện thoại mặc định trên ảnh chia sẻ theo mẫu landing (ảnh thứ hai chỉ dùng ở kiểu Hai điện thoại) */
+    const OG_SHOT = { nhanh: () => ({ ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), 'buoi-hoc': () => ({ ogShot: 'buoi-hoc', ogShot2: 'trang-chu' }), 'hoc-phi': () => ({ ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }),
+      'ky-thi': (e) => (e ? { ogShot: 'luyen-tap-' + e, ogShot2: 'thi-thu-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), 'thi-gap': (e) => (e ? { ogShot: 'thi-thu-' + e, ogShot2: 'luyen-tap-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }) };
+    const OG_KEYS = ['shareTitle', 'shareDesc', 'ogTag', 'ogH', 'ogSub', 'ogShot', 'ogShot2'];
     const landing = (X, i, slug) => {
       LX = X; LI = i; LS = X.style;
       const ex = ['VSTEP', 'APTIS'].includes(lv('exam')) ? lv('exam') : (LS === 'ky-thi' ? 'VSTEP' : LS === 'thi-gap' ? 'APTIS' : '');
@@ -945,7 +958,7 @@ ${lanEnd(ex)}`;
       const ft = ex && byExam(ex).find((c) => /ft$/.test(c.id)), full = ex && byExam(ex).find((c) => /b1$/.test(c.id));
       VARS.fastTrack = ft ? `Có khóa ${ft.name.replace(ex + ' ', '')}: ${ft.sessions} buổi cho người đã có nền` : '';
       VARS.fastTrackP = ft && full ? `Khóa ${ft.name} rút gọn còn ${ft.sessions} buổi (khóa ${full.name} đầy đủ ${full.sessions} buổi), hợp với người đã có nền khá và cần thi sớm.` : 'Bắt đầu từ khóa vừa trình độ, tư vấn viên giúp bạn chọn.';
-      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogOwn: lv('ogImage'), ogImg: HV['assets/img/og-lan-' + LS + '.jpg'] ? 'og-lan-' + LS : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: LAN_FN[LS](ex) });
+      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogOwn: lv('ogImage'), ogImg: HV['assets/img/' + ogLan(slug) + '.jpg'] ? ogLan(slug) : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', og: ogSpec(ogLan(slug), Object.fromEntries(OG_KEYS.map((k) => [k, lv(k)])), Object.assign({ ogH: lv('h1') }, OG_SHOT[LS](ex ? ex.toLowerCase() : ''))), title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: LAN_FN[LS](ex) });
     };
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     /* Landing đang tắt vẫn dựng trong khung xem trước của Quản trị web (env.edit) để sửa trước khi bật */
@@ -959,7 +972,7 @@ ${lanEnd(ex)}`;
     pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${smUrls.map((u) => `  <url><loc>${site}${u}</loc>${smDate[u] ? `<lastmod>${smDate[u]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
     /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
     pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}sitemap.xml\n`;
-    return { pages, site, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
+    return { pages, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
   render.LAN_STYLE = LAN_STYLE; render.LAN_STYLE_D = LAN_STYLE_D; render.LAN_DEF = LAN_DEF;
@@ -983,6 +996,54 @@ ${lanEnd(ex)}`;
     speed: '<path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/>',
     heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     messenger: '<path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.6 3.1 6.1V21l3.3-1.8c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8.5S17 3 12 3z"/><path d="m7.5 13 3-3 2.5 2 3.5-3.5"/>'
+  };
+
+  /* Ảnh chia sẻ link 1200 × 630: HTML dựng từ một mục của render(...).og. Dùng chung cho scripts/og-image.js (chụp thành og-*.jpg)
+     và ô Xem trước ảnh chia sẻ trong Quản trị web. A = { fonts: css @font-face, logo, logoWhite, shot(tên ảnh điện thoại) → địa chỉ ảnh, D: dữ liệu app }.
+     Thiết kế cho người lướt feed trên điện thoại (ảnh chỉ còn 360–500px ngang): một thông điệp chữ to, logo The Tutors, màu thương hiệu,
+     một điện thoại phóng to (bỏ thanh đầu app để không lặp logo), bé Cam nhỏ ở góc. Xong thì body có data-ok (đã có phông, đã thu cỡ chữ). */
+  /* Phông Lexend tự host (assets/fonts), chia theo bảng chữ như site.css; url(f) → địa chỉ file (data: khi dựng ảnh, đường dẫn web khi xem trước) */
+  render.ogFonts = (url) => [['lexend-vietnamese-wght-normal.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
+    ['lexend-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['lexend-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']]
+    .map(([f, r]) => `@font-face{font-family:Lexend;font-weight:100 900;src:url(${url(f)}) format('woff2');unicode-range:${r}}`).join('');
+  render.OG_LOOKS = { a: 'Nền sáng, một điện thoại', b: 'Nền đỏ thương hiệu, chữ trắng', c: 'Nền xám như app, hai điện thoại' };
+  render.ogHtml = function (s, A) {
+    const D = A.D || {}, BR = Object.assign({ ac: '#E11D2A', acD: '#A91620', acT: '#FCE8EA', acI: '#C61A25' }, D.brandAccent || {});
+    const cam = (D.buddies || []).find((b) => b.id === 'cam') || (D.buddies || [])[0];
+    const mascot = (mood, n) => (cam && cam.art ? String(cam.art[mood] || cam.art.win || '') : '').replace(/width="\d+" height="\d+"/, `width="${n}" height="${n}"`);
+    const e = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const em = (x) => e(x).replace(/\*\*?([^*]+)\*\*?/g, '<em>$1</em>');
+    const chips = String(s.sub || '').split(/\s*·\s*/).map((x) => x.trim()).filter(Boolean).slice(0, 3).map((x) => `<span>${e(x)}</span>`).join('');
+    const phone = (n, cls) => `<div class="ph ${cls}"><div class="scr"><img src="${e(A.shot(n))}" alt=""></div></div>`;
+    const look = render.OG_LOOKS[s.look] ? s.look : 'a';
+    const left = (logo) => `<div class="l"><img class="logo" src="${e(logo)}" alt="">${s.tag ? `<span class="tag">${e(s.tag)}</span>` : ''}<h1>${em(s.h || s.title)}</h1>${chips ? `<div class="chips">${chips}</div>` : ''}</div>`;
+    const css = {
+      a: `body{background:radial-gradient(760px 560px at 86% 42%,${BR.acT},#fff 72%)}.tag{background:${BR.acT};color:${BR.acI}}h1 em{color:${BR.ac}}
+        .chips span{background:#fff;box-shadow:0 0 0 1.5px rgba(18,21,28,.09)}.ph.p1{left:780px;top:64px;width:360px;transform:rotate(4deg)}.m{left:1070px;top:500px}`,
+      b: `body{background:linear-gradient(135deg,${BR.ac},${BR.acD});color:#fff}
+        body::after{content:"";position:absolute;right:-200px;top:-170px;width:780px;height:780px;border-radius:50%;border:72px solid rgba(255,255,255,.07);box-shadow:0 0 0 110px rgba(255,255,255,.04)}
+        .tag{background:rgba(255,255,255,.16);color:#fff}h1 em{background:rgba(255,255,255,.16);border-radius:14px;padding:0 12px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+        .chips span{background:rgba(255,255,255,.15);color:#fff}.ph.p1{left:790px;top:64px;width:360px;transform:rotate(4deg);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}.m{left:1070px;top:500px}`,
+      c: `body{background:#F2F3F6}.tag{background:#fff;color:${BR.acI}}h1 em{color:${BR.ac}}.chips span{background:#fff}
+        .ph{width:300px}.ph.p1{left:720px;top:110px;transform:rotate(-6deg)}.ph.p2{left:890px;top:52px;transform:rotate(5deg)}.m{left:1080px;top:500px}`
+    }[look];
+    const body = look === 'b' ? left(A.logoWhite) + phone(s.shot, 'p1') + `<div class="m">${mascot('win', 120)}</div>`
+      : look === 'c' ? left(A.logo) + phone(s.shot2, 'p1') + phone(s.shot, 'p2') + `<div class="m">${mascot('hi', 116)}</div>`
+        : left(A.logo) + phone(s.shot, 'p1') + `<div class="m">${mascot('win', 120)}</div>`;
+    return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${A.fonts || ''}
+*{box-sizing:border-box}html,body{margin:0}body{width:1200px;height:630px;font-family:Lexend,sans-serif;color:#12151C;position:relative;overflow:hidden}
+h1{margin:0;font-weight:700;letter-spacing:-.5px;line-height:1.12;text-wrap:pretty}h1 em{font-style:normal;white-space:nowrap}
+.l{position:absolute;left:72px;top:56px;bottom:56px;width:640px;display:flex;flex-direction:column;align-items:flex-start;z-index:2}
+.logo{height:84px;display:block;margin-bottom:auto}
+.tag{font-size:24px;font-weight:600;padding:8px 18px;border-radius:999px;margin:24px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.chips span{font-size:23px;font-weight:600;padding:9px 15px;border-radius:14px}
+.ph{position:absolute;background:#12151C;border-radius:54px;padding:14px;box-shadow:0 40px 80px -24px rgba(18,21,28,.45);z-index:1}
+.ph .scr{border-radius:40px;overflow:hidden;background:#fff}.ph img{display:block;width:100%;margin-top:-23%}
+.m{position:absolute;z-index:3;filter:drop-shadow(0 10px 18px rgba(18,21,28,.25))}
+${css}</style></head><body>${body}
+<script>/* Chữ lớn tự thu cỡ (76 → 50px) cho vừa khung chữ và tối đa 3 dòng, để chữ dài sửa trong quản trị không tràn đè điện thoại */
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){var l=document.querySelector('.l'),h=document.querySelector('h1'),f=76;h.style.fontSize=f+'px';while(f>50&&(l.scrollHeight>l.clientHeight+1||h.scrollWidth>l.clientWidth+1||h.offsetHeight>f*1.12*3+4)){f-=2;h.style.fontSize=f+'px'}document.body.setAttribute('data-ok',f)});</script></body></html>`;
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = render; else root.ITTS_RENDER = render;

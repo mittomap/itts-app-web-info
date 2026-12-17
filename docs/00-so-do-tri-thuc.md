@@ -23,7 +23,7 @@
 | `scripts/render.js` | Bố cục mọi trang, khối, landing (chạy cả Node và trình duyệt) |
 | `scripts/build.js` | Ghi `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `sitemap.xml`, `robots.txt`, `quan-tri/`; đổi tiền tố cho Quản trị web: CSS `.ad-`/`.qtr-` → `.qt-` (`AD_CSS`), JS `ad-` → `qt-` (`AD_JS`) |
 | `scripts/sync-from-app.js` | Mở `index.html` **đã build** của repo app trong Chromium (tham số đường dẫn; mặc định `../ITTs-Appweb` sai hoa thường trên Linux, luôn truyền `../itts-appweb`), đọc `window.App` → `src/app-data.json`, chép `src/admin/admin.css`, chụp ảnh `SHOTS` (ẩn phần tử theo `HIDE`) vào `assets/img/app/{may-tinh,dien-thoai}/` |
-| `scripts/og-image.js`, `scripts/record-clips.js` | Ảnh chia sẻ `assets/img/og-*.jpg`; clip thao tác `assets/video/` (cần ffmpeg) |
+| `scripts/og-image.js`, `scripts/record-clips.js` | Ảnh chia sẻ link `assets/img/og-*.jpg` (trang chủ, `og-vstep`, `og-aptis`, `og-lan-<đường dẫn landing>`; chữ lấy qua `render(...).og`, bố cục `render.ogHtml`, dựng mỗi lượt workflow); clip thao tác `assets/video/` (cần ffmpeg) |
 | `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database); có bước kiểm kiểu dáng Quản trị web (class `qt-` nào cũng có luật CSS) |
 | `scripts/kiem-tra-web-that.js` | Sau khi đăng: mở Quản trị web trên tên miền thật, có lượt giả lập chặn quảng cáo |
 | `scripts/api-test.js`, `scripts/api-dev.js` | Kiểm thử API trên Postgres trống; chạy API + web trên máy dev |
@@ -36,7 +36,7 @@
 | `vercel.json` | Lệnh build Vercel, chuyển hướng (www, dấu `/`), rewrite `/api`, ảnh tải lên `/assets/img/up/` (khi chưa có file tĩnh) và đường dẫn bí mật; CSP (gốc app trong `script-src` do `build.js` ghi) |
 | `assets/img/up/` | Ảnh tải lên từ Quản trị web, `lay-noi-dung.js` chép ra khi xuất bản (tên = mã sha256). Xem `docs/anh-tai-len.md` |
 | `CNAME`, `.nojekyll` | GitHub Pages (bản dự phòng) |
-| `.github/workflows/` | `dong-bo-app.yml`: khi đẩy `main` chỉ dựng, kiểm, đăng (không lấy lại dữ liệu, ảnh app); 8:00 VN mỗi sáng hoặc bấm tay thì lấy lại dữ liệu + ảnh nếu `main` app có commit mới (hoặc tick Chụp lại ảnh), commit vào `main` rồi đăng; app và nội dung không đổi thì bỏ qua. `xuat-ban.yml` (10 phút/lần, có bản xuất bản mới thì gọi `dong-bo-app.yml`), `suc-khoe-web.yml` (7:30 VN), `sao-luu-db.yml` (2:00 VN, tự gồm mọi bảng `web_*`), `kiem-tra-ten-mien.yml` (3 giờ/lần), `giam-sat-tan-cong.yml` (10 phút/lần: web sống không, dồn dập đăng nhập sai / gửi form; báo issue, khi web sập vì tấn công thì tự bật Attack Challenge Mode 60 phút; `scripts/giam-sat-tan-cong.js`), `vercel-tuong-lua.yml` (chạy tay: xem / tắt màn thử thách "Vercel Security Checkpoint" của tường lửa Vercel; `scripts/vercel-tuong-lua.js`, docs/bao-mat.md), `google.yml` (chạy tay: tài khoản máy Google kiểm quyền, xác minh Search Console, gửi sitemap; `scripts/google-bot.js`, khóa ở secret `GOOGLE_SA_KEY`) |
+| `.github/workflows/` | `dong-bo-app.yml`: khi đẩy `main` chỉ dựng (gồm dựng lại ảnh chia sẻ link), kiểm, đăng (không lấy lại dữ liệu, ảnh app); 8:00 VN mỗi sáng hoặc bấm tay thì lấy lại dữ liệu + ảnh nếu `main` app có commit mới (hoặc tick Chụp lại ảnh), commit vào `main` rồi đăng; app và nội dung không đổi thì bỏ qua. `xuat-ban.yml` (10 phút/lần, có bản xuất bản mới thì gọi `dong-bo-app.yml`), `suc-khoe-web.yml` (7:30 VN), `sao-luu-db.yml` (2:00 VN, tự gồm mọi bảng `web_*`), `kiem-tra-ten-mien.yml` (3 giờ/lần), `giam-sat-tan-cong.yml` (10 phút/lần: web sống không, dồn dập đăng nhập sai / gửi form; báo issue, khi web sập vì tấn công thì tự bật Attack Challenge Mode 60 phút; `scripts/giam-sat-tan-cong.js`), `vercel-tuong-lua.yml` (chạy tay: xem / tắt màn thử thách "Vercel Security Checkpoint" của tường lửa Vercel; `scripts/vercel-tuong-lua.js`, docs/bao-mat.md), `google.yml` (chạy tay: tài khoản máy Google kiểm quyền, xác minh Search Console, gửi sitemap; `scripts/google-bot.js`, khóa ở secret `GOOGLE_SA_KEY`) |
 
 ## 3. Việc gì sửa ở đâu
 
@@ -52,7 +52,8 @@
 | Menu và trang của Quản trị web | `assets/admin/admin.js` (`web-admin.css` cho kiểu riêng) |
 | Giá, gói, khóa, Early bird của app, liên hệ, bé, cấu trúc đề | **Admin app (repo app)** (code: `src/js/account.js`, `src/js/data/settings.js`, `courses.js`), app phải build, rồi đồng bộ (8:00 VN hoặc bấm tay `dong-bo-app.yml`). Không sửa `src/app-data.json` tay |
 | Ảnh chụp app trên web | Thêm dòng `SHOTS` trong `scripts/sync-from-app.js`, chạy không `--chi-du-lieu`; thêm tên ảnh vào `IMGS`, `IMG_NAME` trong `assets/admin/admin.js` (ô chọn ảnh); chọn ảnh trong `noi-dung.json` hoặc `render.js`; `og-image.js` nếu ảnh chia sẻ cần đổi |
-| SEO, schema, sitemap, ảnh chia sẻ | `scripts/render.js`, `scripts/build.js`, `scripts/og-image.js` |
+| SEO, schema, sitemap | `scripts/render.js`, `scripts/build.js` |
+| Tiêu đề, mô tả, ảnh khi chia sẻ link (Facebook, Zalo) | Chữ: Quản trị web, thẻ "Chia sẻ link …" (`shareTitle`, `shareDesc`, `ogTag`, `ogH`, `ogSub`, `ogShot`, `ogShot2`; kiểu ảnh `settings.ogLook`), mặc định landing ở `LAN_DEF`; bố cục ảnh `render.ogHtml` trong `scripts/render.js`; dựng ảnh `scripts/og-image.js`. README mục "Khung chia sẻ link" |
 
 ## 4. Đọc tài liệu nào
 

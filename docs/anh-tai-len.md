@@ -8,7 +8,7 @@ Mọi ô ảnh trong Quản trị web có nút **Tải ảnh lên** và **Ảnh 
 |---|---|---|
 | Logo (`settings.logo`) | Cài đặt › Menu và chân trang › Logo và biểu tượng tab | thu nhỏ còn tối đa 800px, giữ tỉ lệ, PNG nền trong giữ nền trong |
 | Biểu tượng tab (`settings.favicon`) | cùng thẻ trên | cắt vuông 512 × 512 PNG (dùng cho favicon và apple-touch-icon) |
-| Ảnh khi chia sẻ link (`home.ogImage`, `exams.<VSTEP/APTIS>.ogImage`, `landings[i].ogImage`) | SEO của Trang chủ, Trang VSTEP/APTIS, từng landing | cắt đúng 1200 × 630 JPG; để trống thì dùng ảnh tự tạo `assets/img/og-*.jpg` |
+| Ảnh khi chia sẻ link (`home.ogImage`, `exams.<VSTEP/APTIS>.ogImage`, `landings[i].ogImage`) | Thẻ Chia sẻ link của Trang chủ, Trang VSTEP/APTIS, từng landing | cắt đúng 1200 × 630 JPG; để trống thì dùng ảnh tự tạo `assets/img/og-*.jpg` (chữ trên ảnh sửa ngay trong thẻ đó, có ô xem trước; README mục Khung chia sẻ link) |
 | Ảnh khối, ảnh điện thoại ở phần đầu trang, ảnh Học từng bước, ảnh thẻ Mentor, ảnh landing | các trang khối tương ứng (ô chọn ảnh app có thêm "Ảnh đã tải lên") | tối đa 1600px (ảnh điện thoại 1000px) |
 | Ảnh thẻ cảm nhận học viên (`reviews[i].photo`) | Khối uy tín & hỏi đáp › Cảm nhận học viên | 1200 × 750 |
 
