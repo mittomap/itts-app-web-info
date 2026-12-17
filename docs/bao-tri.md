@@ -37,7 +37,7 @@ Kể cả khi quá hạn, web **đang chạy vẫn sống**: Vercel chỉ chặn
 - **Không bật cập nhật tự động** (Dependabot hay tương tự). Lý do: repo không có bước duyệt tự động trước khi vào `main`, tự cập nhật không chắc 100% không gây lỗi. Thay vào đó báo cáo sức khỏe hằng ngày **chỉ báo** khi thư viện máy chủ có lỗ hổng mức cao.
 - **Không dựng và đăng lại khi không có gì đổi:** lượt đồng bộ mỗi sáng chỉ đăng web khi app có commit mới hoặc có nội dung vừa xuất bản. Ít lần đăng = ít dịp hỏng.
 - **Workflow hỏng không làm hỏng web:** mọi bước đăng web đều nằm sau bước kiểm tra; kiểm tra lỗi thì dừng, web giữ bản cũ. Đồng bộ ảnh hay quay clip lỗi thì giữ ảnh, clip cũ.
-- **Node 24** (bản hỗ trợ dài hạn, tới 30/4/2028) cho Vercel và máy chạy tự động; các action GitHub đã lên bản chạy Node 24 (`checkout@v5`, `setup-node@v5`, `upload-artifact@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`).
+- **Node 26** (bản hỗ trợ dài hạn từ 10/2026, tới 30/4/2029; cùng bản project Vercel đang đặt) cho Vercel và máy chạy tự động; các action GitHub đã lên bản chạy Node 24 trở lên (`checkout@v5`, `setup-node@v5`, `upload-artifact@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`).
 - **Kiểm tra sức khỏe mỗi sáng** (mục 4).
 - **Sao lưu giữ 90 ngày** (mức tối đa của repo công khai) và **mỗi lượt tự thử khôi phục** vào một database tạm.
 - **Giữ lịch chạy:** GitHub tự tắt lịch chạy của repo công khai sau 60 ngày không có commit. Workflow sức khỏe tự ghi một dòng vào `docs/nhat-ky-suc-khoe.md` khi đã 40 ngày không ai sửa (commit có `[skip ci]`, không đăng lại web).
@@ -45,7 +45,7 @@ Kể cả khi quá hạn, web **đang chạy vẫn sống**: Vercel chỉ chặn
 ## 4. Lịch bảo trì
 
 **Mỗi sáng, tự động (7:30 giờ Việt Nam):** workflow **Sức khỏe web** (`.github/workflows/suc-khoe-web.yml`) kiểm và ghi báo cáo vào issue **"Sức khỏe web (tự động)"** của repo (tab Issues). Mỗi lượt đều ghi, kể cả khi ổn. Có mục đỏ thì issue có thêm bình luận và GitHub gửi mail.
-Báo cáo gồm: các trang mở được không, `www` chuyển hướng, máy chủ và database, đường nhận form (gửi thử một form thiếu tên, máy chủ phải từ chối, không tạo đăng ký giả), cổng đăng nhập Quản trị web, chứng chỉ HTTPS còn bao nhiêu ngày, dung lượng database và số đăng ký 7 ngày qua, lượt Actions đỏ trong 24 giờ, sao lưu gần nhất, phiên bản Node trên Vercel và ngày hết hỗ trợ, lỗ hổng thư viện.
+Báo cáo gồm: tên miền trỏ đúng Vercel không (còn bản ghi sai 127.0.0.1 là đỏ), các trang mở được không, `www` chuyển hướng, máy chủ và database, đường nhận form (gửi thử một form thiếu tên, máy chủ phải từ chối, không tạo đăng ký giả), cổng đăng nhập Quản trị web, chứng chỉ HTTPS còn bao nhiêu ngày, dung lượng database và số đăng ký 7 ngày qua, lượt Actions đỏ trong 24 giờ, sao lưu gần nhất, phiên bản Node trên Vercel và ngày hết hỗ trợ, lỗ hổng thư viện.
 
 **Mỗi tuần (1 phút, ai cũng làm được):** mở issue "Sức khỏe web (tự động)". Đầu issue có 🟢 / 🟡 / 🔴. Xanh thì thôi. Vàng hay đỏ: xem mục 6.
 
@@ -56,14 +56,14 @@ Báo cáo gồm: các trang mở được không, `www` chuyển hướng, máy 
 - Tải một bản sao lưu về máy cất riêng (Actions › Sao lưu database web › lượt gần nhất › Artifacts). Bản trên GitHub chỉ giữ 90 ngày. Cần mật khẩu `BACKUP_PASSPHRASE` để mở, cất cùng chỗ.
 
 **Mốc cố định, cần dev:**
-- **Trước 1/2028: nâng Node 24 lên Node 26** (Node 24 hết hỗ trợ 30/4/2028). Tiền lệ: Node 20 hết hỗ trợ 30/4/2026, Vercel chặn đăng bản mới từ 1/10/2026. Báo cáo sức khỏe tự báo vàng khi còn dưới 180 ngày.
+- **Trước 1/2029: nâng Node 26 lên Node 28** (Node 26 hết hỗ trợ 30/4/2029). Tiền lệ: Node 20 hết hỗ trợ 30/4/2026, Vercel chặn đăng bản mới từ 1/10/2026. Báo cáo sức khỏe tự báo vàng khi còn dưới 180 ngày.
 
 ## 5. Nguyên tắc nâng cấp (cho người làm dev)
 
 **Chỉ nâng khi buộc phải:** Vercel hay GitHub sắp chặn (Node, action), hoặc lỗ hổng bảo mật mức cao trong thư viện **chạy trên máy chủ** (`pg`). Không nâng vì có bản mới.
 Thư viện chỉ dùng lúc dựng trang (`terser`, `clean-css`, `html-minifier-terser`) không chạy trên web thật, lỗ hổng của chúng gần như không ảnh hưởng: để nguyên.
 
-**Nâng Node** (ví dụ 24 → 26): sửa `"engines": {"node": "26.x"}` trong `package.json` và mọi `node-version: 24` trong `.github/workflows/`; thêm hạn mới vào bảng `NODE_EOL` trong `scripts/suc-khoe.js`; xem action nào trong workflow còn chạy Node cũ (đọc `action.yml` của bản đó, dòng `using:`) thì lên bản mới nhất.
+**Nâng Node** (ví dụ 26 → 28): sửa `"engines": {"node": "28.x"}` trong `package.json` và mọi `node-version: 26` trong `.github/workflows/`; thêm hạn mới vào bảng `NODE_EOL` trong `scripts/suc-khoe.js`; xem action nào trong workflow còn chạy Node cũ (đọc `action.yml` của bản đó, dòng `using:`) thì lên bản mới nhất.
 
 **Cập nhật một thư viện:** `npm install <tên>@<bản chính xác> --save-exact`, rồi chạy đủ bộ kiểm tra như mọi lần đẩy:
 `npm run build`, `node scripts/kiem-tra.js`, `TEST_DATABASE_URL=postgres://.../db_tam node scripts/api-test.js`. Đạt hết mới đẩy `main`; sau khi đăng, workflow tự mở thử web thật.
@@ -76,6 +76,8 @@ Web đang chạy luôn được giữ nguyên khi máy chạy tự động lỗi
 | Báo cáo ghi | Nghĩa là | Làm gì |
 |---|---|---|
 | 🔴 Trang … không mở được | Web hỏng hoặc tên miền có vấn đề | 1) Kiểm tên miền còn hạn ở PA Việt Nam. 2) Vercel › Project › Deployments › chọn bản cũ đang tốt › **Promote to Production** (tức thì, không cần code). 3) Gọi dev |
+| 🔴 Tên miền còn bản ghi sai 127.0.0.1 | Một phần khách gõ địa chỉ web sẽ không vào được | Đăng nhập PA Việt Nam › quản lý DNS thetutors.edu.vn › xóa bản ghi A `127.0.0.1` của `@`; `www` đổi thành CNAME `cname.vercel-dns.com` (README mục Tên miền riêng) |
+| 🟡 Sao lưu: chưa có bản sao lưu | Thiếu secret `BACKUP_PASSPHRASE` | GitHub › repo › Settings › Secrets and variables › Actions › New secret `BACKUP_PASSPHRASE`, mật khẩu ≥ 20 ký tự, cất ở nơi an toàn (mất là không mở được bản sao lưu) |
 | 🔴 Máy chủ chạy nhưng không nối được database | Database Neon tạm nghỉ, hết hạn mức hoặc đổi mật khẩu | Vercel › Storage › xem database còn không, có báo vượt hạn mức không. Form vẫn chuyển sang Zalo trong lúc chờ |
 | 🔴 Form đăng ký tư vấn trả lời lạ | Đường nhận form hỏng | Như dòng trên; khách vẫn liên hệ được qua Zalo |
 | 🔴 / 🟡 Chứng chỉ HTTPS còn ít ngày | Vercel không tự gia hạn được (thường do DNS trỏ sai) | Vercel › Project › Settings › Domains xem có cảnh báo; DNS ở PA Việt Nam phải trỏ đúng Vercel (README mục Tên miền riêng) |
@@ -91,4 +93,4 @@ Web đang chạy luôn được giữ nguyên khi máy chạy tự động lỗi
 
 ## Nhật ký
 
-- 17/12/2026: nâng Node 20 → 24 và các action GitHub (Node 20 hết hỗ trợ 30/4/2026; Vercel chặn đăng bản Node 20 từ 1/10/2026). Khóa cứng phiên bản thư viện, công cụ; không bật tự cập nhật. Lượt đồng bộ hằng ngày không đổi gì thì không đăng lại. Thêm kiểm tra sức khỏe mỗi sáng có báo cáo, sao lưu giữ 90 ngày kèm thử khôi phục, giữ lịch chạy khi lâu không ai sửa. Ảnh chia sẻ dùng phông tự host.
+- 17/12/2026: nâng Node 20 → 26 (khớp cài đặt project Vercel) và các action GitHub (Node 20 hết hỗ trợ 30/4/2026; Vercel chặn đăng bản Node 20 từ 1/10/2026). Khóa cứng phiên bản thư viện, công cụ; không bật tự cập nhật. Lượt đồng bộ hằng ngày không đổi gì thì không đăng lại. Thêm kiểm tra sức khỏe mỗi sáng có báo cáo, sao lưu giữ 90 ngày kèm thử khôi phục, giữ lịch chạy khi lâu không ai sửa. Ảnh chia sẻ dùng phông tự host.

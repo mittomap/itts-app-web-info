@@ -35,7 +35,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 
 **Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này, kiểm tra rồi đăng lên thetutors.edu.vn và Pages (xem mục Triển khai tự động). Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
 
-**Chạy tay trên máy** (cần Node 24 và Playwright có Chromium; cài thư viện bằng `npm ci`), đặt hai repo cạnh nhau:
+**Chạy tay trên máy** (cần Node 26 và Playwright có Chromium; cài thư viện bằng `npm ci`), đặt hai repo cạnh nhau:
 
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
@@ -136,7 +136,7 @@ Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landi
 
 ## Máy chủ API (`/api`, từ 16/12/2026)
 
-Viết bằng JavaScript (Node 24) + SQL, chạy như hàm serverless trên chính project Vercel của web (`api/index.js` → `server/app.js`), database Postgres của Vercel (secret `URL_DATABASE`). Không có máy chủ riêng để thuê hay bảo trì.
+Viết bằng JavaScript (Node 26) + SQL, chạy như hàm serverless trên chính project Vercel của web (`api/index.js` → `server/app.js`), database Postgres của Vercel (secret `URL_DATABASE`). Không có máy chủ riêng để thuê hay bảo trì.
 
 | Đường dẫn | Ai dùng | Việc |
 |---|---|---|

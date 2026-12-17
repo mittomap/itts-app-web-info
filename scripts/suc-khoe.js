@@ -37,6 +37,19 @@ async function pages() {
   } catch (e) { warn('www.' + DOMAIN, 'không mở được: ' + e.message); }
 }
 
+async function dns() {
+  /* Hỏi DNS công khai của Google. Tên miền còn bản ghi 127.0.0.1 thì một phần khách (máy chọn trúng bản ghi đó) không vào được web */
+  const { Resolver } = require('dns').promises; const r = new Resolver(); r.setServers(['8.8.8.8', '1.1.1.1']);
+  for (const [host, lvBad] of [[DOMAIN, bad], ['www.' + DOMAIN, warn]]) {
+    try {
+      const a = await r.resolve4(host).catch(() => []);
+      if (!a.length) lvBad('Tên miền ' + host, 'không có địa chỉ (DNS), kiểm tra ở PA Việt Nam');
+      else if (a.includes('127.0.0.1')) lvBad('Tên miền ' + host, 'còn bản ghi sai 127.0.0.1 (' + a.join(', ') + '): ' + (host === DOMAIN ? 'MỘT PHẦN KHÁCH KHÔNG VÀO ĐƯỢC WEB' : 'ai gõ www sẽ không vào được') + '. Xóa bản ghi này ở PA Việt Nam, xem README mục Tên miền riêng');
+      else ok('Tên miền ' + host, 'trỏ đúng (' + a.join(', ') + ')');
+    } catch (e) { warn('Tên miền ' + host, e.message); }
+  }
+}
+
 async function api() {
   try {
     const h = await (await get(B + '/api/health')).json();
@@ -108,10 +121,13 @@ async function actions() {
   try { /* Bản sao lưu gần nhất phải trong 30 giờ và đã thử khôi phục được */
     const runs = (await gh('/actions/workflows/sao-luu-db.yml/runs?per_page=10&status=completed')).workflow_runs || [];
     const last = runs.find((r) => r.event !== 'push');
+    /* Lượt "xanh" mà không có file (thiếu secret BACKUP_PASSPHRASE) thì chưa có bản sao lưu nào */
+    const files = last ? ((await gh('/actions/runs/' + last.id + '/artifacts')).total_count || 0) : 0;
     if (!last) warn('Sao lưu database', 'chưa có lượt sao lưu nào');
     else {
       const h = Math.round((Date.now() - new Date(last.created_at)) / 36e5);
       if (last.conclusion !== 'success') bad('Sao lưu database', 'lượt gần nhất (' + h + ' giờ trước) bị lỗi');
+      else if (!files) warn('Sao lưu database', 'CHƯA CÓ BẢN SAO LƯU: thiếu secret BACKUP_PASSPHRASE (mật khẩu mã hóa) nên lượt sao lưu không lưu gì. Xem docs/bao-tri.md mục 6');
       else if (h > 30) warn('Sao lưu database', 'lượt thành công gần nhất cách đây ' + h + ' giờ');
       else ok('Sao lưu database', 'đã sao lưu và thử khôi phục được, ' + h + ' giờ trước');
     }
@@ -159,7 +175,7 @@ function versions() {
 }
 
 (async () => {
-  await pages(); await api(); await cert(); await database(); await actions(); await vercel(); versions();
+  await dns(); await pages(); await api(); await cert(); await database(); await actions(); await vercel(); versions();
   const now = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const nBad = rows.filter((r) => r[0] === 'loi').length, nWarn = rows.filter((r) => r[0] === 'chu-y').length;
   const head = nBad ? '🔴 Có ' + nBad + ' mục LỖI' + (nWarn ? ', ' + nWarn + ' mục cần chú ý' : '') : nWarn ? '🟡 Web chạy bình thường, ' + nWarn + ' mục cần chú ý' : '🟢 Mọi thứ bình thường';
