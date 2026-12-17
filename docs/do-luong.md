@@ -46,7 +46,7 @@ Mọi thứ do tài khoản máy tạo có tên bắt đầu bằng **"ITTs · "
 ## Trong GA4 có gì
 
 - `generate_lead` là **sự kiện chính** (key event), đếm mỗi lần gửi.
-- Thứ nguyên tùy chỉnh **Nút / form** (`method`), **Loại thao tác** (`channel`), **Trang vào đầu tiên** (`landing`), để xem trong báo cáo và Khám phá.
+- Thứ nguyên tùy chỉnh **Nút hoặc form** (`method`), **Loại thao tác** (`channel`), **Trang vào đầu tiên** (`landing`), để xem trong báo cáo và Khám phá.
 - Giữ dữ liệu sự kiện 14 tháng (mặc định chỉ 2 tháng).
 - Chưa đặt bộ lọc lưu lượng nội bộ: trung tâm chưa có địa chỉ IP cố định để loại. Khi có thì vào GA4 › Luồng dữ liệu › Định cấu hình cài đặt thẻ › Xác định lưu lượng truy cập nội bộ.
 
