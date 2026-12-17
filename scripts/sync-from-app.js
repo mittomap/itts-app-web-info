@@ -55,7 +55,7 @@ const SHOTS = [
   ['hoi-mentor', '#/hoi-mentor', 'mentor']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
-const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,a[href*="admin"]{display:none!important}'; /* .adm-menu: bánh răng Quản trị trên thanh trên cùng của app (16/12/2026) */
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,.toasts,.tpop,a[href*="admin"]{display:none!important}'; /* .adm-menu: bánh răng Quản trị trên thanh trên cùng của app (16/12/2026); .toasts, .tpop: thông báo nổi, bong bóng cạnh chỗ bấm của app (17/12/2026) */
 /* Riêng ảnh Hỏi Mentor: ẩn thanh thử tình huống của bản demo và lời báo nhanh */
 const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 
