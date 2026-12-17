@@ -23,11 +23,11 @@ function run(log) {
   const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), ct = D.contact || {};
   const digits = (s) => String(s || '').replace(/\D/g, '').replace(/^84/, '0');
   const PHONES = new Set([ct.hotline, ct.zalo].map(digits).filter(Boolean)), EMAIL = String(ct.email || '').toLowerCase();
-  /* Trang: mọi */ /* …/index.html ngoài thư mục máy, cộng 404.html */
+  /* Trang: mọi */ /* bỏ thư mục bắt đầu bằng . hoặc _ (vd _app: bản app CI tải về để đồng bộ, không phải trang web) */ /* …/index.html ngoài thư mục máy, cộng 404.html */
   const SKIP_DIR = new Set(['node_modules', 'assets', 'quan-tri', 'src', 'scripts', 'server', 'api', 'docs', 'public', '_kiem-tra', '.git', '.github']);
   const pages = [];
   const walk = (rel) => { for (const e of fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true })) {
-    if (e.isDirectory()) { if (!SKIP_DIR.has(e.name) && !e.name.startsWith('.')) walk(rel ? rel + '/' + e.name : e.name); }
+    if (e.isDirectory()) { if (!SKIP_DIR.has(e.name) && !/^[._]/.test(e.name)) walk(rel ? rel + '/' + e.name : e.name); }
     else if (e.name === 'index.html') pages.push(rel ? rel + '/index.html' : 'index.html'); } };
   walk(''); if (fs.existsSync(path.join(ROOT, '404.html'))) pages.push('404.html');
   const attr = (h, re) => { const m = re.exec(h); return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : ''; };
