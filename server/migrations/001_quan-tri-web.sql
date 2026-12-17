@@ -80,7 +80,7 @@ create table if not exists web_admin_log (
   at     timestamptz not null default now()
 );
 
--- Tài khoản quản trị đầu tiên (anh yêu cầu 16/12/2026): tên đăng nhập admin, mật khẩu tạm admin, email t8mclub@gmail.com.
+-- Tài khoản quản trị đầu tiên (anh yêu cầu 16/12/2026): tên đăng nhập admin, có mật khẩu tạm (anh đã đổi 17/12/2026).
 -- must_change = true: lần đăng nhập đầu bắt đổi mật khẩu mới vào được Quản trị web.
 insert into web_users (username, email, name, role, password_hash, must_change)
 values ('admin', 't8mclub@gmail.com', 'Quản trị', 'admin',

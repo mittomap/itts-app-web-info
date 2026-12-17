@@ -62,7 +62,7 @@ Màn đen "verifying your browser" là **Vercel Firewall** (Attack Challenge Mod
 
 ## Việc còn cần người làm
 
-- **Anh, ngay:** đăng nhập Quản trị web và đổi mật khẩu tài khoản `admin` nếu chưa đổi (mật khẩu tạm `admin` có trong repo công khai). Sau bản này, mật khẩu tạm chưa đổi sẽ hết hạn sau 3 ngày.
+- Đã xong 17/12/2026: anh đã đổi mật khẩu tài khoản `admin` (mật khẩu tạm ban đầu từng nằm trong repo công khai) và chuyển Google Sheet nhận đăng ký sang "Bị hạn chế" (link Sheet còn trong lịch sử commit cũ). Tạo tài khoản mới thì không ghi mật khẩu tạm vào repo, chỉ báo riêng.
 - **Anh:** đổi địa chỉ trang quản trị (Tài khoản › Địa chỉ trang quản trị).
 - **Anh / dev:** thêm secret `BACKUP_PASSPHRASE` (≥ 20 ký tự, cất ở nơi an toàn) ở GitHub › Settings › Secrets and variables › Actions để bật sao lưu.
 - **Anh / dev:** dán lại `scripts/google-apps-script.gs` vào Apps Script của Sheet và triển khai phiên bản mới (giữ đường dẫn), để Sheet chỉ nhận lượt do máy chủ chép. Chưa làm thì ai biết đường dẫn `/exec` cũ vẫn gửi thẳng vào Sheet được.
