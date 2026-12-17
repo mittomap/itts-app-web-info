@@ -11,12 +11,12 @@
 
 **Thứ tự khi việc chạm nhiều nơi:** app đẩy xong → đồng bộ web (`node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu`, hoặc chạy tay `dong-bo-app.yml`; đẩy `main` web KHÔNG lấy lại dữ liệu app, tự chờ thì 8:00 sáng hôm sau) → `kiem-tra.js` → fanpage `kiem-tra-fanpage.js`. Kiểm trước khi đồng bộ thì so dữ liệu cũ với dữ liệu cũ, báo ok giả.
 
-**Mẫu báo cáo** (chép vào tin báo xong):
+**Mẫu báo cáo** (chép vào tin báo xong). Quy định của anh (17/12/2026): **mỗi lần báo kết quả phải kèm ảnh trước và sau, chụp thật, đặt cạnh nhau**.
 ```
 Đã đồng bộ kèm theo: <việc kèm đã tự làm: clip ..., ảnh ..., SEO/og ..., đo lường ..., giá ..., tour/Sổ tay ...>
 Việc kèm theo (docs/checklist-dong-bo.md): đã làm B/C: <dòng...>; không áp dụng: <dòng> vì <...>
 Kiểm: kiem-tra.js <all passed>; kiem-tra-fanpage.js <số LỆCH / XEM LẠI>; sau khi đăng: Sharing Debugger <link đã Scrape Again>
-Ảnh máy tính + điện thoại: <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
+Ảnh TRƯỚC / SAU đặt cạnh nhau (máy tính + điện thoại, chụp thật cùng trạng thái, cùng khổ; bản trước dựng từ commit cũ bằng `git worktree add /tmp/old <commit>`): <đường dẫn>; người duyệt độc lập / chuyên gia: <bắt được gì>
 docs đã sửa: <danh sách file>
 ```
 
