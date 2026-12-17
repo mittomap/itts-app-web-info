@@ -8,7 +8,7 @@ const files = execSync(`git diff --name-only ${base}`, { encoding: 'utf8' }).spl
 const RULES = [
   [/^src\/noi-dung\.json$|^scripts\/render\.js$/, 'Nội dung / bố cục trang: SEO + khung chia sẻ (seoTitle, seoDesc, shareTitle ≤ 60, shareDesc ≤ 110, ogH/ogSub/ogShot), ảnh og dựng lại, sau khi đăng: Facebook Sharing Debugger (Scrape Again) + xem trước Zalo; giọng văn docs/giong-van.md; ô sửa trong Quản trị web'],
   [/landing/i, 'Landing: noindex, ảnh og-lan riêng, UTM trong quảng cáo / bài fanpage, docs/landing-quang-cao.md'],
-  [/^assets\/js\/site\.js$|^scripts\/render\.js$/, 'Nút / form / popup: data-track, EVN trong site.js, EVENTS trong google-bot.js, trigger GTM/GA4 (gtm-xuat-ban), docs/do-luong.md'],
+  [/^assets\/js\/site\.js$|^scripts\/render\.js$/, 'Nút / form / popup: data-track, EVN trong site.js, src/do-luong.json (GTM tự xuất bản khi đẩy main), docs/do-luong.md; kiem-tra-do-luong.js'],
   [/^assets\/admin\//, 'Quản trị web: ô sửa, IMGS/IMG_NAME nếu thêm ảnh, kiem-tra.js (khung xem trước, kiểu dáng)'],
   [/^server\//, 'Máy chủ: api-test.js trên Postgres trống, bảng mới tiền tố web_ + LEAK trong dong-goi.js, README "Máy chủ API", docs/bao-mat.md'],
   [/^scripts\/(sync-from-app|record-clips|og-image)\.js$/, 'Đồng bộ từ app: chạy lại với ../itts-appweb, xem ảnh assets/img/app/ và og-*.jpg tận mắt'],
