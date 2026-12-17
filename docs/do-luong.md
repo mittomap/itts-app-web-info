@@ -12,6 +12,18 @@ Viết cho người không đọc code. Cập nhật 17/12/2026.
 
 Tài khoản máy `web-bot@thetutors-web.iam.gserviceaccount.com` làm các việc trên bằng workflow chạy tay **Actions › Google: Search Console, GA4, GTM** (khóa ở secret `GOOGLE_SA_KEY`). Để nó dựng được GTM, GA4 thì phải thêm email này vào GTM (quyền Xuất bản ở vùng chứa) và GA4 (quyền Biên tập).
 
+## QUAN TRỌNG: giữ đo lường khớp với web
+
+Trigger trong GTM chỉ bắt được những sự kiện web thật sự gửi. Web đổi mà GTM không đổi theo thì số liệu quảng cáo âm thầm sai (mất lead, đếm nhầm), không ai báo lỗi. Vì vậy:
+
+- **Nguồn chung là `src/do-luong.json`**: danh sách sự kiện (`events`), loại thao tác trên nút hoặc form và sự kiện tương ứng (`kinds`), tham số GTM đọc (`params`). GTM được dựng theo đúng file này.
+- **Mỗi lần thêm, sửa, bỏ nút liên hệ, form, landing, học thử hay sự kiện** trên web (`data-track="..."` trong `scripts/render.js`, `track(...)` hoặc `EVN` trong `assets/js/site.js`), trong cùng lần đẩy phải: sửa `src/do-luong.json`, sửa bảng sự kiện, tham số bên dưới. Nút liên hệ mới chỉ cần gắn `data-track` với loại đã có (zalo, call, messenger, fanpage, link, app) là tự được đo.
+- **Kiểm tự động khi build:** `scripts/kiem-tra-do-luong.js` (chạy trong `scripts/kiem-tra.js`, tức mỗi lần đẩy `main`) báo LỖI và chặn đăng web nếu: có nút mang loại thao tác chưa khai, `site.js` gửi sự kiện khác với file chung, GTM đọc tham số web không gửi, hoặc tài liệu này thiếu sự kiện, tham số.
+- **GTM tự đồng bộ:** đẩy `main` có đổi `src/do-luong.json` hoặc `scripts/google-bot.js` thì workflow **Google: Search Console, GA4, GTM** tự chạy `gtm-xuat-ban` (dựng lại trigger, biến, thẻ rồi xuất bản GTM, sau đó kiểm `gtm.js` đang chạy).
+- **Kiểm định kỳ:** 8:00 sáng thứ Hai (giờ VN) workflow tự chạy `gtm-kiem` và đối chiếu web. Thiếu mã GA4, sự kiện hay tham số nào thì run báo đỏ. Thread phụ trách đo lường đọc kết quả mỗi tuần và báo anh, kể cả khi mọi thứ ổn.
+- Ai sửa tay trong giao diện GTM: đừng đổi tên hay xóa thứ có tiền tố "ITTs · ", và đừng xóa các thẻ GA4 có sẵn đang được bổ sung tham số. Thêm thẻ mới (Google Ads, Meta...) thì gắn vào trigger có sẵn của sự kiện đó (`generate_lead`, `contact`, `select_content` là trigger tạo tay; `ITTs · Sự kiện try_demo` do bot tạo). Bot sửa GTM trong không gian làm việc riêng "ITTs · tự động", nên phần anh đang sửa dở ở Default Workspace không bị xuất bản theo.
+- Đã có GTM thì **để trống ô GA4** trong Quản trị web: điền cả hai thì mọi sự kiện bị đếm hai lần (kiểm tự động sẽ báo lỗi).
+
 ## Web gửi những sự kiện nào
 
 Web tự đẩy sự kiện vào GTM khi người xem làm các việc sau. GTM chuyển sang GA4 (và Google Ads, Meta, TikTok nếu có điền mã).
@@ -31,17 +43,17 @@ Mỗi sự kiện gửi kèm các thông tin sau (tham số). Ô trống thì kh
 | `channel` | Loại thao tác | lead, zalo, call, app, try, plan (từ 17/12 nút đầu landing là `zalo`, không còn `call`; nếu GTM/Ads đếm `call` ở landing thì đổi trigger) |
 | `landing` | Trang đầu tiên người xem vào trong phiên | /landing/v4/ |
 | `landing_variant` | Sự kiện xảy ra trên landing quảng cáo nào (đường dẫn landing), để so hiệu quả từng landing | v4 |
-| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` (và `gclid`, `fbclid`, `ttclid` của TikTok, cột riêng trong Yêu cầu tư vấn) | Nguồn quảng cáo lấy từ link (giữ suốt phiên, kể cả khi người xem chuyển trang) | facebook, cpc, vstep-b1-thang12, v4 |
+| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (và `gclid`, `fbclid`, `ttclid` của TikTok, cột riêng trong Yêu cầu tư vấn) | Nguồn quảng cáo lấy từ link (giữ suốt phiên, kể cả khi người xem chuyển trang) | facebook, cpc, vstep-b1-thang12, v4 |
 
 Link quảng cáo nên luôn gắn UTM, ví dụ `https://thetutors.edu.vn/landing/v4/?utm_source=facebook&utm_medium=cpc&utm_campaign=vstep-b1-thang12&utm_content=v4`.
 
 ## Trong GTM có gì
 
-Mọi thứ do tài khoản máy tạo có tên bắt đầu bằng **"ITTs · "** và có ghi chú tiếng Việt. Thẻ người khác tạo tay được giữ nguyên.
+Mọi thứ do tài khoản máy tạo có tên bắt đầu bằng **"ITTs · "** và có ghi chú tiếng Việt. Thẻ người khác tạo tay được giữ tên và trigger, chỉ được bổ sung tham số.
 
 - **Biến** `ITTs · DL method`, `ITTs · DL channel`, `ITTs · DL landing`, `ITTs · DL utm_source`… đọc từng tham số ở trên.
-- **Trigger** `ITTs · Sự kiện generate_lead`, `… contact`, `… select_content`, `… try_demo` (loại Custom Event, đúng tên sự kiện).
-- **Thẻ** `ITTs · GA4 <sự kiện>` gửi sự kiện sang GA4 kèm các tham số. Thẻ Google GA4 chạy mọi trang: nếu đã có sẵn một thẻ Google cùng mã `G-NHVF5JDW84` thì giữ thẻ đó, không tạo thêm.
+- **Thẻ sự kiện GA4:** sự kiện nào đã có thẻ tạo tay từ trước (hiện có `GA4 - generate_lead`, `GA4 - contact`, `GA4 - select_content` cùng trigger tay tên `generate_lead`, `contact`, `select_content`) thì giữ thẻ và trigger đó, chỉ thêm bảng tham số vào thẻ. Sự kiện chưa có thẻ (hiện là `try_demo`) thì tạo trigger `ITTs · Sự kiện <tên>` (Custom Event, đúng tên sự kiện) và thẻ `ITTs · GA4 <tên>` kèm tham số.
+- **Thẻ Google GA4** chạy mọi trang: đã có sẵn thẻ `Google Analytics G-NHVF5JDW84` nên giữ thẻ đó, không tạo thêm (tránh đếm lượt xem trang hai lần).
 
 ## Trong GA4 có gì
 
@@ -52,7 +64,7 @@ Mọi thứ do tài khoản máy tạo có tên bắt đầu bằng **"ITTs · "
 
 ## Cách kiểm
 
-1. **Xem nhanh:** Actions › Google: Search Console, GA4, GTM › Run workflow › chọn `gtm-kiem`. Kết quả phải ghi "có" cho mã GA4 và cả 4 sự kiện.
+1. **Xem nhanh:** Actions › Google: Search Console, GA4, GTM › Run workflow › chọn `gtm-kiem`. Mọi dòng phải là "ok", dòng cuối "GTM đang chạy khớp danh sách sự kiện của web". Lịch thứ Hai tự chạy lệnh này.
 2. **Bằng mắt:** GTM › Xem trước (Preview) › nhập `https://thetutors.edu.vn/` › bấm Nhắn Zalo hoặc gửi form thử trên trang thử của dev. Trong cửa sổ Tag Assistant phải thấy sự kiện `contact` / `generate_lead` và thẻ `ITTs · GA4 …` ở mục Tags Fired.
 3. **Trong GA4:** Báo cáo › Thời gian thực, mở web ở tab khác, bấm thử. Sự kiện hiện sau vài giây. Báo cáo thường mất 24–48 giờ mới có số.
 4. **Không gửi form thử lên web thật** (sẽ thành lead giả trong Quản trị web). Muốn thử `generate_lead` thì dùng bản chạy trên máy dev.
@@ -66,7 +78,8 @@ Mọi thứ do tài khoản máy tạo có tên bắt đầu bằng **"ITTs · "
 | `gui-sitemap` | Gửi lại sitemap (sitemap tự cập nhật mỗi lần web build, thường không cần gửi lại) |
 | `gtm-xem` | In tên các thẻ, trigger, biến đang có trong GTM |
 | `gtm-dung` | Dựng thẻ, trigger, biến như trên nhưng chưa xuất bản |
-| `gtm-xuat-ban` | Dựng rồi xuất bản GTM, sau đó kiểm như `gtm-kiem` |
+| `gtm-xuat-ban` | Dựng rồi xuất bản GTM, sau đó kiểm như `gtm-kiem`. Tự chạy khi đẩy `main` có đổi `src/do-luong.json` |
+| `gtm-kiem` | Đọc bản GTM đang chạy: thẻ Google GA4, mỗi sự kiện có đúng một thẻ GA4 bật gắn trigger đúng tên, đủ tham số; gtm.js tải được. Tự chạy 8:00 thứ Hai |
 | `ga-dung` | Đặt sự kiện chính, thứ nguyên, thời gian giữ dữ liệu trong GA4 |
 
-Thêm sự kiện mới: sửa `track(...)` và bảng `EVN` trong `assets/js/site.js`, thêm vào `EVENTS` trong `scripts/google-bot.js` và bảng ở trên, rồi chạy `gtm-xuat-ban`.
+Thêm sự kiện mới: sửa `track(...)` và hàm `EVN` trong `assets/js/site.js`, thêm vào `src/do-luong.json` và bảng ở trên, chạy `node scripts/kiem-tra-do-luong.js`, rồi đẩy `main` (GTM tự xuất bản). Xem mục QUAN TRỌNG ở đầu.

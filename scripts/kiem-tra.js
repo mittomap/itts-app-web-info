@@ -4,7 +4,8 @@
       (khung này chạy scripts/render.js NGAY TRONG TRÌNH DUYỆT, không phải Node: dùng require, fs, __dirname... là hỏng,
       lỗi 16/12/2026 "require is not defined" lọt qua vì trước đây chỉ kiểm trang build sẵn).
    3) Bấm chữ trong khung xem trước mở đúng ô sửa.
-   0) Trước hết: SEO, ảnh chia sẻ, sitemap, liên hệ trên trang đã dựng (scripts/kiem-tra-seo.js, không cần trình duyệt).
+   0) Trước hết chạy scripts/kiem-tra-do-luong.js: nút, form, sự kiện của web khớp danh sách đo lường GTM.
+   0b) SEO, ảnh chia sẻ, sitemap, liên hệ, nút liên hệ có data-track trên trang đã dựng (scripts/kiem-tra-seo.js, không cần trình duyệt).
    Quản trị web cần đăng nhập máy chủ (/api): ở đây giả lời /api ngay trong trình duyệt kiểm tra (tài khoản quản trị,
    chưa có bản nháp), không đụng database thật, không thêm cửa sau nào vào code chạy thật.
    Chạy: node scripts/kiem-tra.js   (cần Playwright có Chromium). Lỗi thì thoát mã 1. */
@@ -31,6 +32,10 @@ srv.listen(0, async () => {
   const B = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await chromium.launch(); let fail = 0;
   const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
+  /* 0) Đo lường khớp với web: mọi nút data-track / track() có sự kiện GTM tương ứng (src/do-luong.json, docs/do-luong.md) */
+  const dl = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'kiem-tra-do-luong.js')], { encoding: 'utf8' });
+  process.stdout.write(dl.stdout || ''); process.stdout.write(dl.stderr || '');
+  check(dl.status === 0, 'đo lường (GTM, GA4) khớp với nút, form của web');
   /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
   /* Địa chỉ app học là ô duy nhất: gốc của nó phải có trong CSP script-src (build.js ghi vào vercel.json), nút mở app phải trỏ đúng địa chỉ đó */

@@ -1,5 +1,7 @@
 name: "Google: Search Console, GA4, GTM"
 # Chạy tay (tab Actions › Google: Search Console, GA4, GTM › Run workflow) bằng tài khoản máy của web (khóa ở secret GOOGLE_SA_KEY).
+# Tự chạy: (1) đẩy main có đổi src/do-luong.json hoặc scripts/google-bot.js → gtm-xuat-ban (GTM đồng bộ theo web);
+# (2) thứ Hai 8:00 giờ VN → gtm-kiem (GTM đang chạy có đủ mã GA4, sự kiện, tham số) + đối chiếu web. Lệch thì run báo đỏ.
 # REPO CÔNG KHAI: scripts/google-bot.js không in khóa, token, email, mã tài khoản. Xem README mục SEO.
 on:
   workflow_dispatch:
@@ -9,6 +11,15 @@ on:
         type: choice
         options: [kiem-tra, lay-ma, xac-minh, gui-sitemap, gtm-xem, gtm-dung, gtm-xuat-ban, gtm-kiem, ga-dung]
         default: kiem-tra
+  push:
+    branches: [main]
+    paths: ['src/do-luong.json', 'scripts/google-bot.js']
+  schedule:
+    - cron: '0 1 * * 1'
+# Không chạy hai lượt cùng lúc (hai lần đẩy liền nhau sẽ sửa GTM chồng nhau)
+concurrency:
+  group: google-gtm
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -20,7 +31,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Đối chiếu nút, form của web với danh sách đo lường
+        if: github.event_name != 'workflow_dispatch'
+        run: node scripts/kiem-tra-do-luong.js
       - name: Chạy lệnh
+        if: success() || github.event_name == 'schedule'
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
-        run: node scripts/google-bot.js "${{ inputs.lenh }}"
+          LENH: ${{ inputs.lenh || (github.event_name == 'push' && 'gtm-xuat-ban') || 'gtm-kiem' }}
+        run: node scripts/google-bot.js "$LENH"

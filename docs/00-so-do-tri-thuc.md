@@ -19,6 +19,7 @@
 |---|---|
 | `src/noi-dung.json` | Mọi chữ, khối, hỏi đáp, học thử, landing (`landings`), liên kết, mã quảng cáo, `earlyWeb`, `appUrl` |
 | `src/app-data.json` | SINH RA bởi `sync-from-app.js`: khóa, buổi, giá, Early bird, liên hệ, bé, cấu trúc đề... của app (`appCommit` = commit app đã lấy) |
+| `src/do-luong.json` | Sửa tay: sự kiện đo lường, loại thao tác (`data-track`) → sự kiện, tham số GTM đọc. Nguồn chung cho `google-bot.js` (dựng GTM) và `kiem-tra-do-luong.js` (docs/do-luong.md) |
 | `src/sitemap-ngay.json` | SINH RA bởi `build.js`: ngày sửa từng trang cho sitemap |
 | `scripts/render.js` | Bố cục mọi trang, khối, landing (chạy cả Node và trình duyệt) |
 | `scripts/build.js` | Ghi `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `sitemap.xml`, `robots.txt`, `quan-tri/`; đổi tiền tố cho Quản trị web: CSS `.ad-`/`.qtr-` → `.qt-` (`AD_CSS`), JS `ad-` → `qt-` (`AD_JS`) |
@@ -39,7 +40,7 @@
 | `vercel.json` | Lệnh build Vercel, chuyển hướng (www, dấu `/`), rewrite `/api`, ảnh tải lên `/assets/img/up/` (khi chưa có file tĩnh) và đường dẫn bí mật; CSP (gốc app trong `script-src` do `build.js` ghi) |
 | `assets/img/up/` | Ảnh tải lên từ Quản trị web, `lay-noi-dung.js` chép ra khi xuất bản (tên = mã sha256). Xem `docs/anh-tai-len.md` |
 | `CNAME`, `.nojekyll` | GitHub Pages (bản dự phòng) |
-| `.github/workflows/` | `dong-bo-app.yml`: khi đẩy `main` chỉ dựng (gồm dựng lại ảnh chia sẻ link), kiểm, đăng (không lấy lại dữ liệu, ảnh app); 8:00 VN mỗi sáng hoặc bấm tay thì lấy lại dữ liệu + ảnh nếu `main` app có commit mới (hoặc tick Chụp lại ảnh), commit vào `main` rồi đăng; app và nội dung không đổi thì bỏ qua. `xuat-ban.yml` (10 phút/lần, dự phòng khi bấm Xuất bản chưa gọi được GitHub; có bản xuất bản mới thì gọi `dong-bo-app.yml`), `suc-khoe-web.yml` (7:30 VN), `sao-luu-db.yml` (2:00 VN, tự gồm mọi bảng `web_*`), `kiem-tra-ten-mien.yml` (3 giờ/lần), `giam-sat-tan-cong.yml` (10 phút/lần: web sống không, dồn dập đăng nhập sai / gửi form; báo issue, khi web sập vì tấn công thì tự bật Attack Challenge Mode 60 phút; `scripts/giam-sat-tan-cong.js`), `vercel-tuong-lua.yml` (chạy tay: xem / tắt màn thử thách "Vercel Security Checkpoint" của tường lửa Vercel; `scripts/vercel-tuong-lua.js`, docs/bao-mat.md), `google.yml` (chạy tay: tài khoản máy Google kiểm quyền, xác minh Search Console, gửi sitemap; `scripts/google-bot.js`, khóa ở secret `GOOGLE_SA_KEY`) |
+| `.github/workflows/` | `dong-bo-app.yml`: khi đẩy `main` chỉ dựng (gồm dựng lại ảnh chia sẻ link), kiểm, đăng (không lấy lại dữ liệu, ảnh app); 8:00 VN mỗi sáng hoặc bấm tay thì lấy lại dữ liệu + ảnh nếu `main` app có commit mới (hoặc tick Chụp lại ảnh), commit vào `main` rồi đăng; app và nội dung không đổi thì bỏ qua. `xuat-ban.yml` (10 phút/lần, dự phòng khi bấm Xuất bản chưa gọi được GitHub; có bản xuất bản mới thì gọi `dong-bo-app.yml`), `suc-khoe-web.yml` (7:30 VN), `sao-luu-db.yml` (2:00 VN, tự gồm mọi bảng `web_*`), `kiem-tra-ten-mien.yml` (3 giờ/lần), `giam-sat-tan-cong.yml` (10 phút/lần: web sống không, dồn dập đăng nhập sai / gửi form; báo issue, khi web sập vì tấn công thì tự bật Attack Challenge Mode 60 phút; `scripts/giam-sat-tan-cong.js`), `vercel-tuong-lua.yml` (chạy tay: xem / tắt màn thử thách "Vercel Security Checkpoint" của tường lửa Vercel; `scripts/vercel-tuong-lua.js`, docs/bao-mat.md), `google.yml` (tài khoản máy Google: chạy tay kiểm quyền, xác minh Search Console, gửi sitemap, dựng GTM/GA4; tự `gtm-xuat-ban` khi đẩy `main` có đổi `src/do-luong.json`, tự `gtm-kiem` 8:00 thứ Hai; `scripts/google-bot.js`, khóa ở secret `GOOGLE_SA_KEY`) |
 
 ## 3. Việc gì sửa ở đâu
 
@@ -73,7 +74,7 @@
 | CI/CD, Vercel, tên miền | README "Triển khai tự động", "Tên miền riêng" |
 | Vận hành lâu dài, báo cáo sức khỏe, sao lưu, phút GitHub Actions (giữ miễn phí) | `docs/bao-tri.md` (mục 8: phút Actions) |
 | Landing quảng cáo | `docs/landing-quang-cao.md` |
-| Đo lường (GTM, GA4, Search Console, sự kiện, tài khoản máy web-bot) | `docs/do-luong.md` |
+| Đo lường (GTM, GA4, Search Console, sự kiện, tài khoản máy web-bot) | `docs/do-luong.md`; danh sách sự kiện, tham số dùng chung: `src/do-luong.json`; kiểm khớp với web: `scripts/kiem-tra-do-luong.js` (chạy trong `kiem-tra.js`) |
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
 | Tải ảnh lên (logo, biểu tượng tab, ảnh chia sẻ, ảnh khối, Thư viện ảnh, bảng `web_images`) | `docs/anh-tai-len.md` |
 | Địa chỉ app (một ô `settings.appUrl`), việc tồn chuyển app sang app.thetutors.edu.vn | `docs/bao-tri.md` mục 7 |

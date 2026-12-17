@@ -61,22 +61,10 @@ const err = (x) => `${x.status} ${(x.j && x.j.error && (x.j.error.status || ''))
    Google (cấu hình GA4) thứ hai nếu đã có một thẻ Google gắn cùng mã đo, tránh đếm hai lần. Bảng sự kiện: docs/do-luong.md. */
 const GTM_PUBLIC = 'GTM-PDNMTF9N', GA_MID = 'G-NHVF5JDW84', P = 'ITTs · ';
 const GT = 'https://tagmanager.googleapis.com/tagmanager/v2/';
-const EVENTS = [
-  ['generate_lead', 'Gửi form đăng ký tư vấn thành công (popup hoặc form cuối trang). Sự kiện chính, dùng làm chuyển đổi quảng cáo.'],
-  ['contact', 'Bấm Zalo, gọi hotline, Messenger, fanpage, Gửi lộ trình, hoặc form lỗi phải chép sang Zalo.'],
-  ['select_content', 'Bấm Mở app học.'],
-  ['try_demo', 'Học thử trên web: bắt đầu, làm xong, hết lượt.']
-];
-/* Tham số gửi kèm mỗi sự kiện (site.js đẩy vào dataLayer) */
-const PARAMS = [
-  ['method', 'Nút hoặc form cụ thể (vd "Popup đăng ký", "Nhắn Zalo")'],
-  ['channel', 'Loại thao tác: lead, zalo, call, app, try, plan...'],
-  ['landing', 'Trang đầu tiên người xem vào trong phiên (biết lead đến từ landing nào)'],
-  ['utm_source', 'Nguồn quảng cáo ở link (facebook, google, tiktok...)'],
-  ['utm_medium', 'Kênh ở link (cpc, social...)'],
-  ['utm_campaign', 'Tên chiến dịch ở link'],
-  ['utm_content', 'Mẫu quảng cáo ở link']
-];
+/* Danh sách sự kiện và tham số lấy từ src/do-luong.json (nguồn chung với site.js, docs/do-luong.md, scripts/kiem-tra-do-luong.js) */
+const DL = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'do-luong.json'), 'utf8'));
+const EVENTS = DL.events.map((e) => [e.name, e.note]);
+const PARAMS = DL.params.map((x) => [x.key, x.note]);
 const tpl = (key, value) => ({ type: 'template', key, value: String(value) });
 
 async function gtmFind() {
@@ -128,8 +116,26 @@ async function upsert(w, kind, list, body) {
   return r.j;
 }
 
+/* Bot làm trong không gian làm việc riêng "ITTs · tự động" (đồng bộ với bản đang chạy trước khi sửa) để khi xuất bản
+   KHÔNG kéo theo phần người khác đang sửa dở trong Default Workspace. GTM tự xóa không gian này sau khi tạo phiên bản. */
+async function botWorkspace(c) {
+  const ws = await api('GET', GT + c.path + '/workspaces');
+  if (!ws.ok) throw new Error('GTM workspace: ' + err(ws));
+  let w = (ws.j.workspace || []).find((x) => x.name === P + 'tự động');
+  if (!w) {
+    const r = await api('POST', GT + c.path + '/workspaces', { name: P + 'tự động', description: 'Không gian làm việc của scripts/google-bot.js (repo web). Tự xóa sau mỗi lần xuất bản.' });
+    if (!r.ok) throw new Error('GTM tạo không gian làm việc: ' + err(r) + ' (bản GTM miễn phí tối đa 3 không gian làm việc)');
+    w = r.j;
+  }
+  const sy = await api('POST', GT + w.path + ':sync');
+  if (!sy.ok) throw new Error('GTM đồng bộ không gian làm việc: ' + err(sy));
+  if (sy.j && (sy.j.mergeConflict || []).length) throw new Error('GTM: không gian làm việc của bot xung đột với bản đang chạy, xóa không gian "' + w.name + '" rồi chạy lại');
+  return w;
+}
+
 async function gtmDung(publish) {
-  const { c, w } = await gtmFind();
+  const { c } = await gtmFind();
+  const w = await botWorkspace(c);
   let tags = await gtmList(w, 'tag'), trg = await gtmList(w, 'trigger'), vars = await gtmList(w, 'variable');
   /* Biến dataLayer cho từng tham số */
   const V = {};
@@ -138,18 +144,41 @@ async function gtmDung(publish) {
     V[k] = '{{' + v.name + '}}';
   }
   /* Thẻ Google (cấu hình GA4) chạy mọi trang: chỉ tạo khi chưa có thẻ Google nào cùng mã đo */
-  const hasGoogleTag = tags.find((t) => (t.type === 'googtag' || t.type === 'gaawc') && (pv(t, 'tagId') === GA_MID || pv(t, 'measurementId') === GA_MID) && !t.name.startsWith(P));
+  /* Thẻ Google có thể mang kiểu googtag, gaawc (cũ) hoặc dest_ga (thẻ GA4 tạo từ màn hình mới): nhận theo mã đo ở bất kỳ tham số nào */
+  const hasGoogleTag = tags.find((t) => t.type !== 'gaawe' && !t.name.startsWith(P) && (['googtag', 'gaawc', 'dest_ga'].includes(t.type) || (t.parameter || []).some((x) => x.value === GA_MID)));
   if (hasGoogleTag) console.log('  Giữ thẻ Google có sẵn: ' + hasGoogleTag.name + ' (không tạo thêm để khỏi đếm hai lần)');
   else await upsert(w, 'tag', tags, { name: P + 'Google tag GA4', type: 'googtag', notes: 'Thẻ Google của GA4 ' + GA_MID + ', chạy mọi trang (Initialization). Đếm lượt xem trang, nguồn truy cập, UTM tự động.', parameter: [tpl('tagId', GA_MID)], firingTriggerId: ['2147479573'] });
   /* Mỗi sự kiện: một trigger Custom Event + một thẻ sự kiện GA4. Thẻ tay đã có cùng tên sự kiện thì giữ, không tạo thêm */
   for (const [ev, note] of EVENTS) {
-    const t = await upsert(w, 'trigger', trg, { name: P + 'Sự kiện ' + ev, type: 'customEvent', notes: note, customEventFilter: [{ type: 'equals', parameter: [tpl('arg0', '{{_event}}'), tpl('arg1', ev)] }] });
+    const table = PARAMS.map(([k]) => ({ type: 'map', map: [tpl('parameter', k), tpl('parameterValue', V[k])] }));
     const manual = tags.find((x) => x.type === 'gaawe' && pv(x, 'eventName') === ev && !x.name.startsWith(P));
-    if (manual) { console.log(`  Giữ thẻ có sẵn cho ${ev}: ${manual.name} (nên gắn trigger "${t.name}" nếu chưa gắn)`); continue; }
+    if (manual) {
+      /* Thẻ tay đã có: giữ tên, trigger của người tạo; chỉ bổ sung bảng tham số (giữ dòng tham số khác họ tự thêm) */
+      const others = ((manual.parameter || []).find((x) => x.key === 'eventSettingsTable') || { list: [] }).list.filter((m) => !PARAMS.some(([k]) => (m.map || []).some((x) => x.key === 'parameter' && x.value === k)));
+      const parameter = (manual.parameter || []).filter((x) => x.key !== 'eventSettingsTable').concat([{ type: 'list', key: 'eventSettingsTable', list: others.concat(table) }]);
+      const r = await api('PUT', GT + manual.path + '?fingerprint=' + manual.fingerprint, Object.assign({}, manual, { parameter, notes: (manual.notes || '').replace(/\n?ITTs: .*$/s, '') + '\nITTs: ' + note + ' Gửi kèm: ' + PARAMS.map((x) => x[0]).join(', ') + ' (scripts/google-bot.js bổ sung).' }));
+      if (!r.ok) throw new Error('GTM sửa thẻ ' + manual.name + ': ' + err(r));
+      console.log(`  Thẻ có sẵn ${manual.name}: đã thêm tham số, giữ trigger cũ`);
+      /* Đã có thẻ tay thì bỏ thẻ + trigger ITTs trùng (nếu lần trước bot đã tạo), xóa thẻ trước để không còn thẻ mồ côi */
+      for (const [kind, list, name] of [['tag', tags, P + 'GA4 ' + ev], ['trigger', trg, P + 'Sự kiện ' + ev]]) {
+        const x = list.find((y) => y.name === name);
+        if (!x) continue;
+        const d = await api('DELETE', GT + x.path);
+        if (!d.ok) throw new Error(`GTM xóa ${kind} ${name}: ` + err(d));
+        console.log(`  - bỏ ${kind} trùng ${name}`);
+      }
+      if (tags.filter((x) => x.type === 'gaawe' && pv(x, 'eventName') === ev).length > 1) console.log(`  CẢNH BÁO: có hơn một thẻ GA4 gửi ${ev}, sự kiện có thể bị đếm hai lần`);
+      continue;
+    }
+    const t = await upsert(w, 'trigger', trg, { name: P + 'Sự kiện ' + ev, type: 'customEvent', notes: note, customEventFilter: [{ type: 'equals', parameter: [tpl('arg0', '{{_event}}'), tpl('arg1', ev)] }] });
     await upsert(w, 'tag', tags, { name: P + 'GA4 ' + ev, type: 'gaawe', notes: note + ' Gửi kèm: ' + PARAMS.map((x) => x[0]).join(', ') + '.', firingTriggerId: [t.triggerId],
-      parameter: [tpl('eventName', ev), tpl('measurementIdOverride', GA_MID), { type: 'list', key: 'eventSettingsTable', list: PARAMS.map(([k]) => ({ type: 'map', map: [tpl('parameter', k), tpl('parameterValue', V[k])] })) }] });
+      parameter: [tpl('eventName', ev), tpl('measurementIdOverride', GA_MID), { type: 'list', key: 'eventSettingsTable', list: table }] });
   }
-  if (!publish) { console.log('GTM: đã dựng trong không gian làm việc, CHƯA xuất bản (chạy gtm-xuat-ban).'); return; }
+  const st = await api('GET', GT + w.path + '/status');
+  const changes = (st.ok && st.j.workspaceChange) || [];
+  if (!changes.length) { console.log('GTM: không có gì thay đổi so với bản đang chạy, không tạo phiên bản mới.'); return; }
+  console.log('GTM: ' + changes.length + ' thay đổi so với bản đang chạy.');
+  if (!publish) { console.log('GTM: đã dựng trong không gian làm việc "' + w.name + '", CHƯA xuất bản (chạy gtm-xuat-ban).'); return; }
   const cv = await api('POST', GT + w.path + ':create_version', { name: 'ITTs đo lường ' + new Date().toISOString().slice(0, 10), notes: 'Tạo bằng scripts/google-bot.js (workflow Google: Search Console, GA4, GTM). Bảng sự kiện: docs/do-luong.md của repo web.' });
   if (!cv.ok || !cv.j.containerVersion) throw new Error('GTM tạo phiên bản: ' + err(cv) + ' ' + JSON.stringify((cv.j && cv.j.compilerError) || '').slice(0, 200));
   const pb = await api('POST', GT + cv.j.containerVersion.path + ':publish');
@@ -157,12 +186,32 @@ async function gtmDung(publish) {
   if (!pb.ok) process.exitCode = 1;
 }
 
-/* Kiểm gtm.js đang chạy có mã GA4 và các tên sự kiện (thay cho Preview, chạy được không cần trình duyệt) */
+/* Kiểm bản GTM ĐANG CHẠY (versions:live qua API): mỗi sự kiện có thẻ GA4 không tạm dừng, trigger Custom Event đúng tên,
+   đủ bảng tham số; có thẻ Google mã GA4 chạy mọi trang; gtm.js tải được. Chữ "có" ở đây nghĩa là cấu hình thật, không dò chuỗi. */
 async function gtmKiem() {
-  const r = await fetch('https://www.googletagmanager.com/gtm.js?id=' + GTM_PUBLIC + '&x=' + Date.now());
-  const s = await r.text();
-  console.log('gtm.js: ' + r.status + ', có mã GA4 ' + GA_MID + ': ' + (s.includes(GA_MID) ? 'có' : 'KHÔNG'));
-  EVENTS.forEach(([ev]) => console.log('  sự kiện ' + ev + ': ' + (s.includes('"' + ev + '"') || s.includes(ev) ? 'có' : 'KHÔNG')));
+  const { c } = await gtmFind();
+  const live = await api('GET', GT + c.path + '/versions:live');
+  if (!live.ok) throw new Error('GTM bản đang chạy: ' + err(live));
+  const tags = (live.j.tag || []).filter((t) => !t.paused), trg = live.j.trigger || [];
+  let bad = 0;
+  const say = (label, ok, why) => { if (!ok) bad++; console.log('  ' + (ok ? 'ok   ' : 'THIẾU ') + label + (ok || !why ? '' : ' (' + why + ')')); };
+  console.log('GTM ' + GTM_PUBLIC + ', bản đang chạy "' + (live.j.name || 'không tên') + '": ' + tags.length + ' thẻ đang bật, ' + trg.length + ' trigger');
+  const r = await fetch('https://www.googletagmanager.com/gtm.js?id=' + GTM_PUBLIC);
+  say('gtm.js tải được', r.ok, 'HTTP ' + r.status);
+  say('thẻ Google mã ' + GA_MID + ' chạy mọi trang', tags.some((t) => t.type !== 'gaawe' && (t.name.includes(GA_MID) || (t.parameter || []).some((x) => x.value === GA_MID))));
+  const fires = (t, ev) => (t.firingTriggerId || []).some((id) => { const g = trg.find((x) => x.triggerId === id); return g && g.type === 'customEvent' && (g.customEventFilter || []).some((f) => (f.parameter || []).some((x) => x.key === 'arg1' && x.value === ev)); });
+  for (const [ev] of EVENTS) {
+    const ts = tags.filter((t) => t.type === 'gaawe' && pv(t, 'eventName') === ev && fires(t, ev));
+    say('sự kiện ' + ev + ': thẻ GA4 + trigger đúng tên', ts.length >= 1, 'chưa có thẻ GA4 bật gắn trigger Custom Event "' + ev + '"');
+    if (ts.length > 1) say('sự kiện ' + ev + ': chỉ một thẻ gửi', false, ts.length + ' thẻ, đếm trùng');
+    if (!ts.length) continue;
+    const tbl = ((ts[0].parameter || []).find((x) => x.key === 'eventSettingsTable') || { list: [] }).list;
+    const have = new Set(tbl.map((m) => ((m.map || []).find((x) => x.key === 'parameter') || {}).value));
+    const miss = PARAMS.map((x) => x[0]).filter((k) => !have.has(k));
+    say('sự kiện ' + ev + ': đủ tham số', !miss.length, 'thiếu ' + miss.join(', '));
+  }
+  console.log(bad ? 'KẾT QUẢ: lệch ' + bad + ' mục, chạy lệnh gtm-xuat-ban rồi kiểm lại (docs/do-luong.md).' : 'KẾT QUẢ: GTM đang chạy khớp danh sách sự kiện của web.');
+  if (bad) process.exitCode = 1;
 }
 
 async function gaProp() {

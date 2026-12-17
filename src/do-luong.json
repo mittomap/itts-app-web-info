@@ -1,0 +1,32 @@
+{
+ "_ghiChu": "NGUỒN CHUNG của đo lường (docs/do-luong.md). Sửa nút/form/sự kiện trên web thì sửa file này cùng site.js; scripts/kiem-tra-do-luong.js đối chiếu khi build, scripts/google-bot.js dựng GTM theo file này (lệnh gtm-xuat-ban).",
+ "events": [
+  { "name": "generate_lead", "note": "Gửi form đăng ký tư vấn thành công (popup hoặc form cuối trang). Sự kiện chính, dùng làm chuyển đổi quảng cáo." },
+  { "name": "contact", "note": "Bấm Zalo, gọi hotline, Messenger, fanpage, liên kết trong nút liên hệ nổi, hoặc form lỗi phải chép sang Zalo." },
+  { "name": "select_content", "note": "Bấm Mở app học." },
+  { "name": "try_demo", "note": "Học thử trên web: bắt đầu, làm xong, hết lượt." }
+ ],
+ "kinds": {
+  "lead": "generate_lead",
+  "zalo": "contact",
+  "call": "contact",
+  "messenger": "contact",
+  "fanpage": "contact",
+  "link": "contact",
+  "plan": "contact",
+  "app": "select_content",
+  "try": "try_demo"
+ },
+ "params": [
+  { "key": "method", "note": "Nút hoặc form cụ thể (vd \"Popup đăng ký\", \"Nhắn Zalo\")" },
+  { "key": "channel", "note": "Loại thao tác: lead, zalo, call, app, try..." },
+  { "key": "landing", "note": "Trang đầu tiên người xem vào trong phiên (biết lead đến từ landing nào)" },
+  { "key": "landing_variant", "note": "Sự kiện xảy ra trên landing quảng cáo nào (v4, v5...)" },
+  { "key": "utm_source", "note": "Nguồn quảng cáo ở link (facebook, google, tiktok...)" },
+  { "key": "utm_medium", "note": "Kênh ở link (cpc, social...)" },
+  { "key": "utm_campaign", "note": "Tên chiến dịch ở link" },
+  { "key": "utm_content", "note": "Mẫu quảng cáo ở link" },
+  { "key": "utm_term", "note": "Từ khóa ở link" }
+ ],
+ "khongGuiGa4": ["page_path", "ref", "gclid", "fbclid", "ttclid"]
+}
