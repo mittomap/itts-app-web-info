@@ -64,8 +64,8 @@ ul{margin:0;padding:0}
 .sh-seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line2);background:var(--card)}
 .sh-seg button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer;line-height:1.2;text-align:left}
 .sh-seg button small{display:block;font-size:12px;font-weight:500;color:var(--faint)}
-.sh-seg button[aria-checked=true]{background:var(--acT);color:var(--acI);box-shadow:inset 0 0 0 1.5px var(--ac)}
-.sh-seg button[aria-checked=true] small{color:var(--acI)}
+.sh-seg button[aria-checked=true],.sh-seg button[aria-selected=true]{background:var(--acT);color:var(--acI);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.sh-seg button[aria-checked=true] small,.sh-seg button[aria-selected=true] small{color:var(--acI)}
 .sh-seg .mascot{width:30px;height:30px}
 /* Lời bé (.bd-say, .bd-bub trong app) */
 .bd-bub{position:relative;margin:0;padding:10px 14px;border-radius:16px;border-bottom-left-radius:4px;background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 22%,var(--line));font-size:14.5px;line-height:1.45;box-shadow:var(--shadow)}
@@ -250,6 +250,20 @@ main{display:block}
 .faq summary svg{flex:none;transition:transform .2s;color:var(--mute)}
 .faq details[open] summary svg{transform:rotate(90deg)}
 .faq details p{padding:0 22px 20px;color:var(--mute)}
+/* Hỏi đáp chia chủ đề: thanh chọn giống phần chọn bộ câu của Chơi thử (.gm-pick .sh-seg). Các chủ đề xếp chồng trong một ô lưới, ô cao bằng chủ đề dài nhất nên đổi chủ đề không làm trang nhảy. Không có JS thì hiện tất cả. */
+.faq-box{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-tabs{display:flex;flex-wrap:wrap;width:100%;border-radius:18px}
+.faq-tabs button{flex:1 1 140px;justify-content:center;padding:8px 12px;border-radius:14px;text-align:center}
+.faq-tabs button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.faq-h{margin:8px 0 0;font-size:17px;text-align:left}
+.js .faq-h{display:none}
+.faq-panes{display:flex;flex-direction:column;gap:10px}
+.faq-panes .faq{width:100%}
+html:not(.js) .faq-tabs{display:none}
+.js .faq-panes{display:grid}
+.js .faq-panes>.faq{grid-area:1/1;align-self:start}
+.js .faq-panes>.faq.off{visibility:hidden;pointer-events:none}
+@media (max-width:560px){.faq-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));border-radius:16px}.faq-tabs button{padding:7px 9px;font-size:13px;border-radius:12px;align-items:flex-start}}
 
 /* Kêu gọi cuối trang */
 .end{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,44px);align-items:start}

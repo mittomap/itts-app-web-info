@@ -26,6 +26,8 @@
         gtag('event', kind === 'app' ? 'select_content' : kind === 'lead' ? 'generate_lead' : 'contact', Object.assign({ method: label, page_path: location.pathname }, UTM));
         if (kind === 'lead' && window.ITTS_ADS_LEAD) gtag('event', 'conversion', { send_to: window.ITTS_ADS_LEAD });
       }
+      /* Có Google Tag Manager thì đẩy sự kiện vào dataLayer để GTM bắt (trigger Custom Event: generate_lead, contact, select_content) */
+      if (window.ITTS_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: kind === 'app' ? 'select_content' : kind === 'lead' ? 'generate_lead' : 'contact', method: label, page_path: location.pathname }, UTM));
       if (window.fbq) fbq('track', kind === 'app' ? 'ViewContent' : kind === 'lead' ? 'Lead' : 'Contact', { content_name: label });
       if (window.ttq) ttq.track(kind === 'app' ? 'ViewContent' : kind === 'lead' ? 'SubmitForm' : 'Contact', { content_name: label });
     } catch (err) { /* không chặn thao tác */ }
@@ -148,6 +150,33 @@
         v._last = v.currentTime; t.style.setProperty('--p', (v.currentTime / v.duration * 100).toFixed(1) + '%');
       }); });
     });
+  });
+
+  /* ---------- Hỏi đáp chia chủ đề: bấm thanh chọn đổi chủ đề, đóng câu đang mở ở chủ đề cũ để ô không cao thừa ---------- */
+  $$('[data-faq]').forEach(function (box) {
+    var tabs = $$('[role=tab]', box), panes = $$('[role=tabpanel]', box);
+    var show = function (k) {
+      tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === k)); t.tabIndex = i === k ? 0 : -1; });
+      panes.forEach(function (p, i) {
+        var on = i === k; p.classList.toggle('off', !on);
+        if (on) { p.removeAttribute('inert'); p.removeAttribute('aria-hidden'); $$('.rv', p).forEach(function (el) { el.classList.add('in'); }); }
+        else { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); $$('details[open]', p).forEach(function (d) { d.open = false; }); }
+      });
+    };
+    panes.forEach(function (p, i) { if (i) { p.setAttribute('inert', ''); p.setAttribute('aria-hidden', 'true'); } });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var L = tabs.length, n = e.key === 'ArrowRight' ? (i + 1) % L : e.key === 'ArrowLeft' ? (i + L - 1) % L : e.key === 'Home' ? 0 : e.key === 'End' ? L - 1 : -1;
+        if (n < 0) return; tabs[n].focus(); show(n); e.preventDefault();
+      });
+    });
+    /* Có chỗ khác mở một câu ở chủ đề đang ẩn (nút Xem trên web ?hl=, bấm chữ trong Sửa trực tiếp): tự chuyển sang chủ đề đó */
+    box.addEventListener('toggle', function (e) {
+      var d = e.target; if (!d.open) return;
+      var k = panes.indexOf(d.closest('[role=tabpanel]'));
+      if (k >= 0 && panes[k].classList.contains('off')) { show(k); d.open = true; }
+    }, true);
   });
 
   /* ---------- Chơi thử: một phần học mini như trong app ----------

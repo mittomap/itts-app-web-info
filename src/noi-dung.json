@@ -55,8 +55,9 @@
   "googleAdsLead": "",
   "metaPixel": "",
   "tiktokPixel": "",
-  "googleVerify": "",
-  "bingVerify": ""
+  "googleVerify": "okEop2xJhUI0JfK2D-E-HiSo6kZ8EdkxyFkSp9iXE8g",
+  "bingVerify": "",
+  "gtm": "GTM-PDNMTF9N"
  },
  "nav": {
   "vstep": "Luyện thi VSTEP",
@@ -109,10 +110,12 @@
    "priceH2": "Học 1 khóa VSTEP hay trọn lộ trình?",
    "faq": [
     {
+     "g": 1,
      "q": "App có những khóa VSTEP nào?",
      "a": "Có {courseNames}. Khóa A2 để xây nền, B1 và B2 theo bậc mục tiêu, còn Luyện đề dành cho giai đoạn nước rút trước ngày thi."
     },
     {
+     "g": 2,
      "q": "Điểm thi thử VSTEP trong app được quy đổi thế nào?",
      "a": "Nghe và Đọc được chấm tự động, rồi quy đổi theo bảng điểm VSTEP của trung tâm. Viết và Nói là tự chấm theo tiêu chí, nên điểm tổng chỉ để bạn tham khảo."
     }
@@ -369,10 +372,12 @@
    "priceH2": "Học 1 khóa APTIS hay trọn lộ trình?",
    "faq": [
     {
+     "g": 2,
      "q": "Phần Core trong APTIS là gì, app luyện thế nào?",
      "a": "Core là phần ngữ pháp và từ vựng (50 câu, 25 phút), điểm Core được tính kèm với các kỹ năng. App có đề luyện Core riêng (ngữ pháp, từ đồng nghĩa, định nghĩa, điền câu, kết hợp từ) và có phần Core trong mọi đề thi thử APTIS."
     },
     {
+     "g": 1,
      "q": "Nên học APTIS B1 hay B1 Fast Track?",
      "a": "B1 Fast Track rút gọn còn 16 buổi, hợp với người đã có nền khá và muốn vào nhanh dạng đề. Chưa chắc nền của mình thì nên bắt đầu từ APTIS A2, hoặc nhắn tư vấn viên để được gợi ý."
     }
@@ -710,7 +715,12 @@
    "on": true,
    "eyebrow": "Hỏi đáp",
    "h2": "Câu hỏi thường gặp",
-   "h2Exam": "Câu hỏi thường gặp về khóa {ex}"
+   "h2Exam": "Câu hỏi thường gặp về khóa {ex}",
+   "groupNames": [
+    "Về khóa học",
+    "Đề và thi cử",
+    "Học phí"
+   ]
   },
   "dang-ky": {
    "on": true,
@@ -955,47 +965,58 @@
  ],
  "faq": [
   {
+   "g": 1,
    "q": "Học trên app có cần cài đặt gì không?",
    "a": "Không cần. App chạy ngay trên trình duyệt của máy tính hoặc điện thoại, mở link là học được. Giao diện tự vừa với mọi màn hình."
   },
   {
+   "g": 1,
    "q": "Có được học thử trước khi đóng tiền không?",
    "a": "Có. Ngay trên trang này bạn đã chơi thử được một phần học để xem app dạy thế nào. Trong app, mỗi khóa cho học thử miễn phí {trialSes} buổi đầu, mỗi module học thêm cho dùng thử vài bài đầu; các buổi sau mở khi bạn có khóa còn hạn. Khóa hết hạn thì quay về chế độ học thử, gia hạn là học tiếp và tiến độ cũ vẫn còn. Muốn xem kỹ hơn trước khi quyết định, bạn để lại số điện thoại ở Đăng ký tư vấn, tư vấn viên sẽ gọi và hướng dẫn bạn dùng app."
   },
   {
+   "g": 2,
    "q": "Đề trong app có phải đề thi chính thức không?",
    "a": "Không. Bài học và đề do trung tâm tự soạn theo đúng cấu trúc và dạng câu của kỳ thi để bạn quen tay. Đề chính thức chỉ có trong kỳ thi thật."
   },
   {
+   "g": 2,
    "q": "Phần Viết và Nói được chấm thế nào?",
    "a": "Nghe, Đọc, Core được chấm ngay và có giải thích. Viết và Nói trong app là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để bạn so sánh. Muốn có người xem bài, bạn bấm Hỏi Mentor câu này ngay trong bài để nhắn câu hỏi cho Mentor, hoặc gọi video với Mentor ngay trong app vào giờ gặp Mentor ({mentorHours}). Chưa mua gói Mentor vẫn được hỏi thử miễn phí {freeAsks} câu. Muốn Mentor chấm và chữa cả đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test ngay trong app."
   },
   {
+   "g": 2,
    "q": "Tôi nên chọn VSTEP hay APTIS?",
    "a": "Tùy nơi bạn nộp chứng chỉ: trường, cơ quan hay chương trình bạn đăng ký sẽ quy định nhận chứng chỉ nào. Bạn kiểm tra yêu cầu đó trước, rồi nhắn tư vấn viên để chọn khóa hợp trình độ.",
    "homeOnly": true
   },
   {
+   "g": 2,
    "q": "Học xong có chắc chắn đậu không?",
    "a": "Không ai cam kết thay bạn kết quả thi được. App giúp bạn học đều mỗi ngày, biết mình sai ở đâu và còn cách mục tiêu bao xa; phần còn lại nằm ở sự chăm chỉ của bạn."
   },
   {
+   "g": 1,
    "q": "Tiến độ học được lưu ở đâu?",
    "a": "Ở phiên bản hiện tại, tiến độ, câu sai và bài làm dở được lưu trên trình duyệt của máy bạn đang học. Nên học trên một máy quen để không mất dữ liệu; đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ không đi theo."
   },
   {
+   "g": 3,
    "q": "Nên mua Khóa lẻ hay Trọn bộ?",
    "a": "Nếu chỉ cần một khóa (ví dụ đã có A2, giờ cần lên B1) thì Khóa lẻ là đủ. Nếu cần học từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: học cả lộ trình của kỳ thi, chung thời hạn 12 tháng, tặng 1 buổi Mentor định hướng và 1 module tự chọn. Đang có Khóa lẻ còn hạn mà muốn nâng lên Trọn bộ thì chỉ cần bù phần chênh lệch."
   },
   {
+   "g": 3,
    "q": "Tổng chi phí học là bao nhiêu, có phát sinh không?",
    "a": "Học phí trả một lần, đủ dùng cả thời hạn gói: Khóa lẻ {le6} cho 6 tháng hoặc {le12} cho 12 tháng; Trọn bộ cả lộ trình {full} cho 12 tháng; Trọn bộ kèm Mentor 3 tháng {fullm} (giá thường; khi có ưu đãi, giá giảm hiện ở [Học phí](#hoc-phi)). Ngoài ra chỉ tốn thêm khi bạn tự chọn: Mentor {mentorSession} một buổi hoặc {mentorMonth} một tháng, module học thêm {module} một module. Hết hạn muốn học tiếp thì gia hạn theo giá thường. Lệ phí thi do nơi tổ chức thi thu riêng, không nằm trong học phí app."
   },
   {
+   "g": 3,
    "q": "Có được đổi khóa hoặc hoàn tiền không?",
    "a": "Học phí không hoàn lại. Nếu mua nhầm khóa, bạn được đổi sang khóa khác trong 7 ngày, miễn là chưa học quá 3 buổi."
   },
   {
+   "g": 3,
    "q": "Đăng ký và thanh toán thế nào?",
    "a": "Bấm Đăng ký tư vấn hoặc nút Chọn ở bảng Học phí, chọn gói rồi để lại họ tên, số điện thoại (hoặc nhắn Zalo, gọi hotline). Tư vấn viên sẽ gọi xác nhận gói, báo giá, hướng dẫn thanh toán rồi mở khóa học cho bạn."
   }

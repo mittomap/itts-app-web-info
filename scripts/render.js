@@ -531,8 +531,12 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const NV = C.nav || {};
     const NAV = [['vstep/', NV.vstep, 'vstep', 'nav.vstep'], ['aptis/', NV.aptis, 'aptis', 'nav.aptis'], ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'], ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
     const A = C.analytics || {};
+    /* Google Tag Manager (Quản trị web › Đo lường quảng cáo): đoạn mã chuẩn của GTM ở đầu <head>, khung noscript ngay sau <body> */
+    const gtmId = () => { const m = String(A.gtm || '').match(/GTM-[A-Z0-9]+/i); return m ? m[0].toUpperCase() : ''; };
+    const gtmBody = () => gtmId() && !env.edit ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId()}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>\n` : '';
     const analytics = () => {
       let s = '';
+      if (gtmId()) s += `<script>window.ITTS_GTM=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId()}');</script>`;
       const gtagIds = [A.ga4, A.googleAds].filter(Boolean);
       if (gtagIds.length) s += `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gtagIds[0])}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${gtagIds.map((id) => `gtag('config','${esc(id)}');`).join('')}window.ITTS_ADS_LEAD=${JSON.stringify(A.googleAdsLead || '')};</script>`;
       if (A.metaPixel) s += `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${esc(A.metaPixel)}');fbq('track','PageView');</script>`;
@@ -583,7 +587,7 @@ ${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts
 ${analytics()}
 </head>
 <body${navKey === 'vstep' || navKey === 'aptis' || exam ? ` data-exam="${exam || navKey.toUpperCase()}"` : ''}${lean ? ` class="lan" data-landing="${esc(navKey)}"` : ''}>
-<a class="skip" href="#noi-dung">Bỏ qua menu</a>
+${gtmBody()}<a class="skip" href="#noi-dung">Bỏ qua menu</a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${pre}assets/img/logo.png" width="320" height="164" alt="The Tutors"></a>
@@ -672,7 +676,20 @@ ${fabBlock()}
     };
     /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang */
     const ctaRow = (id, ask, btn, pop = '', ex = '', price = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a>${price && on('hoc-phi') && X.price !== '' ? `<a class="btn b-o" href="#hoc-phi" data-src="giữa trang"><span${K('ctas.' + id + '.price')}>${T(X.price || price)}</span></a>` : ''}</div>`; };
-    const faqSec = (ex) => { if (!on('hoi-dap')) return ['', []]; const L = faqFor(ex); return [sec('hoi-dap', 'hoi-dap', `<div class="faq">${L.map(([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`).join('')}</div>`, { center: true }), L]; };
+    /* Hỏi đáp chia theo chủ đề (thanh .sh-seg như phần chọn bộ câu của Chơi thử): mỗi lúc chỉ hiện một chủ đề, các chủ đề xếp chồng trong cùng một ô nên bố cục không nhảy khi đổi.
+       Tên chủ đề: sections.hoi-dap.groupNames (dòng 1 = chủ đề 1…); mỗi câu chọn chủ đề ở ô g. Chỉ có 1 chủ đề có câu thì hiện danh sách thường. Sửa ở Quản trị web › Khối uy tín & hỏi đáp › Hỏi đáp */
+    const faqSec = (ex) => {
+      if (!on('hoi-dap')) return ['', []];
+      const L = faqFor(ex), item = ([f, i, b]) => `<details class="card rv"><summary><span${K(`${b}.${i}.q`)}>${T(f.q)}</span>${ic('next')}</summary><p${K(`${b}.${i}.a`)}>${T(f.a)}</p></details>`;
+      /* Số chủ đề theo đúng dòng trong Tên các chủ đề (dòng trống vẫn giữ số); câu chưa gán hoặc gán chủ đề đã xóa thì vào chủ đề 1 */
+      const names = ((SEC['hoi-dap'] || {}).groupNames || []).map((x) => String(x || '').trim());
+      const gOf = ([f]) => { const g = +f.g || 1; return g >= 1 && g <= names.length && names[g - 1] ? g : (names.findIndex(Boolean) + 1 || 1); };
+      const G = names.map((n, k) => [n, L.filter((x) => gOf(x) === k + 1)]).filter(([n, l]) => n && l.length);
+      const sid = 'faq' + (ex ? '-' + ex.toLowerCase() : '');
+      const body = G.length < 2 ? `<div class="faq">${L.map(item).join('')}</div>`
+        : `<div class="faq-box" data-faq><div class="sh-seg faq-tabs" role="tablist" aria-label="Chủ đề câu hỏi">${G.map(([n, l], k) => `<button type="button" role="tab" id="${sid}-t${k}" aria-controls="${sid}-p${k}" aria-selected="${!k}"${k ? ' tabindex="-1"' : ''}><span>${esc(n)} <small>${l.length} câu</small></span></button>`).join('')}</div><div class="faq-panes">${G.map(([n, l], k) => `<div class="faq${k ? ' off' : ''}" role="tabpanel" id="${sid}-p${k}" aria-labelledby="${sid}-t${k}"><h3 class="faq-h">${esc(n)}</h3>${l.map(item).join('')}</div>`).join('')}</div></div>`;
+      return [sec('hoi-dap', 'hoi-dap', body, { center: true }), L];
+    };
 
     /* ---------- Trang chủ ---------- */
     function home() {
@@ -753,7 +770,7 @@ ${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
     function privacy() {
       PRE = '../'; PG = 'home'; setVars('');
       const lf = C.leadForm || {};
-      const tools = [A.ga4 && 'Google Analytics', A.googleAds && 'Google Ads', A.metaPixel && 'Meta Pixel (Facebook)', A.tiktokPixel && 'TikTok Pixel'].filter(Boolean);
+      const tools = [gtmId() && 'Google Tag Manager', A.ga4 && 'Google Analytics', A.googleAds && 'Google Ads', A.metaPixel && 'Meta Pixel (Facebook)', A.tiktokPixel && 'TikTok Pixel'].filter(Boolean);
       const body = `<div class="wrap"><nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">Chính sách bảo mật</span></nav>
 <article class="doc card">
 <div class="eyebrow">Cập nhật ngày ${today.split('-').reverse().join('/')}</div>
@@ -898,9 +915,11 @@ ${lanEnd(ex)}`;
     const pages = { 'index.html': home(), 'vstep/index.html': examPage('VSTEP'), 'aptis/index.html': examPage('APTIS'), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     /* Landing đang tắt vẫn dựng trong khung xem trước của Quản trị web (env.edit) để sửa trước khi bật */
     LANS().forEach(([X, i, slug]) => { if (X.on !== false || env.edit) pages[`landing/${slug}/index.html`] = landing(X, i, slug); });
-    pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[['', '1.0'], ['vstep/', '0.9'], ['aptis/', '0.9'], ['chinh-sach-bao-mat/', '0.3']].map(([u, p]) => `  <url><loc>${site}${u}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
+    /* Sitemap chỉ gồm trang muốn lên Google (anh giao chọn, 17/12/2026): trang chủ, VSTEP, APTIS. Bỏ: chính sách bảo mật (vẫn cho Google đọc, không cần đẩy),
+       landing quảng cáo (noindex), 404, trang quản trị, /api. Không ghi lastmod/priority: ngày dựng lại mỗi sáng không phải ngày nội dung đổi, Google bỏ qua priority. */
+    pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'vstep/', 'aptis/'].map((u) => `  <url><loc>${site}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
     /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
-    pages['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`;
+    pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}sitemap.xml\n`;
     return { pages, site, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
