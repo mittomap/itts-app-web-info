@@ -47,6 +47,12 @@
   "APTIS": {
    "practice": "50+",
    "mocks": "10+"
+  },
+  "labels": {
+   "courses": "khóa {ex}",
+   "sessions": "buổi học, mỗi buổi khoảng {mins} phút",
+   "practice": "đề luyện theo kỹ năng",
+   "mocks": "đề thi thử đủ kỹ năng"
   }
  },
  "analytics": {
@@ -70,7 +76,10 @@
  },
  "footer": {
   "about": "App tự học tiếng Anh của {brand}, dành cho người luyện thi VSTEP và APTIS. Học trên điện thoại hoặc máy tính, tiến độ lưu ngay trên máy bạn đang học.",
-  "legal": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi; bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức."
+  "legal": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi; bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức.",
+  "colCourses": "Khóa học",
+  "appLink": "Mở app học",
+  "colContact": "Liên hệ"
  },
  "home": {
   "seoTitle": "App ITTs: tự học luyện thi VSTEP, APTIS trên điện thoại | The Tutors",
@@ -581,13 +590,21 @@
    "eyebrow": "Các khóa {ex}",
    "link": "Đăng ký khóa này",
    "alt": "Bạn thi {other}?",
-   "altGo": "Xem lộ trình {other}"
+   "altGo": "Xem lộ trình {other}",
+   "goalTag": "MỤC TIÊU",
+   "mainTag": "Nên chọn",
+   "sesUnit": "buổi",
+   "minUnit": "phút/buổi"
   },
   "cau-truc-de": {
    "on": true,
    "eyebrow": "Cấu trúc đề {ex}",
    "p": "Đề luyện ({practice} đề) và đề thi thử ({mocks} đề) trong app làm theo đúng cấu trúc này: thời gian, số phần và dạng câu.",
-   "mobile": "fold"
+   "mobile": "fold",
+   "colSkill": "Kỹ năng",
+   "colTime": "Thời gian",
+   "colParts": "Số phần / câu",
+   "colWhat": "Nội dung"
   },
   "quy-doi": {
    "on": true,
@@ -595,7 +612,16 @@
    "h2": "Điểm 4 kỹ năng của bạn đạt bậc mấy?",
    "p": "Nhập điểm thi thử, điểm đề luyện hoặc điểm thi thật để biết bạn đang ở bậc nào.",
    "foot": "Điểm VSTEP bậc 3–5 là điểm trung bình 4 kỹ năng (mỗi kỹ năng tính trên thang 10), làm tròn đến 0,5. Bảng này giống bảng trong app; kết quả chính thức do đơn vị tổ chức thi công bố.",
-   "mobile": "fold"
+   "mobile": "fold",
+   "avgLabel": "Điểm trung bình",
+   "colBand": "Điểm trung bình",
+   "colLevel": "Bậc",
+   "colNote": "Mô tả",
+   "level": "Bậc {bac}",
+   "below": "Chưa đạt",
+   "need": "Thiếu {diem} điểm trung bình nữa là lên {bac}.",
+   "top": "Đã ở bậc cao nhất của bảng.",
+   "empty": "Nhập điểm 4 kỹ năng"
   },
   "van-de": {
    "on": true,
@@ -651,7 +677,10 @@
    "h2": "Có bạn đồng hành nhắc học và động viên mỗi ngày",
    "p": "App có {buddyCount} bạn đồng hành là {buddyNames}, theo bạn suốt quá trình học: khen khi bạn làm đúng, an ủi khi sai, nhắc khi bạn lỡ bỏ học. Bấm thử từng bạn bên dưới.",
    "note": "Chọn bạn đồng hành nào thì màu app đổi theo bạn đó, giống trang này vừa đổi. Bạn có thể đổi bạn khác hoặc đặt tên riêng bất cứ lúc nào.",
-   "mobile": "fold"
+   "mobile": "fold",
+   "lineHi": "Lúc mở app",
+   "lineOk": "Lúc bạn làm đúng",
+   "lineNo": "Lúc bạn làm sai"
   },
   "lap-lo-trinh": {
    "on": true,
@@ -663,7 +692,50 @@
    "home": false,
    "h2Exam": "Học bao lâu thì kịp ngày thi {ex}?",
    "pickLabel": "Gói gợi ý cho lộ trình này",
-   "mobile": "fold"
+   "mobile": "fold",
+   "lbEx": "Kỳ thi",
+   "lbNow": "Trình độ hiện tại",
+   "lbGoal": "Bậc cần đạt",
+   "lbDate": "Ngày thi",
+   "dateHint": "Chưa có thì bỏ trống.",
+   "lbMin": "Học mỗi ngày",
+   "minUnit": "phút",
+   "lbDays": "Số ngày mỗi tuần",
+   "sayStart": "Chọn thông tin bên trái, mình tính lộ trình liền.",
+   "nSessions": "buổi học",
+   "nWeeks": "tuần với nhịp này",
+   "nLeft": "tuần đến ngày thi",
+   "vNoDateH": "Nhập ngày thi để biết có kịp không",
+   "vNoDate": "Học hết khoảng {tuan} tuần với {phut} phút × {ngay} ngày mỗi tuần.",
+   "vPastH": "Chọn lại ngày thi",
+   "vPast": "Ngày thi đã qua hoặc là hôm nay.",
+   "vOkH": "Kịp ngày thi",
+   "vOk": "Còn dư khoảng {du} tuần để luyện đề và thi thử.",
+   "vTightH": "Vừa kịp",
+   "vTight": "Gần như không có tuần dự phòng. Tăng thời gian học mỗi ngày nếu được.",
+   "vLateH": "Chưa kịp với nhịp này",
+   "vLate": "Cần khoảng {can} phút mỗi ngày ({ngay} ngày/tuần), hoặc lùi ngày thi tới khoảng {lui}.",
+   "vNoH": "Không kịp",
+   "vNo": "Cần hơn 3 tiếng mỗi ngày. Nên lùi ngày thi tới khoảng {lui}{muctieu}.",
+   "vLower": ", hoặc đặt mục tiêu {bac} trước",
+   "sayOk": "Lộ trình này ổn áp đó!",
+   "sayNo": "Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.",
+   "sayMid": "Học đều mỗi ngày một buổi ngắn là về đích. Vào app nhập ngày thi để có lịch chi tiết.",
+   "nowNames": [
+    "Mới bắt đầu",
+    "Khoảng A2",
+    "Khoảng B1"
+   ],
+   "pkFull": "Trọn bộ {ex} · {thang} tháng",
+   "pkLe": "Khóa lẻ {khoa} · {thang} tháng",
+   "whyFull": "Mở cả {sokhoa} khóa, một hạn chung",
+   "whySame": ", cùng giá {uudai} với 1 khóa lẻ",
+   "whyCheaper": ", rẻ hơn mua {sokhoa} khóa lẻ ({tien})",
+   "whyGift": ", tặng buổi Mentor định hướng",
+   "whyFullExt": ". Gia hạn thêm nếu ngày thi xa hơn",
+   "whyDate": "Đủ hạn tới ngày thi",
+   "whyCourse": "Đủ thời gian học hết khóa",
+   "whyLeExt": ", gia hạn thêm khi gần hết"
   },
   "hoc-phi": {
    "on": true,
@@ -700,7 +772,11 @@
    "fullBtn": "Chọn Trọn bộ",
    "fullmBtn": "Chọn Trọn bộ + Mentor",
    "tvAsk": "Chưa biết chọn gói nào?",
-   "tvBtn": "Nhận tư vấn miễn phí"
+   "tvBtn": "Nhận tư vấn miễn phí",
+   "leTitle": "Khóa lẻ",
+   "leSub": "hoặc **{gia}** / {thang} tháng",
+   "fullSub": "Cả {n} khóa, khoảng {gia}/tháng",
+   "fullmSub": "Trọn bộ kèm {thang} tháng Mentor"
   },
   "module": {
    "on": false,
@@ -733,7 +809,10 @@
    "trustTitle": "IELTS The Tutors: {branches} cơ sở luyện thi IELTS tại TP.HCM",
    "trustText": "Hơn 300 học viên đã đạt mục tiêu IELTS. Lộ trình VSTEP, APTIS trên app do chính đội ngũ giáo viên của trung tâm biên soạn.",
    "trustLink": "Xem website trung tâm",
-   "h2Exam": "Chưa biết chọn khóa {ex} nào? Để lại số điện thoại, trung tâm sẽ gọi lại."
+   "h2Exam": "Chưa biết chọn khóa {ex} nào? Để lại số điện thoại, trung tâm sẽ gọi lại.",
+   "callLabel": "Gọi điện",
+   "chatLabel": "Nhắn tin",
+   "mailLabel": "Email"
   },
   "hoc-vien": {
    "on": false,
@@ -1048,7 +1127,27 @@
    "Đã chốt",
    "Không nghe máy",
    "Không mua"
-  ]
+  ],
+  "zaloNoCopy": "Bạn chép đoạn tin dưới đây rồi dán vào Zalo",
+  "zaloTitle": "Đã chép nội dung đăng ký",
+  "nameLabel": "Họ và tên",
+  "phoneLabel": "Số điện thoại (Zalo)",
+  "phonePh": "09xx xxx xxx",
+  "examLabel": "Kỳ thi",
+  "examUnknown": "Chưa biết, cần tư vấn",
+  "goalLabel": "Bậc cần đạt",
+  "goalUnknown": "Chưa rõ",
+  "whenPh": "Chọn thời gian",
+  "noteLabel": "Ghi chú",
+  "optional": "(không bắt buộc)",
+  "doneTitle": "Đã gửi!",
+  "zaloAgain": "Mở lại Zalo",
+  "errName": "Bạn nhập họ tên giúp trung tâm nhé.",
+  "errPhone": "Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0.",
+  "errAgree": "Bạn tích ô đồng ý để trung tâm được liên hệ tư vấn nhé.",
+  "sentAgain": "Bạn đã gửi đúng nội dung này rồi, trung tâm sẽ gọi lại sớm.",
+  "sending": "Đang gửi…",
+  "sendFail": "Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé."
  },
  "skillIcons": {
   "listening": "ear",
@@ -1588,5 +1687,37 @@
    "priceH2": "Học 1 khóa {ex} hay trọn lộ trình?",
    "faq": []
   }
- ]
+ ],
+ "privacy": {
+  "link": "Chính sách bảo mật",
+  "h1": "Chính sách bảo mật",
+  "seoTitle": "Chính sách bảo mật | App ITTs · The Tutors",
+  "seoDesc": "Website và app ITTs thu thập thông tin gì, dùng vào việc gì, lưu ở đâu và quyền của bạn với dữ liệu cá nhân.",
+  "s4": [
+   "Yêu cầu trung tâm cho biết, sửa hoặc xóa thông tin bạn đã cung cấp khi liên hệ.",
+   "Rút lại đồng ý nhận tư vấn bất cứ lúc nào bằng cách nhắn hoặc gọi số bên dưới.",
+   "Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt."
+  ],
+  "extra": [],
+  "intro": "Trang này nói rõ website giới thiệu app ITTs và app học ITTs thu thập thông tin gì, dùng vào việc gì và bạn có quyền gì. Đơn vị chịu trách nhiệm: {company} (sau đây gọi là “trung tâm”).",
+  "s1h": "1. Website này thu thập gì",
+  "s1": "Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.",
+  "s2h": "2. Khi bạn liên hệ trung tâm",
+  "s2": "Khi bạn gửi form đăng ký, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, nhu cầu học). Thông tin này chỉ dùng để tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ trong quá trình học; không bán hay chia sẻ cho bên khác vì mục đích quảng cáo.",
+  "s3h": "3. Dữ liệu trong app học",
+  "s3": "Ở bản hiện tại, tiến độ học, câu sai, bài làm dở, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này không còn. Khi app có tài khoản và đồng bộ dữ liệu, chính sách này sẽ được cập nhật trước khi áp dụng.",
+  "s4h": "4. Quyền của bạn",
+  "s5h": "5. Liên hệ về dữ liệu cá nhân",
+  "foot": "Trung tâm xử lý dữ liệu cá nhân theo quy định hiện hành của Việt Nam về bảo vệ dữ liệu cá nhân. Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo.",
+  "updated": "Cập nhật ngày {ngay}",
+  "mailLabel": "Email:"
+ },
+ "notFound": {
+  "eyebrow": "Lỗi 404",
+  "h1": "Trang này không có",
+  "p": "Đường dẫn có thể đã đổi. Về trang chủ hoặc chọn kỳ thi bạn đang luyện.",
+  "btn": "Về trang chủ",
+  "title": "Không tìm thấy trang | App ITTs",
+  "desc": "Trang bạn tìm không có."
+ }
 }

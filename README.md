@@ -100,7 +100,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 **Menu Quản trị web (16/12/2026, đặt tên theo việc để không lẫn với admin app):**
 - *Hôm nay*: Tổng quan.
 - *Việc cần xử lý*: **Yêu cầu tư vấn** (danh sách người để lại số; trước đây tên "Đăng ký tư vấn", dễ lẫn với chữ trên form).
-- *Trang*: Trang chủ, Trang VSTEP, Trang APTIS (phần đầu từng trang).
+- *Trang*: Trang chủ, Trang VSTEP, Trang APTIS (phần đầu từng trang), **Chính sách bảo mật**, **Trang không tìm thấy** (404) (17/12/2026).
 - *Khối giới thiệu app*: Chơi thử, Học từng bước và Mentor, Chọn kỳ thi, Vì sao hay bỏ dở, Bên trong app, Một buổi học, Tính năng chi tiết, Tiện ích, **Khối Bạn đồng hành** (chỉ chữ của khối trên web; tên, tính cách, hình các bé vẫn sửa ở admin app › Trải nghiệm học viên › Bạn đồng hành), Các khóa và cấu trúc đề.
 - *Khối giá & đăng ký*: Học phí, Lập lộ trình, Module mua thêm, Popup & form đăng ký, Nút đăng ký giữa trang.
 - *Ưu đãi & ra mắt*: **Early bird trên web** (chế độ theo app hoặc riêng cho web; Early bird của app ở admin app › Bán hàng › Early bird), Ra mắt app.
@@ -127,6 +127,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 |---|---|
 | Giá, khóa, hotline, email, cơ sở, bé, cấu trúc đề, Early bird | **Admin app**, web tự theo (Quản trị web có mục "Lấy từ app" với link sang đúng trang admin app) |
 | Mọi chữ, ảnh, khối, hỏi đáp, cảm nhận học viên, chơi thử, bé mặc định, liên kết, mã quảng cáo | **Quản trị web** (lưu trong `src/noi-dung.json`) |
+| Nhãn ô form, thông báo lỗi, kết quả Lập lộ trình và Quy đổi điểm, chữ cạnh số liệu, chân trang, logo, Chính sách bảo mật, trang 404 (17/12/2026) | **Quản trị web**, đúng trang chứa chữ đó; danh sách và cách thêm chữ mới: `docs/chu-giao-dien.md` |
 | Bố cục khối | `scripts/render.js` (dùng chung cho build và khung xem trước của admin) |
 | Màu, khoảng cách | `assets/css/site.css` (giữ đúng bộ màu app) |
 
