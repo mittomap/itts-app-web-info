@@ -901,14 +901,11 @@ html,body{overflow-x:clip}
 .lp-pickex{margin:0;font-size:13px;color:var(--mute);font-style:italic}
 .lp-own{display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer}.lp-own input{accent-color:var(--ac);width:18px;height:18px;flex:none}
 .lp-hold{display:flex;gap:6px;align-items:flex-start;margin:0;font-size:12.5px;color:var(--redI)}.lp-hold svg{flex:none;margin-top:2px}
-.lp-tiles{display:flex;flex-wrap:wrap;gap:6px}.lp-tiles .tile{padding:7px 11px;font-size:13px;min-height:36px}
-.lp-tiles .tile[aria-checked=true]{background:var(--acT);color:var(--acI)}
 .lp-slot [data-lp-pane=tv] .checks{margin:0;font-size:13.5px}
 .agree.bad{color:var(--redI)}.agree.bad input{outline:2px solid var(--red);outline-offset:1px}
 .eb-tag{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
 .lp-slot [data-lp-fullnote] [hidden]{display:none}
 .lp-when .lp-l2{padding-left:0}
-.lp-tiles .tile{min-height:34px;padding:5px 10px;font-size:13px;border-radius:10px;box-shadow:0 2px 0 var(--line)}
 .lp-slot [data-lp-pane=tv] ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 .lp-slot [data-lp-pane=tv] li{font-size:13.5px}
 .lp-slot [data-lp-pane=tv] li{display:flex;gap:6px;align-items:flex-start}.lp-slot [data-lp-pane=tv] li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--grnI,#1f8a4c)}
@@ -1295,9 +1292,9 @@ html:not(.js) .ci-go{display:none}
 .price-strip.lan-strip{max-width:none;margin-top:16px}
 @media (max-width:560px){.price-strip.lan-strip .btn{width:100%;justify-content:center}}
 /* Form gọn (anh duyệt 17/12): popup mở từ nút tư vấn chỉ hỏi tên, số Zalo, kỳ thi không bắt buộc; ô tích Xem giá và chọn gói luôn (đầu form) hiện đủ câu hỏi, bỏ tích thì thu gọn */
-.lp-q-ex2,.lp-pick{display:none}
+.lp-pick,.lp-f>.lp-q.lp-q-ex2{display:none}
 .lp-slim .lp-f>.lp-q:not(.lp-q-ex2),.lp-slim .lp-slot,.lp-slim .lp-code,.lp-slim .lp-note-f,.lp-slim .agree-st,.lp-slim .lp-cart,.lp-slim [data-lp-hold]{display:none}
-.lp-slim .lp-q-ex2{display:block;margin-top:14px}
+.lp-slim .lp-f>.lp-q.lp-q-ex2{display:block;margin-top:14px}
 .lp2.lp-slim .lp-q-ex2 .lp-l2{padding-left:0}
 @media (max-width:520px){.lp2.lp-slim .lp-sub{display:block}}
 @media (max-width:560px){.dlg.lp-slim .row2{grid-template-columns:1fr}}
@@ -1312,3 +1309,7 @@ html:not(.js) .ci-go{display:none}
 .lan-tl-pic .phone{width:min(250px,64%)}
 @media (max-width:760px){.lan-tl-pic .phone{width:min(220px,64%)}}
 .co>span:last-child{text-wrap:balance} /* nhãn nổi xuống dòng thì chia đều, không để một chữ lẻ ở dòng sau */
+/* Dự kiến thi khi nào (popup, Chưa chắc): thanh chọn đều cột như Bạn thi gì?, 5 lựa chọn 1 hàng; chữ dài thì xuống dòng trong ô */
+.lp-when-seg button{line-height:1.25}
+/* Thanh chọn nhỏ của Lập lộ trình (Trình độ hiện tại, Mục tiêu, Kỳ thi) trên điện thoại: đều cột trên 1 hàng như Bạn thi gì?, không rớt nút xuống hàng 2 */
+@media (max-width:560px){.field .sh-seg.sm{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}.field .sh-seg.sm button{justify-content:center;text-align:center;padding:8px 6px}}

@@ -71,6 +71,10 @@ Cập nhật cùng ngày:
 - Anh góp ý link "Xem giá và chọn gói" dưới chân form không ai thấy: đổi thành **ô tích "Xem giá và chọn gói luôn" ở đầu form** (kiểu ô tích `.agree` của web, nền nhạt, không viền màu), cả popup và form trên trang, trang chính và 5 landing. Form trên trang không chứa phần chọn gói nên ô tích ở đó mở popup đã mở rộng (chép tên, số, kỳ thi); trong popup bỏ tích là thu gọn. Bỏ ô Quản trị web "câu trước link xem giá" (`leadForm.priceAsk`).
 - Người duyệt độc lập bắt: nút Tới đóng popup, đóng rồi mở lại nhanh làm lệch lịch sử, Quay lại sau khi gửi xong, ô tích ở form trên trang đọc sai trạng thái với trình đọc màn hình (đổi thành nút có ô vuông), focus khi mở, ghi chú Quản trị web khi tắt form gọn của popup. Đã sửa hết. Chuyên gia chuyển đổi: giữ hành vi Quay lại thu gọn, cần lối quay về form gọn nhìn thấy được trên máy tính (ô tích giải quyết), đề xuất đo số người xem giá rồi quay lại tư vấn (chưa làm, cột Loại lead đã phân biệt form gọn và chi tiết).
 
+## Thẻ chọn gọn 1 hàng (17/12/2026, anh yêu cầu)
+
+Anh góp ý thẻ "Dự kiến thi khi nào" rớt 2 hàng. Đổi sang thanh chọn đều cột (`.lp-seg`, như Bạn thi gì?) với chữ ngắn sửa ở Quản trị web. Rà mọi nhóm thẻ ở popup (cả 3 lựa chọn Một khóa / Cả lộ trình / Chưa chắc, 3 kỳ thi) và 8 trang ở 360, 390, 1366px bằng script Playwright đếm số hàng: sửa thêm thanh Kỳ thi / Trình độ hiện tại / Bậc cần đạt của Lập lộ trình (v3, v5) trên điện thoại thành đều cột 1 hàng. Khi rà phát hiện thêm lỗi: form mở rộng hiện trùng câu "Bạn thi gì?" của form gọn (CSS yếu hơn `.lp2 .lp-q`), đã sửa. Còn lại danh sách Bộ câu ở Học thử trên máy tính là cột dọc có chủ đích. Người duyệt độc lập: cách đoán Dự kiến thi theo ngày phụ thuộc thứ tự, nếu bỏ Chưa rõ thì chưa nhập ngày sẽ để trống (đã sửa); trên máy tính 2 ô "Dưới 1 tháng", "Trên 6 tháng" xuống 2 dòng trong ô (giữ, vì cột đều quan trọng hơn).
+
 ## v1 thêm ảnh app và dải giá (17/12/2026, anh chọn)
 
 Anh hỏi sao v1 ngắn: v1 cố ý ngắn cho người đã biết trung tâm (quảng cáo nhắm lại, quảng cáo lấy số). Anh chọn thêm cho người lạ:

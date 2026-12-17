@@ -430,7 +430,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       </div>
       <div class="lp-pane" data-lp-pane="tv">
         <p class="lp-intro">${esc(cs('intro') || 'Tư vấn viên nhắn Zalo, hỏi trình độ và ngày thi rồi gợi ý gói vừa đủ cho bạn. Không mất phí.')}</p>
-        ${(L.whenOptions || []).length ? `<div class="lp-q lp-when"><span class="lp-l lp-l2"><span${K('leadForm.whenLabel')}>${T(L.whenLabel || 'Dự kiến thi khi nào')}</span></span><div class="lp-tiles" role="radiogroup" aria-label="${P(L.whenLabel || 'Dự kiến thi khi nào')}">${L.whenOptions.map((o) => `<button type="button" role="radio" class="tile" aria-checked="false" data-lp-when="${P(o)}">${esc(o)}</button>`).join('')}</div></div>` : ''}
+        ${(L.whenOptions || []).length ? `<div class="lp-q lp-when"><span class="lp-l lp-l2"><span${K('leadForm.whenLabel')}>${T(L.whenLabel || 'Dự kiến thi khi nào')}</span></span>${seg('data-lp-when', L.whenOptions.map((o) => [o, esc(o), '', false]), L.whenLabel || 'Dự kiến thi khi nào', ' lp-when-seg')}</div>` : ''}
         ${checks(Q.tvPoints || ['Hỏi trình độ và ngày thi của bạn', 'Gợi ý khóa, thời hạn vừa đủ', 'Miễn phí, không bắt buộc mua'], 'leadPop.tvPoints')}
       </div>
     </div>

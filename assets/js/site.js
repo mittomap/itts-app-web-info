@@ -481,8 +481,8 @@
       if (ex) ex.value = st.ex; if (g) g.value = st.goal; if (n && box._sum) n.value = box._sum;
       /* Ô Dự kiến thi: chọn theo số ngày còn lại tới ngày thi (thứ tự lựa chọn: 1 tháng, 3 tháng, 6 tháng, hơn 6 tháng, chưa có ngày) */
       var w = f.querySelector('[name=when]');
-      if (w && !w.options) { var WO = $$('[data-lp-when]', f).map(function (b) { return b.dataset.lpWhen; }); if (WO.length) { var dl2 = date.value ? (new Date(date.value) - new Date()) / 864e5 : -1; w.value = WO[Math.min(dl2 < 0 ? 4 : dl2 <= 31 ? 0 : dl2 <= 92 ? 1 : dl2 <= 183 ? 2 : 3, WO.length - 1)]; } }
-      if (w && w.options && w.options.length > 1) { var dl = date.value ? (new Date(date.value) - new Date()) / 864e5 : -1, wi = dl < 0 ? 5 : dl <= 31 ? 1 : dl <= 92 ? 2 : dl <= 183 ? 3 : 4; w.selectedIndex = Math.min(wi, w.options.length - 1); }
+      if (w && !w.options) { var WO = $$('[data-lp-when]', f).map(function (b) { return b.dataset.lpWhen; }); if (WO.length) { var dl2 = date.value ? (new Date(date.value) - new Date()) / 864e5 : -1; w.value = dl2 < 0 && WO.length < 5 ? '' : WO[Math.min(dl2 < 0 ? 4 : dl2 <= 31 ? 0 : dl2 <= 92 ? 1 : dl2 <= 183 ? 2 : 3, WO.length - 1)]; } } /* chưa nhập ngày mà Quản trị web bỏ lựa chọn cuối (Chưa rõ) thì để trống, không đoán */
+      if (w && w.options && w.options.length > 1) { var dl = date.value ? (new Date(date.value) - new Date()) / 864e5 : -1, wi = dl < 0 ? 5 : dl <= 31 ? 1 : dl <= 92 ? 2 : dl <= 183 ? 3 : 4; w.selectedIndex = dl < 0 && w.options.length < 6 ? 0 : Math.min(wi, w.options.length - 1); }
       f.dispatchEvent(new Event('lp-refresh'));
       if (!pop) setTimeout(function () { var nm = f.querySelector('[name=name]'); if (nm) nm.focus({ preventScroll: true }); }, 500);
     });
