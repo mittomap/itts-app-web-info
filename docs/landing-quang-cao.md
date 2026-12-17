@@ -63,6 +63,14 @@ Landing có `<meta name="robots" content="noindex,follow">` và header `X-Robots
 
 Nguồn: [Prep, Cam kết đầu ra VSTEP](https://prepedu.com/vi/vstep/score-guarantee-programme), [Tuổi Trẻ, Từ IELTS, TOEIC sinh viên rẽ sang thi VSTEP](https://tuoitre.vn/tu-ielts-toeic-sinh-vien-re-sang-thi-vstep-20240525083525688.htm), [Prep, Lệ phí thi Aptis](https://prepedu.com/vi/blog/le-phi-thi-aptis), [Aptis Trainer trên App Store](https://apps.apple.com/app/id6756222548), [Meta, Unrealistic outcomes](https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes), [Meta, Non-functional landing page](https://transparency.meta.com/policies/ad-standards/product-format-specific-policies/non-functional-landing-page/), [Google Ads, Evaluate the performance of your landing pages](https://support.google.com/google-ads/answer/7543502), [Google Ads, Mobile speed score](https://support.google.com/google-ads/answer/9238823). Ghi chú: một số trang (prepedu.com, transparency.meta.com) không mở được từ máy làm việc, phần tóm tắt dựa trên kết quả tìm kiếm.
 
+## v1 thêm ảnh app và dải giá (17/12/2026, anh chọn)
+
+Anh hỏi sao v1 ngắn: v1 cố ý ngắn cho người đã biết trung tâm (quảng cáo nhắm lại, quảng cáo lấy số). Anh chọn thêm cho người lạ:
+- Khối "Học trên app ITTs thế nào?": 3 thẻ, mỗi thẻ một ảnh app thật trong khung điện thoại (dùng lại thẻ `.gd-steps .has-shot` của khối Học từng bước trang chủ), thay cho 1 ảnh lớn đơn lẻ. Ảnh sửa ở Quản trị web › Landing › v1 › Các thẻ › Ảnh app (`feats[].img`; `{exImg}` = vstep/aptis theo kỳ thi của landing, ảnh thi thử đúng kỳ thi). Bỏ ô cũ "Ảnh app cạnh các thẻ".
+- Dải giá (`priceStrip`, giá tự lấy từ bảng giá chung, ghi theo khóa và cả lộ trình, không "/tháng") ngay dưới, rộng bằng hàng thẻ; nút "Hỏi gói hợp với bạn" cuộn về form đầu trang.
+- Câu yên tâm chọn icon theo nội dung (Zalo, gọi, đổi khóa) thay vì theo vị trí.
+- Người duyệt độc lập lưu ý: khi Early bird chạy, dải giá đổi sang giá ưu đãi còn dòng "Từ … một khóa" đầu trang vẫn là giá thường (không sai, vì là "từ" giá gốc) — cần xem lại lúc bật Early bird; nút dải giá chưa ghi nguồn riêng cho lead.
+
 ## Ưu tiên Zalo (17/12/2026, anh yêu cầu)
 
 Nguyên tắc: **liên hệ ưu tiên Zalo, không phải gọi điện. Chỗ nào chỉ hiện 1 số thì là Zalo; chỗ có 2 số thì Zalo đứng trước, hotline sau.** Áp dụng cho cả trang chính, 5 landing, nút Tư vấn nổi, chân trang, chính sách bảo mật.

@@ -1542,25 +1542,27 @@
    "formSub": "Chỉ cần tên và số điện thoại (có Zalo), các ô còn lại chọn nếu đã biết.",
    "featEyebrow": "Cách học",
    "featH2": "Học trên app ITTs thế nào?",
-   "img": "dien-thoai/buoi-hoc",
    "feats": [
     {
      "icon": "phone",
      "tone": "",
      "h": "Mở link là học",
-     "p": "Không cần cài đặt. Điện thoại hay máy tính đều học được, mỗi buổi khoảng {mins} phút."
+     "p": "Không cần cài đặt. Điện thoại hay máy tính đều học được, mỗi buổi khoảng {mins} phút.",
+     "img": "dien-thoai/buoi-hoc"
     },
     {
      "icon": "redo",
      "tone": "b",
      "h": "Câu sai tự gom lại",
-     "p": "Làm sai câu nào, câu đó vào Sổ câu sai để ôn lại tới khi nhớ."
+     "p": "Làm sai câu nào, câu đó vào Sổ câu sai để ôn lại tới khi nhớ.",
+     "img": "dien-thoai/so-cau-sai"
     },
     {
      "icon": "timer",
      "tone": "g",
      "h": "Thi thử bấm giờ",
-     "p": "Đề thi thử bấm giờ theo đúng cấu trúc và số lần được nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích."
+     "p": "Đề thi thử bấm giờ theo đúng cấu trúc và số lần được nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích.",
+     "img": "dien-thoai/thi-thu-{exImg}"
     }
    ],
    "lastAsk": "Còn phân vân? Hỏi thẳng tư vấn viên.",

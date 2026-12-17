@@ -1191,3 +1191,6 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 /* Điện thoại hẹp: nút Zalo đầu landing chỉ còn icon để không đè nút Đăng ký tư vấn */
 @media (max-width:374px){.lan .top .wrap{gap:8px}.lan .top .cta{padding:0 12px;font-size:14px}.lan .lan-call{padding:0 10px;flex:none}}
 @media (max-width:359px){.lan .lan-call .t{display:none}.lan .lan-call{width:44px;padding:0;justify-content:center}}
+/* Landing v1: dải giá rộng bằng hàng thẻ phía trên; điện thoại: nút rộng hết dải */
+.price-strip.lan-strip{max-width:none;margin-top:16px}
+@media (max-width:560px){.price-strip.lan-strip .btn{width:100%;justify-content:center}}
