@@ -16,7 +16,7 @@ const TEMP_PW_DAYS = 3;                              /* mật khẩu tạm phả
 const COOKIE = '__Host-itts_ss';                     /* __Host-: chỉ gửi qua https, đúng tên miền này, Path=/ */
 const CSRF_HEADER = 'x-itts';                        /* trang quản trị gửi kèm; trang lạ không gửi được tiêu đề này mà không qua CORS */
 const LEAD_FIELDS = ['name', 'phone', 'kind', 'plan', 'months', 'price', 'discount', 'promo', 'promoBad', 'owned', 'student', 'exam', 'course', 'goal', 'when', 'note',
-  'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'landing', 'ref', 'timeVN', 'time'];
+  'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ttclid', 'landing', 'ref', 'timeVN', 'time'];
 const LEAD_EDIT = ['name', 'phone', 'plan', 'promo', 'exam', 'course', 'when', 'note'];
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');

@@ -30,7 +30,8 @@ Mỗi sự kiện gửi kèm các thông tin sau (tham số). Ô trống thì kh
 | `method` | Nút hoặc form cụ thể | Popup đăng ký, Form đăng ký, Nhắn Zalo, Gọi hotline, Học thử xong 4/5 |
 | `channel` | Loại thao tác | lead, zalo, call, app, try, plan |
 | `landing` | Trang đầu tiên người xem vào trong phiên | /landing/v4/ |
-| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` | Nguồn quảng cáo lấy từ link (giữ suốt phiên, kể cả khi người xem chuyển trang) | facebook, cpc, vstep-b1-thang12, v4 |
+| `landing_variant` | Sự kiện xảy ra trên landing quảng cáo nào (đường dẫn landing), để so hiệu quả từng landing | v4 |
+| `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` (và `gclid`, `fbclid`, `ttclid` của TikTok, cột riêng trong Yêu cầu tư vấn) | Nguồn quảng cáo lấy từ link (giữ suốt phiên, kể cả khi người xem chuyển trang) | facebook, cpc, vstep-b1-thang12, v4 |
 
 Link quảng cáo nên luôn gắn UTM, ví dụ `https://thetutors.edu.vn/landing/v4/?utm_source=facebook&utm_medium=cpc&utm_campaign=vstep-b1-thang12&utm_content=v4`.
 

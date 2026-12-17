@@ -13,7 +13,7 @@
   /* Giữ nguồn quảng cáo (UTM, gclid, fbclid) từ lần vào đầu tiên trong phiên, kể cả khi chuyển trang chủ ↔ /vstep/ ↔ /aptis/; gửi kèm mỗi lead */
   var UTM = {};
   try {
-    var qs = new URLSearchParams(location.search), keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'], got = {};
+    var qs = new URLSearchParams(location.search), keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ttclid'], got = {};
     keep.forEach(function (k) { if (qs.get(k)) got[k] = qs.get(k).slice(0, 120); });
     var old = JSON.parse(sessionStorage.getItem('itts-utm') || 'null');
     UTM = Object.keys(got).length ? Object.assign(got, { landing: location.pathname, ref: (document.referrer || '').slice(0, 200) }) : (old || { landing: location.pathname, ref: (document.referrer || '').slice(0, 200) });
@@ -25,6 +25,7 @@
   var track = function (kind, label) {
     try {
       var ev = EVN(kind), base = { method: label, channel: kind, page_path: location.pathname };
+      if (document.body.dataset.landing) base.landing_variant = document.body.dataset.landing.replace(/^landing-/, ''); /* so hiệu quả từng landing */
       if (window.gtag) {
         gtag('event', ev, Object.assign({}, base, UTM));
         if (kind === 'lead' && window.ITTS_ADS_LEAD) gtag('event', 'conversion', { send_to: window.ITTS_ADS_LEAD });
@@ -555,6 +556,8 @@
       return fin({ name: lpEx === '?' ? ((B.name || {}).VSTEP || '').replace(/\s*VSTEP/, '') + ' · ' + B.months + ' tháng' : (TX.full || '').replace('{goi}', (B.name || {})[lpEx] || '').replace('{n}', (LD.n || {})[lpEx] || '').replace('{thang}', B.months), price: ebP(B.price, kind), base: B.price, months: B.months }, kind);
     };
     var mark = function () {
+      /* Mở từ nút tư vấn (Chưa chắc) thì tiêu đề nói chuyện tư vấn; chọn gói thì nói chuyện đăng ký học (leadPop.titleTv, badgeTv) */
+      $$('[data-lp-swap]', popEl).forEach(function (t) { if (t.dataset.buy == null) t.dataset.buy = t.innerHTML; var h = lpKind === 'tv' ? t.dataset.tv : t.dataset.buy; if (t.innerHTML !== h) t.innerHTML = h; });
       $$('[data-lp-ex]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpEx === lpEx)); });
       $$('[data-lp-kind]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpKind === lpKind)); });
       $$('.lp-chips', popEl).forEach(function (c) { c.hidden = c.dataset.ex !== lpEx; });
@@ -830,7 +833,7 @@
 
   /* Giữ utm_* của quảng cáo khi mở app */
   var q = new URLSearchParams(location.search), utm = [];
-  q.forEach(function (v, k) { if (/^utm_|^gclid$|^fbclid$/.test(k)) utm.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); });
+  q.forEach(function (v, k) { if (/^utm_|^gclid$|^fbclid$|^ttclid$/.test(k)) utm.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); });
   if (utm.length) $$('a[data-track=app]').forEach(function (a) {
     var u = a.getAttribute('href'), i = u.indexOf('#'), base = i < 0 ? u : u.slice(0, i), hash = i < 0 ? '' : u.slice(i);
     a.setAttribute('href', base + (base.indexOf('?') < 0 ? '?' : '&') + utm.join('&') + hash);
