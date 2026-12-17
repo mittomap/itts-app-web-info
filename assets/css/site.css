@@ -350,6 +350,9 @@ body:not(.fab-show) .fab{opacity:0;transform:translateY(12px);pointer-events:non
 /* Clip quay thật trong app */
 video.clip{display:block;width:100%;height:auto;background:#fff}
 .phone video.clip{border-radius:27px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+/* Khung màn hình giữ đúng tỉ lệ, clip lấp đầy từ mép trên (Safari có lúc đặt video lệch xuống, chừa dải trắng trên đầu) */
+.scr{position:relative;overflow:hidden;border-radius:27px;background:#fff}.phone .scr{aspect-ratio:390/844}.laptop .scr{aspect-ratio:16/10;border-radius:6px 6px 0 0}
+.scr>video.clip{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
 .laptop video.clip{border-radius:6px 6px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
 /* Sân khấu: nền họa tiết theo bé, thiết bị ở giữa, chú thích nổi quanh (lấp khoảng trắng hai bên điện thoại) */
@@ -960,9 +963,11 @@ html,body{overflow-x:clip}
 .dlg::-webkit-scrollbar-track{margin:22px 0}
 .lp2 .lp-foot .lp-or{font-size:13px;line-height:1.5}
 .cta-mid{margin:28px auto 0}
-/* Thanh chạy dưới thẻ đang phát clip: có rãnh nhạt để đọc ra là tiến độ clip, không giống vệt lỗi */
-.demo-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--ac) 14%,transparent)}
-.demo-tabs .bar{z-index:1}
+/* Tiến độ clip (17/12/2026, anh báo vạch đỏ dưới thẻ trông như viền màu nhấn, trái docs/10): thẻ đang phát có nền nhạt,
+   tiến độ là lớp nền nhạt hơn nữa lan dần từ trái sang phải phía sau chữ; không còn vạch màu ở cạnh thẻ */
+.demo-tabs .bar{top:0;bottom:0;height:auto;background:color-mix(in srgb,var(--ac) 7%,transparent);z-index:0;border-radius:0;transition:width .25s linear}
+.demo-tabs button>:not(.bar){position:relative;z-index:1}
+.demo-tabs button[aria-selected=true]{background:var(--soft2);border-color:var(--line2);box-shadow:none}
 .plan-fine{margin:6px auto 0;font-size:13px;text-align:center}
 #hoc-phi p.note{justify-content:center}
 @media (max-width:640px){#hoc-phi p.note{justify-content:flex-start}.plan-fine{text-align:left;padding-left:30px}}
@@ -1023,6 +1028,7 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
   .m-swipe .feat h3{font-size:20px;margin:6px 0 8px}
   .m-swipe .feat .txt>p{font-size:15px}
   .m-swipe .feat ul,.m-swipe .feat .titles,.m-swipe .feat .co{display:none}
+  .m-swipe .feat .pic{align-self:stretch} /* thẻ trượt căn giữa: không kéo giãn thì khung clip (không có ảnh giữ cỡ) co về 0 */
   .m-swipe .feat .pic.ph .phone{max-width:200px}
   .m-swipe .rv{opacity:1;transform:none}
 }
@@ -1273,7 +1279,12 @@ html:not(.js) .ci-go{display:none}
 }
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 .ci:focus{outline:none}
-@media (min-width:861px){.lan-demo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.lan-demo .demo-pane.dev-phone .phone{width:min(290px,70%)}}
+/* Landing Đăng ký nhanh: cột trái = thẻ ý chính + dải giá (lấp chiều cao cạnh điện thoại), cột phải = điện thoại; cả khối gọn trong 960px, trái thẳng tiêu đề */
+.lan-demo{grid-template-areas:"tabs" "stage" "strip"}
+.lan-demo .demo-tabs{grid-area:tabs}.lan-demo .demo-stage{grid-area:stage}.lan-demo .lan-strip{grid-area:strip;margin:0}
+@media (min-width:861px){.lan-demo{max-width:none;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"tabs stage" "strip stage";grid-template-rows:auto auto;align-content:center;column-gap:56px;row-gap:16px;align-items:end}
+  .lan-demo .demo-tabs{align-self:end}.lan-demo .lan-strip{align-self:start;justify-content:flex-start}
+  .lan-demo .demo-pane.dev-phone .phone{width:270px}}
 .ci>.dlg-x{position:sticky;top:0;align-self:flex-end;flex:none;margin:-8px -10px -44px 0;z-index:3;background:var(--card);border-radius:50%;box-shadow:0 2px 10px -2px rgba(18,21,28,.18)}
 .ci-from{margin:0;font-size:14.5px;color:var(--ink2)}
 .ci-from b{color:var(--acI)}
@@ -1297,3 +1308,7 @@ html:not(.js) .ci-go{display:none}
 .lp-pick-b{width:100%;border:0;font:inherit;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer;gap:10px}
 .lp-box{width:18px;height:18px;flex:none;border:2px solid var(--line2);border-radius:4px;background:#fff}
 @media (hover:hover){.lp-pick-b:hover .lp-box{border-color:var(--ac)}}
+/* Có clip thật trong từng bước (landing v2): điện thoại đủ lớn để đọc được chữ trong clip */
+.lan-tl-pic .phone{width:min(250px,64%)}
+@media (max-width:760px){.lan-tl-pic .phone{width:min(220px,64%)}}
+.co>span:last-child{text-wrap:balance} /* nhãn nổi xuống dòng thì chia đều, không để một chữ lẻ ở dòng sau */

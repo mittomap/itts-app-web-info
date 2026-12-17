@@ -28,7 +28,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`) |
 | Bộ line icon | `A.icon` |
 | 12 ảnh máy tính + 12 ảnh điện thoại (gồm Sổ tay, Hỏi Mentor) | chụp thật từ app (tài khoản mẫu; ảnh APTIS chụp khi học viên mẫu có thêm khóa APTIS), ẩn nút sửa trực tiếp, bánh răng Quản trị và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
-| 6 clip thao tác (học một buổi, đọc hiểu, sổ câu sai, thi thử VSTEP + APTIS) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
+| 11 clip thao tác (học một buổi, đọc hiểu, sổ câu sai, lộ trình, thi thử VSTEP + APTIS; điện thoại và máy tính) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
 | Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom. Trình duyệt đã tự thu nhỏ (Ctrl −, tỉ lệ màn hình nhỏ) thì web bớt phần thu 90% như app (16/12/2026); chữ nhỏ nhất 12px, theo docs/10 của repo app |
@@ -42,7 +42,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
 node scripts/og-image.js                         # ảnh chia sẻ 1200x630 cho Facebook, Zalo (chữ từ noi-dung.json; --thu DIR: trang chủ ở 3 kiểu)
-node scripts/record-clips.js ../ITTs-Appweb     # quay lại 6 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
+node scripts/record-clips.js ../ITTs-Appweb     # quay lại 11 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
 node scripts/build.js                            # dựng các trang HTML, sitemap, robots
 node scripts/kiem-tra.js                         # BẮT BUỘC trước khi đẩy: mở mọi trang web và khung xem trước của Quản trị web (máy tính + điện thoại)
 python3 -m http.server 8000                      # xem thử ở http://localhost:8000

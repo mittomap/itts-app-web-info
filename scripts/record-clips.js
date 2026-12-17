@@ -32,6 +32,18 @@ const FINGER = `#tf{position:fixed;z-index:99999;width:34px;height:34px;margin:-
 #tf.dn{transform:scale(.78)}#tf i{position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(255,255,255,.95);opacity:0}
 #tf.dn i{animation:tfr .5s ease-out}@keyframes tfr{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}`;
 
+/* Đoạn lộ trình dùng chung: đầu trang (ngày thi, số buổi) → 7 ngày học tới → chọn thời gian học mỗi ngày khác → về đầu thấy lộ trình tính lại */
+async function roadmapRun(p, r, step, tap = true) {
+  await r.hold(1300);
+  await r.scroll(step); await r.hold(900);
+  await r.scroll(step); await r.hold(700);
+  if (!tap) { await r.scroll(-2 * step); await r.hold(1500); return; } /* máy tính: cuối trang lộ trình còn nhiều khoảng trống, không cuộn tới phần cài đặt */
+  const t = p.locator('button', { hasText: /^2 giờ$/ }).first();
+  await t.scrollIntoViewIfNeeded(); await r.hold(300);
+  await r.tap(t); await r.hold(900);
+  await p.evaluate(() => window.scrollTo(0, 0)); await r.hold(1800);
+}
+
 /* Đoạn thi thử dùng chung: trang giới thiệu đề → Bắt đầu thi → về đầu trang thấy đồng hồ chạy → chọn đáp án 2 câu đầu */
 async function mockRun(p, r) {
   await r.hold(1000);
@@ -94,6 +106,43 @@ const CLIPS = {
     mob: true, route: '#/thi-thu',
     async steps(p, r) {
       /* Tài khoản mẫu chỉ có VSTEP: cho có thêm khóa APTIS B1 rồi chọn APTIS (cùng cách sync-from-app.js chụp ảnh thi-thu-aptis) */
+      await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
+      await p.waitForTimeout(700);
+      await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 });
+      await p.waitForTimeout(500);
+      if (await p.locator('[data-ex=APTIS][aria-pressed=true]').count() === 0) throw new Error('APTIS: app chưa chuyển sang APTIS');
+      await p.locator('a', { hasText: 'Vào thi' }).first().click(); await p.waitForTimeout(1200);
+      await mockRun(p, r);
+    }
+  },
+  /* Lộ trình (17/12/2026): xem số ngày tới kỳ thi, việc 7 ngày tới, đổi thời gian học mỗi ngày → lộ trình tính lại.
+     Dùng ở khối Lộ trình trang kỳ thi (ảnh may-tinh/lo-trinh), bước 1 landing Một buổi học (dien-thoai/lo-trinh) */
+  'lo-trinh-dien-thoai': {
+    mob: true, route: '#/lo-trinh',
+    async steps(p, r) { await roadmapRun(p, r, 520); }
+  },
+  'lo-trinh-may-tinh': {
+    mob: false, route: '#/lo-trinh',
+    async steps(p, r) { await roadmapRun(p, r, 200, false); }
+  },
+  /* Đọc hiểu trên điện thoại: mở tab Câu hỏi, chọn đáp án, xem đoạn chứa đáp án (bước Làm đề landing Một buổi học, ảnh dien-thoai/doc-hieu) */
+  'doc-hieu-dien-thoai': {
+    mob: true, route: '#/luyen-tap/doc/de-4/khong-bam-gio',
+    async steps(p, r) {
+      await r.hold(900);
+      await r.tap(p.getByText('Câu hỏi').first()); await r.hold(700);
+      await r.tap(p.getByText('It almost doubled.')); await r.hold(1500);
+      await r.tap(p.getByRole('button', { name: /Đoạn 2/ }).first()); await r.hold(1800);
+    }
+  },
+  /* Thi thử trên máy tính: khối Thi thử trang kỳ thi (ảnh may-tinh/thi-thu-vstep, thi-thu-aptis) */
+  'thi-thu-vstep-may-tinh': {
+    mob: false, route: '#/thi-thu/de-1',
+    async steps(p, r) { await mockRun(p, r); }
+  },
+  'thi-thu-aptis-may-tinh': {
+    mob: false, route: '#/thi-thu',
+    async steps(p, r) {
       await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
       await p.waitForTimeout(700);
       await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 });
