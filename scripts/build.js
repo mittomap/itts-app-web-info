@@ -54,7 +54,11 @@ if (domain) out('CNAME', domain + '\n'); else if (fs.existsSync(path.join(ROOT, 
 /* Danh sách ảnh chụp app có bản nhỏ (srcset), cho khung xem trước của Quản trị web (trình duyệt không đọc được thư mục) */
 const small = []; ['may-tinh', 'dien-thoai'].forEach((k) => { const d = path.join(__dirname, '..', 'assets/img/app', k); if (fs.existsSync(d)) fs.readdirSync(d).filter((f) => /-\d+\.webp$/.test(f)).forEach((f) => small.push(k + '/' + f)); });
 if (fs.existsSync(vdir)) fs.readdirSync(vdir).filter((f) => /-\d+\.webp$/.test(f)).forEach((f) => small.push('video/' + f)); /* ảnh chờ clip bản nhỏ */
-out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, V, today, small, hashes }).replace(/</g, '\\u003c')};\n`);
+/* Thời điểm commit gần nhất của src/noi-dung.json (ms): Quản trị web so với lúc bản xuất bản lên web để biết dev có sửa chữ sau đó không (admin.js › applyContent).
+   Dùng giờ commit chứ không dùng giờ dựng để dựng lại không làm đổi file. */
+let builtAt = 0;
+try { builtAt = 1000 * +require('child_process').execSync('git log -1 --format=%ct -- src/noi-dung.json', { cwd: ROOT, encoding: 'utf8' }).trim() || 0; } catch (e) { /* không có git */ }
+out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, V, today, small, hashes, builtAt }).replace(/</g, '\\u003c')};\n`);
 out('quan-tri/render.js', fs.readFileSync(path.join(__dirname, 'render.js'), 'utf8'));
 out('quan-tri/index.html', `<!DOCTYPE html>
 <html lang="vi">
@@ -77,8 +81,10 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 </html>
 `);
 /* Tiện ích chặn quảng cáo (AdBlock, uBlock...) ẩn mọi phần tử có class bắt đầu bằng "ad-" (nút, khung trang quản trị bị ẩn, trang trắng).
-   Mã nguồn assets/admin/ giữ tiền tố ad- để đồng bộ với admin của app; bản đăng đổi sang qt- và gộp thành trang.css, trang.js. */
-const AD_CSS = (t) => t.replace(/([.#])ad(?=[-{\s.,:\[>)~+])/g, '$1qt');
+   Mã nguồn assets/admin/ (admin.js, web-admin.css) giữ tiền tố ad-; bản đăng đổi sang qt- và gộp thành trang.css, trang.js.
+   assets/admin/admin.css chép từ app (scripts/sync-from-app.js): từ 16/12/2026 app đã đổi ad- thành qtr- ngay trong mã nguồn,
+   nên CSS đổi cả .ad- lẫn .qtr- về .qt- (thiếu bước này thì lần đồng bộ sau Quản trị web mất hết kiểu). */
+const AD_CSS = (t) => t.replace(/([.#])(?:ad|qtr)(?=[-{\s.,:\[>)~+])/g, '$1qt');
 const AD_JS = (t) => t.replace(/(?<![-\w])ad-(?=[a-z0-9])/g, 'qt-');
 const rd = (f) => fs.readFileSync(path.join(ROOT, 'assets/admin', f), 'utf8');
 out('quan-tri/trang.css', AD_CSS(rd('admin.css') + '\n' + rd('web-admin.css')));

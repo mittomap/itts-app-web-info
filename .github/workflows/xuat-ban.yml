@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v5
         if: env.URL_DATABASE != ''
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Có bản xuất bản mới chưa lên web không
         if: env.URL_DATABASE != ''

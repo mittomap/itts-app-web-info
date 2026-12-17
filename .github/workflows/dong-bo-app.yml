@@ -62,7 +62,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Cài thư viện
         run: npm ci --no-audit --no-fund

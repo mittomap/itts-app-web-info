@@ -12,7 +12,10 @@ const FILE = path.join(__dirname, '..', 'src', 'noi-dung.json');
 
 /* Bản xuất bản lưu trước 17/12/2026 (lúc landing còn viết cứng) không có khóa landings: giữ danh sách landing đang có trong file,
    để xuất bản bản cũ không làm mất các landing đang chạy quảng cáo */
-const withLandings = (data, cur) => (data && !('landings' in data) && cur && Array.isArray(cur.landings) ? Object.assign({}, data, { landings: cur.landings }) : data);
+const withLandings0 = (data, cur) => (data && !('landings' in data) && cur && Array.isArray(cur.landings) ? Object.assign({}, data, { landings: cur.landings }) : data);
+/* Bản xuất bản trước 17/12/2026 chưa có chủ đề hỏi đáp: lấy tên chủ đề và chủ đề từng câu theo file đang có (server/nang-cap-noi-dung.js) */
+const { upgrade } = require('../server/nang-cap-noi-dung');
+const withLandings = (data, cur) => upgrade(withLandings0(data, cur), cur || undefined);
 async function pull(file = FILE) {
   const r = (await db.q('select id, data, deployed_at from web_content_versions order by id desc limit 1')).rows[0];
   if (!r || r.deployed_at) return { changed: false, id: r ? +r.id : 0 };

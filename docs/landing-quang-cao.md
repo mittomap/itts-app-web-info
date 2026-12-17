@@ -9,10 +9,10 @@ Từ 17/12/2026 landing quản lý trong **Quản trị web › Landing quảng 
 | Đường dẫn | Phong cách | Dành cho ai | Bố cục |
 |---|---|---|---|
 | `/landing/v1/` | Đăng ký nhanh, tối giản | Người đã biết mình cần B1/B2, ít kiên nhẫn (quảng cáo chuyển đổi, retarget) | Màn đầu: tiêu đề + form ngắn (tên, số, kỳ thi, dự kiến thi). Dưới: số liệu, 3 điểm chính + ảnh app, dòng tin cậy, 4 hỏi đáp |
-| `/landing/v2/` | Kể chuyện: một buổi học | Người bận đi làm, chưa tin tự học được (quảng cáo nhận thức) | 5 bước của một buổi học, mỗi bước một ảnh chụp app thật, dải giá, chơi thử 30 giây, hỏi đáp, form |
+| `/landing/v2/` | Kể chuyện: một buổi học | Người bận đi làm, chưa tin tự học được (quảng cáo nhận thức) | 5 bước của một buổi học, mỗi bước một ảnh chụp app thật, dải giá, học thử 30 giây, hỏi đáp, form |
 | `/landing/v3/` | Học phí, so sánh gói | Người đang so giá nhiều nơi | Thẻ gói nên chọn ở màn đầu (ẩn trên điện thoại), 3 thẻ giá, bảng so sánh 3 gói (điện thoại xếp dọc), lập lộ trình tính học phí, hỏi đáp học phí, form |
-| `/landing/v4/` | Tập trung VSTEP | Người tìm VSTEP B1/B2 (tốt nghiệp, cao học) | Các khóa VSTEP + dải giá, quy đổi điểm, chơi thử VSTEP, cấu trúc đề, học phí, hỏi đáp VSTEP, form |
-| `/landing/v5/` | APTIS thi gấp | Người đã có lịch thi APTIS, sợ không kịp | Nút đầu là tính lộ trình theo ngày thi, các khóa APTIS (có B1 Fast Track), cấu trúc đề, chơi thử APTIS, học phí, hỏi đáp, form |
+| `/landing/v4/` | Tập trung VSTEP | Người tìm VSTEP B1/B2 (tốt nghiệp, cao học) | Các khóa VSTEP + dải giá, quy đổi điểm, học thử VSTEP, cấu trúc đề, học phí, hỏi đáp VSTEP, form |
+| `/landing/v5/` | APTIS thi gấp | Người đã có lịch thi APTIS, sợ không kịp | Nút đầu là tính lộ trình theo ngày thi, các khóa APTIS (có B1 Fast Track), cấu trúc đề, học thử APTIS, học phí, hỏi đáp, form |
 
 Chung cho cả 5: đầu trang chỉ có logo, nút gọi hotline, nút Đăng ký tư vấn (không menu, không bánh răng quản trị, để người xem không đi lạc); chân trang gọn (hotline, Zalo, website app, chính sách bảo mật, lời miễn trừ không phải đơn vị tổ chức thi); vẫn có popup đăng ký chọn gói và nút Tư vấn nổi như trang chính; Early bird (nếu đang chạy) tự hiện thanh và đổi giá như trang chính.
 

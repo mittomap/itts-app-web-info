@@ -1,0 +1,35 @@
+# CLAUDE.md: repo WEB GIỚI THIỆU (mittomap/itts-app-web-info)
+
+> **Repo này = [web]**: web giới thiệu https://thetutors.edu.vn (trang chủ, `/vstep/`, `/aptis/`, `/landing/...`), **Quản trị web** (đường dẫn bí mật) và máy chủ `/api` + Postgres trên Vercel.
+> **KHÔNG phải** app học: app học viên, admin app (`admin.html`), Cổng Mentor nằm ở repo **mittomap/itts-appweb** ([app], có `CLAUDE.md` riêng).
+> "Web" anh nói mặc định là repo này. Admin app ≠ Quản trị web: giá, khóa, Early bird của app, liên hệ, bé, cấu trúc đề sửa ở **admin app** (web đọc bản app **đã build**); web chỉ đọc theo. Trùng tên giữa hai admin (Yêu cầu tư vấn, Tổng quan, Sửa trực tiếp, Early bird): docs/00 mục 5.
+> **Repo CÔNG KHAI**: không đưa mật khẩu, token, số điện thoại học viên, link Sheet, đường dẫn trang quản trị vào repo hay nhật ký Actions.
+
+Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)**. README dài (hơn 340 dòng): dùng `grep -n` tìm mục, đừng đọc hết.
+
+## Lệnh (Node theo `engines` trong package.json, hiện 26.x; `npm ci`; Playwright KHÔNG có trong package.json: `npm install --no-save playwright@1.66.0` như CI, máy có sẵn Chromium thì khỏi `playwright install`)
+
+```bash
+node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu từ app (bỏ --chi-du-lieu để chụp lại ảnh); repo app đặt cạnh repo này
+node scripts/build.js                                         # dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
+node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
+TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/api-test.js   # khi sửa server/ (cần Postgres TRỐNG, script xóa bảng)
+```
+
+File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`.
+
+## Đẩy code
+
+1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song, và bot `itts-dong-bo` / Quản trị web cũng ghi vào `main`).
+2. `build.js` → `kiem-tra.js` → commit cả file sinh ra → `git push origin HEAD:main`. Không mở PR. Workflow `dong-bo-app.yml` tự dựng lại, kiểm tra, đăng Vercel + GitHub Pages. Không `vercel --prod` tay.
+3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **đổi cấu trúc (file, thư mục, khối, mục Quản trị web, workflow) thì sửa docs/00-so-do-tri-thuc.md và file này**. Báo cáo liệt kê file docs đã sửa.
+4. Nội dung chữ do Quản trị web xuất bản nằm ở `src/noi-dung.json` (workflow ghi vào). Sửa tay file này được, nhưng kéo main trước để không đè bản anh vừa xuất bản.
+
+## Nguyên tắc tóm tắt
+
+- Web chỉ nói điều app **đang có thật**; không để web hứa thứ app không có. Ảnh minh họa phải chụp từ app thật.
+- Mọi chữ, khối mới phải sửa được trong Quản trị web (`src/noi-dung.json` + ô trong `assets/admin/admin.js`), không code cứng trong `render.js` (câu trong `render.js` chỉ là dự phòng khi ô trống).
+- Đồng bộ kiểu với app (Lexend, `.sh-seg`, `.tag`, line icon nét 2, không viền màu để nhấn). Nguyên tắc hiển thị chung: `docs/10-nguyen-tac-hien-thi.md` của **repo app**.
+- `scripts/render.js` chạy cả trong Node lẫn trình duyệt (khung xem trước): không dùng `require`, `fs`, `__dirname` trực tiếp; cần đọc đĩa thì `build.js` tính sẵn rồi truyền qua `env` (chỗ cũ có dùng thì phải sau kiểm `typeof require === 'function'`).
+- Tiền tố class: mã nguồn `assets/admin/` (admin.js, web-admin.css) dùng `ad-`, `admin.css` chép từ app (app đổi sang `qtr-` từ 16/12/2026, bản chép hiện tại còn `ad-`); `build.js` đổi cả hai sang `qt-` cho bản đăng. Trang công khai không đặt class `ad-`, `ads`, `banner`...
+- Thay đổi giao diện: người duyệt độc lập (subagent mới) soát, tự chụp ảnh máy tính + điện thoại. Không dùng remote-browser.

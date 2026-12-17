@@ -25,7 +25,7 @@
       eyebrow: 'Một buổi học trên app ITTs', h1: 'Bận cả ngày, tối về vẫn luyện thi *VSTEP*, *APTIS* được', lead: 'Không cần đến lớp, không phải tự soạn lộ trình. Xem một buổi học trong app diễn ra thế nào, rồi tự quyết.', btn2: 'Xem một buổi học',
       img: 'dien-thoai/lo-trinh', heroSay: 'Tối nay mình học 1 buổi thôi nha!', stepsEyebrow: 'Từng bước một', stepsH2: 'Một buổi học trong app', stepsP: 'Ảnh chụp thật từ app. Một buổi khoảng {mins} phút, học trên điện thoại hay máy tính đều được.',
       steps: [{ t: 'Bước 1', h: 'Mở app, biết ngay hôm nay học gì', p: 'Trang chủ hiện việc hôm nay và số ngày còn lại tới kỳ thi. Không phải tự đi tìm bài.', img: 'dien-thoai/trang-chu' }, { t: 'Bước 2', h: 'Học một buổi ngắn, như chơi game', p: 'Từ vựng, ngữ pháp, kỹ năng xen nhau thành từng chặng nhỏ, có XP, combo và bạn đồng hành nhắc học.', img: 'dien-thoai/buoi-hoc' }, { t: 'Bước 3', h: 'Làm đề đúng dạng đề thi', p: 'Đề luyện Nghe, Đọc, Viết, Nói theo đúng cấu trúc kỳ thi. Nghe, Đọc chấm ngay và có giải thích; Viết, Nói có bài mẫu và tiêu chí để tự chấm.', img: 'dien-thoai/doc-hieu' }, { t: 'Bước 4', h: 'Ôn lại đúng câu mình sai', p: 'Câu sai tự gom vào Sổ câu sai. Lần sau mở app là ôn lại, tới khi làm đúng mới thôi.', img: 'dien-thoai/so-cau-sai' }, { t: 'Bước 5', h: 'Thi thử bấm giờ như thật', p: 'Đề thi thử đủ kỹ năng, bấm giờ như thi thật. Biết mình đang ở mức nào, còn yếu phần nào.', img: 'dien-thoai/thi-thu-vstep' }],
-      midAsk: 'Muốn học như vậy mỗi tối?', midBtn: 'Đăng ký học', gameH2: 'Chơi thử 30 giây trước khi đăng ký', faqPick: [1, 4, 10, 5], endH2: 'Bắt đầu từ buổi học đầu tiên', endP: 'Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và mở buổi học thử.' },
+      midAsk: 'Muốn học như vậy mỗi tối?', midBtn: 'Đăng ký học', gameH2: 'Làm thử vài câu trước khi đăng ký', faqPick: [1, 4, 10, 5], endH2: 'Bắt đầu từ buổi học đầu tiên', endP: 'Để lại số điện thoại, tư vấn viên gọi lại giúp bạn chọn khóa và mở buổi học thử.' },
     'hoc-phi': { name: 'Học phí', seoTitle: 'Học phí luyện thi VSTEP, APTIS từ {perMonth}/tháng | App ITTs', seoDesc: 'So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên gọi xác nhận gói rồi mới thanh toán.',
       eyebrow: 'Học phí rõ ràng, trả một lần', h1: 'Luyện thi *VSTEP*, *APTIS* từ {perMonth}/tháng', lead: 'Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Mentor, module chỉ mua thêm khi bạn cần. Tư vấn viên gọi xác nhận gói xong bạn mới thanh toán.', btn: 'Chọn gói học', btn2: 'So sánh 3 gói',
       checks: ['Học thử {trialSes} buổi đầu mỗi khóa trước khi mua', 'Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)'],
@@ -90,7 +90,11 @@
 
     /* ---------- Chữ: điền số liệu + định dạng nhẹ ---------- */
     let VARS = {};
+    /* Trang không có khối Học thử (landing không có khối này, hoặc tắt khối trong quản trị): bỏ câu "Ngay trên trang này..." trong hỏi đáp (cả JSON-LD) để không hứa thứ trang không có */
+    const noTry = (f) => HASTRY || !f || !/Ngay trên trang này/.test(f.a || '') ? f : Object.assign({}, f, { a: String(f.a).replace(/\s*Ngay trên trang này[^.]*\.\s*/, ' ').trim() });
+    let HASTRY = false; // trang đang dựng có khối Học thử chưa (gameSec bật lên; ở landing khối này đứng trước Hỏi đáp)
     const setVars = (ex) => {
+      HASTRY = false;
       const s = ex ? ST[ex] : ALL;
       VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' };
       { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
@@ -196,8 +200,8 @@
 </div>`;
     };
 
-    /* Chơi thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
-       bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Chơi thử. */
+    /* Học thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
+       bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Học thử. */
     const gameBlock = () => {
       /* Trang kỳ thi có bộ câu riêng (exams.<ex>.game) thì dùng bộ đó, không lặp lại câu của trang chủ */
       const XG = VARS.ex && (((C.exams || {})[VARS.ex] || {}).game || {}), own = !!(XG && (XG.items || []).some((x) => x.on !== false)), GP = own ? `exams.${VARS.ex}.game` : 'game';
@@ -210,35 +214,35 @@
       const AB = 'ABCD';
       const item = (x, i) => { /* i = thứ tự trong bộ */
         const k = `${GP}.items.${(G.items || []).indexOf(x)}`;
-        if (x.t === 'flip') return `<div class="gm-q" data-t="flip" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Thẻ từ</span><p class="gm-ask"${K(k + '.ask')}>${T(x.ask || G.flipAsk)}</p><button type="button" class="gm-card" aria-label="Lật thẻ"><span class="gm-front"><b${K(k + '.word')}>${T(x.word)}</b><i${K(k + '.ex')}>${T(x.ex)}</i><small>Bấm để xem nghĩa</small></span><span class="gm-back"><b${K(k + '.mean')}>${T(x.mean)}</b><i>${T(x.word)}</i></span></button></div>`;
+        if (x.t === 'flip') return `<div class="gm-q" data-t="flip" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.flip', 'Thẻ từ')}</span><p class="gm-ask"${K(k + '.ask')}>${T(x.ask || G.flipAsk)}</p><button type="button" class="gm-card" aria-label="Lật thẻ"><span class="gm-front"><b${K(k + '.word')}>${T(x.word)}</b><i${K(k + '.ex')}>${T(x.ex)}</i><small${K('game.flipHint')}>${T(U('game.flipHint', 'Bấm để xem nghĩa'))}</small></span><span class="gm-back"><b${K(k + '.mean')}>${T(x.mean)}</b><i>${T(x.word)}</i></span></button></div>`;
         if (x.t === 'match') { /* Nối cặp (như dạng match của app): bên phải xáo cố định để trang không đổi mỗi lần build */
           const P = (x.pairs || []).map((l) => String(l).split(/\s+=\s+/)).filter((r) => r.length === 2), n = P.length, ro = P.map((_, j) => (j * 3 + 1) % n);
           const R = new Set(ro).size === n ? ro : P.map((_, j) => n - 1 - j);
-          return `<div class="gm-q" data-t="match" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Nối cặp</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.matchAsk')}>${T(x.ask || G.matchAsk || 'Nối cặp đúng')}</p><div class="gm-match"><div>${P.map((r, j) => `<button type="button" class="tile" data-m="L${j}">${T(r[0])}</button>`).join('')}</div><div>${R.map((j) => `<button type="button" class="tile" data-m="R${j}">${T(P[j][1])}</button>`).join('')}</div></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+          return `<div class="gm-q" data-t="match" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.match', 'Nối cặp')}</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.matchAsk')}>${T(x.ask || G.matchAsk || 'Nối cặp đúng')}</p><div class="gm-match"><div>${P.map((r, j) => `<button type="button" class="tile" data-m="L${j}">${T(r[0])}</button>`).join('')}</div><div>${R.map((j) => `<button type="button" class="tile" data-m="R${j}">${T(P[j][1])}</button>`).join('')}</div></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
         if (x.t === 'order') { /* Sắp xếp câu (như dạng order của app) */
           const SS = String(x.sent || '').trim(), W = (SS.includes('|') ? SS.split(/\s*\|\s*/) : SS.split(/\s+/)).filter(Boolean), n = W.length;
           let ord = W.map((_, j) => (j * 5 + 2) % n); if (new Set(ord).size !== n || ord.every((v, j) => v === j)) ord = W.map((_, j) => n - 1 - j);
-          return `<div class="gm-q" data-t="order" data-n="${n}"${SS.includes('|') ? ' data-long' : ''} data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${SS.includes('|') ? 'Sắp xếp thứ tự' : 'Sắp xếp câu'}</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.orderAsk')}>${T(x.ask || G.orderAsk || 'Ghép thành câu')}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-line" aria-label="Câu bạn ghép"><span class="gm-ph">Bấm các ô chữ bên dưới…</span></div><div class="gm-bank">${ord.map((j) => `<button type="button" class="tile" data-w="${j}">${esc(W[j])}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+          return `<div class="gm-q" data-t="order" data-n="${n}"${SS.includes('|') ? ' data-long' : ''} data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${SS.includes('|') ? 'Sắp xếp thứ tự' : 'Sắp xếp câu'}</span><p class="gm-ask"${x.ask ? K(k + '.ask') : K('game.orderAsk')}>${T(x.ask || G.orderAsk || 'Ghép thành câu')}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-line" aria-label="Câu bạn ghép"><span class="gm-ph"${K('game.orderPh')}>${T(U('game.orderPh', 'Bấm các ô chữ bên dưới…'))}</span></div><div class="gm-bank">${ord.map((j) => `<button type="button" class="tile" data-w="${j}">${esc(W[j])}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
         if (x.t === 'fill') { /* Điền từ: gõ từ còn thiếu vào chỗ ___; chấp nhận nhiều đáp án, không phân biệt hoa thường */
           const ans = (x.ans || []).map((a) => String(a).trim()).filter(Boolean), parts = String(x.q || '').split(/_{2,}/);
           const qh = parts.length > 1 ? parts.map(T).join('<span class="gm-blank" aria-hidden="true">?</span>') : T(x.q);
-          return `<div class="gm-q" data-t="fill" data-ans="${esc(JSON.stringify(ans))}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Điền từ</span><p class="gm-ask"${K(k + '.q')}>${qh}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-fill"><input class="gm-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Từ cần điền" placeholder="Gõ từ còn thiếu"><button type="button" class="btn b-f" data-check>Kiểm tra</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+          return `<div class="gm-q" data-t="fill" data-ans="${esc(JSON.stringify(ans))}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.fill', 'Điền từ')}</span><p class="gm-ask"${K(k + '.q')}>${qh}</p>${x.mean ? `<p class="gm-mean"${K(k + '.mean')}>${T(x.mean)}</p>` : ''}<div class="gm-fill"><input class="gm-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Từ cần điền" placeholder="Gõ từ còn thiếu"><button type="button" class="btn b-f" data-check>${UT('game.checkBtn', 'Kiểm tra')}</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
         if (x.t === 'read') { /* Đọc hiểu: đoạn ngắn, chọn đáp án; trả lời xong thì tô câu chứa thông tin */
           const S = (x.para || []).map((p) => String(p).trim()).filter(Boolean), hl = (+x.hl || 0) - 1;
-          return `<div class="gm-q" data-t="read" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đọc hiểu</span><div class="gm-para">${S.map((p, j) => `<span${j === hl ? ' data-s="hl"' : ''}${K(k + '.para.' + j)}>${T(p)}</span>`).join(' ')}</div><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+          return `<div class="gm-q" data-t="read" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.read', 'Đọc hiểu')}</span><div class="gm-para">${S.map((p, j) => `<span${j === hl ? ' data-s="hl"' : ''}${K(k + '.para.' + j)}>${T(p)}</span>`).join(' ')}</div><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
         if (x.t === 'gap') { /* Chọn từ cho chỗ trống: {đúng*|sai|sai} trong đoạn; chọn đủ các chỗ là tự chấm */
           const html = esc(String(x.text || '')).replace(/\{([^}]+)\}/g, (_, g) => {
             const ch = g.split('|').map((s) => s.trim()).filter(Boolean);
             return `<span class="gm-gap">${ch.map((c) => `<button type="button" class="gch"${c.endsWith('*') ? ' data-ok' : ''}>${c.replace(/\*$/, '')}</button>`).join('')}</span>`;
           });
-          return `<div class="gm-q" data-t="gap" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn từ cho chỗ trống</span><p class="gm-ask"${x.ask ? K(k + '.ask') : ''}>${T(x.ask || 'Chọn từ đúng cho mỗi chỗ trống')}</p><p class="gm-gaps">${html}</p><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
+          return `<div class="gm-q" data-t="gap" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.gap', 'Chọn từ cho chỗ trống')}</span><p class="gm-ask"${x.ask ? K(k + '.ask') : ''}>${T(x.ask || 'Chọn từ đúng cho mỗi chỗ trống')}</p><p class="gm-gaps">${html}</p><p class="gm-why" hidden${K(k + '.why')}>${T(x.why || '')}</p></div>`;
         }
-        if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Đúng hay sai</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
-        return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">Chọn đáp án</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
+        if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.tf', 'Đúng hay sai')}</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
+        return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.pick', 'Chọn đáp án')}</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
       };
       const side = `<aside class="gm-side"><div class="co co-say gm-co">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-line="hi:0">${esc(line('hi', 0))}</span></span></div>
 ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel')}>${T(G.pickLabel || 'Chọn bộ câu')}</span><div class="sh-seg gm-sets" role="radiogroup" aria-label="Bộ câu">${NUMS.map((n, i) => `<button type="button" role="radio" aria-checked="${i ? 'false' : 'true'}" data-pick="${i}"><span>${esc(setName(n))}<small>${SETS[i].length} câu</small></span></button>`).join('')}</div></div>` : ''}</aside>`;
@@ -248,9 +252,9 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${SETS[0].length}" aria-valuenow="0"><i></i></div><span class="gm-heart" aria-label="Số tim">${ic('heart', 16)}<b data-hearts>${hearts}</b></span><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
     <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>
-    <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next><span>Tiếp tục</span> ${ic('next', 16)}</button></div>
-    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b><span>combo dài nhất</span></div><div><b data-end="hearts">${hearts}</b><span>tim còn lại</span></div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('chat', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Chơi bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Chơi bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
-    <div class="gm-out" hidden>${art(DEF, 'think')}<h3${K('game.outTitle')}>${fill(G.outTitle)}</h3><p class="muted"${K('game.outText')}>${fill(G.outText)}</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span>${T(G.btnLead)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}<span>Nhắn Zalo</span></a></div></div>
+    <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next>${UT('game.nextBtn', 'Tiếp tục')} ${ic('next', 16)}</button></div>
+    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b>${UT('game.statCombo', 'combo dài nhất')}</div><div><b data-end="hearts">${hearts}</b>${UT('game.statHearts', 'tim còn lại')}</div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('chat', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink('#/')}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Làm bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Làm bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
+    <div class="gm-out" hidden>${art(DEF, 'think')}<h3${K('game.outTitle')}>${fill(G.outTitle)}</h3><p class="muted"${K('game.outText')}>${fill(G.outText)}</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span>${T(G.btnLead)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('chat', 18)}${UT('game.btnZalo', 'Nhắn Zalo')}</a></div></div>
   </div>
 </div>`;
     };
@@ -679,7 +683,7 @@ ${fabBlock()}
   <div class="mt-offer"><span><b>${esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span><b class="mt-price" data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</b></div>
   <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="fullm"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div></div>`;
       return sec('mentor-them', 'mentor-them', `<div class="feat rev mt-feat">${txt}${pic}</div>`); };
-    const gameSec = (h2) => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return '';
+    const gameSec = (h2) => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return ''; HASTRY = true;
       return sec('lam-thu', 'lam-thu', html, Object.assign({ center: true }, X.gameH2 ? { h2: X.gameH2, hkey: `exams.${VARS.ex}.gameH2` } : {}, X.gameP ? { p: X.gameP, pkey: `exams.${VARS.ex}.gameP` } : {}, h2 ? { h2 } : {})); };
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
     const initials = (n) => String(n || '').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('').toUpperCase();
@@ -693,11 +697,11 @@ ${fabBlock()}
     const faqFor = (ex) => {
       const own = ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, i, `exams.${ex}.faq`]) : [];
       const all = (C.faq || []).map((f, i) => [f, i, 'faq']).filter(([f]) => !(ex && f.homeOnly));
-      return own.concat(all);
+      return own.concat(all).map(([f, i, b]) => [noTry(f), i, b]);
     };
     /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang */
     const ctaRow = (id, ask, btn, pop = '', ex = '', price = '') => { const X = (C.ctas || {})[id] || {}; if (X.on === false) return ''; return `<div class="plan-tv cta-mid rv"><span${K('ctas.' + id + '.ask')}>${T(X.ask || ask)}</span><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${X.pop != null ? (X.pop === 'tv' ? '' : esc(X.pop)) : pop}" data-src="giữa trang"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('ctas.' + id + '.btn')}>${T(X.btn || btn)}</span></a>${price && on('hoc-phi') && X.price !== '' ? `<a class="btn b-o" href="#hoc-phi" data-src="giữa trang"><span${K('ctas.' + id + '.price')}>${T(X.price || price)}</span></a>` : ''}</div>`; };
-    /* Hỏi đáp chia theo chủ đề (thanh .sh-seg như phần chọn bộ câu của Chơi thử): mỗi lúc chỉ hiện một chủ đề, các chủ đề xếp chồng trong cùng một ô nên bố cục không nhảy khi đổi.
+    /* Hỏi đáp chia theo chủ đề (thanh .sh-seg như phần chọn bộ câu của Học thử): mỗi lúc chỉ hiện một chủ đề, các chủ đề xếp chồng trong cùng một ô nên bố cục không nhảy khi đổi.
        Tên chủ đề: sections.hoi-dap.groupNames (dòng 1 = chủ đề 1…); mỗi câu chọn chủ đề ở ô g. Chỉ có 1 chủ đề có câu thì hiện danh sách thường. Sửa ở Quản trị web › Khối uy tín & hỏi đáp › Hỏi đáp */
     const faqSec = (ex) => {
       if (!on('hoi-dap')) return ['', []];
@@ -723,6 +727,7 @@ ${fabBlock()}
     <div class="chain">${L.map((c, i) => `${i ? ic('next') : ''}<span class="tag${i === 1 ? ' ac' : ''}">${esc(c.name.replace(e + ' ', ''))}</span>`).join('')}</div>
     <span class="go"><span${K('sections.chon-ky-thi.go')}>${T(String((SEC['chon-ky-thi'] || {}).go || '').replace('{ex}', e))}</span> ${ic('arrow', 18)}</span>
   </a>`; };
+      HASTRY = on('lam-thu') && !!gameBlock(); // trang chủ, trang kỳ thi dựng Hỏi đáp trước khối Học thử
       const [faqHtml, faqList] = faqSec('');
       const body = `<div class="hero-band"><div class="wrap"><section class="hero">
   <div class="hero-txt">
@@ -755,6 +760,7 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
       PRE = '../'; PG = 'exam'; setVars(ex);
       const X = (C.exams || {})[ex] || {}, slug = ex.toLowerCase() + '/', k = `exams.${ex}`;
       const mainC = byExam(ex).find((c) => courseInfo(ex, c.id)[0].main) || byExam(ex)[0];
+      HASTRY = on('lam-thu') && !!gameBlock(); // trang chủ, trang kỳ thi dựng Hỏi đáp trước khối Học thử
       const [faqHtml, faqList] = faqSec(ex);
       const body = `<div class="hero-band"><div class="wrap">
 <nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${T(X.name)}</span></nav>
@@ -848,6 +854,7 @@ ${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2
     const lanJump = (href, k, icon = 'down', cls = 'b-o') => `<a class="btn ${cls}" href="${href}">${ic(icon, 18)}${lt(k)}</a>`;
     const lsec = (id, pre, inner, o = {}) => { const eb = lv(pre + 'Eyebrow'), p = lv(pre + 'P'); return `<section class="sec${o.cls ? ' ' + o.cls : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${o.center ? ' c' : ''} rv">${eb ? `<div class="eyebrow"${LK(pre + 'Eyebrow')}>${T(eb)}</div>` : ''}<h2${LK(pre + 'H2')}>${T(lv(pre + 'H2'))}</h2>${p ? `<p${LK(pre + 'P')}>${T(p)}</p>` : ''}</div>${inner}</div></section>`; };
     const lanFaqSec = (ex) => { const own = Array.isArray(LX.faq) && LX.faq.some((f) => f && f.q); const L = own ? LX.faq.map((f, i) => [f, `landings.${LI}.faq.${i}`]).filter(([f]) => f && f.q) : (lv('faqPick') || []).map((i) => [(C.faq || [])[i], 'faq.' + i]).filter(([f]) => f).concat(ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, `exams.${ex}.faq.${i}`]) : []);
+      L.forEach((x) => { x[0] = noTry(x[0]); });
       return L.length ? `<section class="sec lan-narrow" id="hoi-dap"><div class="wrap"><div class="sec-h c rv"><h2${LK('faqH2')}>${T(lv('faqH2'))}</h2></div><div class="faq">${L.map(([f, k]) => `<details class="card rv"><summary><span${K(k + '.q')}>${T(f.q)}</span>${ic('next')}</summary><p${K(k + '.a')}>${T(f.a)}</p></details>`).join('')}</div></div></section>` : ''; };
     const lanEnd = (ex, src = 'cuối trang') => `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv lan-end">
   <div><div class="eyebrow"${LK('endEyebrow')}>${T(lv('endEyebrow'))}</div><h2${LK('endH2')}>${T(lv('endH2'))}</h2><p class="muted"${LK('endP')}>${T(lv('endP'))}</p>${say('ok', (SEC['dang-ky'] || {}).say || 'Cứ hỏi cho kỹ rồi hãy quyết nhé!', 'sections.dang-ky.say')}
@@ -900,7 +907,7 @@ ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex))}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`; };
 
-    /* Mẫu Một kỳ thi: các khóa, quy đổi điểm (VSTEP), chơi thử, cấu trúc đề, học phí */
+    /* Mẫu Một kỳ thi: các khóa, quy đổi điểm (VSTEP), học thử, cấu trúc đề, học phí */
     const lanKyThi = (ex) => { const chain = byExam(ex).map((c, i) => `${i ? ic('next', 16) : ''}<span class="tag${/b1$/.test(c.id) ? ' ac' : ''}">${esc(c.name.replace(ex + ' ', ''))}</span>`).join('');
       const k = ex.toLowerCase();
       return `${lanHero('lan-v4', lanTxt(lanBtn('btn', '', ex) + lanJump('#khoa-hoc', 'btn2'), `<div class="chain lan-chain">${chain}</div>`),

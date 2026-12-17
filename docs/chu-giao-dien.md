@@ -21,6 +21,7 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 | Khối giới thiệu app › Các khóa, cấu trúc đề | Nhãn MỤC TIÊU, Nên chọn, chữ sau số buổi, số phút; tên 4 cột bảng cấu trúc đề; Quy đổi điểm: nhãn, kết quả bậc, chưa đạt, gợi ý lên bậc, cột bảng | `sections.khoa-hoc.*`, `sections.cau-truc-de.col*`, `sections.quy-doi.*` |
 | Khối giới thiệu app › Khối Bạn đồng hành | Nhãn ba câu thoại (lúc mở app, làm đúng, làm sai) | `sections.be-dong-hanh.line*` |
 | Khối uy tín & hỏi đáp › Khối Đăng ký cuối trang | Nhãn Gọi điện, Nhắn tin, Email | `sections.dang-ky.*Label` |
+| Khối giới thiệu app › Học thử | Thẻ **Nhãn và nút trong lúc làm**: nhãn 7 kiểu câu, chữ trên thẻ lật, ô ghép câu, nút Kiểm tra, Tiếp tục, chữ ở màn xong, nút Zalo khi hết lượt | `game.tags.*`, `game.flipHint, orderPh, checkBtn, nextBtn, statCombo, statHearts, btnZalo` |
 | Cài đặt › Số liệu hiển thị | Thẻ **Chữ cạnh số liệu** (dải 4 con số đầu trang) | `counts.labels.*` |
 | Cài đặt › Menu và chân trang | Tiêu đề cột Khóa học, Liên hệ, liên kết Mở app học; thẻ **Logo** (đường dẫn ảnh) | `footer.*`, `settings.logo` |
 
@@ -28,7 +29,6 @@ Kiểm tra: dựng lại toàn bộ trang và so chữ người xem thấy với
 
 ## Còn để trong code (có lý do)
 
-- **Chơi thử / Học thử** (nhãn kiểu câu, Tiếp tục, combo dài nhất, tim còn lại): đang có việc đổi "Chơi thử" thành "Học thử" làm song song ở khối này, để tránh đè nhau. Làm sau khi việc đó xong.
 - **Landing quảng cáo** (`/landing/…`): do mục Landing quảng cáo quản lý (đã có chữ mặc định từng mẫu trong `LAN_DEF`, sửa được ở Quản trị web).
 - **Schema, sitemap, ảnh chia sẻ (thumbnail)**: thuộc việc SEO đang làm riêng.
 - **Chữ "tháng" sau giá, "Còn" trên đồng hồ Early bird, "Phần 1…" ở Một buổi học, "Bỏ qua menu", nhãn cho trình đọc màn hình (aria-label), "Trang chủ" ở đường dẫn trang**: là đơn vị hay chữ kỹ thuật đi theo số liệu, không có nhu cầu đổi; thêm ô chỉ làm admin rối.
