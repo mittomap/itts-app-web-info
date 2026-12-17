@@ -278,16 +278,64 @@ const okContent = (d) => {
   if (!d || typeof d !== 'object' || Array.isArray(d) || !d.settings || !d.sections) fail(400, 'bad_content', 'Nội dung không đúng định dạng của web');
   if (JSON.stringify(d).length > MAX_CONTENT) fail(413, 'too_large', 'Nội dung quá lớn');
 };
-const verRow = (r) => r && { id: +r.id, note: r.note, by: r.by || '', at: r.created_at, deployedAt: r.deployed_at };
+const verRow = (r) => r && { id: +r.id, note: r.note, by: r.by || '', at: r.created_at, deployedAt: r.deployed_at, buildAt: r.build_at || null, buildErr: r.build_err || null };
+
+/* ---------- Xuất bản là lên web ngay (17/12/2026) ----------
+   Bấm Xuất bản: máy chủ gọi GitHub chạy NGAY workflow dong-bo-app.yml (dựng, kiểm tra, đăng; thường 4 đến 6 phút).
+   Cần biến GH_DISPATCH_TOKEN trên Vercel (CI chép từ secret cùng tên): token GitHub loại fine-grained, chỉ repo này, quyền Actions: Read and write.
+   Không có token hoặc GitHub lỗi: xuất bản vẫn thành công, lịch xuat-ban.yml (mỗi 10 phút, GitHub hay trễ) đưa lên sau. docs/bao-tri.md mục 9. */
+const GH_REPO = 'mittomap/itts-app-web-info';
+async function gh(pathname, opt = {}) {
+  const tok = process.env.GH_DISPATCH_TOKEN;
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'itts-web', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (tok) headers.Authorization = 'Bearer ' + tok;
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+  try { return await fetch('https://api.github.com/repos/' + GH_REPO + pathname, { ...opt, headers: { ...headers, ...(opt.headers || {}) }, signal: ctl.signal }); }
+  finally { clearTimeout(t); }
+}
+async function triggerBuild(id) {
+  let err = null;
+  /* Chỉ bản thật trên Vercel production mới gọi GitHub: máy dev, kiểm thử, bản preview không được đăng web thật */
+  if (process.env.VERCEL_ENV !== 'production') err = 'not_prod';
+  else if (!process.env.GH_DISPATCH_TOKEN) err = 'no_token';
+  else {
+    try {
+      const r = await gh('/actions/workflows/dong-bo-app.yml/dispatches', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main', inputs: { chi_dung: 'true' } }) });
+      if (r.status !== 204) err = 'http_' + r.status;
+    } catch (e) { err = 'net'; }
+  }
+  const r = await db.q('update web_content_versions set build_at = case when $2::text is null then now() else build_at end, build_err = $2 where id = $1 returning build_at, build_err', [id, err]);
+  return r.rows[0] || {};
+}
+/* Trạng thái lượt dựng cho bản mới nhất chưa lên web: hỏi GitHub (repo công khai), nhớ 15 giây để nhiều người mở admin không hỏi dồn */
+let ghRunCache = { at: 0, key: '', val: null };
+async function buildState(v) {
+  if (!v || v.deployedAt || process.env.VERCEL_ENV !== 'production') return null;
+  const since = new Date(Date.parse(v.buildAt || v.at) - 60000).toISOString();
+  const key = v.id + since;
+  if (ghRunCache.key === key && Date.now() - ghRunCache.at < 15000) return ghRunCache.val;
+  let val = null;
+  try {
+    const r = await gh('/actions/workflows/dong-bo-app.yml/runs?per_page=5&created=>' + since);
+    if (r.ok) {
+      const run = ((await r.json()).workflow_runs || [])[0];
+      if (run) val = { state: run.status !== 'completed' ? 'running' : run.conclusion === 'success' ? 'done' : run.conclusion === 'cancelled' ? 'cancelled' : 'failed', since: run.run_started_at || run.created_at };
+    }
+  } catch (e) { /* GitHub không trả lời: admin hiện trạng thái theo build_at */ }
+  ghRunCache = { at: Date.now(), key, val };
+  return val;
+}
 const DRAFT_SQL = 'select d.data, d.rev, d.updated_at, u.username as by from web_content_draft d left join web_users u on u.id = d.updated_by where d.id = 1';
 const { upgrade } = require('./nang-cap-noi-dung');
 const draftRow = (d) => d && { data: upgrade(d.data), rev: d.rev, at: d.updated_at, by: d.by || '' };
 
 async function getContent() {
   const d = (await db.q(DRAFT_SQL)).rows[0];
-  const vs = (await db.q('select v.id, v.note, v.created_at, v.deployed_at, u.username as by from web_content_versions v left join web_users u on u.id = v.by_id order by v.id desc limit 30')).rows;
+  const vs = (await db.q('select v.id, v.note, v.created_at, v.deployed_at, v.build_at, v.build_err, u.username as by from web_content_versions v left join web_users u on u.id = v.by_id order by v.id desc limit 30')).rows;
   const live = vs.length ? upgrade((await db.q('select data from web_content_versions where id = $1', [vs[0].id])).rows[0].data) : null;
-  return { draft: draftRow(d) || null, published: verRow(vs[0]) || null, live, versions: vs.map(verRow) };
+  const versions = vs.map(verRow);
+  if (versions[0] && !versions[0].deployedAt) versions[0].build = await buildState(versions[0]);
+  return { draft: draftRow(d) || null, published: versions[0] || null, live, versions };
 }
 async function saveDraft(me, b) {
   okContent(b.data);
@@ -310,7 +358,18 @@ async function publish(me, b) {
   if (last && JSON.stringify(last.data) === JSON.stringify(d.data)) fail(400, 'same', 'Bản nháp giống hệt bản đã xuất bản, không có gì để xuất bản');
   const r = await db.q('insert into web_content_versions (data, note, by_id) values ($1, $2, $3) returning id, note, created_at, deployed_at', [JSON.stringify(d.data), clip(b.note, 200), me.id]);
   await log(me.id, 'content.publish', 'v' + r.rows[0].id, { note: clip(b.note, 200) });
-  return { version: verRow(Object.assign(r.rows[0], { by: me.username })) };
+  const bt = await triggerBuild(r.rows[0].id);
+  return { version: verRow(Object.assign(r.rows[0], { by: me.username }, bt)) };
+}
+/* Nút "Đưa lên web ngay" (bản mới nhất chưa lên web: lần gọi trước lỗi, hoặc lượt dựng bị lỗi): gọi GitHub lại */
+async function rebuild(me) {
+  const v = (await db.q('select id, deployed_at from web_content_versions order by id desc limit 1')).rows[0];
+  if (!v) fail(400, 'no_version', 'Chưa có bản nào xuất bản');
+  if (v.deployed_at) return { ok: true, already: true };
+  const bt = await triggerBuild(v.id);
+  await log(me.id, 'content.rebuild', 'v' + v.id, { err: bt.build_err || null });
+  ghRunCache.at = 0;
+  return { ok: !bt.build_err, buildAt: bt.build_at || null, buildErr: bt.build_err || null };
 }
 async function restore(me, b) {
   const v = (await db.q('select data from web_content_versions where id = $1', [+b.id || 0])).rows[0];
@@ -499,6 +558,7 @@ async function route(req, res) {
   if (p === '/api/content/draft' && m === 'PUT') { need(u, 'content'); return saveDraft(u, body); }
   if (p === '/api/content/publish' && m === 'POST') { need(u, 'content'); return publish(u, body); }
   if (p === '/api/content/restore' && m === 'POST') { need(u, 'content'); return restore(u, body); }
+  if (p === '/api/content/build' && m === 'POST') { need(u, 'content'); return rebuild(u); }
 
   if (p === '/api/images' && m === 'GET') { need(u, 'content'); return listImages(); }
   if (p === '/api/images' && m === 'POST') { need(u, 'content'); return addImage(u, body); }

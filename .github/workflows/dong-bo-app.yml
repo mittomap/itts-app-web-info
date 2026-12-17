@@ -19,6 +19,10 @@ on:
         description: 'Chụp lại ảnh dù app không đổi'
         type: boolean
         default: false
+      chi_dung:
+        description: 'Chỉ dựng và đăng (Quản trị web bấm Xuất bản gọi với ô này: không lấy lại ảnh app để lên web nhanh)'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -82,7 +86,7 @@ jobs:
           NEW=$(git -C _app rev-parse HEAD)
           OLD=$(node -e "try{console.log(require('./src/app-data.json').appCommit||'')}catch(e){console.log('')}")
           echo "App main: $NEW (lần trước: $OLD)"
-          if [ "${{ github.event_name }}" = "push" ]; then echo "mode=build" >> $GITHUB_OUTPUT
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.chi_dung }}" = "true" ]; then echo "mode=build" >> $GITHUB_OUTPUT
           elif [ "$NEW" != "$OLD" ] || [ "${{ inputs.chup_lai }}" = "true" ]; then echo "mode=sync" >> $GITHUB_OUTPUT
           elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.noidung.outputs.changed }}" != "true" ]; then
             # Lượt hằng ngày mà app và nội dung đều không đổi: KHÔNG dựng và đăng lại (ít lần đăng = ít dịp hỏng, docs/bao-tri.md)
@@ -149,6 +153,7 @@ jobs:
         if: steps.check.outputs.mode != 'skip' && env.VERCEL_TOKEN != '' && env.VERCEL_PROJECT_ID != ''
         env:
           SEC_URL_DATABASE: ${{ secrets.URL_DATABASE }}
+          SEC_GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}   # Xuất bản trong Quản trị web gọi GitHub dựng web ngay (docs/bao-tri.md mục 9)
         run: |
           # VERCEL_ORG_ID không bắt buộc: thiếu thì hỏi Vercel project này thuộc tài khoản / team nào
           if [ -z "$VERCEL_ORG_ID" ]; then
@@ -160,7 +165,7 @@ jobs:
           fi
           # Chép secret của máy chủ API sang biến môi trường của project Vercel (ghi đè bản cũ), để /api đọc được khi chạy
           Q=""; case "$VERCEL_ORG_ID" in team_*) Q="?teamId=$VERCEL_ORG_ID";; esac
-          for K in URL_DATABASE; do
+          for K in URL_DATABASE GH_DISPATCH_TOKEN; do
             V=$(printenv "SEC_$K" || true); [ -n "$V" ] || continue
             jq -n --arg k "$K" --arg v "$V" '{key:$k,value:$v,type:"encrypted",target:["production","preview"]}' |
               curl -fsS -o /dev/null -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
