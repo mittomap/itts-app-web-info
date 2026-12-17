@@ -21,6 +21,7 @@
 | Parallax, con trỏ đặc biệt, băng chuyền tự chạy, pháo giấy khi gửi | Không làm | Gây rối, tốn pin, làm chậm, trái "mỗi vùng một điểm nhấn" |
 | Đóng popup có hiệu ứng | Không làm | Đóng ngay là nhanh nhất; mở có hiệu ứng đã đủ để định hướng |
 | Vuốt xuống để đóng popup điện thoại | Không làm (không vẽ thanh kéo) | Chưa có cử chỉ thì không vẽ thanh kéo để khỏi gây hiểu nhầm; đóng bằng X (dính trên đầu khi cuộn), bấm nền, nút Quay lại |
+| Khung lời thoại các bé cạnh ảnh app (màn đầu, nhãn nổi, landing v2/v5) | Thêm 17/12 (anh yêu cầu): lắc lư nhẹ theo đợt (nghiêng tối đa 2,5°, lắc 1,4 giây rồi nghỉ, 5 đợt rồi đứng yên), xoay quanh góc đuôi khung; cùng kiểu `camWiggle` nút Bé Cam của app nhưng biên độ nhỏ. Khung chữ để đọc (khối bạn đồng hành, phản hồi trò chơi) đứng yên | `sayWig` cuối `site.css`, dùng thuộc tính `rotate` riêng nên không đè `bob` |
 | Máy bật giảm chuyển động | Tắt hết | Luật toàn cục đầu `site.css`; clip không tự chạy, không tự chuyển thẻ |
 
 Mọi chuyển động chỉ dùng `transform`/`opacity` (không làm trang tính lại bố cục), dài tối đa .3s (riêng hiện dần khi cuộn .6s có sẵn).

@@ -1313,3 +1313,9 @@ html:not(.js) .ci-go{display:none}
 .lp-when-seg button{line-height:1.25}
 /* Thanh chọn nhỏ của Lập lộ trình (Trình độ hiện tại, Mục tiêu, Kỳ thi) trên điện thoại: đều cột trên 1 hàng như Bạn thi gì?, không rớt nút xuống hàng 2 */
 @media (max-width:560px){.field .sh-seg.sm{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}.field .sh-seg.sm button{justify-content:center;text-align:center;padding:8px 6px}}
+/* Khung lời thoại các bé cạnh ảnh app lắc lư nhẹ theo đợt (lắc khoảng 1,4 giây, nghỉ 6,6 giây, 5 đợt rồi đứng yên, theo WCAG 2.2.2) (cùng kiểu camWiggle nút Bé Cam của app, biên độ nhỏ hơn vì là khung chữ).
+   Dùng thuộc tính rotate riêng nên không đè hiệu ứng nổi (bob) của nhãn nổi. Khung chữ để đọc (khối bạn đồng hành, phản hồi trò chơi) đứng yên. */
+@keyframes sayWig{0%,78%,100%{rotate:0deg}81%{rotate:-2.5deg}85%{rotate:2deg}89%{rotate:-1.2deg}92%{rotate:.6deg}95%{rotate:0deg}}
+.devices .bd-bub,.lan-v2pic .bd-bub,.lan-v5pic .bd-bub,.co-say{transform-origin:12% 100%;animation:sayWig 8s ease-in-out -4s 5}
+.co-say{animation:bob 5s ease-in-out infinite,sayWig 8s ease-in-out -3s 5}
+@media (prefers-reduced-motion:reduce){.devices .bd-bub,.lan-v2pic .bd-bub,.lan-v5pic .bd-bub,.co-say{animation:none}}
