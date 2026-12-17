@@ -185,7 +185,7 @@ async function gaDung() {
   /* Thứ nguyên tùy chỉnh để xem tham số trong báo cáo (UTM chuẩn GA4 tự có, không cần) */
   const cd = await api('GET', B + '/customDimensions');
   const dims = new Set(((cd.j && cd.j.customDimensions) || []).map((d) => d.parameterName));
-  for (const [k, name, desc] of [['method', 'Nút / form', 'Nút hoặc form người xem bấm (site.js)'], ['channel', 'Loại thao tác', 'lead, zalo, call, app, try, plan... (site.js)'], ['landing', 'Trang vào đầu tiên', 'Trang đầu tiên trong phiên (site.js)']]) {
+  for (const [k, name, desc] of [['method', 'Nút hoặc form', 'Nút hoặc form người xem bấm (site.js)'], ['channel', 'Loại thao tác', 'lead, zalo, call, app, try, plan... (site.js)'], ['landing', 'Trang vào đầu tiên', 'Trang đầu tiên trong phiên (site.js)']]) {
     if (dims.has(k)) { console.log('  Thứ nguyên ' + k + ': đã có'); continue; }
     const c = await api('POST', B + '/customDimensions', { parameterName: k, displayName: name, description: desc, scope: 'EVENT' });
     console.log('  Thứ nguyên ' + k + ':', c.ok ? 'đã tạo' : 'lỗi ' + err(c));
