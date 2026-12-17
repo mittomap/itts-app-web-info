@@ -43,7 +43,7 @@ async function minFile(f) {
 }
 
 /* Soát bản đã gói: không còn chú thích JS/CSS/HTML, không có chữ nội bộ */
-const LEAK = [/\/quan-tri\//, /web_(users|sessions|leads|settings|login_fails|content|admin_log)/, /URL_DATABASE|VERCEL_TOKEN|ADMIN_PATH/, /itts-web-token/];
+const LEAK = [/\/quan-tri\//, /web_(users|sessions|leads|settings|login_fails|content|admin_log)/, /URL_DATABASE|VERCEL_TOKEN|ADMIN_PATH|GH_DISPATCH_TOKEN/, /itts-web-token/];
 function audit(f, txt) {
   const out = [];
   const ext = path.extname(f);

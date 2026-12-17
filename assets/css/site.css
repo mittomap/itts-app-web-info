@@ -879,8 +879,9 @@ body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:no
 .lp-chip{font-style:normal;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--acT);color:var(--acI)}
 .lp-inc small{color:var(--mute);font-size:12.5px}
 
-/* Dấu gợi ý trong nút chọn (Cả lộ trình): một dòng chữ nhỏ màu nhấn ngay dưới tên lựa chọn, không huy hiệu đè mép nút (anh chê ngôi sao tròn 17/12/2026). Chữ: Quản trị web › Popup & form đăng ký › leadPop.kindFullTag */
-.lp-seg small.reco{color:var(--acI);font-weight:600;font-size:12px}
+/* Dấu gợi ý trong nút chọn gói (Cả lộ trình): ngôi sao nhỏ + chữ màu nhấn NẰM TRONG nút, dưới tên lựa chọn (ngôi sao chỉ dùng cho chọn gói/giá); không huy hiệu đè mép nút (anh chê ngôi sao tròn 17/12/2026). Chữ: Quản trị web › Popup & form đăng ký › leadPop.kindFullTag */
+.lp-seg small.reco{display:inline-flex;align-items:center;justify-content:center;gap:3px;color:var(--acI);font-weight:600;font-size:12px}
+.lp-seg small.reco svg{fill:currentColor;flex:none}
 .plan .tag svg{fill:currentColor;margin-right:4px;vertical-align:-2px}
 .plan .tag{display:inline-flex;align-items:center}
 .lp2 .lp-seg{overflow:visible}

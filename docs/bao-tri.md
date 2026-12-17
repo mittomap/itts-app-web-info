@@ -22,7 +22,7 @@ Xếp theo mức quan trọng. Cột "Nếu mất" là điều xảy ra với we
 | **Tên miền thetutors.edu.vn** (PA Việt Nam) | Gia hạn mỗi năm | **Web biến mất** với mọi người | Gia hạn trước hạn ít nhất 1 tháng; nên bật tự gia hạn ở PA Việt Nam |
 | **Tài khoản Vercel** | Tài khoản còn hoạt động, thẻ thanh toán còn hạn (nếu dùng gói trả phí) | **Web biến mất** | Xem mục 4. Lưu ý: gói miễn phí Hobby của Vercel chỉ cho dùng cá nhân, không thương mại; web bán khóa học nên cân nhắc gói Pro |
 | **Database (Neon qua Vercel)** | Tài khoản còn, chưa vượt 0,5 GB của gói miễn phí | Trang vẫn chạy. Form tư vấn tự chuyển sang Zalo; Quản trị web không vào được | Báo cáo sức khỏe hằng ngày có đo dung lượng |
-| **GitHub** (repo + Actions) | Repo còn, Actions còn bật | Web vẫn chạy **bản cuối cùng**. Sửa trong Quản trị web không lên web được nữa; không còn sao lưu, kiểm tra | Xem issue "Sức khỏe web (tự động)" mỗi tuần |
+| **GitHub** (repo + Actions, khóa `GH_DISPATCH_TOKEN`) | Repo còn, Actions còn bật, khóa còn hạn (mục 9) | Web vẫn chạy **bản cuối cùng**. Sửa trong Quản trị web không lên web được nữa (khóa hết hạn thì chỉ chậm, vài giờ); không còn sao lưu, kiểm tra | Xem issue "Sức khỏe web (tự động)" mỗi tuần |
 | **App học** (hiện `mittomap.github.io/ITTs-Appweb`, sắp chuyển `app.thetutors.edu.vn`) | App còn chạy ở địa chỉ trong ô **Địa chỉ app học** | Nút "Mở app" dẫn vào trang lỗi, Early bird chỉ theo bản đồng bộ hằng ngày | Đổi địa chỉ app: chỉ sửa ô Địa chỉ app học rồi Xuất bản (mục 7) |
 | Zalo, hotline | Số còn dùng | Khách không liên hệ được | Đổi số trong Quản trị web › Cài đặt |
 | Google Analytics, Pixel Facebook, TikTok | Không bắt buộc | Chỉ mất số liệu quảng cáo, web vẫn chạy | |
@@ -137,10 +137,25 @@ Khi **không ai sửa code** (đúng mục tiêu của tài liệu này), chỉ 
 
 **Nếu buộc phải chuyển sang riêng tư**, giảm theo thứ tự (dev làm): 1) "Xuất bản từ Quản trị web" và "Canh tấn công web" từ mỗi 10 phút xuống mỗi giờ (`cron` trong `.github/workflows/xuat-ban.yml`, `giam-sat-tan-cong.yml`); 2) "Kiểm tra tên miền" từ 3 giờ xuống 1 lần/ngày (báo cáo sức khỏe đã kiểm tên miền mỗi sáng); 3) app: tắt "pages-build-deployment" nếu GitHub Pages của app không còn dùng.
 
-**Lưu ý về lịch chạy của GitHub:** lịch dày (mỗi 10 phút, mỗi 3 giờ) là "cố gắng", GitHub hay trễ hoặc bỏ lượt khi quá tải. Đo 16–17/12/2026: "Xuất bản từ Quản trị web" chỉ tự chạy khoảng 2 lượt trong 14 giờ. Nên bấm Xuất bản trong Quản trị web có thể mất tới vài giờ mới lên web. Muốn lên ngay: tab Actions › Xuất bản từ Quản trị web › Run workflow.
+**Lưu ý về lịch chạy của GitHub:** lịch dày (mỗi 10 phút, mỗi 3 giờ) là "cố gắng", GitHub hay trễ hoặc bỏ lượt khi quá tải. Đo 16–17/12/2026: "Xuất bản từ Quản trị web" chỉ tự chạy khoảng 2 lượt trong 14 giờ. Vì vậy từ 17/12/2026 bấm Xuất bản gọi GitHub chạy ngay (mục 9), lịch 10 phút chỉ còn là dự phòng.
+
+## 9. Bấm Xuất bản là lên web ngay (17/12/2026)
+
+Bấm **Xuất bản** trong Quản trị web: máy chủ của web gọi GitHub chạy ngay việc dựng + kiểm tra + đăng web. Khoảng **4 đến 6 phút** sau web đổi theo. Trang Xuất bản hiện thẻ trạng thái (đang đưa lên, đã X phút / bị lỗi, nút Thử lại / đã lên web lúc …), tự cập nhật mỗi 20 giây. Không tốn thêm tiền.
+
+**Cần một "khóa" GitHub** (làm một lần, người có tài khoản GitHub chủ repo):
+1. github.com › ảnh đại diện › Settings › Developer settings › Personal access tokens › **Fine-grained tokens** › Generate new token.
+2. Tên: `itts-web-xuat-ban`. Expiration: chọn dài nhất có thể (hoặc No expiration nếu GitHub cho). Repository access: **Only select repositories** › `itts-app-web-info`. Permissions › Repository permissions › **Actions: Read and write** (chỉ quyền này). Generate, chép khóa.
+3. Repo `itts-app-web-info` › Settings › Secrets and variables › Actions › New repository secret: tên `GH_DISPATCH_TOKEN`, dán khóa.
+4. Lần đăng web kế tiếp (hoặc Actions › Đồng bộ với app › Run workflow) tự chép khóa sang Vercel (biến cùng tên). Từ đó Xuất bản là lên ngay.
+
+Khóa chỉ cho phép bấm chạy việc tự động của đúng repo web; lộ ra thì người khác cũng chỉ bấm dựng lại web được. **Báo cáo sức khỏe mỗi sáng** có mục "Xuất bản lên web ngay": báo vàng khi khóa còn dưới 45 ngày, đỏ khi dưới 14 ngày hoặc đã hết hạn. Hết hạn thì làm lại bước 1–4; trong lúc đó Xuất bản vẫn chạy, chỉ chậm (lịch dự phòng, có khi vài giờ).
+
+**Kỹ thuật:** `server/app.js` (`triggerBuild` gọi `POST /repos/.../actions/workflows/dong-bo-app.yml/dispatches` với ô `chi_dung` = không chụp lại ảnh app; `buildState` hỏi GitHub trạng thái lượt chạy, nhớ 15 giây; `POST /api/content/build` cho nút Thử lại). Cột `build_at`, `build_err` của `web_content_versions` (migration `005_xuat-ban-ngay.sql`). Chỉ bản Vercel production mới gọi GitHub (máy dev, kiểm thử, preview không đăng web thật). Nhiều lần bấm liền nhau: GitHub chỉ giữ một lượt chờ (`concurrency: dong-bo`), lượt sau lấy bản mới nhất.
 
 ## Nhật ký
 
 - 17/12/2026: nâng Node 20 → 26 (khớp cài đặt project Vercel) và các action GitHub (Node 20 hết hỗ trợ 30/4/2026; Vercel chặn đăng bản Node 20 từ 1/10/2026). Khóa cứng phiên bản thư viện, công cụ; không bật tự cập nhật. Lượt đồng bộ hằng ngày không đổi gì thì không đăng lại. Thêm kiểm tra sức khỏe mỗi sáng có báo cáo, sao lưu giữ 90 ngày kèm thử khôi phục, giữ lịch chạy khi lâu không ai sửa. Ảnh chia sẻ dùng phông tự host.
 - 17/12/2026: Thư viện ảnh (tải ảnh lên Quản trị web, bảng `web_images`, `docs/anh-tai-len.md`); địa chỉ app gom về một ô Địa chỉ app học, CSP tự theo (mục 7).
 - 17/12/2026: đo phút GitHub Actions của 2 repo (mục 8). Cả 2 công khai nên miễn phí; báo cáo sức khỏe thêm mục cảnh báo nếu repo bị chuyển riêng tư.
+- 17/12/2026: bấm Xuất bản là gọi GitHub dựng web ngay (mục 9), thẻ trạng thái trong trang Xuất bản, báo cáo sức khỏe canh hạn khóa `GH_DISPATCH_TOKEN`.
