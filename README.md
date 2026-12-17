@@ -234,7 +234,7 @@ Rút ra từ bản đánh giá landing cũ:
 Việc cần làm để SEO tốt hơn:
 
 1. **Tên miền riêng** `thetutors.edu.vn`: đã gắn (16/12/2026), xem mục dưới. Canonical, sitemap, robots đã trỏ về tên miền này.
-2. **Việc tồn, chờ anh báo web code xong (17/12/2026):** gắn mã xác minh Google Search Console rồi bấm Xác minh, gửi `sitemap.xml`. Anh đã tạo thuộc tính loại Tiền tố URL, mã xác minh `okEop2xJhUI0JfK2D-E-HiSo6kZ8EdkxyFkSp9iXE8g`: dán vào Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing, Lưu thay đổi, Xuất bản, chờ web cập nhật rồi bấm Xác minh trong Search Console, sau đó vào Sơ đồ trang web gửi `https://thetutors.edu.vn/sitemap.xml`. Hiện ô này để trống, web chưa gắn mã.
+2. **Google Search Console (17/12/2026):** đã gắn mã xác minh (thuộc tính Tiền tố URL, mã `okEop2xJhUI0JfK2D-E-HiSo6kZ8EdkxyFkSp9iXE8g`, ở Quản trị web › Cài đặt › Đo lường quảng cáo › Xác minh với Google, Bing; đừng xóa ô này, xóa là Google mất xác minh) để anh tự bấm Xác minh. **Việc tồn, chờ anh báo web code xong:** gửi `https://thetutors.edu.vn/sitemap.xml` ở mục Sơ đồ trang web của Search Console, xin lập chỉ mục các trang chính.
 3. Khi chạy quảng cáo có gắn mã đo lường, kiểm tra lại mục 1 của Chính sách bảo mật (trang tự ghi tên công cụ đang dùng).
 
 ## Tên miền riêng
