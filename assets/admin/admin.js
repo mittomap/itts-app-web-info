@@ -4,8 +4,8 @@
    - Giá, Early bird, liên hệ, khóa học, bé đồng hành lấy từ app: chỉ xem ở đây, sửa trong admin app (nút mở thẳng mục đó).
    - Xem trước trang thật (dựng bằng scripts/render.js giống hệt bản chạy), bấm chữ trong khung xem trước là mở đúng ô sửa.
    - Đăng nhập bằng tài khoản (máy chủ /api, server/app.js). Vai trò: Quản trị (mọi việc, tài khoản), Soạn nội dung (sửa, xuất bản), Tư vấn (đăng ký tư vấn).
-   - Lưu thay đổi = lưu bản nháp lên máy chủ (dùng chung mọi máy). Xuất bản = tạo bản mới trên máy chủ; workflow "Xuất bản từ Quản trị web"
-     mỗi 10 phút lấy bản mới về src/noi-dung.json, dựng lại và đăng web. Có lịch sử bản để quay lại.
+   - Lưu thay đổi = lưu bản nháp lên máy chủ (dùng chung mọi máy). Xuất bản = tạo bản mới trên máy chủ, máy chủ gọi GitHub dựng web ngay (dự phòng: workflow "Xuất bản từ Quản trị web"
+     mỗi 10 phút). Workflow lấy bản mới về src/noi-dung.json, dựng lại và đăng web. Có lịch sử bản để quay lại.
    - Yêu cầu tư vấn: đọc, sửa, xóa đăng ký trong database của web.
    Giao diện dùng lại thành phần của admin app (assets/admin/admin.css chép từ repo ITTs-Appweb, tiền tố ad-).
    ========================================================= */
@@ -461,26 +461,54 @@
     return `<div class="ad-ph"><div><h1>Quản trị website giới thiệu</h1><p class="ad-mute">Website bán app: trang chủ, trang VSTEP, trang APTIS. Sửa chữ, bật tắt khối, đổi ảnh, bé mặc định ngay ở đây; khung Xem trước là trang thật, bấm vào chữ nào là mở đúng ô sửa chữ đó.</p></div><a class="ad-btn" href="${esc(site)}" target="_blank" rel="noopener">${ic('ext', 16)} Xem web đang chạy</a></div>
       <div class="ad-stats"><a class="ad-stat" href="#/xuat-ban"><small>Chưa xuất bản</small><b>${ch.length}</b></a><div class="ad-stat"><small>Khối đang hiện</small><b>${secs.length - off.length}/${secs.length}</b></div><a class="ad-stat" href="#/be-giao-dien"><small>Bé mặc định</small><b>${esc((D.buddies.find((b) => b.id === W.settings.buddy) || {}).name || '')}</b></a><a class="ad-stat" href="#/tu-app"><small>Dữ liệu app cập nhật</small><b>${esc(String(D.syncedAt || '').slice(0, 10).split('-').reverse().join('/'))}</b></a></div>
       ${can('users') && secWeak() ? `<section class="ad-card"><div class="ad-ch"><h2>Đổi địa chỉ trang quản trị</h2><span class="ad-tag amb">Nên đổi ngay</span></div><p class="ad-help">Trang quản trị đang ở địa chỉ mặc định, ai cũng đoán được. <a href="#/tai-khoan">Đặt địa chỉ riêng</a> (mất chưa tới 1 phút).</p></section>` : ''}
-      <section class="ad-card"><h2>Cách làm</h2><ol class="ad-ol"><li>Chọn mục trong menu (hoặc bấm vào chữ trong khung xem trước), sửa chữ, khung xem trước đổi theo ngay.</li><li>Bấm <b>Lưu thay đổi</b> ở thanh dưới: bản nháp lưu lên máy chủ, ai đăng nhập ở máy nào cũng thấy.</li><li>Vào <a href="#/xuat-ban">Xuất bản</a>, bấm Xuất bản. Khoảng 10 đến 15 phút sau web đổi theo.</li></ol></section>
+      <section class="ad-card"><h2>Cách làm</h2><ol class="ad-ol"><li>Chọn mục trong menu (hoặc bấm vào chữ trong khung xem trước), sửa chữ, khung xem trước đổi theo ngay.</li><li>Bấm <b>Lưu thay đổi</b> ở thanh dưới: bản nháp lưu lên máy chủ, ai đăng nhập ở máy nào cũng thấy.</li><li>Vào <a href="#/xuat-ban">Xuất bản</a>, bấm Xuất bản. Khoảng 4 đến 6 phút sau web đổi theo.</li></ol></section>
       <section class="ad-card"><h2>Lấy từ app, không sửa ở đây</h2><p class="ad-help">Giá các gói, Early bird, hotline, email, cơ sở, tên và số buổi các khóa, bé đồng hành, module, đề làm thử, ảnh và clip app đều lấy từ app mỗi ngày, để web và app không bao giờ lệch nhau. <a href="#/tu-app">Xem và mở admin app</a>.</p></section>
       ${off.length ? `<section class="ad-card"><h2>Khối đang ẩn</h2><ul class="ad-ul">${off.map(([k]) => `<li><span>${esc((byId[k] || PAGES.find((p) => (p.cards || []).some((c) => c.on === `sections.${k}.on`)) || {}).name || k)}</span><a href="#/${esc(pageOf(`sections.${k}.on`) || k)}">Mở</a></li>`).join('')}</ul></section>` : ''}`;
   }
-  /* Xuất bản: bản nháp trên máy chủ → bản mới; workflow mỗi 10 phút lấy bản mới nhất, dựng lại và đăng thetutors.edu.vn */
-  const PUB = { busy: false, t: 0 };
-  /* Mở trang Xuất bản: hỏi lại máy chủ (bản nháp người khác vừa lưu, trạng thái lên web); còn bản chờ thì hỏi lại mỗi phút */
+  /* Xuất bản: bản nháp trên máy chủ → bản mới; máy chủ gọi GitHub dựng và đăng web NGAY (4 đến 6 phút, server/app.js triggerBuild).
+     Không gọi được thì lịch xuat-ban.yml (mỗi 10 phút, GitHub hay trễ) đưa lên sau; nút "Đưa lên web ngay" gọi lại. docs/bao-tri.md mục 9 */
+  const PUB = { busy: false, t: 0, re: false, net: 0, done: 0 };
+  /* Mở trang Xuất bản: hỏi lại máy chủ (bản nháp người khác vừa lưu, trạng thái lên web); còn bản chờ thì hỏi lại mỗi 20 giây */
   function pubRefresh() {
-    return api('/content').then((x) => { if (!dirty() && !CONFLICT && (!x.draft || x.draft.rev !== draftRev)) applyContent(x); else { SRV.versions = x.versions; SRV.published = x.published; } if (cur === 'xuat-ban') draw(true); }).catch(() => { /* lỗi mạng: lần sau hỏi lại */ });
+    const was = (SRV.versions || [])[0];
+    return api('/content').then((x) => {
+      PUB.net = 0;
+      if (!dirty() && !CONFLICT && (!x.draft || x.draft.rev !== draftRev)) applyContent(x); else { SRV.versions = x.versions; SRV.published = x.published; }
+      const now = (SRV.versions || [])[0];
+      /* Vừa lên web trong lúc đang mở trang: báo và giữ thẻ xanh tới khi rời trang (bố cục không nhảy) */
+      if (was && now && was.id === now.id && !was.deployedAt && now.deployedAt) { PUB.done = now.id; toast('Bản ' + now.id + ' đã lên web lúc ' + hhmm(now.deployedAt) + '.'); }
+      if (cur === 'xuat-ban') draw(true);
+    }).catch(() => { PUB.net = (PUB.net || 0) + 1; if (cur === 'xuat-ban') draw(true); });
   }
   function pubPoll() {
     clearTimeout(PUB.t);
     if (cur !== 'xuat-ban' || !(SRV.versions || []).some((v) => !v.deployedAt)) return;
-    PUB.t = setTimeout(() => pubRefresh().then(pubPoll), 60000);
+    PUB.t = setTimeout(() => pubRefresh().then(pubPoll), 20000);
   }
-  const verState = (v) => v.deployedAt ? `<span class="ad-tag grn">Đã lên web ${esc(ldTime(v.deployedAt))}</span>` : `<span class="ad-tag amb">Đang chờ dựng lại web</span>`;
+  const hhmm = (t) => { try { return new Date(t).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  /* Nhãn trong danh sách bản: thẻ trạng thái phía trên đã nói rõ, nên nhãn của bản đang lên web để màu trung tính */
+  const verState = (v) => v.deployedAt ? `<span class="ad-tag grn">Đã lên web ${esc(ldTime(v.deployedAt))}</span>` : '<span class="ad-tag">Đang chờ lên web</span>';
+  /* Thẻ trạng thái của bản mới nhất: đang cập nhật / lâu hơn thường lệ / bị lỗi / chưa bật đăng ngay / vừa lên web */
+  function pubStatus(v) {
+    if (!v) return '';
+    const card = (h, tag, body, btn) => `<section class="ad-card"><div class="ad-ch"><h2>${h}</h2>${tag}</div><p class="ad-help">${body}</p>${PUB.net >= 2 ? `<p class="ad-help">Mất kết nối, chưa kiểm tra được trạng thái mới.</p>` : ''}${btn ? `<div class="ad-row" style="margin-top:12px"><button class="ad-btn ghost" data-a="pub-build" ${PUB.re ? 'disabled' : ''}>${ic('upload', 16)} ${PUB.re ? 'Đang gửi…' : btn}</button></div>` : ''}</section>`;
+    if (v.deployedAt) return PUB.done === v.id ? card(`Bản ${v.id} đã lên web`, `<span class="ad-tag grn">Lúc ${esc(hhmm(v.deployedAt))}</span>`, 'Khách mở web thấy nội dung mới. Bấm Xem web ở trên cùng để kiểm tra.') : '';
+    const st = (v.build || {}).state, from = (v.build && v.build.since) || v.buildAt || v.at;
+    const mins = Math.max(0, Math.round((Date.now() - Date.parse(from)) / 60000));
+    const err = (h) => card(h, '<span class="ad-tag amb">Cập nhật web bị lỗi</span>', 'Web vẫn giữ bản trước, khách xem bình thường. Bấm Thử lại. Lỗi lặp lại thì báo người làm kỹ thuật.', 'Thử lại');
+    if (st === 'failed') return err(`Bản ${v.id} chưa lên web`);
+    if (v.buildAt || st) {
+      if (mins > 15 || ((st === 'done' || st === 'cancelled') && mins > 3)) return err(`Bản ${v.id} chưa lên web sau ${mins} phút`);
+      return card(`Đang đưa bản ${v.id} lên web`, `<span class="ad-tag amb">Đã ${mins} phút</span>`, mins > 8 ? 'Lâu hơn thường lệ, hệ thống cập nhật web có thể đang bận. Chưa cần làm gì, trang này tự cập nhật.' : 'Web tự cập nhật và kiểm tra, thường xong sau 4 đến 6 phút. Trang này tự cập nhật, bạn có thể làm việc khác.');
+    }
+    if (v.buildErr === 'no_token') return card(`Bản ${v.id} chờ lên web`, '<span class="ad-tag amb">Chờ lượt tự động</span>', 'Chức năng đưa lên web ngay chưa được bật, nên web sẽ tự cập nhật trong vòng vài giờ. Muốn bật, báo người làm kỹ thuật.');
+    return card(`Bản ${v.id} chờ lên web`, '<span class="ad-tag amb">Chờ lượt tự động</span>', 'Chưa gửi được yêu cầu cập nhật web, nên web sẽ tự cập nhật trong vòng vài giờ. Bấm để thử đưa lên ngay.', 'Đưa lên web ngay');
+  }
   function publish() {
     const ch = changed(), groups = {}, P = SRV.published, V = SRV.versions || [];
     ch.forEach((p) => { const id = pageOf(p) || 'khac'; (groups[id] = groups[id] || []).push(p); });
-    return `<div class="ad-ph"><div><h1>Xuất bản</h1><p class="ad-mute">Bấm Xuất bản là bản nháp thành bản chính thức. Web tự dựng lại và cập nhật sau khoảng 10 đến 15 phút, không cần làm gì thêm.</p></div></div>
+    return `<div class="ad-ph"><div><h1>Xuất bản</h1><p class="ad-mute">Bấm Xuất bản là bản nháp thành bản chính thức. Web tự dựng lại và cập nhật sau khoảng 4 đến 6 phút, không cần làm gì thêm.</p></div></div>
+      ${pubStatus(V[0])}
       ${dirty() ? `<section class="ad-card wa-warn"><h2>Còn thay đổi chưa lưu</h2><p class="ad-help">Bấm Lưu thay đổi ở thanh dưới trước khi xuất bản.</p></section>` : ''}
       <section class="ad-card"><div class="ad-ch"><h2>Thay đổi chờ xuất bản</h2>${ch.length ? `<span class="ad-mute">${ch.length} chỗ</span>` : ''}</div>${ch.length ? `<ul class="ad-ul">${Object.entries(groups).map(([id, L]) => `<li><span><b>${esc((byId[id] || {}).name || 'Khác')}</b> <span class="ad-mute">· ${L.length} chỗ</span></span>${byId[id] ? `<a href="#/${id}">Xem</a>` : ''}</li>`).join('')}</ul>` : '<p class="ad-help">Bản nháp giống hệt bản đã xuất bản, chưa có gì để xuất bản. Sửa ở các mục bên trái rồi bấm Lưu thay đổi.</p>'}
         ${ch.length ? `<div class="ad-f" style="margin-top:12px"><label for="pub-note">Ghi chú cho bản này (không bắt buộc)</label><input class="ad-in" id="pub-note" maxlength="200" placeholder="Vd. Sửa giá Early bird, thêm câu hỏi đáp"></div>` : ''}
@@ -493,8 +521,14 @@
     if (a === 'pub-go') {
       const note = String((document.getElementById('pub-note') || {}).value || '').trim();
       PUB.busy = true; draw(true);
-      api('/content/publish', { method: 'POST', body: { note, rev: draftRev } }).then((x) => { SRV.published = x.version; SRV.versions = [x.version].concat(SRV.versions || []); BASE = clone(saved); toast('Đã xuất bản bản ' + x.version.id + '. Web sẽ cập nhật sau khoảng 10 đến 15 phút.'); pubPoll(); })
+      api('/content/publish', { method: 'POST', body: { note, rev: draftRev } }).then((x) => { SRV.published = x.version; SRV.versions = [x.version].concat(SRV.versions || []); BASE = clone(saved); toast('Đã xuất bản bản ' + x.version.id + (x.version.buildAt ? '. Đang đưa lên web, thường xong sau 4 đến 6 phút.' : x.version.buildErr === 'no_token' ? '. Web sẽ tự cập nhật trong vòng vài giờ.' : ', nhưng chưa đưa lên web ngay được. Bấm Đưa lên web ngay ở thẻ phía trên, hoặc web tự cập nhật trong vài giờ.')); pubPoll(); })
         .catch((x) => { toast(x.message); if (x.code === 'stale') return loadContent(); }).then(() => { PUB.busy = false; draw(true); });
+      return;
+    }
+    if (a === 'pub-build') {
+      PUB.re = true; draw(true);
+      api('/content/build', { method: 'POST', body: {} }).then((x) => { toast(x.already ? 'Bản này đã lên web.' : x.ok ? 'Đã gửi yêu cầu, web thường cập nhật sau 4 đến 6 phút.' : 'Vẫn chưa gửi được yêu cầu cập nhật web. Web sẽ tự cập nhật trong vài giờ.'); return pubRefresh(); })
+        .catch((x) => toast(x.message)).then(() => { PUB.re = false; draw(true); pubPoll(); });
       return;
     }
     if (a === 'pub-restore') {
@@ -952,7 +986,7 @@
   window.addEventListener('hashchange', () => libClose());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('wa-lib')) libClose(); });
   document.addEventListener('click', (e) => { if (e.target && e.target.id === 'wa-lib') libClose(); });
-  window.addEventListener('hashchange', () => { const id = location.hash.replace(/^#\/?/, ''); if (ME && !(AUTH.mode === 'change' && ME.mustChange) && byId[id] && allowed(byId[id]) && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); if (id === 'xuat-ban') pubRefresh().then(pubPoll); } });
+  window.addEventListener('hashchange', () => { const id = location.hash.replace(/^#\/?/, ''); if (ME && !(AUTH.mode === 'change' && ME.mustChange) && byId[id] && allowed(byId[id]) && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); if (id === 'xuat-ban') pubRefresh().then(pubPoll); else PUB.done = 0; } });
   window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
   syncLan(); /* trang Landing quảng cáo từ bản nội dung đang chạy (nạp bản nháp xong vẽ lại theo nháp) */

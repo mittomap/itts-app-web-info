@@ -121,6 +121,10 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('POST', '/api/content/publish', { note: 'Sửa tên', rev: 0 }, ed); assert.strictEqual(r.body.error, 'stale'); ok('xuất bản khi đang xem bản nháp cũ: báo người khác vừa lưu');
   r = await call('POST', '/api/content/publish', { note: 'Sửa tên' }, ed); assert.strictEqual(r.body.version.id, 1); assert.strictEqual(r.body.version.deployedAt, null);
   r = await call('POST', '/api/content/publish', {}, ed); assert.strictEqual(r.body.error, 'same'); ok('xuất bản, không xuất bản trùng');
+  /* Xuất bản lên web ngay: ngoài Vercel production không gọi GitHub (không đăng web thật), ghi lý do để admin hiện "Chờ lượt tự động" */
+  r = await call('GET', '/api/content', undefined, ed); assert.strictEqual(r.body.versions[0].buildErr, 'not_prod'); assert.strictEqual(r.body.versions[0].buildAt, null);
+  r = await call('POST', '/api/content/build', {}, ed); assert.strictEqual(r.body.ok, false); assert.strictEqual(r.body.buildErr, 'not_prod');
+  r = await call('POST', '/api/content/build', {}); assert.strictEqual(r.status, 401); ok('xuất bản: máy dev, kiểm thử không gọi GitHub; nút Đưa lên web ngay cần đăng nhập');
   const tmp = require('os').tmpdir() + '/noi-dung-test.json', tmpImg = require('fs').mkdtempSync(require('os').tmpdir() + '/anh-'); require('fs').writeFileSync(tmp, '{}');
   let got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, true); assert.strictEqual(JSON.parse(require('fs').readFileSync(tmp)).settings.siteName, 'Bản 1');
   got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, false); ok('workflow lấy bản xuất bản về file noi-dung.json');

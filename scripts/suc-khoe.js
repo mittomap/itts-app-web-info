@@ -168,6 +168,23 @@ async function minutes() {
   else ok('Phút GitHub Actions', msg);
 }
 
+/* Khóa GitHub cho nút Xuất bản trong Quản trị web (đưa lên web ngay): còn dùng được không, còn bao lâu hết hạn. docs/bao-tri.md mục 9 */
+async function dispatchToken() {
+  const T = process.env.GH_DISPATCH_TOKEN;
+  if (!T) return warn('Xuất bản lên web ngay', 'chưa bật (thiếu secret GH_DISPATCH_TOKEN): bấm Xuất bản phải chờ lượt tự động, có khi vài giờ. Xem docs/bao-tri.md mục 9');
+  try {
+    const r = await get('https://api.github.com/repos/' + REPO + '/actions/workflows/dong-bo-app.yml', { headers: { Authorization: 'Bearer ' + T, Accept: 'application/vnd.github+json' } });
+    if (r.status === 401) return bad('Xuất bản lên web ngay', 'khóa GitHub hết hạn hoặc bị thu hồi: bấm Xuất bản sẽ phải chờ vài giờ. Tạo khóa mới theo docs/bao-tri.md mục 9');
+    if (!r.ok) return warn('Xuất bản lên web ngay', 'GitHub trả ' + r.status);
+    const exp = r.headers.get('github-authentication-token-expiration');
+    if (!exp) return ok('Xuất bản lên web ngay', 'đang bật, khóa không có hạn');
+    const d = daysTo(exp.replace(' UTC', 'Z').replace(' ', 'T').replace(/ \+0000$/, 'Z'));
+    if (d < 14) bad('Xuất bản lên web ngay', 'khóa GitHub hết hạn sau ' + d + ' ngày: tạo khóa mới theo docs/bao-tri.md mục 9');
+    else if (d < 45) warn('Xuất bản lên web ngay', 'khóa GitHub hết hạn sau ' + d + ' ngày, nhớ tạo khóa mới (docs/bao-tri.md mục 9)');
+    else ok('Xuất bản lên web ngay', 'đang bật, khóa còn ' + d + ' ngày');
+  } catch (e) { warn('Xuất bản lên web ngay', e.message); }
+}
+
 async function vercel() {
   const T = process.env.VERCEL_TOKEN, P = process.env.VERCEL_PROJECT_ID;
   if (!T || !P) return warn('Vercel', 'chưa có VERCEL_TOKEN, VERCEL_PROJECT_ID nên không xem được');
@@ -203,7 +220,7 @@ function versions() {
 }
 
 (async () => {
-  await dns(); await pages(); await api(); await cert(); await database(); await actions(); await minutes(); await vercel(); versions();
+  await dns(); await pages(); await api(); await cert(); await database(); await actions(); await minutes(); await dispatchToken(); await vercel(); versions();
   const now = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const nBad = rows.filter((r) => r[0] === 'loi').length, nWarn = rows.filter((r) => r[0] === 'chu-y').length;
   const head = nBad ? '🔴 Có ' + nBad + ' mục LỖI' + (nWarn ? ', ' + nWarn + ' mục cần chú ý' : '') : nWarn ? '🟡 Web chạy bình thường, ' + nWarn + ' mục cần chú ý' : '🟢 Mọi thứ bình thường';
