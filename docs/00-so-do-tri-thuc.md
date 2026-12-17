@@ -24,7 +24,7 @@
 | `scripts/build.js` | Ghi `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `sitemap.xml`, `robots.txt`, `quan-tri/`; đổi tiền tố cho Quản trị web: CSS `.ad-`/`.qtr-` → `.qt-` (`AD_CSS`), JS `ad-` → `qt-` (`AD_JS`) |
 | `scripts/sync-from-app.js` | Mở `index.html` **đã build** của repo app trong Chromium (tham số đường dẫn; mặc định `../ITTs-Appweb` sai hoa thường trên Linux, luôn truyền `../itts-appweb`), đọc `window.App` → `src/app-data.json`, chép `src/admin/admin.css`, chụp ảnh `SHOTS` (ẩn phần tử theo `HIDE`) vào `assets/img/app/{may-tinh,dien-thoai}/` |
 | `scripts/og-image.js`, `scripts/record-clips.js` | Ảnh chia sẻ `assets/img/og-*.jpg`; clip thao tác `assets/video/` (cần ffmpeg) |
-| `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database) |
+| `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database); có bước kiểm kiểu dáng Quản trị web (class `qt-` nào cũng có luật CSS) |
 | `scripts/kiem-tra-web-that.js` | Sau khi đăng: mở Quản trị web trên tên miền thật, có lượt giả lập chặn quảng cáo |
 | `scripts/api-test.js`, `scripts/api-dev.js` | Kiểm thử API trên Postgres trống; chạy API + web trên máy dev |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`); kiểm sức khỏe hằng ngày (chỉ đọc) |

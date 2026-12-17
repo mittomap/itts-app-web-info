@@ -62,6 +62,15 @@ srv.listen(0, async () => {
         check(!!f, `${vp.width}px Quản trị web ${pg}: bấm chữ trên trang mở đúng ô sửa (${f || 'không mở'})`);
       }
     }
+    /* Kiểu dáng Quản trị web (17/12/2026): admin.css chép từ app mỗi lần đồng bộ, app đổi tiền tố (ad- → qtr-) thì build.js phải đổi theo về qt-.
+       Thiếu bước đó thì trang vẫn chạy, không lỗi JS, nhưng mất hết kiểu. Kiểm: mọi class qt- đang hiện ở Tổng quan đều có luật CSS, trang.css không còn .ad-/.qtr-. */
+    {
+      await p.goto(B + 'quan-tri/#/tong-quan'); await p.waitForTimeout(1000);
+      const r = await p.evaluate(() => { const sel = []; for (const s of document.styleSheets) { try { for (const x of s.cssRules) { if (x.selectorText) sel.push(x.selectorText); else if (x.cssRules) for (const y of x.cssRules) if (y.selectorText) sel.push(y.selectorText); } } catch (e) { /* */ } }
+        const all = sel.join(' '), cls = new Set(); document.querySelectorAll('[class]').forEach((e) => e.classList.forEach((c) => { if (/^qt-/.test(c)) cls.add(c); }));
+        return { n: cls.size, miss: [...cls].filter((c) => !new RegExp('\\.' + c + '(?![\\w-])').test(all)), old: (all.match(/\.(ad|qtr)-[a-z]/g) || []).length }; });
+      check(r.n >= 10 && r.miss.length <= 2 && !r.old, `${vp.width}px Quản trị web: kiểu dáng đủ (${r.n} class qt- đang hiện, thiếu kiểu: ${r.miss.join(', ') || 'không'}, còn .ad-/.qtr- trong CSS: ${r.old})`);
+    }
     /* Quản trị web › Landing quảng cáo: bảng đủ landing, bấm Thêm landing ra trang sửa mới và khung xem trước dựng được landing đó */
     if (LANDINGS.length) {
       errs.length = 0; await p.goto(B + 'quan-tri/#/landing'); await p.waitForTimeout(1000);
