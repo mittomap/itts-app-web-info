@@ -21,6 +21,7 @@ Trigger trong GTM chỉ bắt được những sự kiện web thật sự gửi
 - **Kiểm tự động khi build:** `scripts/kiem-tra-do-luong.js` (chạy trong `scripts/kiem-tra.js`, tức mỗi lần đẩy `main`) báo LỖI và chặn đăng web nếu: có nút mang loại thao tác chưa khai, `site.js` gửi sự kiện khác với file chung, GTM đọc tham số web không gửi, hoặc tài liệu này thiếu sự kiện, tham số.
 - **GTM tự đồng bộ:** đẩy `main` có đổi `src/do-luong.json` hoặc `scripts/google-bot.js` thì workflow **Google: Search Console, GA4, GTM** tự chạy `gtm-xuat-ban` (dựng lại trigger, biến, thẻ rồi xuất bản GTM, sau đó kiểm `gtm.js` đang chạy).
 - **Kiểm định kỳ:** 8:00 sáng thứ Hai (giờ VN) workflow tự chạy `gtm-kiem` và đối chiếu web. Thiếu mã GA4, sự kiện hay tham số nào thì run báo đỏ. Thread phụ trách đo lường đọc kết quả mỗi tuần và báo anh, kể cả khi mọi thứ ổn.
+- Google giới hạn số lệnh GTM mỗi phút: `google-bot.js` gặp lỗi 429 thì tự chờ 15–60 giây rồi thử lại (thêm 17/12/2026, sau lần xuất bản view_item bị báo đỏ dù đã xuất bản xong).
 - Ai sửa tay trong giao diện GTM: đừng đổi tên hay xóa thứ có tiền tố "ITTs · ", và đừng xóa các thẻ GA4 có sẵn đang được bổ sung tham số. Thêm thẻ mới (Google Ads, Meta...) thì gắn vào trigger có sẵn của sự kiện đó (`generate_lead`, `contact`, `select_content` là trigger tạo tay; `ITTs · Sự kiện try_demo` do bot tạo). Bot sửa GTM trong không gian làm việc riêng "ITTs · tự động", nên phần anh đang sửa dở ở Default Workspace không bị xuất bản theo.
 - Đã có GTM thì **để trống ô GA4** trong Quản trị web: điền cả hai thì mọi sự kiện bị đếm hai lần (kiểm tự động sẽ báo lỗi).
 
@@ -34,13 +35,14 @@ Web tự đẩy sự kiện vào GTM khi người xem làm các việc sau. GTM 
 | `contact` | Bấm Nhắn Zalo, Gọi hotline, Messenger, fanpage, Gửi lộ trình; hoặc form lỗi phải chép sang Zalo | Người quan tâm nhưng chưa để lại số |
 | `select_content` | Bấm Mở app học | |
 | `try_demo` | Học thử trên web: bắt đầu, làm xong, hết lượt | Không tính là liên hệ |
+| `view_item` | Mở popup Chi tiết khóa (bấm thẻ khóa hoặc "Xem chi tiết" ở trang VSTEP, APTIS, landing Một kỳ thi, Thi gấp); `method` = tên khóa | Từ 17/12/2026. Đo khóa nào được xem nhiều, không phải chuyển đổi. Trigger, thẻ `ITTs · GA4 view_item` do bot tự tạo khi đẩy |
 
 Mỗi sự kiện gửi kèm các thông tin sau (tham số). Ô trống thì không gửi.
 
 | Tham số | Nghĩa | Ví dụ |
 |---|---|---|
 | `method` | Nút hoặc form cụ thể | Popup đăng ký, Form đăng ký, Nhắn Zalo, Gọi hotline, Học thử xong 4/5 |
-| `channel` | Loại thao tác | lead, zalo, call, app, try, plan (từ 17/12 nút đầu landing là `zalo`, không còn `call`; nếu GTM/Ads đếm `call` ở landing thì đổi trigger) |
+| `channel` | Loại thao tác | lead, zalo, call, app, try, plan, course (từ 17/12 nút đầu landing là `zalo`, không còn `call`; nếu GTM/Ads đếm `call` ở landing thì đổi trigger) |
 | `landing` | Trang đầu tiên người xem vào trong phiên | /landing/v4/ |
 | `landing_variant` | Sự kiện xảy ra trên landing quảng cáo nào (đường dẫn landing), để so hiệu quả từng landing | v4 |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (và `gclid`, `fbclid`, `ttclid` của TikTok, cột riêng trong Yêu cầu tư vấn) | Nguồn quảng cáo lấy từ link (giữ suốt phiên, kể cả khi người xem chuyển trang) | facebook, cpc, vstep-b1-thang12, v4 |

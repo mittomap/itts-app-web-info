@@ -28,7 +28,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`) |
 | Bộ line icon | `A.icon` |
 | 12 ảnh máy tính + 12 ảnh điện thoại (gồm Sổ tay, Hỏi Mentor) | chụp thật từ app (tài khoản mẫu; ảnh APTIS chụp khi học viên mẫu có thêm khóa APTIS), ẩn nút sửa trực tiếp, bánh răng Quản trị và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
-| 4 clip thao tác (học một buổi, đọc hiểu, sổ câu sai) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
+| 6 clip thao tác (học một buổi, đọc hiểu, sổ câu sai, thi thử VSTEP + APTIS) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
 | Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom. Trình duyệt đã tự thu nhỏ (Ctrl −, tỉ lệ màn hình nhỏ) thì web bớt phần thu 90% như app (16/12/2026); chữ nhỏ nhất 12px, theo docs/10 của repo app |
@@ -42,7 +42,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh)
 node scripts/og-image.js                         # ảnh chia sẻ 1200x630 cho Facebook, Zalo (chữ từ noi-dung.json; --thu DIR: trang chủ ở 3 kiểu)
-node scripts/record-clips.js ../ITTs-Appweb     # quay lại 4 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
+node scripts/record-clips.js ../ITTs-Appweb     # quay lại 6 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
 node scripts/build.js                            # dựng các trang HTML, sitemap, robots
 node scripts/kiem-tra.js                         # BẮT BUỘC trước khi đẩy: mở mọi trang web và khung xem trước của Quản trị web (máy tính + điện thoại)
 python3 -m http.server 8000                      # xem thử ở http://localhost:8000
@@ -58,7 +58,8 @@ Khi app thêm màn hình hay tính năng đáng khoe: thêm dòng vào `SHOTS` t
 
 Trang web vẫn là HTML tĩnh; mọi tính năng dưới đây chạy ngay trên trình duyệt người xem (`assets/js/site.js`), chỉ riêng gửi form Đăng ký tư vấn gọi máy chủ `/api/leads`:
 
-- **Xem app chạy**: clip quay thật, tự chạy khi cuộn tới, xem hết một clip tự sang tab sau. Máy bật giảm chuyển động thì không tự chạy.
+- **Xem app chạy**: clip quay thật, tự chạy khi cuộn tới, xem hết một clip tự sang tab sau. Máy bật giảm chuyển động thì không tự chạy. Landing Đăng ký nhanh dùng cùng thành phần cho khối "Học trên app ITTs thế nào?" (17/12/2026).
+- **Chi tiết khóa** (17/12/2026): bấm thẻ khóa hoặc "Xem chi tiết" mở popup (điện thoại trượt từ dưới lên): hợp với ai, học xong làm được gì, học phí, mốc kiểm tra, bước tiếp theo, nút Đăng ký khóa này. Nội dung lấy từ Trang giới thiệu khóa của admin app. Chi tiết, bảng hiệu ứng tương tác: `docs/hieu-ung.md`.
 - **Làm thử**: bài đọc thật của app, chấm đúng sai, tô sáng đoạn chứa đáp án, bé đồng hành nói và giải thích, cộng XP như app.
 - **Lập lộ trình thử**: chọn kỳ thi, trình độ, bậc cần đạt, ngày thi, phút học mỗi ngày; tính khóa nên học, số buổi, số tuần, kịp hay không và học phí tham khảo từ đúng số buổi, giá gói của app.
 - **Quy đổi điểm VSTEP** (trang VSTEP): trung bình 4 kỹ năng làm tròn 0,5, xếp bậc theo bảng Quy đổi điểm của app.
@@ -71,6 +72,8 @@ Trang web vẫn là HTML tĩnh; mọi tính năng dưới đây chạy ngay trê
 - **Early bird**: trong đúng khung giờ cấu hình ở admin app (Bán hàng › Early bird), web hiện thanh mảnh cố định cạnh dưới màn hình (từ 16/12/2026: không hiện ngay khi trang vừa tải, chỉ trượt lên khi người xem đã cuộn qua khoảng 70% màn đầu, cuộn về đầu thì lặn xuống; bản gọn một dòng, điều kiện áp dụng chỉ ghi ở thẻ Học phí; điện thoại: chữ + đồng hồ xếp hai dòng nhỏ bên trái, nút và dấu tắt bên phải) (đếm ngược, nút mở popup chọn sẵn Trọn bộ, nút ẩn nhớ trong phiên; tự lùi xuống khi tới Học phí, Mentor, Lập lộ trình, form; trên điện thoại nút Tư vấn nổi nhích lên trên thanh), gạch giá ở Học phí (Khóa lẻ theo `price`, Trọn bộ theo `priceFull`, Trọn bộ + Mentor không giảm), hiện giá ưu đãi và nút mở trang Khóa học của app; Lập lộ trình tính học phí theo giá ưu đãi. Ngoài khung giờ hoặc đang tắt thì không hiện gì, hết giờ là tự ẩn. Quy tắc giống hệt `A.early()` của app (giờ Việt Nam, chỉ gói App Tự học mua mới). Web đọc bản đồng bộ hằng ngày, sau khi trang tải xong còn đọc thêm `content-data.js` đang chạy của app, nên xuất bản trong admin là web theo ngay, không cần chờ đồng bộ. **Quản trị web › Ưu đãi & ra mắt › Early bird trên web** chọn chế độ: *Theo app* (mặc định, nên dùng vì người học mua trong app thấy đúng giá), *Web tự đặt* (web tự đặt giờ bắt đầu, số giờ, giá; không đọc app; chỉ dùng cho đợt chốt qua tư vấn vì app vẫn bán giá của app) hoặc *Tắt trên web*. Chữ (nhãn, dòng chính, lời giải thích, nút) điền ở web thì thay chữ app ở mọi chế độ, để trống là dùng chữ app. Cấu hình nằm ở `earlyWeb` trong `src/noi-dung.json`.
 
 ## Form đăng ký tư vấn
+
+**Form gọn (từ 17/12/2026, anh duyệt):** bấm nút tư vấn (data-pop rỗng) mở popup dạng gọn: họ tên, số Zalo, "Bạn thi gì?" (không bắt buộc), đồng ý, nút "Nhận tư vấn qua Zalo"; link **Xem giá và chọn gói** mở rộng ngay tại chỗ thành form chi tiết (kỳ thi, một khóa / cả lộ trình, thời hạn, Mentor, mã, giá), giữ tên và số đã gõ. Nút Chọn gói ở Học phí, Lập lộ trình… mở thẳng form chi tiết. Form trên trang (cuối trang, đầu landing v1) cũng gọn: tên, số, kỳ thi không bắt buộc; link Xem giá mở popup chọn gói và chép tên, số, kỳ thi sang. Lead từ popup gọn ghi cột Loại là **"Tư vấn (form gọn)"** (form chi tiết chọn Chưa chắc vẫn là "Tư vấn trước"). Tắt ở Quản trị web › Popup & form đăng ký: ô **Form gọn khi mở từ nút tư vấn** (`leadPop.slim`) và **Form gọn trên trang** (`leadForm.slim`); tắt thì hiện lại Bậc cần đạt, Dự kiến thi, Ghi chú, ô học viên. Khi form gọn bật, ô Dự kiến thi khi nào không hiện (tư vấn viên hỏi qua Zalo).
 
 Form cuối trang có ô **Dự kiến thi khi nào** (nhãn và các lựa chọn sửa ở Quản trị web › Khối giá & đăng ký › Popup & form đăng ký; để trống danh sách là ẩn ô). Bấm "Gửi lộ trình này" ở Lập lộ trình thì ô này tự chọn theo ngày thi đã nhập. Google Sheet nhận thêm các cột Loại, Gói chọn, Khóa, Dự kiến thi, Nút bấm và nguồn quảng cáo (utm, gclid, fbclid): nếu đã triển khai Apps Script bản cũ thì dán lại `scripts/google-apps-script.gs` và xóa dòng tiêu đề cũ trong Sheet.
 

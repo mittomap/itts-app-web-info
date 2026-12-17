@@ -46,9 +46,11 @@ async function token() {
 }
 
 let T;
-async function api(method, url, body) {
+/* GTM giới hạn số lệnh mỗi phút (429 RESOURCE_EXHAUSTED, gặp 17/12/2026 ngay sau khi xuất bản): chờ rồi thử lại, tối đa 4 lần (15, 30, 45, 60 giây) */
+async function api(method, url, body, lan = 0) {
   const r = await fetch(url, { method, headers: { authorization: 'Bearer ' + T, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : {}; } catch (e) { j = { raw: txt.slice(0, 200) }; }
+  if (r.status === 429 && lan < 4) { const s = 15 * (lan + 1); console.log(`  Google báo quá số lệnh mỗi phút, chờ ${s} giây rồi thử lại`); await new Promise((x) => setTimeout(x, s * 1000)); return api(method, url, body, lan + 1); }
   return { ok: r.ok, status: r.status, j };
 }
 /* Lỗi: chỉ in mã và câu báo của Google (không chứa bí mật) */

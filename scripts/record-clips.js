@@ -32,6 +32,17 @@ const FINGER = `#tf{position:fixed;z-index:99999;width:34px;height:34px;margin:-
 #tf.dn{transform:scale(.78)}#tf i{position:absolute;inset:-2px;border-radius:50%;border:3px solid rgba(255,255,255,.95);opacity:0}
 #tf.dn i{animation:tfr .5s ease-out}@keyframes tfr{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}`;
 
+/* Đoạn thi thử dùng chung: trang giới thiệu đề → Bắt đầu thi → về đầu trang thấy đồng hồ chạy → chọn đáp án 2 câu đầu */
+async function mockRun(p, r) {
+  await r.hold(1000);
+  await r.tapText('button', 'Bắt đầu thi');
+  await p.evaluate(() => window.scrollTo(0, 0)); await r.hold(1400);
+  const opts = p.locator('.opts');
+  await r.tap(opts.nth(0).locator('button.opt').nth(1)); await r.hold(1200);
+  await r.scroll(260); await r.hold(500);
+  await r.tap(opts.nth(1).locator('button.opt').nth(2)); await r.hold(1800);
+}
+
 /* Kịch bản từng clip. ctx: { mob, route }, steps(p, rec) chạy các bước, rec.hold(ms) giữ khung. */
 const CLIPS = {
   'hoc-buoi-dien-thoai': {
@@ -71,6 +82,25 @@ const CLIPS = {
       await r.scroll(420);
       await r.tap(p.getByText('Up to 25%'));
       await r.hold(1800);
+    }
+  },
+  /* Thi thử bấm giờ (17/12/2026): mở đề, bấm Bắt đầu thi, đồng hồ đếm ngược chạy, chọn đáp án. Landing Đăng ký nhanh (ý "Thi thử bấm giờ"),
+     bước "Thi thử" của landing Một buổi học dùng clip này thay ảnh thi-thu-vstep / thi-thu-aptis */
+  'thi-thu-vstep-dien-thoai': {
+    mob: true, route: '#/thi-thu/de-1',
+    async steps(p, r) { await mockRun(p, r); }
+  },
+  'thi-thu-aptis-dien-thoai': {
+    mob: true, route: '#/thi-thu',
+    async steps(p, r) {
+      /* Tài khoản mẫu chỉ có VSTEP: cho có thêm khóa APTIS B1 rồi chọn APTIS (cùng cách sync-from-app.js chụp ảnh thi-thu-aptis) */
+      await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
+      await p.waitForTimeout(700);
+      await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 });
+      await p.waitForTimeout(500);
+      if (await p.locator('[data-ex=APTIS][aria-pressed=true]').count() === 0) throw new Error('APTIS: app chưa chuyển sang APTIS');
+      await p.locator('a', { hasText: 'Vào thi' }).first().click(); await p.waitForTimeout(1200);
+      await mockRun(p, r);
     }
   },
   'so-cau-sai-dien-thoai': {

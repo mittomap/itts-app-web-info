@@ -55,7 +55,7 @@ const SHOTS = [
   ['hoi-mentor', '#/hoi-mentor', 'mentor']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
-const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,a[href*="admin"]{display:none!important}'; /* .adm-menu: bánh răng Quản trị trên thanh trên cùng của app (16/12/2026) */
+const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,.toasts,.tpop,a[href*="admin"]{display:none!important}'; /* .adm-menu: bánh răng Quản trị trên thanh trên cùng của app (16/12/2026); .toasts, .tpop: thông báo nổi, bong bóng cạnh chỗ bấm của app (17/12/2026) */
 /* Riêng ảnh Hỏi Mentor: ẩn thanh thử tình huống của bản demo và lời báo nhanh */
 const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 
@@ -70,7 +70,10 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
   const data = await page.evaluate(() => {
     const A = window.App;
     const syl = (id) => (A.SYLLABUS && A.SYLLABUS[id] || []).length;
-    const courses = A.COURSES.map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, sessions: syl(c.id) || c.sessions, mins: A.lessonMins ? A.lessonMins(c.id) : 45 }));
+    /* Trang giới thiệu khóa của app (admin app › Khóa học › Trang giới thiệu): popup Chi tiết khóa trên web đọc phần này */
+    const info = (id) => { const I = (A.COURSE_INFO || {})[id]; if (!I) return null; const L = (x) => (Array.isArray(x) ? x : []).map(String).filter(Boolean);
+      return { from: I.from || '', to: I.to || '', who: I.who || '', can: L(I.can), focus: L(I.focus), checks: (Array.isArray(I.checks) ? I.checks : []).filter((x) => Array.isArray(x) && x[1]).map((x) => [String(x[0] || ''), String(x[1])]), next: I.next || '' }; };
+    const courses = A.COURSES.map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, sessions: syl(c.id) || c.sessions, mins: A.lessonMins ? A.lessonMins(c.id) : 45, info: info(c.id) }));
     const count = (list) => list.reduce((m, t) => { const e = A.examOf(t); m[e] = (m[e] || 0) + 1; return m; }, {});
     const mockExam = (m) => (m.exam || 'VSTEP');
     const mocks = (A.MOCKS || []).reduce((m, t) => { const e = mockExam(t); m[e] = (m[e] || 0) + 1; return m; }, {});
