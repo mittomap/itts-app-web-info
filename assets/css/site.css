@@ -1283,3 +1283,13 @@ html:not(.js) .ci-go{display:none}
 /* Landing v1: dải giá rộng bằng hàng thẻ phía trên; điện thoại: nút rộng hết dải */
 .price-strip.lan-strip{max-width:none;margin-top:16px}
 @media (max-width:560px){.price-strip.lan-strip .btn{width:100%;justify-content:center}}
+/* Form gọn (anh duyệt 17/12): popup mở từ nút tư vấn chỉ hỏi tên, số Zalo, kỳ thi không bắt buộc; link Xem giá và chọn gói hiện đủ câu hỏi */
+.lp-q-ex2,.lp-price{display:none}
+.lp-slim .lp-f>.lp-q:not(.lp-q-ex2),.lp-slim .lp-slot,.lp-slim .lp-code,.lp-slim .lp-note-f,.lp-slim .agree-st,.lp-slim .lp-cart,.lp-slim [data-lp-hold]{display:none}
+.lp-slim .lp-q-ex2{display:block;margin-top:14px}
+.lp-slim .lp-price{display:block;text-align:center;margin:12px 0 0;font-size:14.5px}
+.lp-price .b-link,.ld-price a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font:inherit;font-weight:600;color:var(--ac);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ld-price{margin:12px 0 0;text-align:center;font-size:14.5px;color:var(--muted)}
+.lp2.lp-slim .lp-q-ex2 .lp-l2{padding-left:0}
+@media (max-width:520px){.lp2.lp-slim .lp-sub{display:block}}
+@media (max-width:560px){.dlg.lp-slim .row2{grid-template-columns:1fr}}

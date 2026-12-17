@@ -73,6 +73,8 @@ Trang web vẫn là HTML tĩnh; mọi tính năng dưới đây chạy ngay trê
 
 ## Form đăng ký tư vấn
 
+**Form gọn (từ 17/12/2026, anh duyệt):** bấm nút tư vấn (data-pop rỗng) mở popup dạng gọn: họ tên, số Zalo, "Bạn thi gì?" (không bắt buộc), đồng ý, nút "Nhận tư vấn qua Zalo"; link **Xem giá và chọn gói** mở rộng ngay tại chỗ thành form chi tiết (kỳ thi, một khóa / cả lộ trình, thời hạn, Mentor, mã, giá), giữ tên và số đã gõ. Nút Chọn gói ở Học phí, Lập lộ trình… mở thẳng form chi tiết. Form trên trang (cuối trang, đầu landing v1) cũng gọn: tên, số, kỳ thi không bắt buộc; link Xem giá mở popup chọn gói và chép tên, số, kỳ thi sang. Lead từ popup gọn ghi cột Loại là **"Tư vấn (form gọn)"** (form chi tiết chọn Chưa chắc vẫn là "Tư vấn trước"). Tắt ở Quản trị web › Popup & form đăng ký: ô **Form gọn khi mở từ nút tư vấn** (`leadPop.slim`) và **Form gọn trên trang** (`leadForm.slim`); tắt thì hiện lại Bậc cần đạt, Dự kiến thi, Ghi chú, ô học viên. Khi form gọn bật, ô Dự kiến thi khi nào không hiện (tư vấn viên hỏi qua Zalo).
+
 Form cuối trang có ô **Dự kiến thi khi nào** (nhãn và các lựa chọn sửa ở Quản trị web › Khối giá & đăng ký › Popup & form đăng ký; để trống danh sách là ẩn ô). Bấm "Gửi lộ trình này" ở Lập lộ trình thì ô này tự chọn theo ngày thi đã nhập. Google Sheet nhận thêm các cột Loại, Gói chọn, Khóa, Dự kiến thi, Nút bấm và nguồn quảng cáo (utm, gclid, fbclid): nếu đã triển khai Apps Script bản cũ thì dán lại `scripts/google-apps-script.gs` và xóa dòng tiêu đề cũ trong Sheet.
 
 Chưa cấu hình gì thì form vẫn dùng được: bấm Gửi là trang chép sẵn nội dung đăng ký và mở Zalo của trung tâm để người học dán và gửi.

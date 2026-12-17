@@ -63,6 +63,10 @@ Landing có `<meta name="robots" content="noindex,follow">` và header `X-Robots
 
 Nguồn: [Prep, Cam kết đầu ra VSTEP](https://prepedu.com/vi/vstep/score-guarantee-programme), [Tuổi Trẻ, Từ IELTS, TOEIC sinh viên rẽ sang thi VSTEP](https://tuoitre.vn/tu-ielts-toeic-sinh-vien-re-sang-thi-vstep-20240525083525688.htm), [Prep, Lệ phí thi Aptis](https://prepedu.com/vi/blog/le-phi-thi-aptis), [Aptis Trainer trên App Store](https://apps.apple.com/app/id6756222548), [Meta, Unrealistic outcomes](https://transparency.meta.com/policies/ad-standards/deceptive-content/unrealistic-outcomes), [Meta, Non-functional landing page](https://transparency.meta.com/policies/ad-standards/product-format-specific-policies/non-functional-landing-page/), [Google Ads, Evaluate the performance of your landing pages](https://support.google.com/google-ads/answer/7543502), [Google Ads, Mobile speed score](https://support.google.com/google-ads/answer/9238823). Ghi chú: một số trang (prepedu.com, transparency.meta.com) không mở được từ máy làm việc, phần tóm tắt dựa trên kết quả tìm kiếm.
 
+## Form gọn theo mục đích bấm (17/12/2026, anh duyệt phác thảo)
+
+Nút tư vấn mở form gọn (tên, số Zalo, kỳ thi không bắt buộc), link "Xem giá và chọn gói" mở rộng thành form chi tiết; nút chọn gói mở thẳng form chi tiết. Áp cho trang chính và 5 landing (README mục Form đăng ký tư vấn). Chuyên gia CRO: giữ 1 câu kỳ thi tùy chọn, giữ tên/số khi mở rộng, so sánh theo số đơn chốt chứ không chỉ số lead (cột Loại "Tư vấn (form gọn)"), sale cần mẫu tin Zalo mở đầu hỏi trình độ và ngày thi. Người duyệt độc lập bắt: kỳ thi bị nhớ sai khi bấm lại link Xem giá, tên/số không chép đè, mở lại sau khi mở rộng không về dạng gọn, link nhỏ hơn 44px, ô trùng trong Quản trị web, câu ra mắt bị ẩn nhầm (đã sửa hết). Chưa làm: nút Quay lại điện thoại sau khi mở rộng đóng cả popup thay vì về dạng gọn.
+
 ## v1 thêm ảnh app và dải giá (17/12/2026, anh chọn)
 
 Anh hỏi sao v1 ngắn: v1 cố ý ngắn cho người đã biết trung tâm (quảng cáo nhắm lại, quảng cáo lấy số). Anh chọn thêm cho người lạ:
