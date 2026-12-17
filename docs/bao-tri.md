@@ -33,7 +33,7 @@ Kể cả khi quá hạn, web **đang chạy vẫn sống**: Vercel chỉ chặn
 
 ## 3. Những gì đã làm để web bền (17/12/2026)
 
-- **Khóa cứng phiên bản:** thư viện ghi đúng số bản trong `package.json` (không có `^`), cài bằng `npm ci` theo `package-lock.json` ở mọi nơi (Vercel, Actions). Công cụ dùng trong máy chạy tự động cũng khóa bản: Playwright `1.66.0`, Vercel CLI `69.4.0`, Postgres `16` (kiểm thử), `17` (sao lưu).
+- **Khóa cứng phiên bản:** thư viện ghi đúng số bản trong `package.json` (không có `^`), cài bằng `npm ci` theo `package-lock.json` ở mọi nơi (Vercel, Actions). Công cụ dùng trong máy chạy tự động cũng khóa bản: Playwright `1.66.0`, Vercel CLI `69.4.0`, Postgres `16` (kiểm thử), `18` (sao lưu; phải cùng hoặc mới hơn bản của Neon, hiện là 18).
 - **Không bật cập nhật tự động** (Dependabot hay tương tự). Lý do: repo không có bước duyệt tự động trước khi vào `main`, tự cập nhật không chắc 100% không gây lỗi. Thay vào đó báo cáo sức khỏe hằng ngày **chỉ báo** khi thư viện máy chủ có lỗ hổng mức cao.
 - **Không dựng và đăng lại khi không có gì đổi:** lượt đồng bộ mỗi sáng chỉ đăng web khi app có commit mới hoặc có nội dung vừa xuất bản. Ít lần đăng = ít dịp hỏng.
 - **Workflow hỏng không làm hỏng web:** mọi bước đăng web đều nằm sau bước kiểm tra; kiểm tra lỗi thì dừng, web giữ bản cũ. Đồng bộ ảnh hay quay clip lỗi thì giữ ảnh, clip cũ.
