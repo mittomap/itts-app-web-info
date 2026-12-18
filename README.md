@@ -25,7 +25,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Mentor lẻ, module, chấm Mock | Chỉ bán trong app, web không đưa bảng giá (vẫn đồng bộ `mentor`, `modules` để dùng khi cần) |
 | Hotline, email, website, 5 cơ sở | admin app › Cài đặt › Thông tin trung tâm (`CONTACT`) |
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin app › Trải nghiệm học viên › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |
-| Họa tiết nền theo bé | Đã bỏ trên app và web (18/12/2026, app docs/10 mục 35: họa tiết lặp không nằm sau chữ, nút, ảnh bé). `sync-from-app.js` vẫn đọc `--bdm` vào `patterns` nhưng `site.css` không dùng |
+| Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`). Chỉ trải quanh vùng hình (ảnh app `.devices`, `.stage`, hình bé `.buddy .big`, ảnh landing v2/v5), không sau chữ, nút (app docs/10 mục 35, 18/12/2026) |
 | Bộ line icon | `A.icon` |
 | 12 ảnh máy tính + 12 ảnh điện thoại (gồm Sổ tay, Hỏi Mentor) | chụp thật từ app (tài khoản mẫu; ảnh APTIS chụp khi học viên mẫu có thêm khóa APTIS), ẩn nút sửa trực tiếp, bánh răng Quản trị và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
 | 11 clip thao tác (học một buổi, đọc hiểu, sổ câu sai, lộ trình, thi thử VSTEP + APTIS; điện thoại và máy tính) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |

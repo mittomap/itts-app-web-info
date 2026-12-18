@@ -134,7 +134,7 @@
     const DEF = BUD[S.buddy] ? S.buddy : D.buddies[0].id; /* bé mặc định: chọn trong quản trị › Cài đặt chung */
     const art = (id, mood = 'hi', cls = '') => BUD[id].art[mood].replace('<svg class="mascot"', `<svg class="mascot${cls ? ' ' + cls : ''}"`).replace(/ width="56" height="56"/, '').replace(/ style="flex:none"/, '');
     const accentCss = (a) => `--bac:${a.ac};--bacD:${a.acD};--bacT:${a.acT};--bacI:${a.acI}`;
-    const themeCss = D.buddies.map((b) => `html[data-bd=${b.id}]{${accentCss(b.accent)}}`).join('\n');
+    const themeCss = D.buddies.map((b) => `html[data-bd=${b.id}]{${accentCss(b.accent)};--bdm:${(D.patterns || {})[b.id] || 'none'}}`).join('\n');
     const line = (k, i = 0) => { const L = (BUD[DEF].lines || {})[k] || [BUD[DEF][k] || BUD[DEF].hi]; return String(L[i % L.length]).replace('{n}', '4'); };
 
     /* ---------- Ảnh: 'may-tinh/ten' hoặc 'dien-thoai/ten' (ảnh chụp app có sẵn), hoặc đường dẫn/https tới ảnh khác ---------- */
