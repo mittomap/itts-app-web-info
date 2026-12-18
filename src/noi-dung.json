@@ -1075,7 +1075,7 @@
   {
    "g": 1,
    "q": "Có được học thử trước khi đóng tiền không?",
-   "a": "Có. Trên trang này bạn làm thử được vài câu. Trong app, mỗi khóa học thử miễn phí {trialSes} buổi đầu, mỗi module dùng thử vài bài đầu; các buổi sau mở khi bạn có khóa còn hạn. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên."
+   "a": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi khóa, {luyenThu} đề luyện mỗi kỹ năng và {thiThuThu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí thì dùng thử thêm vài bài đầu mỗi module và hỏi Mentor {freeAsks} câu. Các buổi sau mở khi bạn có khóa còn hạn. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên."
   },
   {
    "g": 2,
@@ -1391,7 +1391,7 @@
  "reviewsSource": "",
  "leadPop": {
   "badge": "Đăng ký học",
-  "title": "Chọn gói, trung tâm nhắn Zalo kích hoạt cho bạn",
+  "title": "Chọn gói, tư vấn viên nhắn Zalo hướng dẫn thanh toán và vào học",
   "badgeTv": "Tư vấn miễn phí",
   "titleTv": "Cần tư vấn thêm?",
   "sub": "Trả lời 3 câu để xem gói và giá hợp với bạn. Chưa chắc thì chọn nhận tư vấn miễn phí.",
@@ -1454,7 +1454,7 @@
   "on": true,
   "tag": "Khi bạn cần người kèm",
   "h": "Mentor giải đáp và chữa bài cùng bạn",
-  "p": "Bí câu nào, muốn biết bài viết sai đâu? Xếp hàng gọi video với Mentor ngay trong app, {mentorHours} mỗi ngày, từ tháng 1/2027.",
+  "p": "Bí câu nào, muốn biết bài viết sai đâu? Xếp hàng gọi video với Mentor ngay trong app, {mentorHours} mỗi ngày.",
   "btn": "Chọn Trọn bộ + Mentor",
   "points": [
    "Đến lượt, app báo bạn vào phòng; mỗi lượt tối đa {mentorTurn} phút",
@@ -1781,7 +1781,7 @@
    "Rút lại sự đồng ý bất cứ lúc nào (nhận tư vấn, Hỏi Mentor, cookie đo lường). Việc rút lại không ảnh hưởng đến những gì đã xử lý hợp lệ trước đó.",
    "Yêu cầu tạm ngừng hoặc hạn chế xử lý, phản đối việc dùng dữ liệu để quảng cáo.",
    "Khiếu nại với trung tâm, và với cơ quan nhà nước có thẩm quyền nếu bạn thấy quyền của mình bị xâm phạm.",
-   "Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.",
+   "Tự xóa tài khoản, dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.",
    "Để thực hiện các quyền trên, bạn liên hệ theo mục 11. Trung tâm có thể hỏi thêm để xác nhận đúng là bạn, và sẽ trả lời trong 15 ngày; việc phức tạp có thể lâu hơn nhưng không quá thời hạn pháp luật cho phép, và trung tâm sẽ báo bạn lý do."
   ],
   "extra": [
@@ -1799,7 +1799,7 @@
    },
    {
     "h": "8. Người dưới 16 tuổi",
-    "p": "Theo pháp luật về bảo vệ dữ liệu cá nhân, thông tin của người dưới 16 tuổi chỉ được xử lý khi có đồng ý của cha mẹ hoặc người giám hộ. Nếu bạn dưới 16 tuổi, hãy nhờ cha mẹ hoặc người giám hộ đồng ý trước khi gửi form hoặc câu hỏi cho Mentor. Cha mẹ, người giám hộ có thể liên hệ theo mục 11 để xem, sửa, xóa dữ liệu của con."
+    "p": "Theo pháp luật về bảo vệ dữ liệu cá nhân, thông tin của người dưới 16 tuổi chỉ được xử lý khi có đồng ý của cha mẹ hoặc người giám hộ. Nếu bạn dưới 16 tuổi, hãy nhờ cha mẹ hoặc người giám hộ đồng ý trước khi gửi form, tạo tài khoản trong app hoặc gửi câu hỏi cho Mentor. Cha mẹ, người giám hộ có thể liên hệ theo mục 11 để xem, sửa, xóa dữ liệu của con."
    },
    {
     "h": "9. Cookie và công cụ đo lường",
@@ -1816,7 +1816,7 @@
   "s2h": "2. Khi bạn đăng ký tư vấn hoặc liên hệ trung tâm",
   "s2": "Khi bạn gửi form, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, kỳ thi, nhu cầu học, ghi chú). Trung tâm dùng thông tin này để liên hệ tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ bạn trong quá trình học. Bấm Gửi form là bạn đồng ý cho trung tâm dùng thông tin vào các việc trên. Trung tâm không bán thông tin của bạn và không chia sẻ cho bên khác để quảng cáo. Nếu muốn gửi bạn tin khuyến mãi, trung tâm sẽ hỏi ý bạn riêng và bạn có thể từ chối bất cứ lúc nào.",
   "s3h": "3. Dữ liệu trong app học",
-  "s3": "App hiện chưa có tài khoản, chưa đăng nhập. Tiến độ học, câu sai, bài làm, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ. Ghi âm luyện nói chỉ nằm trên máy bạn. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này mất. Thanh toán trong app hiện chỉ là mô phỏng, app không nhận thông tin thẻ hay tài khoản ngân hàng. Riêng phần Hỏi Mentor có gửi dữ liệu lên máy chủ, xem mục 5. Khi app có tài khoản và đồng bộ dữ liệu, trung tâm sẽ cập nhật chính sách này trước khi áp dụng.",
+  "s3": "App có tài khoản học viên: khi tạo tài khoản, bạn nhập họ tên, số điện thoại và mật khẩu. Ở bản hiện tại, tài khoản cùng tiến độ học, câu sai, bài làm, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ; trung tâm không nhận họ tên, số điện thoại này (chỉ dùng để đăng nhập trên máy đó và điền sẵn ở trang thanh toán; riêng tên được gửi cho Mentor khi bạn đồng ý, xem mục 5). Mật khẩu không lưu dạng chữ thường nhưng chỉ được mã hóa đơn giản, nên hãy đặt mật khẩu riêng cho app. Học trên máy dùng chung thì nên đăng xuất và xóa dữ liệu trang web của app khi xong. Muốn xóa tài khoản và toàn bộ dữ liệu học, bạn xóa dữ liệu trang web của app trong cài đặt trình duyệt; trung tâm không giữ bản sao. Ghi âm luyện nói chỉ nằm trên máy bạn. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này mất. Thanh toán trong app hiện chỉ là mô phỏng, app không nhận thông tin thẻ hay tài khoản ngân hàng. Riêng phần Hỏi Mentor có gửi dữ liệu lên máy chủ, xem mục 5. Khi app lưu tài khoản và tiến độ lên máy chủ để học trên nhiều máy, trung tâm sẽ cập nhật chính sách này trước khi áp dụng và hỏi ý bạn trước khi chuyển dữ liệu đang có trên máy lên máy chủ.",
   "s4h": "4. Quyền của bạn",
   "s5h": "11. Liên hệ về dữ liệu cá nhân",
   "foot": "Trung tâm xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và các quy định liên quan của Việt Nam. Khi chính sách thay đổi, trung tâm cập nhật trang này và ngày cập nhật ở đầu trang; thay đổi quan trọng về loại dữ liệu hay mục đích sử dụng sẽ được báo trước và hỏi lại sự đồng ý của bạn khi cần.",

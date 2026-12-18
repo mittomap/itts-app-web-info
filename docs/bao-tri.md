@@ -153,17 +153,18 @@ Khóa chỉ cho phép bấm chạy việc tự động của đúng repo web; l�
 
 **Kỹ thuật:** `server/app.js` (`triggerBuild` gọi `POST /repos/.../actions/workflows/dong-bo-app.yml/dispatches` với ô `chi_dung` = không chụp lại ảnh app; `buildState` hỏi GitHub trạng thái lượt chạy, nhớ 15 giây; `POST /api/content/build` cho nút Thử lại). Cột `build_at`, `build_err` của `web_content_versions` (migration `005_xuat-ban-ngay.sql`). Chỉ bản Vercel production mới gọi GitHub (máy dev, kiểm thử, preview không đăng web thật). Nhiều lần bấm liền nhau: GitHub chỉ giữ một lượt chờ (`concurrency: dong-bo`), lượt sau lấy bản mới nhất.
 
-## 10. VIỆC CHỜ (quan trọng, anh dặn 17/12/2026): sửa web theo trang Khóa học mới của app
+## 10. Web theo app sau khi app "coi như đã ra mắt" (18/12/2026)
 
-App đang cho anh xem thử 3 kiểu trang Khóa học (A bảng lộ trình, D chọn theo mục tiêu, E bản đồ tuyến; F thanh thời gian anh đã bỏ 18/12; app repo `docs/02`, `docs/04`). Anh nói **web chưa chốt nên chưa sửa web**, nhưng phải ghi lại:
+Anh bỏ lệnh chờ (18/12/2026): web đồng bộ theo app hiện tại, app đổi thì cập nhật tiếp. Còn để ý:
 
-- **Khi anh chốt kiểu trang Khóa học trên app, phải cập nhật web giới thiệu theo**: nội dung nói về lộ trình, khóa và cách chọn khóa (trang chủ, `/vstep/`, `/aptis/`, landing), ảnh chụp lộ trình lấy từ app thật (chụp lại bằng `scripts/sync-from-app.js` khi cần), và Quản trị web nếu có ô mới.
-- App đã thêm khóa **VSTEP B2 Cấp tốc** (`vstep-b2ct`, số liệu tạm chờ Sheet sale): khi sale chốt, kiểm web có nói tới khóa này chưa (bảng khóa, học phí, so sánh khóa thường và cấp tốc).
-- Mỗi khóa trên app có dòng "Cách học" (trường `way`: có học nền không, tự học, số đề thi thử, chấm bài): web nên dùng cùng cách nói khi so khóa thường và khóa cấp tốc.
-- Xong thì xóa mục này và ghi vào Nhật ký.
+- **Trang Khóa học của app** (kiểu A/D/E, mặc định D) và **màn khách** (thread [app] khách/đăng nhập đang làm: khách chỉ thấy Trang chủ, Luyện tập, Thi thử; tab Khóa học thành "Khóa của tôi") chưa chốt: web chưa có ảnh trang Khóa học. Khi chốt, thêm ảnh vào `SHOTS` (`sync-from-app.js`), `IMGS`/`IMG_NAME` (`assets/admin/admin.js`) và một thẻ `feats` nếu cần.
+- **Luồng mua trên web vẫn là form tư vấn** (tư vấn viên nhắn Zalo hướng dẫn thanh toán): trang thanh toán của app còn là mô phỏng (QR minh họa, chưa có máy chủ). Khi app có cổng thanh toán thật (VietQR), đổi nút Chọn gói trên web sang trang thanh toán của app, sửa `sections.hoc-phi.trust`, `leadPop.title`, `seoDesc` trang Học phí, hỏi đáp "đăng ký thế nào".
+- **Chính sách bảo mật mục 3** nói tài khoản app lưu trên trình duyệt: khi app lưu tài khoản lên máy chủ hoặc có nút xóa tài khoản, sửa lại mục này.
+- Mục "Ra mắt app" (`launch.*`) giữ TẮT: chữ trong đó (1/2027, kích hoạt, giữ chỗ) đã cũ.
 
 ## Nhật ký
 
+- 18/12/2026: đồng bộ web theo app mới (anh bỏ lệnh chờ): lấy lại dữ liệu + chụp lại 24 ảnh app; bỏ "từ tháng 1/2027" ở khối Mentor; hỏi đáp học thử theo chế độ khách (`{luyenThu}`, `{thiThuThu}`); popup đăng ký bỏ chữ "kích hoạt"; chính sách bảo mật mục 3 có tài khoản app; nút mở app thêm `?ky=`.
 - 17/12/2026: nâng Node 20 → 26 (khớp cài đặt project Vercel) và các action GitHub (Node 20 hết hỗ trợ 30/4/2026; Vercel chặn đăng bản Node 20 từ 1/10/2026). Khóa cứng phiên bản thư viện, công cụ; không bật tự cập nhật. Lượt đồng bộ hằng ngày không đổi gì thì không đăng lại. Thêm kiểm tra sức khỏe mỗi sáng có báo cáo, sao lưu giữ 90 ngày kèm thử khôi phục, giữ lịch chạy khi lâu không ai sửa. Ảnh chia sẻ dùng phông tự host.
 - 17/12/2026: Thư viện ảnh (tải ảnh lên Quản trị web, bảng `web_images`, `docs/anh-tai-len.md`); địa chỉ app gom về một ô Địa chỉ app học, CSP tự theo (mục 7).
 - 17/12/2026: đo phút GitHub Actions của 2 repo (mục 8). Cả 2 công khai nên miễn phí; báo cáo sức khỏe thêm mục cảnh báo nếu repo bị chuyển riêng tư.

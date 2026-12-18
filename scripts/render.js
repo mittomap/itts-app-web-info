@@ -67,7 +67,8 @@
     /* Địa chỉ app: MỘT ô duy nhất (Quản trị web › Cài đặt › Liên kết và form › Địa chỉ app học). Mọi nút mở app, Early bird đọc content-data.js của app
        đều lấy từ đây; build.js lấy gốc (origin) của ô này ghi vào CSP script-src trong vercel.json, máy chủ tự thêm vào CSP trang quản trị. */
     const APP = /^https:\/\/[^\s"'<>]+$/.test(String(S.appUrl || '').trim()) ? String(S.appUrl).trim().replace(/\/?$/, '/') : ''; /* chỉ nhận https:// (chặn javascript:...); sai thì link về '#/', kiem-tra.js báo lỗi */
-    const appLink = (hash = '#/') => APP + hash;
+    /* Trang kỳ thi, landing có kỳ thi: thêm ?ky=vstep|aptis để trang khách của app chọn sẵn đúng kỳ thi (app đọc ở views/pages.js, 18/12/2026) */
+    const appLink = (hash = '#/') => APP + (VARS && /^(VSTEP|APTIS)$/.test(VARS.ex) ? '?ky=' + VARS.ex.toLowerCase() : '') + hash;
     /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở Quản trị web › Ưu đãi & ra mắt › Ra mắt app */
     const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
     const launchNote = (cls = '') => PRE_LAUNCH ? `<p class="lp-hold lp-launch${cls ? ' ' + cls : ''}">${ic('calendar', 14)}<span${K('launch.note')}>${T(LN.note)}</span></p>` : '';
@@ -102,7 +103,7 @@
       VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth, hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || 'VSTEP hay APTIS', titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? byExam(ex).map((c) => c.name).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' }; { const L = ex ? byExam(ex) : D.courses, v = L.length && L.every((c) => +c.minsText && c.minsText === L[0].minsText) ? +L[0].minsText : 0; VARS.minsLen = v && v % 60 === 0 ? v / 60 + ' giờ' : ''; }
       { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
       /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00" (+ phòng có giờ riêng, vd. "Phòng đặc biệt mở thêm 12:00–15:00, 20:00–22:00"), {mentorTurn} = số phút mỗi lượt */
-      { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.trialSes = D.trialSes == null ? 1 : D.trialSes; VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
+      { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.trialSes = D.trialSes == null ? 1 : D.trialSes; { const GT = D.guestTry || {}; VARS.luyenThu = GT.practice == null ? 1 : GT.practice; VARS.thiThuThu = GT.mocks == null ? 1 : GT.mocks; } VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
       /* Giá tự động cho chữ (hỏi đáp, lời dẫn): luôn theo giá đang đặt trong app */
       { const P = (D.plans || []).slice().sort((a, b) => a.months - b.months), Bd = D.bundles || [], M = D.mentor || {}, md = (D.modules || []).map((m) => +m.price).filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
         /* 17/12/2026 (anh: giá phải tự đồng bộ, sửa MỘT chỗ là bảng giá trong admin app): mọi số giá, số tháng, quà tặng trong chữ dùng biến, không viết tay.
@@ -823,7 +824,6 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
     function examPage(ex) {
       PRE = '../'; PG = 'exam'; setVars(ex);
       const X = (C.exams || {})[ex] || {}, slug = ex.toLowerCase() + '/', k = `exams.${ex}`;
-      const mainC = byExam(ex).find((c) => courseInfo(ex, c.id)[0].main) || byExam(ex)[0];
       HASTRY = on('lam-thu') && !!gameBlock(); // trang chủ, trang kỳ thi dựng Hỏi đáp trước khối Học thử
       const [faqHtml, faqList] = faqSec(ex);
       const body = `<div class="hero-band"><div class="wrap">
@@ -852,7 +852,7 @@ ${extras()}
 ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), { h2: X.formatH2, hkey: k + '.formatH2' }) : ''}
 ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock() + ctaRow('quyDoi', 'Biết bậc mình cần rồi?', 'Chọn khóa vừa sức', 'le', ex)) : ''}
 ${faqHtml}
-${on('dang-ky') ? endBlock(ex, '#/khoa-hoc/' + mainC.id) : ''}`;
+${on('dang-ky') ? endBlock(ex, '#/') : ''}`;
       return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), ogOwn: X.ogImage, og: ogSpec('og-' + ex.toLowerCase(), X, { ogH: X.h1, ogShot: 'luyen-tap-' + ex.toLowerCase(), ogShot2: 'thi-thu-' + ex.toLowerCase() }), title: X.seoTitle, desc: X.seoDesc,
         body, ld: [courseLd(ex)].concat(faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
     }
