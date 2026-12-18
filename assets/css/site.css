@@ -108,7 +108,7 @@ ul{margin:0;padding:0}
 
 /* ---------- Đầu trang (khung chào giống Trang chủ app) ---------- */
 .hero-band{position:relative;overflow:hidden;background:linear-gradient(115deg,var(--card) 38%,color-mix(in srgb,var(--acT) 90%,var(--card)));border-bottom:1px solid color-mix(in srgb,var(--ac) 18%,var(--line));transition:background .3s,border-color .3s;padding:clamp(8px,2vw,24px) 0 clamp(64px,7vw,88px)}
-.hero-band::before{content:"";position:absolute;inset:0 0 0 50%;background-image:var(--bdm,none);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%);mask-image:linear-gradient(90deg,transparent,#000 50%);pointer-events:none}
+/* Họa tiết lặp theo bé (--bdm) đã bỏ 18/12/2026, theo app docs/10 mục 35: họa tiết không nằm sau chữ, nút, ô bấm, ảnh bé (anh thấy rối mắt) */
 .hero-band>.wrap{position:relative}
 .hero-band+.wrap .stats{position:relative;margin-top:calc(-1 * clamp(40px,4.5vw,52px));box-shadow:0 10px 30px -12px rgba(31,36,48,.18)}
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(16px,3vw,40px) 0 0}
@@ -122,7 +122,7 @@ ul{margin:0;padding:0}
 .hero .chk svg{color:var(--grnI);width:18px;height:18px}
 .hero-hi{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .hero-hi .mascot{width:56px;height:56px}
-@media (max-width:900px){.hero{grid-template-columns:1fr}.hero-band::before{inset:auto 0 0 0;height:340px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
 
 /* Khung thiết bị chứa ảnh chụp app */
 .devices{position:relative;padding:0 0 28px 0}
@@ -198,7 +198,7 @@ main{display:block}
 
 /* Bé đồng hành */
 .buddy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,4vw,40px);position:relative;overflow:hidden;background:linear-gradient(115deg,var(--card) 45%,color-mix(in srgb,var(--acT) 90%,var(--card)))}
-.buddy::before{content:"";position:absolute;inset:0 0 0 62%;background-image:var(--bdm,none);background-size:64px 64px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+
 .buddy>*{position:relative}
 .buddy .big{order:2;padding-right:clamp(0px,3vw,40px)}
 .buddy .big .mascot{width:clamp(140px,18vw,200px);height:auto;aspect-ratio:1}
@@ -206,7 +206,7 @@ main{display:block}
 .buddy .lines{display:flex;flex-direction:column;gap:10px;margin:18px 0}
 .buddy .lines .bd-bub{align-self:flex-start;max-width:520px}
 .buddy .lines small{display:block;font-size:12px;color:var(--faint);font-weight:600;margin-bottom:2px}
-@media (max-width:700px){.buddy{grid-template-columns:1fr;justify-items:center;text-align:center}.buddy .big{order:0;padding:0}.buddy .sh-seg button small{display:none}.buddy .sh-seg button{padding:6px 12px 6px 6px;white-space:nowrap}.buddy .lines .bd-bub{align-self:stretch!important}.buddy::before{inset:0 0 60% 0}.buddy .lines .bd-bub{align-self:center;text-align:left}.buddy .sh-seg{max-width:100%;overflow-x:auto}}
+@media (max-width:700px){.buddy{grid-template-columns:1fr;justify-items:center;text-align:center}.buddy .big{order:0;padding:0}.buddy .sh-seg button small{display:none}.buddy .sh-seg button{padding:6px 12px 6px 6px;white-space:nowrap}.buddy .lines .bd-bub{align-self:stretch!important}.buddy .lines .bd-bub{align-self:center;text-align:left}.buddy .sh-seg{max-width:100%;overflow-x:auto}}
 
 /* Khóa học */
 .course{padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -355,9 +355,9 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .scr>video.clip{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
 .laptop video.clip{border-radius:6px 6px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top}
 
-/* Sân khấu: nền họa tiết theo bé, thiết bị ở giữa, chú thích nổi quanh (lấp khoảng trắng hai bên điện thoại) */
+/* Sân khấu: nền nhạt theo bé, thiết bị ở giữa, chú thích nổi quanh (lấp khoảng trắng hai bên điện thoại) */
 .stage{position:relative;width:100%;display:flex;justify-content:center;align-items:center;padding:clamp(28px,4vw,48px) clamp(16px,3vw,40px);border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--acT) 85%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--ac) 16%,var(--line));isolation:isolate}
-.stage::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--bdm,none);background-size:64px 64px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse at center,transparent 30%,#000 75%);mask-image:radial-gradient(ellipse at center,transparent 30%,#000 75%);z-index:-1;pointer-events:none}
+
 .stage-ph .phone{width:min(270px,62%)}
 .stage-lap .laptop{width:100%}
 .co{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;max-width:min(250px,48%);padding:9px 14px 9px 9px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px -10px rgba(18,21,28,.28);font-size:14px;line-height:1.35;color:var(--ink2);animation:bob 5s ease-in-out infinite}
@@ -478,7 +478,6 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .opt.good{border-color:var(--grn);box-shadow:0 3px 0 var(--grn);background:var(--grnT);color:var(--grnI)}
 .opt.bad{border-color:var(--red);box-shadow:0 3px 0 var(--red);background:var(--redT);color:var(--redI);animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-
 
 /* Danh hiệu sưu tầm */
 .titles{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -1134,7 +1133,6 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
   .lan-cmp td::before{content:attr(data-l);color:var(--mute)}
   .lan-cmp td.best{background:color-mix(in srgb,var(--acT) 60%,transparent)}
   .lan-v1 .hero-txt .chk{display:none}
-  .lan-v1.hero-band::before{display:none}
 }
 @media (max-width:520px){
   .lan-hero .acts{flex-direction:column;align-items:stretch}
@@ -1143,9 +1141,9 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 
 /* 16/12/2026: không dùng viền màu để nhấn (thẻ khóa nên học, thẻ giá Nên chọn, module, Mentor, dòng tổng trong popup, Gói gợi ý, thanh Early bird): nhấn bằng nền nhạt + nhãn chữ, theo nguyên tắc thiết kế docs/10 repo app */
 /* Landing, soát 17/12/2026: v1 đặt 3 dòng yên tâm ngay dưới tiêu đề (máy tính dùng chỗ trống cạnh form), bản dưới chỉ còn trên điện thoại;
-   Một buổi học: thẻ bước gọn hơn; điện thoại: họa tiết nền đầu trang không đè lên chữ */
+   Một buổi học: thẻ bước gọn hơn */
 .lan-trust-hero{grid-template-columns:1fr;gap:8px;margin-top:22px;max-width:460px}
-.lan-trust-hero li{background:color-mix(in srgb,var(--card) 80%,transparent);padding:9px 12px;font-size:13.5px}
+.lan-trust-hero li{padding:9px 12px;font-size:13.5px}
 .lan-trust-low{display:none}
 .lan-tl li{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);padding:clamp(16px,2.4vw,24px) clamp(18px,3vw,32px)}
 .lan-tl li.rev{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
@@ -1153,8 +1151,6 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 .lan-tl{gap:clamp(16px,2.4vw,24px)}
 @media (max-width:900px){
   .lan-trust-hero{display:none}.lan-trust-low{display:grid}
-  .lan .hero-band::before{height:150px}
-  .lan-v3.hero-band::before{display:none}
 }
 @media (max-width:760px){
   .lan-tl li,.lan-tl li.rev{grid-template-columns:1fr}
@@ -1178,9 +1174,8 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 @media (min-width:861px){.plan>h3{min-height:2.6em}}
 /* Nút chọn trong Lập lộ trình, link Đăng ký khóa này: vùng bấm 44px trên điện thoại (cả web) */
 @media (max-width:560px){.sh-seg.sm button{min-height:44px}.course .lk{display:inline-flex;align-items:center;min-height:44px}}
-/* Landing: 3 dòng yên tâm ở đầu v1 thành danh sách cùng nhịp dòng đánh dấu; họa tiết nền nhẹ hơn để không tranh với form, ảnh */
+/* Landing: 3 dòng yên tâm ở đầu v1 thành danh sách cùng nhịp dòng đánh dấu */
 .lan-trust-hero li{background:none;padding:2px 0;font-size:14px}
-.lan .hero-band::before{opacity:.5}
 .lan-tl{max-width:none}
 .lan-tl-pic .phone{width:min(200px,60%)}
 .lan-fl p a{display:inline-flex;align-items:center;min-height:36px}
