@@ -155,7 +155,7 @@ Khóa chỉ cho phép bấm chạy việc tự động của đúng repo web; l�
 
 ## 10. VIỆC CHỜ (quan trọng, anh dặn 17/12/2026): sửa web theo trang Khóa học mới của app
 
-App đang cho anh xem thử 4 kiểu trang Khóa học (A bảng lộ trình, D chọn theo mục tiêu, E bản đồ tuyến, F thanh thời gian; app repo `docs/02`, `docs/04`). Anh nói **web chưa chốt nên chưa sửa web**, nhưng phải ghi lại:
+App đang cho anh xem thử 3 kiểu trang Khóa học (A bảng lộ trình, D chọn theo mục tiêu, E bản đồ tuyến; F thanh thời gian anh đã bỏ 18/12; app repo `docs/02`, `docs/04`). Anh nói **web chưa chốt nên chưa sửa web**, nhưng phải ghi lại:
 
 - **Khi anh chốt kiểu trang Khóa học trên app, phải cập nhật web giới thiệu theo**: nội dung nói về lộ trình, khóa và cách chọn khóa (trang chủ, `/vstep/`, `/aptis/`, landing), ảnh chụp lộ trình lấy từ app thật (chụp lại bằng `scripts/sync-from-app.js` khi cần), và Quản trị web nếu có ô mới.
 - App đã thêm khóa **VSTEP B2 Cấp tốc** (`vstep-b2ct`, số liệu tạm chờ Sheet sale): khi sale chốt, kiểm web có nói tới khóa này chưa (bảng khóa, học phí, so sánh khóa thường và cấp tốc).
