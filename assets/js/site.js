@@ -477,7 +477,7 @@
       var cta = out('cta'); if (cta) { cta.dataset.pop = useFull ? 'full' : plan ? String(plan.months) : ''; cta.dataset.exam = st.ex; if (!useFull && pk[0]) cta.dataset.course = pk[0].id; else delete cta.dataset.course; }
       var cost = pkName ? pkName + ' ' + vnd(pkPrice) : '';
       var say = out('say');
-      say.textContent = cls === 'ok' ? line('ok') + ' ' + (PT.sayOk || 'Nhịp này vừa sức, mình bắt đầu thôi nha!') : cls === 'no' ? (PT.sayNo || 'Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.') : (PT.sayMid || 'Giữ đều mỗi ngày một buổi ngắn nha. Vào app nhập ngày thi để có lịch chi tiết.');
+      say.textContent = cls === 'ok' ? line('ok') + ' ' + (PT.sayOk || 'Nhịp này vừa sức, mình bắt đầu thôi nha!') : cls === 'no' ? (PT.sayNo || 'Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.') : (PT.sayMid || 'Giữ nhịp học đều theo lộ trình nha. Vào app nhập ngày thi để có lịch chi tiết.');
       var svg = $('.pl-say svg.mascot', box); if (svg && BD) swapArt(svg, cls === 'ok' ? 'win' : cls === 'no' ? 'think' : 'ok');
       box._sum = 'Kỳ thi ' + st.ex + ', trình độ ' + (st.now === '0' ? 'mới bắt đầu' : st.now) + ', cần ' + st.goal + (date.value ? ', thi ngày ' + date.value.split('-').reverse().join('/') : '') + '. Lộ trình gợi ý: ' + pk.map(function (c) { return c.name; }).join(' → ') + ' (' + sessions + ' buổi, học ' + min + ' phút × ' + days + ' ngày/tuần ≈ ' + weeks + ' tuần)' + (cost ? '. Gói gợi ý: ' + cost : '') + '.';
     };

@@ -85,10 +85,10 @@
  "home": {
   "seoTitle": "App ITTs: tự học luyện thi VSTEP, APTIS trên điện thoại | The Tutors",
   "seoDesc": "App tự học tiếng Anh của The Tutors: {courses} khóa VSTEP, APTIS từ A2 đến B2, {sessions} buổi học ngắn, {practice} đề luyện kỹ năng, thi thử, sổ câu sai và lộ trình đến ngày thi.",
-  "shareTitle": "Luyện thi VSTEP, APTIS trên điện thoại, mỗi ngày một buổi",
+  "shareTitle": "Luyện thi VSTEP, APTIS trên điện thoại, học đều theo lộ trình",
   "shareDesc": "Mở app là biết hôm nay học gì: bài ngắn đúng dạng đề, câu sai tự gom lại, thi thử bấm giờ.",
   "ogTag": "",
-  "ogH": "Luyện thi *VSTEP, APTIS* mỗi ngày một buổi",
+  "ogH": "Luyện thi *VSTEP, APTIS* đều đặn theo lộ trình",
   "ogSub": "{mins} phút/buổi · {courses} khóa A2–B2 · Thi thử bấm giờ",
   "ogShot": "trang-chu",
   "ogShot2": "buoi-hoc",
@@ -378,7 +378,7 @@
   "APTIS": {
    "seoTitle": "Luyện thi APTIS online: Core, 4 kỹ năng, khóa A2 đến B2 | App ITTs",
    "seoDesc": "Luyện thi APTIS trên app ITTs của The Tutors: {courses} khóa A2, B1, B1 Fast Track, B2, {sessions} buổi học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
-   "shareTitle": "Luyện APTIS Core và 4 kỹ năng, mỗi ngày một buổi trên app",
+   "shareTitle": "Luyện APTIS Core và 4 kỹ năng trên app, học đều theo lộ trình",
    "shareDesc": "{courses} khóa A2 đến B2, {practice} đề luyện Core và 4 kỹ năng, thi thử bấm giờ đủ 5 phần.",
    "ogTag": "Luyện thi APTIS",
    "ogH": "Luyện *APTIS* Core và 4 kỹ năng trên điện thoại",
@@ -690,7 +690,7 @@
    "on": true,
    "eyebrow": "Một buổi học trong app",
    "eyebrowExam": "Một buổi học {ex}",
-   "h2": "Mỗi buổi khoảng {mins} phút, gồm 5 phần",
+   "h2": "Mỗi buổi gồm 5 phần ngắn, học lần lượt",
    "p": "Mỗi buổi đi từ từ vựng, ngữ pháp tới bài làm đúng dạng đề, nên học xong là làm thử được ngay dạng câu đó.",
    "pExam": "4 phần đầu giúp bạn nắm kiến thức, phần cuối luyện đúng dạng câu {ex} kèm mẹo làm bài.",
    "home": false
@@ -757,7 +757,7 @@
    "vLower": ", hoặc đặt mục tiêu {bac} trước",
    "sayOk": "Nhịp này vừa sức, mình bắt đầu thôi nha!",
    "sayNo": "Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.",
-   "sayMid": "Giữ đều mỗi ngày một buổi ngắn nha. Vào app nhập ngày thi để có lịch chi tiết.",
+   "sayMid": "Giữ nhịp học đều theo lộ trình nha. Vào app nhập ngày thi để có lịch chi tiết.",
    "nowNames": [
     "Mới bắt đầu",
     "Khoảng A2",
@@ -1770,21 +1770,50 @@
   "seoTitle": "Chính sách bảo mật | App ITTs · The Tutors",
   "seoDesc": "Website và app ITTs thu thập thông tin gì, dùng vào việc gì, lưu ở đâu và quyền của bạn với dữ liệu cá nhân.",
   "s4": [
-   "Yêu cầu trung tâm cho biết, sửa hoặc xóa thông tin bạn đã cung cấp khi liên hệ.",
-   "Rút lại đồng ý nhận tư vấn bất cứ lúc nào bằng cách nhắn hoặc gọi số bên dưới.",
-   "Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt."
+   "Được biết trung tâm đang giữ dữ liệu nào của bạn, dùng vào việc gì, và xin một bản sao.",
+   "Yêu cầu sửa thông tin sai, hoặc xóa thông tin bạn đã gửi (form tư vấn, câu hỏi Mentor).",
+   "Rút lại sự đồng ý bất cứ lúc nào (nhận tư vấn, Hỏi Mentor). Việc rút lại không ảnh hưởng đến những gì đã xử lý hợp lệ trước đó.",
+   "Yêu cầu tạm ngừng hoặc hạn chế xử lý, phản đối việc dùng dữ liệu để quảng cáo.",
+   "Khiếu nại với trung tâm, và với cơ quan nhà nước có thẩm quyền nếu bạn thấy quyền của mình bị xâm phạm.",
+   "Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.",
+   "Để thực hiện các quyền trên, bạn liên hệ theo mục 11. Trung tâm có thể hỏi thêm để xác nhận đúng là bạn, và sẽ trả lời trong 15 ngày; việc phức tạp có thể lâu hơn nhưng không quá thời hạn pháp luật cho phép, và trung tâm sẽ báo bạn lý do."
   ],
-  "extra": [],
-  "intro": "Trang này nói rõ website giới thiệu app ITTs và app học ITTs thu thập thông tin gì, dùng vào việc gì và bạn có quyền gì. Đơn vị chịu trách nhiệm: {company} (sau đây gọi là “trung tâm”).",
+  "extra": [
+   {
+    "h": "5. Hỏi Mentor và gọi gặp Mentor",
+    "p": "Khi bạn gửi câu hỏi hoặc xếp hàng gặp Mentor, app gửi lên máy chủ của trung tâm: tên của bạn, kỹ năng, nội dung câu hỏi, tên, loại và kích thước tệp đính kèm, bài hoặc câu bạn đang làm, ghi chú bạn tự viết cho Mentor, hồ sơ học ngắn (khóa đang học, phần trăm tiến độ, buổi gần nhất, tối đa 3 điểm bài làm gần nhất, khả năng đạt mục tiêu, dạng câu còn yếu, kết quả bài Mentor giao, chuỗi ngày học), vị trí trong hàng chờ, lịch sử hỏi và ghi chú của Mentor. Mục đích: để Mentor hiểu bạn đang ở đâu và trả lời đúng. Chỉ Mentor và người quản trị của trung tâm xem được. Khi bạn vào phòng gọi gặp Mentor, trình duyệt sẽ xin quyền dùng camera và micro; bạn có thể từ chối hoặc tắt bất cứ lúc nào. Hình và tiếng được truyền qua dịch vụ Zoom. Trung tâm không ghi hình, ghi âm buổi gọi, trừ khi báo trước và được bạn đồng ý. Đừng gửi trong câu hỏi những thông tin không cần cho việc học như số giấy tờ tùy thân, tình trạng sức khỏe hay mật khẩu."
+   },
+   {
+    "h": "6. Bên cung cấp dịch vụ và việc lưu dữ liệu ở nước ngoài",
+    "p": "Để vận hành website và app, trung tâm dùng một số dịch vụ của bên thứ ba. Các bên này chỉ xử lý dữ liệu để cung cấp dịch vụ cho trung tâm: **Vercel** (máy chủ và cơ sở dữ liệu của website, nhận form tư vấn), **Google** (bảng tính Google Sheets, Google Apps Script lưu bản sao form và dữ liệu Hỏi Mentor; Google Tag Manager, Google Analytics đo lường website), **Zoom Video Communications** (truyền hình và tiếng khi gọi gặp Mentor), **GitHub Pages** (nơi đặt app học; khi tải trang, máy chủ có thể ghi nhận địa chỉ IP kỹ thuật). Máy chủ của các dịch vụ này có thể đặt ở nước ngoài, phần lớn ở Hoa Kỳ, nên dữ liệu của bạn có thể được chuyển và lưu ngoài Việt Nam. Trung tâm thực hiện việc chuyển này theo quy định của pháp luật Việt Nam về chuyển dữ liệu cá nhân xuyên biên giới, chọn dịch vụ có cam kết bảo mật và chỉ gửi phần dữ liệu cần thiết. Trung tâm không bán dữ liệu cá nhân. Trung tâm chỉ cung cấp dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu."
+   },
+   {
+    "h": "7. Trung tâm lưu dữ liệu trong bao lâu",
+    "p": "Thông tin form tư vấn và liên hệ: tối đa **24 tháng** kể từ lần liên hệ cuối, hoặc trong suốt thời gian bạn học tại trung tâm cộng thêm 24 tháng nếu bạn đăng ký học. Dữ liệu Hỏi Mentor (câu hỏi, hồ sơ học ngắn, ghi chú của Mentor): tối đa **12 tháng** kể từ câu hỏi cuối cùng của bạn. Số liệu đo lường Google Analytics: tối đa **14 tháng**. Dữ liệu trong app lưu trên máy bạn cho tới khi bạn tự xóa. Hết thời hạn, hoặc khi bạn yêu cầu xóa, trung tâm xóa hoặc làm cho dữ liệu không còn nhận ra bạn, trừ phần pháp luật bắt buộc phải giữ lâu hơn (ví dụ chứng từ thanh toán, hóa đơn)."
+   },
+   {
+    "h": "8. Học viên dưới 18 tuổi",
+    "p": "Website và app hướng tới người từ 16 tuổi trở lên. Nếu bạn dưới 16 tuổi, hãy nhờ cha mẹ hoặc người giám hộ đọc trang này và đồng ý trước khi bạn gửi form, Hỏi Mentor hoặc gọi gặp Mentor; tốt nhất là để cha mẹ đứng tên liên hệ với trung tâm. Nếu bạn từ 16 đến dưới 18 tuổi, trung tâm khuyến khích bạn trao đổi với cha mẹ trước khi gửi thông tin. Nếu trung tâm biết đã nhận dữ liệu của trẻ dưới 16 tuổi mà chưa có đồng ý của cha mẹ hoặc người giám hộ, trung tâm sẽ ngừng xử lý và xóa. Cha mẹ, người giám hộ có thể liên hệ theo mục 11 để xem, sửa, xóa dữ liệu của con hoặc rút lại sự đồng ý."
+   },
+   {
+    "h": "9. Cookie và công cụ đo lường",
+    "p": "Website dùng Google Tag Manager và Google Analytics để đếm lượt xem trang, lượt bấm nút và biết bạn đến từ đâu. Các công cụ này đặt cookie và dùng định danh trực tuyến trên trình duyệt của bạn. Trung tâm chỉ xem số liệu tổng hợp để cải thiện website, không dùng để nhận diện riêng từng người và không ghép với số điện thoại bạn để lại. Bạn có thể chặn hoặc xóa cookie trong cài đặt trình duyệt, hoặc dùng tiện ích chặn đo lường; website vẫn dùng được bình thường. App học không dùng cookie quảng cáo; app chỉ lưu dữ liệu học trên trình duyệt như mục 3."
+   },
+   {
+    "h": "10. Bảo vệ dữ liệu và khi có sự cố",
+    "p": "Trung tâm giới hạn quyền xem dữ liệu cho người cần dùng (tư vấn viên, Mentor, người quản trị), dùng kết nối mã hóa HTTPS và tài khoản có mật khẩu cho các công cụ quản trị. Không có hệ thống nào an toàn hoàn toàn. Nếu xảy ra sự cố làm lộ hoặc mất dữ liệu cá nhân, trung tâm sẽ khắc phục, thông báo cho cơ quan có thẩm quyền và cho bạn theo đúng quy định."
+   }
+  ],
+  "intro": "Trang này cho bạn biết website thetutors.edu.vn và app học ITTs thu thập dữ liệu cá nhân nào, dùng vào việc gì, gửi cho ai, lưu bao lâu và bạn có những quyền gì. Đơn vị chịu trách nhiệm xử lý dữ liệu: {company} (sau đây gọi là “trung tâm”). Bạn nên đọc trang này trước khi gửi form hoặc dùng tính năng Hỏi Mentor.",
   "s1h": "1. Website này thu thập gì",
-  "s1": "Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.",
-  "s2h": "2. Khi bạn liên hệ trung tâm",
-  "s2": "Khi bạn gửi form đăng ký, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, nhu cầu học). Thông tin này chỉ dùng để tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ trong quá trình học; không bán hay chia sẻ cho bên khác vì mục đích quảng cáo.",
+  "s1": "Website không có tài khoản. Bạn chỉ nhập thông tin cá nhân khi tự điền form Đăng ký tư vấn. Ngoài ra, công cụ đo lường và máy chủ lưu trữ ghi nhận một số dữ liệu kỹ thuật như dưới đây.",
+  "s2h": "2. Khi bạn đăng ký tư vấn hoặc liên hệ trung tâm",
+  "s2": "Khi bạn gửi form, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, kỳ thi, nhu cầu học, ghi chú). Trung tâm dùng thông tin này để liên hệ tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ bạn trong quá trình học. Bấm Gửi form là bạn đồng ý cho trung tâm dùng thông tin vào các việc trên. Trung tâm không bán thông tin của bạn và không chia sẻ cho bên khác để quảng cáo. Nếu muốn gửi bạn tin khuyến mãi, trung tâm sẽ hỏi ý bạn riêng và bạn có thể từ chối bất cứ lúc nào.",
   "s3h": "3. Dữ liệu trong app học",
-  "s3": "Ở bản hiện tại, tiến độ học, câu sai, bài làm dở, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này không còn. Khi app có tài khoản và đồng bộ dữ liệu, chính sách này sẽ được cập nhật trước khi áp dụng.",
+  "s3": "App hiện chưa có tài khoản, chưa đăng nhập. Tiến độ học, câu sai, bài làm, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ. Ghi âm luyện nói chỉ nằm trên máy bạn. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này mất. Thanh toán trong app hiện chỉ là mô phỏng, app không nhận thông tin thẻ hay tài khoản ngân hàng. Riêng phần Hỏi Mentor có gửi dữ liệu lên máy chủ: khi đang mở, app gửi định kỳ một mã ngẫu nhiên của trình duyệt cùng tên bạn đặt trong Hồ sơ để biết hàng chờ và lượt gọi; khi bạn gửi câu hỏi hoặc xếp hàng thì gửi thêm như mục 5. Khi app có tài khoản và đồng bộ dữ liệu, trung tâm sẽ cập nhật chính sách này trước khi áp dụng.",
   "s4h": "4. Quyền của bạn",
-  "s5h": "5. Liên hệ về dữ liệu cá nhân",
-  "foot": "Trung tâm xử lý dữ liệu cá nhân theo quy định hiện hành của Việt Nam về bảo vệ dữ liệu cá nhân. Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo.",
+  "s5h": "11. Liên hệ về dữ liệu cá nhân",
+  "foot": "Trung tâm xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và các quy định liên quan của Việt Nam. Khi chính sách thay đổi, trung tâm cập nhật trang này và ngày cập nhật ở đầu trang; thay đổi quan trọng về loại dữ liệu hay mục đích sử dụng sẽ được báo trước và hỏi lại sự đồng ý của bạn khi cần.",
   "updated": "Cập nhật ngày {ngay}",
   "mailLabel": "Email:"
  },
