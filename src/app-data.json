@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-18T01:00:02.055Z",
+ "syncedAt": "2026-12-18T01:59:25.708Z",
  "appVersion": "",
  "courses": [
   {
@@ -195,47 +195,48 @@
    "name": "VSTEP B2 Cấp tốc",
    "target": "B2",
    "altOf": "vstep-b2",
-   "sessions": 18,
+   "sessions": 15,
    "mins": 120,
    "minsText": "120",
    "perWeek": 3,
    "info": {
     "from": "B1",
     "to": "B2",
-    "who": "Đã có B1 (Mock Test đầu vào trên OLMS từ 5.0/10, làm trước Buổi 1); cần chứng chỉ B2 sớm để tốt nghiệp, xét tuyển hoặc công việc.",
+    "who": "Đã đạt B1: Mock Test 49 đầu vào trên OLMS (làm trước Buổi 1) trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Mock đầu vào 4.0–4.5: nên học khóa VSTEP B2 12 tuần; dưới 4.0: nên học khóa B1.",
     "can": [
-     "Viết thư trang trọng và luận 250 từ 4 dạng theo khung, ít lỗi",
-     "Nói lập luận, phản biện chủ đề xã hội đủ 3 phần",
-     "Nghe bài giảng, ghi ý chính; tránh bẫy đổi ý",
-     "Đọc bài học thuật đúng chiến thuật, phân bổ 60 phút, không bỏ trống câu",
-     "Trung bình 4 kỹ năng từ 6.0"
+     "Viết bài luận 250–300 từ cho 5 dạng đề, luận điểm rõ, thân bài có giải thích và ví dụ, câu phức và từ nối đa dạng",
+     "Viết thư trang trọng, bán trang trọng đúng giọng văn",
+     "Nói Part 1 có lý do, ví dụ, so sánh; Part 2 chọn và bác bỏ phương án; Part 3 phát triển chủ đề và trả lời phản biện",
+     "Làm chắc câu bậc 3 và lấy thêm câu bậc 4 (paraphrase, suy luận, thái độ, ý định) ở Nghe Part 2–3 và Đọc bài 2–3",
+     "Điểm trung bình 4 kỹ năng từ 6.0"
     ],
     "focus": [
-     "Tuần 1–2 dựng khung B2: luận nêu ý kiến, thư trang trọng, Nói Part 3, ngữ pháp B2 cho bài viết",
-     "Tuần 3 đủ 4 kỹ năng: Đọc học thuật, Nghe bài giảng, luận 2 dạng; thi thử lần 1",
-     "Tuần 4–5 chiến thuật: luận vấn đề – giải pháp, Nói Part 2, chiến thuật Đọc, Nghe; thi thử lần 2",
-     "Tuần 6 nước rút: thi Nói 1-1, ôn dạng câu yếu, thi thử lần 3",
-     "Giáo viên chấm 8 bài Viết, 3 lượt Nói"
+     "Tuần 1 định vị và khung Viết: đọc kết quả đầu vào, đặt mục tiêu, luận nêu ý kiến bản B2, Nói Part 1–2",
+     "Tuần 2 câu bậc 4 Nghe, Đọc: paraphrase, câu chi tiết, ý chính; luận thảo luận, ưu nhược điểm; ý định, thái độ ở Nghe Part 2–3",
+     "Tuần 3 lập luận: thư trang trọng, bán trang trọng; Đọc suy luận, thái độ tác giả; Nói Part 3 và câu hỏi phản biện",
+     "Tuần 4 thi thử và chữa theo lỗi: thi thử lần 1; luận vấn đề – giải pháp, nguyên nhân – kết quả; câu bậc 5, quản lý thời gian",
+     "Tuần 5 nước rút: ngữ pháp, từ vựng nâng điểm Viết, Nói; thi Nói thử 1-1; thi thử lần 2",
+     "Giáo viên chấm 8 bài Viết (6 bài Task 2, 2 bài Task 1) và 3 lượt Nói"
     ],
     "checks": [
      [
       "Trước buổi 1",
-      "Mock Test đầu vào trên OLMS"
+      "Mock Test 49 đầu vào trên OLMS"
      ],
      [
-      "Buổi 9",
+      "Buổi 10",
       "Thi thử đủ 4 kỹ năng lần 1"
      ],
      [
-      "Buổi 15",
-      "Thi thử đủ 4 kỹ năng lần 2"
+      "Buổi 14",
+      "Thi Nói thử 1-1, chữa Viết cá nhân"
      ],
      [
-      "Buổi 18",
-      "Thi thử lần 3, báo điểm dự kiến, tư vấn ngày thi"
+      "Buổi 15",
+      "Thi thử lần 2, báo điểm, tư vấn ngày thi"
      ]
     ],
-    "next": "Sẵn sàng thi: thi thử lần 3 (buổi 18) đạt trung bình 4 kỹ năng từ 6.0, dự thi đủ 4 kỹ năng."
+    "next": "Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Chưa đạt: học tiếp khóa VSTEP B2 hoặc luyện bổ trợ kỹ năng yếu."
    }
   },
   {
@@ -1208,7 +1209,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "29e0df924dcf897c969816d102c710e3fb4e7bc2",
+ "appCommit": "90c7af24957a533eefe6c47774a8277d04f277a7",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
