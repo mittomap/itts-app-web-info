@@ -2,7 +2,7 @@
 
 > Phạm vi: **[web]** = web giới thiệu thetutors.edu.vn + Quản trị web + máy chủ `/api`. Repo `mittomap/itts-app-web-info` (công khai).
 > App học, admin app (`admin.html`), Cổng Mentor nằm ở repo khác: `mittomap/itts-appweb` (xem `docs/00-so-do-tri-thuc.md` bên đó).
-> File này là mục lục trỏ tới file thật, không thay README / docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 17/12/2026 (thêm `docs/checklist-dong-bo.md`, `kiem-tra-seo.js`, `kiem-tra-fanpage.js`, `viec-kem-theo.js`).
+> File này là mục lục trỏ tới file thật, không thay README / docs. Đổi cấu trúc thì sửa file này cùng lần đẩy. Kiểm lần cuối: 18/12/2026 (đối chiếu mọi commit 17-18/12: đo lường GTM/GA4, ảnh tải lên, tường lửa, canh tấn công, học thử, `?ky=`).
 
 ## 1. Kiến trúc trong 6 dòng
 
@@ -33,7 +33,8 @@
 | `scripts/api-test.js`, `scripts/api-dev.js` | Kiểm thử API trên Postgres trống; chạy API + web trên máy dev |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`); kiểm sức khỏe hằng ngày (chỉ đọc) |
 | `scripts/google-apps-script.gs` | Mã nhận form chép sang Google Sheet (bản chép phụ). Workflow `apps-script.yml` của **repo app** đẩy file này lên Apps Script (mỗi sáng 8:15 giờ VN hoặc bấm tay ở repo app; đẩy repo web không tự kích hoạt) |
-| `server/` | `app.js` (API + `ADMIN_FILES` trang quản trị), `db.js`, `migrate.js`, `migrations/` |
+| `server/` | `app.js` (API + `ADMIN_FILES` trang quản trị), `db.js`, `migrate.js`, `migrations/` (001 quản trị web, 002 báo email, 003 bảo mật, 004 ảnh tải lên, 005 xuất bản theo ngày) |
+| `index.html.txt`, `vstep/index.html.txt` | Bản chữ của trang, lưu tay khi audit 17/12; không script nào đọc hay sinh, không phải nguồn của trang |
 | `assets/admin/` | Mã nguồn Quản trị web (`admin.js` là CỦA WEB, khác `src/admin/admin.js` của app; chỉ `admin.css` là chép từ app) |
 | `assets/js/site.js`, `assets/css/site.css`, `assets/fonts/`, `assets/img/`, `assets/video/` | Trang công khai |
 | `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/v*/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt` | SINH RA, không sửa tay |
@@ -89,7 +90,8 @@
 - Chiều dữ liệu: **app → web**. `sync-from-app.js` mở bản **đã build** của app (`index.html` + `content-data.js`, tức gồm cả phần admin app đã xuất bản) và đọc `window.App` (`A.COURSES`, `A.SYLLABUS`, `A.APP_PLANS`, `A.EARLY`, `A.CONTACT`, `A.CONSULT`, `A.BUDDIES`, `VSTEP_FORMAT`, `APTIS_FORMAT`, `A.PRACTICE`, `A.MOCKS`, `A.MODULES`, `A.DISPLAY.uiZoom`...), rồi chụp ảnh app; workflow lấy nhánh `main` của app. `record-clips.js`, `og-image.js` cũng mở app.
 - **Địa chỉ app là MỘT ô** (`settings.appUrl`, Quản trị web › Cài đặt › Liên kết và form › Địa chỉ app học): nút mở app, Early bird, Lập lộ trình, link admin app, CSP (`build.js` ghi vào `vercel.json`, máy chủ tự thêm cho trang quản trị) đều theo ô này. Chuyển sang `app.thetutors.edu.vn`: các bước ở `docs/bao-tri.md` mục 7.
 - Lúc chạy, `site.js` đọc thêm `content-data.js` của app tại `appUrl` (hiện `https://mittomap.github.io/ITTs-Appweb/`) để Early bird theo ngay bản admin app vừa xuất bản.
-- Nút "Mở app", "xem thử" dẫn tới `appUrl` + hash route của app.
+- Nút "Mở app", "xem thử" dẫn tới `appUrl` + hash route của app (`appLink` trong `render.js`; trang VSTEP, APTIS, landing có kỳ thi thêm `?ky=vstep|aptis` để trang khách của app mở đúng kỳ thi).
+- Học thử của app (số buổi, số đề khách làm thử) vào web qua `guestTry` trong `src/app-data.json`, biến chữ `{trialSes}`, `{luyenThu}`, `{thiThuThu}`.
 - App đổi tên biến dữ liệu, class mà `sync-from-app.js` bấm khi chụp, hay `src/admin/admin.css` → kiểm web. Web không ghi gì vào repo app.
 - Cùng dự án Apps Script: `scripts/google-apps-script.gs` (form web) và `mentor.gs` (repo app) được workflow repo app đẩy chung.
 - Trùng tên, đừng nhầm: "Yêu cầu tư vấn" (Quản trị web: bảng `web_leads`; admin app: `A.consults()` lưu trên máy), "Tổng quan", "Sửa trực tiếp", "Early bird" có ở cả hai admin; file `admin.js`, `admin.css`, `render.js` có ở cả hai repo; app build bằng `scripts/build.sh`, web bằng `scripts/build.js`.

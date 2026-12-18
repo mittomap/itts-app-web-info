@@ -5,7 +5,9 @@
 > "Web" anh nói mặc định là repo này. Admin app ≠ Quản trị web: giá, khóa, Early bird của app, liên hệ, bé, cấu trúc đề sửa ở **admin app** (web đọc bản app **đã build**); web chỉ đọc theo. Trùng tên giữa hai admin (Yêu cầu tư vấn, Tổng quan, Sửa trực tiếp, Early bird): docs/00 mục 5.
 > **Repo CÔNG KHAI**: không đưa mật khẩu, token, số điện thoại học viên, link Sheet, đường dẫn trang quản trị vào repo hay nhật ký Actions.
 
-Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)**. README dài (hơn 340 dòng): dùng `grep -n` tìm mục, đừng đọc hết.
+Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)**.
+
+**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng file, không dò cả repo. Không đọc trọn file dài (README, `render.js`, `site.js`, `assets/admin/admin.js`, `noi-dung.json`): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in diff của trang sinh ra (`index.html`, `vstep/`, `landing/`, `quan-tri/`). Kiểm tra lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
 
 ## Lệnh (Node theo `engines` trong package.json, hiện 26.x; `npm ci`; Playwright KHÔNG có trong package.json: `npm install --no-save playwright@1.66.0` như CI, máy có sẵn Chromium thì khỏi `playwright install`)
 
