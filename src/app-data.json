@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-18T01:59:25.708Z",
+ "syncedAt": "2026-12-18T02:04:39.435Z",
  "appVersion": "",
  "courses": [
   {
@@ -202,13 +202,12 @@
    "info": {
     "from": "B1",
     "to": "B2",
-    "who": "Đã đạt B1: Mock Test 49 đầu vào trên OLMS (làm trước Buổi 1) trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Mock đầu vào 4.0–4.5: nên học khóa VSTEP B2 12 tuần; dưới 4.0: nên học khóa B1.",
+    "who": "Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Mock đầu vào 4.0–4.5: nên học khóa VSTEP B2 12 tuần; dưới 4.0: nên học khóa B1.",
     "can": [
      "Viết bài luận 250–300 từ cho 5 dạng đề, luận điểm rõ, thân bài có giải thích và ví dụ, câu phức và từ nối đa dạng",
      "Viết thư trang trọng, bán trang trọng đúng giọng văn",
      "Nói Part 1 có lý do, ví dụ, so sánh; Part 2 chọn và bác bỏ phương án; Part 3 phát triển chủ đề và trả lời phản biện",
-     "Làm chắc câu bậc 3 và lấy thêm câu bậc 4 (paraphrase, suy luận, thái độ, ý định) ở Nghe Part 2–3 và Đọc bài 2–3",
-     "Điểm trung bình 4 kỹ năng từ 6.0"
+     "Làm chắc câu bậc 3 và lấy thêm câu bậc 4 (paraphrase, suy luận, thái độ, ý định) ở Nghe Part 2–3 và Đọc bài 2–3"
     ],
     "focus": [
      "Tuần 1 định vị và khung Viết: đọc kết quả đầu vào, đặt mục tiêu, luận nêu ý kiến bản B2, Nói Part 1–2",
@@ -221,11 +220,11 @@
     "checks": [
      [
       "Trước buổi 1",
-      "Mock Test 49 đầu vào trên OLMS"
+      "Bài kiểm tra đầu vào Mock Test 49 trên OLMS"
      ],
      [
       "Buổi 10",
-      "Thi thử đủ 4 kỹ năng lần 1"
+      "Thi thử đủ 4 kỹ năng lần 1 trên OLMS"
      ],
      [
       "Buổi 14",
@@ -233,7 +232,7 @@
      ],
      [
       "Buổi 15",
-      "Thi thử lần 2, báo điểm, tư vấn ngày thi"
+      "Thi thử lần 2 trên OLMS, báo điểm, tư vấn ngày thi"
      ]
     ],
     "next": "Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Chưa đạt: học tiếp khóa VSTEP B2 hoặc luyện bổ trợ kỹ năng yếu."

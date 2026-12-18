@@ -110,7 +110,7 @@
    "seoTitle": "Luyện thi VSTEP online: Pre-VSTEP, B1, B2, khóa cấp tốc | App ITTs",
    "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa Pre-VSTEP, B1, B2, B1 Cấp tốc và B2 Cấp tốc, {sessions} buổi học, {practice} đề luyện Nghe Đọc Viết Nói, thi thử quy đổi điểm Nghe, Đọc.",
    "shareTitle": "Cần VSTEP B1, B2? Luyện đúng dạng đề trên app",
-   "shareDesc": "Lộ trình Pre-VSTEP, B1, B2, B1 Cấp tốc; {practice} đề luyện 4 kỹ năng, thi thử bấm giờ có quy đổi điểm Nghe, Đọc.",
+   "shareDesc": "Lộ trình Pre-VSTEP, B1, B2, B1 Cấp tốc, B2 Cấp tốc; {practice} đề luyện 4 kỹ năng, thi thử bấm giờ có quy đổi điểm Nghe, Đọc.",
    "ogTag": "Luyện thi VSTEP",
    "ogH": "Cần *VSTEP B1, B2*? Luyện đúng dạng đề",
    "ogSub": "{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ",
@@ -136,7 +136,7 @@
     {
      "g": 1,
      "q": "App có những khóa VSTEP nào?",
-     "a": "Có {courseNames}. Pre-VSTEP để xây nền A2, B1 và B2 theo bậc mục tiêu. B1 Cấp tốc là đường nhanh cho người A1+ đến A2 cần chứng chỉ B1 sớm; B2 Cấp tốc là đường nhanh cho người đã có B1 cần chứng chỉ B2 sớm."
+     "a": "Có {courseNames}. Pre-VSTEP để xây nền A2, B1 và B2 theo bậc mục tiêu. B1 Cấp tốc là đường nhanh cho người A1+ đến A2 cần chứng chỉ B1 sớm; B2 Cấp tốc là đường nhanh cho người đã có nền B1 khá (bài kiểm tra đầu vào từ 5.0) cần chứng chỉ B2 sớm."
     },
     {
      "g": 2,
@@ -172,7 +172,7 @@
     {
      "id": "vstep-b2ct",
      "out": "Mục tiêu B2",
-     "desc": "Đường nhanh cho người đã có B1 cần chứng chỉ B2 sớm: 15 buổi trong 5 tuần, 2 lần thi thử, giáo viên chấm 8 bài Viết và 3 lượt Nói. Bài học trên app đang được soạn.",
+     "desc": "Đường nhanh cho người đã có nền B1 khá (đầu vào từ 5.0) cần chứng chỉ B2 sớm: 15 buổi trong 5 tuần, 2 lần thi thử, giáo viên chấm 8 bài Viết và 3 lượt Nói. Bài học trên app đang được soạn.",
      "main": false
     }
    ],
