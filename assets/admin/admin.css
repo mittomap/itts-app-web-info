@@ -385,10 +385,6 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .mp-login-card h1{margin:0;font-size:26px}
 .mp-logo{width:150px;height:auto;aspect-ratio:320/164;margin-bottom:6px}
 .mp-go{justify-content:center;width:100%}
-.mp-open:empty{display:none}.mp-open{display:flex;flex-direction:column;gap:10px}.mp-open p{margin:0}.mp-oh{font-size:14px;font-weight:700;color:var(--ink)}
-.mp-or{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-size:13px;font-weight:600;color:var(--ink2)}.mp-or::before,.mp-or::after{content:"";flex:1;height:1px;background:var(--line)}
-.mp-open-l{display:flex;flex-direction:column;gap:8px}.mp-ob{justify-content:flex-start;width:100%;height:48px;gap:10px}.mp-ob small{margin-left:auto;font-weight:500}.mp-ob:disabled{opacity:.45;cursor:not-allowed}.mp-ob.go{opacity:1;cursor:progress;border-color:var(--ink2)}.mp-ob.go small{color:var(--ink2)}.mp-ob:disabled .mp-av{filter:grayscale(1)}
-.mp-full{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:12px;background:var(--ambT);color:var(--amb);font-size:13px;font-weight:600;line-height:1.4}.mp-full svg{flex:none;margin-top:1px}
 .mqs-pick{margin-top:6px;max-width:100%}
 .mt-card{display:flex;flex-direction:column;gap:12px}
 .mt-card.off{opacity:.7}
@@ -705,8 +701,10 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 }
 
 .mt-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.mt-sel{width:auto;min-width:0;flex:none} /* Tài khoản Mentor: chọn Thầy/Cô, giọng gọi */
+.mt-demo{display:flex;flex-direction:column;gap:8px}.mt-demo p{margin:0}
+.mt-tok{width:auto;flex:1 1 180px;max-width:260px} /* Tài khoản Mentor: ô token dùng thử */
 
-/* Chỉ báo đang tải (qtrBusy) và khung chờ Cổng Mentor: vòng quay + chỗ giữ sẵn đúng cỡ nút tên Mentor, không nhảy bố cục khi nút hiện ra */
+/* Chỉ báo đang tải (qtrBusy) và khung chờ Cổng Mentor: vòng quay + chỗ giữ sẵn đúng cỡ ô token và nút, không nhảy bố cục khi ô hiện ra */
 .qtr-busy{color:var(--mute);font-size:14px;font-weight:600}
 .qtr-busy .co-spin{color:var(--red)}
 .mp-wait{display:flex;flex-direction:column;gap:8px}
@@ -729,3 +727,7 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .mqs-gone-acts{display:flex;gap:8px;flex-wrap:wrap}
 .mqs-gone.wait{background:var(--soft2)}.mqs-gone.wait .mqs-gone-ic{color:var(--mute)}
 @media (max-width:600px){.mqs-gone-acts{width:100%}.mqs-gone-acts .qtr-btn{flex:1 1 auto;justify-content:center}}
+/* Cổng Mentor: token dùng thử trong dòng gợi ý, bấm là điền ô (18/12/2026) */
+.mp-tokfill{border:0;background:var(--soft);color:var(--ink);padding:1px 6px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+@media (hover:hover){.mp-tokfill:hover{background:var(--soft2)}}
+.mt-dh{font-size:15px;flex:1}.mt-tokerr:empty{display:none}.mt-demo .exp-note{margin:0}
