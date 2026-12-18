@@ -1829,7 +1829,7 @@
   "swipeHint": "Vuốt ngang để xem thêm"
  },
  "cookie": {
-  "text": "Web dùng cookie để đếm lượt xem, lượt bấm và cải thiện trang. Bạn đồng ý cho phép không?",
+  "text": "Web dùng cookie để cải thiện trải nghiệm người dùng.",
   "link": "Xem chính sách",
   "no": "Từ chối",
   "yes": "Đồng ý",
