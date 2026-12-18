@@ -1772,7 +1772,7 @@
   "s4": [
    "Được biết trung tâm đang giữ dữ liệu nào của bạn, dùng vào việc gì, và xin một bản sao.",
    "Yêu cầu sửa thông tin sai, hoặc xóa thông tin bạn đã gửi (form tư vấn, câu hỏi Mentor).",
-   "Rút lại sự đồng ý bất cứ lúc nào (nhận tư vấn, Hỏi Mentor). Việc rút lại không ảnh hưởng đến những gì đã xử lý hợp lệ trước đó.",
+   "Rút lại sự đồng ý bất cứ lúc nào (nhận tư vấn, Hỏi Mentor, cookie đo lường). Việc rút lại không ảnh hưởng đến những gì đã xử lý hợp lệ trước đó.",
    "Yêu cầu tạm ngừng hoặc hạn chế xử lý, phản đối việc dùng dữ liệu để quảng cáo.",
    "Khiếu nại với trung tâm, và với cơ quan nhà nước có thẩm quyền nếu bạn thấy quyền của mình bị xâm phạm.",
    "Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.",
@@ -1781,7 +1781,7 @@
   "extra": [
    {
     "h": "5. Hỏi Mentor và gọi gặp Mentor",
-    "p": "Khi bạn gửi câu hỏi hoặc xếp hàng gặp Mentor, app gửi lên máy chủ của trung tâm: tên của bạn, kỹ năng, nội dung câu hỏi, tên, loại và kích thước tệp đính kèm, bài hoặc câu bạn đang làm, ghi chú bạn tự viết cho Mentor, hồ sơ học ngắn (khóa đang học, phần trăm tiến độ, buổi gần nhất, tối đa 3 điểm bài làm gần nhất, khả năng đạt mục tiêu, dạng câu còn yếu, kết quả bài Mentor giao, chuỗi ngày học), vị trí trong hàng chờ, lịch sử hỏi và ghi chú của Mentor. Mục đích: để Mentor hiểu bạn đang ở đâu và trả lời đúng. Chỉ Mentor và người quản trị của trung tâm xem được. Khi bạn vào phòng gọi gặp Mentor, trình duyệt sẽ xin quyền dùng camera và micro; bạn có thể từ chối hoặc tắt bất cứ lúc nào. Hình và tiếng được truyền qua dịch vụ Zoom. Trung tâm không ghi hình, ghi âm buổi gọi, trừ khi báo trước và được bạn đồng ý. Đừng gửi trong câu hỏi những thông tin không cần cho việc học như số giấy tờ tùy thân, tình trạng sức khỏe hay mật khẩu."
+    "p": "Khi bạn gửi câu hỏi hoặc xếp hàng gặp Mentor, app gửi lên máy chủ của trung tâm: tên của bạn, kỹ năng, nội dung câu hỏi, tên, loại và kích thước tệp đính kèm, bài hoặc câu bạn đang làm, ghi chú bạn tự viết cho Mentor, hồ sơ học ngắn (khóa đang học, phần trăm tiến độ, buổi gần nhất, tối đa 3 điểm bài làm gần nhất, khả năng đạt mục tiêu, dạng câu còn yếu, kết quả bài Mentor giao, chuỗi ngày học), vị trí trong hàng chờ, lịch sử hỏi và ghi chú của Mentor. Mục đích: để Mentor hiểu bạn đang ở đâu và trả lời đúng. Chỉ Mentor và người quản trị của trung tâm xem được. Gọi gặp Mentor dùng Zoom: hình, tiếng và quyền camera, micro do Zoom xử lý theo chính sách của Zoom. Trung tâm không ghi lại buổi gọi. Đừng gửi trong câu hỏi những thông tin không cần cho việc học như số giấy tờ tùy thân, tình trạng sức khỏe hay mật khẩu."
    },
    {
     "h": "6. Bên cung cấp dịch vụ và việc lưu dữ liệu ở nước ngoài",
@@ -1792,12 +1792,12 @@
     "p": "Thông tin form tư vấn và liên hệ: tối đa **24 tháng** kể từ lần liên hệ cuối, hoặc trong suốt thời gian bạn học tại trung tâm cộng thêm 24 tháng nếu bạn đăng ký học. Dữ liệu Hỏi Mentor (câu hỏi, hồ sơ học ngắn, ghi chú của Mentor): tối đa **12 tháng** kể từ câu hỏi cuối cùng của bạn. Số liệu đo lường Google Analytics: tối đa **14 tháng**. Dữ liệu trong app lưu trên máy bạn cho tới khi bạn tự xóa. Hết thời hạn, hoặc khi bạn yêu cầu xóa, trung tâm xóa hoặc làm cho dữ liệu không còn nhận ra bạn, trừ phần pháp luật bắt buộc phải giữ lâu hơn (ví dụ chứng từ thanh toán, hóa đơn)."
    },
    {
-    "h": "8. Học viên dưới 18 tuổi",
-    "p": "Website và app hướng tới người từ 16 tuổi trở lên. Nếu bạn dưới 16 tuổi, hãy nhờ cha mẹ hoặc người giám hộ đọc trang này và đồng ý trước khi bạn gửi form, Hỏi Mentor hoặc gọi gặp Mentor; tốt nhất là để cha mẹ đứng tên liên hệ với trung tâm. Nếu bạn từ 16 đến dưới 18 tuổi, trung tâm khuyến khích bạn trao đổi với cha mẹ trước khi gửi thông tin. Nếu trung tâm biết đã nhận dữ liệu của trẻ dưới 16 tuổi mà chưa có đồng ý của cha mẹ hoặc người giám hộ, trung tâm sẽ ngừng xử lý và xóa. Cha mẹ, người giám hộ có thể liên hệ theo mục 11 để xem, sửa, xóa dữ liệu của con hoặc rút lại sự đồng ý."
+    "h": "8. Người dưới 16 tuổi",
+    "p": "Theo pháp luật về bảo vệ dữ liệu cá nhân, thông tin của người dưới 16 tuổi chỉ được xử lý khi có đồng ý của cha mẹ hoặc người giám hộ. Nếu bạn dưới 16 tuổi, hãy nhờ cha mẹ hoặc người giám hộ đồng ý trước khi gửi form hoặc câu hỏi cho Mentor. Cha mẹ, người giám hộ có thể liên hệ theo mục 11 để xem, sửa, xóa dữ liệu của con."
    },
    {
     "h": "9. Cookie và công cụ đo lường",
-    "p": "Website dùng Google Tag Manager và Google Analytics để đếm lượt xem trang, lượt bấm nút và biết bạn đến từ đâu. Các công cụ này đặt cookie và dùng định danh trực tuyến trên trình duyệt của bạn. Trung tâm chỉ xem số liệu tổng hợp để cải thiện website, không dùng để nhận diện riêng từng người và không ghép với số điện thoại bạn để lại. Bạn có thể chặn hoặc xóa cookie trong cài đặt trình duyệt, hoặc dùng tiện ích chặn đo lường; website vẫn dùng được bình thường. App học không dùng cookie quảng cáo; app chỉ lưu dữ liệu học trên trình duyệt như mục 3."
+    "p": "Website dùng Google Tag Manager và Google Analytics để đếm lượt xem trang, lượt bấm nút và biết bạn đến từ đâu. Các công cụ này đặt cookie và dùng định danh trực tuyến trên trình duyệt của bạn. Trung tâm chỉ xem số liệu tổng hợp để cải thiện website, không dùng để nhận diện riêng từng người và không ghép với số điện thoại bạn để lại. Công cụ đo lường chỉ đặt cookie khi bạn bấm Đồng ý ở thanh cookie; bạn đổi lựa chọn bất cứ lúc nào bằng nút Cài đặt cookie ở chân trang. Từ chối thì website vẫn dùng được bình thường. App học không dùng cookie quảng cáo; app chỉ lưu dữ liệu học trên trình duyệt như mục 3."
    },
    {
     "h": "10. Bảo vệ dữ liệu và khi có sự cố",
@@ -1827,5 +1827,12 @@
  },
  "ui": {
   "swipeHint": "Vuốt ngang để xem thêm"
+ },
+ "cookie": {
+  "text": "Web dùng cookie để đếm lượt xem, lượt bấm và cải thiện trang. Bạn đồng ý cho phép không?",
+  "link": "Xem chính sách",
+  "no": "Từ chối",
+  "yes": "Đồng ý",
+  "open": "Cài đặt cookie"
  }
 }

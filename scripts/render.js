@@ -600,13 +600,18 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     /* Google Tag Manager (Quản trị web › Đo lường quảng cáo): đoạn mã chuẩn của GTM ở đầu <head>, khung noscript ngay sau <body> */
     const gtmId = () => { const m = String(A.gtm || '').match(/GTM-[A-Z0-9]+/i); return m ? m[0].toUpperCase() : ''; };
     const gtmBody = () => gtmId() && !env.edit ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId()}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>\n` : '';
+    /* Thanh đồng ý cookie: chỉ có khi web gắn công cụ đo lường; chữ sửa ở Quản trị web › Trang › Chính sách bảo mật › Thanh cookie */
+    const hasTrack = () => !!(gtmId() || A.ga4 || A.googleAds || A.metaPixel || A.tiktokPixel);
+    const ckBar = (pre) => hasTrack() && !env.edit ? `<div class="ck" data-ck-bar hidden role="region" aria-label="Cookie"><p${K('cookie.text')}>${T(U('cookie.text', 'Web dùng cookie để đếm lượt xem, lượt bấm và cải thiện trang. Bạn đồng ý cho phép không?'))} <a href="${pre}chinh-sach-bao-mat/"${K('cookie.link')}>${T(U('cookie.link', 'Xem chính sách'))}</a></p><div class="ck-b"><button type="button" class="btn btn-sm b-o" data-ck="n"${K('cookie.no')}>${T(U('cookie.no', 'Từ chối'))}</button><button type="button" class="btn btn-sm b-f" data-ck="y"${K('cookie.yes')}>${T(U('cookie.yes', 'Đồng ý'))}</button></div></div>` : '';
     const analytics = () => {
       let s = '';
+      /* Đồng ý cookie (Luật BVDLCN 2025: phải có đồng ý trước khi đo lường bằng cookie). Google Consent Mode: mặc định từ chối, chỉ bật khi người xem bấm Đồng ý ở thanh cookie (site.js, khóa localStorage 'itts-ck' = y/n) */
+      if (gtmId() || A.ga4 || A.googleAds || A.metaPixel || A.tiktokPixel) s += `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c='';try{c=localStorage.getItem('itts-ck')||''}catch(e){}window.ITTS_CK=c;var g=c==='y'?'granted':'denied';gtag('consent','default',{analytics_storage:g,ad_storage:g,ad_user_data:g,ad_personalization:g,wait_for_update:500})})();</script>`;
       if (gtmId()) s += `<script>window.ITTS_GTM=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId()}');</script>`;
       const gtagIds = [A.ga4, A.googleAds].filter(Boolean);
       if (gtagIds.length) s += `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gtagIds[0])}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${gtagIds.map((id) => `gtag('config','${esc(id)}');`).join('')}window.ITTS_ADS_LEAD=${JSON.stringify(A.googleAdsLead || '')};</script>`;
-      if (A.metaPixel) s += `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${esc(A.metaPixel)}');fbq('track','PageView');</script>`;
-      if (A.tiktokPixel) s += `<script>!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=n,ttq._t=ttq._t||{},ttq._t[e]=+new Date;var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${esc(A.tiktokPixel)}');ttq.page()}(window,document,'ttq');</script>`;
+      if (A.metaPixel) s += `<script>if(window.ITTS_CK==='y')!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${esc(A.metaPixel)}');fbq('track','PageView');</script>`;
+      if (A.tiktokPixel) s += `<script>if(window.ITTS_CK==='y')!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=n,ttq._t=ttq._t||{},ttq._t[e]=+new Date;var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${esc(A.tiktokPixel)}');ttq.page()}(window,document,'ttq');</script>`;
       return env.edit ? '' : s; /* xem trước trong quản trị không gắn mã đo lường */
     };
 
@@ -696,12 +701,13 @@ ${body}
     </div>`}
     <div class="legal">
       <p>© ${new Date().getFullYear()} ${esc(CT.company)}.</p>
-      <p${K('footer.legal')}>${T(F.legal)}</p>
+      <p${K('footer.legal')}>${T(F.legal)}</p>${hasTrack() && !env.edit ? `<p><button type="button" class="ck-open" data-ck-open${K('cookie.open')}>${T(U('cookie.open', 'Cài đặt cookie'))}</button></p>` : ''}
     </div>
   </div>
 </footer>
 ${popBlock(exam || (navKey === 'vstep' ? 'VSTEP' : navKey === 'aptis' ? 'APTIS' : ''))}
 ${fabBlock()}
+${ckBar(pre)}
 <script src="${pre}assets/js/site.js?v=${vq('assets/js/site.js')}" defer></script>
 </body>
 </html>

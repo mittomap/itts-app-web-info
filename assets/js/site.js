@@ -999,3 +999,20 @@
     if (best) { var d = best.closest('details'); if (d) d.open = true; best.classList.add('wb-hl'); setTimeout(function () { best.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); setTimeout(function () { best.classList.remove('wb-hl'); }, 7000); }
   }
 })();
+
+/* ---------- Thanh đồng ý cookie (render.js ckBar; Consent Mode mặc định từ chối ở <head>) ---------- */
+(function () {
+  var bar = document.querySelector('[data-ck-bar]'); if (!bar) return;
+  var get = function () { try { return localStorage.getItem('itts-ck') || ''; } catch (e) { return ''; } };
+  var show = function (on) { bar.hidden = !on; };
+  if (!get()) show(true);
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ck]'); if (!b) return;
+    var y = b.getAttribute('data-ck') === 'y', g = y ? 'granted' : 'denied';
+    try { localStorage.setItem('itts-ck', y ? 'y' : 'n'); } catch (er) { /* chế độ ẩn danh: chỉ áp cho lần xem này */ }
+    window.ITTS_CK = y ? 'y' : 'n';
+    if (window.gtag) window.gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
+    show(false);
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ck-open]')) show(true); });
+})();
