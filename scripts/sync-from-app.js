@@ -123,7 +123,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       /* Chọn lộ trình theo mục tiêu (app: A.GOAL, A.goalCalc): web dùng đúng công thức của app (assets/js/goal-calc.js chép nguyên file src/js/goal-calc.js).
          Bỏ mục đang tắt hoặc "Sắp có" vì web chỉ nói thứ có thật; không chép câu hỏi bài kiểm tra đầu vào */
       goal: A.GOAL && A.goalData ? (() => { const G = JSON.parse(JSON.stringify(A.GOAL)), D = A.goalData(), T = G.test || {};
-        G.addons = (G.addons || []).filter((a) => a && a.on !== false && !a.soon); G.test = { on: T.on !== false, minutes: T.minutes || 10, n: (T.questions || []).length };
+        G.addons = (G.addons || []).filter((a) => a && a.on !== false && !a.soon); G.test = { on: T.on !== false, minutes: T.minutes || 5, n: (T.questions || []).length };
         const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] != null).map((k) => [k, o[k]]));
         return { G, D: { EXAMS_ORDER: D.EXAMS_ORDER && D.EXAMS_ORDER.filter((e) => !OFF.includes(e)), PATHS: D.PATHS, MENTOR_PRICE: D.MENTOR_PRICE, COURSES: D.COURSES.map((c) => pick(c, ['id', 'exam', 'target', 'altOf', 'sessions'])), APP_PLANS: D.APP_PLANS.map((x) => pick(x, ['id', 'name', 'price', 'priceBy', 'months', 'bundle', 'mentorMonths'])), MENTOR: (D.MENTOR || []).map((m) => pick(m, ['id', 'price'])), MENTOR_MONTHLY: (D.MENTOR_MONTHLY || []).map((m) => pick(m, ['id', 'price'])) } }; })() : null,
       appBestLabel: A.bestLabel ? A.bestLabel() : '',

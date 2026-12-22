@@ -38,6 +38,8 @@ srv.listen(0, async () => {
   check(dl.status === 0, 'đo lường (GTM, GA4) khớp với nút, form của web');
   /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
+  /* Câu chữ nghe tự nhiên: chặn các câu cũ đã loại (docs/giong-van.md) */
+  fail += require('./kiem-tra-cau-chu.js').run(console.log).fail;
   /* Bán theo tháng: mọi giá trên trang kỳ thi và bảng giá đủ phải đúng công thức của app (assets/js/goal-calc.js chép từ app) */
   { const gd = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')).goal, w = { App: {} }, G = (gd || {}).G || {};
     if (G.mOn) {
