@@ -214,6 +214,19 @@ p{margin:0}
 .dlg-vd-b i{display:block;height:100%;width:0;background:var(--red)}
 .dlg-vd-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dlg-vd-n{margin-left:auto;font-size:14px}
+.note p{margin:2px 0 0}
+.ph{background:color-mix(in srgb,var(--ac) 11%,var(--card));border-color:transparent;box-shadow:none;border-radius:22px;padding:16px 24px}
+.ph>.mascot{width:68px;height:68px}
+.ph-t{font-size:clamp(22px,calc(2.4vw * var(--vf,1)),28px);letter-spacing:-.01em}
+.ph-sub{color:var(--ink2)}
+.ph-aside>.btn.b-r,.card.empty .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+.card.empty{border-color:transparent;box-shadow:none;background:color-mix(in srgb,var(--ac) 8%,var(--card));padding:36px 24px 32px}
+.card.empty>.mascot{width:120px;height:120px}
+.card.empty h2{font-size:26px}
+.card.empty p{font-size:16px;color:var(--ink2);max-width:56ch}
+@media (max-width:640px){.ph{padding:14px 16px;border-radius:20px}
+.card.empty>.mascot{width:96px;height:96px}
+.card.empty h2{font-size:22px}}
 @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}}
 @keyframes dlgIn{from{opacity:0}to{opacity:1}}
 @keyframes ntIn{from{transform:translateX(30px);opacity:.6}to{transform:none;opacity:1}}

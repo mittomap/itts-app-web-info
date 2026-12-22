@@ -754,6 +754,17 @@ p.qt-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .as-form2 .qt-ra,.qt-card form.qt-ra[data-asform=try]{justify-content:flex-start;gap:8px}.qt-card form.qt-ra[data-asform=try]{flex-wrap:nowrap;margin-top:10px}
 .as-chk{border:0;margin:0;padding:0}.as-chk legend{padding:0;margin-bottom:6px;font-weight:600}.as-chk label{display:inline-flex;align-items:center;gap:6px;margin:0 16px 6px 0;min-height:32px;font-weight:400}
 
+/* Nút xem thử tour gom một chỗ, cảnh báo cần nhập mật khẩu, ô màu (đợt soát 22/12/2026) */
+.qt-pvs{margin-top:10px}.qt-pvs>summary{display:inline-flex;list-style:none;cursor:pointer}.qt-pvs>summary::-webkit-details-marker{display:none}.qt-pvs .qt-acts2{margin-top:10px;flex-wrap:wrap}
+.qt-need{margin-top:14px}.qt-need .qt-btn{flex:none}
+.qt-sw-c{display:inline-block;width:40px;height:22px;border-radius:7px;background:var(--c);vertical-align:middle}
+@media (max-width:700px){.qt-need{flex-wrap:wrap}}
+/* Cổng Mentor, Tổng quan: nút Vào trực ngay dưới câu hỏi, việc cần làm ở cạnh, số liệu xuống cuối (docs/10 mục 50) */
+.mp-hero{flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;height:100%}.mp-hero>.qt-btn{min-height:44px;padding-inline:26px;font-size:15.5px}
+.mp-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.mp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mp-grid{align-items:stretch}.mp-hero-tx h2:first-child{margin-top:0}
+
 /* Trang quản trị website giới thiệu (/quan-tri/).
    Thành phần ad-* lấy nguyên từ admin app (assets/admin/admin.css, chép từ repo ITTs-Appweb khi đồng bộ).
    File này chỉ có bộ màu chung (giống app), phần nền cơ bản và các phần riêng của web: khung xem trước, chọn bé, chọn ảnh (tiền tố wa-). */
@@ -1013,6 +1024,7 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .dlg-vd-b i{display:block;height:100%;width:0;background:var(--red)}
 .dlg-vd-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .dlg-vd-n{margin-left:auto;font-size:14px}
+.ph-aside>.btn.b-r,.card.empty .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
 @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}}
 @keyframes dlgIn{from{opacity:0}to{opacity:1}}
 @keyframes ntIn{from{transform:translateX(30px);opacity:.6}to{transform:none;opacity:1}}

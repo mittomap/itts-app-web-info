@@ -53,9 +53,9 @@ const SHOTS = [
   ['doc-hieu', '#/luyen-tap/doc/de-4/khong-bam-gio', 'doc'],
   ['lo-trinh', '#/lo-trinh'],
   ['so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai'],
-  ['thi-thu-vstep', '#/thi-thu'],
+  ['thi-thu-vstep', '#/thi-thu', 'vstep'],
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
-  ['luyen-tap-vstep', '#/luyen-tap'],
+  ['luyen-tap-vstep', '#/luyen-tap', 'vstep'],
   ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
   ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-1', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
   ['toeic-khoa', '#/khoa-hoc/toeic-450'],
@@ -68,7 +68,7 @@ const SHOTS = [
    Chụp theo phần tử nên app đổi giao diện thì ảnh tự theo. Không tìm thấy thẻ thì giữ ảnh cũ và báo. Chỉ chụp thẻ: node scripts/sync-from-app.js ../itts-appweb --chi-the */
 const { vuaSuc } = require('./lo-trinh-mau');
 const CARDS = [
-  ['trang-chu', '#/', '.hero.bd-hero'],
+  ['trang-chu', '#/', '.hz'],
   ['viec-hom-nay', '#/lo-trinh', 'section.card:has(> .pl-list), section.card:has(.pl-list)'],
   ['dem-ngay', '#/lo-trinh', '.pl-hero'],
   ['cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '.ws-card'],
@@ -250,6 +250,8 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
         try {
           /* Từ 16/12/2026 app chỉ hiện kỳ thi học viên đã mua (A.myExams); tài khoản mẫu chỉ có VSTEP nên phải cho học viên mẫu có thêm khóa APTIS B1,
              lúc đó Luyện tập, Thi thử có hàng chọn kỳ thi (nút data-ex). Không bấm được thì DỪNG (ảnh APTIS sẽ trùng ảnh VSTEP) */
+          /* App nhớ kỳ thi xem lần trước (ảnh thi-thu-aptis vừa chọn APTIS): bấm lại VSTEP, không thì ảnh VSTEP ra màn APTIS */
+          if (act === 'vstep') { const b = p.locator('[data-ex=VSTEP]').first(); if (await b.count()) { await b.click({ timeout: 5000 }); await p.waitForTimeout(500); if (await p.locator('[data-ex=VSTEP][aria-pressed=true]').count() === 0) throw new Error('VSTEP: đã bấm nhưng app chưa chuyển sang VSTEP ở ' + route); } }
           if (act === 'aptis') {
             await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
             await p.waitForTimeout(900);
@@ -258,6 +260,8 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
           }
           if (act === 'tvideo') {
             const ok = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await ok.isVisible().catch(() => false)) await ok.click();
+            /* Học viên mẫu đã học xong phần này thì app hiện màn kết quả: bấm Làm lại cả phần để có lại video */
+            const lam = p.locator('[data-act=restart]').first(); if (!await p.locator('.tv-cover').count() && await lam.count()) { await lam.click(); await p.waitForTimeout(500); const co = p.locator('[data-dlg="1"]').first(); if (await co.isVisible().catch(() => false)) await co.click(); }
             await p.locator('.tv-cover').click();
             await p.waitForSelector('.tv-ask:not([hidden]) .opt', { timeout: 40000 }); await p.waitForTimeout(600);
             await p.evaluate(() => { const s = document.querySelector('.tv-stage'); let h = s; for (const e of document.querySelectorAll('main h1, main h2, main h3')) if (e.getClientRects().length && e.compareDocumentPosition(s) & 4) h = e; window.scrollBy(0, innerWidth < 700 ? s.getBoundingClientRect().top - 136 : h.getBoundingClientRect().top - 76); });
@@ -267,7 +271,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
             await p.getByText('It almost doubled.').click();
             if (mob) { await p.waitForTimeout(400); await p.getByRole('button', { name: /Đoạn 2/ }).first().click(); }
           }
-        } catch (e) { if (act === 'aptis') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
+        } catch (e) { if (act === 'aptis' || act === 'vstep') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
         await p.waitForTimeout(700);
         await p.screenshot({ path: path.join(tmp, `${mode}__${name}.png`) });
       }

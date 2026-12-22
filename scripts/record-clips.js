@@ -152,6 +152,8 @@ const CLIPS = {
     mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-1',
     async steps(p, r) {
       const hint = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await hint.isVisible().catch(() => false)) await hint.click();
+      /* Học viên mẫu đã học xong phần này thì app hiện màn kết quả: bấm Làm lại cả phần để có lại video */
+      if (!await p.locator('.tv-cover').count()) { await p.locator('[data-act=restart]').first().click(); await p.waitForTimeout(500); const co = p.locator('[data-dlg="1"]').first(); if (await co.isVisible().catch(() => false)) await co.click(); await p.waitForSelector('.tv-cover'); }
       await p.evaluate(() => window.scrollBy(0, document.querySelector('.tv-stage').getBoundingClientRect().top - 150));
       await r.hold(500);
       await r.tap(p.locator('.tv-cover')); await r.hold(2000);
