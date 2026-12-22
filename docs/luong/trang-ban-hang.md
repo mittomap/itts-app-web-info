@@ -47,7 +47,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Nhãn nhỏ trên tiêu đề** chỉ dùng ở màn đầu; ô `eyebrow` các khối khác để trống (điền thì vẫn hiện). Tiêu đề khối căn trái.
 - **Dải số liệu** (`statsBar`) chỉ đếm buổi đã mở trên app (`openSes`), không chạy số từ 0.
 - **Điện thoại**: khối ít quan trọng để `mobile: "fold"` thành một hàng tiêu đề có mũi tên; thẻ khóa ẩn đoạn mô tả (đọc ở Xem chi tiết); chỗ bấm cao ít nhất 44px.
-- **Tên nút**: "Tư vấn qua Zalo" (mở Zalo), "Đăng ký học" (mở popup), "Làm thử vài câu".
+- **Tên nút**: "Tư vấn qua Zalo" (mở khung tóm tắt, rồi khách mở Zalo), "Đăng ký học" (mở popup), "Làm thử vài câu".
 
 ## Bán theo tháng (22/12/2026)
 
@@ -66,7 +66,7 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 | Early bird cho gói tháng | `early.moPct` (admin app) hoặc `earlyWeb.moPct` (Web tự đặt): giảm thêm theo %. Trống thì không hiện Early bird. Chữ: `textMo`, `btnMo` của app, ô `earlyWeb.text`, `earlyWeb.btn` có chữ thì dùng ô đó. `kiem-tra.js` không bật Early bird; đổi công thức thì so với `A.early`, `A.earlyBundle` trong `account.js` của app |
 | Biến chữ | `{giaThang}` `{giaThangMin}` `{gia3}` `{gia6}` `{gia12}` `{giamThang}` `{giamMax}` `{thangMax}` `{thangMentor}` `{giaMentor}` `{goalNames}` |
 
-**Tư vấn qua Zalo (anh chốt 22/12/2026):** nút có `data-pop=""` hoặc `data-pop="tv"` mở thẳng Zalo của trung tâm, web chép sẵn tóm tắt lựa chọn và hiện hộp `[data-zl]` để dán (Zalo không nhận tin điền sẵn qua link). Code: `zlMsg`, `zlCopy`, `zlOpen` trong `site.js`; mỗi khối có thể chọn gói (Chọn lộ trình, thanh tháng) gắn `box._zl` trả các dòng tóm tắt, khối vừa dùng ghi vào `zlLast`. Chữ: `leadPop.zl*`. `tv` thêm dòng hỏi lịch mở bài. Nút mua (`mo`, `lt`, `fullm`) vẫn mở popup để lại tên, số Zalo. Form cuối trang vẫn gửi về máy chủ, ghi chú kèm tóm tắt. Người bấm Zalo KHÔNG có trong Yêu cầu tư vấn, chỉ đếm ở GA4 (`contact`, method Zalo).
+**Tư vấn qua Zalo (anh chốt 22/12/2026):** nút có `data-pop=""` hoặc `data-pop="tv"` **chỉ mở khung tóm tắt** `[data-zl]` và chép sẵn; Zalo chỉ mở khi khách bấm nút `[data-zl-go]` trong khung (Zalo không nhận tin điền sẵn qua link). Mọi link Zalo khác cũng qua khung này; form lỗi cũng không tự nhảy sang Zalo. Khách chưa tự chọn thì không ghi số tháng, giá, câu trả lời mặc định vào tin. Lời dẫn: `zlP` điện thoại, `zlPc` máy tính. `kiem-tra.js` kiểm các luật này. Code: `zlMsg`, `zlCopy`, `zlOpen` trong `site.js`; mỗi khối có thể chọn gói (Chọn lộ trình, thanh tháng) gắn `box._zl` trả các dòng tóm tắt, khối vừa dùng ghi vào `zlLast`. Chữ: `leadPop.zl*`. `tv` thêm dòng hỏi lịch mở bài. Nút mua (`mo`, `lt`, `fullm`) vẫn mở popup để lại tên, số Zalo. Form cuối trang vẫn gửi về máy chủ, ghi chú kèm tóm tắt. Người bấm Zalo KHÔNG có trong Yêu cầu tư vấn, chỉ đếm ở GA4 (`contact`, method Zalo).
 
 **Kỳ thi chưa mở đủ buổi:** nút chính là Hỏi lịch mở (Zalo), không nói Kịp, không hiện %, không hứa số đề.
 

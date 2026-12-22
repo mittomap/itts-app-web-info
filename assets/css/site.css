@@ -1735,3 +1735,6 @@ main .sec-h.c{text-align:left;margin-left:0}
 @media (min-width:1024px){.top .wrap{gap:12px}.nav{gap:2px}.nav a{padding:0 12px}}
 /* .nav-min: site.js gắn khi đo thấy hàng menu không đủ chỗ (chữ menu dài hơn, máy phóng to chữ) */
 .nav-min .nav{display:none}.nav-min .mnav{display:block;order:1;margin-left:auto}.nav-min .top .cta{order:2}.nav-min .nav-gear{order:3}
+
+/* Khung tóm tắt tư vấn: lời dẫn theo máy (điện thoại nhấn giữ, máy tính Ctrl / ⌘ + V) */
+.zl-pc{display:none}@media (hover:hover) and (pointer:fine){.zl-m{display:none}.zl-pc{display:block}}

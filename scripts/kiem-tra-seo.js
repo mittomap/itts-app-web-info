@@ -72,9 +72,9 @@ function run(log) {
     const mails = new Set([...h.matchAll(/mailto:([^"?]+)/g)].map((x) => x[1].toLowerCase())), badM = [...mails].filter((x) => EMAIL && x !== EMAIL);
     check(!badN.length && !badM.length, `liên hệ ${pg}: số điện thoại, Zalo, email khớp admin app (${[...nums].length} số, ${mails.size} email${badN.length ? '; số lạ ' + badN.join(', ') : ''}${badM.length ? '; email lạ ' + badM.join(', ') : ''})`);
     /* Đo lường (docs/do-luong.md): mọi nút liên hệ, mở app phải đếm được: có data-track (sự kiện contact, select_content) hoặc data-pop (mở popup, đếm generate_lead).
-       Bỏ qua nút "Mở lại Zalo" trong khối form lỗi .ld-zalo: lúc form lỗi đã đếm contact rồi. Thêm nút mới mà quên data-track là GA4, quảng cáo mất số. */
+       Thêm nút mới mà quên data-track là GA4, quảng cáo mất số. */
     const appUrl = String((JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')).settings || {}).appUrl || '').replace(/\/?$/, '/');
-    const hT = h.replace(/<div class="ld-done ld-zalo"[\s\S]*?<\/div>/g, '');
+    const hT = h;
     const cta = [...hT.matchAll(/<a [^>]*>/g)].map((x) => x[0]).filter((a) => { const u = attr(a, /href="([^"]*)"/); return /^tel:|^https:\/\/(zalo\.me|m\.me)\//.test(u) || (appUrl.length > 9 && u.startsWith(appUrl)); });
     const noTrack = cta.filter((a) => !/ data-(track|pop)[=\s>]/.test(a));
     check(!noTrack.length, `đo lường ${pg}: ${cta.length} nút liên hệ / mở app đều có data-track hoặc data-pop${noTrack.length ? '; thiếu: ' + noTrack.slice(0, 3).join(' ') : ''}`);
