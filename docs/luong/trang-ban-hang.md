@@ -105,6 +105,13 @@ Thêm kỳ thi thứ 4: app có khóa trên `main` đã build; thêm `exams.<K�
 
 Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: `luong/seo-do-luong-fanpage.md`.
 
+## Khối hai cột không để trống một bên (22/12/2026)
+
+- Luật: cột ngắn cần nhìn suốt thì dính theo khi cuộn; chênh ít thì căn giữa; còn lại cho nền cao bằng nhau hoặc xếp dọc. Kiểu nằm ở cuối `site.css` (mục "Cân khối hai cột").
+- Đang dùng: bộ tính lộ trình `.pl-in` dính (từ 861px; `site.js` đặt `--dinh`, cột cao hơn màn hình thì trượt tới khi lộ đáy rồi mới dính); form cuối trang `.end` căn giữa; Hỏi đáp tiêu đề nằm trên danh sách; `.gm-side` cao bằng khung Làm thử; thẻ có ảnh máy tính ở máy tính bảng phóng to ảnh cho kín thẻ.
+- Khối cha của phần dính phải để `overflow:clip`, không phải `hidden`, nếu không sẽ không dính.
+- `scripts/kiem-tra-cot.js` đo 11 trang ở 1440, 1100, 820px, thêm màn thấp 1366 × 650 và 900 × 800 có bấm từng nút của bộ tính lộ trình (`kiem-tra.js` tự gọi). Trống lệch một bên quá 120px mà không dính thì báo lỗi và chặn đăng. Thêm trang mới thì thêm vào `TRANG`.
+
 ## Khối Giáo viên và cơ sở (22/12/2026)
 
 - `teamSec` trong `scripts/render.js`, class `.tm*` trong `site.css`, dữ liệu `team.teachers`, `team.places` và `sections.doi-ngu` của `src/noi-dung.json`. Có ở trang chủ, trang kỳ thi (trước Học phí) và mọi landing (trước Hỏi đáp). Chưa có ảnh thì tự ẩn.
@@ -112,5 +119,6 @@ Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: 
 - Nhiều ảnh nội thất cơ sở 2, 3, 4, 5 trên web trung tâm là hình dựng 3D: không dùng, chỉ lấy ảnh chụp thật.
 - Bố cục (làm lại 22/12/2026): bốn người đứng chung một nền nhạt như ảnh nhóm, dòng đầu của `facts` dạng "8.0 IELTS Overall" thì số hiện to; điện thoại 2 × 2. Các hàng tên, vai trò, điểm thẳng nhau nhờ `subgrid`. Cơ sở là một ảnh to (dòng đầu trong `team.places`) và các ảnh nhỏ, địa chỉ nằm trên ảnh (`name` là số nhà, tên đường; `sub` là phường, quận). Bớt người, bớt ảnh thì lưới tự giãn.
 - Ảnh giáo viên: webp nền trong suốt 560 × 520, người ở giữa, đỉnh đầu cách mép trên khoảng 46px, từ đỉnh đầu tới cằm khoảng 190px. Thay ảnh mới giữ đúng cỡ này để bốn người bằng nhau.
+- Màu bốn ảnh đã cân ngang nhau (đo trong Lab: da mặt L khoảng 78, áo khoảng 43 / 63 / 24). Thêm ảnh mới thì chỉnh sáng theo mức này, không đổi nét mặt, không làm mịn da.
 - **Áo đồng phục của cô Huyền và cô Nguyên là ảnh ghép** theo yêu cầu của anh (mặt, tóc giữ từ ảnh gốc; logo lấy từ `assets/img/logo-white.png`), vì trang trung tâm chưa có ảnh hai cô mặc đồng phục. Có ảnh chụp thật thì thay ngay.
-- Các thầy cô dạy IELTS tại trung tâm: giữ câu dẫn nói rõ họ không trực tiếp đứng lớp trên app.
+- Tiêu đề khối là "Đội ngũ tạo ra app", không có đoạn dẫn (anh chốt 22/12/2026). Đừng thêm lại đoạn giải thích, cũng đừng viết ở chỗ khác rằng các thầy cô này dạy trực tiếp trên app.

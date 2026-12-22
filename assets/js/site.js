@@ -1222,4 +1222,16 @@
     show(false);
   });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ck-open]')) show(true); });
+  /* Cột trái của bộ tính lộ trình dính theo khi cuộn (site.css, "Cân khối hai cột"): cột vừa màn thì nằm dưới menu,
+     cột cao hơn màn thì trượt tới khi lộ đáy rồi mới dính, để không nút nào bị cắt */
+  (function () {
+    var cot = document.querySelector('.pl-in'), top = document.querySelector('.top');
+    if (!cot) return;
+    var dat = function () {
+      var r = cot.getBoundingClientRect().height, z = r / (cot.offsetHeight || 1) || 1, menu = top ? top.getBoundingClientRect().height : 0;
+      cot.style.setProperty('--dinh', Math.round(Math.min(menu + 14, window.innerHeight - r - 12) / z) + 'px');
+    };
+    dat(); window.addEventListener('resize', dat);
+    if (window.ResizeObserver) { var o = new ResizeObserver(dat); o.observe(cot); if (top) o.observe(top); }
+  })();
 })();
