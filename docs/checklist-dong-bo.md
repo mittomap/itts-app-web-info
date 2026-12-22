@@ -49,7 +49,7 @@ docs đã sửa: <danh sách file>
 | Cập nhật README (mục tương ứng) / `docs/`; đổi cấu trúc thì file luồng trong `docs/luong/` (+ `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) | báo cáo liệt kê **file docs đã sửa** |
 | Thay đổi giao diện (trừ sửa rất nhỏ, CLAUDE.md mục "Mời người duyệt"): chụp **máy tính + điện thoại**, tự xem tận mắt; **người duyệt độc lập** (subagent mới) soát; chuyên gia đúng lĩnh vực góp ý | docs/09 repo app (`float-audit.js` 0,3s/1s/3s, 5 cỡ màn, vai khách + admin) |
 
-Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày rà README, docs/ và bảng theo dõi cho khớp web thật.
+Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày ghi `docs/nhat-ky.md` của repo app, rà README, docs/ và bảng theo dõi cho khớp web thật.
 
 ## B. Web: khi bạn đổi X → làm kèm Y → kiểm bằng Z
 
