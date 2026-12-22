@@ -45,7 +45,7 @@
   const slug = () => cfg().slug || 'thanh-vien-dac-biet', base = () => (/^(localhost|127\.)/.test(location.hostname) ? location.origin : 'https://' + (X.web || 'thetutors.edu.vn')) + '/' + slug() + '/';
   const link = (c) => base() + (c ? show(c) : ''), leadLink = () => base() + 'truong-nhom';
   /* Sang app tạo tài khoản: kèm mã và vé (ve) để app nhận ra người vừa kích hoạt, điền sẵn số điện thoại và khóa đã chọn */
-  const appLink = (c, ve) => String(X.appUrl || '').replace(/[?#].*$/, '').replace(/\/*$/, '/') + '#/thanh-vien-dac-biet/' + show(c) + (ve ? '?ve=' + encodeURIComponent(ve) : '');
+  const appLink = (c, ve) => String(X.appUrl || '').replace(/[?#].*$/, '').replace(/\/*$/, '/') + 'thanh-vien-dac-biet/' + show(c) + '/' + (ve ? '?ve=' + encodeURIComponent(ve) : '');
 
   /* Suất mở cả lộ trình một kỳ thi ghi là "lt-<KỲ THI>"; id khóa thường là chỉ mở chặng đó. Dưới 100% luôn tính cho cả lộ trình (app bán theo tháng, không bán lẻ chặng) */
   const units = (g) => { const out = [], seen = {}, all = +g.pct < 100; (g.got || g.cids || []).forEach((id) => { const c = A.findCourse(id), ex = /^lt-/.test(id) ? id.slice(3) : all && c ? c.exam : '', k = ex || id; if (seen[k]) return; seen[k] = 1;

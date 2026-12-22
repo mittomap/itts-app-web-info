@@ -22,7 +22,9 @@ const ONLY = process.argv[3];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
-  const f = path.join(APP, u === '/' ? 'index.html' : u);
+  let f = path.join(APP, u === '/' ? 'index.html' : u);
+  /* Đường dẫn app không dấu #: thư mục có index.html, không có thì 404.html của app, như GitHub Pages */
+  if (f.startsWith(APP) && !/\.\w+$/.test(u)) { const x = path.join(f, 'index.html'); f = fs.existsSync(x) ? x : path.join(APP, '404.html'); }
   if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
   /* Trả từng khoảng (Range): thiếu thì video trong app không tua được sang đoạn khác */
   const size = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(req.headers.range || ''), from = m ? +m[1] : 0, to = m && m[2] ? +m[2] : size - 1;
@@ -63,7 +65,7 @@ async function lessonRun(p, r, step) {
   await r.hold(900);
   await r.tapText('button', 'Đã hiểu').catch(() => {});
   await r.hold(400);
-  const eq = p.locator('.eq'), n = await eq.count(), ans = await p.evaluate(() => { const m = location.hash.match(/khoa-hoc\/([^/]+)\/buoi-(\d+)\/phan-(\d+)/), S = App.sessionsOf(m[1]).find((x) => String(x.no) === m[2]); return S.parts[m[3] - 1].pages[0].qs.map((q) => q.a); });
+  const eq = p.locator('.eq'), n = await eq.count(), ans = await p.evaluate(() => { const m = (App.loc || location).hash.match(/khoa-hoc\/([^/]+)\/buoi-(\d+)\/phan-(\d+)/), S = App.sessionsOf(m[1]).find((x) => String(x.no) === m[2]); return S.parts[m[3] - 1].pages[0].qs.map((q) => q.a); });
   const opt = (i) => eq.nth(i).locator('.opt').nth(i === 3 ? (ans[i] ? 0 : 1) : ans[i]);
   for (let i = 0; i < Math.min(n, 4); i++) { await opt(i).scrollIntoViewIfNeeded(); await r.tap(opt(i)); await r.hold(i < 2 ? 800 : 500); await r.scroll(step); }
   for (let i = 4; i < n; i++) await opt(i).click();

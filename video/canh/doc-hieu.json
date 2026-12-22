@@ -7,6 +7,12 @@
       "noi": "Đọc đoạn văn rồi trả lời *từng câu*."
     },
     {
+      "nhin": "[data-q='0:3']",
+      "phong": 1.6,
+      "chi": "ngang",
+      "ngay": true
+    },
+    {
       "chi": "doc",
       "cham": "button:has-text('Câu hỏi')",
       "sau": 0.5

@@ -57,6 +57,9 @@
       "chu": "TV-@C"
     },
     {
+      "cho": 0.9
+    },
+    {
       "cham": "[data-ttform=code] button[type=submit]",
       "sau": 0.2
     },
@@ -95,13 +98,13 @@
       "bo": true
     },
     {
-      "noi": "App mở ra, bạn *tạo tài khoản*."
+      "nhin": ".dlg",
+      "phong": 1.3,
+      "chi": "ngang",
+      "ngay": true
     },
     {
-      "nhin": ".dlg",
-      "chi": "ngang",
-      "ngay": true,
-      "phong": 1.45
+      "noi": "App mở ra, bạn *tạo tài khoản*."
     },
     {
       "go": "#lg-n",
@@ -112,6 +115,10 @@
     },
     {
       "cho": 0.9
+    },
+    {
+      "toan": true,
+      "chi": "ngang"
     },
     {
       "cham": ".dlg button[type=submit], .dlg .b-r",
@@ -151,7 +158,7 @@
       "veDau": true
     }
   ],
-  "an": ".xemvd",
+  "an": ".xemvd,.toasts",
   "mo": ".one-card",
   "moPhong": 1.5
 }

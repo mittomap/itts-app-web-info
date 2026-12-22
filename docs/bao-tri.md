@@ -97,17 +97,18 @@ Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản 
 
 | Chỗ dùng địa chỉ app | Tự theo thế nào |
 |---|---|
-| Nút, link "Mở app", "xem thử" (trang chủ, VSTEP, APTIS, landing, chân trang, Học thử) | `render.js`: `APP` + đường dẫn trong app (`#/...`) |
+| Nút, link "Mở app", "xem thử" (trang chủ, VSTEP, APTIS, landing, chân trang, Học thử) | `render.js`: `appLink()` = `APP` + đường dẫn không dấu # (`hoc-thu/`) |
 | Early bird đọc `content-data.js` đang chạy của app | `site.js` lấy từ dữ liệu trong trang (`eb-data`), cũng là `APP` |
 | Chọn lộ trình (nút mở app, bài kiểm tra đầu vào) | `planData().app` = `APP` |
 | Sự kiện đo lường bấm mở app (GA4 `select_content`, Pixel `ViewContent`, TikTok) | gắn theo `data-track="app"` trên nút, không theo địa chỉ, nên không phải sửa |
 | CSP trang công khai (`script-src` trong `vercel.json`) | `build.js` ghi gốc của ô vào `vercel.json` mỗi lần dựng (gốc cũ dạng `*.github.io` hoặc `app.*` tự bỏ); `kiem-tra.js` báo lỗi nếu lệch |
 | CSP trang quản trị (khung xem trước) | `server/app.js` `appOrigins()` đọc ô ở bản đã xuất bản và file đi kèm (mỗi phút; không đọc bản nháp để tài khoản Soạn nội dung không tự mở quyền chạy mã lạ) |
-| Link "Sửa trong admin app", "Mở admin app" trong Quản trị web | `APP_ADMIN()` trong `admin.js` = ô + `admin.html#/...` |
+| Link "Sửa trong admin app", "Mở admin app" trong Quản trị web | `APP_ADMIN()` trong `admin.js` = ô + `admin/<mục>/` |
 | Đồng bộ dữ liệu, ảnh, clip từ app (`sync-from-app.js`, `og-image.js`, `record-clips.js`) | mở bản build của **repo app** ngay trong workflow, không qua địa chỉ web nên không bị ảnh hưởng |
 
 **Các bước khi chuyển** (chưa làm; địa chỉ thật vẫn là GitHub Pages):
 
+0. [app] Sửa `goc` trong `src/dia-chi.json` của repo app rồi `scripts/build.sh` (thẻ chia sẻ, canonical, 404.html theo đó).
 1. [app] Đưa app lên `app.thetutors.edu.vn` (thêm bản ghi CNAME `app` ở PA Việt Nam trỏ về nơi chạy app; chờ có HTTPS). Kiểm: `curl -I https://app.thetutors.edu.vn/` và `https://app.thetutors.edu.vn/content-data.js` đều 200.
 2. [app] Giữ địa chỉ cũ `mittomap.github.io/ITTs-Appweb/` chuyển tiếp sang địa chỉ mới (link cũ trong bài fanpage, quảng cáo, tin nhắn vẫn mở được). Học viên đang đăng nhập ở địa chỉ cũ sẽ phải đăng nhập lại ở địa chỉ mới (trình duyệt tách dữ liệu theo tên miền): báo trước cho học viên.
 3. [web] Quản trị web › Cài đặt › Liên kết và form › **Địa chỉ app học**: đổi thành `https://app.thetutors.edu.vn/` → Lưu thay đổi → Xuất bản. Khoảng 10 đến 15 phút sau web đổi theo (workflow dựng lại, `vercel.json` tự đổi CSP, commit vào main).

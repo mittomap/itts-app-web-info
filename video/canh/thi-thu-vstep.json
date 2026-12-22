@@ -7,7 +7,8 @@
       "noi": "Đề thi thử có đủ *Nghe, Đọc, Viết, Nói*."
     },
     {
-      "nhin": ".mk-rows"
+      "nhin": ".mk-rows",
+      "ngay": true
     },
     {
       "cho": 1.2
@@ -20,15 +21,21 @@
       "veDau": true
     },
     {
+      "nhin": ".exam-bar .timer",
+      "phong": 1.8,
+      "chi": "ngang",
+      "ngay": true
+    },
+    {
       "noi": "Vào thi là *đồng hồ chạy*."
     },
     {
-      "nhin": ".exam-bar .timer",
-      "phong": 1.12,
-      "chi": "ngang"
+      "cho": 1
     },
     {
-      "cho": 0.5
+      "nhin": ".opts >> nth=0",
+      "phong": 1.6,
+      "chi": "ngang"
     },
     {
       "cham": ".opts >> nth=0 >> button.opt >> nth=1",
