@@ -141,7 +141,7 @@
     const setVars = (ex) => {
       HASTRY = false;
       const s = ex ? ST[ex] : ALL;
-      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth: perMonthOf(ex || ''), hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || EXTX('hay'), exList: EXS.join(', '), exAnd: EXTX('và'), titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? sellOf(ex).map((c) => (MO ? stageOf(c) : c.name)).join(', ') : '', goalNames: ex ? goalsOf(ex).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' }; { const L = ex ? byExam(ex) : D.courses, v = L.length && L.every((c) => +c.minsText && c.minsText === L[0].minsText) ? +L[0].minsText : 0; VARS.minsLen = v && v % 60 === 0 ? v / 60 + ' giờ' : ''; }
+      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, openSes: openSes(ex ? [ex] : null), practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth: perMonthOf(ex || ''), hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || EXTX('hay'), exList: EXS.join(', '), exAnd: EXTX('và'), titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? sellOf(ex).map((c) => (MO ? stageOf(c) : c.name)).join(', ') : '', goalNames: ex ? goalsOf(ex).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' }; { const L = ex ? byExam(ex) : D.courses, v = L.length && L.every((c) => +c.minsText && c.minsText === L[0].minsText) ? +L[0].minsText : 0; VARS.minsLen = v && v % 60 === 0 ? v / 60 + ' giờ' : ''; }
       { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
       /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00" (+ phòng có giờ riêng, vd. "Phòng đặc biệt mở thêm 12:00–15:00, 20:00–22:00"), {mentorTurn} = số phút mỗi lượt */
       { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.trialSes = D.trialSes == null ? 1 : D.trialSes; { const GT = D.guestTry || {}; VARS.luyenThu = GT.practice == null ? 1 : GT.practice; VARS.thiThuThu = GT.mocks == null ? 1 : GT.mocks; } VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
@@ -275,12 +275,12 @@
 
     /* Học thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
        bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Học thử. */
-    const gameBlock = () => {
+    const gameBlock = (dau) => { /* dau = đặt ở màn đầu: câu chọn đáp án đứng trước để nhìn là biết bấm */
       /* Trang kỳ thi có bộ câu riêng (exams.<ex>.game) thì dùng bộ đó, không lặp lại câu của trang chủ */
       const XG = VARS.ex && (((C.exams || {})[VARS.ex] || {}).game || {}), own = !!(XG && (XG.items || []).some((x) => x.on !== false)), GP = own ? `exams.${VARS.ex}.game` : 'game';
       const G = own ? Object.assign({}, C.game || {}, { items: XG.items, setNames: (XG.setNames || []).length ? XG.setNames : [] }) : (C.game || {}), L = (G.items || []).filter((x) => x.on !== false), s = SEC['lam-thu'] || {};
       if (!L.length) return '';
-      const NUMS = [...new Set(L.map((x) => +x.set || 1))].sort((a, b) => a - b), SETS = NUMS.map((n) => L.filter((x) => (+x.set || 1) === n));
+      const NUMS = [...new Set(L.map((x) => +x.set || 1))].sort((a, b) => a - b), SETS = NUMS.map((n) => { const Q = L.filter((x) => (+x.set || 1) === n), f = dau ? Q.find((x) => x.t === 'pick') : null; return f ? [f].concat(Q.filter((x) => x !== f)) : Q; });
       const setName = (n) => (G.setNames || [])[n - 1] || 'Bộ ' + n;
       const maxP = Math.max(1, +G.maxPlays || 5), fill = (t) => T(String(t || '').replace(/\{max\}/g, maxP));
       const xpR = (D.xp || {}).right || 10, xpC = (D.xp || {}).combo || 5, hearts = (D.xp || {}).hearts || 5;
@@ -317,7 +317,7 @@
         if (x.t === 'tf') return `<div class="gm-q" data-t="tf" data-a="${x.a ? 1 : 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.tf', 'Đúng hay sai')}</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-tf"><button type="button" class="opt" data-k="1">${ic('check', 18)}Đúng</button><button type="button" class="opt" data-k="0">${ic('x', 18)}Sai</button></div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
         return `<div class="gm-q" data-t="pick" data-a="${+x.a || 0}" data-i="${i}"${i ? ' hidden' : ''}><span class="tag ac">${UT('game.tags.pick', 'Chọn đáp án')}</span><p class="gm-ask"${K(k + '.q')}>${T(x.q)}</p><div class="gm-opts">${(x.opts || []).map((o, n) => `<button type="button" class="opt" data-k="${n}"><span class="key">${AB[n]}</span>${T(o)}</button>`).join('')}</div><p class="gm-why" hidden${K(k + '.why')}>${T(x.why)}</p></div>`;
       };
-      const side = `<aside class="gm-side"><div class="co co-say gm-co">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-line="hi:0">${esc(line('hi', 0))}</span></span></div>
+      const side = `<aside class="gm-side"><div class="co co-say gm-co">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> ${dau ? `<span${K('game.heroSay')}>${T(U('game.heroSay', 'Bạn chọn thử một đáp án nhé'))}</span>` : `<span data-line="hi:0">${esc(line('hi', 0))}</span>`}</span></div>
 ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel')}>${T(G.pickLabel || 'Chọn bộ câu')}</span><div class="sh-seg gm-sets" role="radiogroup" aria-label="Bộ câu">${NUMS.map((n, i) => `<button type="button" role="radio" aria-checked="${i ? 'false' : 'true'}" data-pick="${i}"><span>${esc(setName(n))}<small>${SETS[i].length} câu</small></span></button>`).join('')}</div></div>` : ''}</aside>`;
       return `<div class="gm stage rv${SETS.length > 1 ? ' has-side' : ''}" data-game data-max="${maxP}"${env.edit ? ' data-nolimit' : ''} data-xp-r="${xpR}" data-xp-c="${xpC}" data-hearts="${hearts}">
   ${side}
@@ -523,7 +523,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}<span data-lp-swap data-tv="${P(T(Q.badgeTv || Q.badge))}">${T(Q.badge)}</span></div></div>
-  <h2 id="lp-t"${K('leadPop.title')} data-lp-swap data-tv="${P(T(Q.titleTv || Q.title))}">${T(Q.title)}</h2>
+  <h2 id="lp-t"${K('leadPop.title')} data-lp-swap data-tv="${P(T(Q.titleTv || Q.title))}"${Q.titlePlan ? ` data-lt="${P(T(Q.titlePlan))}"` : ''}>${T(Q.title)}</h2>
   <p class="muted lp-sub"${K('leadPop.sub')} data-lp-swap data-tv="${P(T(Q.subTv || Q.sub))}">${T(Q.sub)}</p>
   <script type="application/json" data-lp-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <form class="lp-f" data-lead${leadAttrs()}${formTx()} novalidate>
@@ -571,6 +571,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       <p class="er-msg" data-ld="err" hidden></p>
       <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
       <button type="submit" class="btn b-f">${ic('check', 18)}<span data-lp-btn>${T(Q.btn)}</span></button>
+      ${Q.noPay ? `<p class="lp-nopay"${K('leadPop.noPay')}>${T(Q.noPay)}</p>` : ''}
       <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="tel:${hotline}" data-track="call">${telLabel}</a></p>
     </div>
     <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t"${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}<a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener" data-pop="">${ic('chat', 16)}${UT('leadForm.doneZalo', 'Nhắn Zalo kèm tóm tắt')}</a></div>
@@ -696,6 +697,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     <p class="pl-hint" data-pl="hint" hidden></p>
   </form>
   <div class="pl-out">
+    <div class="pl-be" aria-hidden="true">${art(DEF, 'think')}</div>
     <div class="pl-top" aria-live="polite"><span class="tag" data-pl="tag"></span><h3 class="pl-vh" data-pl="vh">${UT(S + 'sayStart', 'Bạn trả lời xong, gói gợi ý hiện ở đây.')}</h3><p class="muted" data-pl="vt"></p><p class="pl-open" data-pl="open" hidden></p></div>
     <div class="pl-pc" data-pl="pcbox"><b data-pl="pct"></b><div><span data-pl="pcl"></span><i class="pl-bar"><i data-pl="bar"></i></i><small class="muted" data-pl="more"></small></div></div>
     <ol class="pl-path" data-pl="path"></ol>
@@ -913,6 +915,13 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
   <div class="mt-offer"><span><b>${MO ? T(String(U('mentorCard.offerMo', 'Thêm Mentor {m} tháng')).replace(/\{m\}/g, mm.months)) : esc(planTx(bm.name, ex))}</b><small${K('mentorCard.offerSub')}>${T(M.offerSub || 'Mentor chỉ bắt đầu tính khi bạn bấm Bắt đầu Mentor')}</small></span>${MO ? `<b class="mt-price">${vnd(mm.price)}</b>` : `<b class="mt-price" data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</b>`}</div>
   <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="fullm"${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}<span${K('mentorCard.btn')}>${T(M.btn)}</span></a></div></div>`;
       return sec('mentor-them', 'mentor-them', `<div class="feat rev mt-feat">${txt}${pic}</div>`, { cls: 'tone-dark' }); };
+    /* Nút màn đầu: có form Chọn lộ trình thì đó là nút chính (khách biết ngay cần mấy tháng, bao nhiêu tiền), Zalo là nút phụ */
+    const heroActs = () => { const z = (c) => `<a class="btn ${c}" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T((C.home || {}).btnZalo)}</span></a>`;
+      return on('lap-lo-trinh') && GO ? `<a class="btn b-f" href="#lap-lo-trinh">${ic('calendar', 18)}<span${K('home.btnPlan')}>${T(U('home.btnPlan', 'Xem cần học mấy tháng'))}</span></a>${z('b-o')}` : z('b-f'); };
+    /* Màn đầu có câu hỏi làm được ngay (22/12/2026): khách trả lời câu đầu tiên ngay cạnh tiêu đề, không phải cuộn xuống. Dùng chung khối Học thử (id lam-thu, bật tắt ở mục Học thử).
+       Tắt Học thử thì trả về ảnh điện thoại như cũ. */
+    const heroThu = (anh) => { const html = on('lam-thu') ? gameBlock(true) : ''; if (!html) return anh; HASTRY = true;
+      return `<div class="hq" id="lam-thu"><h2 class="vh"${K('sections.lam-thu.h2')}>${T((SEC['lam-thu'] || {}).h2)}</h2>${html}</div>`; };
     const gameSec = (h2) => { if (!on('lam-thu')) return ''; const X = VARS.ex ? ((C.exams || {})[VARS.ex] || {}) : {}, html = gameBlock(); if (!html) return ''; HASTRY = true;
       return sec('lam-thu', 'lam-thu', html, Object.assign({}, X.gameH2 ? { h2: X.gameH2, hkey: `exams.${VARS.ex}.gameH2` } : {}, X.gameP ? { p: X.gameP, pkey: `exams.${VARS.ex}.gameP` } : {}, h2 ? { h2 } : {})); };
     /* Cảm nhận học viên: nguyên văn từ học viên thật (sửa trong quản trị › Cảm nhận học viên). Không có ảnh thì hiện chữ cái đầu tên. */
@@ -978,17 +987,16 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
     ${H.eyebrow ? `<div class="eyebrow"${K('home.eyebrow')}>${T(H.eyebrow)}</div>` : ''}
     <h1${K('home.h1')}>${T(H.h1)}</h1>
     <p class="lead"${K('home.lead')}>${T(H.lead)}</p>
-    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T(H.btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T(H.btnTry)}</span></a>` : ''}</div>
+    <div class="acts">${heroActs()}</div>
+    ${H.by ? `<p class="by"${K('home.by')}>${ic('award', 18)}<span>${T(H.by)}</span></p>` : ''}
     ${(H.checks || []).length ? `<ul class="chk">${H.checks.map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
   </div>
-  ${heroPic(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', cutOf(H.imgCut, 'the/viec-hom-nay'))}
+  ${heroThu(heroPic(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', cutOf(H.imgCut, '')))}
 </section></div></div>
-<div class="wrap">${statsBar(ALL)}${H.by ? `<p class="by"${K('home.by')}>${ic('award', 18)}${T(H.by)}</p>` : ''}</div>
+${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g${EXS.length > 2 ? 3 : 2} exams">${EXS.map(exCard).join('')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
 ${phimSec('home', 'trang-chu', HASTRY)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
-${gameSec()}
 ${guideSec()}
-${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g${EXS.length > 2 ? 3 : 2} exams">${EXS.map(exCard).join('')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
 ${middle('')}
 ${revSec()}
 ${teamSec()}
@@ -1021,15 +1029,14 @@ ${on('dang-ky') ? endBlock('', '') : ''}`;
     ${X.eyebrow ? `<div class="eyebrow"${K(k + '.eyebrow')}>${T(X.eyebrow)}</div>` : ''}
     <h1${K(k + '.h1')}>${T(X.h1)}</h1>
     <p class="lead"${K(k + '.lead')}>${T(X.lead)}</p>
-    <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T((C.home || {}).btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T((C.home || {}).btnTry)}</span></a>` : ''}</div>
+    <div class="acts">${heroActs()}</div>
     ${(X.checks || []).length ? `<ul class="chk">${X.checks.map((t, i) => `<li>${ic('check')}<span${K(k + '.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
   </div>
-  ${heroPic(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', cutOf(X.imgCut, ex === 'VSTEP' ? 'the/de-thi' : ''))}
+  ${heroThu(heroPic(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', cutOf(X.imgCut, '')))}
 </section></div></div>
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
 ${phimSec(ex, ex.toLowerCase(), HASTRY)}
 ${videoSec(ex)}
-${gameSec()}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + priceStrip() + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
 ${middle(ex)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock(ex)) : ''}
@@ -1134,7 +1141,7 @@ ${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip"'
     /* Thanh đáy của landing trên điện thoại: hiện khi nút màn đầu đã trôi khuất, ẩn khi form đăng ký trong tầm nhìn hoặc đang gõ (site.js, body.lb-show). Mẫu Đăng ký nhanh thì cuộn về form đầu trang */
     function lanBar(ex) { return `<div class="lan-bar" data-lan-bar><a class="btn b-f" href="${LS === 'nhanh' && !MO ? '#dang-ky-nhanh' : zalo}"${LS === 'nhanh' && !MO ? '' : ` target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}"${ex ? ` data-exam="${ex}"` : ''} data-src="thanh đáy"`}>${ic('check', 18)}${lt('barBtn')}</a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${zaloLabel}">${ic('zalo', 20)}<span>Zalo</span></a></div>`; }
     /* Mẫu Đăng ký nhanh: form ngắn ngay màn đầu */
-    const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt(''), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}
+    const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt('', `<div class="lan-be" aria-hidden="true">${art(DEF, 'hi')}</div>`), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}
 <div class="wrap">${statsBar(ex ? ST[ex] : LANST, ex)}${lanTrust()}</div>
 ${lsec('vi-sao', 'feat', lanFeatDemo(ex))}
 ${teamSec()}
@@ -1147,7 +1154,7 @@ ${lanFaqSec(ex)}
   <div class="demo-stage">${L.map((x, i) => `<div class="demo-pane dev-phone" role="tabpanel" id="demo-st${i}" aria-labelledby="tab-st${i}"${i ? ' hidden' : ''}>${device(x.img || 'dien-thoai/buoi-hoc', fill(x.h))}</div>`).join('')}</div>
 </div>`; };
     /* Mẫu Một buổi học: kể theo từng bước, mỗi bước một ảnh chụp app */
-    const lanBuoi = (ex) => `${lanHero('lan-v2', lanTxt(lanBtn('btn', '', ex) + lanJump('#buoi-toi', 'btn2')), heroPic(lanImg('img', 'dien-thoai/trang-chu'), 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi', cutOf(LX.imgCut, 'the/viec-hom-nay')))}
+    const lanBuoi = (ex) => `${lanHero('lan-v2', lanTxt(lanBtn('btn', '', ex) + lanJump('#buoi-toi', 'btn2')), heroPic(lanImg('img', 'dien-thoai/trang-chu'), 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi', cutOf(LX.imgCut, '')))}
 ${lsec('buoi-toi', 'steps', `${lanSteps()}
 <div class="plan-tv cta-mid rv">${lt('midAsk')}${lanBtn('midBtn', 'full', ex, 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', MO ? `href="${zalo}" target="_blank" rel="noopener" data-pop="mo" data-src="dải giá"` : 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
 ${gameSec(fill(lv('gameH2')))}
@@ -1161,9 +1168,8 @@ ${lanEnd(ex)}`;
       if (MO) { /* bán theo tháng: thẻ đầu trang là thanh trượt chọn số tháng, bảng dưới là giá đủ từ 1 đến số tháng nhiều nhất */
         const G = moGroups(ex ? [ex] : BASE);
         const tab = (g) => `<div class="card lan-cmp-wrap rv">${G.length > 1 ? `<h3 class="lan-mo-h">${esc(g.labels.join(', '))}</h3>` : ''}<table class="lan-mo"><caption class="vh">Học phí theo số tháng ${esc(g.labels.join(', '))}</caption><thead><tr><th scope="col">${HPT('moColM', 'Số tháng')}</th><th scope="col">${HPT('moColP', 'Học phí')}</th></tr></thead><tbody>${Array.from({ length: MO_MAX }, (_, i) => moQ(i + 1, g.ex, g.goal)).map((q) => `<tr><th scope="row">${moFill(HP('moName', '{thang} tháng'), q)}</th><td data-eb-price="${q.price}" data-eb-kind="mo">${vnd(q.price)}</td></tr>`).join('')}</tbody></table></div>`;
-        return `${lanHero('lan-v3', lanTxt(lanBtn('btn', 'mo', ex) + lanJump('#so-sanh', 'btn2')),
+        return `${lanHero('lan-v3', lanTxt('', `<div class="lan-v3ok" id="hoc-phi">${plansBlock(true)}</div>`), /* nút Đăng ký, link tính số tháng nằm ngay trên thẻ bên cạnh; gói có gì nói luôn ở đây, không mở thêm một khối nhỏ (22/12/2026) */
         `<div class="lan-v3mo">${moBuy(G, ex, { gon: true })}</div>`)}
-${lsec('hoc-phi', 'plans', plansBlock(true), { center: true })}
 ${lsec('so-sanh', 'cmp', G.map(tab).join(''), { center: true })}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
 ${teamSec()}
@@ -1197,7 +1203,7 @@ ${lanEnd(ex)}`; };
     const lanKyThi = (ex) => {
       const k = ex.toLowerCase();
       return `${lanHero('lan-v4', lanTxt(lanBtn('btn', '', ex) + lanJump('#khoa-hoc', 'btn2')),
-        heroPic(lanImg('imgPhone', 'dien-thoai/thi-thu-' + k), 'Thi thử ' + ex + ' trên điện thoại', cutOf(LX.imgCut, ex === 'VSTEP' ? 'the/de-thi' : 'the/cau-sai')))}
+        heroPic(lanImg('imgPhone', 'dien-thoai/thi-thu-' + k), 'Thi thử ' + ex + ' trên điện thoại', cutOf(LX.imgCut, '')))}
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
 ${lsec('khoa-hoc', 'courses', courseCards(ex))}
 ${gameSec()}
@@ -1211,7 +1217,7 @@ ${lanEnd(ex)}`; };
     /* Ô ngày thi ở màn đầu: bấm nút thì site.js điền ngày vào khối Chọn lộ trình rồi cuộn tới kết quả; để trống thì nhắc chọn ngày */
     const lanDate = () => `<form class="hd" data-hero-date onsubmit="return false"><label for="hd-date"${LK('dateLabel')}>${T(lv('dateLabel'))}</label><div><input id="hd-date" type="date"><button type="submit" class="btn b-f">${ic('calendar', 18)}${lt('btn')}</button></div><p class="hd-err" role="alert" hidden${LK('dateErr')}>${T(lv('dateErr'))}</p></form>`;
     /* Mẫu Thi gấp: mở đầu bằng tính lộ trình theo ngày thi */
-    const lanGap = (ex) => `${lanHero('lan-v5', lanTxt(lanDate() + lanBtn('btn2', '', ex, 'đầu trang', 'b-o')), heroPic(lanImg('img', 'dien-thoai/lo-trinh'), 'Lộ trình đếm ngược tới ngày thi trong app ITTs', cutOf(LX.imgCut, 'the/viec-hom-nay')))}
+    const lanGap = (ex) => `${lanHero('lan-v5', lanTxt(lanDate() + lanBtn('btn2', '', ex, 'đầu trang', 'b-o')), heroPic(lanImg('img', 'dien-thoai/lo-trinh'), 'Lộ trình đếm ngược tới ngày thi trong app ITTs', cutOf(LX.imgCut, '')))}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
 ${lsec('khoa-hoc', 'courses', courseCards(ex))}
 ${gameSec()}

@@ -81,6 +81,9 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,.toasts,.tp
 /* Riêng ảnh Hỏi Mentor: ẩn thanh thử tình huống của bản demo và lời báo nhanh */
 const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 
+/* App tải nội dung đề, mã trang theo gói (22/12/2026): chờ đủ gói rồi mới đọc số liệu, chụp ảnh */
+const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App.goiCo || ['hoc', 'sau', 'de'].every((k) => App.goiCo(k))), null, { timeout: 45000 }).catch(() => console.warn('  chờ gói nội dung quá lâu: ' + p.url()));
+
 (async () => {
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}/index.html`;
@@ -88,7 +91,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 
   /* ---------- 1. Dữ liệu ---------- */
   const page = await browser.newPage();
-  await page.goto(base + '#/'); await page.waitForTimeout(1200);
+  await page.goto(base + '#/'); await choGoi(page); await page.waitForTimeout(1200);
   const data = await page.evaluate(() => {
     /* Kỳ thi bị ẩn ở admin app (A.EXAMS[kỳ thi].on === false): bỏ khỏi mọi dữ liệu trước khi đọc; chưa có trường on thì coi là đang hiện */
     const OFF = Object.keys(window.App.EXAMS || {}).filter((e) => window.App.EXAMS[e] && window.App.EXAMS[e].on === false);
@@ -190,7 +193,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     const p = await ctx.newPage(); p.setDefaultTimeout(5000);
     await p.clock.install({ time: new Date(day + 'T10:05:00+07:00') });
     await p.route(/script\.google\.com/, (r) => r.abort());
-    await p.goto(base + '#/'); await p.waitForTimeout(900);
+    await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(900);
     /* Bản demo không có Mentor nào vào trực sẵn: cho mỗi phòng một Mentor mẫu vào trực (mỗi phòng một mã máy riêng, như 2 Mentor ở 2 máy) */
     await p.evaluate(async () => { const A = window.App; A.MENTOR_ROOM.api = 'demo'; A.MENTOR_ROOM.team = []; /* tên trung tính "Mentor", không đưa tên tài khoản Mentor lên web */
       const old = localStorage.getItem('itts-mq-cid');
@@ -217,12 +220,12 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true });
     const p = await ctx.newPage(), conv = await browser.newPage(), dir = path.join(ROOT, 'assets/img/app/the');
     fs.mkdirSync(dir, { recursive: true });
-    await p.goto(base + '#/'); await p.waitForTimeout(800); await vuaSuc(p, base);
+    await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(800); await vuaSuc(p, base);
     for (const [name, route, sel] of CARDS) {
       try {
         let png;
         if (sel === 'mentor') png = await mentorShot(true, null, '.mq-rc');
-        else { await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE + '.tabbar,.topbar{display:none!important}' }); await p.waitForTimeout(300);
+        else { await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE + '.tabbar,.topbar{display:none!important}' }); await p.waitForTimeout(300);
           png = await p.locator(sel).first().screenshot({ timeout: 6000 }); }
         for (const [w, suf] of [[820, ''], [480, '-480']]) {
           const b64 = await conv.evaluate(async ([src, w]) => { const im = new Image(); im.src = src; await im.decode(); const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, ['data:image/png;base64,' + png.toString('base64'), w]);
@@ -242,10 +245,10 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       const mob = mode === 'dien-thoai';
       const ctx = await browser.newContext(mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 });
       const p = await ctx.newPage();
-      await p.goto(base + '#/'); await p.waitForTimeout(800); await vuaSuc(p, base);
+      await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(800); await vuaSuc(p, base);
       for (const [name, route, act] of SHOTS) {
         if (act === 'mentor') { await mentorShot(mob, path.join(tmp, `${mode}__${name}.png`)); continue; }
-        await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300);
+        await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1300);
         await p.addStyleTag({ content: HIDE });
         try {
           /* Từ 16/12/2026 app chỉ hiện kỳ thi học viên đã mua (A.myExams); tài khoản mẫu chỉ có VSTEP nên phải cho học viên mẫu có thêm khóa APTIS B1,

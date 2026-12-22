@@ -222,6 +222,8 @@ Rút ra từ bản đánh giá landing cũ:
 
 ## Thiết kế
 
+**Chọn trước, kết quả sau (22/12/2026):** chỗ chọn đứng trên hoặc bên trái, con số kết quả nằm dưới hoặc bên phải và chỉ hiện khi khách đã chọn. Màn đầu có một câu hỏi làm được ngay. Chi tiết: `docs/luong/trang-ban-hang.md`.
+
 **Không viền màu để nhấn (16/12/2026):** thẻ nổi bật (khóa nên chọn, gói Nên chọn, Gói gợi ý, dòng tổng popup, module, Mentor, thanh Early bird) nhấn bằng nền nhạt `var(--acT)` và nhãn chữ, không dùng viền hay vạch màu. Viền màu chỉ còn ở ô nhập đang gõ, ô báo lỗi và nút lựa chọn đang chọn (giống app).
 
 **Sidebar Quản trị web (16/12/2026):** cùng kiểu app học viên và admin app: logo, cỡ dòng, bo góc, line icon, màu mục đang chọn. Sửa kiểu ở một chỗ thì sửa cả ba để giữ đồng bộ.

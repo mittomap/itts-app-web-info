@@ -103,7 +103,8 @@
   "checks": [],
   "imgLaptop": "may-tinh/trang-chu",
   "imgPhone": "dien-thoai/buoi-hoc",
-  "imgCut": "the/viec-hom-nay"
+  "imgCut": "",
+  "btnPlan": "Xem cần học mấy tháng"
  },
  "exams": {
   "VSTEP": {
@@ -618,8 +619,8 @@
      "t": "mức điểm: 450, 550, 650, 750"
     },
     {
-     "n": "{sessions}",
-     "t": "buổi theo lộ trình, đang mở dần"
+     "n": "{openSes}",
+     "t": "buổi mẫu xem được ngay, lộ trình {sessions} buổi đang mở dần"
     },
     {
      "n": "45 phút",
@@ -1607,7 +1608,7 @@
   {
    "g": 1,
    "q": "Tiến độ học được lưu ở đâu?",
-   "a": "Trên trình duyệt của máy bạn đang học. Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ không chuyển theo, nên bạn học trên một máy quen nhé."
+   "a": "Lưu theo tài khoản của bạn. Đổi điện thoại hay máy tính, bạn đăng nhập là học tiếp được. Riêng bản ghi âm luyện nói chỉ nằm trên máy đã ghi."
   },
   {
    "g": 3,
@@ -1906,13 +1907,16 @@
   "statCombo": "combo dài nhất",
   "statHearts": "tim còn lại",
   "btnZalo": "Nhắn Zalo",
-  "hint": "Bạn làm thử ngay, không cần đăng ký"
+  "hint": "Bạn làm thử ngay, không cần đăng ký",
+  "heroSay": "Bạn chọn thử một đáp án nhé"
  },
  "reviews": [],
  "reviewsSource": "",
  "leadPop": {
   "badge": "Đăng ký học",
   "title": "Chọn mức cần đạt và số tháng",
+  "titlePlan": "Để lại số Zalo để đăng ký",
+  "noPay": "Bạn chưa trả tiền ở bước này. Tư vấn viên nhắn Zalo trong giờ làm việc rồi mới hướng dẫn thanh toán.",
   "badgeTv": "Tư vấn miễn phí",
   "titleTv": "Cần tư vấn thêm?",
   "sub": "",
