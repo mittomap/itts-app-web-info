@@ -1284,6 +1284,11 @@
    "moSoon": "Hỏi lịch mở qua Zalo",
    "moOpen": "Bài học đang mở dần, thời hạn chỉ tính từ ngày mở đủ bài.",
    "moUnit": "một tháng",
+   "moHan": "Học từ hôm nay tới {ngay}.",
+   "moFitOk": "{thang} tháng là đủ để bạn học hết lộ trình.",
+   "moFitLess": "Bạn cần khoảng {can} tháng để học hết lộ trình.",
+   "moFitMore": "Bạn chỉ cần {can} tháng để học hết lộ trình.",
+   "moFitAsk": "Chưa biết cần mấy tháng? Trả lời vài câu",
    "moSelf": "Tự chọn số tháng",
    "moOneSoon": "bài học đang mở dần"
   },

@@ -95,6 +95,16 @@ srv.listen(0, async () => {
         const ap = document.querySelector('[data-planner] button[data-k=exam]:last-child');
         if (ap && L[0]) { zl.querySelector('[data-zl-x]').click(); ap.click(); L[0].click(); const m = zl.querySelector('[data-zl-msg]').textContent.split('\n').slice(1, -1).join('|'); if (!/^[^|]*[A-Z]{4,}$/.test(m)) bad.push('Lập lộ trình chỉ chọn kỳ thi mà tin ghi: ' + m); }
         return { n: L.length, bad }; });
+      /* Không giục mua nhiều tháng (anh chốt 22/12/2026): rà cả chữ đang ẩn (popup, bảng giá) và SEO; câu so với lộ trình phải theo đúng số tháng Chọn lộ trình vừa tính */
+      await p.goto(B + pg); await p.waitForTimeout(200);
+      const mo = await p.evaluate(async () => { const bad = [], cl = document.body.cloneNode(true); cl.querySelectorAll('script,style').forEach((x) => x.remove());
+        const tx = cl.textContent + ' ' + [...document.querySelectorAll('meta[content],title')].map((m) => m.content || m.textContent).join(' '), h = tx.match(/.{0,20}(rẻ hơn|càng rẻ|tiết kiệm \d|mua dài|mua nhiều tháng|giảm thêm \d).{0,20}/i); if (h) bad.push('còn câu giục mua nhiều: ' + h[0]);
+        const r = document.querySelector('[data-mo-buy] [data-mo-r]'), f = document.querySelector('[data-mo="fit"]'), pl = document.querySelector('#lap-lo-trinh [data-planner]');
+        if (r) { if (r.value !== '1') bad.push('thanh số tháng để sẵn ' + r.value); if (pl && !f.querySelector('a')) bad.push('chưa tư vấn mà không mời trả lời');
+          if (pl) { for (const q of ['button[data-k=exam]', 'button[data-k=goal]', 'button[data-k=whenMode]:last-child']) { pl.querySelector(q).click(); if (q !== 'button[data-k=whenMode]:last-child' && !f.querySelector('a')) bad.push('mới trả lời 1, 2 câu đã nói số tháng của bạn'); } await new Promise((x) => setTimeout(x, 30)); const can = +r.value, set = (v) => { r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); return f.textContent; };
+            if (!/ tháng là đủ /.test(f.textContent)) bad.push('số tháng gợi ý mà ghi: ' + f.textContent); if (can > 1 && !new RegExp('cần khoảng ' + can + ' tháng').test(set(can - 1))) bad.push('ít hơn mà ghi: ' + f.textContent); if (can < +r.max && !new RegExp('chỉ cần ' + can + ' tháng').test(set(can + 1))) bad.push('nhiều hơn mà ghi: ' + f.textContent); } }
+        return bad; });
+      check(!mo.length, `${vp.width}px ${pg}: không giục mua nhiều tháng, số tháng so với lộ trình của khách${mo.length ? ': ' + mo.join(' | ') : ''}`);
       if (!r.none) check(r.n > 0 && !r.bad.length, `${vp.width}px ${pg}: ${r.n} nút tư vấn mở khung tóm tắt trước, không tự nhảy sang Zalo${r.bad.length ? ': ' + r.bad.slice(0, 5).join(' | ') : ''}`);
     }
     /* Mọi link trong landing phải tới được chỗ thật: neo có khối, đường dẫn trong web có tệp */
