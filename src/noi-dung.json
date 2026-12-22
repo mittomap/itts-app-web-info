@@ -635,7 +635,7 @@
     "on": true,
     "eyebrow": "",
     "h2": "Sai câu nào, xem lại đúng đoạn đó",
-    "p": "Video dừng giữa chừng để hỏi bạn. Trong video là buổi mẫu, dùng giọng đọc máy.",
+    "p": "Video dừng giữa chừng để hỏi bạn. Trong video là buổi mẫu do ba bé Cam, Đào, Dâu giảng, dùng giọng đọc máy.",
     "steps": [
      {
       "icon": "play",
@@ -711,7 +711,7 @@
     {
      "g": 2,
      "q": "Trong app có đề thi thử TOEIC chưa?",
-     "a": "Chưa. App mới có đề luyện Tổng hợp cho từng chặng, mỗi đề gồm nhiều phần Nghe, Đọc ngắn. Câu hỏi do trung tâm soạn theo dạng đề, không phải đề chính thức."
+     "a": "Có 1 đề đủ 7 phần, 200 câu, làm trong 120 phút. Phần Nghe mỗi đoạn phát một lần như phòng thi. Làm xong bạn biết điểm ước lượng trên thang 990. Đề do trung tâm tự soạn, không phải đề của ETS. App chưa có phần đăng ký thi TOEIC."
     },
     {
      "g": 2,
@@ -935,7 +935,7 @@
     {
      "n": "Học thử: lời kết",
      "k": "game.endText",
-     "v": "Trong app, buổi mẫu TOEIC 450 có video dừng lại để bạn trả lời và đủ các dạng câu hỏi. Xong mỗi phần, bạn nhận được danh hiệu:"
+     "v": "Trong app, mỗi chặng TOEIC có buổi mẫu do ba bé giảng, video dừng lại để bạn trả lời. Xong mỗi phần, bạn nhận được danh hiệu:"
     },
     {
      "n": "Chi tiết chặng: mục kiểm tra",
@@ -1578,7 +1578,7 @@
   {
    "g": 1,
    "q": "Tôi có được học thử trước khi đóng tiền không?",
-   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} buổi đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. TOEIC đang mở dần, hiện có buổi mẫu ở chặng tới 450 và 1 đề luyện Tổng hợp. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
+   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} buổi đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. TOEIC đang mở dần, hiện có buổi mẫu ở cả bốn chặng, 1 đề luyện Tổng hợp và 1 đề thi thử đủ 200 câu. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
    "skip": "TOEIC"
   },
   {
