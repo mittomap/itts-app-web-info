@@ -13,23 +13,23 @@
     "Làm thử câu APTIS ngay trên web"
    ],
    "ngang": {
-    "tep": "aptis-ngang-060374b2.mp4",
-    "bia": "aptis-ngang-060374b2.webp",
-    "biaNho": "aptis-ngang-060374b2-nho.webp",
+    "tep": "aptis-ngang-17e1ef86.mp4",
+    "bia": "aptis-ngang-17e1ef86.webp",
+    "biaNho": "aptis-ngang-17e1ef86-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 41,
-    "kb": 2891,
+    "dai": 39.8,
+    "kb": 2587,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "aptis-doc-b97ec98a.mp4",
-    "bia": "aptis-doc-b97ec98a.webp",
-    "biaNho": "aptis-doc-b97ec98a-nho.webp",
+    "tep": "aptis-doc-553b814d.mp4",
+    "bia": "aptis-doc-553b814d.webp",
+    "biaNho": "aptis-doc-553b814d-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 44.4,
-    "kb": 2740,
+    "dai": 44.2,
+    "kb": 2719,
     "ngay": "2026-12-22"
    }
   },
@@ -46,23 +46,23 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "buoi-hoc-ngang-49a5de30.mp4",
-    "bia": "buoi-hoc-ngang-49a5de30.webp",
-    "biaNho": "buoi-hoc-ngang-49a5de30-nho.webp",
+    "tep": "buoi-hoc-ngang-cbd4124c.mp4",
+    "bia": "buoi-hoc-ngang-cbd4124c.webp",
+    "biaNho": "buoi-hoc-ngang-cbd4124c-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 45.7,
-    "kb": 4302,
+    "kb": 4308,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "buoi-hoc-doc-da56da9b.mp4",
-    "bia": "buoi-hoc-doc-da56da9b.webp",
-    "biaNho": "buoi-hoc-doc-da56da9b-nho.webp",
+    "tep": "buoi-hoc-doc-40749070.mp4",
+    "bia": "buoi-hoc-doc-40749070.webp",
+    "biaNho": "buoi-hoc-doc-40749070-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 52.1,
-    "kb": 3652,
+    "kb": 3674,
     "ngay": "2026-12-22"
    }
   },
@@ -75,23 +75,23 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-0d59889f.mp4",
-    "bia": "toeic-ngang-0d59889f.webp",
-    "biaNho": "toeic-ngang-0d59889f-nho.webp",
+    "tep": "toeic-ngang-9a1aed80.mp4",
+    "bia": "toeic-ngang-9a1aed80.webp",
+    "biaNho": "toeic-ngang-9a1aed80-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 24.8,
-    "kb": 1149,
+    "kb": 1146,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "toeic-doc-b4491f07.mp4",
-    "bia": "toeic-doc-b4491f07.webp",
-    "biaNho": "toeic-doc-b4491f07-nho.webp",
+    "tep": "toeic-doc-6ee2c9d6.mp4",
+    "bia": "toeic-doc-6ee2c9d6.webp",
+    "biaNho": "toeic-doc-6ee2c9d6-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 24.4,
-    "kb": 1417,
+    "dai": 24.3,
+    "kb": 1407,
     "ngay": "2026-12-22"
    }
   },
@@ -99,35 +99,35 @@
    "ten": "Xem app trong một phút",
    "o": "Trang chủ, landing chung",
    "cau": [
-    "Bạn trả lời 5 câu, mất khoảng một phút.",
-    "App xếp các chặng và số tuần cần học.",
+    "The Tutors là app luyện VSTEP, APTIS, TOEIC.",
+    "Bạn thi gì, cần mức nào, đang ở đâu?",
+    "App tính ngay số tuần và từng chặng.",
     "Trong buổi học, bạn làm từng câu một.",
     "Chọn sai, app chỉ câu đúng và giải thích vì sao.",
-    "Đề thi thử có đủ Nghe, Đọc, Viết, Nói.",
-    "Vào thi là đồng hồ chạy.",
-    "Nộp bài xong, app chấm Nghe và Đọc ngay.",
-    "Câu nào sai, app ghi vào sổ kèm giải thích.",
-    "Bạn mở sổ ra và làm lại câu đó.",
+    "Làm hết bốn phần, app chấm Nghe và Đọc ngay.",
+    "Chưa có tài khoản, bạn vẫn xem thử được.",
+    "Vào là thấy hôm nay học gì.",
+    "Câu từng sai nằm sẵn trong sổ.",
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-8969d85b.mp4",
-    "bia": "trang-chu-ngang-8969d85b.webp",
-    "biaNho": "trang-chu-ngang-8969d85b-nho.webp",
+    "tep": "trang-chu-ngang-02512c69.mp4",
+    "bia": "trang-chu-ngang-02512c69.webp",
+    "biaNho": "trang-chu-ngang-02512c69-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 66.7,
-    "kb": 5021,
+    "dai": 59.8,
+    "kb": 4774,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "trang-chu-doc-62b409ff.mp4",
-    "bia": "trang-chu-doc-62b409ff.webp",
-    "biaNho": "trang-chu-doc-62b409ff-nho.webp",
+    "tep": "trang-chu-doc-1baeab56.mp4",
+    "bia": "trang-chu-doc-1baeab56.webp",
+    "biaNho": "trang-chu-doc-1baeab56-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 70.1,
-    "kb": 4368,
+    "dai": 63.8,
+    "kb": 4524,
     "ngay": "2026-12-22"
    }
   },
@@ -137,7 +137,7 @@
    "cau": [
     "Đề thi thử có đủ Nghe, Đọc, Viết, Nói.",
     "Vào thi là đồng hồ chạy.",
-    "Nộp bài xong, app chấm Nghe và Đọc ngay.",
+    "Làm hết bốn phần, app chấm Nghe và Đọc ngay.",
     "Đọc đoạn văn rồi trả lời từng câu.",
     "App chỉ luôn đoạn chứa đáp án.",
     "Câu nào sai, app ghi vào sổ kèm giải thích.",
@@ -145,23 +145,23 @@
     "Làm thử câu VSTEP ngay trên web"
    ],
    "ngang": {
-    "tep": "vstep-ngang-8b582abb.mp4",
-    "bia": "vstep-ngang-8b582abb.webp",
-    "biaNho": "vstep-ngang-8b582abb-nho.webp",
+    "tep": "vstep-ngang-5427d93f.mp4",
+    "bia": "vstep-ngang-5427d93f.webp",
+    "biaNho": "vstep-ngang-5427d93f-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 51.1,
-    "kb": 4343,
+    "dai": 51.3,
+    "kb": 4318,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "vstep-doc-626dbfff.mp4",
-    "bia": "vstep-doc-626dbfff.webp",
-    "biaNho": "vstep-doc-626dbfff-nho.webp",
+    "tep": "vstep-doc-fb76afb2.mp4",
+    "bia": "vstep-doc-fb76afb2.webp",
+    "biaNho": "vstep-doc-fb76afb2-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 58.6,
-    "kb": 4026,
+    "dai": 58.2,
+    "kb": 4064,
     "ngay": "2026-12-22"
    }
   },
@@ -177,28 +177,95 @@
     "Câu nào khó, bạn hỏi Mentor"
    ],
    "ngang": {
-    "tep": "hoi-mentor-ngang-6fdd003c.mp4",
-    "bia": "hoi-mentor-ngang-6fdd003c.webp",
-    "biaNho": "hoi-mentor-ngang-6fdd003c-nho.webp",
+    "tep": "hoi-mentor-ngang-1dcb09ca.mp4",
+    "bia": "hoi-mentor-ngang-1dcb09ca.webp",
+    "biaNho": "hoi-mentor-ngang-1dcb09ca-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 48.4,
-    "kb": 3100,
+    "kb": 3106,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "hoi-mentor-doc-0b64b18f.mp4",
-    "bia": "hoi-mentor-doc-0b64b18f.webp",
-    "biaNho": "hoi-mentor-doc-0b64b18f-nho.webp",
+    "tep": "hoi-mentor-doc-99789fc9.mp4",
+    "bia": "hoi-mentor-doc-99789fc9.webp",
+    "biaNho": "hoi-mentor-doc-99789fc9-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 48.3,
-    "kb": 3133,
+    "kb": 3157,
+    "ngay": "2026-12-22"
+   }
+  },
+  "cap-ma": {
+   "ten": "Cấp mã cho thành viên",
+   "o": "Web: trang trưởng nhóm",
+   "cau": [
+    "Nhập mã trưởng nhóm trung tâm gửi bạn.",
+    "Chọn số mã rồi bấm Lấy mã.",
+    "Mở voucher, bạn tải ảnh hoặc chép lời nhắn.",
+    "Gửi xong, bạn thấy ai đã kích hoạt.",
+    "Mỗi mã dùng cho một người"
+   ],
+   "ngang": {
+    "tep": "cap-ma-ngang-f83ec4d0.mp4",
+    "bia": "cap-ma-ngang-f83ec4d0.webp",
+    "biaNho": "cap-ma-ngang-f83ec4d0-nho.webp",
+    "w": 1600,
+    "h": 900,
+    "dai": 36.4,
+    "kb": 1872,
+    "ngay": "2026-12-22"
+   },
+   "doc": {
+    "tep": "cap-ma-doc-93267022.mp4",
+    "bia": "cap-ma-doc-93267022.webp",
+    "biaNho": "cap-ma-doc-93267022-nho.webp",
+    "w": 1080,
+    "h": 1440,
+    "dai": 37.1,
+    "kb": 2460,
+    "ngay": "2026-12-22"
+   }
+  },
+  "nhan-voucher": {
+   "ten": "Nhận voucher",
+   "o": "Web: trang nhận voucher",
+   "cau": [
+    "Nhập mã, hoặc mở link câu lạc bộ gửi.",
+    "Đây là voucher của bạn.",
+    "Chọn khóa rồi nhập số điện thoại.",
+    "App mở ra, bạn tạo tài khoản.",
+    "Khóa đã mở, bạn chọn chặng rồi vào học.",
+    "Mở link, tạo tài khoản, vào học"
+   ],
+   "ngang": {
+    "tep": "nhan-voucher-ngang-0b809b35.mp4",
+    "bia": "nhan-voucher-ngang-0b809b35.webp",
+    "biaNho": "nhan-voucher-ngang-0b809b35-nho.webp",
+    "w": 1600,
+    "h": 900,
+    "dai": 40.6,
+    "kb": 2212,
+    "ngay": "2026-12-22"
+   },
+   "doc": {
+    "tep": "nhan-voucher-doc-2408001b.mp4",
+    "bia": "nhan-voucher-doc-2408001b.webp",
+    "biaNho": "nhan-voucher-doc-2408001b-nho.webp",
+    "w": 1080,
+    "h": 1440,
+    "dai": 43.5,
+    "kb": 2832,
     "ngay": "2026-12-22"
    }
   }
  },
- "loi": [],
+ "loi": [
+  "cảnh lam-cau-aptis (doc), bước 2 (thay: Ngữ pháp): màn không có chữ \"Ngữ pháp\", phụ đề sẽ nói sai",
+  "cảnh so-cau-sai (ngang), bước 2 (nhin: [data-mk^=redo] >> nth=0 >> xpath=ancestor::*[contains(.,'Đáp án')][1]): không thấy \"[data-mk^=redo] >> nth=0 >> xpath=ancestor::*[contains(.,'Đáp án')][1]\"",
+  "cảnh so-cau-sai (doc), bước 2 (nhin: [data-mk^=redo] >> nth=0 >> xpath=ancestor::*[contains(.,'Đáp án')][1]): không thấy \"[data-mk^=redo] >> nth=0 >> xpath=ancestor::*[contains(.,'Đáp án')][1]\""
+ ],
  "canh": {
   "doc-hieu": {
    "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
@@ -207,10 +274,18 @@
     "App chỉ luôn *đoạn chứa đáp án*."
    ]
   },
+  "dung-thu": {
+   "ten": "Dùng thử app của một học viên mẫu",
+   "cau": [
+    "Chưa có tài khoản, bạn vẫn *xem thử* được.",
+    "Vào là thấy *hôm nay học gì*.",
+    "Câu từng sai nằm sẵn *trong sổ*."
+   ]
+  },
   "ket-qua-thi": {
    "ten": "Nộp bài thi thử, xem điểm",
    "cau": [
-    "Nộp bài xong, app chấm *Nghe và Đọc* ngay."
+    "Làm hết bốn phần, app chấm *Nghe và Đọc* ngay."
    ]
   },
   "lam-cau-aptis": {
@@ -249,11 +324,38 @@
     "Vào ca, Mentor trả lời *ở trang này*."
    ]
   },
+  "mo-dau": {
+   "ten": "Màn mở đầu: chọn ba câu, ra lộ trình",
+   "cau": [
+    "The Tutors là app luyện *VSTEP, APTIS, TOEIC*.",
+    "Bạn thi gì, *cần mức nào*, đang ở đâu?",
+    "App tính ngay *số tuần* và từng chặng."
+   ]
+  },
+  "nhom-lay-ma": {
+   "ten": "Tài trợ: trưởng nhóm lấy mã",
+   "cau": [
+    "Nhập *mã trưởng nhóm* trung tâm gửi bạn.",
+    "Chọn số mã rồi bấm *Lấy mã*.",
+    "Mở voucher, bạn *tải ảnh* hoặc *chép lời nhắn*.",
+    "Gửi xong, bạn thấy *ai đã kích hoạt*."
+   ]
+  },
   "so-cau-sai": {
    "ten": "Sổ câu sai, làm lại câu đã sai",
    "cau": [
     "Câu nào sai, app *ghi vào sổ* kèm giải thích.",
     "Bạn mở sổ ra và *làm lại câu đó*."
+   ]
+  },
+  "thanh-vien-nhan": {
+   "ten": "Tài trợ: thành viên nhận voucher",
+   "cau": [
+    "Nhập mã, hoặc *mở link* câu lạc bộ gửi.",
+    "Đây là *voucher* của bạn.",
+    "Chọn khóa rồi nhập *số điện thoại*.",
+    "App mở ra, bạn *tạo tài khoản*.",
+    "Khóa đã mở, bạn *chọn chặng* rồi vào học."
    ]
   },
   "thi-thu-aptis": {
@@ -276,13 +378,6 @@
     "Bạn xem bài giảng, đến chỗ cần nhớ thì *video dừng lại hỏi*.",
     "Chọn sai, video *giảng lại đúng chỗ đó*."
    ]
-  },
-  "tu-van": {
-   "ten": "Trả lời 5 câu, ra lộ trình",
-   "cau": [
-    "Bạn trả lời *5 câu*, mất khoảng một phút.",
-    "App xếp *các chặng* và số tuần cần học."
-   ]
   }
  },
  "ket": {
@@ -294,8 +389,16 @@
    "chu": "Làm thử *miễn phí* ngay trên web",
    "phu": ""
   },
+  "cap-ma": {
+   "chu": "Mỗi mã dùng cho *một người*",
+   "phu": ""
+  },
   "hoi-mentor": {
    "chu": "Câu nào khó, bạn *hỏi Mentor*",
+   "phu": ""
+  },
+  "nhan-voucher": {
+   "chu": "Mở link, tạo tài khoản, *vào học*",
    "phu": ""
   },
   "toeic": {

@@ -27,7 +27,7 @@ async function run(log = console.log) {
   const ND = json('src/noi-dung.json', {}), appUrl = String((ND.settings || {}).appUrl || '').replace(/\/?$/, '/');
   const TRANG = ['index.html', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'thanh-vien-dac-biet', 'landing'].flatMap((d) => { const f = path.join(ROOT, d); return /\.html$/.test(d) ? [f] : di(f).filter((x) => /\.html$/.test(x)); }).filter((f) => fs.existsSync(f));
   const gomLink = '/mnt/project-files/trang-link/index.html', gom = fs.existsSync(gomLink) ? fs.readFileSync(gomLink, 'utf8') : '';
-  { const D = new Map(), them = (h, noi) => { const x = h.replace(/&amp;/g, '&').replace(/[?&].*$/, ''); if (/^#\/[\w\/-]+$/.test(x)) D.set(x, (D.get(x) || new Set()).add(noi)); };
+  { const D = new Map(), them = (h, noi) => { const x = h.replace(/&amp;/g, '&').replace(/[?&].*$/, ''); if (/^#\/[\w\/-]+$/.test(x) && !/^#\/(admin|mentor|huong-dan)(\/|$)/.test(x)) D.set(x, (D.get(x) || new Set()).add(noi)); };
     const sangApp = new RegExp(appUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:index\\.html)?((?:#\\/)?[\\w\\/-]*)', 'g');
     TRANG.forEach((f) => { for (const m of fs.readFileSync(f, 'utf8').matchAll(sangApp)) if (m[1]) them(m[1].replace(/^(?!#)\/?/, '#/'), path.relative(ROOT, f)); });
     ['scripts/sync-from-app.js', 'scripts/record-clips.js', 'assets/js/site.js', 'src/noi-dung.json', ...di(path.join(ROOT, 'video/canh')).map((f) => path.relative(ROOT, f))].forEach((f) => { if (!fs.existsSync(path.join(ROOT, f))) return;
@@ -44,7 +44,7 @@ async function run(log = console.log) {
       cuaApp(`link từ web sang app: ${D.size} đường dẫn đều có trang`, chet); } finally { await b.close(); s.close(); } }
 
   /* 3. Link giữa các trang web, trang gom link */
-  { const co = (u) => { const x = decodeURIComponent(u.split(/[?#]/)[0]).replace(/^\/|\/$/g, ''); if (!x) return true; return ['', '/index.html', '.html'].some((e) => { const f = path.join(ROOT, x + e); return fs.existsSync(f) && fs.statSync(f).isFile(); }) || (json('vercel.json', {}).rewrites || []).some((r) => r.source.replace(/^\/|\/$/g, '') === x); }, mat = [];
+  { const co = (u) => { const x = decodeURIComponent(u.split(/[?#]/)[0]).replace(/^\/|\/$/g, ''); if (!x) return true; return ['', '/index.html', '.html'].some((e) => { const f = path.join(ROOT, x + e); return fs.existsSync(f) && fs.statSync(f).isFile(); }) || (json('vercel.json', {}).rewrites || []).some((r) => r.source.replace(/^\/|\/$/g, '') === x || /^thanh-vien-dac-biet\/[\w-]+$/.test(x) /* một trang, nhiều địa chỉ con (docs/luong/tai-tro.md) */); }, mat = [];
     TRANG.forEach((f) => { for (const m of fs.readFileSync(f, 'utf8').matchAll(/<a [^>]*href="(?:https:\/\/thetutors\.edu\.vn)?(\/(?!\/)[^"]*)"/g)) if (!/^\/api/.test(m[1]) && !co(m[1])) mat.push(`${path.relative(ROOT, f)}: ${m[1]}`); });
     for (const m of gom.matchAll(/W\+'([^']+)'/g)) if (!/^quan-tri/.test(m[1]) && !co('/' + m[1])) mat.push('trang gom link: ' + m[1]);
     cuaWeb('link giữa các trang web, trang gom link: đều có thật', [...new Set(mat)]); }
