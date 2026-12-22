@@ -647,7 +647,7 @@
     "on": true,
     "eyebrow": "Video tương tác",
     "h2": "Sai câu nào, xem lại đúng đoạn đó",
-    "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có vài buổi mẫu của khóa 450; video trong hình là bản mẫu, chưa có tiếng.",
+    "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có vài buổi mẫu của khóa 450; video trong hình là bản mẫu, giọng đọc máy.",
     "steps": [
      {
       "icon": "play",
@@ -671,7 +671,7 @@
     "img": "dien-thoai/toeic-video",
     "alt": "Video TOEIC trong app đang dừng, câu hỏi trượt lên để học viên trả lời",
     "btn": "Xem buổi mẫu trong app",
-    "hash": "#/khoa-hoc/toeic-450/buoi-1/phan-2",
+    "hash": "#/khoa-hoc/toeic-450/buoi-1/phan-1",
     "btnNote": "Khoảng 2 phút, không cần đăng ký"
    },
    "coursesH2": "Chọn khóa theo điểm đang có",
@@ -962,7 +962,7 @@
     {
      "n": "Học thử: lời kết",
      "k": "game.endText",
-     "v": "Trong app, buổi mẫu TOEIC 450 có video dừng lại hỏi bạn và bài luyện Part 5. Xong mỗi phần, bạn nhận được danh hiệu:"
+     "v": "Trong app, buổi mẫu TOEIC 450 có video dừng lại hỏi bạn và đủ các dạng câu hỏi. Xong mỗi phần, bạn nhận được danh hiệu:"
     },
     {
      "n": "Chi tiết khóa: mục kiểm tra",

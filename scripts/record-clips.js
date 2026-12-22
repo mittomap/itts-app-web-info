@@ -157,7 +157,7 @@ const CLIPS = {
   /* TOEIC (22/12/2026): video chạy, dừng ở câu hỏi, trả lời sai, video rẽ sang đoạn giảng lại (khối Video tương tác trang TOEIC, ảnh dien-thoai/toeic-video).
      Đoạn video 14 giây chạy nhanh hơn sau 2 giây đầu cho clip gọn */
   'video-toeic-dien-thoai': {
-    mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-2',
+    mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-1',
     async steps(p, r) {
       const hint = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await hint.isVisible().catch(() => false)) await hint.click();
       await p.evaluate(() => window.scrollBy(0, document.querySelector('.tv-stage').getBoundingClientRect().top - 150));
@@ -220,7 +220,7 @@ const CLIPS = {
       async tapText(sel, text) { const loc = p.locator(sel, { hasText: text }); if (!(await loc.count())) throw new Error('không thấy ' + text); await r.tap(loc); },
       async scroll(dy) { for (let i = 0; i < 8; i++) { await p.evaluate((d) => { (document.querySelector('.rl-q, .exam .stack') && window.innerWidth > 900 ? document.scrollingElement : document.scrollingElement).scrollBy(0, d); }, dy / 8); await shot(); } }
     };
-    try { await C.steps(p, r); } catch (e) { console.warn('  ' + name + ': ' + e.message); }
+    try { await C.steps(p, r); } catch (e) { console.warn('  ' + name + ': GIỮ clip cũ, thao tác không chạy được: ' + e.message.split('\n')[0]); fs.rmSync(dir, { recursive: true, force: true }); await ctx.close(); continue; }
     /* Ghép theo đúng thời gian thật giữa các khung */
     const list = frames.map(([f, t], i) => `file '${f}'\nduration ${(((frames[i + 1] || [0, t + 80])[1] - t) / 1000).toFixed(3)}`).join('\n') + `\nfile '${frames[frames.length - 1][0]}'\n`;
     fs.writeFileSync(path.join(dir, 'list.txt'), list);

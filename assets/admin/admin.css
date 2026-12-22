@@ -757,3 +757,6 @@ p.afa-tok.mono{font-size:22px;font-weight:700;letter-spacing:1px;margin:8px 0;ov
   .afa-tb td[data-l]:not(:first-child)>*{grid-column:2;justify-self:start}.afa-tb td[data-l]:not(:first-child)>br{display:none}
   .afa-tb td.act{padding-top:8px}
 }
+.afa-vid{margin-top:10px}
+.afa-vid .qtr-ul a{overflow-wrap:anywhere}
+.afa-vb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}

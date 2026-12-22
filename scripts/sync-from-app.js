@@ -49,7 +49,7 @@ const SHOTS = [
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
   ['luyen-tap-vstep', '#/luyen-tap'],
   ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
-  ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-2', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
+  ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-1', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
   ['toeic-khoa', '#/khoa-hoc/toeic-450'],
   ['so-tay', '#/so-tay'],
   /* Hỏi Mentor (gọi video, hàng chờ): chụp ở bản demo của app (không gọi máy chủ thật), đồng hồ đặt 10:05 giờ Việt Nam cho đúng giờ trực,
@@ -209,7 +209,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
             await p.getByText('It almost doubled.').click();
             if (mob) { await p.waitForTimeout(400); await p.getByRole('button', { name: /Đoạn 2/ }).first().click(); }
           }
-        } catch (e) { if (act === 'aptis' || act === 'tvideo') throw e; console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
+        } catch (e) { if (act === 'aptis') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
         await p.waitForTimeout(700);
         await p.screenshot({ path: path.join(tmp, `${mode}__${name}.png`) });
       }
