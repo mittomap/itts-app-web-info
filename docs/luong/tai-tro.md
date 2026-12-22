@@ -64,7 +64,7 @@ Văn Hiến, Văn Lang (`DEMO` trong `server/tai-tro.js`): tên, số đặt ra,
 | `assets/tai-tro/chung.js` | Dùng chung cho trang và Quản trị: định dạng mã, ngày, thay chữ, hộp thoại |
 | `assets/tai-tro/voucher.js`, `qr.js` | Ảnh voucher, QR |
 | `assets/tai-tro/xem-video.js` | Nút "Xem cách nhận voucher", "Xem cách cấp mã" (chữ `vdNhan`, `vdCap`). Video tự quay từ chính trang này mỗi đêm, kịch bản `video/canh/nhom-lay-ma.json`, `thanh-vien-nhan.json`: đổi nút, đổi id ô nhập thì sửa kịch bản (docs/video.md) |
-| `assets/tai-tro/trang.js`, `trang.css` | Trang thành viên và trang trưởng nhóm (`#/truong-nhom`) |
+| `assets/tai-tro/trang.js`, `trang.css` | Trang thành viên và trang trưởng nhóm (`/thanh-vien-dac-biet/truong-nhom`) |
 | `assets/tai-tro/app.css` | SINH RA từ kiểu của app (`scripts/tai-tro-css.js`, tự chạy khi đồng bộ app) |
 | `scripts/tai-tro-dung.js` | Dựng `/thanh-vien-dac-biet/` và các đường dẫn cũ |
 | `assets/admin/tai-tro.js`, `tai-tro.css` | Mục Tài trợ thành viên trong Quản trị web (chỉ vai trò Quản trị) |

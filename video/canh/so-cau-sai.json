@@ -37,5 +37,6 @@
       "cham": "[data-act=check]",
       "sau": 1.6
     }
-  ]
+  ],
+  "kieu": "@media(max-width:700px){.audio .sc-khoa{display:none}.lesson .lesson .audio,.audio.audio.audio{flex-wrap:wrap}}"
 }

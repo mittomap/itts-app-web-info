@@ -101,6 +101,5 @@
     "document.querySelector('[data-act=restart]').click()",
     "(document.querySelector('[data-dlg=\"1\"]')||{click(){}}).click()",
     "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))"
-  ],
-  "kieu": ".tv-vid video{transform:scale(1.32);transform-origin:0 38%}@media(min-width:700px){.tv-vid video{transform-origin:50% 38%}}"
+  ]
 }

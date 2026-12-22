@@ -111,4 +111,5 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 - Hai video không dùng chung cảnh nếu người xem dễ gặp cả hai: `vstep` giữ thi thử, chấm điểm, đọc hiểu; `buoi-hoc` giữ từ vựng (`tu-vung`), làm câu, sổ câu sai.
 - Tranh bài học lấy từ kho ảnh OLMS (máy quay chỉ cho tải ảnh). Ảnh trong màn không tải được thì cảnh báo hỏng, web giữ video cũ.
 - Phụ đề kết quả thi thử nói đúng app: Nghe, Đọc có điểm ngay; Viết, Nói tự chấm.
-- Video TOEIC quay từ bài mẫu trong app, phóng vào slide để chữ đọc được. Có bài TOEIC thật thì đổi `duong` trong `video/canh/toeic-video.json`.
+- Video TOEIC quay từ bài mẫu trong app (bé làm giảng viên, từ 23/12/2026). Có bài TOEIC thật thì đổi `duong` trong `video/canh/toeic-video.json`.
+- `so-cau-sai` bản dọc có `kieu` cho khung nghe xuống dòng vì app đang ép hẹp nút lời thoại trên điện thoại (đã báo luồng bài học). App sửa xong thì bỏ `kieu` đó.
