@@ -155,5 +155,5 @@
   ],
   "an": ".xemvd",
   "moPhong": 1.5,
-  "kieu": ".vc-dlg .btn:focus-visible{outline:none}"
+  "kieu": ".vc-dlg .btn:focus-visible{outline:none}@media(min-width:760px){#tt-toast{top:70px!important;bottom:auto!important}}"
 }

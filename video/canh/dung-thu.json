@@ -2,9 +2,9 @@
   "ten": "Dùng thử app của một học viên mẫu",
   "vai": "khach",
   "duong": "#/",
-  "an": ".gx-dev,.try-pill,.as-goi,.toasts,.pl-odds,.po-wait",
+  "an": ".gx-dev,.try-pill,.as-goi,.toasts,.pl-odds,.po-wait,.hb-todo,.acc-card",
   "mo": ".gx-demo:has([data-trystart])",
-  "moVi": 0.72,
+  "moVi": 0.62,
   "buoc": [
     {
       "noi": "Chưa có tài khoản, bạn vẫn *xem thử* được."
