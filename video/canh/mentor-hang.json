@@ -18,7 +18,7 @@
   ],
   "buoc": [
     {
-      "noi": "Trong giờ trực, bạn *xếp hàng gặp Mentor*."
+      "noi": "Trong giờ gặp Mentor, bạn *xếp hàng gọi video*."
     },
     {
       "cho": 0.5
@@ -62,6 +62,9 @@
       "bo": true
     },
     {
+      "noi": "Xếp hàng xong, tới lượt app *báo bạn*."
+    },
+    {
       "nhin": ".mq-live",
       "ngay": true
     },
@@ -74,7 +77,10 @@
           "action": "mentor_admin",
           "giu": {
             "X": "state.list.0.id"
-          }
+          },
+          "cid": "may-1",
+          "live": "p1",
+          "zk": "p1"
         },
         {
           "action": "mentor_callto",
@@ -88,7 +94,7 @@
       "bo": true
     },
     {
-      "noi": "Tới lượt, bấm *Vào phòng* để gọi video."
+      "noi": "Bấm *Vào phòng* là gặp Mentor."
     },
     {
       "nhin": ".dlg-mqcall",

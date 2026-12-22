@@ -6,7 +6,7 @@
   "mo": ".tv-stage",
   "buoc": [
     {
-      "noi": "Bạn xem bài giảng, đến chỗ cần nhớ thì *video dừng lại hỏi*."
+      "noi": "Bài giảng TOEIC là video, *dừng lại hỏi bạn*."
     },
     {
       "cham": ".tv-cover .tv-go",
@@ -32,9 +32,6 @@
       "sau": 0.1
     },
     {
-      "noi": "Chọn sai, video *giảng lại đúng chỗ đó*."
-    },
-    {
       "nhin": ".tv-ask",
       "ngay": true,
       "phong": 1.45,
@@ -44,8 +41,23 @@
       "cho": 1.2
     },
     {
+      "cham": "[data-tv-a=next]",
+      "sau": 0.2,
+      "chi": "doc"
+    },
+    {
+      "lam": [
+        "[data-tv-a=next]"
+      ],
+      "sau": 0.2,
+      "chi": "ngang"
+    },
+    {
       "doi": "text=/Vì sao không chọn/",
       "toiDa": 12
+    },
+    {
+      "noi": "Chọn sai, video *giảng lại đúng chỗ đó*."
     },
     {
       "nhin": ".tv-stage",
@@ -68,7 +80,7 @@
       "toiDa": 60
     },
     {
-      "noi": "Trả lời đúng, nghe *vì sao đúng* rồi đi tiếp."
+      "noi": "Trả lời đúng, video *giải thích rồi đi tiếp*."
     },
     {
       "nhin": ".tv-ask",
@@ -94,7 +106,26 @@
       "thay": "Đúng rồi"
     },
     {
-      "cho": 1.6
+      "cho": 1
+    },
+    {
+      "cham": "[data-tv-a=next]",
+      "sau": 0.3,
+      "chi": "doc"
+    },
+    {
+      "lam": [
+        "[data-tv-a=next]"
+      ],
+      "sau": 0.2,
+      "chi": "ngang"
+    },
+    {
+      "nhin": ".tv-stage",
+      "ngay": true
+    },
+    {
+      "cho": 3
     }
   ],
   "chuanBi": [

@@ -29,7 +29,7 @@
       "noi": "Vào là thấy *hôm nay học gì*."
     },
     {
-      "nhin": "section:has-text('Lộ trình hôm nay'), .card:has-text('Lộ trình hôm nay')",
+      "nhin": ".pl-home",
       "ngay": true
     },
     {

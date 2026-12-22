@@ -8,7 +8,13 @@
       "noi": "The Tutors là app luyện *VSTEP, APTIS, TOEIC*."
     },
     {
-      "cho": 0.9
+      "cuon": ".gx-oroute",
+      "vi": 0.12,
+      "chi": "doc"
+    },
+    {
+      "cho": 0.9,
+      "chi": "ngang"
     },
     {
       "nhin": "h1",
@@ -24,11 +30,6 @@
       "phong": 1.7,
       "ngay": true,
       "chi": "ngang"
-    },
-    {
-      "cuon": ".gx-oroute",
-      "vi": 0.12,
-      "chi": "doc"
     },
     {
       "cham": "[data-gxoex=VSTEP]",

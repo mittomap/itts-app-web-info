@@ -11,7 +11,7 @@
   "mo": ".card:has(button:has-text('Nhắn câu hỏi'))",
   "buoc": [
     {
-      "noi": "Ngoài giờ trực, bạn *nhắn câu hỏi*."
+      "noi": "Ngoài giờ gặp Mentor, bạn *nhắn câu hỏi*."
     },
     {
       "cham": "button:has-text('Nhắn câu hỏi')",
@@ -50,7 +50,7 @@
       "vi": 0.3
     },
     {
-      "noi": "Hôm sau, Mentor trả lời *ở trang này*."
+      "noi": "Mentor trả lời, bạn *xem lại ở trang này*."
     },
     {
       "nhin": "text=Mentor xem giúp"
