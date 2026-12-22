@@ -68,7 +68,7 @@
       "bo": true
     },
     {
-      "noi": "Đây là *voucher* của bạn."
+      "noi": "Đây là *voucher* câu lạc bộ gửi bạn."
     },
     {
       "nhin": ".afi-vc",
@@ -94,6 +94,9 @@
       "sau": 0.3
     },
     {
+      "noi": "App mở ra, bạn *tạo tài khoản*."
+    },
+    {
       "doi": "#lg-n",
       "bo": true
     },
@@ -102,9 +105,6 @@
       "phong": 1.3,
       "chi": "ngang",
       "ngay": true
-    },
-    {
-      "noi": "App mở ra, bạn *tạo tài khoản*."
     },
     {
       "go": "#lg-n",
@@ -160,5 +160,6 @@
   ],
   "an": ".xemvd,.toasts",
   "mo": ".one-card",
-  "moPhong": 1.5
+  "moPhong": 1.5,
+  "kieu": "[data-con]::after{display:none!important}"
 }

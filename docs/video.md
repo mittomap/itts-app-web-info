@@ -60,7 +60,7 @@ Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, x
 
 `scripts/video/luat.js`, máy quay tự giữ hình, không ai phải canh tay:
 
-- Mỗi câu ở trên màn ít nhất **1 giây + 0,36 giây mỗi tiếng** (khoảng 165 tiếng một phút, vì người xem vừa đọc vừa nhìn hình), không câu nào dưới 2,5 giây. Bản dọc thêm 15%.
+- Mỗi câu ở trên màn ít nhất **1,3 giây + 0,36 giây mỗi tiếng** (khoảng 165 tiếng một phút, vì người xem vừa đọc vừa nhìn hình; 0,3 giây đầu chữ còn hiện dần; VSTEP, APTIS, TOEIC tính 2 tiếng), không câu nào dưới 3,2 giây. Bản dọc thêm 15%.
 - Câu hiện trước, người xem đọc được hơn nửa câu thì thao tác mới bắt đầu. Kết quả thao tác được giữ gần 1 giây rồi mới sang câu khác.
 - Câu quá 13 tiếng thì kịch bản bị chặn. Câu nào hiện ngắn hơn luật thì `dung.js` báo lỗi, không dùng clip đó.
 - Không để nút điền sẵn của bản demo lọt vào khung (`trong-app.js` tự ẩn). Màn sắp đổi hẳn thì `toan` trước khi bấm, máy đang phóng to mà đổi màn sẽ cắt lệch.
@@ -104,3 +104,11 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 | 3 | Cổng Mentor | Vào ca, nhận câu hỏi, chấm bài | Chưa làm |
 | 3 | Admin app, Quản trị web | Nhập bài từ Word, sửa giá, xuất bản | Chưa làm |
 | Không | Học phí, hỏi đáp, giáo viên, danh hiệu, chính sách | | Chữ và ảnh đủ rõ |
+
+## Khung hình và dữ liệu: rút từ các vòng chấm (23/12/2026)
+
+- Cảnh mở phim cho thấy cả cửa sổ app khoảng 2 giây rồi mới phóng vào (bỏ `mo`, dùng `nhin` với `"ngay": true` sau câu phụ đề). Mở ngay bằng cận cảnh thì người xem không biết đang ở đâu.
+- Hai video không dùng chung cảnh nếu người xem dễ gặp cả hai: `vstep` giữ thi thử, chấm điểm, đọc hiểu; `buoi-hoc` giữ từ vựng (`tu-vung`), làm câu, sổ câu sai.
+- Tranh bài học lấy từ kho ảnh OLMS (máy quay chỉ cho tải ảnh). Ảnh trong màn không tải được thì cảnh báo hỏng, web giữ video cũ.
+- Phụ đề kết quả thi thử nói đúng app: Nghe, Đọc có điểm ngay; Viết, Nói tự chấm.
+- Video TOEIC quay từ bài mẫu trong app, phóng vào slide để chữ đọc được. Có bài TOEIC thật thì đổi `duong` trong `video/canh/toeic-video.json`.

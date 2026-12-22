@@ -1,0 +1,41 @@
+{
+  "ten": "Học từ vựng: lật thẻ có tranh, ví dụ",
+  "vai": "hoc-vien",
+  "duong": "#/khoa-hoc/vstep-b1/buoi-4/phan-2",
+  "an": ".toasts",
+  "chuanBi": [
+    "document.querySelector('[data-act=restart]').click()",
+    "(document.querySelector('[data-dlg=\"1\"]')||{click(){}}).click()",
+    "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))"
+  ],
+  "buoc": [
+    {
+      "noi": "Từ mới có *tranh và ví dụ*, bấm để xem nghĩa."
+    },
+    {
+      "cho": 0.6
+    },
+    {
+      "nhin": ".flash",
+      "phong": 1.45,
+      "chi": "ngang",
+      "ngay": true
+    },
+    {
+      "cuon": ".flash",
+      "vi": 0.12,
+      "chi": "doc"
+    },
+    {
+      "cham": ".fc >> nth=0",
+      "sau": 0.9
+    },
+    {
+      "cham": ".fc >> nth=1",
+      "sau": 0.9
+    },
+    {
+      "cho": 0.8
+    }
+  ]
+}

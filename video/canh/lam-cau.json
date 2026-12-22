@@ -9,10 +9,27 @@
     "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))",
     "for(const [i,v] of [[1,0],[2,2],[3,1]])document.querySelector(`[data-pick=\"${i}\"],[data-qi=\"${i}\"][data-qv=\"${v}\"]`).click()"
   ],
-  "mo": "main .card.eq",
   "buoc": [
     {
       "noi": "Trong buổi học, bạn làm *từng câu một*."
+    },
+    {
+      "cho": 0.3
+    },
+    {
+      "cuon": "main .card.eq",
+      "vi": 0.3
+    },
+    {
+      "nhin": "main .card.eq",
+      "phong": 1.85,
+      "chi": "ngang",
+      "ngay": true
+    },
+    {
+      "nhin": "main .card.eq",
+      "chi": "doc",
+      "ngay": true
     },
     {
       "cham": "[data-qi='0'][data-qv='0']",
@@ -23,7 +40,7 @@
       "veDau": "main .card.eq",
       "sau": 0.6,
       "vi": 0.3,
-      "phong": 1.7
+      "phong": 1.85
     },
     {
       "noi": "Chọn sai, app chỉ câu đúng và *giải thích vì sao*."
@@ -34,7 +51,5 @@
     {
       "cho": 2
     }
-  ],
-  "moVi": 0.3,
-  "moPhong": 1.8
+  ]
 }

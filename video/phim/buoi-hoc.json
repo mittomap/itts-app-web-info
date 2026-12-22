@@ -1,6 +1,12 @@
 {
   "ten": "Một buổi học trên app",
   "o": "Landing một buổi học",
-  "canh": ["lam-cau", "doc-hieu", "so-cau-sai"],
-  "ket": { "chu": "Làm thử *miễn phí* ngay trên web" }
+  "canh": [
+    "tu-vung",
+    "lam-cau",
+    "so-cau-sai"
+  ],
+  "ket": {
+    "chu": "Làm thử *miễn phí* ngay trên web"
+  }
 }

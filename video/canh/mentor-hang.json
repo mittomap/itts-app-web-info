@@ -16,14 +16,17 @@
     "localStorage['itts-mq-consent']=JSON.stringify({at:Date.now(),v:1})",
     "#/hoi-mentor"
   ],
-  "mo": "#mq-rooms",
   "buoc": [
     {
       "noi": "Trong giờ trực, bạn gọi video *hỏi Mentor*."
     },
     {
+      "cho": 0.5
+    },
+    {
       "nhin": "#mq-rooms",
-      "chi": "ngang"
+      "chi": "ngang",
+      "ngay": true
     },
     {
       "cho": 0.8
@@ -104,5 +107,6 @@
     {
       "cho": 1.2
     }
-  ]
+  ],
+  "an": ".mq-pk"
 }

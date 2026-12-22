@@ -4,7 +4,7 @@
   "duong": "#/",
   "an": ".gx-dev,.try-pill,.as-goi,.toasts,.pl-odds,.po-wait",
   "mo": ".gx-demo:has([data-trystart])",
-  "moVi": 0.5,
+  "moVi": 0.72,
   "buoc": [
     {
       "noi": "Chưa có tài khoản, bạn vẫn *xem thử* được."
