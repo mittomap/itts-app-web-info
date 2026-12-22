@@ -173,7 +173,7 @@
     const chosen = (Array.isArray(ans.picks) ? ans.picks : auto).filter((id) => L.some((a) => a.id === id));
     const real = chosen.filter((id) => !(L.find((a) => a.id === id) || {}).soon), soonOn = chosen.filter((id) => !real.includes(id));
     const P = run(B, real, hpd), Ps = soonOn.length ? run(B, chosen, hpd) : null;
-    const maxD = Math.max(...(G.hpdOptions || [3]).map(Number), 1);
+    const maxD = Math.min(Math.max(...(G.hpdOptions || [3]).map(Number), 1), num(G.mHpdCap, 3) > 0 ? num(G.mHpdCap, 3) : 24); /* mốc cao nhất học viên chọn được (thanh giờ học bỏ mốc trên trần mHpdCap) */
     const best = run(B, L.filter((a) => !a.soon).reduce((acc, a) => (a.grp && acc.some((id) => (L.find((x) => x.id === id) || {}).grp === a.grp) ? acc : acc.concat(a.id)), []), maxD);
     const hopeless = !!W && (B.cl ? P.weeks > W : best.recD > maxD && P.weeks > W); /* học vừa hết đúng ngày thi (chỉ thiếu tuần ôn) là sát giờ, không phải chưa kịp: bài quét của web bắt được 22/12/2026 */
     const ifMore = !B.cl && W && P.recD > hpd && P.recD <= maxD ? { d: P.recD, pct: run(B, real, P.recD).pct } : null;

@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T11:12:58.028Z",
+ "syncedAt": "2026-12-22T13:13:29.165Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -78,7 +78,7 @@
      "Mỗi buổi: nền ngôn ngữ B1 rồi chuyển ngay sang dạng bài VSTEP cùng chủ đề",
      "4 kỹ năng xoay vòng từ buổi đầu tiên",
      "Buổi 16–24 tập trung luận 250 từ và Nói Part 3",
-     "Buổi 25–27: dừng English File, Full Mock trên máy và chữa 1-1"
+     "Buổi 25–27: thi thử trọn đề trên máy, tự chấm Viết, Nói theo bài mẫu"
     ],
     "checks": [
      [
@@ -91,11 +91,11 @@
      ],
      [
       "Buổi 26",
-      "Full Mock 2: chữa đề, chữa Viết, Nói 1-1"
+      "Full Mock 2: xem lại đề, tự chấm Viết, Nói theo bài mẫu"
      ],
      [
       "Buổi 27",
-      "Full Mock 3: luyện theo nhóm kỹ năng yếu"
+      "Full Mock 3: luyện lại kỹ năng yếu"
      ]
     ],
     "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Nếu chưa đạt, bạn ôn thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
@@ -128,7 +128,7 @@
      "Ngữ pháp B2 cho bài viết: điều kiện hỗn hợp, đảo ngữ, bị động, mệnh đề quan hệ",
      "Luận 4 dạng: opinion, discussion, advantages–disadvantages, problem–solution",
      "Nói Part 3 lập luận chủ đề xã hội",
-     "3 Mock có chữa 1-1"
+     "3 lần thi thử đủ 4 kỹ năng, xem lại đề sau mỗi lần"
     ],
     "checks": [
      [
@@ -137,15 +137,15 @@
      ],
      [
       "Buổi 18",
-      "Mock 1 + chữa 1-1"
+      "Mock 1, xem lại đề"
      ],
      [
       "Buổi 30",
-      "Mock 2 + chữa 1-1"
+      "Mock 2, xem lại đề"
      ],
      [
       "Buổi 35",
-      "Mock 3 cuối khóa + chữa 1-1"
+      "Mock 3 cuối khóa, xem lại đề"
      ]
     ],
     "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
@@ -2315,7 +2315,7 @@
       "a": 0
      },
      {
-      "q": "Ms. Lim is the ___ candidate for the manager position.",
+      "q": "Of all the candidates for the manager position, Ms. Lim is the ___.",
       "o": [
        "strong",
        "stronger",
@@ -2960,7 +2960,7 @@
    {
     "id": "mt1",
     "name": "Buổi lẻ",
-    "sub": "120.000đ/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày đó bạn vào phòng bao nhiêu lượt cũng được) · dùng trong 6 tháng",
+    "sub": "120.000đ/buổi. Mỗi buổi là một ngày gọi video với Mentor, vào phòng mấy lượt cũng được. Dùng trong 6 tháng.",
     "price": 120000,
     "unit": "buổi"
    },
@@ -3615,7 +3615,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "40acd4a045b9ea26e97845767faf5197f308a575",
+ "appCommit": "d4ab24e8651fc9c7fb3b6a2892425015f940b8db",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
