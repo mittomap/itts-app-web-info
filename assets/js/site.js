@@ -43,6 +43,14 @@
   var onScroll = function () { if (top) top.classList.toggle('sc', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* Hàng menu máy tính không đủ chỗ (chữ dài, phóng to chữ) thì chuyển sang nút menu, không để chữ xuống dòng hay tràn */
+  (function () {
+    var w = $('.top .wrap'), n = $('.top .nav'), raf = 0; if (!w || !n) return;
+    var fit = function () { raf = 0; html.classList.remove('nav-min'); if (n.offsetWidth && w.scrollWidth > w.clientWidth + 1) html.classList.add('nav-min'); };
+    fit(); window.addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(fit); });
+  })();
+
   /* Đóng menu điện thoại khi chọn mục */
   document.addEventListener('keydown', function (e) { var m = e.key === 'Escape' && $('.mnav[open]'); if (m) { m.open = false; $('summary', m).focus(); } });
   $$('.mnav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
@@ -194,7 +202,10 @@
   /* ---------- Hỏi đáp chia chủ đề: bấm thanh chọn đổi chủ đề, đóng câu đang mở ở chủ đề cũ để ô không cao thừa ---------- */
   $$('[data-faq]').forEach(function (box) {
     var tabs = $$('[role=tab]', box), panes = $$('[role=tabpanel]', box);
+    /* Khung chỉ cao lên theo chủ đề dài nhất đã xem, không co lại: phần dưới không nhảy, chủ đề đầu không thừa khoảng trống */
+    var wrap = $('.faq-panes', box);
     var show = function (k) {
+      if (wrap) wrap.style.minHeight = wrap.offsetHeight + 'px';
       tabs.forEach(function (t, i) { t.setAttribute('aria-selected', String(i === k)); t.tabIndex = i === k ? 0 : -1; });
       panes.forEach(function (p, i) {
         var on = i === k; p.classList.toggle('off', !on);

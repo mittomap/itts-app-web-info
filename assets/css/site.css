@@ -90,7 +90,7 @@ ul{margin:0;padding:0}
 .nav-gear .menu a svg{color:var(--mute);flex:none}
 .nav-gear .menu a:hover{background:var(--acT);color:var(--acI)}
 .nav-gear .menu a:hover svg{color:inherit}
-@media (max-width:980px){.top .mnav{order:1;margin-left:auto}.top .cta{order:2}.top .nav-gear{order:3;margin-left:-8px}}
+@media (max-width:1023px){.top .mnav{order:1;margin-left:auto}.top .cta{order:2}.top .nav-gear{order:3;margin-left:-8px}}
 .nav .nsep{align-self:center;width:1px;height:20px;background:var(--line);margin:0 8px}
 .nav .nsep span{display:none}
 .mnav .nsep{display:block;margin:6px 6px 2px;padding:10px 8px 4px;border-top:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
@@ -103,7 +103,7 @@ ul{margin:0;padding:0}
 .mnav .menu{position:absolute;right:0;top:52px;width:min(280px,86vw);padding:8px;display:flex;flex-direction:column}
 .mnav .menu a{padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
 .mnav .menu a:hover,.mnav .menu a[aria-current=page]{background:var(--acT);color:var(--acI)}
-@media (max-width:980px){.nav{display:none}.mnav{display:block}.top .cta .t{display:none}.top .cta{width:44px;padding:0;height:44px}}
+@media (max-width:1023px){.nav{display:none}.mnav{display:block}.top .cta .t{display:none}.top .cta{width:44px;padding:0;height:44px}}
 @media (max-width:760px){.top .cta{display:none}}
 
 /* ---------- Đầu trang (khung chào giống Trang chủ app) ---------- */
@@ -265,9 +265,7 @@ main{display:block}
 .faq-panes{display:flex;flex-direction:column;gap:10px}
 .faq-panes .faq{width:100%}
 html:not(.js) .faq-tabs{display:none}
-.js .faq-panes{display:grid}
-.js .faq-panes>.faq{grid-area:1/1;align-self:start}
-.js .faq-panes>.faq.off{visibility:hidden;pointer-events:none}
+.js .faq-panes{justify-content:flex-start}.js .faq-panes>.faq.off{display:none}
 @media (max-width:560px){.faq-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));border-radius:16px}.faq-tabs button{padding:7px 9px;font-size:13px;border-radius:12px;align-items:flex-start}}
 
 /* Kêu gọi cuối trang */
@@ -1731,3 +1729,9 @@ main .card{box-shadow:none}
 .lan-mo{max-width:none}
 main .sec-h.c{text-align:left;margin-left:0}
 .dlg-zl .ld-msg{max-height:min(320px,42vh);max-width:none}
+
+/* Menu đầu trang (22/12/2026): mỗi mục luôn một dòng. Không đủ chỗ thì chuyển sang nút menu, không bao giờ xuống dòng; kiem-tra.js đo ở nhiều bề rộng */
+.nav,.nav a,.top .cta,.top .lan-call{white-space:nowrap;flex:none}
+@media (min-width:1024px){.top .wrap{gap:12px}.nav{gap:2px}.nav a{padding:0 12px}}
+/* .nav-min: site.js gắn khi đo thấy hàng menu không đủ chỗ (chữ menu dài hơn, máy phóng to chữ) */
+.nav-min .nav{display:none}.nav-min .mnav{display:block;order:1;margin-left:auto}.nav-min .top .cta{order:2}.nav-min .nav-gear{order:3}

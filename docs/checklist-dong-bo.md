@@ -85,3 +85,5 @@ Lệnh: `node scripts/kiem-tra-fanpage.js` (chỉ đọc; cần quyền đọc G
 ## Chính sách bảo mật theo dữ liệu app gửi (22/12/2026)
 
 App thêm chỗ gửi dữ liệu của học viên lên máy chủ (nộp bài, đơn chuyển khoản, mã tài trợ, Hỏi Mentor...) thì cùng lần đó sửa `privacy` trong `src/noi-dung.json`: mục 3 (gửi gì, lúc nào, ai xem), mục 6 (bên lưu), mục 7 (lưu bao lâu). Đối chiếu với mã máy chủ trong `scripts/apps-script/` của app, không viết theo trí nhớ.
+
+Tự chạy `sync-from-app.js` bằng tay thì chạy luôn `node scripts/record-clips.js ../itts-appweb`: đẩy lên kèm dữ liệu app mới nhất thì workflow coi là đã đồng bộ và KHÔNG quay lại clip.

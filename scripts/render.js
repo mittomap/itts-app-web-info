@@ -250,7 +250,7 @@
     const statsBar = (s, ex) => (XC().stats || []).length ? `<div class="stats card rv" role="list">${XC().stats.map((x, i) => `<div class="stat" role="listitem"><b${K(`exams.${ex}.stats.${i}.n`)}>${T(x.n)}</b><span${K(`exams.${ex}.stats.${i}.t`)}>${T(x.t)}</span></div>`).join('')}</div>` : `<div class="stats card rv" role="list">
   <div class="stat" role="listitem">${numB(s.courses)}<span${K('counts.labels.courses')}>${T(String(U('counts.labels.courses', 'khóa {ex}')).replace(/\{ex\}/g, ex || EXTX('và', s === LANST ? BASE : undefined)))}</span></div>
   <div class="stat" role="listitem">${numB(openSes(ex ? [ex] : s === LANST ? BASE : null))}${UT('counts.labels.sessions', 'buổi học đã mở trên app')}</div>
-  <div class="stat" role="listitem">${numB(s.practice)}${UT('counts.labels.practice', 'đề luyện theo kỹ năng')}</div>
+  <div class="stat" role="listitem">${numB(s.practice)}${UT('counts.labels.practice', 'đề luyện theo kỹ năng và tổng hợp')}</div>
   <div class="stat" role="listitem">${numB(s.mocks)}${UT('counts.labels.mocks', 'đề thi thử đủ kỹ năng')}</div>
 </div>`;
 
@@ -685,7 +685,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       ${plSel('pace', UT(S + 'lbPace', 'Bạn muốn đi thế nào?'), (G.paceOptions || []).map((x) => [x[0], x[1]]), 'mid')}
     </div>
     <div class="pl-when">${seg('whenMode', UT(S + 'lbWhen', 'Khi nào bạn thi?'), [['range', UT(S + 'whenRange', 'Chọn khoảng')], ['date', UT(S + 'whenDate', 'Có ngày thi')], ['none', UT(S + 'whenNone', 'Chưa có lịch')]], 'range')}
-      ${slider('when', WW, 10, UT(S + 'lbWhen', 'Khi nào bạn thi?'), [WW[0], 13, 52], mkW)}<input id="pl-date" type="date" data-k="date" aria-label="${UT(S + 'lbDate', 'Ngày thi')}" hidden><small class="muted" data-pl="dh" hidden></small></div>
+      ${slider('when', WW, 10, UT(S + 'lbWhen', 'Khi nào bạn thi?'), [WW[0], 13, 52], mkW)}<input id="pl-date" type="date" data-k="date" aria-label="${P(U(S + 'lbDate', 'Ngày thi'))}" hidden><small class="muted" data-pl="dh" hidden></small></div>
     <div class="field"><label for="pl-hpd">${UT(S + 'lbMin', 'Mỗi ngày bạn học được bao lâu?')}</label>${slider('hpd', HP, 1.5, UT(S + 'lbMin', 'Mỗi ngày bạn học được bao lâu?'), [0.5, 1, 2, 4], mkH)}</div>
     ${seg('focus', UT(S + 'lbFocus', 'Bạn muốn học theo cách nào?'), opt3(G.focusOptions), 'app')}
     <p class="pl-hint" data-pl="hint" hidden></p>
@@ -775,6 +775,8 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
       /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và giấy ấm (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
+      /* Landing: câu hỏi đáp, nút dùng chung có thể trỏ tới khối trang này không có (#lap-lo-trinh, #hoc-phi) hoặc trang kỳ thi (toeic/): đưa sang đúng trang */
+      if (lean) body = body.replace(/href="(vstep|aptis|toeic)\//g, (m, e) => `href="${pre}${e}/`).replace(/href="#(lap-lo-trinh|hoc-phi|khoa-hoc|lam-thu)"/g, (m, k) => (body.includes(`id="${k}"`) ? m : `href="${pre}${exam ? exam.toLowerCase() + '/' : ''}#${k}"`));
       let tn = 0; body = body.replace(/<section class="sec(?=[ "])([^"]*)"/g, (m, c) => (/tone-dark/.test(c) ? (tn = 0, m) : /lan-last/.test(c) ? m : `<section class="sec t${tn++ % 2}${c}"`));
       return `<!DOCTYPE html>
 <html lang="vi" data-bd="${DEF}" data-bd-def="${DEF}"${S.rememberBuddy === false ? ' data-bd-nosave' : ''}>
@@ -1088,11 +1090,11 @@ ${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2
       return `<div class="demo lan-demo" data-demo>
   <div class="demo-tabs" role="tablist" aria-label="${P(lv('featH2') || 'Học trên app')}">${F.map((x, k) => `<button type="button" role="tab" aria-selected="${k === 0}" aria-controls="demo-lf${k}" id="tab-lf${k}" data-tab="lf${k}"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check')}</span><span><b${LK('feats.' + k + '.h')}>${T(x.h)}</b><small${LK('feats.' + k + '.p')}>${T(x.p)}</small></span><i class="bar"></i></button>`).join('')}</div>
   <div class="demo-stage">${F.map((x, k) => `<div class="demo-pane dev-phone" role="tabpanel" id="demo-lf${k}" aria-labelledby="tab-lf${k}"${k ? ' hidden' : ''}>${device(ref(x, k), fill(x.h) + ' trong app ITTs')}</div>`).join('')}</div>
-${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip"').replace('href="#hoc-phi"', 'href="#dang-ky-nhanh"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}
+${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip"').replace('href="#hoc-phi"', MO ? `href="${zalo}" target="_blank" rel="noopener" data-pop="mo" data-src="dải giá"` : 'href="#dang-ky-nhanh"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}
 </div>${lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-low rv')}`; };
 
     /* Thanh đáy của landing trên điện thoại: hiện khi nút màn đầu đã trôi khuất, ẩn khi form đăng ký trong tầm nhìn hoặc đang gõ (site.js, body.lb-show). Mẫu Đăng ký nhanh thì cuộn về form đầu trang */
-    function lanBar(ex) { return `<div class="lan-bar" data-lan-bar><a class="btn b-f" href="${LS === 'nhanh' ? '#dang-ky-nhanh' : zalo}"${LS === 'nhanh' ? '' : ` target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}"${ex ? ` data-exam="${ex}"` : ''} data-src="thanh đáy"`}>${ic(LS === 'nhanh' ? 'chat' : 'check', 18)}${lt('barBtn')}</a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${zaloLabel}">${ic('zalo', 20)}<span>Zalo</span></a></div>`; }
+    function lanBar(ex) { return `<div class="lan-bar" data-lan-bar><a class="btn b-f" href="${LS === 'nhanh' && !MO ? '#dang-ky-nhanh' : zalo}"${LS === 'nhanh' && !MO ? '' : ` target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}"${ex ? ` data-exam="${ex}"` : ''} data-src="thanh đáy"`}>${ic('check', 18)}${lt('barBtn')}</a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${zaloLabel}">${ic('zalo', 20)}<span>Zalo</span></a></div>`; }
     /* Mẫu Đăng ký nhanh: form ngắn ngay màn đầu */
     const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt('', lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-hero')), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}
 <div class="wrap">${statsBar(ex ? ST[ex] : LANST, ex)}</div>
@@ -1108,7 +1110,7 @@ ${lanFaqSec(ex)}
     /* Mẫu Một buổi học: kể theo từng bước, mỗi bước một ảnh chụp app */
     const lanBuoi = (ex) => `${lanHero('lan-v2', lanTxt(lanBtn('btn', '', ex) + lanJump('#buoi-toi', 'btn2')), heroPic(lanImg('img', 'dien-thoai/trang-chu'), 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi', cutOf(LX.imgCut, 'the/viec-hom-nay'), bub('heroSay', 'hi')))}
 ${lsec('buoi-toi', 'steps', `${lanSteps()}
-<div class="plan-tv cta-mid rv">${lt('midAsk')}${lanBtn('midBtn', 'full', ex, 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
+<div class="plan-tv cta-mid rv">${lt('midAsk')}${lanBtn('midBtn', 'full', ex, 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', MO ? `href="${zalo}" target="_blank" rel="noopener" data-pop="mo" data-src="dải giá"` : 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
 ${gameSec(fill(lv('gameH2')))}
 ${revSec()}
 ${lanFaqSec(ex)}

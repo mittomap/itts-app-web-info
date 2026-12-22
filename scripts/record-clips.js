@@ -6,6 +6,7 @@
    Chụp từng khung bằng ảnh chụp màn hình, ghi thời điểm, rồi ffmpeg ghép đúng nhịp (không dùng quay video
    của trình duyệt vì mờ). Mỗi clip vài giây, chạy lặp, không tiếng.
    ========================================================= */
+const { vuaSuc } = require('./lo-trinh-mau');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -187,6 +188,7 @@ const CLIPS = {
     const ctx = await browser.newContext(C.mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
     await p.goto(base + '#/'); await p.waitForTimeout(700);
+    if (C.route === '#/lo-trinh') await vuaSuc(p, base);
     await p.goto('about:blank'); await p.goto(base + C.route); await p.waitForTimeout(1300);
     await p.addStyleTag({ content: HIDE + FINGER });
     await p.evaluate(() => { const f = document.createElement('div'); f.id = 'tf'; f.innerHTML = '<i></i>'; document.body.appendChild(f); });

@@ -72,6 +72,8 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 
 Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-VSTEP, "một khóa": `kiem-tra.js` chặn hai cụm đầu.
 
+**Menu đầu trang (22/12/2026, anh báo menu rớt hai dòng):** mỗi mục luôn một dòng; dưới 1024px hoặc khi `site.js` đo thấy không đủ chỗ (`.nav-min`) thì chuyển sang nút menu. `kiem-tra.js` đo 16 bề rộng trên mọi trang, và kiểm mọi link trong trang tới đúng chỗ.
+
 ## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
 
 **Ẩn cả một kỳ thi:** admin app tắt "Hiện trên app, trang bán" (`A.EXAMS[x].on=false`) → lần đồng bộ sau có `examsOff`: web tự bỏ trang, thẻ, giá, lựa chọn, sitemap; chữ dùng chung đổi theo `exams.<kỳ thi>.offText`; câu hỏi đáp có `only` = kỳ thi đó thì ẩn. Thêm câu mới nhắc TOEIC ở chữ chung thì thêm dòng vào `offText`.

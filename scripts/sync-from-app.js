@@ -59,6 +59,7 @@ const SHOTS = [
 ];
 /* Thẻ cắt cận (22/12/2026): chụp đúng MỘT thẻ của app theo bộ chọn CSS, chữ trong ảnh đọc được trên web (hàm cut trong render.js, assets/img/app/the/).
    Chụp theo phần tử nên app đổi giao diện thì ảnh tự theo. Không tìm thấy thẻ thì giữ ảnh cũ và báo. Chỉ chụp thẻ: node scripts/sync-from-app.js ../itts-appweb --chi-the */
+const { vuaSuc } = require('./lo-trinh-mau');
 const CARDS = [
   ['trang-chu', '#/', '.hero.bd-hero'],
   ['viec-hom-nay', '#/lo-trinh', 'section.card:has(> .pl-list), section.card:has(.pl-list)'],
@@ -195,7 +196,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true });
     const p = await ctx.newPage(), conv = await browser.newPage(), dir = path.join(ROOT, 'assets/img/app/the');
     fs.mkdirSync(dir, { recursive: true });
-    await p.goto(base + '#/'); await p.waitForTimeout(800);
+    await p.goto(base + '#/'); await p.waitForTimeout(800); await vuaSuc(p, base);
     for (const [name, route, sel] of CARDS) {
       try {
         let png;
@@ -219,7 +220,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       const mob = mode === 'dien-thoai';
       const ctx = await browser.newContext(mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 });
       const p = await ctx.newPage();
-      await p.goto(base + '#/'); await p.waitForTimeout(800);
+      await p.goto(base + '#/'); await p.waitForTimeout(800); await vuaSuc(p, base);
       for (const [name, route, act] of SHOTS) {
         if (act === 'mentor') { await mentorShot(mob, path.join(tmp, `${mode}__${name}.png`)); continue; }
         await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300);
