@@ -36,6 +36,12 @@ srv.listen(0, async () => {
   /* 0) Đo lường khớp với web: mọi nút data-track / track() có sự kiện GTM tương ứng (src/do-luong.json, docs/do-luong.md) */
   const dl = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'kiem-tra-do-luong.js')], { encoding: 'utf8' });
   process.stdout.write(dl.stdout || ''); process.stdout.write(dl.stderr || '');
+  { /* số đề ghi tay (Quản trị web › Số đề hiển thị) không được nhiều hơn số đề app đang có: web không hứa thừa */
+    const N = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')).counts || {}, D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), thua = [];
+    for (const k of ['practice', 'mocks']) { const M = D[k] || {}, so = (v) => parseInt(String(v || '').replace(/\D/g, ''), 10) || 0;
+      if (so(N[k]) > Object.values(M).reduce((a, x) => a + (+x || 0), 0)) thua.push(k + ' ' + N[k]);
+      for (const e of Object.keys(M)) if (so((N[e] || {})[k]) > (+M[e] || 0)) thua.push(e + ' ' + k + ' ' + N[e][k] + ' > ' + M[e]); }
+    check(!thua.length, 'số đề ghi trên web không nhiều hơn số đề app đang có' + (thua.length ? ': ' + thua.join('; ') : '')); }
   check(dl.status === 0, 'đo lường (GTM, GA4) khớp với nút, form của web');
   /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
   fail += require('./kiem-tra-seo.js').run(console.log).fail;

@@ -76,8 +76,14 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('GET', '/api/leads', undefined, sa); assert.strictEqual(r.status, 401); ok('đặt lại mật khẩu thì đăng xuất người đó');
   r = await call('PATCH', '/api/users/' + sale.id, { disabled: true }, ad.token);
   r = await call('POST', '/api/auth/login', { login: 'sale1', password: 'moi-tam-123' }); assert.strictEqual(r.body.error, 'disabled'); ok('khóa tài khoản');
-  for (let i = 0; i < 8; i++) await call('POST', '/api/auth/login', { login: 'nobody', password: 'x' }, null, { 'X-Forwarded-For': '10.9.9.' + i });
-  r = await call('POST', '/api/auth/login', { login: 'nobody', password: 'x' }); assert.strictEqual(r.body.error, 'too_many'); ok('chặn dò mật khẩu');
+  for (let i = 0; i < 8; i++) await call('POST', '/api/auth/login', { login: 'nobody', password: 'x' }, null, { 'X-Forwarded-For': '10.9.9.9' });
+  r = await call('POST', '/api/auth/login', { login: 'nobody', password: 'x' }, null, { 'X-Forwarded-For': '10.9.9.9' }); assert.strictEqual(r.body.error, 'too_many'); ok('chặn dò mật khẩu');
+  /* Nhiều máy cùng dò tên admin: máy lạ bị chặn, mạng đã từng vào đúng thì vẫn vào được */
+  await db.q(`insert into web_admin_log (by_id, action, target, detail) values ($1, 'login', 'admin', '{"ip":"10.6.6.6"}')`, [ad.user.id]);
+  await db.q(`insert into web_login_fails (login, ip) select 'admin', '10.7.7.' || i from generate_series(1, 60) i`);
+  r = await call('POST', '/api/auth/login', { login: 'admin', password: 'x' }, null, { 'X-Forwarded-For': '10.5.5.5' }); assert.strictEqual(r.body.error, 'too_many');
+  r = await call('POST', '/api/auth/login', { login: 'admin', password: 'x' }, null, { 'X-Forwarded-For': '10.6.6.6' }); assert.strictEqual(r.body.error, 'wrong_password'); ok('dò mật khẩu bằng nhiều máy bị chặn, chỗ làm quen vẫn vào được');
+  await db.q(`delete from web_login_fails where login = 'admin'`);
   { const t0 = Date.now(); await call('POST', '/api/auth/login', { login: 'khong-ton-tai-' + t0, password: 'x' }); const t1 = Date.now(); await call('POST', '/api/auth/login', { login: 'admin', password: 'x' }, null, { 'X-Forwarded-For': '10.8.8.8' }); const t2 = Date.now();
     assert.ok(t1 - t0 > (t2 - t1) / 4, 'tên không tồn tại phải trả lời lâu gần bằng'); ok('không dò được tên đăng nhập qua thời gian trả lời'); }
   { await call('POST', '/api/users', { username: 'tre1', role: 'editor', password: 'tam-12345' }, ad.token); await db.q(`update web_users set temp_until = now() - interval '1 minute' where username = 'tre1'`);
@@ -89,6 +95,9 @@ async function call(method, path, body, token, headers = {}) {
   /* Đăng ký tư vấn (công khai) */
   r = await call('POST', '/api/leads', { name: 'A', phone: '0901234567' }); assert.strictEqual(r.body.error, 'bad_name');
   r = await call('POST', '/api/leads', { name: 'Lan', phone: '12345' }); assert.strictEqual(r.body.error, 'bad_phone'); ok('kiểm họ tên, số điện thoại');
+  r = await call('POST', '/api/leads', { name: 'Lan', phone: '0000000000' }); assert.strictEqual(r.body.error, 'bad_phone');
+  for (const p of ['+84 912 345 678', '0084912345678', '84912345678', '(+84) 0912-345-678']) { r = await call('POST', '/api/leads', { name: 'Lan', phone: p }); assert.ok(r.body.id, p); assert.strictEqual((await db.q('select phone from web_leads where id = $1', [r.body.id])).rows[0].phone, '0912345678', p); }
+  await db.q('delete from web_leads'); ok('số viết kiểu +84, 0084 vẫn nhận, đưa về 0…');
   r = await call('POST', '/api/leads', { name: 'Bot', phone: '0901234567', website: 'x' }); assert.strictEqual(r.body.ok, true); assert.strictEqual(r.body.id, undefined); ok('ô ẩn chống máy tự điền');
   r = await call('POST', '/api/leads', { name: 'Bot nhanh', phone: '0901234567', _ms: 300 }); assert.strictEqual(r.body.ok, true); assert.strictEqual(r.body.id, undefined); ok('gửi quá nhanh sau khi mở trang: bỏ qua');
   r = await call('POST', '/api/leads', { name: 'Không tiêu đề', phone: '0901234560' }, null, { 'X-ITTs': '' }); assert.ok(r.body.id); await db.q('delete from web_leads'); ok('form công khai không cần tiêu đề chống CSRF');
@@ -128,8 +137,8 @@ async function call(method, path, body, token, headers = {}) {
   const tmp = require('os').tmpdir() + '/noi-dung-test.json', tmpImg = require('fs').mkdtempSync(require('os').tmpdir() + '/anh-'); require('fs').writeFileSync(tmp, '{}');
   let got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, true); assert.strictEqual(JSON.parse(require('fs').readFileSync(tmp)).settings.siteName, 'Bản 1');
   got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, false); ok('workflow lấy bản xuất bản về file noi-dung.json');
-  require('fs').writeFileSync(tmp, '{"dev":"sửa tay"}'); assert.strictEqual(await markLive(tmp), 0); ok('file khác bản xuất bản thì không ghi đã lên web');
-  require('fs').writeFileSync(tmp, JSON.stringify(C1));
+  const XB = require('fs').readFileSync(tmp, 'utf8'); require('fs').writeFileSync(tmp, '{"dev":"sửa tay"}'); assert.strictEqual(await markLive(tmp), 0); ok('file khác bản xuất bản thì không ghi đã lên web');
+  require('fs').writeFileSync(tmp, XB);
   assert.strictEqual(await markLive(tmp), 1);
   r = await call('GET', '/api/content', undefined, ed); assert.ok(r.body.published.deployedAt); assert.strictEqual(r.body.live.settings.siteName, 'Bản 1'); ok('ghi đã lên web');
   require('fs').writeFileSync(tmp, '{"dev":"sửa tay"}'); got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, false); ok('dev sửa file trong git: bản đã lên web không ghi đè');
@@ -154,6 +163,8 @@ async function call(method, path, body, token, headers = {}) {
     await call('POST', '/api/content/publish', {}, ed);
     got = await pull(tmp, tmpImg); assert.deepStrictEqual(got.images, [im.id + '.png']); assert.ok(require('fs').existsSync(tmpImg + '/' + im.id + '.png')); ok('workflow chép ảnh đang dùng vào repo');
     const D1 = (await call('GET', '/api/content', undefined, ed)).body.draft;
+    r = await call('PUT', '/api/content/draft', { data: Object.assign({}, D1.data, { analytics: { gtm: 'GTM-LA' } }), rev: D1.rev }, ed); assert.strictEqual(r.body.kept, true); D1.rev = r.body.rev;
+    r = await call('GET', '/api/content', undefined, ed); assert.notStrictEqual(((r.body.draft.data || {}).analytics || {}).gtm, 'GTM-LA'); ok('người soạn không đổi được mã đo lường, địa chỉ app học');
     await call('PUT', '/api/content/draft', { data: Object.assign({}, D1.data, { settings: { siteName: 'Bỏ logo' } }), rev: D1.rev }, ed); await call('POST', '/api/content/publish', {}, ed);
     r = await call('DELETE', '/api/images/' + im.id, undefined, ed); assert.strictEqual(r.body.ok, true); ok('xóa ảnh không còn dùng'); }
   /* Bản nháp cũ chưa có chủ đề hỏi đáp: máy chủ bổ sung theo src/noi-dung.json khi đọc và khi xuất bản */

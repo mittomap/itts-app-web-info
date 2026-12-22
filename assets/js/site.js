@@ -27,10 +27,10 @@
     try {
       var ev = EVN(kind), base = { method: label, channel: kind, page_path: location.pathname };
       if (document.body.dataset.landing) base.landing_variant = document.body.dataset.landing.replace(/^landing-/, ''); /* so hiệu quả từng landing */
-      if (window.gtag) {
+      if (window.gtag && !window.ITTS_GTM) { /* có GTM thì GTM gửi sự kiện này (dataLayer bên dưới), gửi thêm ở đây là đếm đôi */
         gtag('event', ev, Object.assign({}, base, UTM));
-        if (kind === 'lead' && window.ITTS_ADS_LEAD) gtag('event', 'conversion', { send_to: window.ITTS_ADS_LEAD });
       }
+      if (window.gtag && kind === 'lead' && window.ITTS_ADS_LEAD) gtag('event', 'conversion', { send_to: window.ITTS_ADS_LEAD }); /* chỉ có khi điền Nhãn chuyển đổi Google Ads; gửi riêng cho Ads nên không đếm đôi GA4 */
       /* Có Google Tag Manager thì đẩy sự kiện vào dataLayer để GTM bắt (trigger Custom Event cùng tên) */
       if (window.ITTS_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, base, UTM));
       if (window.fbq) fbq('track', ev === 'generate_lead' ? 'Lead' : ev === 'contact' ? 'Contact' : 'ViewContent', { content_name: label });
@@ -1076,12 +1076,12 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var g = function (n) { var el = f.elements[n]; return el ? (el.type === 'checkbox' ? el.checked : String(el.value).trim()) : ''; };
-      if (g('website')) return; /* ô ẩn chặn máy tự điền */
+      if (g('website') && Date.now() - t0 < 4000) return; /* ô ẩn chặn máy tự điền; trình duyệt của người thật có khi tự điền ô này nên chỉ chặn khi gửi quá nhanh, máy chủ còn lọc thêm theo số lượt */
       var lpZ = f.closest('[data-lead-pop]'); if (lpZ && lpZ.leadTv && (lpZ.leadTv() || lpZ.leadSoon())) { zlOpen(btn, lpZ.zlMsg(true), null, lpZ.leadTv() ? 'Popup đăng ký, chưa chắc' : 'Popup đăng ký, hỏi lịch mở'); return; } /* Chưa chắc trong popup: sang Zalo, không cần để lại số */
-      var phone = g('phone').replace(/[\s.\-]/g, '').replace(/^\+84/, '0');
+      var phone = g('phone').replace(/[^\d+]/g, '').replace(/^(?:\+|00)?84(?=0?\d{9}$)0?/, '0');
       var lpE = f.closest('[data-lead-pop]'); if (lpE && lpE.leadNeedEx && lpE.leadNeedEx()) { var q1 = $('[data-lp-ex]', lpE); if (q1) q1.scrollIntoView({ block: 'center' }); return fail(lpE.leadTx.pickEx); } /* kỳ thi trước, rồi mới tới họ tên */
       if (g('name').length < 2) return fail(fx('errName', 'Bạn điền giúp trung tâm họ tên nhé.'), f.elements.name);
-      if (!/^0\d{9}$/.test(phone)) return fail(fx('errPhone', 'Số điện thoại chưa đúng. Số cần có 10 chữ số và bắt đầu bằng 0.'), f.elements.phone);
+      if (!/^0\d{9}$/.test(phone) || /^0(\d)\1{8}$/.test(phone)) return fail(fx('errPhone', 'Số điện thoại chưa đúng. Số cần có 10 chữ số và bắt đầu bằng 0.'), f.elements.phone);
       if (!g('agree')) return fail(fx('errAgree', 'Bạn tích ô đồng ý để trung tâm liên hệ tư vấn nhé.'), f.elements.agree);
       var lp0 = f.closest('[data-lead-pop]');
       var lp = lp0, lc = lp && lp.leadCart ? lp.leadCart() : null, plan = lc ? lc.name + ' (' + (lc.own && !lc.eb ? 'trả phần chênh lệch' : String(Math.round(lc.price)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ') + (lc.eb && EB ? ', ' + EB.label : '') + (lc.code ? ', mã ' + lc.code : '') + ')' : '';
@@ -1092,7 +1092,7 @@
       try { if (sessionStorage.getItem('itts-sent') === sig) return fail(lp ? lp.leadTx.sent : fx('sentAgain', 'Bạn gửi rồi, trung tâm sẽ sớm liên hệ.')); } catch (x) {}
       var data = Object.assign({ plan: plan, promo: lc && lc.code ? lc.code : '', kind: lp ? (lpTv ? ($('.lp-slim', lp) ? 'Tư vấn (form gọn)' : 'Tư vấn trước') : 'Đăng ký gói') : (f.dataset.src ? 'Form ' + f.dataset.src : 'Form cuối trang'), course: g('course'), name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), when: g('when'), note: (g('student') ? 'Đang là học viên The Tutors. ' : '') + (!lp && zlLast && zlLast().length ? zlLast().join('. ') + '. ' : '') + (plan ? 'Muốn đăng ký: ' + plan + '.' + owned + held + ' ' : '') + (lp && lp.leadNote && lp.leadNote() ? 'Lộ trình đã chọn: ' + lp.leadNote() + ' ' : '') + g('note'), months: lc && lc.months ? lc.months + ' tháng' : '', price: lc ? (lc.own && !lc.eb ? 'Trả phần chênh lệch' : Math.round(lc.price)) : '', discount: lc ? [lc.eb && EB ? EB.label + ' (giảm ' + vndJ0(lc.base - lc.price - (lc.off || 0)) + ')' : '', lc.off ? 'Mã ' + lc.code + ' (giảm ' + vndJ0(lc.off) + ')' : ''].filter(Boolean).join(', ') : '', promoBad: lp && lp.leadCodeBad ? lp.leadCodeBad() : '', owned: lp && lp.leadOwn && lp.leadOwn() && lc ? 'Có' : '', student: g('student') ? 'Có' : '', timeVN: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }), page: location.pathname, button: trig, source: UTM.utm_source || UTM.ref || '', time: new Date().toISOString() }, UTM);
       var done = function (sel, real) {
-        try { sessionStorage.setItem('itts-sent', sig); } catch (x) {}
+        if (real) try { sessionStorage.setItem('itts-sent', sig); } catch (x) {} /* chỉ nhớ khi máy chủ đã nhận: gửi hỏng thì bấm gửi lại được */
         $$('.ld-done', f).forEach(function (d) { d.hidden = !d.matches(sel); });
         if (lpTv && lp.dataset.doneTv) { var dt = $('[data-ld=done-t]', f), dd = $('[data-ld=done]', f); if (dt) dt.textContent = lp.dataset.doneTv; if (dd && lp.dataset.doneTvText) dd.textContent = lp.dataset.doneTvText; }
         track(real ? 'lead' : 'tuvan', real ? (lp ? 'Popup đăng ký' : 'Form đăng ký') : 'Chép form sang Zalo');
@@ -1144,7 +1144,7 @@
     var end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
     /* Ô giá để trống = giữ giá thường (không phải 0đ), đúng A.early() của app; cả hai trống = không có ưu đãi */
     var num = function (x) { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); var d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
-    var price = num(E.price), pf = num(E.priceFull), mp = 0; if (ebRaw.mo) { price = pf = null; mp = Math.min(90, Math.max(0, parseFloat(String(E.moPct == null ? '' : E.moPct).replace(',', '.').replace(/[^\d.]/g, '')) || 0)); /* đọc % như A.early() của app, có thể lẻ: 7,5 */ E.text = T.text || E.textMo || 'Gói tháng được giảm thêm {pt}%. Khi hết giờ, giá trở lại như cũ.'; E.btn = T.btn || E.btnMo || 'Chọn lộ trình'; if (!mp) return null; } else if (price == null && pf == null) return null; /* bán theo tháng: chỉ áp ưu đãi theo %, chưa đặt % thì không hiện gì */
+    var price = num(E.price), pf = num(E.priceFull), mp = 0; if (ebRaw.mo) { price = pf = null; mp = Math.min(50, Math.max(0, parseFloat((String(E.moPct == null ? '' : E.moPct).match(/\d+(?:[.,]\d+)?/) || ['0'])[0].replace(',', '.')) || 0)); /* đọc % như A.early() của app, có thể lẻ: 7,5 */ E.text = T.text || E.textMo || 'Gói tháng được giảm thêm {pt}%. Khi hết giờ, giá trở lại như cũ.'; E.btn = T.btn || E.btnMo || 'Chọn lộ trình'; if (!mp) return null; } else if (price == null && pf == null) return null; /* bán theo tháng: chỉ áp ưu đãi theo %, chưa đặt % thì không hiện gì */
     var ad = ebRaw.add || {}; if (price != null) price += ad.le || 0; if (pf != null) pf += ad.full || 0; /* trang kỳ thi có giá riêng */
     var gia = price != null ? vnd(price) : '', giatb = pf != null ? vnd(pf) : '';
     /* Ô nào trống thì bỏ vế câu nói về giá đó (giống A.ebDrop của app), không ghi "Khóa lẻ <giá thường>" như thể đang giảm */

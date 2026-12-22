@@ -168,7 +168,7 @@ Viết bằng JavaScript (Node 26) + SQL, chạy như hàm serverless trên chí
 
 **Chạy thử trên máy dev** (cần Postgres): `URL_DATABASE=postgres://... node server/migrate.js` rồi `URL_DATABASE=postgres://... node scripts/api-dev.js 8787`, mở http://localhost:8787/quan-tri/ (máy dev chưa đặt địa chỉ riêng; trình duyệt nhận cookie Secure trên localhost). Kiểm thử: `TEST_DATABASE_URL=postgres://.../db_tam node scripts/api-test.js` (chỉ chạy với database trên localhost, xóa sạch bảng mỗi lần; không bao giờ trỏ vào database thật).
 
-**Sao lưu:** workflow `sao-luu-db.yml` mỗi ngày xuất các bảng `web_*`, mã hóa bằng secret `BACKUP_PASSPHRASE` (cần thêm), giữ 30 ngày; cách khôi phục ở `docs/bao-mat.md`.
+**Sao lưu:** workflow `sao-luu-db.yml` mỗi ngày xuất các bảng `web_*`, mã hóa bằng secret `BACKUP_PASSPHRASE` (cần thêm), giữ 90 ngày; cách khôi phục ở `docs/bao-mat.md`.
 
 **Bản đăng thu gọn:** Vercel chạy `npm run build && node scripts/dong-goi.js public` (vercel.json): chỉ chép trang công khai, bỏ chú thích và thu gọn HTML/CSS/JS, soát không lộ đường dẫn quản trị, tên bảng, tên secret; GitHub Pages dùng `node scripts/dong-goi.js _site --pages`.
 
@@ -349,7 +349,7 @@ Lượt đăng thật đầu tiên qua CI: 16/12/2026 (commit `test - deploy`, t
 **Popup đăng ký (bản 3, khớp hộp "Mua thêm" của app)**: chọn Kỳ thi → Khóa → tab Gói app / Mentor / Module. Đầu mỗi danh sách là "Được tư vấn trước" (viền nét đứt, chữ lấy từ `A.CONSULT` của app qua `consult` trong app-data; sửa riêng cho web ở Quản trị web › Khối giá & đăng ký › Popup & form đăng ký, ô để trống thì dùng chữ app). Chọn tư vấn: ẩn tổng tiền, hiện lời mời + ô câu hỏi, nút "Gửi yêu cầu tư vấn". Chọn gói: "Gói … cho khóa …" + giá, nút gửi kèm giá. Nút trên trang: `data-pop=""` mở tư vấn, `"6"`/`"12"`/id gói mở đúng gói, `"mentor"`, `"mod:<id>"`; `data-exam`, `data-course` chọn sẵn. Lead gửi kèm loại (tư vấn / đăng ký gói), khóa, nút đã bấm và nguồn quảng cáo (UTM, gclid, fbclid giữ suốt phiên). Chỉ gửi form thành công mới tính sự kiện Lead; chép sang Zalo tính là liên hệ.
 
 **Audit vòng 3 (15/12/2026):**
-- Số đề hiển thị: `counts` (Quản trị web › Cài đặt › Số liệu hiển thị), mặc định 100+ / 20+ ở trang chủ, mỗi kỳ thi 50+ / 10+. Ô trống thì đếm đề trong app. Số dạng "100+" vẫn chạy hiệu ứng đếm (`data-suffix`).
+- Số đề hiển thị: `counts` (Quản trị web › Cài đặt › Số liệu hiển thị), mặc định để trống (từ 22/12/2026) để web tự đếm đề trong app. Ghi tay nhiều hơn số đề thật thì `kiem-tra.js` chặn đăng. Số dạng "100+" vẫn chạy hiệu ứng đếm (`data-suffix`).
 - Thời lượng buổi: lấy `mins` thật của từng khóa từ app (app 04aee8b). Dải số liệu ghi khoảng min–max theo trang (trang chủ 50–60, APTIS 50–55). `D.minsText` nếu có sẽ thay cho khoảng này.
 - Early bird: `earlyWeb.who` (áp cho ai). Web tự thêm giờ kết thúc theo giờ Việt Nam, hiện trên dải (máy tính) và dưới đồng hồ ở thẻ Học phí. Dải máy tính dùng câu ngắn, không cắt chữ.
 - Popup: đã có Khóa lẻ mà ngoài giờ Early bird thì dòng tổng ghi "Trả phần chênh lệch" (`leadPop.ownPrice`), không hiện số. Báo lỗi nằm trong thanh ghim. Ô có lỗi tự cuộn ra giữa.

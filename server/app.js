@@ -17,7 +17,10 @@ const COOKIE = '__Host-itts_ss';                     /* __Host-: chỉ gửi qua
 const CSRF_HEADER = 'x-itts';                        /* trang quản trị gửi kèm; trang lạ không gửi được tiêu đề này mà không qua CORS */
 const LEAD_FIELDS = ['name', 'phone', 'kind', 'plan', 'months', 'price', 'discount', 'promo', 'promoBad', 'owned', 'student', 'exam', 'course', 'goal', 'when', 'note',
   'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ttclid', 'landing', 'ref', 'timeVN', 'time'];
-const LEAD_EDIT = ['name', 'phone', 'plan', 'promo', 'exam', 'course', 'when', 'note'];
+/* +84 912…, 0084…, 84912…, (0)912… đều về 0912…; số lặp một chữ số (0000000000) không nhận */
+const phoneOf = (v) => String(v || '').replace(/[^\d+]/g, '').replace(/^(?:\+|00)?84(?=0?\d{9}$)0?/, '0');
+const okPhone = (p) => /^0\d{9}$/.test(p) && !/^0(\d)\1{8}$/.test(p);
+const LEAD_EDIT = ['name', 'phone', 'plan', 'promo', 'exam', 'course', 'goal', 'when', 'note'];
 
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 class HttpError extends Error { constructor(status, code, message) { super(message); this.status = status; this.code = code; } }
@@ -44,7 +47,8 @@ const USER_COLS = 'id, username, email, name, role, disabled, must_change, temp_
 
 /* ---------- Đọc yêu cầu ---------- */
 async function readBody(req) {
-  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body; /* Vercel đã đọc sẵn JSON */
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {}); /* null, số, mảng: coi như không gửi gì */
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return obj(req.body); /* Vercel đã đọc sẵn JSON */
   let raw = typeof req.body === 'string' ? req.body : Buffer.isBuffer(req.body) ? req.body.toString('utf8') : null;
   if (raw === null) {
     raw = await new Promise((ok, no) => {
@@ -55,7 +59,7 @@ async function readBody(req) {
     });
   }
   if (!raw) return {};
-  try { return JSON.parse(raw); } catch (e) { fail(400, 'bad_json', 'Dữ liệu gửi lên không đúng định dạng'); }
+  try { return obj(JSON.parse(raw)); } catch (e) { fail(400, 'bad_json', 'Dữ liệu gửi lên không đúng định dạng'); }
 }
 /* IP người gọi: Vercel tự ghi x-real-ip / x-vercel-forwarded-for (người ngoài không giả được); máy dev thì lấy x-forwarded-for hoặc socket */
 const ipOf = (req) => String(req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || '').split(',')[0].trim().slice(0, 64);
@@ -99,15 +103,20 @@ async function login(req, res, b) {
   const name = String(b.login || '').trim().toLowerCase().slice(0, 200), pw = String(b.password || '');
   if (!name || !pw) fail(400, 'bad_login', 'Nhập tên đăng nhập và mật khẩu');
   const ip = ipOf(req);
-  const f = (await db.q(
-    `select (select count(*) from web_login_fails where login = $1 and at > now() - interval '15 minutes')::int as l,
-            (select count(*) from web_login_fails where ip = $2 and $2 <> '' and at > now() - interval '15 minutes')::int as i`, [name, ip])).rows[0];
-  /* Chống dò mật khẩu: một tên đăng nhập sai 8 lần, hoặc một máy sai 30 lần trong 15 phút thì khóa tạm 15 phút */
-  if (f.l >= 8 || f.i >= 30) fail(429, 'too_many', 'Sai mật khẩu nhiều lần, đợi 15 phút rồi thử lại');
   const u = (await db.q(`select * from web_users where lower(username) = $1 or (email <> '' and lower(email) = $1) order by (lower(username) = $1) desc limit 1`, [name])).rows[0];
+  const who = u ? u.username.toLowerCase() : name; /* gõ tên hay email thì cũng đếm chung một tài khoản */
+  const f = (await db.q(
+    `select (select count(*) from web_login_fails where login = $1 and at > now() - interval '15 minutes')::int as n,
+            (select count(*) from web_login_fails where login = $1 and ip = $2 and at > now() - interval '15 minutes')::int as l,
+            (select count(*) from web_login_fails where ip = $2 and $2 <> '' and at > now() - interval '15 minutes')::int as i,
+            exists (select 1 from web_admin_log where action = 'login' and by_id = $3 and $2 <> '' and detail->>'ip' = $2 and at > now() - interval '30 days') as quen`, [who, ip, u ? u.id : null])).rows[0];
+  /* Chống dò mật khẩu, tính trong 15 phút: một máy sai 8 lần với một tài khoản, hoặc sai 30 lần với mọi tên thì máy đó phải đợi.
+     Một tài khoản bị sai từ 50 lần (nhiều máy cùng dò) thì chỉ mạng đã từng đăng nhập đúng tài khoản đó trong 30 ngày được thử tiếp:
+     người dò đổi IP không đi tiếp được, còn nhân sự ở chỗ làm quen thuộc vẫn vào được */
+  if (f.l >= 8 || f.i >= 30 || (f.n >= 50 && !f.quen)) fail(429, 'too_many', 'Sai mật khẩu nhiều lần, đợi 15 phút rồi thử lại');
   if (!checkPw(pw, u ? u.password_hash : DUMMY_HASH) || !u) {
-    await db.q('insert into web_login_fails (login, ip) values ($1, $2)', [name, ip]);
-    if (f.l + 1 === 8) await log(u ? u.id : null, 'login.locked', name, { ip });
+    await db.q('insert into web_login_fails (login, ip) values ($1, $2)', [who, ip]);
+    if (f.l + 1 === 8) await log(u ? u.id : null, 'login.locked', who, { ip });
     fail(400, 'wrong_password', 'Tên đăng nhập hoặc mật khẩu chưa đúng');
   }
   if (u.disabled) fail(403, 'disabled', 'Tài khoản đang tạm khóa, liên hệ người quản trị');
@@ -117,7 +126,7 @@ async function login(req, res, b) {
     [sha(token), u.id, String(req.headers['user-agent'] || '').slice(0, 200)]);
   await db.q('delete from web_sessions where user_id = $1 and expires_at < now()', [u.id]);
   await db.q('update web_users set last_login_at = now() where id = $1', [u.id]);
-  await db.q(`delete from web_login_fails where at < now() - interval '1 day'`);
+  await db.q(`delete from web_login_fails where at < now() - interval '1 day' or (login = $1 and ip = $2)`, [who, ip]); /* vào được rồi thì xóa lượt gõ sai của chính máy này */
   await log(u.id, 'login', u.username, { ip });
   setCookie(res, token);
   return { user: pubUser(u) };
@@ -200,9 +209,9 @@ async function copyToSheet(data, extra) {
 async function addLead(req, b) {
   if (b.website) return { ok: true }; /* ô ẩn chống máy tự điền */
   if (b._ms !== undefined && +b._ms < 1500) return { ok: true }; /* gửi chưa tới 1,5 giây sau khi mở trang: máy tự điền, bỏ qua lặng lẽ */
-  const name = clip(b.name, 80).trim(), phone = String(b.phone || '').replace(/[\s.-]/g, '').replace(/^\+84/, '0');
+  const name = clip(b.name, 80).trim(), phone = phoneOf(b.phone);
   if (name.length < 2) fail(400, 'bad_name', 'Bạn nhập họ tên giúp trung tâm nhé');
-  if (!/^0\d{9}$/.test(phone)) fail(400, 'bad_phone', 'Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0');
+  if (!okPhone(phone)) fail(400, 'bad_phone', 'Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0');
   const ip = ipOf(req);
   const n = +(await db.q(`select count(*) from web_leads where ip = $1 and $1 <> '' and created_at > now() - interval '1 hour'`, [ip])).rows[0].count;
   if (n >= 15) fail(429, 'too_many', 'Bạn đã gửi nhiều lần, trung tâm sẽ liên hệ lại sớm');
@@ -253,7 +262,7 @@ async function patchLead(me, id, b) {
   if (b.fields && typeof b.fields === 'object') LEAD_EDIT.forEach((k) => {
     if (b.fields[k] === undefined) return;
     const v = clip(b.fields[k]).trim();
-    if (k === 'phone') { const p = v.replace(/[\s.-]/g, ''); if (!/^0\d{9}$/.test(p)) fail(400, 'bad_phone', 'Số điện thoại cần 10 số, bắt đầu bằng 0'); phone = p; data.phone = p; }
+    if (k === 'phone') { const p = phoneOf(v); if (!okPhone(p)) fail(400, 'bad_phone', 'Số điện thoại cần 10 số, bắt đầu bằng 0'); phone = p; data.phone = p; }
     else if (k === 'name') { if (v.length < 2) fail(400, 'bad_name', 'Nhập họ tên'); name = v; data.name = v; }
     else if (v) data[k] = v; else delete data[k];
   });
@@ -275,7 +284,7 @@ async function deleteLead(me, id) {
 /* ---------- Nội dung web ---------- */
 const MAX_CONTENT = 2 * 1024 * 1024;
 const okContent = (d) => {
-  if (!d || typeof d !== 'object' || Array.isArray(d) || !d.settings || !d.sections) fail(400, 'bad_content', 'Nội dung không đúng định dạng của web');
+  if (!d || typeof d !== 'object' || Array.isArray(d) || !d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings) || !d.sections || typeof d.sections !== 'object') fail(400, 'bad_content', 'Nội dung không đúng định dạng của web');
   if (JSON.stringify(d).length > MAX_CONTENT) fail(413, 'too_large', 'Nội dung quá lớn');
 };
 const verRow = (r) => r && { id: +r.id, note: r.note, by: r.by || '', at: r.created_at, deployedAt: r.deployed_at, buildAt: r.build_at || null, buildErr: r.build_err || null };
@@ -337,29 +346,44 @@ async function getContent() {
   if (versions[0] && !versions[0].deployedAt) versions[0].build = await buildState(versions[0]);
   return { draft: draftRow(d) || null, published: versions[0] || null, live, versions };
 }
+/* Mã đo lường và Địa chỉ app học chạy mã trên mọi trang của web: chỉ vai trò Quản trị đổi được. Người soạn lưu, lấy lại bản cũ
+   thì hai phần này giữ như bản nháp hiện tại (chưa có thì như bản đang chạy, rồi như bản trong repo). Trả true nếu đã giữ lại khác với bản gửi lên */
+async function giuMa(me, data, cur, c) {
+  if (me.role === 'admin') return false;
+  const goc = cur || ((await c.query('select data from web_content_versions order by id desc limit 1')).rows[0] || {}).data || require('../src/noi-dung.json');
+  const an = JSON.stringify(data.analytics || {}), au = (data.settings || {}).appUrl;
+  if (goc.analytics) data.analytics = goc.analytics; else delete data.analytics;
+  data.settings = data.settings || {}; if ((goc.settings || {}).appUrl != null) data.settings.appUrl = goc.settings.appUrl; else delete data.settings.appUrl;
+  return an !== JSON.stringify(data.analytics || {}) || au !== data.settings.appUrl;
+}
 async function saveDraft(me, b) {
   okContent(b.data);
   return db.tx(async (c) => {
-    const cur = (await c.query('select rev from web_content_draft where id = 1 for update')).rows[0];
+    const cur = (await c.query('select rev, data from web_content_draft where id = 1 for update')).rows[0];
+    const kept = await giuMa(me, b.data, cur && cur.data, c);
     if (cur && (+b.rev || 0) !== cur.rev && !b.force) return { conflict: true, draft: draftRow((await c.query(DRAFT_SQL)).rows[0]) };
     const r = cur
       ? await c.query('update web_content_draft set data = $1, rev = rev + 1, updated_by = $2, updated_at = now() where id = 1 returning rev, updated_at', [JSON.stringify(b.data), me.id])
       : await c.query('insert into web_content_draft (id, data, updated_by) values (1, $1, $2) returning rev, updated_at', [JSON.stringify(b.data), me.id]);
-    return { ok: true, rev: r.rows[0].rev, at: r.rows[0].updated_at, by: me.username };
+    return Object.assign({ ok: true, rev: r.rows[0].rev, at: r.rows[0].updated_at, by: me.username }, kept ? { kept: true } : {});
   });
 }
 async function publish(me, b) {
-  const d = (await db.q('select d.data, d.rev, d.updated_at, u.username as by from web_content_draft d left join web_users u on u.id = d.updated_by where d.id = 1')).rows[0];
+  /* Khóa bản nháp trong lúc chép sang bản xuất bản: hai người bấm cùng lúc không tạo hai bản, không xuất bản nhầm bản vừa bị đè */
+  const row = await db.tx(async (c) => {
+  await c.query('select 1 from web_content_draft where id = 1 for update');
+  const d = (await c.query('select d.data, d.rev, d.updated_at, u.username as by from web_content_draft d left join web_users u on u.id = d.updated_by where d.id = 1')).rows[0];
   if (!d) fail(400, 'no_draft', 'Chưa có bản nháp để xuất bản: bấm Lưu thay đổi trước');
   /* Người xuất bản phải đang xem đúng bản nháp mới nhất (người khác vừa lưu thì xem lại trước) */
   if (b.rev != null && +b.rev !== d.rev) fail(409, 'stale', `Bản nháp vừa được ${d.by || 'người khác'} lưu lúc ${new Date(d.updated_at).toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' })}. Đã tải bản mới, xem lại rồi bấm Xuất bản.`);
   d.data = upgrade(d.data); /* bản nháp cũ thiếu trường mới (chủ đề hỏi đáp…): bổ sung trước khi xuất bản */
-  const last = (await db.q('select data from web_content_versions order by id desc limit 1')).rows[0];
+  const last = (await c.query('select data from web_content_versions order by id desc limit 1')).rows[0];
   if (last && JSON.stringify(last.data) === JSON.stringify(d.data)) fail(400, 'same', 'Bản nháp giống hệt bản đã xuất bản, không có gì để xuất bản');
-  const r = await db.q('insert into web_content_versions (data, note, by_id) values ($1, $2, $3) returning id, note, created_at, deployed_at', [JSON.stringify(d.data), clip(b.note, 200), me.id]);
-  await log(me.id, 'content.publish', 'v' + r.rows[0].id, { note: clip(b.note, 200) });
-  const bt = await triggerBuild(r.rows[0].id);
-  return { version: verRow(Object.assign(r.rows[0], { by: me.username }, bt)) };
+  return (await c.query('insert into web_content_versions (data, note, by_id) values ($1, $2, $3) returning id, note, created_at, deployed_at', [JSON.stringify(d.data), clip(b.note, 200), me.id])).rows[0];
+  });
+  await log(me.id, 'content.publish', 'v' + row.id, { note: clip(b.note, 200) });
+  const bt = await triggerBuild(row.id);
+  return { version: verRow(Object.assign(row, { by: me.username }, bt)) };
 }
 /* Nút "Đưa lên web ngay" (bản mới nhất chưa lên web: lần gọi trước lỗi, hoặc lượt dựng bị lỗi): gọi GitHub lại */
 async function rebuild(me) {
@@ -372,10 +396,16 @@ async function rebuild(me) {
   return { ok: !bt.build_err, buildAt: bt.build_at || null, buildErr: bt.build_err || null };
 }
 async function restore(me, b) {
-  const v = (await db.q('select data from web_content_versions where id = $1', [+b.id || 0])).rows[0];
-  if (!v) fail(404, 'not_found', 'Không tìm thấy bản này');
-  await db.q(`insert into web_content_draft (id, data, updated_by) values (1, $1, $2)
+  await db.tx(async (c) => {
+    /* người khác vừa lưu bản nháp: báo để xem lại, không lặng lẽ đè */
+    const cur = (await c.query('select d.rev, d.data, (select username from web_users where id = d.updated_by) as by from web_content_draft d where d.id = 1 for update')).rows[0];
+    if (cur && b.rev != null && +b.rev !== cur.rev && !b.force) fail(409, 'stale', `Bản nháp vừa được ${cur.by || 'người khác'} lưu. Bạn tải lại trang để xem, rồi hãy lấy lại bản cũ.`);
+    const v = (await c.query('select data from web_content_versions where id = $1', [+b.id || 0])).rows[0];
+    if (!v) fail(404, 'not_found', 'Không tìm thấy bản này');
+    await giuMa(me, v.data, cur && cur.data, c);
+    await c.query(`insert into web_content_draft (id, data, updated_by) values (1, $1, $2)
               on conflict (id) do update set data = excluded.data, rev = web_content_draft.rev + 1, updated_by = excluded.updated_by, updated_at = now()`, [JSON.stringify(v.data), me.id]);
+  });
   await log(me.id, 'content.restore', 'v' + b.id);
   return getContent();
 }
@@ -494,7 +524,7 @@ function notFound(res) {
 }
 async function adminPage(req, res, query) {
   const slug = String(query.s || ''), f = String(query.f || '');
-  const same = (a) => slug.length === a.path.length && crypto.timingSafeEqual(Buffer.from(slug), Buffer.from(a.path));
+  const sb = Buffer.from(slug), same = (a) => { const ab = Buffer.from(a.path); return sb.length === ab.length && crypto.timingSafeEqual(sb, ab); }; /* so theo byte: đường dẫn có dấu không làm máy chủ lỗi */
   let a = await adminPath();
   if (!same(a) && Date.now() - a.at > 2000) a = await adminPath(true);
   if (!same(a) || !Object.prototype.hasOwnProperty.call(ADMIN_FILES, f)) return notFound(res);

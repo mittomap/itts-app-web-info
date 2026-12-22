@@ -16,6 +16,7 @@ function getPool() {
     idleTimeoutMillis: 10000,
     connectionTimeoutMillis: 8000
   });
+  pool.on('error', (e) => console.error('Kết nối database đang rảnh bị ngắt:', (e && e.code) || 'lỗi')); /* không bắt thì cả máy chủ dừng */
   return pool;
 }
 
