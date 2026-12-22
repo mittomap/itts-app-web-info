@@ -136,6 +136,10 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
 .qtr-res small{color:var(--faint);font-size:12.5px}.qtr-res mark{background:#FFF1A8;border-radius:3px;padding:0 1px}
 .qtr-flash{animation:adFlash 1.6s}@keyframes adFlash{0%,40%{box-shadow:0 0 0 4px #FFE066}}
 .qtr-scrim{display:none}
+/* Chữ ngắn cho thanh trên và Đăng xuất trong menu, chỉ hiện trên điện thoại */
+.qtr-s-m,.qtr-out-m{display:none}
+.qtr-loc{margin:0 0 14px}
+.qtr-f[hidden],.qtr-li[hidden],.qtr-card[hidden],tr[hidden]{display:none}
 @media (max-width:1000px){
   #admin{grid-template-columns:1fr}
   .qtr-side{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:30;transform:translateX(-100%);transition:transform .25s;height:auto}
@@ -147,7 +151,9 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
   .qtr-cols{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .qtr-prev span{display:none}.qtr-top .qtr-btn.ghost{padding:0 10px;font-size:0;gap:0}.qtr-top .qtr-btn.ghost svg{width:18px;height:18px}
+  .qtr-top{flex-wrap:wrap;gap:8px}.qtr-top .qtr-search{order:9;flex:1 0 100%;max-width:none}.qtr-top .qtr-menu{margin-right:auto}
+  .qtr-prev span:not(.qtr-s-m){display:none}.qtr-s-m{display:inline}.qtr-s-w{display:none}.qtr-top [data-tour-open]{position:relative}.qtr-top [data-tour-open] .qtr-dot{position:absolute;top:6px;right:6px}.qtr-ch{flex-wrap:wrap}.qtr-ch h2{flex:1 1 auto}.qtr-top .qtr-out{display:none}.qtr-out-m{display:flex}.qtr-top .qtr-btn.pri{padding:0 12px;font-size:13px}
+  .qtr-top .qtr-btn.ghost{padding:0 10px;font-size:0;gap:0}.qtr-top .qtr-btn.ghost svg{width:18px;height:18px}
   .qtr-ph h1{font-size:20px}
   .qtr-save{flex-direction:column;align-items:stretch;gap:8px}.qtr-save span{white-space:normal;font-size:13px}.qtr-save>div>.qtr-btn{flex:1}
   .qtr-card{padding:14px}
@@ -766,7 +772,7 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .qtr-pvs{margin-top:10px}.qtr-pvs>summary{display:inline-flex;list-style:none;cursor:pointer}.qtr-pvs>summary::-webkit-details-marker{display:none}.qtr-pvs .qtr-acts2{margin-top:10px;flex-wrap:wrap}
 .qtr-need{margin-top:14px}.qtr-need .qtr-btn{flex:none}
 .qtr-sw-c{display:inline-block;width:40px;height:22px;border-radius:7px;background:var(--c);vertical-align:middle}
-@media (max-width:700px){.qtr-need{flex-wrap:wrap}}
+@media (max-width:700px){.qtr-need{flex-wrap:wrap}.qtr-need p{flex:1 1 calc(100% - 40px)}}
 /* Cổng Mentor, Tổng quan: nút Vào trực ngay dưới câu hỏi, việc cần làm ở cạnh, số liệu xuống cuối (docs/10 mục 50) */
 .mp-hero{flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;height:100%}.mp-hero>.qtr-btn{min-height:44px;padding-inline:26px;font-size:15.5px}
 .mp-stats{grid-template-columns:repeat(5,minmax(0,1fr))}

@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T22:44:18.464Z",
+ "syncedAt": "2026-12-22T23:14:32.493Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -2997,10 +2997,12 @@
  },
  "uiZoom": 90,
  "contact": {
+  "techWho": "",
   "company": "Công ty TNHH Dịch vụ Giáo dục The Tutors",
   "brand": "The Tutors",
   "hotline": "0907 345 178",
   "zalo": "0359 253 864",
+  "hours": "",
   "email": "meandyourstutor@gmail.com",
   "website": "https://ieltsthetutors.edu.vn",
   "facebook": "https://www.facebook.com/ieltsthetutors",
@@ -3021,7 +3023,7 @@
    "desc": "Lầy lội, hay chọc cười. Sai cũng được an ủi bằng một câu đùa.",
    "pitch": "Chọn Cam đi! Học với Cam không bao giờ buồn ngủ, sai cũng có câu đùa cho đỡ quê.",
    "hi": "Hế lô! Cam đây, học xíu rồi đi ăn vặt nha!",
-   "ok": "Đỉnh nóc, kịch trần!",
+   "ok": "Quá đỉnh luôn!",
    "no": "Ối dồi ôi, trật lất!",
    "lines": {
     "hi": [
@@ -3029,7 +3031,7 @@
      "Ủa bạn tới rồi hả? Cam chờ nãy giờ mỏi cả cuống!"
     ],
     "ok": [
-     "Đỉnh nóc, kịch trần!",
+     "Quá đỉnh luôn!",
      "Chuẩn không cần chỉnh!",
      "Ghê chưa, ghê chưa!",
      "Đúng rồi, thưởng bạn một múi cam!",
@@ -3039,8 +3041,8 @@
      "Ối dồi ôi, trật lất!",
      "Toang nhẹ rồi bạn ơi",
      "Sai mà vẫn duyên ghê",
-     "Não vừa đi uống trà sữa",
-     "Suýt đúng… xa lắm"
+     "Chưa đúng rồi, đọc giải thích nha",
+     "Câu này hơi khó, xem lại nhé"
     ],
     "combo": [
      "Combo x{n}! Đang cháy, ai cản nổi!",
@@ -3101,8 +3103,8 @@
     ],
     "no": [
      "Không sao đâu, mình cùng xem lại nha",
-     "Sai một chút thôi, đừng buồn nhé",
-     "Tiếc ghê, suýt nữa là đúng rồi",
+     "Chưa đúng, đừng buồn nhé",
+     "Chưa đúng rồi, mình xem lý do nhé",
      "Không sao, sai mới nhớ lâu nè",
      "Làm lại lần nữa là nhớ, Đào tin bạn"
     ],
@@ -3168,7 +3170,7 @@
      "Sai nữa hả? Dâu xỉu ngang",
      "Câu này mà cũng sai được luôn",
      "Đọc đề bằng mắt hay bằng niềm tin vậy?",
-     "Thôi xong, mất tim rồi đó"
+     "Chưa đúng. Đọc giải thích kỹ vô"
     ],
     "combo": [
      "Combo x{n}! Thôi được, Dâu công nhận bạn giỏi.",
@@ -3624,7 +3626,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "828e7251fff4463691726da53b3b988f5aa7b31c",
+ "appCommit": "89cbac6d17a541b85e4db8a330ca73ce20910e68",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
