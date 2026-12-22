@@ -732,6 +732,32 @@ p.qt-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 @media (hover:hover){.mp-tokfill:hover{background:var(--soft2)}}
 .mt-dh{font-size:15px;flex:1}.mt-tokerr:empty{display:none}.mt-demo .exp-note{margin:0}
 
+/* Tài trợ thành viên (src/admin/afi.js) */
+.qt-ra.afa-act{justify-content:flex-start;gap:8px;margin-top:14px}
+#afp-price{margin:12px 0 16px}
+.afa-cs{border:0;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.afa-cs legend{font-size:13px;font-weight:600;color:var(--mute);padding:0;margin-bottom:8px}
+.afa-cs>div:not(.afa-cap){display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.afa-cs>div>b{min-width:64px}
+.afa-ck{display:inline-flex;align-items:center;gap:7px;min-height:32px;font-size:14.5px;cursor:pointer}
+.afa-ck input{width:18px;height:18px;accent-color:var(--red)}
+.afa-cap{display:grid;grid-template-columns:minmax(0,420px) 120px;gap:14px;align-items:center}
+.afa-cap label{display:flex;flex-direction:column;font-weight:600;font-size:14.5px}
+p.afa-tok.mono{font-size:22px;font-weight:700;letter-spacing:1px;margin:8px 0;overflow-wrap:anywhere}
+@media (max-width:640px){.afa-cap{grid-template-columns:minmax(0,1fr) 96px}}
+.afa-err,[data-afaform] .mq-err{margin-top:12px}
+/* Bảng suất trên điện thoại: mỗi dòng thành một thẻ có nhãn cột (docs/10 mục 14) */
+@media (max-width:700px){
+  .afa-tb thead{display:none}
+  .afa-tb,.afa-tb tbody,.afa-tb tr,.afa-tb td{display:block;width:100%;min-width:0}
+  .afa-tb tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .afa-tb td{border:0;padding:3px 0;white-space:normal;text-align:left}
+  .afa-tb td[data-l]:not(:first-child){display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:10px}
+  .afa-tb td[data-l]:not(:first-child)::before{content:attr(data-l);font-size:13px;color:var(--mute);grid-row:1/span 3}
+  .afa-tb td[data-l]:not(:first-child)>*{grid-column:2;justify-self:start}.afa-tb td[data-l]:not(:first-child)>br{display:none}
+  .afa-tb td.act{padding-top:8px}
+}
+
 /* Trang quản trị website giới thiệu (/quan-tri/).
    Thành phần ad-* lấy nguyên từ admin app (assets/admin/admin.css, chép từ repo ITTs-Appweb khi đồng bộ).
    File này chỉ có bộ màu chung (giống app), phần nền cơ bản và các phần riêng của web: khung xem trước, chọn bé, chọn ảnh (tiền tố wa-). */
