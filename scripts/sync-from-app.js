@@ -21,7 +21,8 @@ const { execFileSync } = require('child_process'); /* chỉ dùng để đọc m
 
 const APP = path.resolve(process.argv[2] || '../ITTs-Appweb');
 const ROOT = path.resolve(__dirname, '..');
-const ONLY_DATA = process.argv.includes('--chi-du-lieu');
+const ONLY_CARDS = process.argv.includes('--chi-the'); /* chỉ chụp thẻ cắt cận (CARDS), không đụng dữ liệu, ảnh khác */
+const ONLY_DATA = ONLY_CARDS || process.argv.includes('--chi-du-lieu');
 if (!fs.existsSync(path.join(APP, 'index.html'))) { console.error('Không thấy app ở', APP); process.exit(1); }
 
 let chromium;
@@ -55,6 +56,17 @@ const SHOTS = [
   /* Hỏi Mentor (gọi video, hàng chờ): chụp ở bản demo của app (không gọi máy chủ thật), đồng hồ đặt 10:05 giờ Việt Nam cho đúng giờ trực,
      Mentor vào trực cả 2 phòng, hàng trống (xếp hàng là vào ngay). Khối Mentor của web dùng ảnh này (mentorCard.img) */
   ['hoi-mentor', '#/hoi-mentor', 'mentor']
+];
+/* Thẻ cắt cận (22/12/2026): chụp đúng MỘT thẻ của app theo bộ chọn CSS, chữ trong ảnh đọc được trên web (hàm cut trong render.js, assets/img/app/the/).
+   Chụp theo phần tử nên app đổi giao diện thì ảnh tự theo. Không tìm thấy thẻ thì giữ ảnh cũ và báo. Chỉ chụp thẻ: node scripts/sync-from-app.js ../itts-appweb --chi-the */
+const CARDS = [
+  ['trang-chu', '#/', '.hero.bd-hero'],
+  ['viec-hom-nay', '#/lo-trinh', 'section.card:has(> .pl-list), section.card:has(.pl-list)'],
+  ['dem-ngay', '#/lo-trinh', '.pl-hero'],
+  ['cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '.ws-card'],
+  ['de-thi', '#/thi-thu', '.mock-card'],
+  ['so-tay', '#/so-tay', '.gb-intro'],
+  ['phong-mentor', '#/hoi-mentor', 'mentor']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
 const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,.toasts,.tpop,a[href*="admin"]{display:none!important}'; /* .adm-menu: bánh răng Quản trị trên thanh trên cùng của app (16/12/2026); .toasts, .tpop: thông báo nổi, bong bóng cạnh chỗ bấm của app (17/12/2026) */
@@ -142,15 +154,15 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
   data.patterns = {};
   const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
   for (const m of appCss.matchAll(/html\[data-bd=(\w+)\]\{--bdm:(url\("[^"]+"\))\}/g)) data.patterns[m[1]] = m[2];
-  if (data.goal) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
-  fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
+  if (data.goal && !ONLY_CARDS) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
+  if (!ONLY_CARDS) fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
-  const adCss = path.join(APP, 'src/admin/admin.css'); if (fs.existsSync(adCss)) fs.copyFileSync(adCss, path.join(ROOT, 'assets/admin/admin.css'));
+  const adCss = path.join(APP, 'src/admin/admin.css'); if (!ONLY_CARDS && fs.existsSync(adCss)) fs.copyFileSync(adCss, path.join(ROOT, 'assets/admin/admin.css'));
   console.log('Đã ghi src/app-data.json:', data.courses.length, 'khóa,', Object.entries(data.practice).map((x) => x.join(' ')).join(', '), 'đề luyện');
   await page.close();
 
   /* Ảnh Hỏi Mentor: ngữ cảnh riêng (giờ Việt Nam 10:05, trong giờ trực; cho phép mic, camera giả), bản demo của app (api = 'demo'), bấm Xếp hàng */
-  const mentorShot = async (mob, file) => {
+  const mentorShot = async (mob, file, cardSel) => {
     const now = new Date(); const day = new Date(now.getTime() + 7 * 3600e3).toISOString().slice(0, 10);
     const ctx = await browser.newContext(Object.assign(mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 }, { timezoneId: 'Asia/Ho_Chi_Minh', permissions: ['microphone', 'camera', 'notifications'] }));
     const p = await ctx.newPage(); p.setDefaultTimeout(5000);
@@ -173,9 +185,32 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     /* Máy tính: đầu trang (gói Mentor, các phòng, vị trí của mình). Điện thoại: cuộn tới thẻ Phòng Mentor lúc này (Mentor đang trực, giờ chờ) */
     await p.evaluate((mob) => { const h = mob && [...document.querySelectorAll('h2,h3')].find((x) => /Phòng Mentor/.test(x.textContent)); const c = h && (h.closest('section,.card') || h); const hd = [...document.querySelectorAll('header')].find((x) => getComputedStyle(x).position === 'sticky' || getComputedStyle(x).position === 'fixed'); scrollTo(0, c ? c.getBoundingClientRect().top + scrollY - (hd ? hd.getBoundingClientRect().height : 0) - 10 : 0); }, mob);
     await p.waitForTimeout(700);
+    if (cardSel) { const b = await p.locator(cardSel).first().screenshot(); await ctx.close(); return b; }
     await p.screenshot({ path: file });
     await ctx.close();
   };
+
+  /* ---------- 2a. Thẻ cắt cận ---------- */
+  if (!ONLY_DATA || ONLY_CARDS) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true });
+    const p = await ctx.newPage(), conv = await browser.newPage(), dir = path.join(ROOT, 'assets/img/app/the');
+    fs.mkdirSync(dir, { recursive: true });
+    await p.goto(base + '#/'); await p.waitForTimeout(800);
+    for (const [name, route, sel] of CARDS) {
+      try {
+        let png;
+        if (sel === 'mentor') png = await mentorShot(true, null, '.mq-rc');
+        else { await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE + '.tabbar,.topbar{display:none!important}' }); await p.waitForTimeout(300);
+          png = await p.locator(sel).first().screenshot({ timeout: 6000 }); }
+        for (const [w, suf] of [[820, ''], [480, '-480']]) {
+          const b64 = await conv.evaluate(async ([src, w]) => { const im = new Image(); im.src = src; await im.decode(); const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, ['data:image/png;base64,' + png.toString('base64'), w]);
+          fs.writeFileSync(path.join(dir, name + suf + '.webp'), Buffer.from(b64, 'base64'));
+        }
+      } catch (e) { console.warn('  Thẻ cắt cận', name, 'không chụp được, GIỮ ảnh cũ. Sửa bộ chọn trong CARDS:', e.message.split('\n')[0]); }
+    }
+    await conv.close(); await ctx.close();
+    console.log('Đã chụp', CARDS.length, 'thẻ cắt cận vào assets/img/app/the/');
+  }
 
   /* ---------- 2. Ảnh chụp ---------- */
   if (!ONLY_DATA) {

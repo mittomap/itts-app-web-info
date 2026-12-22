@@ -51,7 +51,7 @@
   },
   "labels": {
    "courses": "chặng {ex}, nền tới đầu ra",
-   "sessions": "buổi học, mỗi buổi khoảng {mins} phút",
+   "sessions": "buổi học đã mở trên app",
    "practice": "đề luyện theo kỹ năng",
    "mocks": "đề thi thử đủ kỹ năng"
   }
@@ -94,18 +94,20 @@
   "ogSub": "Bao lâu thì đạt · Nên học mấy tháng · Học phí rõ",
   "ogShot": "trang-chu",
   "ogShot2": "buoi-hoc",
-  "eyebrow": "VSTEP, APTIS, TOEIC by {brand}",
+  "eyebrow": "App ITTs của {brand}",
+  "by": "Do giáo viên The Tutors biên soạn, trung tâm có 5 cơ sở tại TP.HCM",
   "h1": "Luyện thi *VSTEP, APTIS, TOEIC* theo đầu ra và ngày thi của bạn",
   "lead": "Chọn kỳ thi, đầu ra và thời gian bạn có, app gợi ý mỗi ngày học bao lâu và nên học mấy tháng.",
   "btnZalo": "Tư vấn qua Zalo",
-  "btnTry": "Học thử vài câu",
+  "btnTry": "Làm thử vài câu",
   "checks": [
    "VSTEP, APTIS từ A2 đến B2, TOEIC từ 450 đến 750",
    "Tự học trên app, thêm Mentor khi cần",
    "[Học phí {giaThang} cho 1 tháng, mua dài rẻ hơn](#hoc-phi)"
   ],
   "imgLaptop": "may-tinh/trang-chu",
-  "imgPhone": "dien-thoai/buoi-hoc"
+  "imgPhone": "dien-thoai/buoi-hoc",
+  "imgCut": "the/viec-hom-nay"
  },
  "exams": {
   "VSTEP": {
@@ -621,7 +623,7 @@
    "checks": [
     "Sai chỗ nào, video giảng lại đúng chỗ đó",
     "[Học phí {giaThang} cho 1 tháng, mua dài rẻ hơn](#hoc-phi)",
-    "Đang mở dần: có buổi mẫu TOEIC 450 để xem trước"
+    "Đã có buổi mẫu TOEIC 450 để xem trước, các buổi sau mở dần"
    ],
    "imgLaptop": "may-tinh/toeic-video",
    "imgPhone": "dien-thoai/toeic-video",
@@ -646,7 +648,7 @@
    ],
    "video": {
     "on": true,
-    "eyebrow": "Video tương tác",
+    "eyebrow": "",
     "h2": "Sai câu nào, xem lại đúng đoạn đó",
     "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có vài buổi mẫu ở chặng tới 450; video trong hình là bản mẫu, giọng đọc máy.",
     "steps": [
@@ -1035,7 +1037,7 @@
  "sections": {
   "chon-ky-thi": {
    "on": true,
-   "eyebrow": "Chọn kỳ thi",
+   "eyebrow": "",
    "h2": "Bạn cần chứng chỉ nào?",
    "p": "",
    "go": "Xem lộ trình {ex}",
@@ -1044,7 +1046,7 @@
   },
   "khoa-hoc": {
    "on": true,
-   "eyebrow": "Lộ trình {ex}",
+   "eyebrow": "",
    "link": "Học từ chặng này",
    "alt": "Bạn thi {other}?",
    "altGo": "Xem lộ trình {other}",
@@ -1074,7 +1076,7 @@
   },
   "cau-truc-de": {
    "on": true,
-   "eyebrow": "Cấu trúc đề {ex}",
+   "eyebrow": "",
    "p": "{practice} đề luyện và {mocks} đề thi thử trong app theo đúng cấu trúc này.",
    "mobile": "fold",
    "colSkill": "Kỹ năng",
@@ -1084,7 +1086,7 @@
   },
   "quy-doi": {
    "on": true,
-   "eyebrow": "Quy đổi điểm VSTEP",
+   "eyebrow": "",
    "h2": "Điểm 4 kỹ năng của bạn đạt bậc mấy?",
    "p": "Nhập điểm thi thử hoặc điểm thi thật để biết bạn đang ở bậc nào.",
    "foot": "Điểm VSTEP bậc 3–5 là trung bình 4 kỹ năng (thang 10), làm tròn đến 0,5. Kết quả chính thức do đơn vị tổ chức thi công bố.",
@@ -1100,8 +1102,8 @@
    "empty": "Nhập điểm 4 kỹ năng"
   },
   "van-de": {
-   "on": true,
-   "eyebrow": "Vì sao hay bỏ dở?",
+   "on": false,
+   "eyebrow": "",
    "h2": "4 khó khăn khi tự luyện thi, và cách app giúp bạn",
    "p": "Bấm từng thẻ để xem app giúp gì.",
    "go": "Xem app giúp thế nào",
@@ -1112,7 +1114,7 @@
   },
   "xem-app": {
    "on": true,
-   "eyebrow": "Bên trong app",
+   "eyebrow": "",
    "h2": "Một ngày học trong app trông thế nào?",
    "p": "Bấm từng mục để xem thử.",
    "home": false,
@@ -1121,36 +1123,38 @@
   },
   "lam-thu": {
    "on": true,
-   "eyebrow": "Học thử",
-   "h2": "Làm thử vài câu ngay trên trang này",
-   "p": "Nối cặp, ghép câu, chọn đáp án, tích XP như trong app. Sai thì bạn đồng hành giải thích ngay."
+   "eyebrow": "",
+   "h2": "Làm thử vài câu, sai câu nào có giải thích câu đó",
+   "p": "Giống trong app: nối cặp, ghép câu, chọn đáp án, tích XP. Không cần đăng ký."
   },
   "tinh-nang": {
    "on": true,
-   "eyebrow": "Một buổi học trong app",
-   "eyebrowExam": "Một buổi học {ex}",
+   "eyebrow": "",
+   "eyebrowExam": "",
    "h2": "Mỗi buổi gồm 5 phần ngắn, học lần lượt",
    "p": "Mỗi buổi đi từ từ vựng, ngữ pháp tới bài làm đúng dạng đề, nên học xong là làm thử được ngay dạng câu đó.",
    "pExam": "4 phần đầu giúp bạn nắm kiến thức, phần cuối luyện đúng dạng câu {ex} kèm mẹo làm bài.",
-   "home": false
+   "home": false,
+   "mobile": "fold"
   },
   "chi-tiet": {
    "on": true,
    "home": false,
-   "mobile": "swipe"
+   "mobile": "swipe",
+   "eyebrow": ""
   },
   "tien-ich": {
    "on": true,
-   "eyebrow": "Tiện ích",
-   "h2": "Tiện ích nhỏ giúp tự học dễ hơn",
+   "eyebrow": "",
+   "h2": "Tự biết mình yếu ở đâu, tự chấm Viết và Nói",
    "p": "",
    "home": false,
    "mobile": "fold"
   },
   "be-dong-hanh": {
    "on": true,
-   "eyebrow": "Bạn đồng hành",
-   "h2": "Có bạn đồng hành nhắc học và động viên mỗi ngày",
+   "eyebrow": "",
+   "h2": "Chọn bạn học cùng: Cam nhây, Đào ngọt hay Dâu đanh đá?",
    "p": "{buddyNames} khen khi bạn làm đúng, an ủi khi sai, nhắc khi bạn lỡ bỏ học. Bấm thử từng bạn.",
    "note": "Chọn bạn nào, màu app đổi theo bạn đó. Đổi bạn hay đặt tên lúc nào cũng được.",
    "mobile": "fold",
@@ -1162,7 +1166,7 @@
    "on": true,
    "mobile": "full",
    "home": true,
-   "eyebrow": "Chọn theo mục tiêu",
+   "eyebrow": "",
    "h2": "Bạn cần đầu ra nào, thi khi nào? App gợi ý số tháng vừa đủ",
    "p": "Trả lời vài câu, bạn biết mỗi ngày nên học bao lâu, khả năng đạt, cần mấy tháng và học phí.",
    "h2Exam": "Học bao lâu thì đạt đầu ra {ex} bạn cần?",
@@ -1243,7 +1247,7 @@
   },
   "hoc-phi": {
    "on": true,
-   "eyebrow": "Học phí",
+   "eyebrow": "",
    "h2": "Học mấy tháng, trả bấy nhiêu",
    "p": "Một gói mở cả lộ trình tới đầu ra. Mua nhiều tháng thì mỗi tháng rẻ hơn.",
    "pExam": "Một gói mở cả lộ trình {ex} tới đầu ra. Mua nhiều tháng thì mỗi tháng rẻ hơn.",
@@ -1328,7 +1332,7 @@
   },
   "module": {
    "on": false,
-   "eyebrow": "Mua thêm khi cần",
+   "eyebrow": "",
    "h2": "Học thêm theo module khi bạn cần",
    "p": "Không bắt buộc mua. Module nào cũng có vài bài học thử miễn phí trong app, thấy hợp rồi hãy mua.",
    "note": "Mua một lần, dùng mãi miễn là bạn còn một gói học đang trong hạn; chưa có thì mua module cùng gói học trong một đơn. Mua từ 2 module được giảm {discount} trên tổng tiền.",
@@ -1337,7 +1341,7 @@
   },
   "hoi-dap": {
    "on": true,
-   "eyebrow": "Hỏi đáp",
+   "eyebrow": "",
    "h2": "Câu hỏi thường gặp",
    "h2Exam": "Câu hỏi thường gặp về luyện thi {ex}",
    "groupNames": [
@@ -1348,7 +1352,7 @@
   },
   "dang-ky": {
    "on": true,
-   "eyebrow": "Bắt đầu học",
+   "eyebrow": "",
    "h2": "Chưa biết nên học thế nào? Tư vấn viên nhắn Zalo giúp bạn.",
    "p": "Để lại tên và số Zalo, tư vấn viên hỏi vài câu rồi gợi ý lộ trình và số tháng vừa đủ cho bạn.",
    "say": "Hỏi gì cũng được nha, hỏi kỹ rồi hãy quyết!",
@@ -1364,26 +1368,26 @@
   },
   "hoc-vien": {
    "on": false,
-   "eyebrow": "Học viên nói gì",
+   "eyebrow": "",
    "h2": "Học viên nói gì",
    "p": "",
    "note": ""
   },
   "dan-buoc": {
    "on": true,
-   "eyebrow": "Học có lộ trình",
-   "h2": "Mở app là biết hôm nay học gì",
-   "p": "App dẫn bạn từng bước tới ngày thi, không phải tự tìm bài.",
+   "eyebrow": "",
+   "h2": "Từ hôm nay tới ngày thi, app dẫn từng bước",
+   "p": "Mở app là thấy việc hôm nay, bạn không phải tự xếp lịch.",
    "h2Exam": "Luyện {ex} theo từng bước, không phải tự mò",
    "pExam": "Mở app là thấy việc hôm nay, từ buổi đầu đến ngày thi {ex}.",
-   "mobile": "fold"
+   "mobile": "show"
   },
   "mentor-them": {
    "on": true,
-   "eyebrow": "Mentor",
+   "eyebrow": "",
    "h2": "Tự học, nhưng không phải một mình",
    "p": "Cần người kèm thì thêm Mentor vào lộ trình: {thangMentor} tháng hỏi bài, chữa bài ngắn không giới hạn lượt.",
-   "mobile": "fold"
+   "mobile": "show"
   }
  },
  "pains": [
@@ -1456,7 +1460,7 @@
   {
    "id": "buoi-hoc",
    "on": true,
-   "eyebrow": "Bài học ngắn",
+   "eyebrow": "",
    "h3": "Bài chia nhỏ, sai đâu biết ngay đó",
    "p": "Mỗi buổi gồm nhiều hoạt động ngắn, có thanh tiến độ, combo và 5 tim. Cuối buổi có giải thích đáp án và phần tự đánh giá.",
    "items": [
@@ -1474,7 +1478,7 @@
   {
    "id": "so-cau-sai",
    "on": true,
-   "eyebrow": "Sổ câu sai",
+   "eyebrow": "",
    "h3": "Câu nào sai, app gom lại cho bạn ôn",
    "p": "Câu sai trong buổi học, đề luyện, thi thử tự vào Sổ câu sai, kèm đáp án bạn chọn, đáp án đúng và giải thích.",
    "items": [
@@ -1492,7 +1496,7 @@
   {
    "id": "lo-trinh",
    "on": true,
-   "eyebrow": "Lộ trình đến ngày thi",
+   "eyebrow": "",
    "h3": "Nhập ngày thi, app chia việc cho từng ngày",
    "p": "Chọn ngày thi, số phút mỗi ngày và ngày rảnh trong tuần. App xếp buổi học, đề luyện phần còn yếu và thi thử vào từng ngày; việc chưa xong tự dời sang hôm sau.",
    "items": [
@@ -1515,7 +1519,7 @@
   {
    "id": "thi-thu",
    "on": true,
-   "eyebrow": "Thi thử",
+   "eyebrow": "",
    "h3": "Thi thử VSTEP đủ 4 kỹ năng, quy đổi điểm Nghe, Đọc",
    "p": "Nghe chỉ phát một lần, bấm giờ từng phần, nộp phần nào khóa phần đó. Nghe, Đọc được quy đổi điểm; Viết, Nói tự chấm theo tiêu chí.",
    "h3Aptis": "Thi thử APTIS đủ 5 phần như thi thật",
@@ -1525,8 +1529,8 @@
     "Lỡ tải lại trang vẫn giữ bài làm và thời gian",
     "Chỉ ra câu tốn nhiều thời gian, câu làm vội nên sai"
    ],
-   "img": "may-tinh/thi-thu-vstep",
-   "imgAptis": "may-tinh/thi-thu-aptis",
+   "img": "dien-thoai/thi-thu-vstep",
+   "imgAptis": "dien-thoai/thi-thu-aptis",
    "alt": "Trang thi thử với bảng cấu trúc đề",
    "chips": [
     "Đồng hồ **từng phần**",
@@ -1536,7 +1540,7 @@
   {
    "id": "hoc-nhu-choi",
    "on": true,
-   "eyebrow": "Học như chơi",
+   "eyebrow": "",
    "h3": "Tim, combo, chuỗi ngày học và danh hiệu",
    "p": "Câu đúng được cộng XP, đúng liên tiếp lên combo, chuỗi ngày học có khiên bảo vệ. Xong phần, buổi hay chặng đều có danh hiệu.",
    "items": [
@@ -1910,7 +1914,7 @@
   "statCombo": "combo dài nhất",
   "statHearts": "tim còn lại",
   "btnZalo": "Nhắn Zalo",
-  "hint": "Bấm một ô để thử, không cần đăng ký"
+  "hint": "Làm thử ngay, không cần đăng ký"
  },
  "reviews": [],
  "reviewsSource": "",
@@ -1983,31 +1987,31 @@
  },
  "guideSteps": [
   {
-   "img": "dien-thoai/lo-trinh",
+   "img": "the/dem-ngay",
    "icon": "clock",
    "tone": "",
    "h": "Nhập ngày thi, có ngay lộ trình",
    "p": "Chọn đầu ra và ngày thi, app chia đều buổi học và đếm ngược giúp bạn."
   },
   {
-   "img": "dien-thoai/trang-chu",
+   "img": "the/viec-hom-nay",
    "icon": "play",
    "tone": "g",
    "h": "Mỗi ngày chỉ cần bấm Học tiếp",
    "p": "Trang chủ app hiện sẵn việc hôm nay và buổi đang học dở. Học xong là thấy buổi kế tiếp."
   },
   {
-   "img": "dien-thoai/so-tay",
+   "img": "the/so-tay",
    "icon": "guide",
    "tone": "b",
-   "h": "Có hướng dẫn ngay trong app",
-   "p": "Lần đầu vào có hướng dẫn từng nút. Quên thì mở Sổ tay; bỏ dở thì bạn đồng hành nhắc."
+   "h": "Quên cách dùng thì mở Sổ tay",
+   "p": "Lần đầu vào có hướng dẫn từng nút. Bỏ dở thì bạn đồng hành nhắc."
   }
  ],
  "mentorCard": {
   "on": true,
   "tag": "Khi bạn cần người kèm",
-  "h": "Mentor giải đáp và chữa bài cùng bạn",
+  "h": "",
   "p": "Bí câu nào, muốn biết bài viết sai đâu? Xếp hàng gọi video với Mentor ngay trong app, {mentorHours} mỗi ngày.",
   "btn": "Thêm Mentor vào lộ trình",
   "points": [
@@ -2079,7 +2083,7 @@
    "exam": "",
    "eyebrow": "Luyện thi VSTEP, APTIS trên app ITTs",
    "faqH2": "Hỏi nhanh",
-   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endEyebrow": "",
    "endH2": "Chưa biết bắt đầu từ đâu?",
    "endP": "Để lại số điện thoại, tư vấn viên nhắn Zalo gợi ý lộ trình vừa trình độ và kịp ngày thi.",
    "btn": "Nhận tư vấn miễn phí",
@@ -2099,11 +2103,11 @@
    ],
    "formTitle": "Nhận tư vấn lộ trình",
    "formSub": "Chỉ cần tên và số Zalo, tư vấn viên nhắn trong giờ làm việc.",
-   "featEyebrow": "Cách học",
+   "featEyebrow": "",
    "featH2": "Học trên app ITTs thế nào?",
    "feats": [
     {
-     "icon": "phone",
+     "icon": "device",
      "tone": "",
      "h": "Mở link là học",
      "p": "Không cần cài đặt, học trên điện thoại hay máy tính, mỗi buổi khoảng {mins} phút.",
@@ -2141,7 +2145,7 @@
    "exam": "",
    "eyebrow": "Một buổi học trên app ITTs",
    "faqH2": "Hỏi nhanh",
-   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endEyebrow": "",
    "endH2": "Học thử buổi đầu, thấy hợp rồi hãy đăng ký",
    "endP": "Để lại số Zalo, tư vấn viên gợi ý lộ trình cho bạn và chỉ cách vào học thử buổi đầu.",
    "btn": "Nhận tư vấn miễn phí",
@@ -2157,9 +2161,9 @@
    "btn2": "Xem một buổi học",
    "img": "dien-thoai/trang-chu",
    "heroSay": "Tối nay mình học 1 buổi thôi nha!",
-   "stepsEyebrow": "Từng bước một",
+   "stepsEyebrow": "",
    "stepsH2": "Một buổi học trong app",
-   "stepsP": "Ảnh chụp từ app. Mỗi buổi khoảng {mins} phút, trên điện thoại hay máy tính.",
+   "stepsP": "Quay từ app thật. Mỗi buổi khoảng {mins} phút, trên điện thoại hay máy tính.",
    "steps": [
     {
      "t": "Bước 1",
@@ -2187,7 +2191,7 @@
     },
     {
      "t": "Bước 5",
-     "h": "Thi thử bấm giờ như thật",
+     "h": "Thi thử bấm giờ theo cấu trúc đề",
      "p": "Đủ kỹ năng, để biết mình đang ở mức nào, còn yếu phần nào.",
      "img": "dien-thoai/thi-thu-vstep"
     }
@@ -2209,7 +2213,7 @@
    "exam": "",
    "eyebrow": "Học phí rõ ràng, trả một lần",
    "faqH2": "Hỏi về học phí",
-   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endEyebrow": "",
    "endH2": "Chưa chắc cần mấy tháng? Để tư vấn viên tính giúp",
    "endP": "Để lại tên và số Zalo, tư vấn viên hỏi kỳ thi, đầu ra, ngày thi rồi gợi ý số tháng vừa đủ, không mua thừa.",
    "btn": "Chọn số tháng học",
@@ -2228,12 +2232,12 @@
     "Chọn nhầm kỳ thi được đổi trong 7 ngày (chưa học quá 3 buổi). Học phí không hoàn lại.",
     "Muốn có người hỏi bài, chữa bài ngắn thì thêm Mentor, không bắt buộc"
    ],
-   "plansEyebrow": "Học phí",
+   "plansEyebrow": "",
    "plansH2": "Gói học gồm những gì?",
    "plansP": "Số tháng nào cũng mở đủ như nhau, chỉ khác thời hạn học.",
-   "cmpEyebrow": "Bảng giá",
+   "cmpEyebrow": "",
    "cmpH2": "Học phí đủ từ 1 đến {thangMax} tháng",
-   "plannerEyebrow": "Tính trước khi mua",
+   "plannerEyebrow": "",
    "plannerH2": "Bạn cần học mấy tháng, hết bao nhiêu?",
    "plannerP": "Chọn đầu ra, trình độ và ngày thi: app tính giờ học mỗi ngày, số tháng và học phí.",
    "faq": []
@@ -2246,7 +2250,7 @@
    "exam": "VSTEP",
    "eyebrow": "Luyện thi {ex} trên app ITTs",
    "faqH2": "Hỏi đáp {ex}",
-   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endEyebrow": "",
    "endH2": "Chưa biết học {ex} từ đâu?",
    "endP": "Để lại tên và số Zalo, tư vấn viên hỏi đầu ra, ngày thi rồi gợi ý lộ trình và số tháng.",
    "btn": "Nhận tư vấn lộ trình",
@@ -2267,18 +2271,18 @@
    ],
    "imgLaptop": "",
    "imgPhone": "",
-   "coursesEyebrow": "Lộ trình {ex}",
+   "coursesEyebrow": "",
    "coursesH2": "Bắt đầu từ trình độ của bạn",
    "coursesP": "Không biết mình ở bậc nào? Tư vấn viên giúp bạn chọn chặng bắt đầu.",
-   "scoreEyebrow": "Tự kiểm tra",
+   "scoreEyebrow": "",
    "scoreH2": "Điểm 4 kỹ năng của bạn đạt bậc mấy?",
    "scoreP": "Nhập điểm thi thử hoặc lần thi trước để xem bậc VSTEP.",
    "scoreAsk": "Biết bậc mình cần rồi?",
    "scoreBtn": "Chọn đầu ra của bạn",
-   "fmtEyebrow": "Cấu trúc đề",
+   "fmtEyebrow": "",
    "fmtH2": "Đề {ex} gồm những phần nào",
    "fmtP": "App luyện đúng từng phần dưới đây.",
-   "priceEyebrow": "Học phí",
+   "priceEyebrow": "",
    "priceH2": "Học phí {ex} theo số tháng",
    "faq": []
   },
@@ -2290,7 +2294,7 @@
    "exam": "APTIS",
    "eyebrow": "Luyện thi {ex} trên app ITTs",
    "faqH2": "Hỏi đáp {ex}",
-   "endEyebrow": "Nhận tư vấn miễn phí",
+   "endEyebrow": "",
    "endH2": "Gửi ngày thi, tư vấn viên lên lộ trình giúp bạn",
    "endP": "Để lại tên và số Zalo, tư vấn viên hỏi ngày thi, trình độ rồi gợi ý lộ trình và nhịp học vừa sức.",
    "btn": "Tính lộ trình theo ngày thi",
@@ -2311,16 +2315,16 @@
    ],
    "img": "",
    "heroSay": "Cho mình ngày thi, mình tính liền xem kịp không!",
-   "plannerEyebrow": "Tính lộ trình",
+   "plannerEyebrow": "",
    "plannerH2": "Còn bao lâu nữa bạn thi?",
    "plannerP": "Chọn đầu ra, trình độ, ngày thi và thời gian học mỗi ngày.",
-   "coursesEyebrow": "Lộ trình {ex}",
+   "coursesEyebrow": "",
    "coursesH2": "Vào học từ chặng hợp trình độ",
    "coursesP": "Đã có nền khá và cần thi sớm thì chọn nhịp học nhanh ở phần tính lộ trình phía trên.",
-   "fmtEyebrow": "Cấu trúc đề",
+   "fmtEyebrow": "",
    "fmtH2": "Đề {ex} gồm những phần nào",
    "fmtP": "App luyện đủ từng phần, có đề thi thử bấm giờ.",
-   "priceEyebrow": "Học phí",
+   "priceEyebrow": "",
    "priceH2": "Học phí {ex} theo số tháng",
    "faq": []
   }
@@ -2390,7 +2394,7 @@
   "swipeHint": "Vuốt ngang để xem thêm"
  },
  "cookie": {
-  "text": "Web dùng cookie để cải thiện trải nghiệm người dùng.",
+  "text": "Web dùng cookie để đo lượt xem và hiệu quả quảng cáo.",
   "link": "Xem chính sách",
   "no": "Từ chối",
   "yes": "Đồng ý",

@@ -23,6 +23,9 @@ const crypto = require('crypto');
 const hashes = {};
 const walk = (rel) => { const d = path.join(ROOT, rel); if (!fs.existsSync(d)) return; fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const r = rel + '/' + e.name; if (e.isDirectory()) walk(r); else if (/\.(css|js|webp|mp4|png|jpg|woff2)$/.test(e.name)) hashes[r] = crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, r))).digest('hex').slice(0, 8); }); };
 ['assets/css', 'assets/js', 'assets/img', 'assets/video'].forEach(walk);
+/* Cỡ ảnh thẻ cắt cận (mỗi thẻ một chiều cao) đi kèm trong hashes dưới khóa "<file>#wh" để render.js ghi width/height, trang không nhảy khi ảnh tải xong. WebP VP8 / VP8L / VP8X */
+const wh = (f) => { const b = fs.readFileSync(f), t = b.toString('latin1', 12, 16); if (t === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1]; if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1]; } return [b.readUInt16LE(26) & 0x3FFF, b.readUInt16LE(28) & 0x3FFF]; };
+Object.keys(hashes).filter((f) => /^assets\/img\/app\/the\/.*\.webp$/.test(f)).forEach((f) => { hashes[f + '#wh'] = wh(path.join(ROOT, f)).join('x'); });
 /* Ngày sửa từng trang cho sitemap: dựng lần 1 để lấy HTML, so dấu nội dung (bỏ số phiên bản ?v=, mã chống cache) với lần trước ghi ở src/sitemap-ngay.json;
    trang đổi thì ghi ngày hôm nay, không đổi thì giữ ngày cũ. Rồi dựng lại có ngày. */
 const SMF = path.join(ROOT, 'src/sitemap-ngay.json');

@@ -37,6 +37,18 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 - Thanh kéo ngày thi, giờ học: hàm `slider` trong `plannerBlock`, mốc lấy từ `G.whenWeeks`, `G.hpdOptions` của app, giá trị của thanh là THỨ TỰ mốc (`data-stops`). `{can}`, `{co}` trong câu kết luận của app đã gồm đơn vị ("1 giờ 15 phút"). Vuốt dọc trúng thanh (pointercancel) thì trả lại mốc cũ, đừng bỏ đoạn đó.
 - Chữ trong `planTxt` đừng dùng biến `{ex}` (bị thay lúc dựng trang); dùng `{kythi}`.
 
+## Hình ảnh chung của trang công khai (22/12/2026, 4 chuyên gia chấm rồi làm lại)
+
+CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải theo:
+
+- **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (giấy ấm) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
+- **Màn đầu**: `heroPic(ảnh điện thoại, mô tả, thẻ cắt cận, câu bé nói)`: một điện thoại to chạm đáy, một thẻ cắt cận chữ đọc được. Chọn thẻ ở ô `imgCut` (`home`, `exams.<KỲ THI>`, `landings[]`; `-` = không hiện).
+- **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
+- **Nhãn nhỏ trên tiêu đề** chỉ dùng ở màn đầu; ô `eyebrow` các khối khác để trống (điền thì vẫn hiện). Tiêu đề khối căn trái.
+- **Dải số liệu** (`statsBar`) chỉ đếm buổi đã mở trên app (`openSes`), không chạy số từ 0.
+- **Điện thoại**: khối ít quan trọng để `mobile: "fold"` thành một hàng tiêu đề có mũi tên; thẻ khóa ẩn đoạn mô tả (đọc ở Xem chi tiết); chỗ bấm cao ít nhất 44px.
+- **Tên nút**: "Tư vấn qua Zalo" (mở Zalo), "Đăng ký học" (mở popup), "Làm thử vài câu".
+
 ## Bán theo tháng (22/12/2026)
 
 Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt cờ `MO`; tắt thì mọi khối tự về nhánh Khóa lẻ, Trọn bộ (code cũ còn giữ, ô chữ cũ gom ở thẻ "Chữ của cách bán cũ" trong Quản trị web › Học phí).

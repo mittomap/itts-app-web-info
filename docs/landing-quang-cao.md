@@ -16,6 +16,21 @@ Từ 17/12/2026 landing quản lý trong **Quản trị web › Landing quảng 
 
 Chung cho cả 5: đầu trang chỉ có logo, nút Zalo (từ 17/12, trước là nút gọi hotline), nút Đăng ký tư vấn (không menu, không bánh răng quản trị, để người xem không đi lạc); chân trang gọn (Zalo, hotline, website app, chính sách bảo mật, lời miễn trừ không phải đơn vị tổ chức thi); vẫn có popup đăng ký chọn gói và nút Tư vấn nổi như trang chính; Early bird (nếu đang chạy) tự hiện thanh và đổi giá như trang chính.
 
+## Bố cục từ 22/12/2026 (chuyên gia thiết kế, UX, câu chữ, quảng cáo chấm)
+
+| Landing | Màn đầu | Thứ tự khối |
+|---|---|---|
+| v1 | Chữ + form | Số liệu, điểm mạnh kèm clip, giá, hỏi nhanh |
+| v2 | Điện thoại + thẻ Việc hôm nay | Năm bước trong một khung bấm chuyển (`lanSteps`), làm thử, hỏi nhanh, form |
+| v3 | Chữ + thanh trượt số tháng | Gói học gồm gì, bảng giá 1 đến 12 tháng, Chọn lộ trình, hỏi đáp, form |
+| v4 | Điện thoại + thẻ đề thi | Số liệu, khóa, làm thử, giá, quy đổi điểm, cấu trúc đề (gập trên điện thoại), hỏi đáp, form |
+| v5 | Ô ngày thi (`lanDate`: `dateLabel`, `dateErr`) | Chọn lộ trình điền sẵn ngày, khóa, làm thử, giá, cấu trúc đề, hỏi đáp, form |
+
+- v5: chưa chọn ngày thì nhắc tại chỗ; có ngày thì điện thoại cuộn thẳng tới kết quả.
+- Thanh đáy trên điện thoại (`lanBar`, chữ `barBtn`, nút mở popup Đăng ký học, kế bên là Zalo): hiện khi cuộn qua màn đầu, tự ẩn khi form hoặc một nút chính khác đang trong tầm nhìn.
+- Dải cookie trên điện thoại chỉ hiện sau khi cuộn gần một màn, để không đè form.
+- TOEIC chưa có landing riêng (chuyên gia quảng cáo đề nghị khi khóa TOEIC mở đủ buổi).
+
 ## Nội dung ở đâu, sửa thế nào
 
 - **Quản trị web › Landing quảng cáo › Tất cả landing**: bảng mọi landing (tên, link, mẫu, kỳ thi, trạng thái, số đăng ký tư vấn từ landing đó), nút Sửa / Nhân bản / Xóa, khung Thêm landing (chọn mẫu). Mỗi landing có một trang sửa riêng trong menu; khung Xem trước là landing thật, bấm chữ để sửa.

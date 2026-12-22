@@ -41,6 +41,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 | Muốn đổi | Sửa ở |
 |---|---|
 | Giá, gói, khóa, Early bird của app, liên hệ, bé, cấu trúc đề | **Admin app (repo app)** (code: `src/js/account.js`, `src/js/data/settings.js`, `courses.js`), app phải build, rồi đồng bộ (8:00 VN hoặc bấm tay `dong-bo-app.yml`). Không sửa `src/app-data.json` tay |
+| Thẻ cắt cận (`assets/img/app/the/`, một thẻ của app chụp to) | Thêm dòng `CARDS` trong `scripts/sync-from-app.js`, chạy với `--chi-the` (chỉ chụp thẻ); thêm tên vào `CUT_NAME` trong `assets/admin/admin.js` |
 | Ảnh chụp app trên web | Thêm dòng `SHOTS` trong `scripts/sync-from-app.js`, chạy không `--chi-du-lieu`; thêm tên ảnh vào `IMGS`, `IMG_NAME` trong `assets/admin/admin.js` (ô chọn ảnh); chọn ảnh trong `noi-dung.json` hoặc `render.js`; `og-image.js` nếu ảnh chia sẻ cần đổi |
 | Clip minh họa (`assets/video/`) | Kịch bản `CLIPS` trong `scripts/record-clips.js` (workflow tự quay lại khi app đổi); ảnh nào phát clip: `CLIP_OF` trong `render.js` |
 

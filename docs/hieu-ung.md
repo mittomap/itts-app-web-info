@@ -51,6 +51,8 @@ Làm thử 17/12 (anh bảo "làm thử đi", chờ anh xem clip rồi bỏ cái
 | Nút gửi form cuối trang | Vệt sáng mờ (trắng 28%) chạy qua một lần (`btnShine`) | Khối form hiện ra |
 | Nút tư vấn nổi | Bé Cam vẫy một lần rồi đứng yên (`fabWave`), thay cho nhún 3 đợt | Nút vừa hiện ra |
 
+**22/12/2026:** bỏ số liệu chạy từ 0 (chụp hay lướt nhanh thấy số sai); khối gập trên điện thoại là nút tròn mũi tên, bấm lại thì gập; vùng tiến độ ở thẻ bước là thanh mảnh dưới đáy; menu điện thoại đóng bằng Esc.
+
 ### 1c. Cho người xem biết chỗ nào bấm được (17/12, anh hỏi "làm sao người ta biết đây là ảnh, hay chỗ có thể tương tác")
 
 Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ mời bấm, hình dạng nút, sáng lên khi rê chuột, một gợi ý chuyển động ngắn khi hiện ra). Khung chữ không bấm được thì không được trông như nút (không đổ bóng như nút). Chuyên gia UX đã rà mọi khối; kết quả:

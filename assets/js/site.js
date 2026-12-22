@@ -44,6 +44,7 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* Đóng menu điện thoại khi chọn mục */
+  document.addEventListener('keydown', function (e) { var m = e.key === 'Escape' && $('.mnav[open]'); if (m) { m.open = false; $('summary', m).focus(); } });
   $$('.mnav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
 
   /* ---------- Bé đồng hành ---------- */
@@ -88,16 +89,11 @@
     if (html.dataset.bd && html.dataset.bd !== DEFB) setBuddy(html.dataset.bd, false);
   }
 
-  /* ---------- Hiện dần, số đếm, clip tự chạy ---------- */
-  var count = function (el) {
-    var to = +el.dataset.count; if (calm || !to) return;
-    var t0 = null, step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + (el.dataset.suffix || ''); if (k < 1) requestAnimationFrame(step); };
-    el.textContent = '0' + (el.dataset.suffix || ''); requestAnimationFrame(step);
-  };
+  /* ---------- Hiện dần, clip tự chạy ---------- */
   /* Khối thu gọn trên điện thoại: bấm Xem thêm thì mở; bấm link tới chỗ nằm trong khối thu gọn thì mở khối đó trước */
   var mOpen = function (el) { var f = el && el.closest && el.closest('.m-fold'); if (f && !f.classList.contains('m-open')) { f.classList.add('m-open'); var b = f.querySelector('[data-m-more]'); if (b) b.setAttribute('aria-expanded', 'true'); } };
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-m-more]'); if (b) { mOpen(b); return; }
+    var b = e.target.closest && e.target.closest('[data-m-more]'); if (b) { var mf = b.closest('.m-fold'); if (mf.classList.contains('m-open')) { mf.classList.toggle('m-open', false); b.setAttribute('aria-expanded', 'false'); } else mOpen(b); return; }
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { try { mOpen(document.querySelector(a.getAttribute('href'))); } catch (x) {} }
   }, true);
   if (location.hash.length > 1) { try { mOpen(document.querySelector(location.hash)); } catch (x) {} }
@@ -105,10 +101,10 @@
   var rvIn = function (el) { el.classList.add('in'); setTimeout(function () { el.classList.add('rvd'); }, 700 + (parseInt(getComputedStyle(el).getPropertyValue('--d'), 10) || 0)); };
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (!e.isIntersecting) return; rvIn(e.target); $$('[data-count]', e.target).forEach(count); io.unobserve(e.target); });
+      es.forEach(function (e) { if (!e.isIntersecting) return; rvIn(e.target); io.unobserve(e.target); });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     /* Phần đã ló trong màn đầu lúc vừa tải thì hiện luôn (không chờ cuộn), để cuối màn đầu không bị trống */
-    $$('.rv').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) { rvIn(el); $$('[data-count]', el).forEach(count); } else io.observe(el); });
+    $$('.rv').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) { rvIn(el); } else io.observe(el); });
   } else { $$('.rv').forEach(function (el) { el.classList.add('in'); }); }
 
   /* Thẻ vuốt ngang trên điện thoại: chấm vị trí theo thẻ đang xem */
@@ -171,6 +167,29 @@
       }); });
     });
   });
+
+  /* ---------- Landing thi gấp: ô ngày thi ở màn đầu điền vào khối Chọn lộ trình (bấm "Có ngày thi", đặt ngày) rồi cuộn tới đó ---------- */
+  $$('[data-hero-date]').forEach(function (f) {
+    var i = $('input', f), n = new Date(); i.min = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+    f.addEventListener('submit', function () {
+      var pl = $('[data-planner]'), er = $('.hd-err', f); if (!pl) return;
+      if (er) er.hidden = !!i.value;
+      if (!i.value) { i.focus(); return; }
+      { var m = $('button[data-k=whenMode][data-v=date]', pl), d = $('[data-k=date]', pl); if (m) m.click(); if (d) { d.value = i.value; d.dispatchEvent(new Event('change', { bubbles: true })); d.blur(); } }
+      /* Điện thoại: khối dài hơn một màn, cuộn thẳng tới kết quả; máy tính thấy cả hai cột nên cuộn tới đầu khối */
+      ((innerWidth < 861 && $('.pl-out', pl)) || pl.closest('.sec') || pl).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    });
+    i.addEventListener('input', function () { var er = $('.hd-err', f); if (er && i.value) er.hidden = true; });
+  });
+  /* ---------- Landing: thanh đáy trên điện thoại hiện khi đã cuộn qua nút màn đầu, ẩn khi form đăng ký hay một nút chính khác trong tầm nhìn, hoặc đang gõ ---------- */
+  if ($('[data-lan-bar]')) (function () {
+    var hero = $('.lan-hero .acts') || $('.lan-hero .ldf'), forms = $$('[data-lead]').concat($$('main .btn.b-f')), raf = 0;
+    var upd = function () { raf = 0; var ae = document.activeElement, typing = ae && ae.matches && ae.matches('input:not([type=range]), textarea, select');
+      var past = hero && hero.getBoundingClientRect().bottom < 0, form = forms.some(function (f) { var r = f.getBoundingClientRect(); return r.height && r.top < innerHeight - 80 && r.bottom > 80; });
+      document.body.classList.toggle('lb-show', !!past && !form && !typing); };
+    var q = function () { if (!raf) raf = requestAnimationFrame(upd); };
+    window.addEventListener('scroll', q, { passive: true }); window.addEventListener('resize', q); document.addEventListener('focusin', q); document.addEventListener('focusout', function () { setTimeout(q, 50); }); upd();
+  })();
 
   /* ---------- Hỏi đáp chia chủ đề: bấm thanh chọn đổi chủ đề, đóng câu đang mở ở chủ đề cũ để ô không cao thừa ---------- */
   $$('[data-faq]').forEach(function (box) {
@@ -1157,7 +1176,13 @@
   var bar = document.querySelector('[data-ck-bar]'); if (!bar) return;
   var get = function () { try { return localStorage.getItem('itts-ck') || ''; } catch (e) { return ''; } };
   var show = function (on) { bar.hidden = !on; };
-  if (!get()) show(true);
+  /* Điện thoại: thanh này che màn đầu (nút, form của landing), nên chỉ hỏi cookie sau khi đã cuộn (chưa hỏi thì vẫn đang từ chối) */
+  if (!get()) {
+    if (innerWidth < 761) {
+      var late = function () { if (scrollY > innerHeight * .9) { window.removeEventListener('scroll', late); if (!get()) show(true); } };
+      window.addEventListener('scroll', late, { passive: true });
+    } else show(true);
+  }
   bar.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-ck]'); if (!b) return;
     var y = b.getAttribute('data-ck') === 'y', g = y ? 'granted' : 'denied';
