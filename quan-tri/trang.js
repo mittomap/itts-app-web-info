@@ -7,8 +7,12 @@
    A.goalRun(ans) = A.goalCalc(ans, A.GOAL, dữ liệu đang chạy trên window.App). A.goalExams / A.goalLadder / A.goalGoals: danh sách lựa chọn cho câu hỏi. */
 (function (A) {
   /* Số ngày của m tháng lịch tính từ hôm nay (gói tháng cộng theo tháng lịch, checkout.js addM): dùng chung cho số tháng gợi ý, câu A.moFit, ngày hết hạn */
-  A.moDays = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); const b = new Date(a); b.setMonth(b.getMonth() + m); return Math.round((b - a) / 864e5); };
-  A.moEnd = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); a.setMonth(a.getMonth() + m); return a; };
+  /* Hạn gói tháng (vòng chấm 2, 22/12/2026): một tháng bán ra = tháng lịch nhưng không ngắn hơn 30,44 ngày (365,25 / 12), để "3 tháng" luôn phủ đủ 13 tuần như mọi chỗ khác
+     (Tư vấn, Học phí, Lộ trình đều đổi tuần ra tháng theo 4,35 tuần). Một hàm cho mọi nơi: số tháng gợi ý, câu vừa / thiếu, ngày hết hạn hiện trước khi mua, hạn thật khi mua (checkout.js, account.js) */
+  A.moAdd = (d, m) => { const x = new Date(d), day = x.getDate(), c = new Date(x); c.setDate(1); c.setMonth(c.getMonth() + m); c.setDate(Math.min(day, new Date(c.getFullYear(), c.getMonth() + 1, 0).getDate()));
+    const f = new Date(+x + Math.ceil(m * 365.25 / 12) * 864e5); return m > 0 && f > c ? f : c; };
+  A.moDays = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); return Math.round((A.moAdd(a, m) - a) / 864e5); };
+  A.moEnd = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); return A.moAdd(a, m); };
   const MW = 52.18 / 12; /* tuần mỗi tháng: 13 tuần = 3 tháng, 26 tuần = 6 tháng */
   const num = (v, d) => (isFinite(+v) && v !== '' && v != null ? +v : d);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -148,7 +152,7 @@
     const haveD = Math.max(0, ...pathOf(D, exam).map((c) => +c.left || 0));
     /* Số tuần gói tháng cần phủ = đúng số tuần lộ trình hiện cho học viên (không cộng tuần dự phòng: khách kỹ tính đọc ra hai số tuần, Fable soát 22/12/2026).
        Số tháng gợi ý = số tháng lịch nhỏ nhất (A.moDays) cộng hạn còn lại đủ số ngày đó; A.moFit dùng đúng quy tắc này nên số gợi ý luôn là số "vừa" */
-    const needW = wkOwn, needDays = needW * 7;
+    const needW = wkOwn, eD = Math.round(num(ans.examDays, 0)), needDays = Math.max(needW * 7, eD > 0 && W && wkOwn >= W ? eD : 0); /* học tới sát ngày thi tự đặt: gói phải còn hạn tới đúng ngày thi (vòng chấm 2: ngày thi rơi sau ngày hết hạn 1 ngày) */
     let needM = 0; if (MO) { needM = PL.length; for (let m = 1; m <= PL.length; m++) if (A.moDays(m) + haveD >= needDays) { needM = m; break; } } /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
     /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
     const autoN = num((G.auto || {})[focus], 0), autoTo = num(G.autoTo, 90);
@@ -204,7 +208,7 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, WS, haveD, needW, ownW: wkOwn, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, haveD, needW, needD: needDays, ownW: wkOwn, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
       courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = run(alt, [], hpd).weeks; return !W || w <= W ? { courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),
@@ -254,7 +258,8 @@
   A.goalTestLevel = (G, D, ex, set, ans) => {
     const QS = (set || {}).questions || [], ok = QS.filter((q, i) => (ans || {})[i] === +q.a).length, LD = A.goalLadder(G, D, ex), r = ok / Math.max(1, QS.length) * 100;
     const c = Array.isArray((set || {}).cut) ? set.cut : LD.length > 3 ? LD.slice(1).map((x, i) => Math.round(40 + i * 55 / (LD.length - 1))) : (((G || {}).test || {}).cut || [40, 75]);
-    return { ok, n: QS.length, L: LD[Math.min(LD.length - 1, c.filter((x) => r >= x).length)] || LD[0] };
+    const k = Math.min(LD.length - 1, c.filter((x) => r >= x).length), nx = k + 1 < LD.length && c[k] != null ? { L: LD[k + 1], need: Math.ceil(c[k] * QS.length / 100 - 1e-9) } : null;
+    return { ok, n: QS.length, L: LD[k] || LD[0], next: nx }; /* next: đúng bao nhiêu câu thì được xếp mức trên (màn kết quả nói vì sao, vòng chấm 2) */
   };
 })(window.App = window.App || {});
 
