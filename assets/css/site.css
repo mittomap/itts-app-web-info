@@ -1730,3 +1730,4 @@ main .card{box-shadow:none}
 .lan-v3 .mo-buy.gon{border:0;box-shadow:0 24px 60px -30px rgba(60,30,12,.4)}
 .lan-mo{max-width:none}
 main .sec-h.c{text-align:left;margin-left:0}
+.dlg-zl .ld-msg{max-height:min(320px,42vh);max-width:none}

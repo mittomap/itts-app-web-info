@@ -1243,7 +1243,8 @@
    "tagOpen": "Tùy lịch mở bài",
    "openSay": "Khi mở đủ bài, mỗi ngày học khoảng {can}",
    "upGoal": "Bạn đã ở {co} nên app tính tới {dau}.",
-   "moLate": "{goi} tháng là đủ học hết lộ trình, nhưng qua ngày thi này. Vẫn thi đợt này thì {thi} tháng, học được phần nào chắc phần đó."
+   "moLate": "{goi} tháng là đủ học hết lộ trình, nhưng qua ngày thi này. Vẫn thi đợt này thì {thi} tháng, học được phần nào chắc phần đó.",
+   "moSugOpen": "Gợi ý {goi} tháng, tính từ ngày mở đủ bài."
   },
   "hoc-phi": {
    "on": true,
@@ -1945,7 +1946,7 @@
   "leNote": "Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi.",
   "q3": "Thêm Mentor?",
   "mNo": "Không cần",
-  "mYes": "Mentor {m} tháng",
+  "mYes": "Mentor không giới hạn {m} tháng",
   "fullGift": "Tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn.",
   "fullNote": "Tích ô này thì chỉ cần bù phần chênh lệch.",
   "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
@@ -1963,7 +1964,7 @@
   "moUnit": "tháng",
   "moAny": "Cả lộ trình {thang} tháng",
   "moSub": "Mục tiêu {dau}, mở cả lộ trình",
-  "moMt": "Mentor {thang} tháng",
+  "moMt": "Mentor không giới hạn {thang} tháng",
   "moNote": "Chưa biết chọn mấy tháng? Chọn Chưa chắc ở câu 2 để hỏi qua Zalo. Đang học dở thì tháng mua thêm nối tiếp vào hạn đang có.",
   "tvPoints": [
    "Hỏi trình độ và ngày thi của bạn",
@@ -1973,8 +1974,8 @@
   "titleCls": "Để lại số Zalo, tư vấn viên báo lịch lớp cho bạn",
   "zlT": "Đã chép tóm tắt, bạn dán vào Zalo nhé",
   "zlTNo": "Bạn chép đoạn dưới đây rồi dán vào Zalo",
-  "zlP": "Dán vào khung chat Zalo rồi bấm gửi, tư vấn viên biết ngay bạn cần gì.",
-  "zlGo": "Mở lại Zalo",
+  "zlP": "Trong Zalo: nhấn giữ khung chat, chọn Dán rồi gửi. Tư vấn viên biết ngay bạn cần gì.",
+  "zlGo": "Mở Zalo và dán tin",
   "zlCopy": "Chép lại",
   "zlHi": "Chào The Tutors, mình cần tư vấn.",
   "zlWant": "Quan tâm: {dau}",
@@ -1983,7 +1984,9 @@
   "zlSoon": "Mình muốn hỏi lịch mở bài.",
   "zlWhen": "Dự kiến thi: {khi}",
   "zlAt": "Xem tại: {trang}",
-  "moFrom": "Bắt đầu từ chặng {chang}"
+  "moFrom": "Bắt đầu từ chặng {chang}",
+  "zlUns": "Mình chưa chắc cần đầu ra nào.",
+  "zlLv": "Mình chưa biết trình độ, đang xem chặng {chang}."
  },
  "guideSteps": [
   {
@@ -2026,7 +2029,7 @@
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
   "offerSub": "Hỏi bài, chữa bài ngắn không giới hạn lượt trong {thangMentor} tháng",
-  "offerMo": "Mentor {m} tháng"
+  "offerMo": "Mentor không giới hạn {m} tháng"
  },
  "contactFab": {
   "on": true,
