@@ -554,7 +554,7 @@
     };
     var calc = function () {
       var W = weeks(), hint = '', nw = sel('now').value;
-      var R = GC({ exam: st.exam, goal: st.pick, now: sel('now').value, weeks: Math.max(0, W), hpd: rv('hpd'), pace: sel('pace').value, focus: st.focus, picks: st.picks, plan: st.plan }, G, P.D); if (!R.ok) return;
+      var ANS = function (hp) { return { exam: st.exam, goal: st.pick, now: sel('now').value, weeks: Math.max(0, W), hpd: hp, pace: sel('pace').value, focus: st.focus, picks: st.picks, plan: st.plan }; }, R = GC(ANS(rv('hpd')), G, P.D); if (!R.ok) return;
       if (!st.base) st.base = GC({ exam: st.exam }, G, P.D).goal || R.goal; /* mức mặc định khi khách chưa chọn gì */ st.goal = R.goal; press('goal', R.goal); press('focus', st.focus); press('exam', st.exam); press('whenMode', st.whenMode);
       /* Đầu ra không cao hơn trình độ hiện tại thì không chọn được */
       var rk = App.goalLadder(G, P.D, st.exam).map(function (x) { return x[0]; }), at = nw ? rk.indexOf(R.now) : -1;
@@ -564,12 +564,15 @@
       out('hint').textContent = hint; out('hint').hidden = !hint;
       /* App chỉ đổi đầu ra khi mức khách chọn không còn cao hơn trình độ; nói ngay dưới hàng đầu ra. Trình độ đổi lại thì về đúng mức khách chọn */
       var moved = nw && R.goal !== (st.pick || st.base); out('up').hidden = !moved; out('up').textContent = moved ? px('upGoal', { co: R.now, dau: R.goal }) : '';
-      var X = G.text || {}, V = { can: hTx(R.recD), co: hTx(R.hpd), tuan: R.weeks, con: R.W, du: Math.max(0, R.W - R.weeks), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0 };
-      if (R.kind === 'hopeless') { var dd = new Date(t0.getTime() + R.fitW * 6048e5); V.thang = (dd.getMonth() + 1) + '/' + dd.getFullYear(); V.co = R.hpd < 1 ? px('hopeMin', { gio: hTx(1) }) : hTx(R.hpd); }
-      var L = W < 0 ? LABEL.free : LABEL[R.kind] || LABEL.free, tag = out('tag');
+      /* Một nguồn số như app (22/12/2026): số tuần RW tính ở đúng số giờ khách chọn (R.ownW), câu kịp hay không cũng so RW với ngày thi. Lớp có giáo viên giữ số của lịch lớp */
+      var RW = R.cls ? R.weeks : R.ownW || R.weeks, HD = R.cls ? R.useD : R.hpd, KD = R.cls || !R.W ? R.kind : RW > R.W ? 'late' : RW >= R.W - Math.min(R.buffer, Math.floor(R.W / 4)) + (R.W >= 4 ? 1 : 0) ? 'tight' : 'ok';
+      /* Số giờ khuyên: mốc nhỏ nhất trên thanh giờ học đủ để kịp (đang trễ) hay đủ để còn tuần ôn (đang sát giờ). Kéo hết thanh vẫn trễ thì khuyên đợt thi sau */
+      var upH = !R.cls && /^(late|tight)$/.test(KD) ? rg('hpd').dataset.stops.split(',').map(Number).filter(function (x) { return x > R.hpd && GC(ANS(x), G, P.D).ownW <= R.W - (KD === 'tight' ? Math.min(R.buffer, Math.max(1, Math.floor(R.W / 4))) : 0); })[0] : 0; if (KD === 'late' && !R.cls && !upH) KD = 'hopeless';
+      var X = G.text || {}, V = { can: hTx(upH || HD), co: hTx(R.hpd), tuan: RW, con: R.W, du: Math.max(0, R.W - RW), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0 };
+      if (KD === 'hopeless') { var dd = new Date(t0.getTime() + R.fitW * 6048e5); V.thang = (dd.getMonth() + 1) + '/' + dd.getFullYear(); V.co = R.hpd < 1 ? px('hopeMin', { gio: hTx(1) }) : hTx(R.hpd); }
+      var L = W < 0 ? LABEL.free : LABEL[KD] || LABEL.free, tag = out('tag');
       tag.textContent = px(W < 0 ? 'tagGone' : L[0]); tag.className = 'tag pl-t-' + L[1];
-      out('vh').textContent = tpl(X[R.kind] || '', V); out('vt').textContent = tpl((V.can === V.co && X[R.kind + 'EqWhy']) || X[R.kind + 'Why'] || '', V);
-      if (R.kind === 'free' && R.hpd - R.useD > .01) out('vt').textContent = px('freeCap', { gio: hTx(R.useD), co: hTx(R.hpd) }); /* chưa có lịch: app tính nhịp vừa sức, nói rõ để khớp với số giờ khách chọn */
+      out('vh').textContent = tpl(X[KD] || '', V); out('vt').textContent = tpl((V.can === V.co && X[KD + 'EqWhy']) || X[KD + 'Why'] || '', V);
       /* Ngày thi đã qua: chỉ nhắc chọn lại, không hiện con số nào */
       $('.pl-out', box).classList.toggle('pl-wait', W < 0 || !nw); if (W < 0) { out('vh').textContent = px('dateGone'); out('vt').textContent = ''; }
       /* Chưa chọn trình độ: chưa hiện con số nào, chỉ mời chọn hoặc làm bài kiểm tra */
@@ -580,7 +583,7 @@
       var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>', pt = out('path'); pt.innerHTML = '';
       R.courses.map(function (c) { return [stg(c.id), 'tag ac']; }).concat(R.mocks ? [[px('nMocks', { n: R.mocks }), 'tag']] : []).forEach(function (x, i) { var li = document.createElement('li'); li.innerHTML = (i ? arrow : '') + '<span class="' + x[1] + '"></span>'; $('span', li).textContent = x[0]; pt.appendChild(li); });
       var ses = R.courses.reduce(function (s, c) { return s + c.sessions; }, 0);
-      out('hours').textContent = hTx(R.useD); out('lh').textContent = px(R.cls ? 'nHoursCls' : Math.abs(R.useD - R.hpd) < .01 ? 'nHoursEq' : 'nHoursLess'); /* số giờ ở kết quả luôn nói rõ là số khách chọn hay chỉ cần bấy nhiêu */ out('weeks').textContent = R.weeks; out('lw').textContent = px('nWeeks'); out('sessions').textContent = ses; out('ls').textContent = px('nSessions');
+      out('hours').textContent = hTx(HD); out('lh').textContent = px(R.cls ? 'nHoursCls' : 'nHoursEq'); out('weeks').textContent = RW; out('lw').textContent = px('nWeeks'); out('sessions').textContent = ses; out('ls').textContent = px('nSessions');
       /* Cách tăng khả năng đạt: tích thêm thì % và tổng tiền đổi theo */
       var ads = out('ads'), foc = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.plad : ''; ads.innerHTML = '';
       out('adbox').hidden = !R.addons.length || (R.hopeless && !R.picks.length); if (R.picks.length) out('adbox').open = true; /* có mục tính tiền đang tích thì luôn mở để khách thấy và bỏ được */
@@ -589,7 +592,7 @@
         var l = document.createElement('label'); l.className = 'pl-opt' + (a.on ? ' on' : '');
         l.innerHTML = '<input type="checkbox"' + (a.on ? ' checked' : '') + '><span><b></b><small></small></span><span class="pl-gain"><b></b><small></small></span>';
         var inp = $('input', l), b = $$('b', l), sm = $$('small', l); inp.dataset.plad = a.id;
-        b[0].textContent = a.name; sm[0].textContent = (a.consult ? px('consult') : vnd(a.price)) + (a.saveW ? ' · ' + px('adSave', { tuan: a.saveW }) : ''); b[1].textContent = px('adGain', { pct: a.gain }); sm[1].textContent = px('adTo', { pct: a.to });
+        b[0].textContent = a.name; sm[0].textContent = (a.consult ? px('consult') : vnd(a.price)); b[1].textContent = px('adGain', { pct: a.gain }); sm[1].textContent = px('adTo', { pct: a.to });
         inp.addEventListener('change', function () {
           var gp = function (id) { return (G.addons.filter(function (x) { return x.id === id; })[0] || {}).grp; }, now = R.picks.filter(function (id) { return id !== a.id && !(inp.checked && gp(a.id) && gp(id) === gp(a.id)); });
           st.picks = inp.checked ? now.concat(a.id) : now; calc();
@@ -605,9 +608,9 @@
       else { name = px(p.n > 1 ? 'pkLeN' : 'pkLe', { n: p.n, thang: p.months }); why = R.courses.map(function (c) { return nm(c.id); }).join(', '); }
       /* Bán theo tháng: thanh chọn số tháng, mốc đầu là số tháng app gợi ý; kéo thì giá đổi theo */
       if (out('mobox')) { out('mobox').hidden = !mo; if (mo) { rg('months').value = Math.min(+rg('months').max, p.months - 1); paint('months'); var th = R.needMonths - p.months;
-        var over = R.weeks / 4.348 > +rg('months').max + 1.01; /* dài hơn cả số tháng nhiều nhất: không nói 12 tháng là đủ */
-        var opS = R.courses.some(function (c) { return (P.soon || []).indexOf(c.id) >= 0; }), late = R.W && !opS && /late|hopeless/i.test(R.kind), thi = Math.max(1, Math.ceil(R.W / 4.35)), onTx = !R.W && Math.ceil((R.weeks + R.buffer) / 4.348 - 1e-9) === R.needMonths; /* câu nào có phép cộng thì phải cộng ra đúng số tháng */
-        out('mon').textContent = over ? px('moOver', { gio: hTx(R.useD), thang: +rg('months').max + 1 }) : late && R.hpd < 1 ? px('moHop', { gio: hTx(R.useD), goi: R.needMonths }) : late && (R.needMonths > thi || !th) ? px(R.needMonths > thi ? 'moLate' : 'moLateW', { goi: R.needMonths, thi: thi, tuan: R.weeks, con: R.W }) : th > 0 ? px('moLess', { so: th }) : th < 0 ? px('moMore', { so: -th, goi: R.needMonths }) : opS ? px('moSugOpen', { goi: R.needMonths }) : onTx ? px('moSugWk', { goi: R.needMonths, tuan: R.weeks, on: R.buffer }) : R.W && R.W > p.months * 4.35 + 1 ? px('moSugFar', { goi: R.needMonths }) : px('moSug', { goi: R.needMonths, toi: R.W && (R.WS == null || R.WS >= R.W) ? px('moTo') : '' });
+        var over = RW * 7 > App.moDays(+rg('months').max + 1); /* dài hơn cả số tháng nhiều nhất: không nói 12 tháng là đủ */
+        var opS = R.courses.some(function (c) { return (P.soon || []).indexOf(c.id) >= 0; }), late = !opS && /^(late|hopeless)$/.test(KD), thi = Math.max(1, Math.ceil(R.W / 4.35));
+        out('mon').textContent = over ? px('moOver', { gio: hTx(HD), thang: +rg('months').max + 1 }) : late && R.hpd < 1 ? px('moHop', { gio: hTx(HD), goi: R.needMonths }) : late && (R.needMonths > thi || !th) ? px(R.needMonths > thi ? 'moLate' : 'moLateW', { goi: R.needMonths, thi: thi, tuan: RW, con: R.W }) : th > 0 ? px('moLess', { so: th }) : th < 0 ? px('moMore', { so: -th, goi: R.needMonths }) : opS ? px('moSugOpen', { goi: R.needMonths }) : px(R.W && R.W * 7 - App.moDays(p.months) >= 7 ? 'moSugFar' : 'moSug', { goi: R.needMonths, tuan: RW });
         var bk = out('moback'); bk.hidden = !th; bk.textContent = px('moBack', { goi: R.needMonths }); } }
       if (R.planShort && !mo) why += ' · ' + px('pkExt', { thang: R.planShort });
       var extra = R.addons.filter(function (a) { return a.on && !a.up; }).map(function (a) { return a.name; });
@@ -616,15 +619,15 @@
       if (total && own < R.planPrice) $('.eb-tag', out('pk-price')).textContent = EB.label;
       var opn = R.courses.some(function (c) { return (P.soon || []).indexOf(c.id) >= 0; }), ask = out('ask'), ctx = out('asktx'); if (ctx.dataset.t == null) ctx.dataset.t = ctx.textContent; ctx.textContent = opn ? px('btnOpen') : ctx.dataset.t; ask.className = 'btn ' + (opn || !total ? 'b-f' : 'b-o'); ask.dataset.pop = opn ? 'tv' : ''; ask.dataset.exam = R.exam; out('cta').hidden = opn || !total;
       /* Còn chặng chưa mở đủ buổi: không nói Kịp, không hiện phần trăm, không hứa số đề */
-      box.classList.toggle('pl-soon', opn && W >= 0); if (opn && W >= 0 && nw) { tag.textContent = px('tagOpen'); tag.className = 'tag pl-t-mid'; out('vh').textContent = px('openSay', { can: hTx(R.useD) }); /* useD: đúng số giờ ở ô bên dưới, không phải số giờ cần thêm */ if (R.kind !== 'classLow') out('vt').textContent = ''; } out('open').hidden = !opn || !nw; if (opn) out('open').textContent = px('openNote', { kythi: R.exam });
+      box.classList.toggle('pl-soon', opn && W >= 0); if (opn && W >= 0 && nw) { tag.textContent = px('tagOpen'); tag.className = 'tag pl-t-mid'; out('vh').textContent = px('openSay', { can: hTx(HD) }); if (R.kind !== 'classLow') out('vt').textContent = ''; } out('open').hidden = !opn || !nw; if (opn) out('open').textContent = px('openNote', { kythi: R.exam });
       var cta = out('cta'); cta.dataset.exam = R.exam; cta.dataset.pop = 'lt'; delete cta.dataset.course;
       var txt = function (k) { var x = sel(k); return x.selectedIndex >= 0 ? x.options[x.selectedIndex].text : ''; };
       st.W = W;
-      box._sum = R.exam + ' ' + R.goal + ', đang ở: ' + txt('now') + ', thi: ' + (st.whenMode === 'date' && date.value ? date.value.split('-').reverse().join('/') : st.whenMode === 'range' ? rTx.when(rv('when')).toLowerCase() : st.whenMode === 'date' ? 'chưa nhập ngày' : 'chưa có lịch') + ', tối đa ' + rTx.hpd(rv('hpd')) + ', nhịp ' + txt('pace').toLowerCase() + ', cách học: ' + ($('button[data-k=focus][aria-checked=true]', box) || {}).textContent + '. Lộ trình: ' + (P.stages ? 'chặng ' + chang : R.courses.map(function (c) { return nm(c.id); }).join(' → ')) + ' (' + ses + ' buổi' + (opn ? '' : ', khoảng ' + R.weeks + ' tuần' + (box.dataset.nopct != null ? '' : ', ước tính ' + R.pct + '%')) + '). Gói: ' + name + (extra.length ? ' + ' + extra.join(' + ') : '') + (total ? ', ' + vnd(total) : '') + '.';
+      box._sum = R.exam + ' ' + R.goal + ', đang ở: ' + txt('now') + ', thi: ' + (st.whenMode === 'date' && date.value ? date.value.split('-').reverse().join('/') : st.whenMode === 'range' ? rTx.when(rv('when')).toLowerCase() : st.whenMode === 'date' ? 'chưa nhập ngày' : 'chưa có lịch') + ', tối đa ' + rTx.hpd(rv('hpd')) + ', nhịp ' + txt('pace').toLowerCase() + ', cách học: ' + ($('button[data-k=focus][aria-checked=true]', box) || {}).textContent + '. Lộ trình: ' + (P.stages ? 'chặng ' + chang : R.courses.map(function (c) { return nm(c.id); }).join(' → ')) + ' (' + ses + ' buổi' + (opn ? '' : ', khoảng ' + RW + ' tuần' + (box.dataset.nopct != null ? '' : ', ước tính ' + R.pct + '%')) + '). Gói: ' + name + (extra.length ? ' + ' + extra.join(' + ') : '') + (total ? ', ' + vnd(total) : '') + '.';
       /* Popup đăng ký đọc gói này (data-pop="lt") để tên và giá đúng như vừa gợi ý */
-      box._ex = R.exam; box._goal = R.goal; box._mo = p.mo ? p.months : 0; box._can = R.needMonths; box._late = R.W && /late|hopeless/i.test(R.kind) ? Math.max(1, Math.ceil(R.W / 4.35)) : 0;
+      box._ex = R.exam; box._goal = R.goal; box._mo = p.mo ? p.months : 0; box._can = R.needMonths; box._late = R.W && /late|hopeless/i.test(KD) ? Math.max(1, Math.ceil(R.W / 4.35)) : 0;
       /* Tin tư vấn: chỉ ghi câu khách đã tự trả lời; gói web tính ra ghi riêng là gợi ý, khi đã chọn trình độ */
-      box._own = function (T) { var A = [], sg = name + (total ? ' · ' + vnd(total) : '');
+      box._own = function (T) { var A = [], sg = name + (extra.length ? ' + ' + extra.join(' + ') : '') + (total ? ' · ' + vnd(total) : '');
         if (T.exam || T.goal) A.push(zx('zlWant', { dau: R.exam + (T.goal ? ' ' + R.goal : '') }));
         if (T.now && sel('now').value) A.push(zx('zlNow', { nen: txt('now') + (st.tested ? ' (' + st.tested.ok + '/' + st.tested.n + ')' : '') }));
         if (T.when || T.date || T.whenMode === 'none') A.push(zx('zlWhen', { khi: st.whenMode === 'date' && date.value ? date.value.split('-').reverse().join('/') : st.whenMode === 'range' ? rTx.when(rv('when')).toLowerCase() : 'chưa có lịch' }));
@@ -681,7 +684,7 @@
     return has;
   }
   /* Hạn học: 30 ngày mỗi tháng như app */
-  function moHan(X, m) { return tpl(X.han, { ngay: new Date(Date.now() + m * 30 * 864e5).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) }); }
+  function moHan(X, m) { return tpl(X.han, { ngay: (window.App && App.moEnd ? App.moEnd(m) : new Date(Date.now() + m * 30 * 864e5)) /* tháng lịch như app cộng hạn */.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) }); }
 
   /* Học phí theo tháng: thanh trượt 1 đến 12 tháng, thông tin gói hiện ngay dưới; các kỳ thi khác giá thì có thanh chọn */
   $$('[data-mo-buy]').forEach(function (box) {

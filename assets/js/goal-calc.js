@@ -6,6 +6,9 @@
      D   = { EXAMS_ORDER (thứ tự kỳ thi, A.examList()), COURSES, PATHS, APP_PLANS (giá theo priceBy[kỳ thi]), MENTOR, MENTOR_MONTHLY, MENTOR_PRICE }
    A.goalRun(ans) = A.goalCalc(ans, A.GOAL, dữ liệu đang chạy trên window.App). A.goalExams / A.goalLadder / A.goalGoals: danh sách lựa chọn cho câu hỏi. */
 (function (A) {
+  /* Số ngày của m tháng lịch tính từ hôm nay (gói tháng cộng theo tháng lịch, checkout.js addM): dùng chung cho số tháng gợi ý, câu A.moFit, ngày hết hạn */
+  A.moDays = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); const b = new Date(a); b.setMonth(b.getMonth() + m); return Math.round((b - a) / 864e5); };
+  A.moEnd = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); a.setMonth(a.getMonth() + m); return a; };
   const MW = 52.18 / 12; /* tuần mỗi tháng: 13 tuần = 3 tháng, 26 tuần = 6 tháng */
   const num = (v, d) => (isFinite(+v) && v !== '' && v != null ? +v : d);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -137,11 +140,16 @@
     const PL = plansFor(B, need0), MO = PL.length && PL[0].mo;
     /* Số tháng gợi ý (web 22/12/2026): tháng = 52,18/12 = 4,348 tuần (13 tuần ra đúng 3 tháng, không 4); chỉ đủ học hết lộ trình + tuần ôn, không kéo tới ngày thi xa
        (thi sau 1 năm mà 3 tháng là xong thì gợi ý 3 tháng); có ngày thi gần hơn thì lấy tới ngày thi */
-    /* Tuần học thật ở nhịp của học viên (tối đa 1,5 giờ/ngày cho gợi ý số tháng): base0.weeks đã giãn theo ngày thi xa nên không dùng (Fable soát 22/12/2026) */
-    const wkOwn = Math.ceil((base0.total || 0) / (Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 1.5))) * DAYS) - 1e-9) || base0.weeks;
+    /* Tuần học thật ở đúng số giờ học viên chọn: base0.weeks đã giãn theo ngày thi xa nên không dùng (Fable soát 22/12/2026).
+       Một nguồn số (anh 22/12/2026: trang khách ghi 15 tuần, 1,25 giờ, 4 tháng mà nút chọn 2 giờ): số tuần hiện cho học viên (R.ownW), số tháng gợi ý, câu A.moFit cùng tính từ số này.
+       GOAL.mHpdCap (trần giờ/ngày) chỉ còn tác dụng khi admin đặt nhỏ hơn mức giờ cao nhất; mặc định 3 = không giới hạn với các nút hiện có */
+    const wkOwn = Math.ceil((base0.total || 0) / (Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 3))) * DAYS) - 1e-9) || base0.weeks;
     /* Hạn gói tháng đang có của kỳ thi (ngày): gói mới cộng sau hạn này, nên số tháng gợi ý trừ phần còn hạn (Fable soát chéo 22/12/2026) */
-    const haveD = MO ? Math.max(0, ...pathOf(D, exam).map((c) => +c.left || 0)) : 0;
-    const needM = MO ? clamp(Math.ceil(((W ? (base0.weeks <= W ? Math.min(W, wkOwn + BUF) : base0.weeks) : wkOwn + BUF) - haveD / 7) / MW - 1e-9), 1, PL.length) : 0; /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
+    const haveD = Math.max(0, ...pathOf(D, exam).map((c) => +c.left || 0));
+    /* Số tuần gói tháng cần phủ = đúng số tuần lộ trình hiện cho học viên (không cộng tuần dự phòng: khách kỹ tính đọc ra hai số tuần, Fable soát 22/12/2026).
+       Số tháng gợi ý = số tháng lịch nhỏ nhất (A.moDays) cộng hạn còn lại đủ số ngày đó; A.moFit dùng đúng quy tắc này nên số gợi ý luôn là số "vừa" */
+    const needW = wkOwn, needDays = needW * 7;
+    let needM = 0; if (MO) { needM = PL.length; for (let m = 1; m <= PL.length; m++) if (A.moDays(m) + haveD >= needDays) { needM = m; break; } } /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
     /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
     const autoN = num((G.auto || {})[focus], 0), autoTo = num(G.autoTo, 90);
     const autoOf = (L) => { const auto = [];
@@ -196,7 +204,7 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, WS, haveD, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, haveD, needW, ownW: wkOwn, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
       courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = run(alt, [], hpd).weeks; return !W || w <= W ? { courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),

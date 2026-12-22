@@ -12,10 +12,11 @@ const quet = (page) => page.evaluate(async () => {
     if (/NaN|undefined|\{|null/.test(box.querySelector('.pl-out').textContent)) loi('chữ còn biến hoặc NaN', c);
     if (/\d\.\d+ (giờ|tuần)|\d\.\d{1,2}(?!\d)/.test(all)) loi('số thập phân viết dấu chấm', c);
     if (cls) return;
-    if (h > hpd + 0.02) loi('số giờ ở kết quả lớn hơn số giờ khách chọn', c);
+    if (!gan(h, hpd)) loi('số giờ ở kết quả khác số giờ khách chọn', c);
     if (/như bạn chọn/.test(T('lh')) !== gan(h, hpd)) loi('nhãn dưới số giờ sai', c);
     /* Số giờ ở câu kết luận: đúng số ở ô, số khách chọn, hoặc số giờ cần (phải lớn hơn số khách chọn và câu có nói cả hai) */
     gio(all).forEach((x) => { if (gan(x, h) || gan(x, hpd)) return; if (/ít nhất/.test(all)) return; if (x > hpd && /[Cc]ần|nên học|khuyến nghị|nếu học|tăng lên/i.test(all) && (/tăng lên|cần học [^.]* để kịp thi/.test(all) || gio(all).some((y) => gan(y, hpd)))) return; loi('số giờ ở câu kết luận lệch với ô và với số khách chọn', c); });
+    { const ST = $('[data-k=hpd]').dataset.stops.split(',').map(Number), th = ses * HB * cham + mocks * HD, can = (vh.match(/cần học (.*?) mỗi ngày để kịp thi/) || [])[1]; if (can) { const x = gio(can)[0], j = ST.findIndex((y) => gan(y, x)); if (j < 0) loi('khuyên số giờ không có trên thanh', c); else if (Math.ceil(th / (x * DAYS) - 1e-9) > W) loi('khuyên số giờ mà vẫn trễ', c); else if (ST[j - 1] > hpd && Math.ceil(th / (ST[j - 1] * DAYS) - 1e-9) <= W) loi('khuyên nhiều giờ hơn mức cần để kịp', c); } if (/còn khoảng 0 tuần/.test(all)) loi('nói còn 0 tuần để ôn', c); }
     if (soon && !gio(vh).every((x) => gan(x, h))) loi('tiêu đề (bài đang mở dần) ghi số giờ khác ô bên dưới', c);
     if (Math.abs(Math.ceil((ses * HB * cham + mocks * HD) / (h * DAYS) - 1e-9) - w) > (h < 0.3 ? 2 : 1)) loi('số tuần không bằng số buổi, số đề chia số giờ', c + ' tính ra ' + Math.ceil((ses * HB * cham + mocks * HD) / (h * DAYS)));
     const steps = [...o('path').querySelectorAll('.tag')].map((x) => x.textContent).filter((x) => / → /.test(x)); if (!steps.length) loi('không có chặng', c); else { const goal = $('button[data-k=goal][aria-checked=true]').textContent, now = $('[data-k=now]').value; if (!steps[steps.length - 1].includes('→ ' + goal)) loi('chặng cuối không tới mức cần đạt', c + T('path')); if (/^[A-C]\d/.test(now) ? !steps[0].startsWith(now) : +now > 0 && parseInt(steps[0], 10) > +now) loi('chặng đầu không bắt đầu từ trình độ', c + T('path')); }
@@ -23,10 +24,11 @@ const quet = (page) => page.evaluate(async () => {
     const m = +$('[data-k=months]').value + 1, ten = +(T('pk-name').match(/(\d+) tháng/) || [])[1], gia = tien(T('pk-price')), g = $('button[data-k=goal][aria-checked=true]').dataset.v, ex = P.exs.length > 1 ? $('button[data-k=exam][aria-checked=true]').dataset.v : P.exs[0], mon = T('mon'), sug = +(mon.match(/gợi ý (\d+) tháng|cần (\d+) tháng/) || []).slice(1).find(Boolean);
     if (m !== ten) loi('tên gói khác số tháng trên thanh', c); if (!T('o-months').startsWith(m + ' tháng')) loi('chữ trên thanh khác vị trí thanh', c);
     if (gia !== App.goalMonthPrice(G, m, ex, g).price) loi('giá khác công thức', c); if (tien(T('o-months')) !== gia) loi('giá trên thanh khác giá gói', c);
-    const qua = /chưa đủ hết lộ trình/.test(mon); if (qua) { if (w / 4.35 < 12) loi('nói 12 tháng chưa đủ mà vẫn đủ', c); return; }
+    const qua = /chưa đủ hết lộ trình/.test(mon); if (qua) { if (App.moDays(12) >= w * 7) loi('nói 12 tháng chưa đủ mà vẫn đủ', c); return; }
     if (sug !== m) loi('câu gợi ý nói số tháng khác thanh', c); if (sug * 4.35 < w - 0.5) loi('số tháng gợi ý ngắn hơn số tuần học', c);
-    const on = mon.match(/^(\d+) tuần học, thêm (\d+) tuần ôn/); if (on && (+on[1] !== w || Math.ceil((+on[1] + +on[2]) / 4.348 - 1e-9) !== sug)) loi('số tuần học cộng tuần ôn không ra số tháng gợi ý', c); if (mode === 'none' && !soon && !on && m < 12) loi('chưa có lịch mà không nói vì sao ra số tháng này', c);
-    const m2 = mon.match(/cần (\d+) tháng, sẽ qua.*chọn (\d+) tháng/); if (m2 && +m2[1] <= +m2[2]) loi('nói cần N tháng rồi khuyên chọn đúng N tháng', c); if (mode !== 'none' && !soon && W > m * 4.35 + 1 && !/hết hạn trước ngày thi/.test(mon)) loi('gói hết hạn trước ngày thi mà không nói', c);
+    let it = 12; for (let k = 1; k < 13; k++) if (App.moDays(k) >= w * 7) { it = k; break; } if (sug !== it) loi('số tháng gợi ý không phải số nhỏ nhất đủ lộ trình', c + ' tính ra ' + it);
+    const tm = mon.match(/lộ trình (\d+) tuần|cần (\d+) tuần/); if (tm && +(tm[1] || tm[2]) !== w) loi('số tuần ở câu gợi ý khác ô số tuần', c);
+    const m2 = mon.match(/cần (\d+) tháng, sẽ qua.*chọn (\d+) tháng/); if (m2 && +m2[1] <= +m2[2]) loi('nói cần N tháng rồi khuyên chọn đúng N tháng', c); if (mode !== 'none' && !soon && W * 7 - App.moDays(m) >= 7 && w <= W && !/hết hạn trước ngày thi/.test(mon)) loi('gói hết hạn trước ngày thi mà không nói', c);
     const base = m; /* khách tự kéo: câu, giá, nút phải theo, bấm Về là đúng gợi ý */
     [1, 12].filter((x) => x !== base && n % 7 === 0).forEach((x) => { set('months', x - 1); if (+(T('pk-name').match(/(\d+) tháng/) || [])[1] !== x || tien(T('pk-price')) !== App.goalMonthPrice(G, x, ex, g).price) loi('kéo thanh mà gói, giá không theo', c + ' kéo ' + x);
       const t = T('mon'); if (!/cần \d+ tháng/.test(t) && +(t.match(x < base ? /Ít hơn gợi ý (\d+)/ : /nhiều hơn (\d+) tháng/) || [])[1] !== Math.abs(x - base)) loi('kéo thanh mà câu so sai', c + ' kéo ' + x + ': ' + t);
