@@ -535,11 +535,20 @@
     /* Kết quả bài kiểm tra nhớ theo kỳ thi trong phiên: đổi kỳ thi, sang trang khác, tải lại vẫn còn */
     var showRes = function (r) { var L = r && App.goalLadder(G, P.D, st.exam).filter(function (x) { return x[0] === r.L; })[0]; st.tested = L ? { ok: r.ok, n: r.n, L: L } : null; if (out('res')) out('res').textContent = L ? px('ptRes', { muc: L[1], dung: r.ok, n: r.n }) : ''; };
     /* Đầu ra và thang trình độ đổi theo kỳ thi */
+    /* Trình độ hiện thành nút bấm (nhìn thấy hết lựa chọn), ô chọn gốc vẫn giữ giá trị và là bản dự phòng khi tắt JS */
+    var lvBox = null, lvPaint = function () { if (!lvBox) return; var v = sel('now').value, any = 0; $$('button', lvBox).forEach(function (b) { var on = b.dataset.lv === v; if (on) any = 1; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }); if (!any && lvBox.firstChild) lvBox.firstChild.tabIndex = 0; };
+    var lvChips = function (LD) {
+      var now = sel('now');
+      if (!lvBox) { lvBox = document.createElement('div'); lvBox.className = 'pl-lv'; lvBox.setAttribute('role', 'radiogroup'); var lb = $('label[for=pl-now]', box); lb.id = 'lb-now'; lvBox.setAttribute('aria-labelledby', 'lb-now'); now.classList.add('vh'); now.tabIndex = -1; now.setAttribute('aria-hidden', 'true'); now.parentNode.insertBefore(lvBox, now);
+        lvBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; now.value = b.dataset.lv; now.dispatchEvent(new Event('change', { bubbles: true })); });
+        lvBox.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], L = $$('button', lvBox), i = L.indexOf(document.activeElement); if (!d || i < 0) return; e.preventDefault(); var n = L[(i + d + L.length) % L.length]; n.click(); n.focus(); }); }
+      lvBox.innerHTML = ''; LD.forEach(function (l) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.lv = l[0]; b.textContent = l[1]; lvBox.appendChild(b); });
+    };
     var fillExam = function () {
       var gs = $('[aria-labelledby=lb-goal]', box), now = sel('now'), LD = App.goalLadder(G, P.D, st.exam);
       gs.innerHTML = ''; App.goalGoals(G, P.D, st.exam).forEach(function (g) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.k = 'goal'; b.dataset.v = g[0]; b.textContent = g[0]; if (g[1]) b.title = g[1]; gs.appendChild(b); });
       now.innerHTML = '<option value=""></option>'; now.options[0].textContent = px('nowPick'); /* không điền sẵn trình độ: chưa biết thì chưa tính được lộ trình */ LD.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; now.appendChild(o); });
-      now.value = ''; st.goal = st.pick = st.base = ''; showRes(box._pt && box._pt.res()); if (st.tested) now.value = st.tested.L[0]; if (box._pt) box._pt.label();
+      lvChips(LD); now.value = ''; st.goal = st.pick = st.base = ''; showRes(box._pt && box._pt.res()); if (st.tested) now.value = st.tested.L[0]; if (box._pt) box._pt.label();
     };
     var LABEL = { free: ['tagFree', 'mid'], ok: ['tagOk', 'ok'], classOk: ['tagOk', 'ok'], tight: ['tagTight', 'mid'], classLow: ['tagLow', 'mid'], classTight: ['tagTight', 'mid'], late: ['tagLate', 'no'], classLate: ['tagLate', 'no'], hopeless: ['tagLate', 'no'] };
     /* Giá sau Early bird, cùng cách tính với popup đăng ký (ebP): EB đã tính theo kỳ thi của trang nên cộng phần chênh sang kỳ thi đang chọn */
@@ -555,7 +564,7 @@
     var calc = function () {
       var W = weeks(), hint = '', nw = sel('now').value;
       var ANS = function (hp) { return { exam: st.exam, goal: st.pick, now: sel('now').value, weeks: Math.max(0, W), hpd: hp, pace: sel('pace').value, focus: st.focus, picks: st.picks, plan: st.plan }; }, R = GC(ANS(rv('hpd')), G, P.D); if (!R.ok) return;
-      if (!st.base) st.base = GC({ exam: st.exam }, G, P.D).goal || R.goal; /* mức mặc định khi khách chưa chọn gì */ st.goal = R.goal; press('goal', R.goal); press('focus', st.focus); press('exam', st.exam); press('whenMode', st.whenMode);
+      if (!st.base) st.base = GC({ exam: st.exam }, G, P.D).goal || R.goal; /* mức mặc định khi khách chưa chọn gì */ st.goal = R.goal; press('goal', R.goal); press('focus', st.focus); press('exam', st.exam); press('whenMode', st.whenMode); lvPaint();
       /* Đầu ra không cao hơn trình độ hiện tại thì không chọn được */
       var rk = App.goalLadder(G, P.D, st.exam).map(function (x) { return x[0]; }), at = nw ? rk.indexOf(R.now) : -1;
       $$('button[data-k=goal]', box).forEach(function (b) { var i = rk.indexOf(b.dataset.v); b.disabled = i >= 0 && i <= at; });

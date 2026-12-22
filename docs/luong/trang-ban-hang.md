@@ -56,6 +56,17 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Điện thoại**: khối ít quan trọng để `mobile: "fold"` thành một hàng tiêu đề có mũi tên; thẻ khóa ẩn đoạn mô tả (đọc ở Xem chi tiết); chỗ bấm cao ít nhất 44px.
 - **Tên nút**: "Tư vấn qua Zalo" (mở khung tóm tắt, rồi khách mở Zalo), "Đăng ký học" (mở popup), "Làm thử vài câu".
 
+## Màn đầu có việc làm ngay (22/12/2026 đêm, thay phần thẻ cắt cận)
+
+- **Trang chủ, 3 trang kỳ thi:** bên phải màn đầu là một câu hỏi thật làm được ngay (`heroThu`, id `lam-thu`; chữ ở `game.heroSay`). Tắt Học thử thì tự về ảnh điện thoại. Câu "chọn đáp án" luôn đứng đầu (`gameBlock(dau)`).
+- **Nút chính:** "Xem cần học mấy tháng" (`home.btnPlan`) xuống form Chọn lộ trình; Zalo là nút phụ. `heroActs()`.
+- **Chọn kỳ thi** nằm ngay dưới màn đầu trang chủ. Bỏ hàng số liệu.
+- **Form Chọn lộ trình:** trình độ là hàng nút `.pl-lv` (ô `select` vẫn có, ẩn, giữ dữ liệu); chưa chọn thì cột kết quả là bé và câu mời (`.pl-be`).
+- **Landing:** bỏ thẻ cắt cận đè lên ảnh; v3 chỉ còn một nút đăng ký ở màn đầu.
+- Biến `{openSes}` dùng được trong dải số liệu: số buổi đang mở thật trên app.
+- Màn rộng từ 1500px: khung nội dung 1320px.
+- Soi bố cục: chạy `scripts/bo-cuc.js` của repo app với `WEB=http://localhost:8799/`, rồi đưa người chấm chỉ xem ảnh (docs/14 mục 4 của repo app).
+
 ## Bán theo tháng (22/12/2026)
 
 Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt cờ `MO`; tắt thì mọi khối tự về nhánh Khóa lẻ, Trọn bộ (code cũ còn giữ, ô chữ cũ gom ở thẻ "Chữ của cách bán cũ" trong Quản trị web › Học phí).
