@@ -161,6 +161,14 @@ srv.listen(0, async () => {
     }
     await p.close();
   }
+  /* Luôn nền sáng (anh 22/12/2026, docs/hieu-ung.md): máy ở chế độ tối, mọi trang vẫn nền sáng */
+  { const p = await b.newPage({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' }), bad = [];
+    await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); await p.route(/^https:\/\/thetutors\.edu\.vn\/assets\//, async (r) => r.fulfill({ response: await r.fetch({ url: B + new URL(r.request().url()).pathname.slice(1) }) })); /* 404.html nạp CSS bằng địa chỉ đầy đủ */ await p.route(/\/api\//, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(FAKE_API(r.request().url())) }));
+    for (const pg of PAGES.concat(LANDINGS, ['/404.html', '/quan-tri/'])) { await p.goto(B + pg.replace(/^\//, '')); await p.waitForTimeout(250);
+      const r = await p.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number), clear = c.length > 3 && !c[3], h = getComputedStyle(document.documentElement).colorScheme; return (clear || (c[0] + c[1] + c[2]) / 3 > 215) && /light/.test(h) && !/dark/.test(h) && !!document.querySelector('meta[name="color-scheme"][content="only light"]') ? '' : c + ' ' + h; });
+      if (r) bad.push(pg + ': ' + r); if (process.env.SHOT) await p.screenshot({ path: path.join(process.env.SHOT, 'web' + pg.replace(/\W+/g, '_') + '.png') }); }
+    const css = ['assets/css/site.css', 'assets/admin/web-admin.css', 'assets/admin/admin.css'].filter((f) => /prefers-color-scheme/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+    check(!bad.length && !css.length, 'máy ở chế độ tối: mọi trang vẫn nền sáng' + (bad.concat(css).length ? ': ' + bad.concat(css).join(' | ') : '')); await p.close(); }
   /* Khối nhiều cột không để một bên trống (scripts/kiem-tra-cot.js) */
   fail += (await require('./kiem-tra-cot.js').run(b, B.replace(/\/$/, ''))).fail;
   await b.close(); srv.close();

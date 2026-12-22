@@ -104,3 +104,8 @@ Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ m�
 - Thêm clip mới: thêm kịch bản vào `CLIPS` trong `scripts/record-clips.js`, chạy `node scripts/record-clips.js ../itts-appweb <tên>` (cần ffmpeg), thêm vào `CLIP_OF` trong `render.js` nếu thay cho một ảnh chụp.
 - App đổi giao diện làm kịch bản quay hỏng (không thấy nút "Bắt đầu thi", lớp `.opts`, `.opt`, nút `[data-ex=APTIS]`...): workflow báo cảnh báo và giữ clip cũ. Thread sửa app có đổi những chỗ này thì sửa luôn kịch bản trong `record-clips.js` (đã ghi trong `docs/checklist-dong-bo.md`).
 - Video giới thiệu app dài (`scripts/demo-video/` của repo app) vẫn TẠM DỪNG; clip ở đây là clip minh họa vài giây, khác việc đó.
+
+## Luôn nền sáng (anh 22/12/2026: "mặc định nền sáng toàn bộ, ko có dùng nền tối")
+
+- Web, landing, Quản trị web không theo chế độ tối của máy: `<meta name="color-scheme" content="only light">` + `<meta name="darkreader-lock">` (`render.js`, `build.js`) và `color-scheme:only light` ở `:root` (`site.css`, `web-admin.css`). Không viết `prefers-color-scheme`. Chân trang màu đậm là thiết kế có chủ ý, giữ.
+- `kiem-tra.js` mở mọi trang trên máy giả lập chế độ tối. App: docs/10 mục 44 của repo app.
