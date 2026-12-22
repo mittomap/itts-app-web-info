@@ -28,7 +28,18 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
 | Thời lượng buổi cố định của khóa (vd VSTEP 2 giờ, 3 buổi/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/buổi" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
 
+## Chọn lộ trình theo mục tiêu (22/12/2026)
+
+- HTML `plannerBlock`, chữ `PL_TX`, dữ liệu `planData` trong `render.js`; hành vi ở khối `data-planner` trong `site.js`; công thức `assets/js/goal-calc.js` CHÉP NGUYÊN từ app khi đồng bộ (sai thì sửa ở app).
+- Trang chủ hiện mọi kỳ thi, trang kỳ thi chỉ kỳ thi đó, landing chung chỉ `BASE`. Mục thêm đang tắt hoặc "Sắp có" không lên web.
+- Nút gửi mang `cta._plan` = { name, sub, price, base, months, note }; popup đọc khi `data-pop="lt"` (`lpKind='lt'`, class `lp-plan`).
+
+- Thanh kéo ngày thi, giờ học: hàm `slider` trong `plannerBlock`, mốc lấy từ `G.whenWeeks`, `G.hpdOptions` của app, giá trị của thanh là THỨ TỰ mốc (`data-stops`). `{can}`, `{co}` trong câu kết luận của app đã gồm đơn vị ("1 giờ 15 phút"). Vuốt dọc trúng thanh (pointercancel) thì trả lại mốc cũ, đừng bỏ đoạn đó.
+- Chữ trong `planTxt` đừng dùng biến `{ex}` (bị thay lúc dựng trang); dùng `{kythi}`.
+
 ## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
+
+**Ẩn cả một kỳ thi:** admin app tắt "Hiện trên app, trang bán" (`A.EXAMS[x].on=false`) → lần đồng bộ sau có `examsOff`: web tự bỏ trang, thẻ, giá, lựa chọn, sitemap; chữ dùng chung đổi theo `exams.<kỳ thi>.offText`; câu hỏi đáp có `only` = kỳ thi đó thì ẩn. Thêm câu mới nhắc TOEIC ở chữ chung thì thêm dòng vào `offText`.
 
 Danh sách kỳ thi: `EXS` trong `render.js` (và `EXS` trong `assets/admin/admin.js`), chỉ hiện kỳ thi app có khóa **và** `src/noi-dung.json` có `exams.<KỲ THI>`. Code mới dùng `EXS`, `EXTX('hay'|'và')`, biến `{exList}` `{exAnd}`; không viết cứng hai kỳ thi.
 

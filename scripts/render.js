@@ -45,6 +45,11 @@
   };
   function render(C, D, env) {
     env = env || {};
+    /* Kỳ thi app đang ẩn (admin app › Kỳ thi › Hiện trên app, trang bán; dữ liệu D.examsOff do sync-from-app.js ghi): không có trang, thẻ, giá, lựa chọn.
+       Chữ dùng chung còn nhắc kỳ thi đó thì đổi theo exams.<kỳ thi>.offText = [{ k: đường dẫn chữ, v: câu thay khi ẩn }], sửa ở Quản trị web */
+    const XOFF = D.examsOff || [];
+    if (XOFF.length) { C = JSON.parse(JSON.stringify(C));
+      XOFF.forEach((e) => (((C.exams || {})[e] || {}).offText || []).forEach((x) => { const ks = String((x || {}).k || '').split('.'), last = ks.pop(), o = ks.reduce((a, k) => (a == null ? a : a[k]), C); if (o && typeof o === 'object' && last) o[last] = x.v || ''; })); }
     const S = C.settings || {};
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const vnd = (n) => Number(n).toLocaleString('de-DE') + 'đ';
@@ -87,7 +92,7 @@
     /* Số đề hiển thị: lấy số đặt trong admin (Cài đặt › Số liệu hiển thị), trống thì đếm từ app */
     const CN = C.counts || {}, cnt = (v, d) => (String(v == null ? '' : v).trim() || d);
     /* Danh sách kỳ thi: MỘT chỗ (EXS). Kỳ thi hiện trên web khi app có khóa của kỳ thi đó VÀ src/noi-dung.json có exams.<kỳ thi>; thêm kỳ thi mới chỉ cần hai điều này. EXTX('và') = "VSTEP, APTIS và TOEIC" */
-    const EXS = ['VSTEP', 'APTIS', 'TOEIC'].filter((e) => byExam(e).length && (C.exams || {})[e] && (C.exams[e] || {}).on !== false);
+    const EXS = ['VSTEP', 'APTIS', 'TOEIC'].filter((e) => !XOFF.includes(e) && byExam(e).length && (C.exams || {})[e] && (C.exams[e] || {}).on !== false);
     const EX_RE = new RegExp('^(' + EXS.join('|') + ')$'), EX_ICON = { VSTEP: 'cap', APTIS: 'globe', TOEIC: 'video' };
     const EXTX = (w, L = EXS) => (L.length > 1 ? L.slice(0, -1).join(', ') + ' ' + w + ' ' + L[L.length - 1] : L[0] || '');
     const stat = (ex) => ({ courses: byExam(ex).length, sessions: byExam(ex).reduce((s, c) => s + (c.sessions || 0), 0), practice: cnt((CN[ex] || {}).practice, (D.practice || {})[ex] || 0), mocks: cnt((CN[ex] || {}).mocks, (D.mocks || {})[ex] || 0) });
@@ -439,6 +444,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     ${Q.slim !== false ? `<label class="agree lp-pick"><input type="checkbox" data-lp-pick aria-controls="lp-slot"> <span${K('leadForm.priceLink')}>${T(U('leadForm.priceLink', 'Xem giá và chọn gói luôn'))}</span></label>` : ''}
     <div class="lp-q"><span class="lp-l"><i class="lp-n">1</i><span${K('leadPop.q1')}>${T(Q.q1 || 'Bạn thi gì?')}</span></span>${seg('data-lp-ex', EXS.map((e) => [e, e, '', e === ex0]).concat([['?', T(Q.exUnknown || 'Chưa biết'), '', false]]), 'Kỳ thi')}</div>
     <div class="lp-q"><span class="lp-l"><i class="lp-n">2</i><span${K('leadPop.q2')}>${T(Q.q2 || 'Bạn muốn học')}</span></span>${seg('data-lp-kind', [['le', T(Q.kindLe || 'Một khóa'), '', false], ['full', T(Q.kindFull || 'Cả lộ trình'), '', true, ' class="has-reco"'], ['tv', T(Q.kindTv || 'Chưa chắc'), '', false]], 'Bạn muốn học', ' lp-kind')}</div>
+    <p class="lp-other"><button type="button" class="b-link" data-lp-other${K('leadPop.other')}>${T(Q.other || 'Chọn gói khác')}</button></p>
     <div class="lp-slot" id="lp-slot">
       <div class="lp-pane" data-lp-pane="le">
         <div class="lp-q"><span class="lp-l"><i class="lp-n">3</i><span${K('leadPop.courseLabel')}>${T(Q.courseLabel || 'Khóa')}</span></span>${seg('data-lp-cid', CRS.map((c) => [c.id, esc(c.name.replace(c.exam + ' ', '')), '', c.id === cDef(ex0), ` data-ex="${esc(c.exam)}" data-short="${esc(c.name)}"${c.exam === ex0 ? '' : ' hidden'}`]), 'Khóa', ' lp-crs')}<p class="lp-pickex" data-lp-pickex hidden${K('leadPop.pickEx')}>${T(Q.pickEx || 'Chọn kỳ thi ở câu 1 để thấy các khóa')}</p></div>
@@ -564,32 +570,48 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 
     /* ---------- Công cụ chạy ngay trên trang ---------- */
-    /* Chữ kết quả Lập lộ trình (site.js): {tuan} số tuần, {phut} phút mỗi ngày, {ngay} ngày mỗi tuần, {du} tuần dư, {can} phút cần, {lui} ngày thi nên lùi tới, {muctieu} câu gợi ý hạ mục tiêu, {bac} bậc thấp hơn */
-    const PL_TX = { vNoDateH: 'Nhập ngày thi để biết có kịp không', vNoDate: 'Học hết khoảng {tuan} tuần với {phut} phút × {ngay} ngày mỗi tuần.', vPastH: 'Chọn lại ngày thi', vPast: 'Ngày thi đã qua hoặc là hôm nay.', vOkH: 'Kịp ngày thi', vOk: 'Còn dư khoảng {du} tuần để luyện đề và thi thử.', vTightH: 'Vừa kịp', vTight: 'Gần như không có tuần dự phòng. Tăng thời gian học mỗi ngày nếu được.', vLateH: 'Chưa kịp với nhịp này', vLate: 'Cần khoảng {can} phút mỗi ngày ({ngay} ngày/tuần), hoặc lùi ngày thi tới khoảng {lui}.', vNoH: 'Không kịp', vNo: 'Cần hơn 3 tiếng mỗi ngày. Nên lùi ngày thi tới khoảng {lui}{muctieu}.', vLower: ', hoặc đặt mục tiêu {bac} trước', sayOk: 'Nhịp này vừa sức, mình bắt đầu thôi nha!', sayNo: 'Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.', sayMid: 'Giữ nhịp học đều theo lộ trình nha. Vào app nhập ngày thi để có lịch chi tiết.', pkFull: 'Trọn bộ {ex} · {thang} tháng', pkLe: 'Khóa lẻ {khoa} · {thang} tháng', whyFull: 'Mở cả {sokhoa} khóa, một hạn chung', whySame: ', cùng giá {uudai} với 1 khóa lẻ', whyCheaper: ', rẻ hơn mua {sokhoa} khóa lẻ ({tien})', whyGift: ', tặng buổi Mentor định hướng', whyFullExt: '. Gia hạn thêm nếu ngày thi xa hơn', whyDate: 'Đủ hạn tới ngày thi', whyCourse: 'Đủ thời gian học hết khóa', whyLeExt: ', gia hạn thêm khi gần hết' };
+    /* Lập lộ trình theo mục tiêu: cùng câu hỏi, cùng công thức với trang Chọn lộ trình của app (D.goal chép từ app, assets/js/goal-calc.js là file của app).
+       Câu kết luận (kịp, sát giờ, chưa kịp...) sửa ở admin app › Bán hàng › Trang chọn lộ trình; chữ nhãn dưới đây sửa ở Quản trị web › Lập lộ trình */
+    const PL_TX = { tagGone: 'Chọn lại ngày', dateAsk: 'Chọn ngày thi bạn đã đăng ký.', dateLeft: 'Còn khoảng {so} tuần tới ngày thi.', nHoursCls: 'tự học mỗi ngày, ngoài giờ lớp', tagFree: 'Chưa có lịch', tagOk: 'Kịp', tagTight: 'Sát giờ', tagLate: 'Chưa kịp', pcL: 'khả năng đạt {dau}', tagLow: 'Thiếu giờ tự học', hour: '{so} giờ', min: '{so} phút', hourMin: '{so} giờ {phut} phút', perDay: '{gio} mỗi ngày', weekTx: '{so} tuần nữa', weekMon: '{so} tuần nữa (khoảng {thang} tháng)', yearTx: 'Khoảng 1 năm nữa', mkWeek: '{so} tuần', mkMon: '{so} tháng', mkYear: '1 năm', nHours: 'học mỗi ngày', nWeeks: 'tuần học hết lộ trình', nSessions: 'buổi học', nMocks: 'Luyện {n} đề', adNone: 'Chưa thêm mục trả phí nào, tích vào nếu bạn muốn.', adSome: 'Bỏ tích nếu bạn không cần, số tiền và khả năng đạt đổi theo.', adGain: '+{pct}%', adTo: 'thành {pct}%', adSave: 'rút ngắn khoảng {tuan} tuần', pkLe: 'Khóa lẻ {thang} tháng', pkLeN: '{n} khóa lẻ {thang} tháng', pkHan: 'hạn {thang} tháng', pkCls: 'Lớp {khoa} có giáo viên', pkClsSub: '{n} buổi học với giáo viên, {tuan} buổi mỗi tuần. Khác khóa tự học cùng tên trên app.', consult: 'Được tư vấn', dateGone: 'Ngày này đã qua, chọn lại ngày thi sắp tới', pkExt: 'cần gia hạn thêm khoảng {thang} tháng vì lộ trình dài hơn hạn gói', noFast: 'Chưa có đường nhanh cho trình độ này, app tính theo nhịp vừa.', noClass: 'Trình độ và đầu ra này chưa có lớp, app tính theo cách tự học.', openNote: 'Khóa {kythi} đang mở dần: thời gian ở đây tính khi khóa đã mở đủ bài. Tư vấn viên báo lịch mở trước khi bạn thanh toán.' };
     const planTxt = () => Object.fromEntries(Object.keys(PL_TX).map((k) => [k, UJ('sections.lap-lo-trinh.' + k, PL_TX[k])]));
-    const planData = () => JSON.stringify({ courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, altOf: c.altOf || '', sessions: c.sessions, mins: c.mins || 45 })), plans: D.plans.map((p) => ({ name: p.name, price: p.price, months: p.months })), full: (() => { const b = (D.bundles || []).find((x) => !x.mentorMonths); return b ? { price: b.price, months: b.months, n: { VSTEP: PATHN('VSTEP'), APTIS: PATHN('APTIS') } } : null; })(), app: APP, tx: planTxt() }).replace(/</g, '\\u003c');
+    const GO = D.goal && D.goal.G && D.goal.D ? D.goal : null;
+    const planData = (exs) => { const only = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => exs.includes(k))), { q, hint, test, title, intro, tabName, ...G } = GO.G; /* chỉ gửi phần của kỳ thi trên trang */
+      return JSON.stringify({ G: Object.assign(G, { addons: (G.addons || []).filter((x) => !(x.notFor && exs.every((e) => x.notFor.includes(e)))), ladders: only(G.ladders), goals: only(G.goals) }), D: Object.assign({}, GO.D, { PATHS: only(GO.D.PATHS), EXAMS_ORDER: GO.D.EXAMS_ORDER && GO.D.EXAMS_ORDER.filter((e) => exs.includes(e)), COURSES: GO.D.COURSES.filter((c) => exs.includes(c.exam)), APP_PLANS: GO.D.APP_PLANS.map((p) => (p.priceBy ? Object.assign({}, p, { priceBy: only(p.priceBy) }) : p)) }), exs, names: Object.fromEntries(D.courses.map((c) => [c.id, c.name])), full: Object.fromEntries(exs.map((e) => [e, Object.fromEntries((D.bundles || []).map((b) => [b.id, planTx(b.name, e)]))])), open: exs.filter((e) => byOpen(e) && byExam(e).some((c) => c.open < c.sessions)), app: APP, tx: planTxt() }).replace(/</g, '\\u003c'); };
     const seg = (name, label, opts, cur) => `<div class="field"><span class="lbl" id="lb-${name}">${label}</span><div class="sh-seg sm" role="radiogroup" aria-labelledby="lb-${name}">${opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-v="${v}" data-k="${name}">${t}</button>`).join('')}</div></div>`;
-    const plannerBlock = (ex) => { const s = SEC['lap-lo-trinh'] || {}; return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
-  <form class="pl-in" onsubmit="return false" aria-label="Thông tin để lập lộ trình">
-    ${ex ? '' : seg('ex', UT('sections.lap-lo-trinh.lbEx', 'Kỳ thi'), [['VSTEP', 'VSTEP'], ['APTIS', 'APTIS']], 'VSTEP')}
-    ${seg('now', UT('sections.lap-lo-trinh.lbNow', 'Trình độ hiện tại'), ['0', 'A2', 'B1'].map((v, i) => [v, esc(fill((U('sections.lap-lo-trinh.nowNames', []) || [])[i] || ['Mới bắt đầu', 'Khoảng A2', 'Khoảng B1'][i]))]), 'A2')}
-    ${seg('goal', UT('sections.lap-lo-trinh.lbGoal', 'Bậc cần đạt'), [['B1', 'B1'], ['B2', 'B2']], 'B1')}
+    const plSel = (k, label, opts, cur, more) => `<div class="field"><label for="pl-${k}">${label}</label><select id="pl-${k}" data-k="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>${more || ''}</div>`;
+    const plannerBlock = (ex) => { if (!GO) return ''; const s = SEC['lap-lo-trinh'] || {}, S = 'sections.lap-lo-trinh.', G = GO.G, TX0 = planTxt(), h = (n) => String(n).replace('.', ',');
+      const exs = ex ? [ex] : (PG === 'home' ? EXS : BASE), e0 = exs[0], opt3 = (L) => (L || []).map((x) => [x[0], esc(x[1])]);
+      const nums = (L, d) => { const a = (L || []).map(Number).filter((x) => x > 0).sort((x, y) => x - y); return a.length ? a : d; }, WW = nums(G.whenWeeks, [2, 4, 8, 13, 26, 52]), HP = nums(G.hpdOptions, [0.5, 1, 2, 3]);
+      const mkW = (w) => (w >= 52 ? TX0.mkYear : w < 8 ? TX0.mkWeek.replace('{so}', w) : TX0.mkMon.replace('{so}', Math.round(w / 4.33))), mkH = (n) => (n < 1 ? TX0.min.replace('{so}', Math.round(n * 60)) : TX0.hour.replace('{so}', h(n)));
+      /* Thanh trượt theo mốc như app (.gl-sl): thanh chạy theo thứ tự mốc nên các mốc cách đều; marks = mốc có nhãn dưới thanh */
+      const slider = (k, L, cur, label, marks, mk) => { const n = L.length - 1, i = L.reduce((b, x, j) => (Math.abs(x - cur) < Math.abs(L[b] - cur) ? j : b), 0), at = (j) => (n ? j / n * 100 : 0);
+        return `<div class="pl-sl" data-pl="sl-${k}"><output class="pl-slv" aria-live="off" for="pl-${k}" data-pl="o-${k}"></output><input type="range" class="pl-range" id="pl-${k}" min="0" max="${n}" step="1" value="${i}" data-k="${k}" data-stops="${L.join(',')}" aria-label="${label}" style="--p:${at(i)}%"><div class="pl-ticks" aria-hidden="true">${L.map((v, j) => (marks.includes(v) ? `<span class="${j === 0 ? 'l' : j === n ? 'r' : ''}" style="left:${at(j)}%">${esc(mk(v))}</span>` : '')).join('')}</div></div>`; };
+      return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
+  <form class="pl-in" onsubmit="return false" aria-label="${UT(S + 'formL', 'Câu hỏi để chọn lộ trình')}">
+    ${exs.length < 2 ? '' : seg('exam', UT(S + 'lbEx', 'Bạn thi gì?'), exs.map((e) => [e, e]), e0)}
+    ${seg('goal', UT(S + 'lbGoal', 'Bạn cần đầu ra nào?'), [], '')}
     <div class="row2">
-      <div class="field"><label for="pl-date">${UT('sections.lap-lo-trinh.lbDate', 'Ngày thi')}</label><input id="pl-date" type="date" data-k="date"><small class="muted"${K('sections.lap-lo-trinh.dateHint')}>${T(U('sections.lap-lo-trinh.dateHint', 'Chưa có thì bỏ trống.'))}</small></div>
-      <div class="field"><label for="pl-min">${UT('sections.lap-lo-trinh.lbMin', 'Học mỗi ngày')}</label><select id="pl-min" data-k="min">${[20, 30, 45, 60, 90].map((n) => `<option value="${n}"${n === 45 ? ' selected' : ''}>${n} ${P(U('sections.lap-lo-trinh.minUnit', 'phút'))}</option>`).join('')}</select></div>
-      <div class="field"><label for="pl-days">${UT('sections.lap-lo-trinh.lbDays', 'Số ngày mỗi tuần')}</label><select id="pl-days" data-k="days"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></div>
+      ${plSel('now', UT(S + 'lbNow', 'Bây giờ bạn đang ở đâu?'), [], '', G.test && G.test.on ? `<small class="muted"><a class="pl-test" data-pl="test" href="${APP}#/kiem-tra-dau-vao/${e0.toLowerCase()}" target="_blank" rel="noopener" data-track="app">${UT(S + 'testBtn', 'Chưa chắc? Làm bài kiểm tra {phut} phút').replace('{phut}', G.test.minutes)}</a></small>` : '')}
+      ${plSel('pace', UT(S + 'lbPace', 'Bạn muốn đi thế nào?'), (G.paceOptions || []).map((x) => [x[0], x[1]]), 'mid')}
     </div>
+    <div class="pl-when">${seg('whenMode', UT(S + 'lbWhen', 'Khi nào bạn thi?'), [['range', UT(S + 'whenRange', 'Chọn khoảng')], ['date', UT(S + 'whenDate', 'Có ngày thi')], ['none', UT(S + 'whenNone', 'Chưa có lịch')]], 'range')}
+      ${slider('when', WW, 10, UT(S + 'lbWhen', 'Khi nào bạn thi?'), [WW[0], 13, 52], mkW)}<input id="pl-date" type="date" data-k="date" aria-label="${UT(S + 'lbDate', 'Ngày thi')}" hidden><small class="muted" data-pl="dh" hidden></small></div>
+    <div class="field"><label for="pl-hpd">${UT(S + 'lbMin', 'Mỗi ngày bạn học được bao lâu?')}</label>${slider('hpd', HP, 1.5, UT(S + 'lbMin', 'Mỗi ngày bạn học được bao lâu?'), [0.5, 1, 2, 4], mkH)}</div>
+    ${seg('focus', UT(S + 'lbFocus', 'Bạn muốn học theo cách nào?'), opt3(G.focusOptions), 'app')}
+    <p class="pl-hint" data-pl="hint" hidden></p>
   </form>
-  <div class="pl-out" aria-live="polite">
-    <div class="pl-say say">${art(DEF, 'think')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-pl="say"${K('sections.lap-lo-trinh.sayStart')}>${T(U('sections.lap-lo-trinh.sayStart', 'Chọn thông tin bên trái, mình tính lộ trình liền.'))}</span></p></div>
+  <div class="pl-out">
+    <div class="pl-top" aria-live="polite"><span class="tag" data-pl="tag"></span><h3 class="pl-vh" data-pl="vh">${UT(S + 'sayStart', 'Trả lời các câu hỏi, gói gợi ý hiện ở đây.')}</h3><p class="muted" data-pl="vt"></p></div>
+    <div class="pl-pc" data-pl="pcbox"><b data-pl="pct"></b><div><span data-pl="pcl"></span><i class="pl-bar"><i data-pl="bar"></i></i><small class="muted" data-pl="more"></small></div></div>
     <ol class="pl-path" data-pl="path"></ol>
-    <div class="pl-num"><div><b data-pl="sessions">0</b>${UT('sections.lap-lo-trinh.nSessions', 'buổi học')}</div><div><b data-pl="weeks">0</b>${UT('sections.lap-lo-trinh.nWeeks', 'tuần với nhịp này')}</div><div><b data-pl="left">–</b>${UT('sections.lap-lo-trinh.nLeft', 'tuần đến ngày thi')}</div></div>
-    <div class="pl-verdict" data-pl="verdict" hidden><b class="pl-vh" data-pl="vh"></b><span data-pl="vt"></span></div>
-    <div class="pl-pick" data-pl="pick" hidden><span class="pl-pick-l"${K('sections.lap-lo-trinh.pickLabel')}>${T(s.pickLabel || 'Gói gợi ý cho lộ trình này')}</span><div class="pl-pick-r"><span><b data-pl="pk-name"></b><small data-pl="pk-why"></small></span><b class="pl-pick-p" data-pl="pk-price"></b></div></div>
-    <p class="muted pl-note"${K('sections.lap-lo-trinh.note')}>${T(s.note)}</p>
-    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta" data-pop="">${ic('chat', 18)}<span${K('sections.lap-lo-trinh.btn')}>${T(s.btn)}</span></a></div>
+    <div class="pl-num"><div><b data-pl="hours"></b><span data-pl="lh"></span></div><div><b data-pl="weeks"></b><span data-pl="lw"></span></div><div><b data-pl="sessions"></b><span data-pl="ls"></span></div></div>
+    <div class="pl-ad" data-pl="adbox"><h4${K(S + 'adH')}>${UT(S + 'adH', 'Muốn chắc hơn, nhanh hơn?')}</h4><div data-pl="ads"></div><p class="muted" data-pl="adn"></p></div>
+    <div class="pl-pick" data-pl="pick"><span class="pl-pick-l"${K(S + 'pickLabel')}>${T(s.pickLabel || 'Gói app gợi ý')}</span><div class="pl-pick-r"><span><b data-pl="pk-name"></b><small data-pl="pk-why"></small></span><b class="pl-pick-p" data-pl="pk-price"></b></div></div>
+    <p class="pl-open" data-pl="open" hidden></p>
+    <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta" data-pop="">${ic('chat', 18)}<span${K(S + 'btn')}>${T(s.btn)}</span></a><a class="btn b-o" data-pl="app" href="${APP}#/chon-lo-trinh/${e0.toLowerCase()}" target="_blank" rel="noopener" data-track="app">${UT(S + 'btnApp', 'Xem đủ trong app')}</a></div>
+    <p class="muted pl-note"${K(S + 'note')}>${T(s.note)}</p>
   </div>
-  <script type="application/json" data-plan-data>${planData()}</script>
+  <script type="application/json" data-plan-data>${planData(exs)}</script>
 </div>`; };
 
     /* Quy đổi điểm VSTEP: trung bình 4 kỹ năng, làm tròn đến 0,5; xếp bậc theo bảng Quy đổi điểm của app */
@@ -733,7 +755,7 @@ ${body}
 ${popBlock(exam || (EX_RE.test(navKey.toUpperCase()) ? navKey.toUpperCase() : ''))}
 ${fabBlock()}
 ${ckBar(pre)}
-<script src="${pre}assets/js/site.js?v=${vq('assets/js/site.js')}" defer></script>
+${body.includes('data-planner') ? `<script src="${pre}assets/js/goal-calc.js?v=${vq('assets/js/goal-calc.js')}" defer></script>\n` : ''}<script src="${pre}assets/js/site.js?v=${vq('assets/js/site.js')}" defer></script>
 </body>
 </html>
 `;
@@ -788,7 +810,7 @@ ${ckBar(pre)}
     const modSec = () => on('module') && (D.modules || []).length ? sec('module', 'module', modBlock()) : '';
     const faqFor = (ex) => {
       const own = ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, i, `exams.${ex}.faq`]) : [];
-      const all = (C.faq || []).map((f, i) => [f, i, 'faq']).filter(([f]) => !(ex && (f.homeOnly || String(f.skip || '').includes(ex))));
+      const all = (C.faq || []).map((f, i) => [f, i, 'faq']).filter(([f]) => !XOFF.includes(f.only) && !(ex && (f.homeOnly || String(f.skip || '').includes(ex))));
       return own.concat(all).map(([f, i, b]) => [noTry(f), i, b]);
     };
     /* Nút đăng ký giữa trang: đặt ở chỗ người đọc vừa có lý do muốn mua (cùng kiểu dòng Chưa chắc ở Học phí). Sửa ở Quản trị web › Khối giá & đăng ký › Nút đăng ký giữa trang */
@@ -832,11 +854,11 @@ ${ckBar(pre)}
   <div class="devices">${device(H.imgLaptop || 'may-tinh/trang-chu', 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi, bạn đồng hành', true, false)}${device(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', true)}<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p></div>
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}</div>
+${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
 ${gameSec()}
 ${guideSec()}
 ${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g${EXS.length > 2 ? 3 : 2} exams">${EXS.map(exCard).join('')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
 ${middle('')}
-${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
 ${revSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true }) : ''}
 ${mentorSec()}

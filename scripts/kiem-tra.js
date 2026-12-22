@@ -16,7 +16,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const FAKE_API = (u) => /\/api\/me/.test(u) ? { user: { id: 'u1', username: 'admin', name: 'Kiểm tra', role: 'admin', mustChange: false } }
   : /\/api\/content/.test(u) ? { draft: null, published: null, live: null, versions: [] }
   : /\/api\/leads/.test(u) ? { leads: [] } : /\/api\/users/.test(u) ? { users: [] } : { ok: true };
-const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'toeic/index.html', 'chinh-sach-bao-mat/index.html'];
+const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'toeic/index.html', 'chinh-sach-bao-mat/index.html'].filter((p) => !/^(vstep|aptis|toeic)\//.test(p) || require('fs').existsSync(require('path').join(__dirname, '..', p))); /* kỳ thi đang ẩn thì không có trang */
 /* Landing quảng cáo (Quản trị web › Landing quảng cáo): lấy đúng các landing vừa dựng trong thư mục landing/.
    Kiểm không lỗi JS, có form gửi /api/leads, noindex, không bánh răng, không tràn ngang; rồi kiểm khung xem trước trong Quản trị web. */
 const LDIR = path.join(ROOT, 'landing');

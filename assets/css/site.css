@@ -520,18 +520,14 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden}
 .pl-in{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:center;gap:18px;border-right:1px solid var(--line)}
 .pl-out{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acT) 70%,var(--card)),var(--card) 60%)}
-.pl-say .mascot{width:56px;height:56px}
 .pl-path{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:0}
 .pl-path li{display:flex;align-items:center;gap:8px}
 .pl-path li .tag{font-size:14px;padding:6px 12px}
 .pl-path li svg{width:14px;height:14px;color:var(--faint)}
 .pl-num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pl-num div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
-.pl-num b{font-size:26px;color:var(--acI);line-height:1.15}
+.pl-num b{font-size:22px;color:var(--acI);line-height:1.15}
 .pl-num span{font-size:12.5px;color:var(--mute)}
-.pl-verdict{display:flex;gap:8px;padding:10px 14px;border-radius:12px;font-size:14.5px;font-weight:500}
-.pl-verdict.ok{background:var(--grnT);color:var(--grnI)}.pl-verdict.mid{background:var(--ambT);color:var(--amb)}.pl-verdict.no{background:var(--redT);color:var(--redI)}
-.pl-verdict svg{flex:none;margin-top:2px}
 .pl-note{font-size:13px}
 .pl-out .acts{margin-top:0}
 @media (max-width:860px){.planner{grid-template-columns:1fr}.pl-in{border-right:0;border-bottom:1px solid var(--line)}}
@@ -823,19 +819,46 @@ input[type=checkbox]+.sh-tx{}
 .plans.g3 .plan.best>.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;box-shadow:0 6px 14px -6px var(--ac)}
 @media (min-width:641px) and (max-width:1000px){.plans.g3{grid-template-columns:1fr}.plan.best{transform:none}}
 /* Lập lộ trình: kết quả dễ đọc lướt (nhãn kết luận to, gói gợi ý có giá rõ) */
+/* Lập lộ trình theo mục tiêu (22/12/2026): câu hỏi bên trái, kết quả và gói gợi ý bên phải */
+.pl-top{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.pl-top p{font-size:14.5px;margin:0}
+.pl-t-ok{background:var(--grnT);color:var(--grnI)}.pl-t-mid{background:var(--ambT);color:var(--amb)}.pl-t-no{background:var(--redT);color:var(--redI)}
+.pl-pc{display:flex;gap:16px;align-items:flex-start;--pc:var(--grnI)}.pl-pc.mid{--pc:var(--amb)}.pl-pc.no{--pc:var(--redI)}
+.pl-pc>b{font-size:44px;line-height:1;color:var(--pc);min-width:104px}.pl-pc>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14.5px}.pl-pc small{font-weight:400;font-size:12.5px;line-height:1.45}
+.pl-bar{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.pl-bar i{display:block;height:100%;border-radius:99px;background:var(--pc);transition:width .3s}
+.pl-ad h4{font-size:15px;margin:0 0 8px}.pl-ad>div{display:flex;flex-direction:column;gap:8px}.pl-ad p{font-size:13px;margin:8px 0 0}
+.pl-ad[hidden],.pl-open[hidden],.pl-hint[hidden],.pl-in input[hidden]{display:none}
+.pl-opt{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}.pl-opt.on{background:var(--acT)}
+.pl-opt input{width:18px;height:18px;flex:none;accent-color:var(--acI)}.pl-opt>span{display:flex;flex-direction:column;flex:1;min-width:0;font-size:14.5px}.pl-opt small{font-size:12.5px;color:var(--mute)}
+.pl-opt>.pl-gain{flex:none;text-align:right;color:var(--grnI)}
+.pl-wait>:not(.pl-top){display:none}
+@media (max-width:520px){.pl-in .row2 .field{grid-column:1/-1}.pl-in select{padding-left:12px;padding-right:4px}}
+@media (max-width:400px){.pl-when .sh-seg.sm button{font-size:12px!important;padding:8px 0!important}}
+@media (min-width:861px){.pl-in .sh-seg.sm button{min-height:40px}}
+/* Thanh trượt theo mốc: cùng kiểu .gl-sl của app, màu trung tính để nút gửi vẫn là điểm nhấn */
+.pl-when{display:flex;flex-direction:column;gap:8px}.pl-sl{display:flex;flex-direction:column;gap:2px}.pl-sl[hidden]{display:none}.pl-slv{font-size:17px;font-weight:600}
+.pl-in input.pl-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.pl-range::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
+.pl-range::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
+.pl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
+.pl-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
+.pl-in input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
+.pl-ticks{position:relative;height:18px;margin:0 13px;font-size:12px;color:var(--mute)}
+.pl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pl-ticks span.l{transform:translateX(-13px)}.pl-ticks span.r{transform:translateX(calc(-100% + 13px))}
+.pl-hint,.pl-open{font-size:13.5px;margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
+/* Mọi hàng câu hỏi cùng bề rộng, ô chọn thẳng đáy dù nhãn dài ngắn khác nhau */
+.pl-in .sh-seg.sm{display:flex;flex-wrap:nowrap}.pl-in .sh-seg.sm button{flex:1 1 0;padding:8px 6px;justify-content:center;text-align:center}.pl-in .row2{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.pl-in .sh-seg button:disabled{opacity:.45;cursor:not-allowed}.pl-in input[type=date]{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--line2,var(--line));border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 .pl-in{justify-content:flex-start}
-.pl-verdict{flex-direction:column;gap:2px;padding:12px 16px}
-.pl-vh{font-size:17px;line-height:1.3}
-.pl-verdict span{font-size:14px;font-weight:500;opacity:.9}
+.pl-vh{font-size:20px;line-height:1.3;margin:0}
 .pl-pick{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-radius:12px;background:var(--acT)}
 .pl-pick[hidden]{display:none}
 .pl-pick-l{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acI)}
 .pl-pick-r{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pl-pick-r>span{display:flex;flex-direction:column;min-width:0}
 .pl-pick-r b{font-size:16px}.pl-pick-r small{font-size:13px;color:var(--mute)}
-.pl-pick-p{font-size:22px!important;color:var(--acI);white-space:nowrap}
+.pl-pick-p{flex:none;font-size:22px!important;color:var(--acI);white-space:nowrap}
 .pl-pick-p s{font-size:13px;color:var(--mute);font-weight:500;margin-right:4px}
-@media (max-width:520px){.pl-pick-r{flex-direction:column;align-items:flex-start}}
+@media (max-width:520px){.pl-num div{padding:10px}.pl-num b{font-size:17px}.pl-when .sh-seg.sm button{padding:8px 2px;font-size:13px;white-space:nowrap}.pl-pc>b{font-size:36px;min-width:84px}.pl-pick-r{flex-direction:column;align-items:flex-start}}
 /* Khối Mentor: dùng lại .feat + .stage + .co như các khối tính năng */
 .mt-feat{padding-top:0}
 .mt-stage{min-height:300px}
@@ -1295,6 +1318,8 @@ html:not(.js) .ci-go{display:none}
 /* Form gọn (anh duyệt 17/12): popup mở từ nút tư vấn chỉ hỏi tên, số Zalo, kỳ thi không bắt buộc; ô tích Xem giá và chọn gói luôn (đầu form) hiện đủ câu hỏi, bỏ tích thì thu gọn */
 .lp-pick,.lp-f>.lp-q.lp-q-ex2{display:none}
 .lp-slim .lp-f>.lp-q:not(.lp-q-ex2),.lp-slim .lp-slot,.lp-slim .lp-code,.lp-slim .lp-note-f,.lp-slim .agree-st,.lp-slim .lp-cart,.lp-slim [data-lp-hold]{display:none}
+.lp-other{display:none;margin:0}.lp-other .b-link{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;color:var(--mute);text-decoration:underline;cursor:pointer}.lp-plan .lp-sub{display:none}.lp-plan .lp-other{display:block}
+.lp-plan .lp-f>.lp-q,.lp-plan .lp-slot{display:none} /* gói từ khối Chọn lộ trình: đã trả lời rồi, không hỏi lại; tên và giá ở dòng tổng */
 .lp-slim .lp-f>.lp-q.lp-q-ex2{display:block;margin-top:14px}
 .lp2.lp-slim .lp-q-ex2 .lp-l2{padding-left:0}
 @media (max-width:520px){.lp2.lp-slim .lp-sub{display:block}}
