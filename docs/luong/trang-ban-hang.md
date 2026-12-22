@@ -104,3 +104,10 @@ Thêm kỳ thi thứ 4: app có khóa trên `main` đã build; thêm `exams.<K�
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
 
 Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: `luong/seo-do-luong-fanpage.md`.
+
+## Khối Giáo viên và cơ sở (22/12/2026)
+
+- `teamSec` trong `scripts/render.js`, class `.tm*` trong `site.css`, dữ liệu `team.teachers`, `team.places` và `sections.doi-ngu` của `src/noi-dung.json`. Có ở trang chủ, trang kỳ thi (trước Học phí) và mọi landing (trước Hỏi đáp). Chưa có ảnh thì tự ẩn.
+- Ảnh ở `assets/img/trung-tam/`, lấy từ https://ieltsthetutors.edu.vn (trang Đội ngũ giáo viên, trang từng cơ sở). Tên, điểm, bằng cấp chép nguyên văn; chỉ dùng người đang có ở trang Đội ngũ giáo viên của họ. Có người nghỉ hay đổi điểm thì sửa theo.
+- Nhiều ảnh nội thất cơ sở 2, 3, 4, 5 trên web trung tâm là hình dựng 3D: không dùng, chỉ lấy ảnh chụp thật.
+- Các thầy cô dạy IELTS tại trung tâm: giữ câu dẫn nói rõ họ không trực tiếp đứng lớp trên app.

@@ -1735,6 +1735,23 @@ main .sec-h.c{text-align:left;margin-left:0}
 @media (min-width:1024px){.top .wrap{gap:12px}.nav{gap:2px}.nav a{padding:0 12px}}
 /* .nav-min: site.js gắn khi đo thấy hàng menu không đủ chỗ (chữ menu dài hơn, máy phóng to chữ) */
 .nav-min .nav{display:none}.nav-min .mnav{display:block;order:1;margin-left:auto}.nav-min .top .cta{order:2}.nav-min .nav-gear{order:3}
+/* Giáo viên và cơ sở: ảnh thật. Ảnh gốc giáo viên chỉ cao 300px nên để khung nhỏ cho nét */
+.tm-l,.tm-l ul,.tm-p{list-style:none;margin:0;padding:0}
+.tm-l{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tm{display:flex;gap:20px;padding:0;overflow:hidden;align-items:stretch}
+.tm img{flex:0 0 150px;width:150px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 100%;background:var(--acT);display:block;align-self:stretch}
+.tm>div{padding:18px 18px 18px 0;min-width:0}
+.tm h3{margin:0;font-size:18px}
+.tm p{margin:2px 0 10px;font-size:14px;color:var(--ink2)}
+.tm-l ul{display:grid;gap:5px;font-size:14.5px;line-height:1.45}
+.tm-l ul li:first-child{font-weight:600}
+.tm-cs{margin-top:40px}
+.tm-cs h3{margin:0 0 16px;font-size:20px}
+.tm-p{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tm-p img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;margin-bottom:8px}
+.tm-p small{display:block;font-size:14px;line-height:1.45;color:var(--ink2)}
+@media(max-width:1000px){.tm-l,.tm-p{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.tm-l::-webkit-scrollbar,.tm-p::-webkit-scrollbar{display:none}.tm{flex:0 0 440px;scroll-snap-align:center}.tm-p li{flex:0 0 260px;scroll-snap-align:center}}
+@media(max-width:760px){.tm{flex:0 0 78%;flex-direction:column;gap:0}.tm img{flex:none;width:100%;height:170px;aspect-ratio:auto;object-fit:contain}.tm>div{padding:14px 16px 18px}.tm-l ul{font-size:14px}.tm-cs{margin-top:28px}.tm-p li{flex-basis:72%}}
 
 /* Khung tóm tắt tư vấn: lời dẫn theo máy (điện thoại nhấn giữ, máy tính Ctrl / ⌘ + V) */
 .zl-pc{display:none}@media (hover:hover) and (pointer:fine){.zl-m{display:none}.zl-pc{display:block}}

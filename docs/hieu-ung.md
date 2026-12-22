@@ -80,7 +80,7 @@ Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ m�
 
 | Clip (`assets/video/`) | Dùng ở |
 |---|---|
-| `hoc-buoi-dien-thoai`, `hoc-buoi-may-tinh`, `doc-hieu-may-tinh`, `so-cau-sai-dien-thoai` | Xem app chạy (trang chủ), ảnh điện thoại đầu trang chủ, trang kỳ thi |
+| `hoc-buoi-dien-thoai`, `hoc-buoi-may-tinh`, `doc-hieu-may-tinh`, `so-cau-sai-dien-thoai` | Xem app chạy (trang chủ), ảnh điện thoại đầu trang chủ, trang kỳ thi. Hai clip `hoc-buoi-*` quay trang Mini-test nhiều câu của VSTEP B1 buổi 5 (hàm `lessonRun` trong `record-clips.js`), vì buổi học của app nay lấy nội dung từ OLMS và không còn mở đầu bằng thẻ từ |
 | `thi-thu-vstep-dien-thoai`, `thi-thu-aptis-dien-thoai` (mới 17/12) | Thẻ "Thi thử bấm giờ" landing Đăng ký nhanh, bước Thi thử landing Một buổi học, mọi chỗ dùng ảnh `dien-thoai/thi-thu-*` trừ màn đầu |
 | `video-toeic-dien-thoai` (22/12) | Khối Video tương tác và khung điện thoại đầu trang TOEIC: video chạy, dừng hỏi, trả lời sai, rẽ sang đoạn giảng lại |
 | `thi-thu-vstep-may-tinh`, `thi-thu-aptis-may-tinh`, `lo-trinh-may-tinh` (17/12, lần 3) | Khối tính năng Thi thử, Lộ trình (khung laptop) trang VSTEP, APTIS |

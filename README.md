@@ -112,7 +112,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 - *Khối giới thiệu app*: Học thử, Học từng bước và Mentor, Chọn kỳ thi, Vì sao hay bỏ dở, Bên trong app, Một buổi học, Tính năng chi tiết, Tiện ích, **Khối Bạn đồng hành** (chỉ chữ của khối trên web; tên, tính cách, hình các bé vẫn sửa ở admin app › Trải nghiệm học viên › Bạn đồng hành), Các khóa và cấu trúc đề.
 - *Khối giá & đăng ký*: Học phí, Chọn lộ trình, Module mua thêm, Popup & form đăng ký, Nút đăng ký giữa trang.
 - *Ưu đãi & ra mắt*: **Early bird trên web** (chế độ theo app hoặc riêng cho web; Early bird của app ở admin app › Bán hàng › Early bird), Ra mắt app.
-- *Khối uy tín & hỏi đáp*: Cảm nhận học viên, Hỏi đáp, Khối Đăng ký cuối trang.
+- *Khối uy tín & hỏi đáp*: Cảm nhận học viên, Giáo viên và cơ sở, Hỏi đáp, Khối Đăng ký cuối trang.
 - *Landing quảng cáo* (17/12/2026): Tất cả landing (`#/landing`: bảng, số đăng ký, thêm theo mẫu, nhân bản, xóa) và mỗi landing một trang sửa (`#/lp-<thứ tự>`). Xem `docs/landing-quang-cao.md`.
 - *Cài đặt*: như cũ, thêm **Thư viện ảnh** (17/12/2026). Mọi ô ảnh (logo, biểu tượng tab, ảnh chia sẻ link, ảnh khối, ảnh landing, ảnh học viên) có nút **Tải ảnh lên** và **Ảnh đã tải**: tự nén, cắt đúng cỡ, không phải sửa repo (`docs/anh-tai-len.md`). Ô **Địa chỉ app học** ở Liên kết và form là chỗ duy nhất giữ địa chỉ app (`docs/bao-tri.md` mục 7).
 Đường dẫn từng trang (`#/<id>`) giữ nguyên nên link cũ vẫn mở đúng chỗ. Tên menu của admin app đổi cùng ngày, xem `docs/02-ghi-chu-tinh-nang.md` mục "Menu quản trị theo việc" ở repo app.

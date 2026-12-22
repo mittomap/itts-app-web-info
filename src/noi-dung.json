@@ -1131,9 +1131,9 @@
    "on": true,
    "eyebrow": "",
    "eyebrowExam": "",
-   "h2": "Mỗi buổi gồm 5 phần ngắn, học lần lượt",
+   "h2": "Mỗi buổi chia thành nhiều phần ngắn, học lần lượt",
    "p": "Mỗi buổi đi từ từ vựng, ngữ pháp tới bài làm đúng dạng đề, nên học xong là làm thử được ngay dạng câu đó.",
-   "pExam": "4 phần đầu giúp bạn nắm kiến thức, phần cuối luyện đúng dạng câu {ex} kèm mẹo làm bài.",
+   "pExam": "Các phần đầu giúp bạn nắm từ vựng, ngữ pháp, kỹ năng; các phần sau luyện đúng dạng câu {ex} kèm mẹo làm bài.",
    "home": false,
    "mobile": "fold"
   },
@@ -1389,6 +1389,14 @@
    "h2": "Tự học, nhưng không phải một mình",
    "p": "Cần người kèm thì thêm Mentor vào lộ trình: {thangMentor} tháng hỏi bài, chữa bài ngắn không giới hạn lượt.",
    "mobile": "show"
+  },
+  "doi-ngu": {
+   "on": true,
+   "mobile": "",
+   "eyebrow": "",
+   "h2": "Trung tâm phía sau app ITTs",
+   "p": "Đây là các thầy cô đang dạy IELTS tại The Tutors, trung tâm làm ra app ITTs. Phần học trên app là tự học theo lộ trình, các thầy cô này không trực tiếp dạy bạn trên app.",
+   "placesH": "Các cơ sở của trung tâm"
   }
  },
  "pains": [
@@ -1437,16 +1445,16 @@
  ],
  "steps": [
   {
-   "b": "Từ vựng",
-   "s": "Đoán nghĩa từ qua câu ví dụ, lật thẻ để kiểm tra"
-  },
-  {
-   "b": "Tự tìm quy tắc",
-   "s": "Tự rút ra quy tắc từ ví dụ trước khi vào bài"
+   "b": "Từ vựng, phát âm",
+   "s": "Lật thẻ, nghe và đọc theo từ mới của buổi"
   },
   {
    "b": "Ngữ pháp",
-   "s": "Bảng ngữ pháp và những lỗi người Việt hay mắc"
+   "s": "Bảng ngữ pháp ngắn và những lỗi người Việt hay mắc"
+  },
+  {
+   "b": "Đọc, nghe, nói, viết",
+   "s": "Bài đọc, bài nghe theo chủ đề của buổi, có bài mẫu để so"
   },
   {
    "b": "Luyện tập",
@@ -1470,7 +1478,7 @@
     "Học buổi nào trước cũng được khi gói còn hạn"
    ],
    "img": "dien-thoai/buoi-hoc",
-   "alt": "Học một buổi trên điện thoại: lật thẻ từ vựng",
+   "alt": "Học một buổi trên điện thoại: làm bài ôn đầu buổi",
    "chips": [
     "**+5 XP** xem hết thẻ",
     "Flashcard · Đúng / Sai · Nối cặp · Đọc to…"
@@ -2119,7 +2127,7 @@
      "icon": "device",
      "tone": "",
      "h": "Mở link là học",
-     "p": "Không cần cài đặt, học trên điện thoại hay máy tính, mỗi buổi khoảng {mins} phút.",
+     "p": "Không cần cài đặt, học trên điện thoại hay máy tính, mỗi buổi chia thành nhiều phần ngắn.",
      "img": "dien-thoai/buoi-hoc"
     },
     {
@@ -2159,12 +2167,12 @@
    "endP": "Để lại số Zalo, tư vấn viên gợi ý lộ trình cho bạn và chỉ cách vào học thử buổi đầu.",
    "btn": "Nhận tư vấn miễn phí",
    "seoTitle": "Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs",
-   "seoDesc": "Mở app là biết hôm nay học gì: một buổi khoảng {mins} phút, đề luyện có giải thích, câu sai tự gom lại. Xem một buổi học diễn ra thế nào.",
+   "seoDesc": "Mở app là biết hôm nay học gì: buổi học chia thành nhiều phần ngắn, đề luyện có giải thích, câu sai tự gom lại. Xem một buổi học diễn ra thế nào.",
    "shareTitle": "Bận cả ngày, tối về vẫn luyện thi VSTEP, APTIS được",
-   "shareDesc": "Mở app là biết hôm nay học gì: một buổi khoảng {mins} phút, câu sai tự gom lại để làm lại.",
+   "shareDesc": "Mở app là biết hôm nay học gì: buổi học chia thành nhiều phần ngắn, câu sai tự gom lại để làm lại.",
    "ogTag": "Một buổi học trên app",
    "ogH": "Bận cả ngày, tối về vẫn *luyện thi* được",
-   "ogSub": "{mins} phút/buổi · Học tiếp chỗ dừng · Câu sai tự gom lại",
+   "ogSub": "Buổi học chia phần ngắn · Học tiếp chỗ dừng · Câu sai tự gom lại",
    "h1": "Bận cả ngày, tối về vẫn luyện thi *VSTEP*, *APTIS* được",
    "lead": "Không cần đến lớp, không phải tự soạn lộ trình. Xem một buổi học trong app rồi tự quyết.",
    "btn2": "Xem một buổi học",
@@ -2172,7 +2180,7 @@
    "heroSay": "Tối nay mình học 1 buổi thôi nha!",
    "stepsEyebrow": "",
    "stepsH2": "Một buổi học trong app",
-   "stepsP": "Quay từ app thật. Mỗi buổi khoảng {mins} phút, trên điện thoại hay máy tính.",
+   "stepsP": "Quay từ app thật. Mỗi buổi chia thành nhiều phần ngắn, học trên điện thoại hay máy tính.",
    "steps": [
     {
      "t": "Bước 1",
@@ -2266,12 +2274,12 @@
    "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors",
    "seoDesc": "Lộ trình {ex} từ nền A1 tới B1, B2: {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn miễn phí.",
    "shareTitle": "Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app",
-   "shareDesc": "Mỗi buổi khoảng {mins} phút, {practice} đề luyện đúng dạng {ex}, thi thử bấm giờ.",
+   "shareDesc": "Mỗi buổi chia thành nhiều phần ngắn, {practice} đề luyện đúng dạng {ex}, thi thử bấm giờ.",
    "ogTag": "Luyện thi {ex}",
    "ogH": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
    "ogSub": "Từ nền A1 tới B1, B2 · {practice} đề luyện · Thi thử bấm giờ",
    "h1": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
-   "lead": "Luyện 4 kỹ năng đúng dạng đề {ex}, mỗi buổi khoảng {mins} phút trên điện thoại hoặc máy tính. Thi thử bấm giờ để biết mình gần bậc nào, còn yếu phần nào.",
+   "lead": "Luyện 4 kỹ năng đúng dạng đề {ex}, mỗi buổi chia thành nhiều phần ngắn, học trên điện thoại hoặc máy tính. Thi thử bấm giờ để biết mình gần bậc nào, còn yếu phần nào.",
    "btn2": "Xem lộ trình {ex}",
    "checks": [
     "Nghe, Đọc chấm ngay, giải thích từng câu",
@@ -2408,5 +2416,80 @@
   "no": "Từ chối",
   "yes": "Đồng ý",
   "open": "Cài đặt cookie"
+ },
+ "team": {
+  "teachers": [
+   {
+    "on": true,
+    "name": "Nguyễn Lê Minh Chí",
+    "info": "CEO & Founder IELTS The Tutors",
+    "facts": [
+     "8.0 IELTS Overall",
+     "Hơn 7 năm kinh nghiệm giảng dạy IELTS",
+     "Chứng chỉ Giảng dạy Sư phạm TESOL (Do Hội đồng Canada cấp)"
+    ],
+    "photo": "assets/img/trung-tam/gv-nguyen-le-minh-chi.webp"
+   },
+   {
+    "on": true,
+    "name": "Phan Trung Chính",
+    "info": "Giáo viên tại IELTS The Tutors",
+    "facts": [
+     "8.0 IELTS Overall",
+     "Hơn 8 năm kinh nghiệm giảng dạy IELTS và tiếng Anh",
+     "Chứng chỉ CELTA - Certificate in Teaching English, University of Cambridge"
+    ],
+    "photo": "assets/img/trung-tam/gv-phan-trung-chinh.webp"
+   },
+   {
+    "on": true,
+    "name": "Lê Trọng Tín",
+    "info": "Giáo viên tại IELTS The Tutors",
+    "facts": [
+     "8.0 IELTS Overall",
+     "Hơn 6 năm kinh nghiệm giảng dạy IELTS và tiếng Anh",
+     "Chứng chỉ TESOL 120H"
+    ],
+    "photo": "assets/img/trung-tam/gv-le-trong-tin.webp"
+   },
+   {
+    "on": true,
+    "name": "Lê Thuỷ Nguyên",
+    "info": "Cố vấn học tập",
+    "facts": [
+     "8.5 IELTS Listening",
+     "Hơn 4 năm kinh nghiệm giảng dạy IELTS",
+     "Cử nhân Loại Giỏi Sư Phạm Anh - Trường Đại học Sư phạm"
+    ],
+    "photo": "assets/img/trung-tam/gv-le-thuy-nguyen.webp"
+   }
+  ],
+  "places": [
+   {
+    "on": true,
+    "name": "04 Trần Văn Giáp, phường Phú Thạnh (cũ: Q. Tân Phú)",
+    "photo": "assets/img/trung-tam/co-so-1.webp"
+   },
+   {
+    "on": true,
+    "name": "18 Thống Nhất, phường Phú Thọ Hòa (cũ: Q. Tân Phú)",
+    "photo": "assets/img/trung-tam/co-so-2.webp"
+   },
+   {
+    "on": true,
+    "name": "60/2A Ung Văn Khiêm, phường Thạnh Mỹ Tây (cũ: Q. Bình Thạnh)",
+    "photo": "assets/img/trung-tam/co-so-3.webp"
+   },
+   {
+    "on": true,
+    "name": "85 Trần Minh Quyền, phường Vườn Lài (cũ: Q. 10)",
+    "photo": "assets/img/trung-tam/co-so-4.webp"
+   },
+   {
+    "on": true,
+    "name": "379 Nguyễn Trọng Tuyển, phường Tân Sơn Hòa (cũ: Q. Tân Bình)",
+    "photo": "assets/img/trung-tam/co-so-5.webp"
+   }
+  ]
  }
 }
