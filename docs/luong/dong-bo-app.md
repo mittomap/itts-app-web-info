@@ -16,6 +16,10 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 - Trùng tên, đừng nhầm: "Yêu cầu tư vấn" (Quản trị web: bảng `web_leads`; admin app: `A.consults()` lưu trên máy), "Tổng quan", "Sửa trực tiếp", "Early bird" có ở cả hai admin; file `admin.js`, `admin.css`, `render.js` có ở cả hai repo; app build bằng `scripts/build.sh`, web bằng `scripts/build.js`.
 - Tên repo: workflow ghi `mittomap/ITTs-Appweb` (GitHub không phân biệt hoa thường) nhưng thư mục clone trên Linux là `itts-appweb`.
 
+- **Công thức chọn lộ trình**: `src/js/goal-calc.js` + `A.GOAL` của app → `assets/js/goal-calc.js` + `D.goal` (22/12/2026). Đổi tên hàm hay hình dạng kết quả ở app thì sửa khối `data-planner` trong `site.js`.
+- **Kỳ thi đang ẩn**: `A.EXAMS[x].on=false` → `D.examsOff` (xem luồng trang-ban-hang).
+- **Ảnh, clip video TOEIC** chụp từ `buoi-1/phan-2` (video trung tâm tự dựng). KHÔNG chụp `buoi-1/phan-1`, `buoi-2`: video thử của kênh khác.
+
 ## File
 
 | Đường dẫn | Lo việc gì |

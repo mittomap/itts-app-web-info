@@ -70,7 +70,7 @@
   "vstep": "Luyện thi VSTEP",
   "aptis": "Luyện thi APTIS",
   "toeic": "Luyện thi TOEIC",
-  "planner": "Lập lộ trình",
+  "planner": "Chọn lộ trình",
   "price": "Học phí",
   "faq": "Hỏi đáp",
   "cta": "Đăng ký tư vấn",
@@ -95,7 +95,7 @@
   "ogShot2": "buoi-hoc",
   "eyebrow": "VSTEP, APTIS, TOEIC by {brand}",
   "h1": "Luyện thi *VSTEP, APTIS, TOEIC* theo đầu ra và ngày thi của bạn",
-  "lead": "Không cần tìm hiểu từng khóa. Chọn kỳ thi, đầu ra và thời gian bạn có, tư vấn viên gợi ý nên học bao lâu và gói nào vừa đủ.",
+  "lead": "Không cần tìm hiểu từng khóa. Chọn kỳ thi, đầu ra và thời gian bạn có, app gợi ý nên học bao lâu và gói nào vừa đủ.",
   "btnZalo": "Đăng ký tư vấn",
   "btnTry": "Học thử vài câu",
   "checks": [
@@ -647,7 +647,7 @@
     "on": true,
     "eyebrow": "Video tương tác",
     "h2": "Sai câu nào, xem lại đúng đoạn đó",
-    "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có một buổi mẫu, chưa có tiếng.",
+    "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có vài buổi mẫu của khóa 450; video trong hình là bản mẫu, chưa có tiếng.",
     "steps": [
      {
       "icon": "play",
@@ -671,7 +671,7 @@
     "img": "dien-thoai/toeic-video",
     "alt": "Video TOEIC trong app đang dừng, câu hỏi trượt lên để học viên trả lời",
     "btn": "Xem buổi mẫu trong app",
-    "hash": "#/khoa-hoc/toeic-450/buoi-1",
+    "hash": "#/khoa-hoc/toeic-450/buoi-1/phan-2",
     "btnNote": "Khoảng 2 phút, không cần đăng ký"
    },
    "coursesH2": "Chọn khóa theo điểm đang có",
@@ -679,9 +679,8 @@
    "formatH2": "Đề TOEIC Nghe và Đọc: 200 câu trong 120 phút",
    "formatP": "Khóa 450 học Part 1 đến 5 và Part 7; từ khóa 550 có thêm Part 6.",
    "priceH2": "Học một mức điểm hay cả lộ trình TOEIC?",
-   "priceP": "Học phí riêng cho TOEIC, trả một lần. Khóa đang mở dần, bạn hỏi lịch mở bài trước khi thanh toán.",
+   "priceP": "Học phí riêng cho TOEIC, trả một lần. Khóa đang mở dần, thời hạn chỉ tính từ ngày mở đủ bài.",
    "hide": [
-    "lap-lo-trinh",
     "dan-buoc",
     "van-de",
     "xem-app",
@@ -699,7 +698,7 @@
     {
      "g": 1,
      "q": "Khóa TOEIC đã học được ngay chưa?",
-     "a": "Chưa đủ buổi. Các khóa đang mở dần, thẻ từng khóa ghi rõ đã mở bao nhiêu buổi, nhãn Sắp mở là chưa có buổi nào. Bạn xem trước buổi mẫu của TOEIC 450, rồi hỏi tư vấn viên lịch mở bài trước khi thanh toán."
+     "a": "Chưa đủ buổi. Các khóa đang mở dần, thẻ từng khóa ghi rõ có mấy buổi mẫu, nhãn Sắp mở là chưa có buổi nào. Mua sớm thì thời hạn học vẫn chỉ tính từ ngày khóa mở đủ bài (Trọn bộ tính từ khóa mở sau cùng). Bạn xem trước buổi mẫu của TOEIC 450, rồi hỏi tư vấn viên lịch mở bài trước khi thanh toán."
     },
     {
      "g": 1,
@@ -979,6 +978,70 @@
      "n": "Popup: gợi ý ghi chú",
      "k": "leadPop.tvNotePh",
      "v": "Ví dụ: thi tháng 3, cần 550, chưa biết trình độ"
+    },
+    {
+     "n": "Học phí: ý thời hạn của khóa lẻ",
+     "k": "sections.hoc-phi.leItems.0",
+     "v": "1 khóa tùy chọn, thời hạn tính từ ngày khóa mở đủ bài"
+    },
+    {
+     "n": "Học phí: ý thời hạn của Trọn bộ",
+     "k": "sections.hoc-phi.fullItems.0",
+     "v": "Một thời hạn chung cho cả lộ trình, tính từ ngày mở đủ bài"
+    }
+   ],
+   "offText": [
+    {
+     "k": "footer.about",
+     "v": "App tự học của {brand} cho người luyện thi VSTEP, APTIS, học trên điện thoại hoặc máy tính."
+    },
+    {
+     "k": "footer.legal",
+     "v": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi; bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức."
+    },
+    {
+     "k": "home.seoTitle",
+     "v": "App ITTs: luyện thi VSTEP, APTIS trên điện thoại | The Tutors"
+    },
+    {
+     "k": "home.seoDesc",
+     "v": "Chọn đầu ra và ngày thi, app ITTs của The Tutors gợi ý lộ trình, gói học và học phí. VSTEP, APTIS từ A2 đến B2, học trên điện thoại hoặc máy tính."
+    },
+    {
+     "k": "home.shareTitle",
+     "v": "Cần B1 hay B2? Chọn đầu ra, xem ngay lộ trình"
+    },
+    {
+     "k": "home.shareDesc",
+     "v": "Trả lời vài câu là biết cần học bao lâu, có kịp ngày thi không, gói nào vừa đủ. VSTEP, APTIS."
+    },
+    {
+     "k": "home.ogH",
+     "v": "Cần *VSTEP* hay *APTIS*? Chọn đầu ra, xem lộ trình"
+    },
+    {
+     "k": "home.eyebrow",
+     "v": "VSTEP, APTIS by {brand}"
+    },
+    {
+     "k": "home.h1",
+     "v": "Luyện thi *VSTEP, APTIS* theo đầu ra và ngày thi của bạn"
+    },
+    {
+     "k": "home.checks.0",
+     "v": "VSTEP, APTIS từ A2 đến B2"
+    },
+    {
+     "k": "sections.dang-ky.trustText",
+     "v": "Lộ trình VSTEP, APTIS do chính đội ngũ giáo viên trung tâm biên soạn."
+    },
+    {
+     "k": "faq.1.a",
+     "v": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi khóa VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi đó, cùng vài bài đầu của mỗi module. Tạo tài khoản miễn phí để lưu tiến độ và hỏi thử Mentor {freeAsks} câu. Các buổi sau, các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn của kỳ thi đó. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên."
+    },
+    {
+     "k": "faq.4.q",
+     "v": "Tôi nên chọn VSTEP hay APTIS?"
     }
    ]
   }
@@ -1019,7 +1082,7 @@
    "ciPay": "Trả một lần cho cả thời hạn học, không đóng theo tháng.",
    "ciMock": "Mock là bài thi thử đủ cấu trúc đề thật, làm trên máy, có đáp án và tiêu chí chấm.",
    "soonTag": "Sắp mở",
-   "partTag": "Đã mở {so}/{tong} buổi",
+   "partTag": "Có {so} buổi mẫu",
    "linkSoon": "Hỏi lịch mở khóa"
   },
   "cau-truc-de": {
@@ -1110,58 +1173,57 @@
   },
   "lap-lo-trinh": {
    "on": true,
-   "eyebrow": "Lập lộ trình",
-   "h2": "Còn bao lâu đến ngày thi? Xem bạn cần học những gì",
-   "p": "Chọn trình độ, bậc cần đạt và ngày thi để biết nên học khóa nào, bao nhiêu buổi, mấy tuần.",
-   "note": "Ước tính để tham khảo, theo số buổi và thời lượng mỗi khóa. Trong app, lộ trình chia việc từng ngày và tự chỉnh theo nhịp học của bạn.",
-   "btn": "Gửi lộ trình này, nhận tư vấn",
-   "home": false,
-   "h2Exam": "Học bao lâu thì kịp ngày thi {ex}?",
-   "pickLabel": "Gói gợi ý cho lộ trình này",
-   "mobile": "fold",
-   "lbEx": "Kỳ thi",
-   "lbNow": "Trình độ hiện tại",
-   "lbGoal": "Bậc cần đạt",
+   "mobile": "full",
+   "home": true,
+   "eyebrow": "Chọn theo mục tiêu",
+   "h2": "Bạn cần đầu ra nào, thi khi nào? App gợi ý gói vừa đủ",
+   "p": "Trả lời vài câu, bạn biết mỗi ngày nên học bao lâu, khả năng đạt và học phí trọn gói.",
+   "h2Exam": "Học bao lâu thì đạt đầu ra {ex} bạn cần?",
+   "note": "Giờ học và số tuần là ước tính, cùng cách tính với app.",
+   "btn": "Gửi lộ trình, nhận tư vấn",
+   "btnApp": "Xem đủ trong app",
+   "testBtn": "Chưa chắc? Làm bài kiểm tra {phut} phút",
+   "pickLabel": "Gói app gợi ý",
+   "adH": "Muốn chắc hơn, nhanh hơn?",
+   "sayStart": "Trả lời các câu hỏi, gói gợi ý hiện ở đây.",
+   "lbEx": "Bạn thi gì?",
+   "lbGoal": "Bạn cần đầu ra nào?",
+   "lbNow": "Bạn đang ở đâu?",
+   "lbWhen": "Khi nào bạn thi?",
+   "whenDate": "Đã có ngày thi",
    "lbDate": "Ngày thi",
-   "dateHint": "Chưa có thì bỏ trống.",
-   "lbMin": "Học mỗi ngày",
-   "minUnit": "phút",
-   "lbDays": "Số ngày mỗi tuần",
-   "sayStart": "Chọn thông tin bên trái, mình tính lộ trình liền.",
+   "lbMin": "Học tối đa mỗi ngày",
+   "lbPace": "Nhịp học",
+   "lbFocus": "Bạn muốn học theo cách nào?",
+   "tagFree": "Chưa có lịch",
+   "tagOk": "Kịp",
+   "tagTight": "Sát giờ",
+   "tagLate": "Chưa kịp",
+   "pcL": "khả năng đạt {dau}",
+   "hour": "{so} giờ",
+   "min": "{so} phút",
+   "hourMax": "{so} giờ trở lên",
+   "nHours": "học mỗi ngày",
+   "nWeeks": "tuần học hết lộ trình",
    "nSessions": "buổi học",
-   "nWeeks": "tuần với nhịp này",
-   "nLeft": "tuần đến ngày thi",
-   "vNoDateH": "Nhập ngày thi để biết có kịp không",
-   "vNoDate": "Học hết khoảng {tuan} tuần với {phut} phút × {ngay} ngày mỗi tuần.",
-   "vPastH": "Chọn lại ngày thi",
-   "vPast": "Ngày thi đã qua hoặc là hôm nay.",
-   "vOkH": "Kịp ngày thi",
-   "vOk": "Còn dư khoảng {du} tuần để luyện đề và thi thử.",
-   "vTightH": "Vừa kịp",
-   "vTight": "Gần như không có tuần dự phòng. Tăng thời gian học mỗi ngày nếu được.",
-   "vLateH": "Chưa kịp với nhịp này",
-   "vLate": "Cần khoảng {can} phút mỗi ngày ({ngay} ngày/tuần), hoặc lùi ngày thi tới khoảng {lui}.",
-   "vNoH": "Không kịp",
-   "vNo": "Cần hơn 3 tiếng mỗi ngày. Nên lùi ngày thi tới khoảng {lui}{muctieu}.",
-   "vLower": ", hoặc đặt mục tiêu {bac} trước",
-   "sayOk": "Nhịp này vừa sức, mình bắt đầu thôi nha!",
-   "sayNo": "Hơi gấp rồi, nhưng chia nhỏ mỗi ngày thì vẫn có cách. Nhờ tư vấn viên xem giúp nha.",
-   "sayMid": "Giữ nhịp học đều theo lộ trình nha. Vào app nhập ngày thi để có lịch chi tiết.",
-   "nowNames": [
-    "Mới bắt đầu",
-    "Khoảng A2",
-    "Khoảng B1"
-   ],
-   "pkFull": "Trọn bộ {ex} · {thang} tháng",
-   "pkLe": "Khóa lẻ {khoa} · {thang} tháng",
-   "whyFull": "Mở cả {sokhoa} khóa, một hạn chung",
-   "whySame": ", cùng giá {uudai} với 1 khóa lẻ",
-   "whyCheaper": ", rẻ hơn mua {sokhoa} khóa lẻ ({tien})",
-   "whyGift": ", tặng buổi Mentor định hướng",
-   "whyFullExt": ". Gia hạn thêm nếu ngày thi xa hơn",
-   "whyDate": "Đủ hạn tới ngày thi",
-   "whyCourse": "Đủ thời gian học hết khóa",
-   "whyLeExt": ", gia hạn thêm khi gần hết"
+   "nMocks": "Luyện {n} đề",
+   "adNone": "Chưa thêm mục trả phí nào, tích vào nếu bạn muốn.",
+   "adSome": "Bỏ tích nếu bạn không cần, số tiền và khả năng đạt đổi theo.",
+   "adGain": "+{pct}%",
+   "adTo": "thành {pct}%",
+   "adSave": "rút ngắn khoảng {tuan} tuần",
+   "pkLe": "Khóa lẻ {thang} tháng",
+   "pkLeN": "{n} khóa lẻ {thang} tháng",
+   "pkHan": "hạn {thang} tháng",
+   "pkCls": "Lớp {khoa} có giáo viên",
+   "pkClsSub": "{n} buổi học với giáo viên, {tuan} buổi mỗi tuần. Khác khóa tự học cùng tên trên app.",
+   "consult": "Được tư vấn",
+   "dateGone": "Ngày này đã qua, chọn lại ngày thi sắp tới",
+   "noFast": "Chưa có đường nhanh cho trình độ này, app tính theo nhịp vừa.",
+   "noClass": "Trình độ và đầu ra này chưa có lớp, app tính theo cách tự học.",
+   "openNote": "Khóa {ex} đang mở dần: thời gian ở đây tính khi khóa đã mở đủ bài. Tư vấn viên báo lịch mở trước khi bạn thanh toán.",
+   "clsShort": "Lớp cần tự học thêm {phut} phút mỗi ngày, nhiều hơn thời gian bạn chọn.",
+   "pkExt": "cần gia hạn thêm vì lộ trình dài hơn hạn gói"
   },
   "hoc-phi": {
    "on": true,
@@ -1502,7 +1564,8 @@
    "g": 3,
    "q": "Học phí TOEIC có giống VSTEP, APTIS không?",
    "a": "Không. TOEIC học bằng video tương tác nên có bảng giá riêng, xem ở [trang TOEIC](toeic/#hoc-phi).",
-   "homeOnly": true
+   "homeOnly": true,
+   "only": "TOEIC"
   },
   {
    "g": 3,
@@ -1821,7 +1884,11 @@
   "incLabel": "Gồm các khóa",
   "incTerm": "{thang} tháng, dùng chung cho các khóa",
   "slim": true,
-  "subTv": "Tư vấn viên nhắn Zalo gợi ý khóa vừa đủ cho bạn. Không mất phí."
+  "subTv": "Tư vấn viên nhắn Zalo gợi ý khóa vừa đủ cho bạn. Không mất phí.",
+  "openNone": "Khóa {khoa} chưa mở buổi nào. Thời hạn chỉ tính từ ngày mở đủ bài; tư vấn viên báo lịch mở trước khi bạn thanh toán.",
+  "openPart": "Khóa {khoa} mới có {so} buổi mẫu, các buổi khác đang mở dần. Thời hạn chỉ tính từ ngày mở đủ bài; tư vấn viên báo lịch mở trước khi bạn thanh toán.",
+  "openFull": "Các khóa {ky} đang mở dần. Thời hạn chỉ tính từ ngày mở đủ cả lộ trình; tư vấn viên báo lịch mở trước khi bạn thanh toán.",
+  "other": "Chọn gói khác"
  },
  "guideSteps": [
   {
@@ -2076,7 +2143,7 @@
    "cmpH2": "Mỗi gói có gì",
    "plannerEyebrow": "Tính trước khi mua",
    "plannerH2": "Bạn cần học bao lâu, hết bao nhiêu?",
-   "plannerP": "Chọn trình độ, bậc cần đạt và ngày thi: app tính số buổi, số tuần và gói hợp với bạn.",
+   "plannerP": "Chọn đầu ra, trình độ và ngày thi: app tính giờ học mỗi ngày, số tuần và gói hợp với bạn.",
    "faq": []
   },
   {
@@ -2154,7 +2221,7 @@
    "heroSay": "Cho mình ngày thi, mình tính liền xem kịp không!",
    "plannerEyebrow": "Tính lộ trình",
    "plannerH2": "Còn bao lâu nữa bạn thi?",
-   "plannerP": "Chọn trình độ, bậc cần đạt, ngày thi và thời gian học mỗi ngày.",
+   "plannerP": "Chọn đầu ra, trình độ, ngày thi và thời gian học mỗi ngày.",
    "coursesEyebrow": "Các khóa {ex}",
    "coursesH2": "Chọn khóa theo trình độ và ngày thi",
    "coursesP": "{fastTrackP}",

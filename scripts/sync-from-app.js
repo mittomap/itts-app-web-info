@@ -49,7 +49,7 @@ const SHOTS = [
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
   ['luyen-tap-vstep', '#/luyen-tap'],
   ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
-  ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-1', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
+  ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-2', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
   ['toeic-khoa', '#/khoa-hoc/toeic-450'],
   ['so-tay', '#/so-tay'],
   /* Hỏi Mentor (gọi video, hàng chờ): chụp ở bản demo của app (không gọi máy chủ thật), đồng hồ đặt 10:05 giờ Việt Nam cho đúng giờ trực,
@@ -70,6 +70,9 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
   const page = await browser.newPage();
   await page.goto(base + '#/'); await page.waitForTimeout(1200);
   const data = await page.evaluate(() => {
+    /* Kỳ thi bị ẩn ở admin app (A.EXAMS[kỳ thi].on === false): bỏ khỏi mọi dữ liệu trước khi đọc; chưa có trường on thì coi là đang hiện */
+    const OFF = Object.keys(window.App.EXAMS || {}).filter((e) => window.App.EXAMS[e] && window.App.EXAMS[e].on === false);
+    if (OFF.length) { const X = window.App; X.COURSES = X.COURSES.filter((c) => !OFF.includes(c.exam)); OFF.forEach((e) => { if (X.PATHS) delete X.PATHS[e]; }); }
     const A = window.App;
     const syl = (id) => (A.SYLLABUS && A.SYLLABUS[id] || []).length;
     /* Trang giới thiệu khóa của app (admin app › Khóa học › Trang giới thiệu): popup Chi tiết khóa trên web đọc phần này */
@@ -88,6 +91,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     const fmt = (L) => (L || []).map((r) => ({ skill: r.skill, time: r.time, parts: r.parts, what: r.what }));
     return {
       syncedAt: new Date().toISOString(),
+      examsOff: OFF,
       appVersion: A.VERSION || '',
       courses, practice: count(A.PRACTICE), mocks,
       formats: Object.fromEntries([...new Set(A.COURSES.map((c) => c.exam))].map((e) => [e, fmt(A[e + '_FORMAT'])])),
@@ -103,6 +107,12 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       promos: (A.PROMOS || []).filter((x) => x && x.code).map((x) => { let h = 2166136261; for (const ch of String(x.code).trim().toUpperCase()) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return { h: (h >>> 0).toString(36), pct: +x.pct || 0, amount: +x.amount || 0, until: x.until || '', active: x.active !== false }; }),
       bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, priceBy: p.priceBy || undefined, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
       paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
+      /* Chọn lộ trình theo mục tiêu (app: A.GOAL, A.goalCalc): web dùng đúng công thức của app (assets/js/goal-calc.js chép nguyên file src/js/goal-calc.js).
+         Bỏ mục đang tắt hoặc "Sắp có" vì web chỉ nói thứ có thật; không chép câu hỏi bài kiểm tra đầu vào */
+      goal: A.GOAL && A.goalData ? (() => { const G = JSON.parse(JSON.stringify(A.GOAL)), D = A.goalData(), T = G.test || {};
+        G.addons = (G.addons || []).filter((a) => a && a.on !== false && !a.soon); G.test = { on: T.on !== false, minutes: T.minutes || 10, n: (T.questions || []).length };
+        const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] != null).map((k) => [k, o[k]]));
+        return { G, D: { EXAMS_ORDER: D.EXAMS_ORDER && D.EXAMS_ORDER.filter((e) => !OFF.includes(e)), PATHS: D.PATHS, MENTOR_PRICE: D.MENTOR_PRICE, COURSES: D.COURSES.map((c) => pick(c, ['id', 'exam', 'target', 'altOf', 'sessions'])), APP_PLANS: D.APP_PLANS.map((x) => pick(x, ['id', 'name', 'price', 'priceBy', 'months', 'bundle', 'mentorMonths'])), MENTOR: (D.MENTOR || []).map((m) => pick(m, ['id', 'price'])), MENTOR_MONTHLY: (D.MENTOR_MONTHLY || []).map((m) => pick(m, ['id', 'price'])) } }; })() : null,
       appBestLabel: A.bestLabel ? A.bestLabel() : '',
       /* Được tư vấn trước (app: admin app › Bán hàng › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */
       consult: A.CONSULT ? { on: A.CONSULT.on !== false, title: A.CONSULT.title || '', sub: A.CONSULT.sub || '', intro: A.CONSULT.intro || '', notePh: A.CONSULT.notePh || '', ok: A.CONSULT.ok || '', doneTitle: A.CONSULT.doneTitle || '', doneText: A.CONSULT.doneText || '' } : null,
@@ -132,6 +142,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
   data.patterns = {};
   const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
   for (const m of appCss.matchAll(/html\[data-bd=(\w+)\]\{--bdm:(url\("[^"]+"\))\}/g)) data.patterns[m[1]] = m[2];
+  if (data.goal) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
   fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
   const adCss = path.join(APP, 'src/admin/admin.css'); if (fs.existsSync(adCss)) fs.copyFileSync(adCss, path.join(ROOT, 'assets/admin/admin.css'));

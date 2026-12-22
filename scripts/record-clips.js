@@ -157,7 +157,7 @@ const CLIPS = {
   /* TOEIC (22/12/2026): video chạy, dừng ở câu hỏi, trả lời sai, video rẽ sang đoạn giảng lại (khối Video tương tác trang TOEIC, ảnh dien-thoai/toeic-video).
      Đoạn video 14 giây chạy nhanh hơn sau 2 giây đầu cho clip gọn */
   'video-toeic-dien-thoai': {
-    mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-1',
+    mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-2',
     async steps(p, r) {
       const hint = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await hint.isVisible().catch(() => false)) await hint.click();
       await p.evaluate(() => window.scrollBy(0, document.querySelector('.tv-stage').getBoundingClientRect().top - 150));
