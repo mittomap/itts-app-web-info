@@ -2467,28 +2467,33 @@
   "places": [
    {
     "on": true,
-    "name": "04 Trần Văn Giáp, phường Phú Thạnh (cũ: Q. Tân Phú)",
+    "name": "379 Nguyễn Trọng Tuyển",
+    "sub": "Phường Tân Sơn Hòa (cũ: Q. Tân Bình)",
+    "photo": "assets/img/trung-tam/co-so-5.webp"
+   },
+   {
+    "on": true,
+    "name": "04 Trần Văn Giáp",
+    "sub": "Phường Phú Thạnh (cũ: Q. Tân Phú)",
     "photo": "assets/img/trung-tam/co-so-1.webp"
    },
    {
     "on": true,
-    "name": "18 Thống Nhất, phường Phú Thọ Hòa (cũ: Q. Tân Phú)",
+    "name": "18 Thống Nhất",
+    "sub": "Phường Phú Thọ Hòa (cũ: Q. Tân Phú)",
     "photo": "assets/img/trung-tam/co-so-2.webp"
    },
    {
     "on": true,
-    "name": "60/2A Ung Văn Khiêm, phường Thạnh Mỹ Tây (cũ: Q. Bình Thạnh)",
+    "name": "60/2A Ung Văn Khiêm",
+    "sub": "Phường Thạnh Mỹ Tây (cũ: Q. Bình Thạnh)",
     "photo": "assets/img/trung-tam/co-so-3.webp"
    },
    {
     "on": true,
-    "name": "85 Trần Minh Quyền, phường Vườn Lài (cũ: Q. 10)",
+    "name": "85 Trần Minh Quyền",
+    "sub": "Phường Vườn Lài (cũ: Q. 10)",
     "photo": "assets/img/trung-tam/co-so-4.webp"
-   },
-   {
-    "on": true,
-    "name": "379 Nguyễn Trọng Tuyển, phường Tân Sơn Hòa (cũ: Q. Tân Bình)",
-    "photo": "assets/img/trung-tam/co-so-5.webp"
    }
   ]
  }

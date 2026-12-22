@@ -1735,23 +1735,34 @@ main .sec-h.c{text-align:left;margin-left:0}
 @media (min-width:1024px){.top .wrap{gap:12px}.nav{gap:2px}.nav a{padding:0 12px}}
 /* .nav-min: site.js gắn khi đo thấy hàng menu không đủ chỗ (chữ menu dài hơn, máy phóng to chữ) */
 .nav-min .nav{display:none}.nav-min .mnav{display:block;order:1;margin-left:auto}.nav-min .top .cta{order:2}.nav-min .nav-gear{order:3}
-/* Giáo viên và cơ sở: ảnh thật. Ảnh gốc giáo viên chỉ cao 300px nên để khung nhỏ cho nét */
-.tm-l,.tm-l ul,.tm-p{list-style:none;margin:0;padding:0}
-.tm-l{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.tm{display:flex;gap:20px;padding:0;overflow:hidden;align-items:stretch}
-.tm img{flex:0 0 150px;width:150px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 100%;background:var(--acT);display:block;align-self:stretch}
-.tm>div{padding:18px 18px 18px 0;min-width:0}
-.tm h3{margin:0;font-size:18px}
-.tm p{margin:2px 0 10px;font-size:14px;color:var(--ink2)}
-.tm-l ul{display:grid;gap:5px;font-size:14.5px;line-height:1.45}
-.tm-l ul li:first-child{font-weight:600}
-.tm-cs{margin-top:40px}
+/* Giáo viên và cơ sở: bốn người đứng chung một nền như ảnh nhóm (ảnh tách nền, đầu cao bằng nhau); cơ sở là lưới một ảnh to, bốn ảnh nhỏ, địa chỉ nằm trên ảnh */
+.tm-l,.tm-p{list-style:none;margin:0;padding:0}
+.tm-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px -26px rgba(18,21,28,.28)}
+.tm{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;min-width:0}
+.tm-ph{background:linear-gradient(180deg,color-mix(in srgb,var(--acT) 55%,#fff),var(--acT));padding:18px 0 0}
+.tm-ph img{display:block;width:100%;height:auto;aspect-ratio:560/520;object-fit:contain;object-position:50% 100%}
+.tm-t{display:grid;grid-row:2/span 3;grid-template-rows:subgrid;row-gap:0;padding:20px 22px 26px}
+.tm-t h3{grid-row:1}.tm-r{grid-row:2}.tm-b{grid-row:3}
+.tm h3{margin:0;font-size:18px;line-height:1.3}
+.tm p{margin:0}
+.tm .tm-r{font-size:14px;color:var(--ink2);margin-top:2px}
+.tm .tm-sc{display:flex;align-items:baseline;gap:8px;margin:12px 0 10px;font-size:14.5px;font-weight:600}
+.tm-sc b{font-size:34px;line-height:1;font-weight:700;color:var(--acD)}
+.tm .tm-f{font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.tm-f+.tm-f{margin-top:6px!important}
+.tm-cs{margin-top:44px}
 .tm-cs h3{margin:0 0 16px;font-size:20px}
-.tm-p{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.tm-p img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;margin-bottom:8px}
-.tm-p small{display:block;font-size:14px;line-height:1.45;color:var(--ink2)}
-@media(max-width:1000px){.tm-l,.tm-p{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.tm-l::-webkit-scrollbar,.tm-p::-webkit-scrollbar{display:none}.tm{flex:0 0 440px;scroll-snap-align:center}.tm-p li{flex:0 0 260px;scroll-snap-align:center}}
-@media(max-width:760px){.tm{flex:0 0 78%;flex-direction:column;gap:0}.tm img{flex:none;width:100%;height:170px;aspect-ratio:auto;object-fit:contain}.tm>div{padding:14px 16px 18px}.tm-l ul{font-size:14px}.tm-cs{margin-top:28px}.tm-p li{flex-basis:72%}}
+.tm-p{display:grid;grid-template-columns:1.7fr 1fr 1fr;grid-auto-rows:178px;gap:14px}
+.tm-p li{position:relative;border-radius:18px;overflow:hidden;background:var(--acT)}
+.tm-p li:first-child{grid-row:span 2}
+.tm-p img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.tm-p li>div{position:absolute;inset:auto 0 0;padding:56px 14px 12px;background:linear-gradient(180deg,rgba(18,21,28,0),rgba(18,21,28,.8) 42%,rgba(18,21,28,.92));color:#fff;font-size:13px;line-height:1.4}
+.tm-p b{display:block;font-size:15.5px}
+.tm-p li:first-child b{font-size:18px}
+.tm-p li:last-child:nth-child(even){grid-column:span 2}
+@media(max-width:1000px){.tm-l{grid-template-columns:1fr 1fr}.tm:last-child:nth-child(odd){grid-column:1/-1}.tm-p{grid-template-columns:1fr 1fr;grid-template-rows:340px;grid-auto-rows:190px}.tm-p li:first-child{grid-row:auto;grid-column:1/-1}}
+@media(max-width:760px){.tm-ph{padding-top:12px}.tm-t{padding:14px 14px 20px}.tm h3{font-size:16px}.tm .tm-r{font-size:13px}.tm .tm-f{font-size:13.5px}.tm .tm-sc{flex-direction:column;gap:3px;margin:10px 0 8px;font-size:13.5px}.tm-sc b{font-size:28px}.tm-cs{margin-top:32px}
+.tm-p{gap:10px;grid-template-rows:232px;grid-auto-rows:146px}.tm-p li>div{padding:34px 12px 10px;font-size:13px;line-height:1.35}.tm-p b{font-size:13.5px;letter-spacing:-.01em}}
 
 /* Khung tóm tắt tư vấn: lời dẫn theo máy (điện thoại nhấn giữ, máy tính Ctrl / ⌘ + V) */
 .zl-pc{display:none}@media (hover:hover) and (pointer:fine){.zl-m{display:none}.zl-pc{display:block}}
