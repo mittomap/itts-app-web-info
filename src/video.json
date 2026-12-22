@@ -196,38 +196,6 @@
     "kb": 3133,
     "ngay": "2026-12-22"
    }
-  },
-  "tai-tro": {
-   "ten": "Cấp mã cho thành viên",
-   "o": "App: trang trưởng nhóm",
-   "cau": [
-    "Bạn nhập mã trưởng nhóm trung tâm gửi.",
-    "Chọn số mã rồi bấm Lấy mã.",
-    "Mở voucher, bạn tải ảnh hoặc chép lời nhắn.",
-    "Thành viên mở link là thấy voucher.",
-    "Tạo tài khoản xong là mở khóa học.",
-    "Mỗi mã dùng cho một người"
-   ],
-   "ngang": {
-    "tep": "tai-tro-ngang-0224599c.mp4",
-    "bia": "tai-tro-ngang-0224599c.webp",
-    "biaNho": "tai-tro-ngang-0224599c-nho.webp",
-    "w": 1600,
-    "h": 900,
-    "dai": 57.1,
-    "kb": 3385,
-    "ngay": "2026-12-22"
-   },
-   "doc": {
-    "tep": "tai-tro-doc-13ebd179.mp4",
-    "bia": "tai-tro-doc-13ebd179.webp",
-    "biaNho": "tai-tro-doc-13ebd179-nho.webp",
-    "w": 1080,
-    "h": 1440,
-    "dai": 55.6,
-    "kb": 3688,
-    "ngay": "2026-12-22"
-   }
   }
  },
  "loi": [],
@@ -281,26 +249,11 @@
     "Vào ca, Mentor trả lời *ở trang này*."
    ]
   },
-  "nhom-lay-ma": {
-   "ten": "Tài trợ câu lạc bộ: trưởng nhóm lấy mã",
-   "cau": [
-    "Bạn nhập *mã trưởng nhóm* trung tâm gửi.",
-    "Chọn số mã rồi bấm *Lấy mã*.",
-    "Mở voucher, bạn *tải ảnh* hoặc *chép lời nhắn*."
-   ]
-  },
   "so-cau-sai": {
    "ten": "Sổ câu sai, làm lại câu đã sai",
    "cau": [
     "Câu nào sai, app *ghi vào sổ* kèm giải thích.",
     "Bạn mở sổ ra và *làm lại câu đó*."
-   ]
-  },
-  "thanh-vien-nhan": {
-   "ten": "Tài trợ câu lạc bộ: thành viên nhận",
-   "cau": [
-    "Thành viên mở link là *thấy voucher*.",
-    "Tạo tài khoản xong là *mở khóa học*."
    ]
   },
   "thi-thu-aptis": {
@@ -343,10 +296,6 @@
   },
   "hoi-mentor": {
    "chu": "Câu nào khó, bạn *hỏi Mentor*",
-   "phu": ""
-  },
-  "tai-tro": {
-   "chu": "Mỗi mã dùng cho *một người*",
    "phu": ""
   },
   "toeic": {

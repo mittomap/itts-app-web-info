@@ -159,6 +159,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
   if (data.goal && !ONLY_CARDS) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
   if (!ONLY_CARDS) fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
+  if (!ONLY_CARDS) require('./tai-tro-css.js')(APP); /* kiểu dáng trang tài trợ thành viên lấy từ app */
   const adCss = path.join(APP, 'src/admin/admin.css'); if (!ONLY_CARDS && fs.existsSync(adCss)) fs.copyFileSync(adCss, path.join(ROOT, 'assets/admin/admin.css'));
   console.log('Đã ghi src/app-data.json:', data.courses.length, 'khóa,', Object.entries(data.practice).map((x) => x.join(' ')).join(', '), 'đề luyện');
   await page.close();

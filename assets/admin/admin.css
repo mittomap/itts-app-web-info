@@ -733,21 +733,7 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 @media (hover:hover){.mp-tokfill:hover{background:var(--soft2)}}
 .mt-dh{font-size:15px;flex:1}.mt-tokerr:empty{display:none}.mt-demo .exp-note{margin:0}
 
-/* Tài trợ thành viên (src/admin/afi.js) */
-.qtr-ra.afa-act{justify-content:flex-start;gap:8px;margin-top:14px}
-#afp-price{margin:12px 0 16px}
-.afa-cs{border:0;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
-.afa-cs legend{font-size:13px;font-weight:600;color:var(--mute);padding:0;margin-bottom:8px}
-.afa-cs>div:not(.afa-cap){display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.afa-cs>div>b{min-width:64px}
-.afa-ck{display:inline-flex;align-items:center;gap:7px;min-height:32px;font-size:14.5px;cursor:pointer}
-.afa-ck input{width:18px;height:18px;accent-color:var(--red)}
-.afa-cap{display:grid;grid-template-columns:minmax(0,420px) 120px;gap:14px;align-items:center}
-.afa-cap label{display:flex;flex-direction:column;font-weight:600;font-size:14.5px}
-p.afa-tok.mono{font-size:22px;font-weight:700;letter-spacing:1px;margin:8px 0;overflow-wrap:anywhere}
-@media (max-width:640px){.afa-cap{grid-template-columns:minmax(0,1fr) 96px}}
-.afa-err,[data-afaform] .mq-err{margin-top:12px}
-/* Bảng suất trên điện thoại: mỗi dòng thành một thẻ có nhãn cột (docs/10 mục 14) */
+/* Bảng thành từng thẻ trên điện thoại (Bài nộp) */
 @media (max-width:700px){
   .afa-tb thead{display:none}
   .afa-tb,.afa-tb tbody,.afa-tb tr,.afa-tb td{display:block;width:100%;min-width:0}
@@ -757,49 +743,7 @@ p.afa-tok.mono{font-size:22px;font-weight:700;letter-spacing:1px;margin:8px 0;ov
   .afa-tb td[data-l]:not(:first-child)::before{content:attr(data-l);font-size:13px;color:var(--mute);grid-row:1/span 3}
   .afa-tb td[data-l]:not(:first-child)>*{grid-column:2;justify-self:start}.afa-tb td[data-l]:not(:first-child)>br{display:none}
   .afa-tb td.act{padding-top:8px}
-  /* Danh sách mã: mỗi dòng hai cột, trái là người và mã, phải là trạng thái và nút; không lặp tên cột */
-  .afa-tb.afa-ct tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
-  .afa-tb.afa-ct td,.afa-tb.afa-ct td[data-l]:not(:first-child){display:block;width:auto;grid-column:1}.afa-tb.afa-ct td[data-l]:not(:first-child)::before{content:none}
-  .afa-tb.afa-ct td[data-l="Trạng thái"]:not(:first-child){grid-column:2;grid-row:1/span 2;text-align:right}.afa-tb.afa-ct td.act{grid-column:2;grid-row:3;padding:0;text-align:right}
-  .afa-tb.afa-ct td.qtr-empty{grid-column:1/-1}.afa-tb.afa-ct td[data-l]:not(:first-child)>br{display:inline}
-  .afa-tb.afa-lt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}.afa-tb.afa-lt td,.afa-tb.afa-lt td[data-l]:not(:first-child){display:block;width:auto}.afa-tb.afa-lt td[data-l]:not(:first-child)::before{content:none}.afa-tb.afa-lt td.act{grid-column:1/-1;text-align:left}
 }
-/* Tài trợ thành viên: thẻ chương trình, trang chương trình, luồng tạo */
-.afa-one{max-width:560px}
-.afa-none{color:var(--mute);font-size:15px}
-.afa-pc>div{display:flex;flex-direction:column;gap:8px;min-width:0;align-self:stretch}
-.afa-pt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.afa-pt h3{font-size:17px;margin:0;overflow-wrap:anywhere}.afa-pt .tag{flex:none}
-.qtr-card p.afa-pn{font-size:14.5px;color:var(--ink);display:flex;align-items:baseline;gap:0;flex-wrap:wrap}.afa-pn b{font-size:22px;margin-right:1px}.afa-pn span:not(.n){margin-left:auto;color:var(--mute);font-size:13.5px}
-.afa-pc .qtr-mute{font-size:13.5px}
-.afa-bar{display:flex;height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
-.afa-bar i{display:block;height:100%;background:var(--grn)}.afa-bar i.w{background:color-mix(in srgb,var(--grn) 38%,var(--soft))}
-.afa-sum{display:flex;flex-direction:column;gap:10px}.qtr-card.afa-sum p.afa-pn b{font-size:28px}
-.afa-lg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute)}.afa-lg b{color:var(--ink)}
-.afa-lg li{display:flex;align-items:center;gap:6px}.afa-lg i{width:10px;height:10px;border-radius:50%;background:var(--grn)}.afa-lg i.w{background:color-mix(in srgb,var(--grn) 38%,var(--soft))}.afa-lg i.n{background:var(--line2)}
-.afa-off summary,.afa-more>summary,.afa-part summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--mute);padding:6px 0}.afa-off .qtr-mods{margin-top:10px}
-.afa-ln{border:0;background:none;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:var(--mute);text-decoration:underline;cursor:pointer}
-.afa-mau{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;background:var(--soft);box-shadow:none}.afa-mau>div:first-child{flex:1 1 280px}
-.afa-form{max-width:760px}.afa-form>h2{margin-bottom:4px}.afa-lead{margin-bottom:18px}
-.afa-fs{display:flex;flex-direction:column;gap:20px;max-width:560px;margin-bottom:18px}.afa-fs .afa-cs{margin:0}
-.afa-cs .qtr-chips{gap:8px}.afa-num{display:inline-flex;align-items:center;gap:8px;font-size:14.5px}.afa-num .qtr-in{width:84px}
-.afa-more{border-top:1px solid var(--line);margin-top:18px;padding-top:10px}.afa-more>.qtr-grid{margin-top:12px}
-.afa-form .afa-act{margin-top:20px}.afa-end{margin-left:auto}
-.afa-steps{max-width:760px;padding:14px 20px}
-.afa-tc{max-width:760px}.afa-msg{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.6;background:var(--soft);border-radius:12px;padding:12px 14px;margin:0}
-.afa-tb .afa-cd{font-weight:600;white-space:nowrap}
-.afa-e{padding:0 20px 20px;color:var(--mute);font-size:14.5px}
-.afa-tools{padding:0 20px 14px;display:flex;flex-direction:column;gap:12px}.afa-fl{display:flex;gap:10px;flex-wrap:wrap}.afa-fl .qtr-in{width:auto;flex:0 1 280px}
-.afa-dl{margin:0;text-align:left}.afa-dl>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}.afa-dl dt{color:var(--mute)}.afa-dl dd{margin:0;overflow-wrap:anywhere}
-.afa-da{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-@media (max-width:640px){.afa-end{margin-left:0}.afa-fl .qtr-in{flex:1 1 100%}.afa-tools{padding:0 14px 12px}.afa-e{padding:0 14px 16px}.afa-dl>div{grid-template-columns:112px minmax(0,1fr)}.afa-form .afa-act .qtr-btn{flex:1 1 auto}}
-.afa-steps .afi-st{box-shadow:none;padding:0;background:none}
-.afa-part{margin-top:14px}
-.afa-part>div{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px}
-.afa-part>div>b{min-width:64px}
-.afa-ck:has(input:disabled){opacity:.55}
-.afa-vid{margin-top:10px}
-.afa-vid .qtr-ul a{overflow-wrap:anywhere}
-.afa-vb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 /* Thư viện kiến thức trợ lý (src/admin/assist.js) */
 .as-lh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-bottom:12px!important}.as-lh .qtr-in{max-width:280px}
 .as-try{background:var(--soft2);border-radius:12px;padding:14px 16px;margin-top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.as-try p{white-space:pre-line}.as-try ul{margin:0;padding-left:20px}

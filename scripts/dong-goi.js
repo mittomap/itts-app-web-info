@@ -16,7 +16,7 @@ const CleanCSS = require('clean-css');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(ROOT, process.argv[2] || 'public');
 const PAGES = process.argv.includes('--pages');
-const PUBLIC = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'landing'];
+const PUBLIC = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'landing', require('./tai-tro-dung.js').slugOf(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')))];
 const ADMIN_OUT = path.join(ROOT, 'server', '_admin');
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -43,7 +43,7 @@ async function minFile(f) {
 }
 
 /* Soát bản đã gói: không còn chú thích JS/CSS/HTML, không có chữ nội bộ */
-const LEAK = [/\/quan-tri\//, /web_(users|sessions|leads|settings|login_fails|content|admin_log)/, /URL_DATABASE|VERCEL_TOKEN|ADMIN_PATH|GH_DISPATCH_TOKEN/, /itts-web-token/];
+const LEAK = [/\/quan-tri\//, /web_(users|sessions|leads|settings|login_fails|content|admin_log|tt_)/, /URL_DATABASE|VERCEL_TOKEN|ADMIN_PATH|GH_DISPATCH_TOKEN/, /itts-web-token/];
 function audit(f, txt) {
   const out = [];
   const ext = path.extname(f);
