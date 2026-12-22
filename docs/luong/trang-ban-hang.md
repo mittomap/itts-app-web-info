@@ -119,5 +119,6 @@ Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: 
 - Nhiều ảnh nội thất cơ sở 2, 3, 4, 5 trên web trung tâm là hình dựng 3D: không dùng, chỉ lấy ảnh chụp thật.
 - Bố cục (làm lại 22/12/2026): bốn người đứng chung một nền nhạt như ảnh nhóm, dòng đầu của `facts` dạng "8.0 IELTS Overall" thì số hiện to; điện thoại 2 × 2. Các hàng tên, vai trò, điểm thẳng nhau nhờ `subgrid`. Cơ sở là một ảnh to (dòng đầu trong `team.places`) và các ảnh nhỏ, địa chỉ nằm trên ảnh (`name` là số nhà, tên đường; `sub` là phường, quận). Bớt người, bớt ảnh thì lưới tự giãn.
 - Ảnh giáo viên: webp nền trong suốt 560 × 520, người ở giữa, đỉnh đầu cách mép trên khoảng 46px, từ đỉnh đầu tới cằm khoảng 190px. Thay ảnh mới giữ đúng cỡ này để bốn người bằng nhau.
+- Màu bốn ảnh đã cân ngang nhau (đo trong Lab: da mặt L khoảng 78, áo khoảng 43 / 63 / 24). Thêm ảnh mới thì chỉnh sáng theo mức này, không đổi nét mặt, không làm mịn da.
 - **Áo đồng phục của cô Huyền và cô Nguyên là ảnh ghép** theo yêu cầu của anh (mặt, tóc giữ từ ảnh gốc; logo lấy từ `assets/img/logo-white.png`), vì trang trung tâm chưa có ảnh hai cô mặc đồng phục. Có ảnh chụp thật thì thay ngay.
-- Các thầy cô dạy IELTS tại trung tâm: giữ câu dẫn nói rõ họ không trực tiếp đứng lớp trên app.
+- Tiêu đề khối là "Đội ngũ tạo ra app", không có đoạn dẫn (anh chốt 22/12/2026). Đừng thêm lại đoạn giải thích, cũng đừng viết ở chỗ khác rằng các thầy cô này dạy trực tiếp trên app.
