@@ -476,7 +476,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadForm.btn')}>${T(L.btn)}</span></button>
   <a class="btn b-o ld-ask" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}${UT('leadForm.askZalo', 'Hoặc nhắn Zalo ngay')}</a>
   <div class="ld-done" hidden>${art(DEF, 'win')}<h3${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}<a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener" data-pop="">${ic('chat', 16)}${UT('leadForm.doneZalo', 'Nhắn Zalo ngay, kèm tóm tắt')}</a></div>
-  <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở lại Zalo')}</a></div>
+  <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-f btn-sm" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-m="Chép form sang Zalo">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở Zalo và dán tin')}</a></div>
 </form>`; };
 
     /* Nút liên hệ nổi góc phải (mọi màn hình): bấm mở bảng gồm đăng ký (popup), Zalo, Messenger, gọi. Kênh và chữ sửa trong Quản trị web › Cài đặt › Menu và chân trang */
@@ -493,7 +493,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
        Bố cục cố định: các phần trả lời đặt chồng trong cùng một ô (.lp-slot), đổi lựa chọn không làm khung đổi chiều cao.
        Chữ sửa ở Quản trị web › Khối giá & đăng ký › Popup & form đăng ký; gói, giá, khóa lấy từ app. */
     /* Tư vấn qua Zalo (anh chốt 22/12/2026): mọi nút tư vấn mở thẳng Zalo, web chép sẵn tóm tắt lựa chọn để người xem dán vào khung chat (Zalo không cho điền sẵn tin). zlMsg trong site.js */
-    const ZL_TX = { zlT: 'Đã chép tóm tắt, bạn dán vào Zalo nhé', zlTNo: 'Bạn chép đoạn dưới đây rồi dán vào Zalo', zlHi: 'Chào The Tutors, mình cần tư vấn.', zlWant: 'Quan tâm: {dau}', zlPlan: 'Mình cần: {dau}', zlGoi: 'Đang xem: {goi}', zlSoon: 'Mình muốn hỏi lịch mở bài.', zlUns: 'Mình chưa chắc cần đầu ra nào.', zlLv: 'Mình chưa biết trình độ, đang xem chặng {chang}.', zlWhen: 'Dự kiến thi: {khi}', zlAt: 'Xem tại: {trang}' };
+    const ZL_TX = { zlT: 'Tin nhắn đã được chép sẵn', zlTNo: 'Bạn chép đoạn dưới đây rồi dán vào Zalo', zlHi: 'Chào The Tutors, mình cần tư vấn.', zlWant: 'Quan tâm: {dau}', zlPlan: 'Mình cần: {dau}', zlNow: 'Trình độ hiện tại: {nen}', zlHpd: 'Thời gian học: {gio}', zlPace: 'Nhịp học: {nhip}', zlFocus: 'Cách học: {cach}', zlSug: 'Web gợi ý: {goi}', zlGoi: 'Đang xem: {goi}', zlSoon: 'Mình muốn hỏi lịch mở bài.', zlUns: 'Mình chưa chắc cần đầu ra nào.', zlLv: 'Mình chưa biết trình độ, đang xem chặng {chang}.', zlWhen: 'Dự kiến thi: {khi}', zlAt: 'Xem tại: {trang}' };
     const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, CS = D.consult || {};
       const cs = (k) => Q['tv' + k[0].toUpperCase() + k.slice(1)] || CS[k] || '';
       const ex0 = ex || 'VSTEP', CRS = D.courses || [];
@@ -570,14 +570,14 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="tel:${hotline}" data-track="call">${telLabel}</a></p>
     </div>
     <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t"${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}<a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener" data-pop="">${ic('chat', 16)}${UT('leadForm.doneZalo', 'Nhắn Zalo ngay, kèm tóm tắt')}</a></div>
-    <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở lại Zalo')}</a></div>
+    <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-f btn-sm" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-m="Chép form sang Zalo">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở Zalo và dán tin')}</a></div>
   </form>
 </section></div>
 <div class="dlg-back" data-zl hidden data-tx="${esc(JSON.stringify(Object.fromEntries(Object.keys(ZL_TX).map((k) => [k, UJ('leadPop.' + k, ZL_TX[k])]))))}"><section class="dlg dlg-zl" role="dialog" aria-modal="true" aria-labelledby="zl-t">
   <button type="button" class="dlg-x" data-zl-x aria-label="Đóng">${ic('x', 20)}</button>
-  <h2 id="zl-t" data-zl-t></h2><p class="muted"${K('leadPop.zlP')}>${T(U('leadPop.zlP', 'Dán vào khung chat Zalo rồi bấm gửi, tư vấn viên biết ngay bạn cần gì.'))}</p>
+  <h2 id="zl-t" data-zl-t></h2><p class="muted zl-m"${K('leadPop.zlP')}>${T(U('leadPop.zlP', 'Bấm nút dưới đây để mở Zalo, nhấn giữ khung chat, chọn Dán rồi gửi. Tư vấn viên biết ngay bạn cần gì.'))}</p><p class="muted zl-pc"${K('leadPop.zlPc')}>${T(U('leadPop.zlPc', 'Bấm nút dưới đây để mở Zalo, bấm vào khung chat, nhấn {phim} rồi gửi. Tư vấn viên biết ngay bạn cần gì.')).replace(/\{phim\}/g, '<b data-zl-key>Ctrl + V</b>')}</p>
   <p class="ld-msg" data-zl-msg tabindex="0"></p>
-  <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-zl-go>${ic('chat', 18)}${UT('leadPop.zlGo', 'Mở lại Zalo')}</a><button type="button" class="btn b-o" data-zl-copy>${UT('leadPop.zlCopy', 'Chép lại')}</button></div>
+  <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-zl-go>${ic('chat', 18)}${UT('leadPop.zlGo', 'Mở Zalo và dán tin')}</a><button type="button" class="btn b-o" data-zl-copy>${UT('leadPop.zlCopy', 'Chép lại')}</button></div>
 </section></div>`; };
 
     const endBlock = (ex, appHash) => { const s = SEC['dang-ky'] || {}; return `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
@@ -901,6 +901,18 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
       const s = SEC['hoc-vien'] || {};
       return sec('hoc-vien', 'hoc-vien', `<div class="grid g3 revs">${L.map(([r, i], k) => `<figure class="rev card rv${r.photo ? ' has-ph' : ''}" style="--d:${(k % 3) * 60}ms">${r.photo ? `<div class="rev-ph"><img src="${esc(r.photo.startsWith('http') ? r.photo : PRE + r.photo)}" alt="${P(r.name)}" width="800" height="500" loading="lazy"${K(`reviews.${i}.photo`)}>${r.score ? `<span class="rev-sc"${K(`reviews.${i}.score`)}>${T(r.score)}</span>` : ''}</div>` : ''}<span class="rev-q" aria-hidden="true">${ic('quote', 22)}</span><blockquote${K(`reviews.${i}.quote`)}>${T(r.quote)}</blockquote><figcaption>${r.photo ? '' : `<span class="rev-av" aria-hidden="true">${esc(initials(r.name))}</span>`}<span><b${K(`reviews.${i}.name`)}>${T(r.name)}</b><small${K(`reviews.${i}.info`)}>${T(r.info)}</small></span>${r.score && !r.photo ? `<span class="tag ac"${K(`reviews.${i}.score`)}>${T(r.score)}</span>` : ''}</figcaption>${r.link ? `<a class="rev-src" href="${esc(r.link)}" target="_blank" rel="noopener nofollow">Xem bài gốc ${ic('ext', 13)}</a>` : ''}</figure>`).join('')}</div>${s.note ? `<p class="muted rev-note"${K('sections.hoc-vien.note')}>${T(s.note)}${C.reviewsSource ? ` <a href="${esc(C.reviewsSource)}" target="_blank" rel="noopener">Xem bảng vàng</a>` : ''}</p>` : ''}`);
     };
+    /* Giáo viên và cơ sở (22/12/2026): ảnh thật của trung tâm (team.teachers, team.places). Giáo viên trong khối dạy IELTS tại trung tâm:
+       lời dẫn và dòng phụ phải nói rõ, không để hiểu nhầm là họ trực tiếp dạy khóa trên app. Chưa có ảnh nào thì khối tự ẩn.
+       Sửa ở Quản trị web › Khối uy tín & hỏi đáp › Giáo viên và cơ sở */
+    const teamSec = () => {
+      const M = C.team || {}, s = SEC['doi-ngu'] || {}, src = (u) => esc(/^https?:/.test(u) ? u : PRE + u);
+      const pick = (L) => (L || []).map((x, i) => [x, i]).filter(([x]) => x && x.on !== false && x.photo);
+      const GV = pick(M.teachers), CS = pick(M.places);
+      if (!on('doi-ngu') || !(GV.length + CS.length)) return '';
+      const gv = GV.length ? `<ul class="tm-l">${GV.map(([x, i]) => `<li class="tm card rv"><img src="${src(x.photo)}" alt="${P(x.name)}" width="240" height="300" loading="lazy"${K(`team.teachers.${i}.photo`)}><div><h3${K(`team.teachers.${i}.name`)}>${T(x.name)}</h3>${x.info ? `<p${K(`team.teachers.${i}.info`)}>${T(x.info)}</p>` : ''}<ul>${(x.facts || []).map((t, n) => `<li${K(`team.teachers.${i}.facts.${n}`)}>${T(t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>` : '';
+      const cs = CS.length ? `<div class="tm-cs">${s.placesH ? `<h3${K('sections.doi-ngu.placesH')}>${T(s.placesH)}</h3>` : ''}<ul class="tm-p">${CS.map(([x, i]) => `<li><img src="${src(x.photo)}" alt="${P(x.name || s.placesH)}" width="640" height="427" loading="lazy"${K(`team.places.${i}.photo`)}>${x.name ? `<small${K(`team.places.${i}.name`)}>${T(x.name)}</small>` : ''}</li>`).join('')}</ul></div>` : '';
+      return sec('doi-ngu', 'doi-ngu', gv + cs);
+    };
     const modSec = () => on('module') && (D.modules || []).length ? sec('module', 'module', modBlock()) : '';
     const faqFor = (ex) => {
       const own = ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, i, `exams.${ex}.faq`]) : [];
@@ -954,6 +966,7 @@ ${guideSec()}
 ${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g${EXS.length > 2 ? 3 : 2} exams">${EXS.map(exCard).join('')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
 ${middle('')}
 ${revSec()}
+${teamSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true }) : ''}
 ${mentorSec()}
 ${modSec()}
@@ -996,6 +1009,7 @@ ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + priceStrip() + 
 ${middle(ex)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock(ex)) : ''}
 ${revSec()}
+${teamSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), Object.assign({ center: true, h2: X.priceH2, hkey: k + '.priceH2' }, X.priceP ? { p: X.priceP, pkey: k + '.priceP' } : {})) : ''}
 ${mentorSec()}
 ${modSec()}
@@ -1099,6 +1113,7 @@ ${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip"'
     const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt('', lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-hero')), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}
 <div class="wrap">${statsBar(ex ? ST[ex] : LANST, ex)}</div>
 ${lsec('vi-sao', 'feat', lanFeatDemo(ex))}
+${teamSec()}
 ${lanFaqSec(ex)}
 <section class="sec lan-last"><div class="wrap"><div class="plan-tv rv">${lt('lastAsk')}${lanJump('#dang-ky-nhanh', 'lastBtn', 'chat', 'b-f')}</div></div></section>`;
 
@@ -1113,6 +1128,7 @@ ${lsec('buoi-toi', 'steps', `${lanSteps()}
 <div class="plan-tv cta-mid rv">${lt('midAsk')}${lanBtn('midBtn', 'full', ex, 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', MO ? `href="${zalo}" target="_blank" rel="noopener" data-pop="mo" data-src="dải giá"` : 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
 ${gameSec(fill(lv('gameH2')))}
 ${revSec()}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`;
 
@@ -1126,6 +1142,7 @@ ${lanEnd(ex)}`;
 ${lsec('hoc-phi', 'plans', plansBlock(true), { center: true })}
 ${lsec('so-sanh', 'cmp', G.map(tab).join(''), { center: true })}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`; }
       const P6 = PLANS(), pL = P6[0], pH = P6[P6.length - 1], b0 = B0(), bm = BM();
@@ -1148,6 +1165,7 @@ ${lanEnd(ex)}`; }
 ${lsec('hoc-phi', 'plans', plansBlock(), { center: true })}
 ${lsec('so-sanh', 'cmp', table, { center: true })}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`; };
 
@@ -1162,6 +1180,7 @@ ${gameSec()}
 ${lsec('hoc-phi', 'price', plansBlock(), { center: true })}
 ${ex === 'VSTEP' ? lsec('quy-doi', 'score', scoreBlock() + `<div class="plan-tv cta-mid rv">${lt('scoreAsk')}${lanBtn('scoreBtn', 'le', ex, 'giữa trang')}</div>`, { fold: true }) : ''}
 ${lsec('cau-truc-de', 'fmt', fmtTable(ex), { fold: true })}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`; };
 
@@ -1174,6 +1193,7 @@ ${lsec('khoa-hoc', 'courses', courseCards(ex))}
 ${gameSec()}
 ${lsec('hoc-phi', 'price', plansBlock(), { center: true })}
 ${lsec('cau-truc-de', 'fmt', fmtTable(ex), { fold: true })}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`;
 

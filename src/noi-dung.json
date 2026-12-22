@@ -1389,6 +1389,14 @@
    "h2": "Tự học, nhưng không phải một mình",
    "p": "Cần người kèm thì thêm Mentor vào lộ trình: {thangMentor} tháng hỏi bài, chữa bài ngắn không giới hạn lượt.",
    "mobile": "show"
+  },
+  "doi-ngu": {
+   "on": true,
+   "mobile": "",
+   "eyebrow": "",
+   "h2": "Trung tâm phía sau app ITTs",
+   "p": "Đây là các thầy cô đang dạy IELTS tại The Tutors, trung tâm làm ra app ITTs. Phần học trên app là tự học theo lộ trình, các thầy cô này không trực tiếp dạy bạn trên app.",
+   "placesH": "Các cơ sở của trung tâm"
   }
  },
  "pains": [
@@ -1661,7 +1669,7 @@
   "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
   "btn": "Gửi, chờ tư vấn viên nhắn",
   "thanks": "Trung tâm đã nhận thông tin. Tư vấn viên sẽ nhắn Zalo trong giờ làm việc (không tìm thấy Zalo của bạn thì trung tâm gọi điện).",
-  "zaloDone": "Zalo trung tâm đã mở, bạn dán nội dung (giữ ngón tay hoặc Ctrl+V) vào khung chat rồi gửi.",
+  "zaloDone": "Đăng ký chưa gửi được lúc này. Nội dung đã được chép sẵn, bạn mở Zalo rồi dán vào khung chat để gửi cho trung tâm nhé.",
   "whenLabel": "Dự kiến thi khi nào",
   "whenOptions": [
    "Dưới 1 tháng",
@@ -1693,7 +1701,7 @@
   "noteLabel": "Ghi chú",
   "optional": "(không bắt buộc)",
   "doneTitle": "Đã gửi!",
-  "zaloAgain": "Mở lại Zalo",
+  "zaloAgain": "Mở Zalo và dán tin",
   "errName": "Bạn nhập họ tên giúp trung tâm nhé.",
   "errPhone": "Số điện thoại chưa đúng, cần 10 số và bắt đầu bằng 0.",
   "errAgree": "Bạn tích ô đồng ý để trung tâm được liên hệ tư vấn nhé.",
@@ -1972,14 +1980,20 @@
    "Miễn phí, không bắt buộc mua"
   ],
   "titleCls": "Để lại số Zalo, tư vấn viên báo lịch lớp cho bạn",
-  "zlT": "Đã chép tóm tắt, bạn dán vào Zalo nhé",
+  "zlT": "Tin nhắn đã được chép sẵn",
   "zlTNo": "Bạn chép đoạn dưới đây rồi dán vào Zalo",
-  "zlP": "Trong Zalo: nhấn giữ khung chat, chọn Dán rồi gửi. Tư vấn viên biết ngay bạn cần gì.",
+  "zlP": "Mở Zalo, nhấn giữ khung chat, chọn Dán rồi gửi.",
+  "zlPc": "Mở Zalo, bấm vào khung chat, nhấn {phim} rồi gửi.",
   "zlGo": "Mở Zalo và dán tin",
   "zlCopy": "Chép lại",
   "zlHi": "Chào The Tutors, mình cần tư vấn.",
   "zlWant": "Quan tâm: {dau}",
   "zlPlan": "Mình cần: {dau}",
+  "zlNow": "Trình độ hiện tại: {nen}",
+  "zlHpd": "Thời gian học: {gio}",
+  "zlPace": "Nhịp học: {nhip}",
+  "zlFocus": "Cách học: {cach}",
+  "zlSug": "Web gợi ý: {goi}",
   "zlGoi": "Đang xem: {goi}",
   "zlSoon": "Mình muốn hỏi lịch mở bài.",
   "zlWhen": "Dự kiến thi: {khi}",
@@ -2402,5 +2416,80 @@
   "no": "Từ chối",
   "yes": "Đồng ý",
   "open": "Cài đặt cookie"
+ },
+ "team": {
+  "teachers": [
+   {
+    "on": true,
+    "name": "Nguyễn Lê Minh Chí",
+    "info": "CEO & Founder IELTS The Tutors",
+    "facts": [
+     "8.0 IELTS Overall",
+     "Hơn 7 năm kinh nghiệm giảng dạy IELTS",
+     "Chứng chỉ Giảng dạy Sư phạm TESOL (Do Hội đồng Canada cấp)"
+    ],
+    "photo": "assets/img/trung-tam/gv-nguyen-le-minh-chi.webp"
+   },
+   {
+    "on": true,
+    "name": "Phan Trung Chính",
+    "info": "Giáo viên tại IELTS The Tutors",
+    "facts": [
+     "8.0 IELTS Overall",
+     "Hơn 8 năm kinh nghiệm giảng dạy IELTS và tiếng Anh",
+     "Chứng chỉ CELTA - Certificate in Teaching English, University of Cambridge"
+    ],
+    "photo": "assets/img/trung-tam/gv-phan-trung-chinh.webp"
+   },
+   {
+    "on": true,
+    "name": "Lê Trọng Tín",
+    "info": "Giáo viên tại IELTS The Tutors",
+    "facts": [
+     "8.0 IELTS Overall",
+     "Hơn 6 năm kinh nghiệm giảng dạy IELTS và tiếng Anh",
+     "Chứng chỉ TESOL 120H"
+    ],
+    "photo": "assets/img/trung-tam/gv-le-trong-tin.webp"
+   },
+   {
+    "on": true,
+    "name": "Lê Thuỷ Nguyên",
+    "info": "Cố vấn học tập",
+    "facts": [
+     "8.5 IELTS Listening",
+     "Hơn 4 năm kinh nghiệm giảng dạy IELTS",
+     "Cử nhân Loại Giỏi Sư Phạm Anh - Trường Đại học Sư phạm"
+    ],
+    "photo": "assets/img/trung-tam/gv-le-thuy-nguyen.webp"
+   }
+  ],
+  "places": [
+   {
+    "on": true,
+    "name": "04 Trần Văn Giáp, phường Phú Thạnh (cũ: Q. Tân Phú)",
+    "photo": "assets/img/trung-tam/co-so-1.webp"
+   },
+   {
+    "on": true,
+    "name": "18 Thống Nhất, phường Phú Thọ Hòa (cũ: Q. Tân Phú)",
+    "photo": "assets/img/trung-tam/co-so-2.webp"
+   },
+   {
+    "on": true,
+    "name": "60/2A Ung Văn Khiêm, phường Thạnh Mỹ Tây (cũ: Q. Bình Thạnh)",
+    "photo": "assets/img/trung-tam/co-so-3.webp"
+   },
+   {
+    "on": true,
+    "name": "85 Trần Minh Quyền, phường Vườn Lài (cũ: Q. 10)",
+    "photo": "assets/img/trung-tam/co-so-4.webp"
+   },
+   {
+    "on": true,
+    "name": "379 Nguyễn Trọng Tuyển, phường Tân Sơn Hòa (cũ: Q. Tân Bình)",
+    "photo": "assets/img/trung-tam/co-so-5.webp"
+   }
+  ]
  }
 }
