@@ -1,0 +1,50 @@
+/* Dựng trang tài trợ thành viên /<đường dẫn>/ (docs/luong/tai-tro.md). build.js gọi. Trang có thông tin nội bộ nên chặn Google (noindex), không vào sitemap, không gắn mã đo lường. */
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), CHU = require('../src/tai-tro-chu.js'), { DEMO } = require('../server/tai-tro.js');
+const SLUG0 = 'thanh-vien-dac-biet', slugify = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+const slugOf = (C) => slugify((C.taiTro || {}).slug) || SLUG0, cu = (C) => [...new Set([SLUG0].concat(String((C.taiTro || {}).oldSlugs || '').split(/[\s,;]+/).map(slugify)))].filter((s) => s && s !== slugOf(C));
+const JS = ['chung.js', 'qr.js', 'voucher.js', 'trang.js'], CSS = ['app.css', 'trang.css'];
+const appUrlOf = (C) => { const u = String((C.taiTro || {}).appUrl || '').trim(); return /^https:\/\//.test(u) ? u : String(C.settings.appUrl || ''); }; /* app đích sau khi kích hoạt; trống thì theo Địa chỉ app học */
+const data = (C, D) => { const cam = (D.buddies || []).find((b) => b.id === (C.settings.buddy || 'cam')) || D.buddies[0], I = D.icons, T = C.taiTro || {};
+  return { root: '../', web: C.settings.domain, appUrl: appUrlOf(C), cfg: { on: T.on !== false, demo: T.demo !== false, slug: slugOf(C), text: T.text || {} }, chu: CHU, demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name.replace(/^Đại học /, 'ĐH '), tok: DEMO[id].tok })),
+    contact: { hotline: D.contact.hotline, zalo: D.contact.zalo }, icons: Object.fromEntries(['check', 'info', 'x', 'copy', 'share', 'prev', 'next', 'plus', 'edit'].filter((k) => I[k]).map((k) => [k, I[k]])), arts: cam.arts || cam.art, paths: D.paths, goal: D.goal && { G: D.goal.G },
+    courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions })) }; };
+function dung(C, D, ROOT, out) {
+  const slug = slugOf(C), ver = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8), as = (f) => `../${f}?v=${ver(f)}`, X = data(C, D);
+  /* Phần tính giá chỉ cần khi có mức giảm dưới 100%, nhưng nhỏ nên nạp luôn; bỏ phần chữ của trang Tư vấn cho nhẹ */
+  if (X.goal) X.goal = { G: Object.fromEntries(Object.entries(X.goal.G).filter(([, v]) => v !== undefined && JSON.stringify(v).length < 4000)) };
+  fs.readdirSync(ROOT, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== slug && fs.existsSync(path.join(ROOT, e.name, '.tai-tro'))).forEach((e) => fs.rmSync(path.join(ROOT, e.name), { recursive: true }));
+  out(slug + '/.tai-tro', 'Trang tài trợ thành viên, build.js dựng (scripts/tai-tro-dung.js)\n');
+  out(slug + '/index.html', `<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#F2F3F6">
+<title>${CHU.title} | The Tutors</title>
+<meta property="og:title" content="Voucher học trên app The Tutors">
+<meta property="og:description" content="Mở link để nhận khóa học câu lạc bộ gửi bạn.">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${CSS.map((f) => `<link rel="stylesheet" href="${as('assets/tai-tro/' + f)}">`).join('\n')}
+</head>
+<body class="tt">
+<main id="tt"></main>
+<noscript><p style="padding:24px">Trang này cần bật JavaScript.</p></noscript>
+<script>window.TT_DATA=${JSON.stringify(X).replace(/</g, '\\u003c')}</script>
+${['assets/js/goal-calc.js'].concat(JS.map((f) => 'assets/tai-tro/' + f)).map((f) => `<script src="${as(f)}"></script>`).join('\n')}
+</body>
+</html>
+`);
+  /* Đường dẫn con (/TV-..., /truong-nhom) và đường dẫn cũ: máy chủ Vercel */
+  const VF = path.join(ROOT, 'vercel.json'), raw = fs.readFileSync(VF, 'utf8'), v = JSON.parse(raw), MA = ':ma((?:[Tt][Vv]|[Tt][Nn]|truong-nhom)[A-Za-z0-9-]*)';
+  const mine = (r) => r.source.includes(MA) || (r.permanent === false && /^\/[a-z0-9-]+\/?$/.test(r.source));
+  v.redirects = v.redirects.filter((r) => !mine(r)).concat({ source: '/' + slug, destination: '/' + slug + '/', permanent: false }, ...cu(C).flatMap((s) => [{ source: '/' + s, destination: '/' + slug + '/', permanent: false }, { source: '/' + s + '/', destination: '/' + slug + '/', permanent: false }, { source: '/' + s + '/' + MA, destination: '/' + slug + '/:ma', permanent: false }]));
+  v.rewrites = [{ source: '/' + slug + '/' + MA, destination: '/' + slug + '/index.html' }].concat(v.rewrites.filter((r) => !mine(r)));
+  const H = (r) => r.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow'); v.headers = v.headers.filter((r) => !H(r)).concat({ source: '/' + slug + '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-cache, must-revalidate' }, { key: 'Referrer-Policy', value: 'no-referrer' }] });
+  const next = JSON.stringify(v, null, 2) + '\n'; if (next !== raw) { fs.writeFileSync(VF, next); console.log('  vercel.json: đường dẫn /' + slug + '/'); }
+}
+module.exports = { dung, slugOf, data, appUrlOf };

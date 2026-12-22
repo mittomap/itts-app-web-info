@@ -31,7 +31,7 @@
   const AK = 'itts-web-admin';
   const markAdmin = (on) => { try { if (on) localStorage.setItem(AK, location.pathname.replace(/[^/]*$/, '')); else localStorage.removeItem(AK); } catch (e) { /* riêng tư */ } };
   let ME = null, draftRev = 0, SRV = { published: null, versions: [] }, AUTH = { mode: 'login', err: '', busy: false };
-  const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'] };
+  const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'], 'tai-tro': ['admin'] };
   const can = (w) => !!ME && CAN[w].includes(ME.role);
   function api(path, opt = {}) {
     /* Không để màn chờ kẹt mãi: máy chủ khởi động lâu (lần đầu sau lúc vắng) hoặc mạng treo thì sau 20 giây báo lỗi, có nút Thử lại */
@@ -160,9 +160,16 @@
   /* Kỳ thi trên web: có mục exams.<kỳ thi> trong nội dung (cùng quy tắc EXS của render.js); thêm kỳ thi mới không phải sửa ở đây */
   const EXS = ['VSTEP', 'APTIS', 'TOEIC'].filter((e) => (window.ITTS_WEB.C.exams || {})[e]), EX_ICO = { VSTEP: 'cap', APTIS: 'globe', TOEIC: 'video' };
   const EX_SFX = EXS.filter((e) => e !== 'VSTEP').map((e) => [e, e[0] + e.slice(1).toLowerCase()]);
+  /* Chữ của phần tài trợ: danh sách ô lấy từ chữ gốc (src/tai-tro-chu.js), gom theo chỗ hiện */
+  const TT_CARDS = () => { const K = (window.TT_DATA || {}).chu || {}, N = Object.keys(K), G = [['Trang nhận voucher', (k) => !/^(lead|give|res|vc|vm|msg|vid|com|errTok|errLocked|errEnded|stLead|stTok|stGet|stSend|stSee|noSuat)/.test(k) || /^vc(Free|Off|Han)$/.test(k)], ['Trang trưởng nhóm', (k) => /^(lead(?!Msg)|give|res|vid|com|errTok|errLocked|errEnded|stLead|stTok|stGet|stSend|stSee|noSuat)/.test(k)], ['Voucher và lời nhắn', (k) => /^(vc|vm|msg|leadMsg)/.test(k) && !/^vc(Free|Off|Han)$/.test(k)]];
+    return [{ t: 'Đường dẫn', d: 'Có hiệu lực sau khi Xuất bản.', f: [['taiTro.on', 'Mở trang nhận voucher', 'sw'], ['taiTro.demo', 'Hiện nút điền mã của trường demo dưới ô nhập mã', 'sw'], ['taiTro.slug', 'Đường dẫn trên web', 'text', { mono: true, hint: 'Đang là /' + (((window.TT_DATA || {}).cfg || {}).slug || 'thanh-vien-dac-biet') + '/. Đổi thì ghi đường dẫn cũ vào ô dưới để voucher đã gửi vẫn mở được.' }], ['taiTro.oldSlugs', 'Đường dẫn cũ còn dùng (cách nhau dấu phẩy)', 'text', { mono: true }], ['taiTro.appUrl', 'App để tạo tài khoản sau khi kích hoạt', 'text', { mono: true, wide: true, hint: 'Để trống thì theo Địa chỉ app học ở Cài đặt chung. Bắt đầu bằng https://' }]] }]
+      .concat(G.map(([t, f]) => ({ t, f: N.filter(f).map((k) => ['taiTro.text.' + k, String(K[k]).replace(/\n/g, ' ').slice(0, 60) + (K[k].length > 60 ? '…' : ''), K[k].length > 70 || /\n/.test(K[k]) ? 'area' : 'text']) }))); };
   const PAGES = [
     { g: 'Hôm nay', id: 'tong-quan', name: 'Tổng quan', icon: 'grid', view: () => overview() },
     { g: 'Việc cần xử lý', id: 'dang-ky-nhan', name: 'Yêu cầu tư vấn', icon: 'chat', view: () => leadsView() },
+    /* Tài trợ thành viên: assets/admin/tai-tro.js (docs/luong/tai-tro.md) */
+    ...[['tai-tro', 'Câu lạc bộ', 'users'], ['tai-tro-nguoi', 'Trưởng nhóm', 'user'], ['tai-tro-dot', 'Đợt tài trợ', 'clock'], ['tai-tro-ma', 'Mã đã phát', 'tag'], ['tai-tro-cai-dat', 'Cài đặt', 'gear']].map(([id, name, icon]) => ({ g: 'Tài trợ thành viên', id, name, icon, view: () => window.ITTS_TT.view(id, curSub) })),
+    { g: 'Tài trợ thành viên', id: 'tai-tro-chu', name: 'Chữ và đường dẫn', icon: 'edit', d: 'Chữ trên trang nhận voucher, trang trưởng nhóm, ảnh voucher và lời nhắn. Ô trống thì dùng câu gốc. Chữ trong ngoặc nhọn như {clb}, {ma} tự thay bằng tên câu lạc bộ, mã.', cards: TT_CARDS() },
     { g: 'Trang', id: 'trang-chu', name: 'Trang chủ', icon: 'home', prev: 'index.html', d: 'Phần đầu trang chủ: câu chào, tiêu đề lớn, một dòng phụ, hai nút và ảnh app. Các khối bên dưới sửa ở các nhóm Khối giới thiệu app, Khối giá & đăng ký, Khối uy tín & hỏi đáp.', cards: [
       { t: 'Đầu trang', f: [['home.eyebrow', 'Nhãn nhỏ trên tiêu đề (nên để trống)', 'text'], ['home.by', 'Dòng ai biên soạn, dưới dải số liệu (để trống là ẩn)', 'text'], ['home.h1', 'Tiêu đề lớn', 'text', { hint: 'Đặt chữ trong *dấu sao* để tô màu nhấn, ví dụ *VSTEP*.' }], ['home.lead', 'Dòng phụ (một dòng, khoảng 50 chữ cái)', 'area'], ['home.btnZalo', 'Nút đăng ký, mở popup (dùng chung cho trang kỳ thi)', 'text'], ['home.btnTry', 'Nút làm thử (dùng chung)', 'text'], ['home.checks', 'Các dòng dấu tích (nên để trống cho màn đầu gọn)', 'list']] },
       { t: 'Ảnh app ở đầu trang', d: 'Ảnh chụp thật từ app, tự chụp lại mỗi khi app đổi. Ảnh học một buổi trên điện thoại có clip quay thật nên tự phát.', f: [['home.imgCut', 'Thẻ cắt cận đặt cạnh điện thoại', 'sel', { options: CUT_SEL('Mặc định: Việc hôm nay') }], ['home.imgPhone', 'Ảnh điện thoại', 'img', { up: 'phone' }]] },
@@ -379,7 +386,7 @@
   }
 
   /* ---------- Trạng thái ---------- */
-  let cur = 'tong-quan', q = '';
+  let cur = 'tong-quan', curSub = '', q = '';
   const dirty = () => !same(W, saved);
   const changed = () => { const out = []; const walk = (a, b, p) => { if (same(a, b)) return; if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) { Object.keys(Object.assign({}, a, b)).forEach((k) => walk(a[k], b[k], p ? p + '.' + k : k)); } else out.push(p); }; walk(saved, BASE, ''); return out; };
 
@@ -738,7 +745,7 @@
   /* ---------- Khung trang ---------- */
   /* Menu gọn (cùng kiểu admin app): mỗi nhóm thu gọn được, mặc định chỉ mở nhóm đang dùng và nhóm vừa bấm mở. Nhóm đang đóng vẫn báo
      chấm vàng nếu có thay đổi chưa xuất bản. Nhóm đầu (Tổng quan) không có tiêu đề. */
-  const GIC = { 'Việc cần xử lý': 'inbox', Trang: 'home', 'Khối giới thiệu app': 'book', 'Khối giá & đăng ký': 'tag', 'Ưu đãi & ra mắt': 'sparkle', 'Khối uy tín & hỏi đáp': 'quote', 'Landing quảng cáo': 'flag', 'Cài đặt': 'gear' };
+  const GIC = { 'Việc cần xử lý': 'inbox', 'Tài trợ thành viên': 'award', Trang: 'home', 'Khối giới thiệu app': 'book', 'Khối giá & đăng ký': 'tag', 'Ưu đãi & ra mắt': 'sparkle', 'Khối uy tín & hỏi đáp': 'quote', 'Landing quảng cáo': 'flag', 'Cài đặt': 'gear' };
   let navOpen = sessionStorage.getItem('itts-web-nav') || '', navShut = '';
   const navOpenG = (g, L) => (L.some((p) => p.id === cur) && navShut !== g) || navOpen === g;
   const navGroups = () => { const G = []; PAGES.forEach((p) => { if (p.hidden || !allowed(p)) return; let g = G.find((x) => x[0] === p.g); if (!g) G.push(g = [p.g, []]); g[1].push(p); }); return G; };
@@ -755,7 +762,7 @@
   };
   const prevPage = () => (byId[cur] && byId[cur].prev) || PV.page;
   const PV = { page: 'index.html', dev: 'd', open: false };
-  const NOPV = ['dang-ky-nhan', 'tai-khoan', 'toi']; /* trang không cần khung xem trước web */
+  const NOPV = ['dang-ky-nhan', 'tai-khoan', 'toi', 'tai-tro', 'tai-tro-nguoi', 'tai-tro-dot', 'tai-tro-ma', 'tai-tro-cai-dat', 'tai-tro-chu']; /* trang không cần khung xem trước web */
   function shell() {
     syncLan(); if (/^lp-/.test(cur) && !byId[cur]) { cur = 'landing'; history.replaceState(null, '', '#/landing'); }
     const P = allowed(byId[cur]) ? byId[cur] : byId[can('content') ? 'tong-quan' : 'dang-ky-nhan'];
@@ -949,7 +956,7 @@
       .catch((x) => { busy(false); authView(x.message, 'login'); const el = document.getElementById('au-u'); if (el) { el.value = u; const pw = document.getElementById('au-p'); if (pw) pw.focus(); } });
   });
   /* Trang được vào theo vai trò: Tư vấn chỉ có Yêu cầu tư vấn; Soạn nội dung không có Yêu cầu tư vấn, Tài khoản */
-  const allowed = (p) => !!p && (p.id === 'dang-ky-nhan' ? can('leads') : p.id === 'tai-khoan' ? can('users') : p.id === 'toi' ? !!ME : can('content'));
+  const allowed = (p) => !!p && (p.id === 'dang-ky-nhan' ? can('leads') : p.id === 'tai-khoan' ? can('users') : /^tai-tro(?!-chu)/.test(p.id) ? can('tai-tro') : p.id === 'toi' ? !!ME : can('content'));
   function enter() {
     loading();
     (can('content') ? loadContent() : Promise.resolve()).then(() => {
@@ -1053,11 +1060,14 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ME && can('content')) pubRefresh().then(() => markBar()); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('wa-lib')) libClose(); });
   document.addEventListener('click', (e) => { if (e.target && e.target.id === 'wa-lib') libClose(); });
-  window.addEventListener('hashchange', () => { const id = location.hash.replace(/^#\/?/, ''); if (ME && !(AUTH.mode === 'change' && ME.mustChange) && byId[id] && allowed(byId[id]) && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); if (id === 'xuat-ban') pubRefresh().then(pubPoll); else PUB.done = 0; } });
+  /* Trang tài trợ có trang con: #/tai-tro/<mã câu lạc bộ> */
+  const hashAt = () => { const [id, sub] = location.hash.replace(/^#\/?/, '').split('/'); return /^tai-tro/.test(id) ? [id, sub ? decodeURIComponent(sub) : ''] : [location.hash.replace(/^#\/?/, ''), '']; };
+  window.ITTS_TT.host = { api, draw: () => draw(true), at: () => [cur, curSub] };
+  window.addEventListener('hashchange', () => { const [id, sub] = hashAt(), moved = sub !== curSub && byId[id] && allowed(byId[id]); if (moved || id !== cur) window.ITTS_TT.leave(); if (moved) { curSub = sub; if (id === cur) { draw(); scrollTo(0, 0); } } if (ME && !(AUTH.mode === 'change' && ME.mustChange) && byId[id] && allowed(byId[id]) && id !== cur) { cur = id; q = ''; draw(); scrollTo(0, 0); if (id === 'xuat-ban') pubRefresh().then(pubPoll); else PUB.done = 0; } });
   window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
   syncLan(); /* trang Landing quảng cáo từ bản nội dung đang chạy (nạp bản nháp xong vẽ lại theo nháp) */
-  const start = location.hash.replace(/^#\/?/, ''); if (byId[start]) cur = start;
+  const [start, startSub] = hashAt(); if (byId[start]) { cur = start; curSub = startSub; }
   /* Mở từ nút "Sửa trực tiếp" trên web (?song=1&page=vstep/index.html): khung trang lớn, bấm chữ trên trang để sửa */
   { const sp = new URLSearchParams(location.search); if (sp.get('song')) { document.body.classList.add('wa-song'); const pg = sp.get('page'); if (pg && /^[\w/-]*index\.html$/.test(pg)) { PV.page = pg; if (!location.hash) { const m = PAGES.find((p) => p.prev === pg); if (m) cur = m.id; } } PV.open = true; } }
   boot();

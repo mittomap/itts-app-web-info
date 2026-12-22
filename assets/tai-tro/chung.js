@@ -1,0 +1,69 @@
+/* Tài trợ thành viên (docs/luong/tai-tro.md): phần dùng chung của trang /thanh-vien-dac-biet/ và mục Tài trợ thành viên trong Quản trị web.
+   Thành phần (nút chờ, thông báo, hộp thoại, chia trang) giữ đúng tên lớp và cách chạy của app để dùng chung kiểu dáng (assets/tai-tro/app.css, assets/admin/admin.css).
+   Dữ liệu: window.TT_DATA = { cfg, courses, paths, goal, contact, icons, arts, appUrl, web } do scripts/tai-tro-dung.js ghi vào trang. */
+(function () {
+  const A = window.App = window.App || {}, X = window.TT_DATA || {};
+  const ADMIN = !!window.ITTS_WEB;
+  A.esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  A.icon = new Proxy({}, { get: (_, k) => (sz) => String((X.icons || {})[k] || '').replace('<svg ', `<svg width="${sz || 18}" height="${sz || 18}" `) });
+  A.cam = (mood, sz) => String((X.arts || {})[mood] || (X.arts || {}).hi || '').replace(/width="\d+" height="\d+"/, `width="${sz || 56}" height="${sz || 56}"`);
+  A.buddyArt = A.cam;
+  A.money = (n) => Math.round(+n || 0).toLocaleString('vi-VN') + 'đ';
+  A.fmtDate = (d) => new Date(d).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  A.contact = () => X.contact || {};
+  A.findCourse = (id) => (X.courses || []).find((c) => c.id === id);
+
+  /* ---------- Nút chờ, thông báo, hộp thoại, chia trang ---------- */
+  A.busyBtn = (pr, el) => { if (!el || el._busy || !pr || !pr.then) return pr; el._busy = 1; el.setAttribute('aria-busy', 'true'); el.setAttribute('aria-disabled', 'true'); el.classList.add('is-busy'); const sp = setTimeout(() => el.classList.add('is-spin'), 200);
+    const end = () => { clearTimeout(sp); el._busy = 0; el.removeAttribute('aria-busy'); el.removeAttribute('aria-disabled'); el.classList.remove('is-busy', 'is-spin'); }; pr.then(end, end); return pr; };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.is-busy'); if (b && b._busy) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  A.toast = (msg, o) => { o = typeof o === 'string' ? { type: o } : o || {}; let h = document.getElementById('tt-toast'); if (!h) { h = document.createElement('div'); h.id = 'tt-toast'; h.setAttribute('role', 'status'); h.setAttribute('aria-live', 'polite'); document.body.appendChild(h); }
+    const type = o.type || (/^Đã/.test(msg) ? 'ok' : 'info'), t = document.createElement('div'); t.className = 'tt-ts t-' + type; t.innerHTML = `<span aria-hidden="true">${A.icon[type === 'ok' ? 'check' : 'info'](16)}</span><span></span>`; t.lastChild.textContent = msg; h.replaceChildren(t); clearTimeout(h._t); h._t = setTimeout(() => t.remove(), Math.max(o.long ? 9000 : 4500, String(msg).length * 80)); };
+  A.dialog = (o) => new Promise((done) => {
+    const prev = document.activeElement, el = document.createElement('div'); el.className = 'dlg-back';
+    el.innerHTML = `<section class="dlg ${o.cls || ''}" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button type="button" class="dlg-x" data-dlg="0" aria-label="Đóng">×</button><h2 id="dlg-t">${o.title}</h2>${o.html || ''}<div class="dlg-acts">${o.cancel ? `<button type="button" class="btn b-o" data-dlg="0">${o.cancel}</button>` : ''}${o.ok ? `<button type="button" class="btn b-r" data-dlg="1">${o.ok}</button>` : ''}</div></section>`;
+    const end = (v) => { if (!el.isConnected) return; const val = Object.fromEntries([...el.querySelectorAll('input,select,textarea')].filter((i) => i.name && (!/^(radio|checkbox)$/.test(i.type) || i.checked)).map((i) => [i.name, i.value])); el.remove(); document.removeEventListener('keydown', key, true); if (prev && prev.isConnected) prev.focus({ preventScroll: true }); done(v && o.values ? Object.assign(val, { _: v }) : v); };
+    const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); end(false); } if (e.key === 'Tab') { const f = el.querySelectorAll('button,a[href],input,select,textarea'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } };
+    el.addEventListener('click', (e) => { if (e.target === el) return end(false); const b = e.target.closest('[data-dlg]'); if (b) { e.stopPropagation(); const v = b.dataset.dlg; end(v === '1' ? true : v === '0' ? false : v); } });
+    document.addEventListener('keydown', key, true); document.body.appendChild(el); const f = el.querySelector('[data-dlg="1"]') || el.querySelector('button'); if (f) f.focus({ preventScroll: true });
+  });
+  const PG = {};
+  A.pager = (id, list, o) => { o = o || {}; const per = o.per || (o.admin ? 15 : 10), n = list.length, pages = Math.max(1, Math.ceil(n / per)), s = PG[id] = PG[id] || { p: 0, k: o.key }; if (s.k !== o.key) { s.p = 0; s.k = o.key; } s.p = Math.min(Math.max(0, s.p), pages - 1);
+    const a = s.p * per, rows = list.slice(a, a + per); if (pages < 2) return { rows, html: '' }; const bc = o.admin ? 'ad-btn ghost sm' : 'btn b-o btn-sm', btn = (to, dis, t, lab) => `<button type="button" class="${bc} pgr-btn" data-ttpg="${id}|${to}" aria-label="${lab}"${dis ? ' disabled' : ''}>${t}</button>`;
+    return { rows, html: `<nav class="pgr" aria-label="Chia trang"><span class="pgr-r">${a + 1}–${a + rows.length} trong ${n}</span><span class="pgr-b">${btn(s.p - 1, !s.p, A.icon.prev(15) + '<span>Trước</span>', 'Trang trước')}<span class="pgr-p">Trang ${s.p + 1}/${pages}</span>${btn(s.p + 1, s.p >= pages - 1, '<span>Sau</span>' + A.icon.next(15), 'Trang sau')}</span></nav>` }; };
+  A.pagerGo = (v) => { const i = v.lastIndexOf('|'), id = v.slice(0, i); if (PG[id]) PG[id].p = +v.slice(i + 1) || 0; const el = document.querySelector(`[data-pgl="${id}"]`); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); };
+
+  /* ---------- Luật chung của mã ---------- */
+  const cfg = () => X.cfg || {}, fill = (s, v) => String(s == null ? '' : s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
+  const tx = (k, v) => { const T = cfg().text || {}; return fill(T[k] != null && T[k] !== '' ? T[k] : (X.chu || {})[k], v); };
+  const codeOf = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^TV/, ''), show = (c) => (/^•/.test(c) ? 'TV-' + c : 'TV-' + codeOf(c));
+  const isCode = (v) => /^TV[A-HJ-NP-Z2-9]{8}$/.test(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '')), isTok = (v) => /^TN[A-Z0-9]{6,}$/.test(String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+  /* Trang này đang chạy ở tên miền chính (hoặc máy dev) thì gọi /api cùng chỗ; bản dự phòng GitHub Pages gọi sang tên miền chính */
+  const API = /\.github\.io$/.test(location.hostname) ? 'https://' + (X.web || 'thetutors.edu.vn') + '/api/tai-tro' : '/api/tai-tro';
+  const send = (act, p) => { const body = new URLSearchParams({ action: act }); Object.keys(p || {}).forEach((k) => { if (p[k] != null) body.set(k, String(p[k])); }); const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 30000);
+    return fetch(API, { method: 'POST', body, signal: ac.signal }).then((r) => r.json()).then((r) => (r && typeof r === 'object' && 'ok' in r ? r : { ok: false, error: 'net' })).catch(() => ({ ok: false, error: 'net' })).finally(() => clearTimeout(tm)); };
+  const slug = () => cfg().slug || 'thanh-vien-dac-biet', base = () => (/^(localhost|127\.)/.test(location.hostname) ? location.origin : 'https://' + (X.web || 'thetutors.edu.vn')) + '/' + slug() + '/';
+  const link = (c) => base() + (c ? show(c) : ''), leadLink = () => base() + 'truong-nhom';
+  /* Sang app tạo tài khoản: kèm mã và vé (ve) để app nhận ra người vừa kích hoạt, điền sẵn số điện thoại và khóa đã chọn */
+  const appLink = (c, ve) => String(X.appUrl || '').replace(/[?#].*$/, '').replace(/\/*$/, '/') + '#/thanh-vien-dac-biet/' + show(c) + (ve ? '?ve=' + encodeURIComponent(ve) : '');
+
+  /* Suất mở cả lộ trình một kỳ thi ghi là "lt-<KỲ THI>"; id khóa thường là chỉ mở chặng đó. Dưới 100% luôn tính cho cả lộ trình (app bán theo tháng, không bán lẻ chặng) */
+  const units = (g) => { const out = [], seen = {}, all = +g.pct < 100; (g.got || g.cids || []).forEach((id) => { const c = A.findCourse(id), ex = /^lt-/.test(id) ? id.slice(3) : all && c ? c.exam : '', k = ex || id; if (seen[k]) return; seen[k] = 1;
+    if (ex) { const path = ((X.paths || {})[ex] || []).filter((q) => A.findCourse(q)); if (path.length) out.push({ id: 'lt-' + ex, ex, name: tx('ltName', { kythi: ex }), sub: path.length + ' chặng, tới ' + (A.findCourse(path[path.length - 1]).target || '') }); }
+    else if (c) out.push({ id, ex: '', exam: c.exam, name: c.name, sub: c.sessions + ' buổi' }); }); return out; };
+  const names = (cids, pct) => units({ cids, pct: pct == null ? 100 : pct }).map((u) => u.name).join(', ') || (cids || []).join(', ');
+  const low = (s) => s.replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ');
+  const orNames = (g) => units({ cids: g.cids, pct: g.pct }).map((u, i) => (i ? low(u.name) : u.name)).join(' hoặc ') || names(g.cids, g.pct);
+  const what = (g) => (g.one && g.cids.length > 1 ? orNames(g) : names(g.cids, g.pct));
+  const fullPrice = (n, exam) => (A.goalMonthPrice ? A.goalMonthPrice((X.goal || {}).G || {}, n, exam).price : 0), cutPrice = (full, pct) => Math.floor(full * (100 - Math.max(1, Math.min(100, +pct || 0))) / 100 / 1000) * 1000;
+  const priceOf = (u, g) => { const full = fullPrice(g.months, u.ex || u.exam); return { full, price: cutPrice(full, g.pct) }; };
+  const steps = (title, L) => { const cur = L.findIndex((s) => !s.done), n = L.filter((s) => s.done).length, all = cur < 0;
+    return `<details class="afi-st"${all ? '' : ' open'}><summary>${A.esc(title)}<small>${all ? 'Đã xong ' + n + ' bước' : 'Bước ' + (cur + 1) + '/' + L.length}</small></summary><ol class="er-wsteps">${L.map((s, i) => `<li class="${s.done ? 'done' : i === cur ? 'cur' : ''}"${i === cur ? ' aria-current="step"' : ''}>${s.go ? `<a class="afi-sb" role="button" tabindex="0" ${s.go}>` : '<span class="afi-sb">'}<i>${s.done ? A.icon.check(12) : i + 1}</i><span>${A.esc(s.t)}</span>${s.go ? '</a>' : '</span>'}</li>`).join('')}</ol></details>`; };
+  const dmy = (t) => (t ? A.fmtDate(t) : '');
+  const message = (g, club) => tx('msg', { clb: club, loai: g.pct >= 100 ? 'học' : 'giảm ' + g.pct + '%', giam: g.pct, khoa: low(what(g)), thang: g.months, link: link(g.c), ma: show(g.c), han: g.until ? tx(g.pct < 100 ? 'msgHanPay' : 'msgHan', { han: dmy(g.until) }) : '' });
+  /* Lời nhắn trung tâm gửi trưởng nhóm kèm mã. l: người, club: tên câu lạc bộ, p: đợt (có thể trống), n: số suất */
+  const leadMsg = (l, t, club, p, n) => tx('leadMsg', { ten: l.name, clb: club, suat: p && n ? tx('leadMsgSuat', { ct: p.name, n, khoa: (p.pick === 'one' && p.cids.length > 1 ? 'mỗi bạn chọn 1 trong ' : '') + low(names(p.cids, p.pct)), muc: p.pct >= 100 ? 'đã gồm học phí' : 'giảm ' + p.pct + '%', thang: p.months }) : '', link: leadLink(), ma: t });
+  const copy = (t, ok) => (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); if (!r) throw new Error('copy'); })
+    .then(() => A.toast(ok || 'Đã chép', 'ok'), () => A.toast('Trình duyệt không cho chép. Bạn chọn chữ rồi chép tay nhé.', 'warn'));
+  A.afi = { data: X, cfg, tx, codeOf, show, isCode, isTok, send, slug, link, leadLink, appLink, names, orNames, what, units, fullPrice, cutPrice, priceOf, steps, dmy, message, leadMsg, copy, low, ADMIN };
+})();

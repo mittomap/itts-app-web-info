@@ -8,9 +8,10 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const db = require('./db');
+const taiTro = require('./tai-tro');
 
 const ROLES = ['admin', 'editor', 'sales'];
-const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'] };
+const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'], 'tai-tro': ['admin'] };
 const SESSION_IDLE_DAYS = 7, SESSION_MAX_DAYS = 30; /* phiên tự gia hạn khi còn dùng, tối đa 30 ngày từ lúc đăng nhập */
 const TEMP_PW_DAYS = 3;                              /* mật khẩu tạm phải đổi trong 3 ngày */
 const COOKIE = '__Host-itts_ss';                     /* __Host-: chỉ gửi qua https, đúng tên miền này, Path=/ */
@@ -59,6 +60,7 @@ async function readBody(req) {
     });
   }
   if (!raw) return {};
+  if (/^application\/x-www-form-urlencoded/i.test(req.headers['content-type'] || '')) return Object.fromEntries(new URLSearchParams(raw)); /* app học gửi kiểu này để trình duyệt không phải hỏi trước (preflight) */
   try { return obj(JSON.parse(raw)); } catch (e) { fail(400, 'bad_json', 'Dữ liệu gửi lên không đúng định dạng'); }
 }
 /* IP người gọi: Vercel tự ghi x-real-ip / x-vercel-forwarded-for (người ngoài không giả được); máy dev thì lấy x-forwarded-for hoặc socket */
@@ -415,7 +417,7 @@ async function restore(me, b) {
    đổi ở Quản trị web › Tài khoản › Địa chỉ trang quản trị). Sai đường dẫn thì trả đúng trang 404 như mọi trang không có,
    nên không dò ra được. Chưa đặt thì dùng biến ADMIN_PATH trên Vercel, chưa có nữa thì /quan-tri/ (trang quản trị nhắc đổi).
    Quên địa chỉ: đặt biến ADMIN_PATH_FORCE trên Vercel (thắng database) hoặc đọc trong database, xem docs/bao-mat.md. */
-const RESERVED = ['api', 'assets', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'quan-tri', 'admin', 'administrator', 'login', 'dang-nhap', 'wp-admin', 'quantri', 'quan-ly', 'dashboard', 'cpanel'];
+const RESERVED = ['api', 'assets', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'thanh-vien-dac-biet', 'quan-tri', 'admin', 'administrator', 'login', 'dang-nhap', 'wp-admin', 'quantri', 'quan-ly', 'dashboard', 'cpanel'];
 const okAdminPath = (s) => /^[a-z0-9][a-z0-9-]{7,62}$/.test(s) && !RESERVED.includes(s);
 let pathCache = null;
 const envPath = (k) => /^[a-z0-9][a-z0-9-]{2,62}$/.test(process.env[k] || '') ? process.env[k] : '';
@@ -550,7 +552,7 @@ function send(res, status, obj) {
 
 /* Đường dẫn công khai (form trên web, Apps Script, CI): cho mọi trang gọi (CORS *), không cần cookie.
    Mọi đường dẫn khác chỉ gọi được từ chính tên miền này, kèm cookie phiên và tiêu đề x-itts. */
-const PUBLIC = (p, m) => (p === '/api/health' && m === 'GET') || (p === '/api/leads' && (m === 'POST' || m === 'OPTIONS')) || (p === '/api/leads/notify' && m === 'GET');
+const PUBLIC = (p, m) => (p === '/api/health' && m === 'GET') || (p === '/api/leads' && (m === 'POST' || m === 'OPTIONS')) || (p === '/api/leads/notify' && m === 'GET') || (p === '/api/tai-tro' && (m === 'POST' || m === 'OPTIONS'));
 const pathOf = (url) => (url.searchParams.get('__p') !== null ? '/api/' + url.searchParams.get('__p') : url.pathname).replace(/\/+$/, '') || '/';
 
 async function route(req, res) {
@@ -568,6 +570,7 @@ async function route(req, res) {
   }
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
   if (p === '/api/leads/notify' && m === 'GET') return notifyTo(query);
+  if (p === '/api/tai-tro' && m === 'POST') return taiTro.congKhai(body, ipOf(req)); /* tài trợ thành viên: web, app cùng gọi; quyền nằm ở mã trưởng nhóm, mã thành viên */
   if (p === '/api/auth/login' && m === 'POST') return login(req, res, body);
   if (p === '/api/auth/logout' && m === 'POST') {
     const tok = cookieOf(req);
@@ -594,6 +597,8 @@ async function route(req, res) {
   if (p === '/api/images' && m === 'POST') { need(u, 'content'); return addImage(u, body); }
   mm = p.match(/^\/api\/images\/([^/]+)$/);
   if (mm && m === 'DELETE') { need(u, 'content'); return deleteImage(u, mm[1]); }
+
+  if (p === '/api/tai-tro/quan-tri' && m === 'POST') { need(u, 'tai-tro'); return taiTro.quanTri(body, u.name || u.username); }
 
   if (p === '/api/users' && m === 'GET') { need(u, 'users'); return listUsers(); }
   if (p === '/api/users' && m === 'POST') { need(u, 'users'); return addUser(u, body); }

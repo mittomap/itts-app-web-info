@@ -124,6 +124,7 @@ jobs:
         if: steps.check.outputs.mode != 'skip'
         run: |
           TEST_DATABASE_URL=postgres://itts:itts@localhost:5432/itts_test URL_DATABASE= node scripts/api-test.js
+          TEST_DATABASE_URL=postgres://itts:itts@localhost:5432/itts_test URL_DATABASE= node scripts/tai-tro-test.js
 
       # Mở từng trang web và khung xem trước của Quản trị web (Sửa trực tiếp) cho mọi trang; lỗi thì dừng, không đăng
       - name: Kiểm tra trang và Quản trị web

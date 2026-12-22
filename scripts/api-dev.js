@@ -10,6 +10,7 @@ const root = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.xml': 'text/xml', '.txt': 'text/plain' };
 migrate().then(() => http.createServer((req, res) => {
   if (req.url.startsWith('/api/')) return handler(req, res);
+  req.url = req.url.replace(/^(\/[a-z0-9-]+\/)(tv-?[a-z0-9]+|tn-[a-z0-9-]+|truong-nhom)(?=$|\?)/i, '$1'); /* giống rewrite của trang tài trợ thành viên trong vercel.json */
   let f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
   if (!f.startsWith(root)) { res.statusCode = 403; return res.end(); }
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
