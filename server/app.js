@@ -385,7 +385,7 @@ async function restore(me, b) {
    đổi ở Quản trị web › Tài khoản › Địa chỉ trang quản trị). Sai đường dẫn thì trả đúng trang 404 như mọi trang không có,
    nên không dò ra được. Chưa đặt thì dùng biến ADMIN_PATH trên Vercel, chưa có nữa thì /quan-tri/ (trang quản trị nhắc đổi).
    Quên địa chỉ: đặt biến ADMIN_PATH_FORCE trên Vercel (thắng database) hoặc đọc trong database, xem docs/bao-mat.md. */
-const RESERVED = ['api', 'assets', 'vstep', 'aptis', 'chinh-sach-bao-mat', 'quan-tri', 'admin', 'administrator', 'login', 'dang-nhap', 'wp-admin', 'quantri', 'quan-ly', 'dashboard', 'cpanel'];
+const RESERVED = ['api', 'assets', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'quan-tri', 'admin', 'administrator', 'login', 'dang-nhap', 'wp-admin', 'quantri', 'quan-ly', 'dashboard', 'cpanel'];
 const okAdminPath = (s) => /^[a-z0-9][a-z0-9-]{7,62}$/.test(s) && !RESERVED.includes(s);
 let pathCache = null;
 const envPath = (k) => /^[a-z0-9][a-z0-9-]{2,62}$/.test(process.env[k] || '') ? process.env[k] : '';

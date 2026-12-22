@@ -194,7 +194,7 @@ jobs:
           DOMAIN=$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)
           sleep 15
           LANDS=$(ls -d landing/*/ 2>/dev/null | tr '\n' ' ')  # landing đang bật, lấy từ bản vừa dựng (Quản trị web › Landing quảng cáo)
-          for p in "" vstep/ aptis/ chinh-sach-bao-mat/ $LANDS sitemap.xml robots.txt; do
+          for p in "" vstep/ aptis/ toeic/ chinh-sach-bao-mat/ $LANDS sitemap.xml robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/$p")
             echo "$code https://$DOMAIN/$p"
             [ "$code" = "200" ] || { echo "::error::https://$DOMAIN/$p trả về $code"; exit 1; }

@@ -27,7 +27,7 @@
       "permanent": true
     },
     {
-      "source": "/:dir(vstep|aptis|chinh-sach-bao-mat)",
+      "source": "/:dir(vstep|aptis|toeic|chinh-sach-bao-mat)",
       "destination": "/:dir/",
       "permanent": true
     },
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "source": "/((?:|vstep/|aptis/|chinh-sach-bao-mat/|landing/[a-z0-9-]+/)(?:index\\.html)?)",
+      "source": "/((?:|vstep/|aptis/|toeic/|chinh-sach-bao-mat/|landing/[a-z0-9-]+/)(?:index\\.html)?)",
       "headers": [
         {
           "key": "Cache-Control",

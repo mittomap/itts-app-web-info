@@ -561,7 +561,7 @@
       var bs = $$('[data-lp-cid]', popEl), pageEx = (document.body.dataset.exam || '').toLowerCase(), hit = null;
       bs.forEach(function (b) { if (hit) return; var id = b.dataset.lpCid, ex = b.dataset.ex.toLowerCase(), lv = id.split('-').slice(1).join('-');
         var lvHit = new RegExp('(^|[^a-z0-9])' + lv + '([^a-z0-9]|$)').test(camp);
-        if (camp.indexOf(id) >= 0 || (lvHit && (camp.indexOf(ex) >= 0 || (pageEx === ex && !/vstep|aptis/.test(camp))))) hit = { cid: id, ex: b.dataset.ex }; });
+        if (camp.indexOf(id) >= 0 || (lvHit && (camp.indexOf(ex) >= 0 || (pageEx === ex && !/vstep|aptis|toeic/.test(camp))))) hit = { cid: id, ex: b.dataset.ex }; });
       return hit; })();
     /* Giá Early bird khi đang chạy: Khóa lẻ dùng price, Trọn bộ dùng priceFull; gói có Mentor không giảm (đúng A.earlyPrice của app) */
     /* Trọn bộ + Mentor trong Early bird: giảm đúng phần Trọn bộ được giảm (giống A.earlyBundle của app) */
@@ -604,7 +604,7 @@
       setTimeout(popMore, 0);
     };
     var setEx = function (e, cid) {
-      lpEx = e === 'APTIS' ? 'APTIS' : e === '?' ? '?' : 'VSTEP'; if (lpEx === '?') { lpCid = ''; return; }
+      lpEx = e === '?' || $('[data-lp-ex="' + e + '"]', popEl) ? e : ($('[data-lp-ex]', popEl) || { dataset: { lpEx: 'VSTEP' } }).dataset.lpEx; if (lpEx === '?') { lpCid = ''; return; }
       if (cid && $('[data-lp-cid="' + cid + '"][data-ex="' + lpEx + '"]', popEl)) lpCid = cid;
       else if (!$('[data-lp-cid="' + lpCid + '"][data-ex="' + lpEx + '"]', popEl)) { var d = $$('[data-lp-cid][data-ex="' + lpEx + '"]', popEl); var b1 = d.filter(function (x) { return /b1$/.test(x.dataset.lpCid); })[0] || d[0]; lpCid = b1 ? b1.dataset.lpCid : ''; }
     };
@@ -682,7 +682,7 @@
       popPrev = btn; popEl.lastBtn = btn ? btnWhere(btn) : '';
       var srcF = btn && btn.closest && btn.closest('form[data-lead]');
       var exOver = ''; /* link Xem giá trong form trên trang: chép tên, số, kỳ thi đang chọn sang popup (không ghi lên nút) */
-      if (srcF && srcF !== popF) { ['name', 'phone'].forEach(function (n) { var a = srcF.elements[n], b = popF.elements[n]; if (a && b && a.value.trim()) b.value = a.value; }); var se = srcF.elements.exam; if (se && /^(VSTEP|APTIS)$/.test(se.value)) exOver = se.value; }
+      if (srcF && srcF !== popF) { ['name', 'phone'].forEach(function (n) { var a = srcF.elements[n], b = popF.elements[n]; if (a && b && a.value.trim()) b.value = a.value; }); var se = srcF.elements.exam; if (se && $('[data-lp-ex="' + se.value + '"]', popEl)) exOver = se.value; }
       var want = btn && btn.dataset.pop;
       /* data-pop: trống = Chưa chắc, cần tư vấn; "le"/"6"/"12" = Khóa lẻ; "full" = Trọn bộ; "fullm"/"mentor" = Trọn bộ + Mentor.
          data-exam, data-course: chọn sẵn kỳ thi, khóa (trang kỳ thi tự lấy kỳ thi của trang) */
