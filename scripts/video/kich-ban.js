@@ -5,7 +5,7 @@ const L = require('./luat');
 const WEB = path.resolve(__dirname, '../..');
 const doc = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Error(path.relative(WEB, f) + ': ' + e.message); } };
 const thuMuc = (d) => fs.readdirSync(path.join(WEB, 'video', d)).filter((f) => f.endsWith('.json')).sort().map((f) => [f.slice(0, -5), doc(path.join(WEB, 'video', d, f))]);
-const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'toan', 'doi', 'lam', 'js', 'cho'];
+const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'cho'];
 
 module.exports = function kichBan() {
   const V = (doc(path.join(WEB, 'src/noi-dung.json')).videos) || {}, sua = V.phuDe || {}, loi = [], nhac = [];
@@ -15,6 +15,7 @@ module.exports = function kichBan() {
     if (!c.ten || !c.duong || !Array.isArray(c.buoc) || !c.buoc.length) { loi.push(`canh/${id}: thiếu ten, duong hoặc buoc`); continue; }
     if (!['khach', 'hoc-vien'].includes(c.vai)) loi.push(`canh/${id}: vai phải là khach hoặc hoc-vien`);
     if (!c.buoc[0].noi) loi.push(`canh/${id}: bước đầu phải là câu phụ đề (noi)`);
+    if (c.buoc.some((b) => b.may) && !c.mayChu) loi.push(`canh/${id}: có bước may thì phải khai mayChu`);
     let n = 0; c.buoc = c.buoc.map((b, i) => { if (!VIEC.some((k) => b[k] != null)) loi.push(`canh/${id} bước ${i + 1}: không hiểu ${JSON.stringify(b)}`); if (b.noi == null) return b; if (L.soTieng(b.noi) > L.TOI_DA) loi.push(`canh/${id}: câu "${b.noi}" dài ${L.soTieng(b.noi)} tiếng, tối đa ${L.TOI_DA}`); return { ...b, noi: chu(`${id}.c${n++}`, b.noi), goc: b.noi }; });
     canh[id] = c;
   }

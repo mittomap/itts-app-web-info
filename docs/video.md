@@ -24,6 +24,8 @@ Thêm video là **thêm một file**, không viết code:
 
 Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc định: trang chủ `trang-chu`; trang kỳ thi `vstep`, `aptis`, `toeic`; landing Một buổi học `buoi-hoc`; landing có kỳ thi theo kỳ thi; còn lại `trang-chu`.
 
+**Video chiếu trong app:** thêm `"app": true` vào `video/phim/<tên>.json`. `tai.js` chép thêm bản tên cố định `assets/vd/<tên>-ngang.mp4`, `-doc.mp4` (không lưu đệm vĩnh viễn như `assets/video/`). App gọi bằng `A.xemVideo('<tên>', '<khóa chữ>')` (`src/js/xem-video.js` repo app); web chưa có file thì nút tự ẩn.
+
 Đầu một cảnh:
 
 | Khóa | Ý nghĩa |
@@ -33,6 +35,8 @@ Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc 
 | `trang` | Trang khác của app, vd `admin.html`, `mentor.html`. Bỏ trống là app học viên |
 | `chuanBi` | Việc làm trước khi quay: đoạn JS, đường dẫn `#/...`, hoặc `lo-trinh-vua-suc` |
 | `mo`, `moPhong`, `moVi` | Mở cảnh bằng cận cảnh một chỗ; độ phóng (chỉ khổ ngang); chỗ đó nằm ở mấy phần chiều cao màn (0.3 khi đầu trang có thanh dính che mất) |
+| `gio` | Giờ trong cảnh (mặc định 9 giờ sáng); vd `21` để quay lúc ngoài giờ trực |
+| `mayChu` | Cảnh cần máy chủ (Hỏi Mentor, tài trợ): danh sách lệnh dựng dữ liệu trước khi quay, hoặc `true`. Chạy `mentor.gs`, `afi.gs` thật trong bộ nhớ (`may-chu.js`), không bao giờ gọi máy chủ thật. `giu: {"T": "tok"}` nhớ một giá trị, chỗ khác viết `@T`; `lap: true` cho lệnh phải nhắc đều (Mentor đang trực) |
 | `an` | Ẩn thứ che màn (bộ chọn CSS). Thông báo nổi của app đã ẩn sẵn |
 
 Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-text('Bắt đầu thi')`). Thêm `"chi": "ngang"` hoặc `"chi": "doc"` thì bước đó chỉ có ở một khổ:
@@ -42,11 +46,14 @@ Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-
 | `noi` | Hiện câu phụ đề, tối đa 13 tiếng, `*chữ*` là tô đỏ. Bước đầu tiên của cảnh phải là `noi` |
 | `cham` | Đưa con trỏ tới rồi bấm. `sau`: số giây chờ xem kết quả. `veDau`: bấm xong sang màn khác thì cắt cảnh (`true` về đầu trang, hoặc bộ chọn để cắt thẳng tới đó, kèm `phong`, `vi`) |
 | `go` + `chu` | Bấm vào ô rồi gõ từng chữ |
-| `cuon`, `nhin`, `toan` | Cuộn tới; máy quay tiến vào một chỗ (`phong` là độ phóng); lùi về toàn màn |
+| `cuon`, `nhin`, `toan` | Cuộn tới; máy quay tiến vào một chỗ (`phong` là độ phóng); lùi về toàn màn. `nhin` thêm `"ngay": true` thì lia máy ngay, không đợi đọc hết nửa câu (sau khi app sang màn khác) |
+| `tro` | Đưa con trỏ tới một nút mà không bấm |
+| `nhay` | Nhảy mấy giờ sau: hình mờ đi rồi hiện lại. `lam2`: lệnh máy chủ giả chạy trong lúc đó; `toi`: chỗ hiện ra |
 | `doi`, `cho` | Đợi tới khi thấy; chờ số giây. Thêm `"bo": true` thì đoạn chờ không vào video |
+| `may` | Việc của phía bên kia (Mentor gọi vào phòng, trả lời): lệnh gửi máy chủ giả, người xem chỉ thấy kết quả |
 | `lam` | Bấm nhanh vài chỗ mà không quay (cắt bớt đoạn lặp lại) |
 
-Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, xem file trong `video/_kho/`. Không cần `--len` (chỉ GitHub đưa file lên kho).
+Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, xem file trong `video/_kho/`. Xem nhanh từng bước mà chưa quay: `XEM=1` cho ảnh dò to hơn. Không cần `--len` (chỉ GitHub đưa file lên kho).
 
 ## Phụ đề: thời gian cho người đọc thật
 
@@ -70,6 +77,7 @@ App đổi nút, đổi trang làm kịch bản không bấm được: web **gi�
 | `may.js` | Chạy một cảnh. Đồng hồ của trang bị giữ lại, mỗi khung hình nhích đúng 1/30 giây, nên video mượt như nhau trên máy nhanh hay chậm và lần nào cũng ra giống nhau |
 | `san-khau.html` | Khung hình: nền, cửa sổ app (iframe chạy app thật), phụ đề, con trỏ, thẻ kết |
 | `trong-app.js` | Chạy trong app lúc quay: cố định số ngẫu nhiên, đẩy hoạt cảnh và video theo từng khung, ẩn nút quản trị và bé nổi |
+| `may-chu.js` | Máy chủ giả cho cảnh Hỏi Mentor, tài trợ |
 | `dung.js` | Dò, quay cảnh đổi, ghép, đưa lên kho |
 | `kich-ban.js`, `luat.js`, `tai.js` | Đọc và kiểm kịch bản; luật phụ đề; tải file từ kho |
 
@@ -84,9 +92,9 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 | Mức | Chỗ | Video | Tình trạng |
 |---|---|---|---|
 | 1 | Web: trang chủ, VSTEP, APTIS, TOEIC, 5 landing | 5 video ở `video/phim/` | Đã có |
-| 2 | App, trang tài trợ thành viên câu lạc bộ | Trưởng nhóm gửi mã, thành viên nhập mã và vào học | Chờ màn mới lên thật |
-| 2 | App, thanh toán | Quét QR, chờ xác nhận, khóa mở | Chờ trang mua mới lên thật |
-| 2 | App, Hỏi Mentor | Đặt câu hỏi, chờ tới lượt, vào phòng | Cần dữ liệu phòng mẫu |
+| 2 | App, trang trưởng nhóm câu lạc bộ | `tai-tro`: trưởng nhóm lấy mã, thành viên mở voucher và vào học | Đã có |
+| Không | App, thanh toán | | Trang đã có khối các bước; app ngân hàng mỗi người một khác, số tiền đổi theo gói nên video dễ nói sai |
+| 2 | App, Hỏi Mentor | `hoi-mentor`: xếp hàng tới lượt được gọi, nhắn câu hỏi và nhận trả lời | Đã có |
 | 3 | App, Sổ tay: nộp bài thầy giao, đăng ký thi, lập lộ trình | Mỗi việc một đoạn dưới 25 giây, đặt đầu trang Sổ tay của việc đó | Chưa làm |
 | 3 | Cổng Mentor | Vào ca, nhận câu hỏi, chấm bài | Chưa làm |
 | 3 | Admin app, Quản trị web | Nhập bài từ Word, sửa giá, xuất bản | Chưa làm |

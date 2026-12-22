@@ -1,0 +1,107 @@
+{
+  "ten": "Tài trợ câu lạc bộ: trưởng nhóm lấy mã",
+  "vai": "khach",
+  "mayChu": [
+    {
+      "action": "mentor_afi_prog",
+      "v": {
+        "name": "Tài trợ câu lạc bộ",
+        "pct": 100,
+        "cids": [
+          "lt-VSTEP"
+        ],
+        "months": 6,
+        "codeDays": 30,
+        "devs": 3,
+        "on": true
+      },
+      "giu": {
+        "P": "progs.0.id"
+      }
+    },
+    {
+      "action": "mentor_afi_lead",
+      "v": {
+        "club": "Câu lạc bộ tiếng Anh",
+        "name": "Lê Minh Lan",
+        "caps": {
+          "@P": 30
+        },
+        "on": true
+      },
+      "giu": {
+        "T": "tok"
+      }
+    }
+  ],
+  "duong": "#/thanh-vien-dac-biet/truong-nhom",
+  "mo": "#afi-tok",
+  "buoc": [
+    {
+      "noi": "Bạn nhập *mã trưởng nhóm* trung tâm gửi."
+    },
+    {
+      "go": "#afi-tok",
+      "chu": "@T"
+    },
+    {
+      "cham": "[data-afiform=tok] button[type=submit]",
+      "sau": 0.1
+    },
+    {
+      "doi": "#afi-num",
+      "bo": true
+    },
+    {
+      "nhin": "form[data-afiform=give]",
+      "ngay": true
+    },
+    {
+      "noi": "Chọn số mã rồi bấm *Lấy mã*."
+    },
+    {
+      "js": "(()=>{const e=document.querySelector('#afi-num');e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))})()"
+    },
+    {
+      "go": "#afi-num",
+      "chu": "3"
+    },
+    {
+      "cham": ".afi-go",
+      "sau": 0.1
+    },
+    {
+      "doi": ".afi-new",
+      "bo": true
+    },
+    {
+      "nhin": ".afi-new",
+      "ngay": true
+    },
+    {
+      "cho": 0.6
+    },
+    {
+      "noi": "Mở voucher, bạn *tải ảnh* hoặc *chép lời nhắn*."
+    },
+    {
+      "cham": ".afi-new [data-afivc]",
+      "sau": 0.2
+    },
+    {
+      "doi": ".vc-img",
+      "bo": true
+    },
+    {
+      "nhin": ".vc-img",
+      "ngay": true
+    },
+    {
+      "cho": 1.4
+    },
+    {
+      "cham": ".dlg button:has-text('Chép lời nhắn')",
+      "sau": 1
+    }
+  ]
+}

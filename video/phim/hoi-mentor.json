@@ -1,0 +1,12 @@
+{
+  "ten": "Hỏi Mentor thế nào",
+  "o": "App: trang Hỏi Mentor",
+  "canh": [
+    "mentor-hang",
+    "mentor-nhan"
+  ],
+  "app": true,
+  "ket": {
+    "chu": "Câu nào khó, bạn *hỏi Mentor*"
+  }
+}

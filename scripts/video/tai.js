@@ -25,5 +25,9 @@ if (require.main === module) (async () => {
   const can = Object.values(D.phim || {}).flatMap((p) => ['ngang', 'doc'].filter((k) => p[k]).flatMap((k) => [p[k].tep, p[k].bia, p[k].biaNho])); if (!can.length) return;
   fs.mkdirSync(NOI, { recursive: true }); for (const f of fs.readdirSync(NOI)) if (!can.includes(f)) fs.rmSync(path.join(NOI, f));
   let thieu = 0; for (const t of can) { const f = path.join(NOI, t), k = path.join(KHO, t); if (fs.existsSync(f)) continue; if (fs.existsSync(k)) fs.copyFileSync(k, f); else if (!lay(t, f)) { thieu++; console.log(`::warning::Không tải được video ${t}, khối video dùng file này sẽ ẩn`); } }
+  /* Video dùng trong app (phim có "app": true): thêm bản tên cố định ở assets/vd/ để app gọi, không bị lưu đệm vĩnh viễn như assets/video/ */
+  const APPVD = path.join(WEB, 'assets/vd'); fs.rmSync(APPVD, { recursive: true, force: true }); fs.mkdirSync(APPVD, { recursive: true });
+  for (const [id, p] of Object.entries(D.phim)) { let co = false; try { co = JSON.parse(fs.readFileSync(path.join(WEB, 'video/phim', id + '.json'), 'utf8')).app; } catch (e) { /* phim đã bỏ */ } if (!co) continue;
+    for (const k of ['ngang', 'doc']) if (p[k]) for (const [t, d] of [[p[k].tep, 'mp4'], [p[k].bia, 'webp']]) { const f = path.join(NOI, t); if (fs.existsSync(f)) fs.copyFileSync(f, path.join(APPVD, `${id}-${k}.${d}`)); } }
   console.log(`Video giới thiệu: ${can.length - thieu}/${can.length} file`);
 })();

@@ -32,7 +32,7 @@ const khac = (a, b) => {
   await T.tai(['dau-van.json'], { im: true, moi: true });
   const cu = doc(DV, { canh: {} }), ds = doc(DS, { phim: {} }), chi = gt('--chi').split(',').filter(Boolean);
   let commit = ''; try { commit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { /* không phải repo git */ }
-  const may = M.bam(['may.js', 'san-khau.html', 'trong-app.js', 'luat.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\0'));
+  const may = M.bam(['may.js', 'san-khau.html', 'trong-app.js', 'luat.js', 'may-chu.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\0'));
   const thang = M.ngayQuay().toISOString().slice(0, 7);
   const phim = Object.entries(K.phim).filter(([id]) => !chi.length || chi.includes(id));
   const viec = {}, cuaPhim = {};
@@ -46,7 +46,7 @@ const khac = (a, b) => {
   const lam = async (v) => {
     const c = cu.canh[v.k];
     if (!co('--ep') && c && c.ma === v.ma && c.app === commit && c.thang === thang && commit) { giu++; return; } /* app và kịch bản y nguyên: khỏi dò */
-    const o = { goc: sv.goc, canh: v.canh, kho: v.kho, dau: v.dau, anhLoi: path.join(LOI, v.k.replace(/\|/g, '-') + '.png') };
+    const o = { goc: sv.goc, app: APP, canh: v.canh, kho: v.kho, dau: v.dau, anhLoi: path.join(LOI, v.k.replace(/\|/g, '-') + '.png') };
     try {
       const d = await M.chayCanh(browser, { ...o, ra: null }), van = d.van.map((x) => ({ ...x, anh: thuNho(x.anh) }));
       const vi = co('--ep') ? 'bắt buộc quay lại' : !c ? 'cảnh mới' : c.ma !== v.ma ? 'kịch bản hoặc máy quay đổi' : khac(c.van, van);

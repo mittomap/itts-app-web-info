@@ -6,6 +6,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), crypto
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
 const L = require('./luat');
+const { mayChuGia } = require('./may-chu');
 const WEB = path.resolve(__dirname, '../..');
 const FPS = 30, DT = 1 / FPS;
 const KHO = { ngang: { w: 960, h: 540, ra: [1600, 900], rong: 1100, cao: 620 }, doc: { w: 540, h: 720, ra: [1080, 1440], rong: 390, cao: 760 } };
@@ -13,7 +14,7 @@ const DPR = 2;
 const KIEU = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
 const bam = (s) => crypto.createHash('sha1').update(s).digest('hex');
 /* Ngày trong video: ngày 5 của tháng này, 9 giờ sáng. Mỗi tháng tự quay lại một lần nên ngày tháng trong video không bị cũ */
-const ngayQuay = () => { const d = new Date(Date.now() + 7 * 36e5); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 5, 2)); };
+const ngayQuay = (gio) => { const d = new Date(Date.now() + 7 * 36e5); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 5, (gio || 9) - 7)); };
 
 function mayChu(APP) {
   const sv = http.createServer((q, r) => {
@@ -32,18 +33,20 @@ const chuHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 
 /* o: { goc, canh, kho, dau (cảnh mở đầu video: hiện sẵn, không trượt vào), ra (đường dẫn mp4) hoặc null = chỉ dò } */
 async function chayCanh(browser, o) {
-  const { canh, kho, dau, ra } = o, K = KHO[kho];
-  const ctx = await browser.newContext({ viewport: { width: K.w, height: K.h }, deviceScaleFactor: ra ? DPR : 0.5, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
+  const { canh, kho, dau, ra } = o, K = KHO[kho], NQ = ngayQuay(canh.gio);
+  const ctx = await browser.newContext({ viewport: { width: K.w, height: K.h }, deviceScaleFactor: ra ? DPR : +process.env.XEM || 0.5, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
   let ff = null, cuoi = null, t = 0, soKhung = 0, soChup = 0; const van = [], phuDe = [], loiTrang = [];
   try {
     await ctx.route((u) => !u.href.startsWith(o.goc) && !/^(data|blob|about):/.test(u.href), (r) => r.abort());
+    let gio = NQ.getTime() + 6e4; const may2 = canh.mayChu ? mayChuGia(o.app, () => gio) : null, the = may2 ? may2.the : (x) => x;
+    if (may2) { await ctx.route(/^https:\/\/script\.google\.com\//, may2.nhan); for (const l of [].concat(canh.mayChu)) if (l && l.action) may2.lenh(l); }
     p.on('pageerror', (e) => loiTrang.push(e.message.split('\n')[0]));
     await p.exposeFunction('__choThat', (ms) => new Promise((r) => setTimeout(r, ms)));
-    await p.clock.install({ time: ngayQuay() });
+    await p.clock.install({ time: NQ });
     await p.addInitScript({ path: path.join(__dirname, 'trong-app.js') });
     await p.goto(o.goc + '/__san-khau');
-    await p.clock.pauseAt(new Date(ngayQuay().getTime() + 6e4));
+    await p.clock.pauseAt(new Date(NQ.getTime() + 6e4));
     const S = (f, a) => p.evaluate(f, a);
     await S(() => document.fonts.ready.then(() => Promise.all(['600 27px Lexend', '700 27px Lexend'].map((x) => document.fonts.load(x, 'ăơạ a')))));
     if (ra) {
@@ -52,7 +55,7 @@ async function chayCanh(browser, o) {
     }
     /* Một khung hình. im = nhích thời gian mà không ghi vào video */
     const khung = async (im) => {
-      await p.clock.runFor(1000 / FPS);
+      gio += 1000 / FPS; await p.clock.runFor(1000 / FPS);
       const muc = await S(([dt, im]) => { SK.dungTroi = im; return SK.tick(dt); }, [DT, !!im]);
       if (im) { cuoi = null; return; }
       if (ra) {
@@ -68,7 +71,7 @@ async function chayCanh(browser, o) {
     if (canh.the) {
       await S(([kho, T]) => { document.body.className = kho; const k = document.querySelector('#ket'); k.style.display = 'flex'; k.querySelector('h1').innerHTML = T.chu; k.querySelector('p').innerHTML = T.phu || ''; const D = [...k.children]; SK.ve = () => {}; D.forEach((x) => { x.style.opacity = 0; });
         D.forEach((x, i) => SK.tween(.5 + i * .14, (e) => { const u = Math.max(0, (e * (.5 + i * .14) - i * .14) / .5), v = raNhe(Math.min(1, u)); x.style.opacity = v; x.style.transform = `translateY(${(1 - v) * 16}px)`; }, (x) => x)); }, [kho, { chu: chuHtml(canh.the.chu), phu: chuHtml(canh.the.phu || '') }]);
-      const giu = Math.max(2.6, L.giay(canh.the.chu + ' ' + (canh.the.phu || ''), kho)); await cho(.8 + giu); await dau_van('thẻ kết');
+      const giu = Math.max(3.3, L.giay(canh.the.chu + ' ' + (canh.the.phu || ''), kho)); await cho(.8 + giu); await dau_van('thẻ kết');
       phuDe.push({ chu: canh.the.chu, tu: .5, den: .8 + giu });
     } else {
       /* ---- Mở app ---- */
@@ -77,11 +80,11 @@ async function chayCanh(browser, o) {
       let lanMo = 0;
       const mo = async (duong) => { await S((u) => new Promise((ok) => { const f = document.querySelector('#app'); f.onload = () => ok(); f.src = u; }), '/' + (canh.trang || 'index.html') + '?q=' + (++lanMo) + duong);
         for (let i = 0; i < 40; i++) { await khung(true); if (i % 4 === 0) await new Promise((r) => setTimeout(r, 25)); } await S(() => document.querySelector('#app').contentDocument.fonts.ready.then(() => 1)); };
-      await mo(canh.duong);
+      await mo(the(canh.duong));
       const F = () => p.frames().find((f) => f !== p.mainFrame());
       if (canh.chuanBi) for (const c of [].concat(canh.chuanBi)) {
         if (c === 'lo-trinh-vua-suc') await loTrinhVuaSuc(F, mo, canh.duong);
-        else if (/^#\//.test(c)) await mo(c); else await F().evaluate((x) => { (0, eval)(x); }, c);
+        else if (/^#\//.test(c)) await mo(the(c)); else await F().evaluate((x) => { (0, eval)(x); }, the(c));
         await cho(.8, true);
       }
       if (canh.kieu) await F().evaluate((q) => { const s = document.createElement('style'); s.textContent = q; document.head.appendChild(s); }, canh.kieu);
@@ -124,17 +127,23 @@ async function chayCanh(browser, o) {
             if (typeof b.veDau === 'string') { const l2 = await tim(b.veDau); await dungMay(l2, kho === 'ngang' ? b.phong : 0, b.vi); } }
           else if (!ke || (!ke.cham && !ke.go)) { await cho(.35); await S(() => SK.hienTro(0)); }
           await cho(b.sau == null ? .75 : b.sau); },
-        go: async (b) => { const l = await tim(b.go); await tuTu(l); await S(() => SK.bam()); await l.evaluate((e) => e.focus()); await cho(.3); let i = 0; for (const c of b.chu) { await l.evaluate((e, c) => { const P = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement; Object.getOwnPropertyDescriptor(P.prototype, 'value').set.call(e, e.value + c); e.dispatchEvent(new InputEvent('input', { bubbles: true, data: c })); }, c); await cho([.07, .1, .05, .13, .08][i++ % 5] + (c === ' ' ? .06 : 0)); } saoThaoTac = t; await cho(.4); },
+        go: async (b) => { const l = await tim(b.go); await tuTu(l); await S(() => SK.bam()); await l.evaluate((e) => e.focus()); await cho(.3); let i = 0; for (const c of the(b.chu)) { await l.evaluate((e, c) => { const P = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement; Object.getOwnPropertyDescriptor(P.prototype, 'value').set.call(e, e.value + c); e.dispatchEvent(new InputEvent('input', { bubbles: true, data: c })); }, c); await cho([.07, .1, .05, .13, .08][i++ % 5] + (c === ' ' ? .06 : 0)); } saoThaoTac = t; await cho(.4); },
         cuon: async (b) => { const l = await tim(b.cuon); await docTruoc(); await S(() => SK.hienTro(0)); await cuonToi(l, b.vi == null ? .18 : b.vi); saoThaoTac = t; await cho(.3); },
-        nhin: async (b) => { const l = await tim(b.nhin); await docTruoc(); await S(() => SK.hienTro(0)); const r0 = await khungCua(l); if (r0.y < 0 || r0.y + Math.min(r0.h, K.cao * .7) > K.cao - (kho === 'doc' ? 80 : 0)) await cuonToi(l, .16); await may(await khungCua(l), b.phong); saoThaoTac = t; },
+        nhin: async (b) => { const l = await tim(b.nhin); if (!b.ngay) await docTruoc(); await S(() => SK.hienTro(0)); const r0 = await khungCua(l); if (r0.y < 0 || r0.y + Math.min(r0.h, K.cao * .7) > K.cao - (kho === 'doc' ? 80 : 0)) await cuonToi(l, .16); await may(await khungCua(l), b.phong); saoThaoTac = t; },
+        /* Đưa con trỏ tới nhưng không bấm */
+        tro: async (b) => { await tuTu(await tim(b.tro)); saoThaoTac = t; },
+        /* Nhảy tới mấy giờ sau: hình mờ đi, đồng hồ của app và máy chủ giả cùng nhảy, lệnh trong bước chạy, rồi hình hiện lại */
+        nhay: async (b) => { await ketCau(); await S(() => { SK.hienTro(0); SK.mo(0); }); await cho(.4); const ms = b.nhay * 36e5; gio += ms; await p.clock.fastForward(ms); [].concat(b.lam2 || []).forEach((l) => may2.lenh(l)); await cho(6, true); if (b.toi) { await dungMay(await tim(b.toi), kho === 'ngang' ? b.phong : 0, b.vi); } await S(() => SK.mo(1)); await cho(.35); saoThaoTac = t; },
         toan: async () => { await docTruoc(); await S(() => SK.hienTro(0)); await may(null); saoThaoTac = t; },
         cho: async (b) => cho(b.cho, b.bo),
         doi: async (b) => { const het = b.toiDa || 20; for (let s = 0; s < het; s += .2) { if (await F().locator(b.doi).filter({ visible: true }).count()) { await cho(.3); return; } await cho(.2, b.bo); } throw new Error(`đợi ${het} giây không thấy "${b.doi}"`); },
         /* Làm nhanh vài thao tác lặp lại mà không quay (cắt cảnh) */
         lam: async (b) => { await cho(.25); for (const q of b.lam) { const l = await tim(q); await l.evaluate((e) => e.click()); await cho(.5, true); } if (b.veDau) { await F().evaluate(() => scrollTo(0, 0)); await S(() => { SK.dat(SK.ke(0, 0, SK.macDinh, true)); SK.ve(); }); } saoThaoTac = t; await cho(b.sau == null ? .5 : b.sau); },
-        js: async (b) => { await F().evaluate((x) => { (0, eval)(x); }, b.js); await cho(b.sau || .1, true); }
+        /* Việc phía bên kia (Mentor gọi vào phòng, trả lời...), người xem chỉ thấy kết quả trong app */
+        may: async (b) => { [].concat(b.may).forEach((l) => may2.lenh(l)); },
+        js: async (b) => { await F().evaluate((x) => { (0, eval)(x); }, the(b.js)); await cho(b.sau || .1, true); }
       };
-      const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'toan', 'doi', 'lam', 'js', 'cho'];
+      const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'cho'];
       const B = canh.buoc.filter((b) => !b.chi || b.chi === kho);
       if (canh.mo) await dungMay(await tim(canh.mo), kho === 'ngang' ? canh.moPhong : 0, canh.moVi);
       if (dau) { /* khung đầu video: cửa sổ và phụ đề hiện sẵn, trùng ảnh bìa */ const n = B[0]; if (n && n.noi) await S((h) => { SK.phude(h, true); SK.dong(1); }, chuHtml(n.noi)); }

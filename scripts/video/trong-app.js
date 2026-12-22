@@ -11,6 +11,9 @@
     document.head.appendChild(s);
     new MutationObserver(() => { window.__ban = true; }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
   });
+  /* Mic, camera, thông báo coi như đã cho phép (cảnh Hỏi Mentor) */
+  try { const dv = [{ kind: 'audioinput', deviceId: 'm', label: 'Mic', groupId: '' }, { kind: 'videoinput', deviceId: 'c', label: 'Camera', groupId: '' }]; Object.defineProperty(navigator, 'mediaDevices', { value: { enumerateDevices: () => Promise.resolve(dv), getUserMedia: () => Promise.resolve(new MediaStream()), addEventListener() {}, removeEventListener() {} } });
+    navigator.permissions.query = () => Promise.resolve({ state: 'granted', addEventListener() {} }); const N = function () { return { close() {} }; }; N.permission = 'granted'; N.requestPermission = () => Promise.resolve('granted'); window.Notification = N; } catch (e) { /* bỏ qua */ }
   document.addEventListener('scroll', () => { window.__ban = true; }, true);
   for (const k of ['scrollTo', 'scrollBy', 'scrollIntoView']) for (const P of [Element.prototype, window]) if (P[k]) { const f = P[k]; P[k] = function (o, ...r) { return f.call(this, o && typeof o === 'object' ? { ...o, behavior: 'auto' } : o, ...r); }; }
   /* Video: play() chỉ đánh dấu, khung hình do __videoTick đặt theo đồng hồ của video đang quay */

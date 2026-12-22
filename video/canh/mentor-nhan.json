@@ -1,0 +1,62 @@
+{
+  "ten": "Hỏi Mentor: nhắn câu hỏi",
+  "vai": "hoc-vien",
+  "duong": "#/hoi-mentor",
+  "gio": 21,
+  "mayChu": true,
+  "chuanBi": [
+    "localStorage['itts-mq-consent']=JSON.stringify({at:Date.now(),v:1})",
+    "#/hoi-mentor"
+  ],
+  "mo": ".card:has(button:has-text('Nhắn câu hỏi'))",
+  "buoc": [
+    {
+      "noi": "Ngoài giờ trực, bạn *nhắn câu hỏi*."
+    },
+    {
+      "cham": "button:has-text('Nhắn câu hỏi')",
+      "sau": 0.2
+    },
+    {
+      "nhin": ".mq-form",
+      "chi": "ngang",
+      "ngay": true
+    },
+    {
+      "go": "#mq-text",
+      "chu": "Bài Viết 2 mình nên mở bài thế nào?"
+    },
+    {
+      "cham": "[data-mqa='ask']",
+      "sau": 1
+    },
+    {
+      "nhay": 12.4,
+      "lam2": [
+        {
+          "action": "mentor_admin",
+          "giu": {
+            "X": "state.asks.0.id"
+          }
+        },
+        {
+          "action": "mentor_answer",
+          "id": "@X",
+          "by": "Mentor Danh",
+          "text": "Bạn mở bài bằng 2 câu. Câu 1 viết lại đề bằng lời của bạn. Câu 2 nêu ý kiến của bạn. Bạn viết thử rồi gửi lại, Mentor xem giúp."
+        }
+      ],
+      "toi": ".mq-hist",
+      "vi": 0.3
+    },
+    {
+      "noi": "Vào ca, Mentor trả lời *ở trang này*."
+    },
+    {
+      "nhin": "text=Mentor xem giúp"
+    },
+    {
+      "cho": 2.5
+    }
+  ]
+}
