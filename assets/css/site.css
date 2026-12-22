@@ -1936,7 +1936,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 .pl-big>b{flex:none}.pl-big>span{min-width:0}
 .pl-try{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;font-weight:600;color:var(--acI)}
 .mnav .menu .m-app{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:4px;color:var(--acI)}
-.ck .ck-s{display:none}
-@media (max-width:640px){.ck .ck-l{display:none}.ck .ck-s{display:block}.ck{align-items:center;padding:6px 8px 6px 12px}.ck-b .btn{padding:8px 10px;font-size:13px}
+.ck .ck-l{display:none}.ck .ck-s{display:block}.ck{max-width:440px;flex-wrap:nowrap;padding:8px 10px 8px 14px}.ck p{flex:1 1 0}
+@media (max-width:640px){.ck{align-items:center;padding:6px 8px 6px 12px}.ck-b .btn{padding:8px 10px;font-size:13px}
   .foot a[href^="mailto:"]{overflow-wrap:normal;word-break:keep-all;font-size:14px}}
 @media (max-width:420px){.ck{font-size:12px;letter-spacing:-.01em}}

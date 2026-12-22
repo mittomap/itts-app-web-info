@@ -218,6 +218,10 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
 /* Ngữ cảnh câu hỏi gửi từ bài học (nút Hỏi Mentor câu này): chỗ học, đề câu, đáp án học viên chọn */
 .mq-ctx{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:6px 10px;background:#F6F7F9;border-radius:8px;font-size:13px;line-height:1.45}
 .mq-ctx>b{color:#454C5A}
+.dlg-back .dlg-who .qt-f,.dlg-back .dlg-who .qt-help{text-align:left}
+.dlg-back [data-odafull]{display:flex;margin-top:8px}
+.mq-ctx-o{display:flex;flex-direction:column;gap:2px;margin:2px 0}
+.mq-ctx-go{align-self:flex-start;text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--redI);padding:4px 0}
 /* Chuỗi câu hỏi: đã sửa, bổ sung, trả lời trước, hỏi thêm */
 .mq-ed{display:block;margin-top:4px;color:#B26A00;font-weight:600}
 .mq-add,.mq-more,.qt-tbl .mq-ans{margin-top:6px;padding:6px 10px;border-radius:8px;background:#F6F7F9;font-size:13px}

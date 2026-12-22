@@ -238,6 +238,9 @@
      để khớp số tuần với Tìm lộ trình (22/12/2026, điều phối: "16 tuần lệch 9 + 12 tuần trên thẻ chặng") */
   A.goalLegWeeks = (cid, hpd) => { const G = A.GOAL || {}, c = (A.COURSES || []).find((x) => x.id === cid); if (!c) return 0;
     const HB = Number(G.hoursPerSession) || 2, DAYS = Math.min(7, Math.max(1, Number(G.daysPerWeek) || 6)); return Math.ceil((+c.sessions || 0) * HB / (Math.max(0.25, +hpd || 1.5) * DAYS)); };
+  /* Số tuần luyện đề cộng thêm sau chặng cuối trước khi thi, cùng công thức mocks × giờ mỗi đề của goalCalc: trang chặng ghi "8 tuần, thêm 2 tuần luyện đề" thì khớp tổng số tuần của Tư vấn */
+  A.goalMockWeeks = (cid, hpd) => { const c = (A.COURSES || []).find((x) => x.id === cid), g = c && String(c.target || '').slice(0, 2); if (!c || !/^B[12]$/.test(g)) return 0;
+    const G = A.GOAL || {}, R = A.goalRun({ exam: c.exam, goal: g, now: g === 'B1' ? 'A2' : 'B1', hpd: +hpd || 1.5, weeks: 0 }), one = R && R.ok && !R.cls && R.mockH > 0 && R.courses.length === 1; return one ? Math.max(0, Math.ceil(((+c.sessions || 0) * (Number(G.hoursPerSession) || 2) + R.mockH) / (Math.max(0.25, +hpd || 1.5) * Math.min(7, Math.max(1, Number(G.daysPerWeek) || 6)))) - A.goalLegWeeks(cid, hpd)) : 0; };
   /* Chia số tuần của một kết quả goalRun (R.weeks) cho từng chặng và phần ôn đề, tổng đúng bằng R.weeks (chia theo giờ, làm tròn theo phần dư lớn nhất).
      Trả [{ id, weeks }] (id 'mock' = ôn đề); lớp có giáo viên trả [] */
   A.goalSplit = (R) => { if (!R || !R.ok || R.cls || !R.weeks) return []; const HB = R.hb || 2, L = R.courses.map((c) => ({ id: c.id, h: c.sessions * HB }));

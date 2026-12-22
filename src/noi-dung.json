@@ -2,7 +2,7 @@
  "settings": {
   "domain": "thetutors.edu.vn",
   "githubPagesUrl": "https://mittomap.github.io/itts-app-web-info/",
-  "siteName": "App ITTs · The Tutors",
+  "siteName": "The Tutors",
   "appUrl": "https://mittomap.github.io/ITTs-Appweb/",
   "zalo": "https://zalo.me/{zalo}",
   "zaloPhone": "0359253864",
@@ -85,7 +85,7 @@
   "colContact": "Liên hệ"
  },
  "home": {
-  "seoTitle": "App ITTs: luyện thi VSTEP, APTIS, TOEIC trên điện thoại | The Tutors",
+  "seoTitle": "Luyện thi VSTEP, APTIS, TOEIC trên điện thoại | The Tutors",
   "seoDesc": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng cần học và học phí. VSTEP, APTIS từ A1 đến B2, TOEIC từ 450 đến 750.",
   "shareTitle": "Cần B1, B2 hay TOEIC? Chọn mục tiêu để xem lộ trình",
   "shareDesc": "Bạn trả lời vài câu để biết cần học mấy tháng, có kịp ngày thi không và học phí bao nhiêu.",
@@ -108,7 +108,7 @@
  },
  "exams": {
   "VSTEP": {
-   "seoTitle": "Luyện thi VSTEP online B1, B2 theo ngày thi của bạn | App ITTs",
+   "seoTitle": "Luyện thi VSTEP online B1, B2 theo ngày thi của bạn | The Tutors",
    "seoDesc": "Luyện thi VSTEP B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} buổi học, {practice} đề luyện 4 kỹ năng, thi thử quy đổi điểm Nghe, Đọc.",
    "shareTitle": "Cần VSTEP B1, B2? Luyện đúng dạng đề trên app",
    "shareDesc": "Lộ trình từ nền A1 tới B1, B2, có {practice} đề luyện 4 kỹ năng và đề thi thử bấm giờ, quy đổi điểm Nghe, Đọc.",
@@ -379,7 +379,7 @@
    }
   },
   "APTIS": {
-   "seoTitle": "Luyện thi APTIS online B1, B2: Core và 4 kỹ năng | App ITTs",
+   "seoTitle": "Luyện thi APTIS online B1, B2: Core và 4 kỹ năng | The Tutors",
    "seoDesc": "Luyện thi APTIS B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} buổi học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
    "shareTitle": "Luyện APTIS Core và 4 kỹ năng trên app, học đều theo lộ trình",
    "shareDesc": "Lộ trình từ nền A1 tới B1, B2, có {practice} đề luyện Core và 4 kỹ năng, đề thi thử bấm giờ đủ 5 phần.",
@@ -596,7 +596,7 @@
    }
   },
   "TOEIC": {
-   "seoTitle": "Luyện thi TOEIC 450, 550, 650, 750 bằng video tương tác | App ITTs",
+   "seoTitle": "Luyện thi TOEIC 450, 550, 650, 750 bằng video tương tác | The Tutors",
    "seoDesc": "Luyện TOEIC Nghe và Đọc theo điểm bạn cần, từ 450 đến 750. Video dừng lại để bạn trả lời, sai chỗ nào giảng lại chỗ đó. Có buổi mẫu để xem trước.",
    "shareTitle": "Luyện TOEIC theo điểm bạn cần: 450, 550, 650, 750",
    "shareDesc": "Video dừng lại để bạn trả lời, sai chỗ nào giảng lại đúng chỗ đó. Bạn chọn điểm cần đạt để xem lộ trình và học phí.",
@@ -974,7 +974,7 @@
     },
     {
      "k": "home.seoTitle",
-     "v": "App ITTs: luyện thi VSTEP, APTIS trên điện thoại | The Tutors"
+     "v": "Luyện thi VSTEP, APTIS trên điện thoại | The Tutors"
     },
     {
      "k": "home.seoDesc",
@@ -1249,15 +1249,15 @@
    "tagOpen": "Tùy lịch mở bài",
    "openSay": "Khi mở đủ bài, mỗi ngày học khoảng {can}",
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
-   "moLate": "Học hết lộ trình cần {goi} tháng, sẽ qua ngày thi này. Nếu vẫn thi đợt này, bạn chọn {thi} tháng và học chắc từng phần.",
+   "moLate": "Vẫn thi đợt này thì bạn chọn {thi} tháng và học chắc từng phần. Muốn học hết lộ trình thì cần {goi} tháng, bạn dời ngày thi nhé.",
    "moSugOpen": "App gợi ý {goi} tháng, tính từ ngày mở đủ bài.",
    "moSugFar": "App gợi ý {goi} tháng, vừa với lộ trình {tuan} tuần. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
    "moHop": "Học {gio} mỗi ngày thì cần {goi} tháng, sẽ qua ngày thi này. Học nhiều hơn mỗi ngày thì cần ít tháng hơn.",
    "moLateW": "Lộ trình cần {tuan} tuần, bạn còn {con} tuần tới ngày thi. App gợi ý {goi} tháng.",
    "bigH": "nếu học",
-   "moSugWhy": "App gợi ý {goi} tháng vì lộ trình {tuan} tuần dài hơn {it} tháng.",
-   "moFarWhy": "App gợi ý {goi} tháng vì lộ trình {tuan} tuần dài hơn {it} tháng. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
-   "moOpenWhy": "App gợi ý {goi} tháng vì lộ trình {tuan} tuần dài hơn {it} tháng. Thời hạn tính từ ngày mở đủ bài."
+   "moSugWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng.",
+   "moFarWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
+   "moOpenWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng. Thời hạn chỉ tính từ ngày các bài học mở đủ."
   },
   "hoc-phi": {
    "on": true,
@@ -2238,7 +2238,7 @@
    "endH2": "Hỏi tư vấn viên",
    "endP": "Để lại số Zalo, tư vấn viên tính số tháng giúp bạn.",
    "btn": "Đăng ký học",
-   "seoTitle": "Học phí luyện thi VSTEP, APTIS: {giaThang} cho 1 tháng | App ITTs",
+   "seoTitle": "Học phí luyện thi VSTEP, APTIS: {giaThang} cho 1 tháng | The Tutors",
    "seoDesc": "Học phí luyện thi VSTEP, APTIS trên app ITTs: {giaThang} một tháng, học được cả lộ trình tới B1, B2. Nhập mục tiêu và ngày thi để biết cần học mấy tháng.",
    "shareTitle": "Học phí luyện thi VSTEP, APTIS: {giaThang} một tháng",
    "shareDesc": "Học được cả lộ trình tới B1, B2. Nhập mục tiêu và ngày thi để biết cần học mấy tháng.",
@@ -2271,7 +2271,7 @@
    "endH2": "Hỏi tư vấn viên về {ex}",
    "endP": "Để lại số Zalo, tư vấn viên nhắn cho bạn trong giờ làm việc.",
    "btn": "Nhận tư vấn lộ trình",
-   "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors",
+   "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | The Tutors",
    "seoDesc": "Lộ trình {ex} từ nền A1 tới B1, B2, gồm {sessions} buổi học, {practice} đề luyện đúng dạng đề và đề thi thử bấm giờ. Tư vấn miễn phí.",
    "shareTitle": "Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app",
    "shareDesc": "App có {practice} đề luyện đúng dạng {ex} và đề thi thử bấm giờ.",
@@ -2340,7 +2340,7 @@
  "privacy": {
   "link": "Chính sách bảo mật",
   "h1": "Chính sách bảo mật",
-  "seoTitle": "Chính sách bảo mật | App ITTs · The Tutors",
+  "seoTitle": "Chính sách bảo mật | The Tutors",
   "seoDesc": "Website và app ITTs thu thập thông tin gì, dùng vào việc gì, lưu ở đâu và quyền của bạn với dữ liệu cá nhân.",
   "s4": [
    "Được biết trung tâm đang giữ dữ liệu nào của bạn, dùng vào việc gì, và xin một bản sao.",
@@ -2395,7 +2395,7 @@
   "h1": "Trang này không có",
   "p": "Bạn về trang chủ hoặc chọn kỳ thi đang luyện nhé.",
   "btn": "Về trang chủ",
-  "title": "Không tìm thấy trang | App ITTs",
+  "title": "Không tìm thấy trang | The Tutors",
   "desc": "Trang bạn tìm không có."
  },
  "ui": {

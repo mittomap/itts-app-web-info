@@ -46,7 +46,9 @@ jobs:
           mkdir -p sao-luu
           F=sao-luu/web-db-$(date -u +%Y%m%d-%H%M).sql.gz.gpg
           # pg_dump phải cùng hoặc mới hơn bản Postgres của database (Neon đang chạy 18, 12/2026). Neon nâng lên 19 thì đổi các dòng postgres:18 thành postgres:19
-          docker run --rm -e URL_DATABASE postgres:18 sh -c 'pg_dump --no-owner --no-privileges -t "public.web_*" "$URL_DATABASE"' \
+          # Nối thẳng, không qua cổng gộp kết nối của Neon (tên máy có "-pooler"): cổng này từ chối lệnh SET của pg_dump, lượt 23/12/2026 hỏng vì vậy
+          export URL_THANG="${URL_DATABASE/-pooler./.}"; [ -z "$URL_THANG" ] || echo "::add-mask::$URL_THANG"
+          docker run --rm -e URL_THANG postgres:18 sh -c 'pg_dump --no-owner --no-privileges -t "public.web_*" "$URL_THANG"' \
             | gzip -9 \
             | gpg --batch --yes --symmetric --cipher-algo AES256 --pinentry-mode loopback --passphrase-fd 3 -o "$F" 3<<<"$BACKUP_PASSPHRASE"
           SZ=$(stat -c %s "$F"); echo "Đã sao lưu: $(basename "$F") ($SZ byte, đã mã hóa)"
