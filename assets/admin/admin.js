@@ -924,7 +924,7 @@
     const f = document.getElementById(ch ? 'au-p' : 'au-u'); if (f) f.focus();
   }
   function retryView(msg) {
-    root.innerHTML = `<div class="mp-login"><section class="mp-login-card"><img src="../assets/img/logo.png" alt="The Tutors" class="mp-logo"><h1>Chưa mở được trang quản trị</h1><p class="ad-help" role="alert" style="color:var(--red);margin:0">${esc(msg)}</p><button class="ad-btn pri mp-go" data-a="retry">Thử lại</button><button class="ad-btn ghost" data-a="reset-local" style="width:100%">Xóa dữ liệu cũ của trang này trên máy rồi mở lại</button><p class="ad-mute" style="font-size:13px;margin:0"><a href="#" data-a="logout">Đăng xuất</a></p></section></div>`;
+    root.innerHTML = `<div class="mp-login"><section class="mp-login-card"><img src="../assets/img/logo.png" alt="The Tutors" class="mp-logo"><h1>Chưa mở được trang quản trị</h1><p class="ad-help" role="alert" style="color:var(--red);margin:0">${esc(msg)}</p><button class="ad-btn pri mp-go" data-a="retry">Thử lại</button><button class="ad-btn ghost" data-a="reset-local" style="width:100%;height:auto;min-height:44px;white-space:normal">Xóa dữ liệu cũ của trang này trên máy rồi mở lại</button><p class="ad-mute" style="font-size:13px;margin:0"><a href="#" data-a="logout">Đăng xuất</a></p></section></div>`;
   }
   root.addEventListener('submit', (e) => {
     if (e.target.id !== 'auth-f') return;
