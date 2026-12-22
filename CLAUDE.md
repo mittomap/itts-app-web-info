@@ -1,5 +1,7 @@
 # CLAUDE.md: repo WEB GIỚI THIỆU (mittomap/itts-app-web-info)
 
+> **LUÔN GIỮ (anh, 22/12/2026): đổi một nơi thì mọi nơi liên quan đổi theo trong cùng đợt** (app, admin, Cổng Mentor, web, Quản trị web, video, tour, Sổ tay, trợ lý bé, docs, sơ đồ tri thức, trang gom link, voucher và QR). Tra bảng "Đổi cái này, phải xem những nơi này" ở đầu [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md), chạy `node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat`. Còn sót thì chưa báo xong.
+
 > **Repo này = [web]**: web giới thiệu https://thetutors.edu.vn (trang chủ, `/vstep/`, `/aptis/`, `/toeic/`, `/landing/...`), **Quản trị web** (đường dẫn bí mật) và máy chủ `/api` + Postgres trên Vercel.
 > **KHÔNG phải** app học: app học viên, admin app (`admin.html`), Cổng Mentor nằm ở repo **mittomap/itts-appweb** ([app], có `CLAUDE.md` riêng).
 > "Web" anh nói mặc định là repo này. Admin app ≠ Quản trị web: giá, khóa, Early bird của app, liên hệ, bé, cấu trúc đề sửa ở **admin app** (web đọc bản app **đã build**); web chỉ đọc theo. Trùng tên giữa hai admin (Yêu cầu tư vấn, Tổng quan, Sửa trực tiếp, Early bird): docs/00 mục 5.
@@ -26,6 +28,7 @@ node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu
 node scripts/build.js                                         # dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
 node scripts/video/dung.js ../itts-appweb                      # quay lại cảnh video giới thiệu nào đã đổi (docs/video.md; mỗi đêm video.yml tự chạy)
 node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (đối chiếu đo lường + SEO/og/sitemap/liên hệ qua kiem-tra-seo.js + mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
+node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat         # TRƯỚC KHI BÁO XONG: giá, số buổi, liên hệ khác app; link chết giữa app và web; tên gọi cũ; ảnh, clip cũ hơn màn hình (~15 giây); kiem-tra.js tự gọi (không --chat)
 node scripts/kiem-tra-lo-trinh.js                            # khi đụng form Chọn lộ trình, goal-calc.js: quét mọi tổ hợp số liệu (~20 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/api-test.js   # khi sửa server/ (cần Postgres TRỐNG, script xóa bảng)
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/tai-tro-test.js   # khi sửa server/tai-tro.js (Postgres TRỐNG)

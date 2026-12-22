@@ -5,6 +5,7 @@
    Cách chạy:
      node scripts/sync-from-app.js <thư mục repo ITTs-Appweb>
      node scripts/build.js
+     Chỉ xem web đang khác app chỗ nào, không ghi: thêm --so
 
    Script mở app bằng Chromium (Playwright) trên một máy chủ tĩnh tạm, rồi:
    1. Ghi src/app-data.json: khóa học và số buổi, cấu trúc đề, số đề luyện tập / thi thử,
@@ -22,7 +23,11 @@ const { execFileSync } = require('child_process'); /* chỉ dùng để đọc m
 const APP = path.resolve(process.argv[2] || '../ITTs-Appweb');
 const ROOT = path.resolve(__dirname, '..');
 const ONLY_CARDS = process.argv.includes('--chi-the'); /* chỉ chụp thẻ cắt cận (CARDS), không đụng dữ liệu, ảnh khác */
-const ONLY_DATA = ONLY_CARDS || process.argv.includes('--chi-du-lieu');
+const SO = process.argv.includes('--so'); /* chỉ so: đọc dữ liệu app, in ra chỗ web đang khác app (giá, số buổi, liên hệ...), không ghi gì. scripts/kiem-tra-dong-bo.js gọi */
+const ONLY_DATA = SO || ONLY_CARDS || process.argv.includes('--chi-du-lieu');
+/* Ghi lại ảnh, clip chụp từ bản app lúc nào (giờ commit của app), để kiem-tra-dong-bo.js biết ảnh nào cũ hơn màn hình */
+const ghiChup = (o) => { const f = path.join(ROOT, 'src/anh-chup.json'); let c = {}; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* chưa có */ }
+  const t = +execFileSync('git', ['-C', APP, 'log', '-1', '--format=%ct']).toString().trim(); Object.keys(o).forEach((k) => { c[k] = Object.assign({}, c[k], Object.fromEntries(o[k].map((n) => [n, t]))); }); fs.writeFileSync(f, JSON.stringify(c, null, 1) + '\n'); };
 if (!fs.existsSync(path.join(APP, 'index.html'))) { console.error('Không thấy app ở', APP); process.exit(1); }
 
 let chromium;
@@ -156,6 +161,14 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
   data.patterns = {};
   const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
   for (const m of appCss.matchAll(/html\[data-bd=(\w+)\]\{--bdm:(url\("[^"]+"\))\}/g)) data.patterns[m[1]] = m[2];
+  if (SO) {
+    const cu = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), moi = JSON.parse(JSON.stringify(data)), khac = [];
+    const so = (a, b, k) => { if (/^(syncedAt|appCommit|appVersion)$/.test(k) || JSON.stringify(a) === JSON.stringify(b)) return;
+      if (a && b && typeof a === 'object' && typeof b === 'object') return [...new Set([...Object.keys(a), ...Object.keys(b)])].forEach((x) => so(a[x], b[x], (k ? k + '.' : '') + ((b[x] || a[x] || {}).id || x)));
+      khac.push({ o: k, web: a === undefined ? null : a, app: b === undefined ? null : b }); };
+    so(cu, moi, ''); if (cu.goal && fs.readFileSync(path.join(APP, 'src/js/goal-calc.js'), 'utf8') !== fs.readFileSync(path.join(ROOT, 'assets/js/goal-calc.js'), 'utf8')) khac.push({ o: 'công thức giá (goal-calc.js)', web: 'bản cũ', app: 'bản mới' });
+    console.log('@@SO ' + JSON.stringify(khac)); await browser.close(); server.close(); return;
+  }
   if (data.goal && !ONLY_CARDS) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
   if (!ONLY_CARDS) fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
@@ -209,6 +222,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
           const b64 = await conv.evaluate(async ([src, w]) => { const im = new Image(); im.src = src; await im.decode(); const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, ['data:image/png;base64,' + png.toString('base64'), w]);
           fs.writeFileSync(path.join(dir, name + suf + '.webp'), Buffer.from(b64, 'base64'));
         }
+        ghiChup({ the: [name] });
       } catch (e) { console.warn('  Thẻ cắt cận', name, 'không chụp được, GIỮ ảnh cũ. Sửa bộ chọn trong CARDS:', e.message.split('\n')[0]); }
     }
     await conv.close(); await ctx.close();
@@ -277,6 +291,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       const f = (ex) => fs.readFileSync(path.join(ROOT, 'assets/img/app', mode, `${n}-${ex}.webp`));
       if (f('vstep').equals(f('aptis'))) throw new Error(`Ảnh ${mode}/${n}-aptis giống hệt ảnh VSTEP: chưa chọn được kỳ thi APTIS khi chụp`);
     }
+    ghiChup({ anh: SHOTS.map((x) => x[0]) });
     console.log('Đã chụp lại', SHOTS.length * 2, 'ảnh vào assets/img/app/');
   }
   await browser.close(); server.close();

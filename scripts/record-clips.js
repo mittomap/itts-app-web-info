@@ -222,6 +222,8 @@ const CLIPS = {
     const SW = C.mob ? 300 : 640;
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', frames[0][0], '-vf', `scale=${SW}:-2:flags=lanczos`, '-quality', '78', path.join(OUT, name + '-' + SW + '.webp')]);
     const kb = Math.round(fs.statSync(path.join(OUT, name + '.mp4')).size / 1024);
+    { /* bản app lúc quay: kiem-tra-dong-bo.js so với màn hình hiện nay */ const f = path.join(ROOT, 'src/anh-chup.json'); let c = {}; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* chưa có */ }
+      c.clip = Object.assign({}, c.clip, { [name]: +execFileSync('git', ['-C', APP, 'log', '-1', '--format=%ct']).toString().trim() }); fs.writeFileSync(f, JSON.stringify(c, null, 1) + '\n'); }
     console.log(`  assets/video/${name}.mp4  ${frames.length} khung, ${((frames[frames.length - 1][1] - t0) / 1000).toFixed(1)} giây, ${kb} KB`);
     fs.rmSync(dir, { recursive: true, force: true });
     await ctx.close();

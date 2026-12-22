@@ -47,6 +47,8 @@ srv.listen(0, async () => {
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
   /* Câu chữ nghe tự nhiên: chặn các câu cũ đã loại (docs/giong-van.md) */
   fail += require('./kiem-tra-cau-chu.js').run(console.log).fail;
+  /* Đổi một nơi thì mọi nơi đổi theo: link web sang app, tên gọi cũ, giá và số buổi, ảnh cũ (cần repo app đặt cạnh hoặc _app) */
+  fail += (await require('./kiem-tra-dong-bo.js').run(console.log)).fail;
   /* Bán theo tháng: mọi giá trên trang kỳ thi và bảng giá đủ phải đúng công thức của app (assets/js/goal-calc.js chép từ app) */
   { const gd = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')).goal, w = { App: {} }, G = (gd || {}).G || {};
     if (G.mOn) {

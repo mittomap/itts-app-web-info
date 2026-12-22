@@ -38,7 +38,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Nút mở app trên trang VSTEP, APTIS, landing có kỳ thi | thêm `?ky=vstep` / `?ky=aptis` (`appLink` trong `render.js`) để trang khách của app chọn sẵn kỳ thi |
 | Bảng quy đổi điểm VSTEP, điểm XP mỗi câu | `A.VSTEP_LEVELS`, `A.xpRule` (admin app › Cài đặt › Quy tắc học & điểm XP) |
 
-**Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy mỗi sáng 8:00 giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này, kiểm tra rồi đăng lên thetutors.edu.vn và Pages (xem mục Triển khai tự động). Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
+**Tự động:** GitHub Actions (`.github/workflows/dong-bo-app.yml`) chạy 8:00, 13:00, 20:00 mỗi ngày, giờ Việt Nam. Nếu `main` của app có commit mới, nó lấy lại dữ liệu, chụp lại ảnh, tạo lại ảnh chia sẻ, dựng lại trang, lưu vào `main` của repo này, kiểm tra rồi đăng lên thetutors.edu.vn và Pages (xem mục Triển khai tự động). Muốn cập nhật ngay: tab **Actions › Đồng bộ với app › Run workflow** (tick “Chụp lại ảnh” nếu cần chụp lại dù app không đổi).
 
 **Chạy tay trên máy** (cần Node 26 và Playwright có Chromium; cài thư viện bằng `npm ci`), đặt hai repo cạnh nhau:
 
