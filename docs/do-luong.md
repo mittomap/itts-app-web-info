@@ -2,7 +2,7 @@
 
 Viết cho người không đọc code. Cập nhật 17/12/2026.
 
-> 22/12/2026: nút tư vấn mở thẳng Zalo nên tính vào sự kiện `contact` (thao tác `zalo`), không còn thành `generate_lead`. `generate_lead` chỉ còn khi gửi popup Đăng ký hoặc form trên trang. So sánh số lead trước và sau ngày này thì cộng cả hai.
+> 22/12/2026: nút tư vấn mở khung tóm tắt (`consult_open`, thao tác `tuvan`); khách bấm **Mở Zalo và dán tin** trong khung mới tính `contact` (thao tác `zalo`, `method` là nút đã bấm lúc đầu). Không còn thành `generate_lead`. Link Zalo bất kỳ trên trang cũng đi qua khung này. `generate_lead` chỉ còn khi gửi popup Đăng ký hoặc form trên trang. So sánh số lead trước và sau ngày này thì cộng cả hai.
 
 ## Tóm tắt
 
@@ -36,7 +36,8 @@ Web tự đẩy sự kiện vào GTM khi người xem làm các việc sau. GTM 
 | Sự kiện | Khi nào | Ghi chú |
 |---|---|---|
 | `generate_lead` | Gửi form Đăng ký tư vấn **thành công** (popup hoặc form cuối trang, kể cả form đầu trang của landing) | **Sự kiện chính** trong GA4. Dùng làm chuyển đổi cho quảng cáo. Chỉ tính khi máy chủ nhận được, bấm nút mà lỗi thì không tính |
-| `contact` | Bấm Nhắn Zalo, Gọi hotline, Messenger, fanpage, Gửi lộ trình; hoặc form lỗi phải chép sang Zalo | Người quan tâm nhưng chưa để lại số |
+| `consult_open` | Bấm nút tư vấn hoặc link Zalo, khung tóm tắt hiện ra, chưa sang Zalo | Đo số người dừng ở khung; không phải chuyển đổi |
+| `contact` | Bấm mở Zalo trong khung tóm tắt, Gọi hotline, Messenger, fanpage, Gửi lộ trình; hoặc mở Zalo từ form lỗi | Người quan tâm nhưng chưa để lại số |
 | `select_content` | Bấm Mở app học | |
 | `try_demo` | Học thử trên web: bắt đầu, làm xong, hết lượt | Không tính là liên hệ |
 | `view_item` | Mở popup Chi tiết khóa (bấm thẻ khóa hoặc "Xem chi tiết" ở trang VSTEP, APTIS, TOEIC, landing Một kỳ thi, Thi gấp); `method` = tên khóa | Từ 17/12/2026. Đo khóa nào được xem nhiều, không phải chuyển đổi. Trigger, thẻ `ITTs · GA4 view_item` do bot tự tạo khi đẩy |
@@ -46,7 +47,7 @@ Mỗi sự kiện gửi kèm các thông tin sau (tham số). Ô trống thì kh
 | Tham số | Nghĩa | Ví dụ |
 |---|---|---|
 | `method` | Nút hoặc form cụ thể | Popup đăng ký, Form đăng ký, Nhắn Zalo, Gọi hotline, Học thử xong 4/5 |
-| `channel` | Loại thao tác | lead, zalo, call, app, try, plan, course (từ 17/12 nút đầu landing là `zalo`, không còn `call`; nếu GTM/Ads đếm `call` ở landing thì đổi trigger) |
+| `channel` | Loại thao tác | lead, tuvan, zalo, call, app, try, plan, course (từ 17/12 nút đầu landing là `zalo`, không còn `call`; nếu GTM/Ads đếm `call` ở landing thì đổi trigger) |
 | `landing` | Trang đầu tiên người xem vào trong phiên | /landing/v4/ |
 | `landing_variant` | Sự kiện xảy ra trên landing quảng cáo nào (đường dẫn landing), để so hiệu quả từng landing | v4 |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` (và `gclid`, `fbclid`, `ttclid` của TikTok, cột riêng trong Yêu cầu tư vấn) | Nguồn quảng cáo lấy từ link (giữ suốt phiên, kể cả khi người xem chuyển trang) | facebook, cpc, vstep-b1-thang12, v4 |

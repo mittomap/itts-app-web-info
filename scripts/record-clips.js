@@ -58,34 +58,23 @@ async function mockRun(p, r) {
   await r.tap(opts.nth(1).locator('button.opt').nth(2)); await r.hold(1800);
 }
 
+/* Đoạn học một buổi: trang nhiều câu trắc nghiệm (Mini-test), bấm đúng 3 câu, sai 1 câu, các câu sau làm nhanh rồi Kiểm tra để thấy câu đúng, câu sai và giải thích */
+async function lessonRun(p, r, step) {
+  await r.hold(900);
+  await r.tapText('button', 'Đã hiểu').catch(() => {});
+  await r.hold(400);
+  const eq = p.locator('.eq'), n = await eq.count(), ans = await p.evaluate(() => { const m = location.hash.match(/khoa-hoc\/([^/]+)\/buoi-(\d+)\/phan-(\d+)/), S = App.sessionsOf(m[1]).find((x) => String(x.no) === m[2]); return S.parts[m[3] - 1].pages[0].qs.map((q) => q.a); });
+  const opt = (i) => eq.nth(i).locator('.opt').nth(i === 3 ? (ans[i] ? 0 : 1) : ans[i]);
+  for (let i = 0; i < Math.min(n, 4); i++) { await opt(i).scrollIntoViewIfNeeded(); await r.tap(opt(i)); await r.hold(i < 2 ? 800 : 500); await r.scroll(step); }
+  for (let i = 4; i < n; i++) await opt(i).click();
+  await r.tap(p.locator('[data-act=check]').first()); await r.hold(700);
+  await eq.nth(2).scrollIntoViewIfNeeded(); await r.hold(1900);
+}
+
 /* Kịch bản từng clip. ctx: { mob, route }, steps(p, rec) chạy các bước, rec.hold(ms) giữ khung. */
 const CLIPS = {
-  'hoc-buoi-dien-thoai': {
-    mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1',
-    async steps(p, r) {
-      await r.hold(900);
-      await r.tapText('button', 'Đã hiểu').catch(() => {});
-      await r.hold(500);
-      const n = await p.locator('.fc').count();
-      for (let i = 0; i < Math.min(n, 4); i++) { await r.tap(p.locator('.fc').nth(i)); await r.hold(i < 2 ? 1100 : 600); }
-      for (let i = 4; i < n; i++) await p.locator('.fc').nth(i).click().catch(() => {});
-      await r.hold(300);
-      await r.tap(p.locator('[data-act=check]').first()).catch(() => {});
-      await r.hold(1600);
-    }
-  },
-  'hoc-buoi-may-tinh': {
-    mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1',
-    async steps(p, r) {
-      await r.hold(800);
-      await r.tapText('button', 'Đã hiểu').catch(() => {});
-      await r.hold(400);
-      const n = await p.locator('.fc').count();
-      for (let i = 0; i < n; i++) { await r.tap(p.locator('.fc').nth(i)); await r.hold(i < 3 ? 900 : 450); }
-      await r.tap(p.locator('[data-act=check]').first()).catch(() => {});
-      await r.hold(1800);
-    }
-  },
+  'hoc-buoi-dien-thoai': { mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 230) },
+  'hoc-buoi-may-tinh': { mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 210) },
   'doc-hieu-may-tinh': {
     mob: false, route: '#/luyen-tap/doc/de-4/khong-bam-gio',
     async steps(p, r) {
