@@ -1007,7 +1007,6 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
 ${videoSec(ex)}
 ${gameSec()}
-${guideSec()}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + priceStrip() + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
 ${middle(ex)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock(ex)) : ''}
