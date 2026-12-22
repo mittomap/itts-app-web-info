@@ -30,6 +30,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 | `scripts/lo-trinh-mau.js` | `vuaSuc`: đặt ngày thi, số phút học mẫu về mức app báo "Kịp" trước khi chụp ảnh, quay clip Lộ trình (dùng chung cho `sync-from-app.js` và `record-clips.js`) |
 | `scripts/og-image.js`, `scripts/record-clips.js` | Ảnh chia sẻ link `assets/img/og-*.jpg` (trang chủ, `og-vstep`, `og-aptis`, `og-toeic`, `og-lan-<đường dẫn landing>`; chữ lấy qua `render(...).og`, bố cục `render.ogHtml`, dựng mỗi lượt workflow); clip thao tác `assets/video/` (cần ffmpeg) |
 | `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database); có bước kiểm kiểu dáng Quản trị web (class `qt-` nào cũng có luật CSS); gọi `kiem-tra-seo.js` trước |
+| `scripts/kiem-tra-cot.js` | Đo khối nhiều cột trống lệch một bên, phần dính bị che hay cắt đáy (`kiem-tra.js` tự gọi; luật ở `trang-ban-hang.md`) |
 | `scripts/viec-kem-theo.js` | In việc kèm theo (theo `docs/checklist-dong-bo.md`) từ các file vừa đổi so với `origin/main` |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`); kiểm sức khỏe hằng ngày (chỉ đọc) |
 | `vercel.json` | Lệnh build Vercel, chuyển hướng (www, dấu `/`), rewrite `/api`, ảnh tải lên `/assets/img/up/` (khi chưa có file tĩnh) và đường dẫn bí mật; CSP (gốc app trong `script-src` do `build.js` ghi) |

@@ -105,6 +105,13 @@ Thêm kỳ thi thứ 4: app có khóa trên `main` đã build; thêm `exams.<K�
 
 Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: `luong/seo-do-luong-fanpage.md`.
 
+## Khối hai cột không để trống một bên (22/12/2026)
+
+- Luật: cột ngắn cần nhìn suốt thì dính theo khi cuộn; chênh ít thì căn giữa; còn lại cho nền cao bằng nhau hoặc xếp dọc. Kiểu nằm ở cuối `site.css` (mục "Cân khối hai cột").
+- Đang dùng: bộ tính lộ trình `.pl-in` dính (từ 861px; `site.js` đặt `--dinh`, cột cao hơn màn hình thì trượt tới khi lộ đáy rồi mới dính); form cuối trang `.end` căn giữa; Hỏi đáp tiêu đề nằm trên danh sách; `.gm-side` cao bằng khung Làm thử; thẻ có ảnh máy tính ở máy tính bảng phóng to ảnh cho kín thẻ.
+- Khối cha của phần dính phải để `overflow:clip`, không phải `hidden`, nếu không sẽ không dính.
+- `scripts/kiem-tra-cot.js` đo 11 trang ở 1440, 1100, 820px, thêm màn thấp 1366 × 650 và 900 × 800 có bấm từng nút của bộ tính lộ trình (`kiem-tra.js` tự gọi). Trống lệch một bên quá 120px mà không dính thì báo lỗi và chặn đăng. Thêm trang mới thì thêm vào `TRANG`.
+
 ## Khối Giáo viên và cơ sở (22/12/2026)
 
 - `teamSec` trong `scripts/render.js`, class `.tm*` trong `site.css`, dữ liệu `team.teachers`, `team.places` và `sections.doi-ngu` của `src/noi-dung.json`. Có ở trang chủ, trang kỳ thi (trước Học phí) và mọi landing (trước Hỏi đáp). Chưa có ảnh thì tự ẩn.

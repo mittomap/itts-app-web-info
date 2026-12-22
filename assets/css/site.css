@@ -1659,10 +1659,7 @@ main .card{box-shadow:none}
 .gm.has-side,.gm{max-width:none}
 @media (min-width:861px){
   #lam-thu .gm-box{width:100%}
-  #hoi-dap .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(32px,5vw,80px);align-items:start}
-  #hoi-dap .sec-h{margin:0;text-align:left;position:sticky;top:110px}
-  #hoi-dap .sec-h h2{font-size:clamp(27px,2.8vw,36px)}
-  #hoi-dap .faq,#hoi-dap .faq-box{max-width:none;margin:0;width:100%}
+  #hoi-dap .faq,#hoi-dap .faq-box,.lan-narrow #hoi-dap .faq{max-width:none;margin:0;width:100%}
 }
 #hoi-dap .sec-h{text-align:left}
 @media (min-width:861px){.feats .stage-lap,.t1 .feats .stage-lap{padding:0 0 0 36px;justify-content:flex-start}}
@@ -1766,3 +1763,14 @@ main .sec-h.c{text-align:left;margin-left:0}
 
 /* Khung tóm tắt tư vấn: lời dẫn theo máy (điện thoại nhấn giữ, máy tính Ctrl / ⌘ + V) */
 .zl-pc{display:none}@media (hover:hover) and (pointer:fine){.zl-m{display:none}.zl-pc{display:block}}
+
+/* Cân khối hai cột (anh góp ý 22/12/2026; đo tự động: scripts/kiem-tra-cot.js).
+   Cột ngắn cần nhìn suốt thì dính theo khi cuộn; chênh ít thì căn giữa; còn lại cho nền cao bằng nhau hoặc xếp dọc */
+@media (min-width:861px){
+  .planner{overflow:clip}
+  .pl-in{border-right:0}.pl-out{border-left:1px solid var(--line)}
+  .pl-in{align-self:start;position:sticky;top:var(--dinh,84px)} /* --dinh: site.js tính theo chiều cao cột và màn hình */
+  .end{align-items:center}
+  .gm.has-side{align-items:stretch}.gm-side .gm-pick{flex:1}
+}
+@media (min-width:761px) and (max-width:1023px){.feats .feat-laptop:not(:first-child) .stage-lap{padding:0 0 0 24px;justify-content:flex-start}.feats .feat-laptop:not(:first-child) .laptop{width:180%;flex:none}}
