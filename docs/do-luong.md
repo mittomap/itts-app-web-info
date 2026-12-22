@@ -1,5 +1,7 @@
 # Đo lường web: GTM, GA4, Search Console
 
+**Một lần bấm, một sự kiện (22/12/2026):** khi web có GTM, `track()` chỉ đẩy vào `dataLayer`, GTM gửi sang GA4; không gọi thẳng `gtag('event')` nữa vì sẽ đếm đôi. Riêng chuyển đổi Google Ads (ô Nhãn chuyển đổi Google Ads) vẫn gửi thẳng. `kiem-tra.js` bấm thử từng nút tư vấn và báo lỗi nếu ra khác một sự kiện.
+
 Viết cho người không đọc code. Cập nhật 17/12/2026.
 
 > 22/12/2026: nút tư vấn mở khung tóm tắt (`consult_open`, thao tác `tuvan`); khách bấm **Mở Zalo và dán tin** trong khung mới tính `contact` (thao tác `zalo`, `method` là nút đã bấm lúc đầu). Không còn thành `generate_lead`. Link Zalo bất kỳ trên trang cũng đi qua khung này. `generate_lead` chỉ còn khi gửi popup Đăng ký hoặc form trên trang. So sánh số lead trước và sau ngày này thì cộng cả hai.
