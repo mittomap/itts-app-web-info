@@ -21,6 +21,7 @@ Mục mới trong Quản trị web: một dòng trong danh sách `{ g: ..., id: 
 
 | Muốn đổi | Sửa ở |
 |---|---|
+| Tài trợ thành viên | `server/tai-tro.js`, `docs/luong/tai-tro.md` |
 | Lưu form, đăng nhập, tài khoản, xuất bản, Yêu cầu tư vấn (bảng `web_leads`) | `server/app.js`; bảng mới: thêm `server/migrations/00N_*.sql` (tên bảng bắt buộc tiền tố `web_`), thêm tên vào `LEAK` trong `scripts/dong-goi.js`, cập nhật bảng trong README mục "Máy chủ API" |
 | Menu và trang của Quản trị web | `assets/admin/admin.js` (`web-admin.css` cho kiểu riêng) |
 

@@ -37,14 +37,14 @@ function run(log) {
   const ogTitles = {}, indexable = [];
   for (const pg of pages) {
     const h = fs.readFileSync(path.join(ROOT, pg), 'utf8'), head = h.slice(0, h.indexOf('</head>'));
-    const is404 = pg === '404.html', isLan = /^landing\//.test(pg), url = ORIGIN + '/' + pg.replace(/index\.html$/, '');
+    const is404 = pg === '404.html', isLan = /^landing\//.test(pg), isTT = fs.existsSync(path.join(ROOT, path.dirname(pg), '.tai-tro')) /* trang nhận voucher: link mang mã riêng từng người nên cấm Google, không og:url, không canonical */, url = ORIGIN + '/' + pg.replace(/index\.html$/, '');
     const robots = meta(head, 'robots'), noidx = /noindex/.test(robots);
     const title = attr(head, /<title>([^<]*)<\/title>/), desc = meta(head, 'description'), canon = attr(head, /<link rel="canonical" href="([^"]*)"/);
     const og = { t: meta(head, 'og:title'), d: meta(head, 'og:description'), u: meta(head, 'og:url'), i: meta(head, 'og:image'), a: meta(head, 'og:image:alt') };
     const tw = { c: meta(head, 'twitter:card'), t: meta(head, 'twitter:title'), i: meta(head, 'twitter:image') };
-    const miss = Object.entries({ title, description: desc, 'og:title': og.t, 'og:description': og.d, 'og:url': og.u, 'og:image': og.i, 'og:image:alt': og.a, 'twitter:card': tw.c, 'twitter:title': tw.t, 'twitter:image': tw.i }).filter(([, v]) => !v.trim()).map(([k]) => k);
+    const miss = Object.entries({ title, description: desc, 'og:title': og.t, 'og:description': og.d, 'og:url': isTT ? '-' : og.u, 'og:image': og.i, 'og:image:alt': og.a, 'twitter:card': tw.c, 'twitter:title': tw.t, 'twitter:image': tw.i }).filter(([, v]) => !v.trim()).map(([k]) => k);
     check(!miss.length, `SEO ${pg}: đủ title, description, og, twitter${miss.length ? ' (thiếu ' + miss.join(', ') + ')' : ''}`);
-    if (is404) check(noidx && !canon, `SEO ${pg}: noindex, không canonical`);
+    if (is404 || isTT) check(noidx && !canon && !(isTT && og.u), `SEO ${pg}: noindex, không canonical${isTT ? ', không og:url' : ''}`);
     else {
       check(canon === url && og.u === canon, `SEO ${pg}: canonical và og:url = ${url} (canonical ${canon || 'không có'}, og:url ${og.u || 'không có'})`);
       check(isLan ? noidx : !noidx, `SEO ${pg}: ${isLan ? 'landing quảng cáo noindex' : 'trang chính cho Google lập chỉ mục'} (robots "${robots}")`);
@@ -62,10 +62,10 @@ function run(log) {
     }
     /* Thẻ HTML lọt vào thuộc tính (dùng UT thay vì P(U(...)) trong aria-label): trình đọc màn hình đọc cả mã, khung xem trước Quản trị web vỡ chữ */
     const lot = h.match(/(aria-label|alt|title|placeholder)="[^"]*<(span|b|em)[\s>]/g) || []; check(!lot.length, `SEO ${pg}: không có mã HTML lọt vào nhãn (${lot.length})`);
-    const h1 = (h.match(/<h1[\s>]/g) || []).length; check(h1 === 1, `SEO ${pg}: đúng một h1 (${h1})`);
+    const h1 = (h.match(/<h1[\s>]/g) || []).length; check(isTT || h1 === 1, `SEO ${pg}: đúng một h1 (${h1})`);
     const lds = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((x) => x[1]); let ldOk = true;
     for (const s of lds) { try { const j = JSON.parse(s); if (!j['@context']) ldOk = false; } catch (e) { ldOk = false; } }
-    check(ldOk && (is404 || lds.length > 0), `SEO ${pg}: JSON-LD đọc được (${lds.length} khối)`);
+    check(ldOk && (is404 || isTT || lds.length > 0), `SEO ${pg}: JSON-LD đọc được (${lds.length} khối)`);
     /* Liên hệ: mọi số, Zalo, email trên trang lấy từ admin app (contact); số cũ còn sót là lỗi */
     const nums = new Set([...h.matchAll(/href="tel:([^"]+)"/g), ...h.matchAll(/zalo\.me\/(\d+)/g), ...h.matchAll(/"telephone":\s*"([^"]+)"/g)].map((x) => digits(x[1])));
     const body = h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');

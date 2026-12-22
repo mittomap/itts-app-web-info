@@ -1,6 +1,6 @@
 /* Dựng trang tài trợ thành viên /<đường dẫn>/ (docs/luong/tai-tro.md). build.js gọi. Trang có thông tin nội bộ nên chặn Google (noindex), không vào sitemap, không gắn mã đo lường. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), CHU = require('../src/tai-tro-chu.js'), { DEMO } = require('../server/tai-tro.js');
-const SLUG0 = 'thanh-vien-dac-biet', slugify = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+const OG = 'assets/img/og-voucher.jpg', SLUG0 = 'thanh-vien-dac-biet', slugify = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
 const slugOf = (C) => slugify((C.taiTro || {}).slug) || SLUG0, cu = (C) => [...new Set([SLUG0].concat(String((C.taiTro || {}).oldSlugs || '').split(/[\s,;]+/).map(slugify)))].filter((s) => s && s !== slugOf(C));
 const JS = ['chung.js', 'qr.js', 'voucher.js', 'trang.js'], CSS = ['app.css', 'trang.css'];
 const appUrlOf = (C) => { const u = String((C.taiTro || {}).appUrl || '').trim(); return /^https:\/\//.test(u) ? u : String(C.settings.appUrl || ''); }; /* app đích sau khi kích hoạt; trống thì theo Địa chỉ app học */
@@ -25,8 +25,18 @@ function dung(C, D, ROOT, out) {
 <meta name="darkreader-lock">
 <meta name="theme-color" content="#F2F3F6">
 <title>${CHU.title} | The Tutors</title>
-<meta property="og:title" content="Voucher học trên app The Tutors">
-<meta property="og:description" content="Mở link để nhận khóa học câu lạc bộ gửi bạn.">
+${/* Ảnh, chữ hiện khi gửi link qua Zalo, Messenger. KHÔNG đặt og:url, canonical: app nhắn tin sẽ mở địa chỉ đó thay cho link có mã */ (() => { const t = (k) => String((X.cfg.text || {})[k] || CHU[k]).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), im = 'https://' + String(X.web).replace(/^https?:\/\/|\/$/g, '') + '/' + OG + '?v=' + ver(OG); return `<meta name="description" content="${t('ogDesc')}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${t('ogTitle')}">
+<meta property="og:description" content="${t('ogDesc')}">
+<meta property="og:image" content="${im}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${t('ogH')}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${t('ogTitle')}">
+<meta name="twitter:image" content="${im}">`; })()}
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="preload" href="../assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${CSS.map((f) => `<link rel="stylesheet" href="${as('assets/tai-tro/' + f)}">`).join('\n')}

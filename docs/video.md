@@ -36,7 +36,7 @@ Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc 
 | `chuanBi` | Việc làm trước khi quay: đoạn JS, đường dẫn `#/...`, hoặc `lo-trinh-vua-suc` |
 | `mo`, `moPhong`, `moVi` | Mở cảnh bằng cận cảnh một chỗ; độ phóng (chỉ khổ ngang); chỗ đó nằm ở mấy phần chiều cao màn (0.3 khi đầu trang có thanh dính che mất) |
 | `gio` | Giờ trong cảnh (mặc định 9 giờ sáng); vd `21` để quay lúc ngoài giờ trực |
-| `mayChu` | Cảnh cần máy chủ (Hỏi Mentor, tài trợ): danh sách lệnh dựng dữ liệu trước khi quay, hoặc `true`. Chạy `mentor.gs`, `afi.gs` thật trong bộ nhớ (`may-chu.js`), không bao giờ gọi máy chủ thật. `giu: {"T": "tok"}` nhớ một giá trị, chỗ khác viết `@T`; `lap: true` cho lệnh phải nhắc đều (Mentor đang trực) |
+| `mayChu` | Cảnh cần máy chủ (Hỏi Mentor): danh sách lệnh dựng dữ liệu trước khi quay, hoặc `true`. Chạy `mentor.gs` thật trong bộ nhớ (`may-chu.js`), không bao giờ gọi máy chủ thật. `giu: {"T": "tok"}` nhớ một giá trị, chỗ khác viết `@T`; `lap: true` cho lệnh phải nhắc đều (Mentor đang trực) |
 | `an` | Ẩn thứ che màn (bộ chọn CSS). Thông báo nổi của app đã ẩn sẵn |
 
 Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-text('Bắt đầu thi')`). Thêm `"chi": "ngang"` hoặc `"chi": "doc"` thì bước đó chỉ có ở một khổ:
@@ -78,7 +78,7 @@ App đổi nút, đổi trang làm kịch bản không bấm được: web **gi�
 | `may.js` | Chạy một cảnh. Đồng hồ của trang bị giữ lại, mỗi khung hình nhích đúng 1/30 giây, nên video mượt như nhau trên máy nhanh hay chậm và lần nào cũng ra giống nhau |
 | `san-khau.html` | Khung hình: nền, cửa sổ app (iframe chạy app thật), phụ đề, con trỏ, thẻ kết |
 | `trong-app.js` | Chạy trong app lúc quay: cố định số ngẫu nhiên, đẩy hoạt cảnh và video theo từng khung, ẩn nút quản trị và bé nổi |
-| `may-chu.js` | Máy chủ giả cho cảnh Hỏi Mentor, tài trợ |
+| `may-chu.js` | Máy chủ giả cho cảnh Hỏi Mentor |
 | `dung.js` | Dò, quay cảnh đổi, ghép, đưa lên kho |
 | `kich-ban.js`, `luat.js`, `tai.js` | Đọc và kiểm kịch bản; luật phụ đề; tải file từ kho |
 
@@ -93,7 +93,7 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 | Mức | Chỗ | Video | Tình trạng |
 |---|---|---|---|
 | 1 | Web: trang chủ, VSTEP, APTIS, TOEIC, 5 landing | 5 video ở `video/phim/` | Đã có |
-| 2 | App, trang trưởng nhóm câu lạc bộ | `tai-tro`: trưởng nhóm lấy mã, thành viên mở voucher và vào học | Đã có |
+| 3 | Web, trang trưởng nhóm câu lạc bộ | Trưởng nhóm lấy mã, thành viên nhận voucher rồi vào app. Video cũ quay trên app đã gỡ 22/12/2026 vì phần này chuyển sang web; máy quay hiện chỉ quay được trang của app | Chưa làm (trang có khối các bước) |
 | Không | App, thanh toán | | Trang đã có khối các bước; app ngân hàng mỗi người một khác, số tiền đổi theo gói nên video dễ nói sai |
 | 2 | App, Hỏi Mentor | `hoi-mentor`: xếp hàng tới lượt được gọi, nhắn câu hỏi và nhận trả lời | Đã có |
 | 3 | App, Sổ tay: nộp bài thầy giao, đăng ký thi, lập lộ trình | Mỗi việc một đoạn dưới 25 giây, đặt đầu trang Sổ tay của việc đó | Chưa làm |

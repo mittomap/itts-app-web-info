@@ -88,24 +88,26 @@ const DEMO = {
 };
 const demoTok = (l) => Object.keys(DEMO).find((id) => l && l.tok === DEMO[id].tok);
 function seed(D, id, now) {
-  const X = DEMO[id]; if (!X || get(D.T, id)) return;
-  D.add('T', { id, at: now, name: X.name, on: true });
-  const P = { id, at: now, name: DOT, on: true, ts: [id], pct: 100, cids: exams(D).map((e) => 'lt-' + e), pick: exams(D).length > 1 ? 'one' : 'all', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' }; D.add('P', P);
-  X.C.forEach((v) => D.add('C', { id: v[0], at: now, t: id, name: v[1], on: true, caps: {} }));
-  X.L.forEach((v, i) => { const t = i ? newTok() : X.tok; D.add('L', { id: v[0], at: now, name: v[1], phone: '', on: true, com: '', vn: 0, vdue: '', caps: { [id]: v[2] }, tok: t, h: tokHash(t), tokAt: now }); v[3].forEach((c) => D.add('A', { id: 'a-' + v[0] + c, l: v[0], c: X.C[c][0], from: now - 45 * DAY, to: 0 })); });
+  const X = DEMO[id]; if (!X || (get(D.T, id) && D.S['seed_' + id] !== 0)) return; const add = (k, x) => { if (!get(D[k], x.id)) D.add(k, x); }; /* xóa rồi tạo lại mà còn dữ liệu thật thì chỉ thêm phần thiếu */
+  add('T', { id, at: now, name: X.name, on: true });
+  const P = { id, at: now, name: DOT, on: true, ts: [id], pct: 100, cids: exams(D).map((e) => 'lt-' + e), pick: exams(D).length > 1 ? 'one' : 'all', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' }; P.demo = 1; add('P', P);
+  X.C.forEach((v) => add('C', { id: v[0], at: now, t: id, name: v[1], on: true, caps: {}, demo: 1 }));
+  X.L.forEach((v, i) => { const t = i ? newTok() : X.tok; add('L', { id: v[0], at: now, name: v[1], phone: '', on: true, com: '', vn: 0, vdue: '', caps: { [id]: v[2] }, tok: t, h: tokHash(t), tokAt: now, demo: id }); v[3].forEach((c) => add('A', { id: 'a-' + v[0] + c, l: v[0], c: X.C[c][0], from: now - 45 * DAY, to: 0 })); });
   X.G.forEach((v, i) => { const c = newCode(), at = now - v[3] * DAY + i * 6e4;
-    const g = { id: 'g' + c.toLowerCase(), c, l: X.L[v[1]][0], cl: X.C[v[0]][0], p: id, n: v[2], ph: v[2] ? X.ph + (10 + i) : '', nt: v[5], rid: '', at, sent: at, snap: { pct: 100, cids: P.cids, pick: P.pick, months: 6, devs: 3, until: at + 30 * DAY } };
-    if (/^[VA]$/.test(v[4])) { g.actAt = at + 6e7; g.pick = [v[4] === 'V' ? 'lt-VSTEP' : 'lt-APTIS']; g.devs = [id + i]; } if (v[4] === 'off') { g.offAt = at + DAY; g.offBy = g.l; } D.add('G', g); });
+    const g = { id: 'g' + c.toLowerCase(), c, l: X.L[v[1]][0], cl: X.C[v[0]][0], p: id, n: v[2], ph: v[2] ? X.ph + (10 + i) : '', nt: v[5], rid: '', at, sent: at, demo: 1, snap: { pct: 100, cids: P.cids, pick: P.pick, months: 6, devs: 3, until: at + 30 * DAY } };
+    if (/^[VA]$/.test(v[4])) { g.actAt = at + 6e7; g.pick = [v[4] === 'V' ? 'lt-VSTEP' : 'lt-APTIS']; g.devs = [id + i]; } if (v[4] === 'off') { g.offAt = at + DAY; g.offBy = g.l; } add('G', g); });
 }
-/* Xóa hẳn một trường demo cùng câu lạc bộ, đợt riêng, mã của trường đó. Người còn việc ở trường khác thì giữ. Mã đã kích hoạt ghi vào gone để app trên máy đã dùng thử đóng khóa */
+/* Xóa dữ liệu demo của một trường: CHỈ bản ghi mang dấu demo (đặt lúc tạo, và trên mọi mã do trưởng nhóm demo lấy). Câu lạc bộ, người, mã thật lỡ tạo trong trường này thì giữ nguyên, trường cũng ở lại.
+   Mã đã kích hoạt ghi vào gone để app trên máy đã dùng thử đóng khóa */
 function seedDel(D, id) {
-  const cs = D.C.filter((c) => c.t === id), ps = D.P.filter((p) => (p.ts || []).length === 1 && p.ts[0] === id), inn = (g) => cs.some((c) => c.id === g.cl) || ps.some((p) => p.id === g.p), ls = new Set(D.A.filter((a) => cs.some((c) => c.id === a.c)).map((a) => a.l));
-  const gone = D.G.filter((g) => inn(g) && g.actAt && (g.devs || []).length).map((g) => g.c);
-  D.G.filter(inn).forEach((g) => D.del('G', g)); D.A.filter((a) => cs.some((c) => c.id === a.c)).forEach((a) => D.del('A', a)); cs.forEach((c) => D.del('C', c)); ps.forEach((p) => D.del('P', p));
-  D.P.forEach((p) => { if ((p.ts || []).includes(id)) { p.ts = p.ts.filter((t) => t !== id); D.save('P', p); } });
-  D.L.slice().forEach((l) => { let hit = false; ps.forEach((p) => { if (l.caps[p.id]) { delete l.caps[p.id]; hit = true; } }); const stay = D.A.some((a) => a.l === l.id) || D.G.some((g) => g.l === l.id || own(g) === l.id);
-    if (demoTok(l) === id || (ls.has(l.id) && !stay)) D.del('L', l); else if (hit) D.save('L', l); });
-  const t = get(D.T, id); if (t) D.del('T', t); D.set('gone', (D.S.gone || []).concat(gone).slice(-800)); D.set('seed_' + id, 0);
+  D.backup(); const cs = D.C.filter((c) => c.t === id && c.demo), inn = (g) => g.demo && (cs.some((c) => c.id === g.cl) || g.p === id), G = D.G.filter(inn);
+  const gone = G.filter((g) => g.actAt && (g.devs || []).length).map((g) => g.c); G.forEach((g) => D.del('G', g));
+  D.L.filter((l) => l.demo === id && !D.G.some((g) => g.l === l.id || own(g) === l.id)).forEach((l) => { D.A.filter((a) => a.l === l.id).forEach((a) => D.del('A', a)); D.del('L', l); });
+  D.L.filter((l) => l.demo === id).forEach((l) => { l.on = false; D.save('L', l); }); /* còn giữ mã thật: khóa lại, vì mã trưởng nhóm này ai cũng thấy */
+  cs.filter((c) => !D.G.some((g) => g.cl === c.id) && !D.A.some((a) => a.c === c.id)).forEach((c) => D.del('C', c));
+  const p = get(D.P, id), t = get(D.T, id); if (p && !D.G.some((g) => g.p === id)) { D.del('P', p); D.L.forEach((l) => { if (l.caps[id]) { delete l.caps[id]; D.save('L', l); } }); }
+  if (t && !D.C.some((c) => c.t === id)) { D.P.forEach((q) => { if ((q.ts || []).includes(id)) { q.ts = q.ts.filter((x) => x !== id); if (!q.ts.length) q.on = false; /* trống nghĩa là mọi trường: tắt, không tự nới */ D.save('P', q); } }); D.del('T', t); }
+  D.set('gone', (D.S.gone || []).concat(gone).slice(-800)); D.set('seed_' + id, 0);
 }
 const newCode = () => { let c = rand(8); while (/^TV/.test(c)) c = rand(8); return c; }; /* bắt đầu bằng TV sẽ lẫn với tiền tố TV- */
 
@@ -117,7 +119,7 @@ const comSum = (D, lid) => { const o = { rec: 0, got: 0, paid: 0, left: 0 }; D.G
 /* ---------- Quản trị ---------- */
 const ADM = /^(admin|truong|truongdel|clb|clbdel|nhanh|bangiao|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|doi|resetdev|com|recv|compay|vidset|exams|vhdel|vhnew|nhatky)$/;
 function adminView(D, now) {
-  return { ok: true, now, com: comCfg(D), exams: exams(D), demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name, on: get(D.T, id) ? 1 : 0 })), truong: D.T, clb: D.C, pc: D.A,
+  return { ok: true, now, com: comCfg(D), exams: exams(D), demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name, on: get(D.T, id) && D.S['seed_' + id] !== 0 ? 1 : 0 })), truong: D.T, clb: D.C, pc: D.A,
     progs: D.P.map((x) => Object.assign(clone(x), { used: used(D, { p: x.id }, now), all: D.G.filter((g) => g.p === x.id).length, shut: shut(D, x, now) })),
     leads: D.L.map((x) => { const o = clone(x); delete o.h; o.demo = demoTok(x) || ''; o.used = {}; D.P.forEach((q) => { o.used[q.id] = used(D, { p: q.id, l: x.id }, now); }); o.all = D.G.filter((g) => g.l === x.id || own(g) === x.id).length; o.cs = comSum(D, x.id); return o; }),
     grants: D.G.slice(-5000).reverse().map((g) => Object.assign(grantOut(g, now), { amt: g.amt || 0, rec: g.rec || 0, recAt: g.recAt || 0, cp: g.cp || 0, cv: comOf(g), cpAt: g.cpAmt ? g.cpAt : 0, cpAmt: g.cpAmt || 0 })), total: D.G.length };
@@ -264,7 +266,7 @@ function leaderView(D, l, now) {
     progs: ps.map((q) => { const on = onCids(D, q.cids), n = used(D, { p: q.id, l: l.id }, now), cap = l.caps[q.id];
       return { id: q.id, name: q.name, pct: q.pct, cids: on.length ? on : q.cids, pick: q.pick, months: q.months, codeDays: q.codeDays, from: q.from, to: q.to, note: q.note, cap, used: n, left: Math.max(0, cap - n), shut: shut(D, q, now) }; }),
     /* Mã người cùng phụ trách cấp: thấy trạng thái và 4 ký tự cuối, không thấy trọn mã (thấy là đem phát được, mà suất tính cho người kia) */
-    grants: D.G.filter((g) => cs.some((c) => c.id === g.cl)).slice(-1000).reverse().map((g) => { const o = grantOut(g, now), mine = own(g) === l.id; if (o.ph) o.ph = '•••' + o.ph.slice(-3); o.mine = mine ? 1 : 0; o.by = nm(mine ? g.l : own(g)); if (!mine) o.c = '••••' + g.c.slice(-4); delete o.o; delete o.l; return o; }) };
+    grants: D.G.filter((g) => cs.some((c) => c.id === g.cl)).slice(-1000).reverse().map((g) => { const o = grantOut(g, now), mine = own(g) === l.id; if (o.ph) o.ph = '•••' + o.ph.slice(-3); o.mine = mine ? 1 : 0; o.by = nm(mine ? g.l : own(g)); if (!mine) { o.c = '••••' + g.c.slice(-4); o.id = 'x' + sha(g.id).slice(0, 12); } /* id suy ra từ mã nên cũng phải che */ delete o.o; delete o.l; return o; }) };
 }
 function leader(act, p, D, now, l) {
   if (!l.on) return err('locked'); const cs = clubsOf(D, l.id, now); if (!cs.length) return err('ended');
@@ -279,7 +281,7 @@ function leader(act, p, D, now, l) {
     const left = leftOf(D, l, c, q, now); if (n > left) return err(left ? 'Bạn còn ' + left + ' suất. Bạn giảm số mã rồi lấy lại nhé.' : 'Bạn đã dùng hết số suất của đợt này.');
     let until = q.codeDays ? now + q.codeDays * DAY : 0; if (q.to && (!until || endOf(q.to) < until)) until = endOf(q.to);
     const nt = str(p.note, 60), add = [];
-    for (let i = 0; i < n; i++) { const k = newCode(), g = { id: 'g' + k.toLowerCase(), c: k, l: l.id, cl: c.id, p: q.id, n: '', ph: '', nt, rid, at: now, snap: { pct: q.pct, cids: onCids(D, q.cids), pick: q.pick, months: q.months, devs: q.devs, until } }; D.add('G', g); add.push(g.id); }
+    for (let i = 0; i < n; i++) { const k = newCode(), g = { id: 'g' + k.toLowerCase(), c: k, l: l.id, cl: c.id, p: q.id, n: '', ph: '', nt, rid, at: now, snap: { pct: q.pct, cids: onCids(D, q.cids), pick: q.pick, months: q.months, devs: q.devs, until } }; if (l.demo) g.demo = 1; D.add('G', g); add.push(g.id); }
     D.log('lay-ma', { p: q.id, c: c.id, l: l.id, ct: { so: n } }); return Object.assign(leaderView(D, l, now), { added: add });
   }
   if (act === 'vid') {
@@ -294,7 +296,7 @@ function leader(act, p, D, now, l) {
   if (act === 'doi') { const r = toClub(D, String(p.ids || '').split(',').slice(0, BATCH), get(cs, p.clb), now, (g) => !!mine(g.id)); if (typeof r === 'string') return err(r); return Object.assign(leaderView(D, l, now), { hit: r }); }
   if (act === 'goso') { const g = mine(p.id); if (!g) return err('Không tìm thấy mã này.'); if (!held(g, now) || st(g, now) !== 'new') return err('Mã này không còn giữ cho ai.'); if (g.acc) return err('Người nhận đã tạo tài khoản. Bạn liên hệ trung tâm để đổi nhé.'); unHold(g); D.save('G', g); D.log('go-so', { g: g.c, p: g.p, c: g.cl, l: l.id }); }
   if (act === 'drop') {
-    const g = mine(p.id); if (!g) return err('Không tìm thấy mã này.'); const s = st(g, now); if (held(g, now) && s === 'new') return err('Mã này đã có người nhận nên chỉ quản trị thu hồi được.'); if (s !== 'new' && s !== 'exp') return err('Mã đã kích hoạt thì chỉ quản trị thu hồi được.'); undo(D, g, now, l.id);
+    const g = mine(p.id); if (!g) return err('Không tìm thấy mã này.'); const s = st(g, now); if (g.actAt) return err('Mã đã có người nhận nên chỉ quản trị thu hồi được.'); if (held(g, now) && s === 'new') return err('Mã này đã có người nhận nên chỉ quản trị thu hồi được.'); if (s !== 'new' && s !== 'exp') return err('Mã đã kích hoạt thì chỉ quản trị thu hồi được.'); undo(D, g, now, l.id);
   }
   return leaderView(D, l, now);
 }
@@ -354,7 +356,7 @@ const codesIn = (v) => [...new Set(String(v || '').split(',').slice(0, 20).map(c
 const TB = { T: 'web_tt_truong', C: 'web_tt_cau_lac_bo', L: 'web_tt_truong_nhom', A: 'web_tt_phan_cong', P: 'web_tt_dot', G: 'web_tt_ma' }, KS = Object.keys(TB);
 async function open(c, ai, where, args) { /* where: null không đọc mã, '' đọc hết */
   const rows = async (t, w, a) => (await c.query(`select data from ${TB[t]}${w ? ' where ' + w : ''} order by stt`, a)).rows.map((r) => r.data);
-  const S = {}; (await c.query('select khoa, gia_tri from web_tt_cai_dat')).rows.forEach((r) => { S[r.khoa] = r.gia_tri; });
+  const S = {}; (await c.query('select khoa, gia_tri from web_tt_cai_dat where khoa <> \'sao_luu\'')).rows.forEach((r) => { S[r.khoa] = r.gia_tri; });
   const D = { S }, up = new Map(), rm = new Map(), set = {}, logs = []; let bk = false;
   for (const k of KS) D[k] = k !== 'G' ? await rows(k) : where === null ? [] : await rows('G', where, args);
   D.save = (k, x) => up.set(x, k); D.add = (k, x) => { D[k].push(x); up.set(x, k); }; D.del = (k, x) => { D[k] = D[k].filter((y) => y !== x); up.delete(x); rm.set(x, k); }; D.set = (k, v) => { D.S[k] = v; set[k] = v; }; D.backup = () => { bk = true; };
@@ -381,7 +383,7 @@ const SEEDS = Object.keys(DEMO).map((id) => 'seed_' + id), cfg = async (keys) =>
 async function askSheet() {
   const n = crypto.randomBytes(24).toString('hex');
   await db.q(`insert into web_tt_cai_dat (khoa, gia_tri) values ('cho_nhap', jsonb_build_array($1::text)) on conflict (khoa) do update set gia_tri = (select jsonb_agg(v) from (select v from jsonb_array_elements(web_tt_cai_dat.gia_tri || jsonb_build_array($1::text)) with ordinality t(v, i) order by i desc limit 5) z), luc = now()`, [n]);
-  try { const r = await fetch(SHEET, { method: 'POST', body: new URLSearchParams({ action: 'mentor_afi_chuyen', n }), signal: AbortSignal.timeout(20000) }); const j = await r.json(); return !!j.ok; } catch (e) { return false; }
+  try { const r = await fetch(SHEET, { method: 'POST', body: new URLSearchParams({ action: 'mentor_afi_chuyen', n }), signal: AbortSignal.timeout(12000) }); const j = await r.json(); return !!j.ok; } catch (e) { return false; }
 }
 async function prepare(now) {
   if (ready) return true; let s = await cfg(['nhap', ...SEEDS]);
@@ -396,14 +398,14 @@ async function nhap(p) {
     const D = await open(c, 'he-thong', null); if (!(D.S.cho_nhap || []).includes(n)) return err('action'); if (D.S.nhap) return err('done');
     const L = (k, ok) => (Array.isArray(d[k]) ? d[k] : []).filter((x) => x && typeof x.id === 'string' && ok(x)), G = L('G', (x) => /^[A-Z0-9]{8}$/.test(x.c || '') && x.snap), VH = 'van-hien', now = Date.now(), S = d.S || {};
     if (G.length !== (d.G || []).length) return err('data');
-    L('P', (x) => Array.isArray(x.cids)).forEach((x) => { x.ts = x.id === VH ? [VH] : []; if (x.id === VH) x.name = DOT; D.add('P', x); }); if (get(D.P, VH)) D.add('T', { id: VH, at: now, name: DEMO[VH].name, on: true });
-    L('L', () => true).forEach((x) => { const vh = (x.caps || {})[VH] > 0 || /^vh-/.test(x.id), cid = 'c-' + x.id; if (!vh && !get(D.T, 'khac')) D.add('T', { id: 'khac', at: now, name: 'Trường khác', on: true });
-      D.add('C', { id: cid, at: x.at || now, t: vh ? VH : 'khac', name: String(x.club || x.name).replace(vh ? / - ĐH Văn Hiến$/ : /$^/, ''), on: true, caps: {} });
-      D.add('A', { id: 'a-' + x.id, l: x.id, c: cid, from: x.at || now, to: x.until ? endOf(x.until) + 1000 : 0 }); x.caps = x.caps || {}; delete x.club; delete x.until; D.add('L', x); });
-    G.forEach((g) => { g.cl = 'c-' + g.l; if (g.held && !g.actAt) g.acc = 1; D.add('G', g); });
+    L('P', (x) => Array.isArray(x.cids)).forEach((x) => { x.ts = x.id === VH ? [VH] : []; if (x.id === VH) { x.name = DOT; x.demo = 1; } D.add('P', x); }); if (get(D.P, VH)) D.add('T', { id: VH, at: now, name: DEMO[VH].name, on: true });
+    L('L', () => true).forEach((x) => { const vh = /^vh-/.test(x.id), cid = 'c-' + x.id; if (!vh && !get(D.T, 'khac')) D.add('T', { id: 'khac', at: now, name: 'Trường khác', on: true });
+      D.add('C', { id: cid, at: x.at || now, t: vh ? VH : 'khac', name: String(x.club || x.name).replace(vh ? / - ĐH Văn Hiến$/ : /$^/, ''), on: true, caps: {}, demo: vh ? 1 : undefined });
+      if (vh) x.demo = VH; D.add('A', { id: 'a-' + x.id, l: x.id, c: cid, from: x.at || now, to: x.until ? endOf(x.until) + 1000 : 0 }); x.caps = x.caps || {}; delete x.club; delete x.until; D.add('L', x); });
+    G.forEach((g) => { g.cl = 'c-' + g.l; if (/^vh-/.test(g.l)) g.demo = 1; if (g.held && !g.actAt) g.acc = 1; D.add('G', g); });
     if (Array.isArray(S.exams)) D.set('exams', S.exams); if (S.com) D.set('com', S.com); if (Array.isArray(S.gone)) D.set('gone', S.gone); if (S.seed === 0 || S.seed === 1) D.set('seed_' + VH, S.seed);
     D.set('nhap', { luc: now, dot: D.P.length, nhom: D.L.length, ma: G.length }); D.set('khoa_sheet', sha(n)); D.set('cho_nhap', []); D.log('nhap-cu', { ct: D.S.nhap }); await D.flush();
-    const k = (await c.query('select count(*)::int as n from web_tt_ma')).rows[0].n; if (k !== G.length) throw new Error('nhập thiếu mã'); return { ok: true, n: k };
+    const k = (await c.query('select count(*)::int as n from web_tt_ma where ma = any($1)', [G.map((g) => g.c)])).rows[0].n; if (k !== G.length) throw new Error('nhập thiếu mã'); return { ok: true, n: k };
   });
 }
 
@@ -413,7 +415,7 @@ const PUB = /^(ping|look|hold|act|paid|check|me|give|drop|sent|doi|goso|vid|vidd
 async function congKhai(p, ip) {
   const act = String(p.action || p.act || '').replace(/^mentor_afi_/, ''), now = Date.now();
   if (act === 'nhap') return nhap(p);
-  if (act === 'quen') { const k = (await cfg(['khoa_sheet'])).khoa_sheet, ph = phoneOf(p.phone); if (!k || k !== sha(String(p.k || '')) || !ph) return err('action'); await db.q(`update web_tt_ma set data = data || '{"pk":"","pf":0}' where sdt = $1`, [ph]); return { ok: true }; }
+  if (act === 'quen') { const k = (await cfg(['khoa_sheet'])).khoa_sheet, ph = phoneOf(p.phone); if (!k || k !== sha(String(p.k || '')) || !ph) return err('action'); await locked((c) => c.query(`update web_tt_ma set data = data || '{"pk":"","pf":0}' where sdt = $1`, [ph])); return { ok: true }; }
   if (!PUB.test(act)) return err(ADM.test(act) ? 'moved' : 'action');
   if (!(await prepare(now))) return err('old');
   if (act === 'ping') { const s = await cfg(['nhap', ...SEEDS]); return { ok: true, afi: 2, web: 1, nhap: s.nhap || null, vh: s['seed_van-hien'] !== 0, demo: Object.keys(DEMO).filter((id) => s['seed_' + id] !== 0) }; }
@@ -422,6 +424,8 @@ async function congKhai(p, ip) {
   if (LEAD.test(act) && !/^TN(-[A-Z0-9]{4}){3}$/.test(tok)) return err('tok');
   /* Sai mã 200 lần trong 15 phút từ một mạng thì tạm dừng (cả trường dùng chung một mạng wifi nên để ngưỡng cao) */
   if (ip && (needCode || LEAD.test(act)) && (await db.q(`select count(*)::int as n from web_tt_sai where ip = $1 and luc > now() - interval '15 minutes'`, [ip])).rows[0].n >= 200) return err('cham');
+  /* Sai số điện thoại 10 lần trong một giờ ở cùng một mã: tạm dừng mã đó, để không dò ra số của người nhận */
+  if (/^(hold|act)$/.test(act) && (await db.q(`select count(*)::int as n from web_tt_sai where ip = $1 and luc > now() - interval '1 hour'`, ['ma:' + code])).rows[0].n >= 10) return err('cham');
   const run = async (c) => {
     if (LEAD.test(act)) {
       const l0 = (await c.query(`select data from web_tt_truong_nhom where data->>'h' = $1`, [tokHash(tok)])).rows[0]; if (!l0) return err('tok'); const id = l0.data.id;
@@ -432,10 +436,11 @@ async function congKhai(p, ip) {
   };
   const r = /^(look|me)$/.test(act) || (act === 'check' && !pkOf(p.pk)) ? await run({ query: db.q }) : await locked(run);
   if (ip && (r.error === 'code' || r.error === 'tok')) { await db.q('insert into web_tt_sai (ip) values ($1)', [ip]); if (Math.random() < 0.02) await db.q(`delete from web_tt_sai where luc < now() - interval '1 day'`); }
+  if (r.error === 'phone') await db.q('insert into web_tt_sai (ip) values ($1)', ['ma:' + code]);
   return r;
 }
 async function locked(run) {
-  for (let i = 0; ; i++) { try { return await db.tx(async (c) => { await c.query('select pg_advisory_xact_lock($1)', [LOCK]); return run(c); }); } catch (e) { if (e.code !== '23505' || i >= 3) throw e; } } /* trùng mã ngẫu nhiên: làm lại */
+  for (let i = 0; ; i++) { try { return await db.tx(async (c) => { await c.query(`set local lock_timeout = '6s'; set local statement_timeout = '9s'; set local idle_in_transaction_session_timeout = '12s'`); await c.query('select pg_advisory_xact_lock($1)', [LOCK]); return run(c); }); } catch (e) { if (/^(55P03|57014)$/.test(e.code)) return err('cham'); /* quá đông, chờ lâu: báo thử lại thay vì treo */ if (e.code !== '23505' || i >= 3) throw e; } } /* trùng mã ngẫu nhiên: làm lại */
 }
 /* Quản trị web: app.js đã kiểm phiên và vai trò. ai: tên người đang đăng nhập, ghi vào nhật ký */
 async function quanTri(p, ai) {

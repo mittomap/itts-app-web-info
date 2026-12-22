@@ -21,6 +21,7 @@ const A = { D, fonts: FONTS, logo: b64('assets/img/logo.png'), logoWhite: b64('a
 (async () => {
   const thu = process.argv.indexOf('--thu');
   const all = render(C, D, { V: 'og', today: new Date().toISOString().slice(0, 10), clips: [], hashes: {} }).og || [];
+  { const x = all.find((o) => o.file === 'og-trang-chu') || {}, T = (C.taiTro || {}).text || {}, G = require('../src/tai-tro-chu.js'), t = (k) => T[k] || G[k]; all.push({ file: 'og-voucher', look: x.look, tag: '', h: t('ogH'), sub: t('ogP'), shot: 'trang-chu', shot2: 'buoi-hoc', title: t('ogTitle'), desc: t('ogDesc') }); } /* link voucher câu lạc bộ (docs/luong/tai-tro.md) */
   const jobs = thu > -1
     ? Object.keys(render.OG_LOOKS).map((k) => Object.assign({}, all.find((x) => x.file === 'og-trang-chu'), { look: k, out: path.resolve(process.argv[thu + 1] || '_og-thu', 'og-trang-chu-' + k + '.jpg') }))
     : all.map((x) => Object.assign({}, x, { out: path.join(ROOT, 'assets/img', x.file + '.jpg') }));

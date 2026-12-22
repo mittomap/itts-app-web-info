@@ -106,7 +106,7 @@ a.afi-sb:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-ra
 .tt .afi-pg:has(.afi-res) .btn.afi-go{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent)}
 .tt .afi-pg:has(.afi-res) .is-spin.afi-go::after{border-color:var(--acI);border-right-color:transparent}
 .tt .afi-ra .b-link{padding:0 8px}
-.tt .afi-ra{flex-wrap:wrap}
+.tt .afi-ra{flex-wrap:wrap;row-gap:4px}.tt .afi-ra [data-ttdoi]{color:var(--ink)}.tt .afi-ra [data-ttdoi]+[data-ttdrop]{margin-left:10px}
 /* Chọn câu lạc bộ: người phụ trách từ hai nơi trở lên */
 .afi-clb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
 .afi-clb button{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0}

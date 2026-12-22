@@ -18,7 +18,7 @@ Quan hệ người và câu lạc bộ là nhiều với nhiều, kể cả khá
 
 ## Trần suất
 Lấy N mã chỉ được khi N ≤ **mức nhỏ nhất** trong: trần của người đó ở đợt này trừ số mã họ đang giữ; giới hạn câu lạc bộ ở đợt này trừ số mã của câu lạc bộ (nếu có đặt); trần cả đợt trừ số mã cả đợt (nếu có đặt).
-Mã đang tính vào trần: chưa dùng còn hạn, đã giữ chỗ, đã kích hoạt. Thu hồi hoặc hết hạn khi chưa dùng thì suất tự về người đang giữ mã. Mọi thay đổi chạy trong một khóa chung nên hai người bấm cùng lúc không vượt.
+Người chưa đặt trần ở đợt nào thì trần đợt đó là 0; tạo đợt mới bằng cách chép đợt trước thì trần chép theo. Mã đang tính vào trần: chưa dùng còn hạn, đã giữ chỗ, đã kích hoạt. Thu hồi hoặc hết hạn khi chưa dùng thì suất tự về người đang giữ mã. Mọi thay đổi chạy trong một khóa chung nên hai người bấm cùng lúc không vượt. Bàn giao thì trần đi theo mã và suất, tổng của câu lạc bộ không đổi. Giới hạn riêng của câu lạc bộ và của cả đợt nằm trong Tùy chọn thêm.
 
 ## Bảng quyền
 
@@ -26,10 +26,11 @@ Mã đang tính vào trần: chưa dùng còn hạn, đã giữ chỗ, đã kíc
 |---|---|---|---|
 | Tạo, sửa trường, câu lạc bộ, người, phân công, đợt, trần | có | không | không |
 | Lấy mã | không (đặt trần cho người lấy) | câu lạc bộ mình đang phụ trách | không |
-| Xem danh sách mã | tất cả | mọi mã của câu lạc bộ mình đang phụ trách, kể cả người cùng phụ trách cấp; số điện thoại chỉ 3 số cuối | mã của mình |
+| Xem danh sách mã | tất cả | mọi mã của câu lạc bộ mình đang phụ trách, kể cả người cùng phụ trách cấp; số điện thoại chỉ 3 số cuối, mã người khác cấp chỉ 4 ký tự cuối | mã của mình |
 | Thu hồi mã chưa ai nhận | tất cả | mã mình đang giữ | không |
 | Chuyển mã chưa ai nhận sang câu lạc bộ khác (cấp nhầm) | tất cả | mã mình đang giữ, sang câu lạc bộ mình đang phụ trách | không |
-| Thu hồi mã đã có người nhận, cho đổi máy | có | không | không |
+| Gỡ số điện thoại khỏi mã đã giữ chỗ, chưa tạo tài khoản | có | mã mình đang giữ | không |
+| Thu hồi mã đã có người nhận (kể cả mã giảm giá đã nhận mà chưa trả tiền), cho đổi máy | có | không | không |
 | Nhật ký | tất cả | không (thấy người cấp trên từng mã) | không |
 
 ## Tình huống
@@ -45,5 +46,50 @@ Mã đang tính vào trần: chưa dùng còn hạn, đã giữ chỗ, đã kíc
 10. **Đã có mã thì không xóa** được đợt, câu lạc bộ, người; chỉ tắt.
 
 ## Thành viên
-Nhập mã trên web → chọn khóa → nhập số điện thoại → mã giữ cho số đó (chưa mở khóa) → sang app tạo tài khoản → khóa mở, lúc này mã mới tính là đã dùng. Thoát giữa chừng thì mở lại link, nhập đúng mã và số là làm tiếp. Mã đã giữ cho số khác thì báo rõ. Quản trị gỡ được số gõ nhầm.
+Nhập mã trên web → chọn khóa → nhập số điện thoại → mã giữ cho số đó (chưa mở khóa) → sang app tạo tài khoản → khóa mở, lúc này mã mới tính là đã dùng. Thoát giữa chừng thì mở lại link, nhập đúng mã và số là làm tiếp. Mã đã giữ cho số khác thì báo rõ. Tạo tài khoản bằng số khác thì mã tự ghi theo số của tài khoản. Trưởng nhóm, quản trị gỡ được số gõ nhầm. Giữ chỗ 3 ngày mà chưa tạo tài khoản thì mã tự nhả ra cho người khác. Mở lại link trên máy đã nhận thì thấy "Bạn đã mở..." và nút Vào học.
 Mã đã giữ chỗ mà quá hạn mã thì hết hạn như mã thường, suất về lại.
+
+Một số điện thoại chỉ là của một trưởng nhóm. Hết phân công thì hết quyền xem và thu hồi mã của câu lạc bộ đó.
+
+## Hai trường demo
+Văn Hiến, Văn Lang (`DEMO` trong `server/tai-tro.js`): tên, số đặt ra, mỗi trường ba câu lạc bộ. Mã trưởng nhóm in ngay trên trang để bấm là điền, nên **ai mở trang cũng lấy được mã thật của hai trường này**. Trước khi bán thật: Quản trị web › Tài trợ thành viên › Cài đặt, xóa từng trường demo và tắt nút điền mã (Chữ và đường dẫn). Xóa demo chỉ xóa bản ghi có dấu `demo`; câu lạc bộ, người, mã thật tạo thêm trong trường đó vẫn còn. Tên trường chỉ hiện ở trang trưởng nhóm, voucher, Quản trị web; trang chặn Google (noindex, không vào sitemap).
+
+## File
+
+| File | Việc |
+|---|---|
+| `server/tai-tro.js` | Toàn bộ luật: trần, quyền, bàn giao, giữ chỗ, kích hoạt, hoa hồng (mặc định TẮT), demo, chuyển dữ liệu cũ |
+| `server/migrations/006_tai-tro.sql` | Bảng `web_tt_*` |
+| `src/tai-tro-chu.js` | Chữ gốc. Chữ đang dùng ở `taiTro.text` trong `src/noi-dung.json`, sửa ở Quản trị web. **Đổi câu gốc thì đổi cả hai nơi** |
+| `assets/tai-tro/chung.js` | Dùng chung cho trang và Quản trị: định dạng mã, ngày, thay chữ, hộp thoại |
+| `assets/tai-tro/voucher.js`, `qr.js` | Ảnh voucher, QR |
+| `assets/tai-tro/trang.js`, `trang.css` | Trang thành viên và trang trưởng nhóm (`#/truong-nhom`) |
+| `assets/tai-tro/app.css` | SINH RA từ kiểu của app (`scripts/tai-tro-css.js`, tự chạy khi đồng bộ app) |
+| `scripts/tai-tro-dung.js` | Dựng `/thanh-vien-dac-biet/` và các đường dẫn cũ |
+| `assets/admin/tai-tro.js`, `tai-tro.css` | Mục Tài trợ thành viên trong Quản trị web (chỉ vai trò Quản trị) |
+| `scripts/tai-tro-test.js` | Bộ kiểm luật (Postgres trống): `TEST_DATABASE_URL=... URL_DATABASE= node scripts/tai-tro-test.js`; workflow tự chạy |
+
+Link gửi qua Zalo, Messenger hiện ảnh `assets/img/og-voucher.jpg` (`scripts/og-image.js`, chữ `og*`). Không đặt `og:url`, canonical cho trang này: app nhắn tin sẽ mở địa chỉ đó và mất mã.
+
+Đường dẫn trang, địa chỉ app sau khi kích hoạt, bật tắt: Quản trị web › Tài trợ thành viên › Chữ và đường dẫn. Ô App trống thì theo Địa chỉ app học ở Cài đặt chung. **Đổi sang app thật: điền ô này, app đó phải có `src/js/afi.js` và gọi được `/api/tai-tro`.**
+
+## API
+
+`POST /api/tai-tro` (form, `action`), ai cũng gọi được, quyền nằm ở mã:
+
+| `action` | Ai | Việc |
+|---|---|---|
+| `look` | web, app | Xem voucher. Không trả tên trường, số chỉ có 3 số cuối |
+| `hold` | web | Giữ mã cho số điện thoại và khóa đã chọn, trả vé `ve` để chuyển sang app |
+| `act` | app | Mở khóa sau khi có tài khoản |
+| `paid` | app | Báo đã trả phần còn lại (mã giảm dưới 100%) |
+| `check` | app | Các mã trên máy này còn hiệu lực không |
+| `me`, `give`, `drop`, `doi`, `goso`, `sent`, `vid`, `viddel` | trang trưởng nhóm, kèm mã TN | Danh sách, lấy mã, thu hồi, chuyển, gỡ số, đã gửi, video |
+| `nhap`, `quen`, `ping` | máy chủ app (`afi.gs`), kiểm tra | Chuyển dữ liệu cũ; tìm suất theo số khi tạo tài khoản lại; tình trạng |
+
+`POST /api/tai-tro/quan-tri` (JSON, `act`): cần đăng nhập Quản trị web, vai trò `admin`, tiêu đề `X-ITTs`.
+
+Chặn dò mã: sai 200 lần trong 15 phút từ một mạng, hoặc sai số điện thoại 10 lần một giờ trên một mã thì trả `cham`. Máy chủ bận quá 6 giây cũng trả `cham`; app coi như mất mạng, giữ việc dở để làm tiếp.
+
+## Mã cũ
+Trước 22/12/2026 mã nằm ở Google Sheet của app. Web chạy lần đầu thì gọi máy chủ app gửi toàn bộ sang (`askSheet` → `afiChuyen` trong `afi.gs` → `nhap`), chỉ nhận một lần, bằng khóa dùng một lần. Mã, link, QR, mã trưởng nhóm cũ giữ nguyên; link cũ trên app tự dẫn sang web. Xem đã chuyển chưa: `ping`, trường `nhap`.
