@@ -1,0 +1,22 @@
+{
+  "ten": "Nộp bài thi thử, xem điểm",
+  "vai": "hoc-vien",
+  "duong": "#/thi-thu",
+  "an": ".mk-note-row",
+  "chuanBi": [
+    "(()=>{const T=App.MOCKS.find(x=>x.id==='mock-1'),L=App.mockItems.L(T),R=App.mockItems.R(T),D={fl:{},sec:4,left:[320,410,600,0],pL:{},pR:{},played:{},texts:['',''],tab:0,st:0,self:{W:6,S:6.5},at:null};L.forEach((q,i)=>D.pL[i]=i%6==4?(q.a+1)%4:q.a);R.forEach((q,i)=>D.pR[i]=i%5==3?(q.a+1)%4:q.a);localStorage['itts-mock-mock-1']=JSON.stringify(D)})()",
+    "#/thi-thu/de-1"
+  ],
+  "mo": ".mk-res .score",
+  "buoc": [
+    {
+      "noi": "Nộp bài xong, app chấm *Nghe và Đọc* ngay."
+    },
+    {
+      "nhin": ".mk-scores"
+    },
+    {
+      "cho": 1.6
+    }
+  ]
+}

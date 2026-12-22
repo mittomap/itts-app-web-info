@@ -1,0 +1,38 @@
+{
+  "ten": "Thi thử VSTEP có đồng hồ",
+  "vai": "hoc-vien",
+  "duong": "#/thi-thu/de-1",
+  "buoc": [
+    {
+      "noi": "Đề thi thử có đủ *Nghe, Đọc, Viết, Nói*."
+    },
+    {
+      "nhin": ".mk-rows"
+    },
+    {
+      "cho": 1.2
+    },
+    {
+      "lam": [
+        "button:has-text('Bắt đầu thi')"
+      ],
+      "sau": 0.1,
+      "veDau": true
+    },
+    {
+      "noi": "Vào thi là *đồng hồ chạy*."
+    },
+    {
+      "nhin": ".exam-bar .timer",
+      "phong": 1.12,
+      "chi": "ngang"
+    },
+    {
+      "cho": 0.5
+    },
+    {
+      "cham": ".opts >> nth=0 >> button.opt >> nth=1",
+      "sau": 1
+    }
+  ]
+}

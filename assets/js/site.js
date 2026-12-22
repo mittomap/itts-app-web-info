@@ -147,6 +147,27 @@
     clips.forEach(function (v) { vo.observe(v); });
   }
 
+  /* ---------- Video giới thiệu: chọn bản ngang / dọc theo bề rộng, chỉ tải khi khách cuộn gần tới, tự chạy khi lọt khung nhìn, ra khỏi thì dừng ---------- */
+  $$('[data-vd]').forEach(function (box) {
+    var v = $('video', box), b = $('[data-vd-b]', box), hep = matchMedia('(max-width:760px)'), dung = calm, gan = false, thay = false, xong = document.readyState === 'complete';
+    var nut = function () { var on = !v.paused; box.classList.toggle('on', on); box.classList.toggle('cho', !on && !v.currentTime); b.setAttribute('aria-label', on ? b.dataset.pause : b.dataset.play); };
+    var chay = function () { if (dung || !gan || !xong) return; var p = v.play(); if (p && p.catch) p.catch(function () { nut(); }); };
+    var chon = function () { if (!gan) return; var k = hep.matches ? 'doc' : 'ngang', src = v.dataset[k]; if (v._src === src) return; v._src = src; v.poster = k === 'doc' ? v.dataset.biaDoc : v.dataset.biaNgang; v.src = src; nut(); if (thay) chay(); };
+    v.addEventListener('play', nut); v.addEventListener('pause', nut);
+    /* Vạch thời lượng ở mép dưới: người xem biết video còn bao lâu */
+    var vach = $('[data-vd-p]', box), dem = function () { if (v.duration) vach.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')'; if (!v.paused) requestAnimationFrame(dem); };
+    v.addEventListener('play', dem);
+    var dl = $('[data-vd-len]', box.parentNode); if (dl) v.addEventListener('loadedmetadata', function () { dl.textContent = dl.dataset.vdLen.replace('{giay}', Math.round(v.duration)); }); /* bản dọc dài hơn bản ngang vài giây */
+    b.addEventListener('click', function () { if (v.paused) { dung = false; gan = xong = true; chon(); chay(); } else { dung = true; v.pause(); } });
+    v.addEventListener('click', function () { b.click(); });
+    if (hep.addEventListener) hep.addEventListener('change', chon);
+    window.addEventListener('load', function () { xong = true; if (thay) chay(); });
+    nut();
+    if (!('IntersectionObserver' in window)) { gan = true; chon(); return; }
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { gan = true; chon(); o.disconnect(); } }, { rootMargin: '500px 0px' }).observe(box);
+    new IntersectionObserver(function (es) { thay = es[0].isIntersecting; if (thay) chay(); else v.pause(); }, { threshold: 0.4 }).observe(box);
+  });
+
   /* ---------- Xem app chạy: tab đổi clip, xem hết một clip tự sang tab sau ---------- */
   $$('[data-demo]').forEach(function (box) {
     var tabs = $$('[data-tab]', box), auto = !calm, bar = $('[role=tablist]', box);

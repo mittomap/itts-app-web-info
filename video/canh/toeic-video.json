@@ -1,0 +1,39 @@
+{
+  "ten": "Bài giảng TOEIC dừng lại hỏi",
+  "vai": "hoc-vien",
+  "duong": "#/khoa-hoc/toeic-450/buoi-1/phan-1",
+  "an": ".tv-tt,.tv-top",
+  "mo": ".tv-stage",
+  "buoc": [
+    {
+      "noi": "Bạn xem bài giảng, đến chỗ cần nhớ thì *video dừng lại hỏi*."
+    },
+    {
+      "cham": ".tv-cover .tv-go",
+      "sau": 1.8
+    },
+    {
+      "doi": ".tv-ask:not([hidden]) .opt",
+      "bo": true,
+      "toiDa": 40
+    },
+    {
+      "cho": 0.8
+    },
+    {
+      "noi": "Chọn sai, video *giảng lại đúng chỗ đó*."
+    },
+    {
+      "cham": ".tv-ask .opt >> nth=0",
+      "sau": 0.3
+    },
+    {
+      "cham": "[data-tv-a=send]",
+      "sau": 0.1
+    },
+    {
+      "cham": "button:has-text('Xem giải thích')",
+      "sau": 4
+    }
+  ]
+}

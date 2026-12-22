@@ -5,7 +5,8 @@
   "scripts": {
     "dong-bo": "node scripts/sync-from-app.js ../ITTs-Appweb && node scripts/og-image.js && node scripts/build.js",
     "quay-clip": "node scripts/record-clips.js ../ITTs-Appweb",
-    "build": "node scripts/build.js",
+    "build": "node scripts/video/tai.js && node scripts/build.js",
+    "video": "node scripts/video/dung.js ../itts-appweb",
     "kiem-tra": "node scripts/kiem-tra.js",
     "xem": "python3 -m http.server 8000",
     "api": "node scripts/api-dev.js",

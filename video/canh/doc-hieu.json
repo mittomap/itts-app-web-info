@@ -1,0 +1,45 @@
+{
+  "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
+  "vai": "hoc-vien",
+  "duong": "#/luyen-tap/doc/de-4/khong-bam-gio",
+  "buoc": [
+    {
+      "noi": "Đọc đoạn văn rồi trả lời *từng câu*."
+    },
+    {
+      "chi": "doc",
+      "cham": "button:has-text('Câu hỏi')",
+      "sau": 0.5
+    },
+    {
+      "cham": "[data-q='0:3']",
+      "sau": 1
+    },
+    {
+      "chi": "doc",
+      "cuon": "[data-q='1:0'] >> xpath=ancestor::article[1]",
+      "vi": 0.3
+    },
+    {
+      "cham": "[data-q='1:1']",
+      "sau": 0.6
+    },
+    {
+      "noi": "App chỉ luôn *đoạn chứa đáp án*."
+    },
+    {
+      "chi": "doc",
+      "cham": "[data-rlq='1'] button:has-text('Đoạn 2')",
+      "sau": 0.6
+    },
+    {
+      "nhin": ".rl-col-p mark, .rl-col-p .rl-on, .rl-col-p .hl",
+      "phong": 1.7,
+      "chi": "ngang"
+    },
+    {
+      "cho": 2.4
+    }
+  ],
+  "chuanBi": "const b=[...document.querySelectorAll('button')].find(x=>/^\\s*Bài đọc/.test(x.textContent));if(b)b.click()"
+}

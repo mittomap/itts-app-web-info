@@ -17,6 +17,7 @@
 |---|---|
 | Nội dung trang chủ, trang kỳ thi (thêm **TOEIC**), học phí, cách bán, lập lộ trình, popup đăng ký, học thử, hỏi đáp, landing | `docs/luong/trang-ban-hang.md` |
 | Lấy khóa, giá, ảnh, clip từ app; build, đăng Vercel, workflow, tên miền | `docs/luong/dong-bo-app.md` |
+| **Video giới thiệu** (tự quay lại khi app đổi): thêm video, sửa cảnh, câu phụ đề, đặt ở trang nào | `docs/video.md` |
 | Quản trị web, đăng nhập, xuất bản, `/api`, database, Yêu cầu tư vấn, ảnh tải lên, bảo mật | `docs/luong/quan-tri-may-chu.md` |
 | SEO, ảnh chia sẻ link, GTM, GA4, Search Console, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
 | **Trước khi báo xong mọi việc** | `docs/checklist-dong-bo.md` |
@@ -33,7 +34,7 @@ Kéo `main` ngay trước khi sửa và trước khi đẩy; commit nhỏ; khôn
 | `scripts/render.js`, `assets/js/site.js`, `assets/css/site.css` | Khối mới là hàm riêng, chữ lấy từ `noi-dung.json`; chỉ thêm một chỗ gọi trong `home` / `examPage` |
 | `assets/admin/admin.js` | Thêm ô cạnh ô cùng khối, không đổi `id` mục cũ |
 | `src/do-luong.json` | Thêm nút, form thì thêm sự kiện trong cùng lần đẩy (`kiem-tra.js` chặn nếu lệch) |
-| `src/app-data.json`, `assets/admin/admin.css`, ảnh app, clip, mọi trang HTML | SINH RA: xung đột thì lấy bản nào cũng được rồi chạy lại script đồng bộ / `build.js` |
+| `src/app-data.json`, `assets/admin/admin.css`, ảnh app, clip, `src/video.json`, mọi trang HTML | SINH RA: xung đột thì lấy bản nào cũng được rồi chạy lại script đồng bộ / `build.js` |
 
 ## 4. Kiến trúc trong 6 dòng
 

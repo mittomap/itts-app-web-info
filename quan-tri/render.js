@@ -680,9 +680,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       const mkW = (w) => (w >= 52 ? TX0.mkYear : w < 8 ? TX0.mkWeek.replace('{so}', w) : TX0.mkMon.replace('{so}', Math.round(w / 4.33))), mkH = (n) => (n < 1 ? TX0.min.replace('{so}', Math.round(n * 60)) : TX0.hour.replace('{so}', h(n)));
       /* Thanh trượt theo mốc như app (.gl-sl): thanh chạy theo thứ tự mốc nên các mốc cách đều; marks = mốc có nhãn dưới thanh */
       const slider = (k, L, cur, label, marks, mk) => { const n = L.length - 1, i = L.reduce((b, x, j) => (Math.abs(x - cur) < Math.abs(L[b] - cur) ? j : b), 0), at = (j) => (n ? j / n * 100 : 0);
-        return `<div class="pl-sl" data-pl="sl-${k}"><output class="pl-slv" aria-live="off" for="pl-${k}" data-pl="o-${k}"></output><input type="range" class="pl-range" id="pl-${k}" min="0" max="${n}" step="1" value="${i}" data-k="${k}" data-stops="${L.join(',')}" aria-label="${label}" style="--p:${at(i)}%"><div class="pl-ticks" aria-hidden="true">${L.map((v, j) => (marks.includes(v) ? `<span class="${j === 0 ? 'l' : j === n ? 'r' : ''}" style="left:${at(j)}%">${esc(mk(v))}</span>` : '')).join('')}</div></div>`; };
+        return `<div class="pl-sl" data-pl="sl-${k}"><output class="pl-slv" aria-live="off" for="pl-${k}" data-pl="o-${k}"></output><input type="range" class="pl-range" id="pl-${k}" min="0" max="${n}" step="1" value="${i}" data-k="${k}" data-stops="${L.join(',')}" aria-label="${label.replace(/<[^>]*>/g, '')}" style="--p:${at(i)}%"><div class="pl-ticks" aria-hidden="true">${L.map((v, j) => (marks.includes(v) ? `<span class="${j === 0 ? 'l' : j === n ? 'r' : ''}" style="left:${at(j)}%">${esc(mk(v))}</span>` : '')).join('')}</div></div>`; };
       return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}${s.pctLan ? '' : ' data-nopct'}>
-  <form class="pl-in" onsubmit="return false" aria-label="${UT(S + 'formL', 'Câu hỏi để chọn lộ trình')}">
+  <form class="pl-in" onsubmit="return false" aria-label="${P(U(S + 'formL', 'Câu hỏi để chọn lộ trình'))}">
     ${exs.length < 2 ? '' : seg('exam', UT(S + 'lbEx', 'Bạn thi gì?'), exs.map((e) => [e, e]), e0)}
     ${seg('goal', UT(S + 'lbGoal', 'Bạn cần đạt mức nào?'), [], '')}
     <p class="pl-hint pl-up" data-pl="up" role="status" hidden></p>
@@ -738,7 +738,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     /* ---------- Khung trang ---------- */
     const NV = C.nav || {};
     const NAV = [...EXS.map((e) => { const k = e.toLowerCase(); return [k + '/', NV[k] || 'Luyện thi ' + e, k, 'nav.' + k]; }), ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'], ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
-    const A = C.analytics || {};
+    /* Mã đo lường chỉ nhận đúng dạng của từng hãng: dán nhầm, dán cả đoạn mã thì bỏ qua, không để chữ lạ lọt vào thẻ script của mọi trang */
+    const okId = (v, re) => { v = String(v || '').trim(); return re.test(v) ? v : ''; }, A0 = C.analytics || {};
+    const A = Object.assign({}, A0, { ga4: okId(A0.ga4, /^G-[A-Z0-9]+$/i), googleAds: okId(A0.googleAds, /^AW-\d+$/i), googleAdsLead: okId(A0.googleAdsLead, /^AW-\d+\/[\w-]+$/i), metaPixel: okId(A0.metaPixel, /^\d{5,20}$/), tiktokPixel: okId(A0.tiktokPixel, /^[A-Z0-9]{8,40}$/i) });
     /* Google Tag Manager (Quản trị web › Đo lường quảng cáo): đoạn mã chuẩn của GTM ở đầu <head>, khung noscript ngay sau <body> */
     const gtmId = () => { const m = String(A.gtm || '').match(/GTM-[A-Z0-9]+/i); return m ? m[0].toUpperCase() : ''; };
     const gtmBody = () => gtmId() && !env.edit ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId()}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>\n` : '';
@@ -865,7 +867,19 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
     /* Các khối giữa trang, dùng chung cho trang chủ và trang kỳ thi */
     /* Khối Video tương tác (exams.<kỳ thi>.video): cách học của kỳ thi học bằng video, hiện nay là TOEIC */
     const videoSec = (ex) => { const V = XC().video, k = `exams.${ex}.video`; if (!V || V.on === false) return '';
-      return `<section class="sec" id="video-tuong-tac"><div class="wrap"><div class="sec-h rv"><div class="eyebrow"${K(k + '.eyebrow')}>${T(V.eyebrow)}</div><h2${K(k + '.h2')}>${T(V.h2)}</h2>${V.p ? `<p${K(k + '.p')}>${T(V.p)}</p>` : ''}</div><div class="feat vt-feat"><ol class="gd-steps">${(V.steps || []).map((x, i) => `<li class="card rv"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><h3${K(`${k}.steps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`${k}.steps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}${V.btn && !PRE_LAUNCH ? `<li class="vt-act"><a class="btn b-o" href="${esc(appLink(V.hash || '#/'))}" data-track="app" rel="noopener">${ic('play', 18)}<span${K(k + '.btn')}>${T(V.btn)}</span></a>${V.btnNote ? `<small class="muted"${K(k + '.btnNote')}>${T(V.btnNote)}</small>` : ''}</li>` : ''}</ol>${V.img ? `<div class="pic">${stage(device(V.img, V.alt || V.h2), '', devOf(V.img) === 'laptop' ? 'lap' : 'ph')}</div>` : ''}</div></div></section>`; };
+      return `<section class="sec" id="video-tuong-tac"><div class="wrap"><div class="sec-h rv"><div class="eyebrow"${K(k + '.eyebrow')}>${T(V.eyebrow)}</div><h2${K(k + '.h2')}>${T(V.h2)}</h2>${V.p ? `<p${K(k + '.p')}>${T(V.p)}</p>` : ''}</div><div class="feat vt-feat${phimOf(ex, ex.toLowerCase()) ? ' vt-chu' : ''}"><ol class="gd-steps">${(V.steps || []).map((x, i) => `<li class="card rv"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><h3${K(`${k}.steps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`${k}.steps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}${V.btn && !PRE_LAUNCH ? `<li class="vt-act"><a class="btn b-o" href="${esc(appLink(V.hash || '#/'))}" data-track="app" rel="noopener">${ic('play', 18)}<span${K(k + '.btn')}>${T(V.btn)}</span></a>${V.btnNote ? `<small class="muted"${K(k + '.btnNote')}>${T(V.btnNote)}</small>` : ''}</li>` : ''}</ol>${V.img && !phimOf(ex, ex.toLowerCase()) ? `<div class="pic">${stage(device(V.img, V.alt || V.h2), '', devOf(V.img) === 'laptop' ? 'lap' : 'ph')}</div>` : ''}</div></div></section>`; };
+    /* Video giới thiệu (22/12/2026): quay tự động từ app thật, máy tự quay lại khi app đổi. Kịch bản video/, máy quay scripts/video/, hướng dẫn docs/video.md.
+       PHIM = src/video.json (build.js chỉ đưa vào video có đủ file). Chọn video cho từng trang: videos.cho (home, VSTEP, APTIS, TOEIC, lan-<đường dẫn>), "-" là không hiện. Không có video thì khối tự ẩn */
+    const VD = C.videos || {}, PHIM = env.phim || {};
+    const phimOf = (noi, def) => { const v = (VD.cho || {})[noi], F = VD.on === false || v === '-' ? null : PHIM[v && PHIM[v] ? v : def]; return F && F.ngang && F.doc ? F : null; };
+    const phimSec = (noi, def, coThu) => { const F = phimOf(noi, def); if (!F) return '';
+      const u = (f) => `${PRE}assets/video/gt/${f}`, ph = P(U('ui.vdPlay', 'Phát video')), du = P(U('ui.vdPause', 'Dừng video'));
+      return `<section class="sec" id="video"><div class="wrap"><div class="sec-h rv"><h2${K('videos.h2')}>${T(VD.h2 || F.ten)}</h2>${VD.p ? `<p${K('videos.p')}>${T(VD.p)}</p>` : ''}</div>
+<div class="vd" data-vd><video muted loop playsinline preload="none" width="${F.ngang.w}" height="${F.ngang.h}" aria-label="${P(`${F.ten}. ${(F.cau || []).join(' ')}`)}" data-ngang="${u(F.ngang.tep)}" data-doc="${u(F.doc.tep)}" data-bia-ngang="${u(F.ngang.bia)}" data-bia-doc="${u(F.doc.biaNho)}"></video>
+<button type="button" class="vd-b" data-vd-b aria-label="${ph}" data-play="${ph}" data-pause="${du}"><svg class="i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg></button><i class="vd-p" data-vd-p></i>
+<noscript><video controls playsinline preload="none" poster="${u(F.ngang.biaNho)}" src="${u(F.ngang.tep)}"></video></noscript></div>
+<div class="vd-duoi">${coThu ? `<a class="btn b-f" href="#lam-thu"><span${K('ui.vdTry')}>${T(U('ui.vdTry', 'Làm thử miễn phí'))}</span></a>` : PRE_LAUNCH ? '' : `<a class="btn b-f" href="${esc(appLink('#/hoc-thu'))}" data-track="app" rel="noopener"><span${K('ui.vdTry')}>${T(U('ui.vdTry', 'Làm thử miễn phí'))}</span></a>`}<small class="muted" data-vd-len="${P(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng'))}">${esc(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng').replace('{giay}', Math.round(F.ngang.dai)))}</small></div></div></section>`; };
+    const phimLd = (noi, def) => { const F = phimOf(noi, def); return F ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: F.ten, description: (F.cau || []).join(' '), thumbnailUrl: [`${site}assets/video/gt/${F.ngang.bia}`], uploadDate: F.ngang.ngay + 'T00:00:00+07:00', duration: `PT${Math.round(F.ngang.dai)}S`, contentUrl: `${site}assets/video/gt/${F.ngang.tep}` }] : []; };
     const middle = (ex) => [
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
       on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
@@ -969,6 +983,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
   ${heroPic(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', cutOf(H.imgCut, 'the/viec-hom-nay'))}
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}${H.by ? `<p class="by"${K('home.by')}>${ic('award', 18)}${T(H.by)}</p>` : ''}</div>
+${phimSec('home', 'trang-chu', HASTRY)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
 ${gameSec()}
 ${guideSec()}
@@ -982,7 +997,7 @@ ${modSec()}
 ${extras()}
 ${faqHtml}
 ${on('dang-ky') ? endBlock('', '#/') : ''}`;
-      return layout({ slug: '', navKey: 'home', ogOwn: H.ogImage, og: ogSpec('og-trang-chu', H, { ogH: H.h1, ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), title: H.seoTitle, desc: H.seoDesc, body, ld: faqList.length ? [faqLd(faqList)] : [] });
+      return layout({ slug: '', navKey: 'home', ogOwn: H.ogImage, og: ogSpec('og-trang-chu', H, { ogH: H.h1, ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), title: H.seoTitle, desc: H.seoDesc, body, ld: (faqList.length ? [faqLd(faqList)] : []).concat(phimLd('home', 'trang-chu')) });
     }
 
     /* ---------- Trang kỳ thi ---------- */
@@ -1011,6 +1026,7 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
   ${heroPic(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', cutOf(X.imgCut, ex === 'VSTEP' ? 'the/de-thi' : ''))}
 </section></div></div>
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
+${phimSec(ex, ex.toLowerCase(), HASTRY)}
 ${videoSec(ex)}
 ${gameSec()}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + priceStrip() + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
@@ -1027,7 +1043,7 @@ ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock() + cta
 ${faqHtml}
 ${on('dang-ky') ? endBlock(ex, '#/') : ''}`;
       return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), ogOwn: X.ogImage, og: ogSpec('og-' + ex.toLowerCase(), X, { ogH: X.h1, ogShot: 'luyen-tap-' + ex.toLowerCase(), ogShot2: 'thi-thu-' + ex.toLowerCase() }), title: X.seoTitle, desc: X.seoDesc,
-        body, ld: [courseLd(ex)].concat(faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
+        body, ld: [courseLd(ex)].concat(phimLd(ex, ex.toLowerCase()), faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
     }
 
     /* ---------- Chính sách bảo mật: tự viết theo cài đặt (form, mã đo lường) để luôn đúng sự thật ---------- */
@@ -1211,6 +1227,9 @@ ${lanEnd(ex)}`;
     const OG_SHOT = { nhanh: () => ({ ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), 'buoi-hoc': () => ({ ogShot: 'buoi-hoc', ogShot2: 'trang-chu' }), 'hoc-phi': () => ({ ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }),
       'ky-thi': (e) => (e ? { ogShot: 'luyen-tap-' + e, ogShot2: 'thi-thu-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), 'thi-gap': (e) => (e ? { ogShot: 'thi-thu-' + e, ogShot2: 'luyen-tap-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }) };
     const OG_KEYS = ['shareTitle', 'shareDesc', 'ogTag', 'ogH', 'ogSub', 'ogShot', 'ogShot2'];
+    /* Video giới thiệu trên landing: ngay dưới màn đầu; landing mà khối đầu tiên là lời hứa chính (thi gấp: tính lộ trình, học phí: bảng giá) thì đứng sau khối đó */
+    const lanVideo = (body, slug, ex) => { const h = phimSec('lan-' + slug, LS === 'buoi-hoc' ? 'buoi-hoc' : ex ? ex.toLowerCase() : 'trang-chu', body.includes('id="lam-thu"')); if (!h) return body;
+      let n = LS === 'thi-gap' || LS === 'hoc-phi' ? 1 : 0, at = -1; for (const m of body.matchAll(/<section class="sec[ "]/g)) if (n-- === 0) { at = m.index; break; } return at < 0 ? body + h : body.slice(0, at) + h + '\n' + body.slice(at); };
     const landing = (X, i, slug) => {
       LX = X; LI = i; LS = X.style;
       const ex = EXS.includes(lv('exam')) ? lv('exam') : (LS === 'ky-thi' ? 'VSTEP' : LS === 'thi-gap' ? 'APTIS' : '');
@@ -1221,7 +1240,7 @@ ${lanEnd(ex)}`;
       const ft = ex && byExam(ex).find((c) => /ft$/.test(c.id)), full = ex && byExam(ex).find((c) => /b1$/.test(c.id));
       VARS.fastTrack = ft ? `Khóa ${ft.name.replace(ex + ' ', '')} ${ft.sessions} buổi, dành cho người đã có nền khá` : '';
       VARS.fastTrackP = ft && full ? `Khóa ${ft.name} rút gọn còn ${ft.sessions} buổi (khóa ${full.name} đầy đủ ${full.sessions} buổi), hợp với người đã có nền khá và cần thi sớm.` : 'Bạn bắt đầu từ chặng hợp với trình độ, tư vấn viên sẽ giúp bạn chọn.';
-      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogOwn: lv('ogImage'), ogImg: HV['assets/img/' + ogLan(slug) + '.jpg'] ? ogLan(slug) : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', og: ogSpec(ogLan(slug), Object.fromEntries(OG_KEYS.map((k) => [k, lv(k)])), Object.assign({ ogH: lv('h1') }, OG_SHOT[LS](ex ? ex.toLowerCase() : ''))), title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: LAN_FN[LS](ex) }).replace(LS === 'nhanh' ? /(<a class="btn b-f cta") href="[^"]*" target="_blank" rel="noopener" data-pop / : /$^/, '$1 href="#dang-ky-nhanh" '); /* mẫu Đăng ký nhanh: nút đầu trang cuộn tới form đầu trang, không mở popup khác */
+      return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogOwn: lv('ogImage'), ogImg: HV['assets/img/' + ogLan(slug) + '.jpg'] ? ogLan(slug) : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', og: ogSpec(ogLan(slug), Object.fromEntries(OG_KEYS.map((k) => [k, lv(k)])), Object.assign({ ogH: lv('h1') }, OG_SHOT[LS](ex ? ex.toLowerCase() : ''))), title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: lanVideo(LAN_FN[LS](ex), slug, ex) }).replace(LS === 'nhanh' ? /(<a class="btn b-f cta") href="[^"]*" target="_blank" rel="noopener" data-pop / : /$^/, '$1 href="#dang-ky-nhanh" '); /* mẫu Đăng ký nhanh: nút đầu trang cuộn tới form đầu trang, không mở popup khác */
     };
     const pages = { 'index.html': home(), ...Object.fromEntries(EXS.map((e) => [e.toLowerCase() + '/index.html', examPage(e)])), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
     /* Landing đang tắt vẫn dựng trong khung xem trước của Quản trị web (env.edit) để sửa trước khi bật */

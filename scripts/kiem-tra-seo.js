@@ -60,6 +60,8 @@ function run(log) {
         if (isLan) { const want = 'assets/img/og-lan-' + pg.split('/')[1] + '.jpg'; check(m[1] === want, `SEO ${pg}: landing có ảnh chia sẻ riêng ${want} (đang dùng ${m[1]})`); }
       }
     }
+    /* Thẻ HTML lọt vào thuộc tính (dùng UT thay vì P(U(...)) trong aria-label): trình đọc màn hình đọc cả mã, khung xem trước Quản trị web vỡ chữ */
+    const lot = h.match(/(aria-label|alt|title|placeholder)="[^"]*<(span|b|em)[\s>]/g) || []; check(!lot.length, `SEO ${pg}: không có mã HTML lọt vào nhãn (${lot.length})`);
     const h1 = (h.match(/<h1[\s>]/g) || []).length; check(h1 === 1, `SEO ${pg}: đúng một h1 (${h1})`);
     const lds = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((x) => x[1]); let ldOk = true;
     for (const s of lds) { try { const j = JSON.parse(s); if (!j['@context']) ldOk = false; } catch (e) { ldOk = false; } }

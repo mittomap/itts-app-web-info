@@ -88,7 +88,7 @@ srv.listen(0, async () => {
     for (const pg of PAGES.concat(LANDINGS)) {
       await p.goto(B + pg); await p.waitForTimeout(200);
       const r = await p.evaluate(async () => { const zl = document.querySelector('[data-zl]'); if (!zl) return { n: 0, bad: [], none: true }; const bad = [], ev = []; let mo = 0, went = false;
-        window.open = () => { mo++; return null; }; window.gtag = (a, n) => ev.push(n); /* sự kiện đo lường */
+        window.open = () => { mo++; return null; }; window.gtag = (a, n) => ev.push(n); window.dataLayer = { push: (o) => { if (o && o.event) ev.push(o.event); } }; /* sự kiện đo lường, cả gtag lẫn GTM: mỗi lần bấm đúng một lần, hai đường cùng gửi là đếm đôi */
         window.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (a) { went = !e.defaultPrevented; e.preventDefault(); } });
         const L = [...document.querySelectorAll('a[data-pop=""],button[data-pop=""],[data-pop=tv],a[data-track=zalo]')].filter((a) => !a.closest('[data-zl],.ld-zalo,[data-lead-pop]'));
         for (const a of L) { const t = a.textContent.replace(/\s+/g, ' ').trim().slice(0, 40); mo = 0; went = false; ev.length = 0; a.click(); await new Promise((r) => setTimeout(r, 5));

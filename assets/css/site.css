@@ -1799,3 +1799,17 @@ main .sec-h.c{text-align:left;margin-left:0}
 @media (max-width:900px){.hero-txt>h1:first-child{margin-top:26px}}
 /* ảnh gốc thầy cô nhỏ: không cho hiện to hơn 280px để vẫn nét trên màn retina */
 .tm-ph img{max-width:280px;margin-inline:auto}
+
+/* ---------- Video giới thiệu (22/12/2026, docs/video.md): máy tính bản ngang 16:9, điện thoại bản dọc 3:4 (site.js chọn file) ---------- */
+.vd{position:relative;max-width:1040px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#f8f1ea;box-shadow:0 14px 44px rgba(92,48,20,.14)}
+.vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vd-b{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(18,21,28,.62);color:#fff;cursor:pointer;opacity:.8}
+.vd-b:focus-visible{opacity:1}.vd .i-pause{display:none}.vd.on .i-pause{display:block}.vd.on .i-play{display:none}
+.vd.cho .vd-b{right:50%;bottom:50%;width:72px;height:72px;margin:0 -36px -36px 0;background:#c8102e;opacity:1}.vd.cho .vd-b svg{width:34px;height:34px}
+@media (hover:hover){.vd-b:hover{opacity:1}}
+.vd-p{position:absolute;left:0;right:0;bottom:0;height:4px;background:#c8102e;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.vd-duoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:22px}
+/* Đã có video ở khối ngay trên thì khối Video tương tác chỉ còn các bước, không chiếu lại cùng một clip */
+.vt-chu{grid-template-columns:minmax(0,1fr)}.vt-chu .gd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.vt-chu .gd-steps li{align-items:flex-start}.vt-chu .gd-steps li.vt-act{grid-column:1/-1;justify-content:center;align-items:center}
+@media (max-width:900px){.vt-chu .gd-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.vd{aspect-ratio:3/4;max-width:460px;border-radius:18px}}

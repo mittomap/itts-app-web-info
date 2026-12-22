@@ -634,7 +634,7 @@
     "on": true,
     "eyebrow": "",
     "h2": "Sai câu nào, xem lại đúng đoạn đó",
-    "p": "Video dừng giữa chừng để hỏi bạn. Trong hình là buổi mẫu, dùng giọng đọc máy.",
+    "p": "Video dừng giữa chừng để hỏi bạn. Trong video là buổi mẫu, dùng giọng đọc máy.",
     "steps": [
      {
       "icon": "play",
@@ -2079,6 +2079,13 @@
   "text": "",
   "btn": ""
  },
+ "videos": {
+  "on": true,
+  "h2": "",
+  "p": "",
+  "cho": {},
+  "phuDe": {}
+ },
  "landings": [
   {
    "id": "v1",
@@ -2375,7 +2382,11 @@
   "desc": "Trang bạn tìm không có."
  },
  "ui": {
-  "swipeHint": "Vuốt ngang để xem thêm"
+  "swipeHint": "Vuốt ngang để xem thêm",
+  "vdTry": "Làm thử miễn phí",
+  "vdLen": "Video dài {giay} giây, không có tiếng",
+  "vdPlay": "Phát video",
+  "vdPause": "Dừng video"
  },
  "cookie": {
   "text": "Trang web dùng cookie để đo lượt xem và hiệu quả quảng cáo.",
