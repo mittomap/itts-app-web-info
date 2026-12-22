@@ -13,23 +13,23 @@
     "Làm thử câu APTIS ngay trên web"
    ],
    "ngang": {
-    "tep": "aptis-ngang-2bdb87aa.mp4",
-    "bia": "aptis-ngang-2bdb87aa.webp",
-    "biaNho": "aptis-ngang-2bdb87aa-nho.webp",
+    "tep": "aptis-ngang-7e61f42e.mp4",
+    "bia": "aptis-ngang-7e61f42e.webp",
+    "biaNho": "aptis-ngang-7e61f42e-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 40.8,
-    "kb": 2919,
+    "dai": 42.8,
+    "kb": 3211,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "aptis-doc-122b0628.mp4",
-    "bia": "aptis-doc-122b0628.webp",
-    "biaNho": "aptis-doc-122b0628-nho.webp",
+    "tep": "aptis-doc-3f1cdea9.mp4",
+    "bia": "aptis-doc-3f1cdea9.webp",
+    "biaNho": "aptis-doc-3f1cdea9-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 43.3,
-    "kb": 2824,
+    "dai": 45.9,
+    "kb": 2998,
     "ngay": "2026-12-22"
    }
   },
@@ -37,32 +37,31 @@
    "ten": "Một buổi học trên app",
    "o": "Landing một buổi học",
    "cau": [
+    "Từ mới có tranh và ví dụ, bấm để xem nghĩa.",
     "Trong buổi học, bạn làm từng câu một.",
     "Chọn sai, app chỉ câu đúng và giải thích vì sao.",
-    "Đọc đoạn văn rồi trả lời từng câu.",
-    "App chỉ luôn đoạn chứa đáp án.",
     "Câu nào sai, app ghi vào sổ kèm giải thích.",
     "Bạn mở sổ ra và làm lại câu đó.",
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "buoi-hoc-ngang-996e23dd.mp4",
-    "bia": "buoi-hoc-ngang-996e23dd.webp",
-    "biaNho": "buoi-hoc-ngang-996e23dd-nho.webp",
+    "tep": "buoi-hoc-ngang-e238da14.mp4",
+    "bia": "buoi-hoc-ngang-e238da14.webp",
+    "biaNho": "buoi-hoc-ngang-e238da14-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 49.6,
-    "kb": 4501,
+    "dai": 46.2,
+    "kb": 3530,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "buoi-hoc-doc-90148f64.mp4",
-    "bia": "buoi-hoc-doc-90148f64.webp",
-    "biaNho": "buoi-hoc-doc-90148f64-nho.webp",
+    "tep": "buoi-hoc-doc-c51927a2.mp4",
+    "bia": "buoi-hoc-doc-c51927a2.webp",
+    "biaNho": "buoi-hoc-doc-c51927a2-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 53.5,
-    "kb": 3728,
+    "dai": 49.5,
+    "kb": 3463,
     "ngay": "2026-12-22"
    }
   },
@@ -72,26 +71,27 @@
    "cau": [
     "Bạn xem bài giảng, đến chỗ cần nhớ thì video dừng lại hỏi.",
     "Chọn sai, video giảng lại đúng chỗ đó.",
+    "Trả lời đúng, nghe vì sao đúng rồi đi tiếp.",
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-1649494a.mp4",
-    "bia": "toeic-ngang-1649494a.webp",
-    "biaNho": "toeic-ngang-1649494a-nho.webp",
+    "tep": "toeic-ngang-edcb359f.mp4",
+    "bia": "toeic-ngang-edcb359f.webp",
+    "biaNho": "toeic-ngang-edcb359f-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 24.4,
-    "kb": 1181,
+    "dai": 34.9,
+    "kb": 1888,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "toeic-doc-cf5012a3.mp4",
-    "bia": "toeic-doc-cf5012a3.webp",
-    "biaNho": "toeic-doc-cf5012a3-nho.webp",
+    "tep": "toeic-doc-acb1040f.mp4",
+    "bia": "toeic-doc-acb1040f.webp",
+    "biaNho": "toeic-doc-acb1040f-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 25.3,
-    "kb": 1540,
+    "dai": 37.5,
+    "kb": 2234,
     "ngay": "2026-12-22"
    }
   },
@@ -104,30 +104,30 @@
     "App tính ngay số tuần và từng chặng.",
     "Trong buổi học, bạn làm từng câu một.",
     "Chọn sai, app chỉ câu đúng và giải thích vì sao.",
-    "Thi thử xong, app chấm Nghe và Đọc ngay.",
+    "Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.",
     "Chưa có tài khoản, bạn vẫn xem thử được.",
     "Vào là thấy hôm nay học gì.",
     "Câu từng sai nằm sẵn trong sổ.",
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-d5624938.mp4",
-    "bia": "trang-chu-ngang-d5624938.webp",
-    "biaNho": "trang-chu-ngang-d5624938-nho.webp",
+    "tep": "trang-chu-ngang-a6c507ef.mp4",
+    "bia": "trang-chu-ngang-a6c507ef.webp",
+    "biaNho": "trang-chu-ngang-a6c507ef-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 60.1,
-    "kb": 4771,
+    "dai": 65.7,
+    "kb": 5229,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "trang-chu-doc-18df0173.mp4",
-    "bia": "trang-chu-doc-18df0173.webp",
-    "biaNho": "trang-chu-doc-18df0173-nho.webp",
+    "tep": "trang-chu-doc-e9507c06.mp4",
+    "bia": "trang-chu-doc-e9507c06.webp",
+    "biaNho": "trang-chu-doc-e9507c06-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 64.2,
-    "kb": 4522,
+    "dai": 71.2,
+    "kb": 5421,
     "ngay": "2026-12-22"
    }
   },
@@ -137,31 +137,29 @@
    "cau": [
     "Đề thi thử có đủ Nghe, Đọc, Viết, Nói.",
     "Vào thi là đồng hồ chạy.",
-    "Thi thử xong, app chấm Nghe và Đọc ngay.",
+    "Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.",
     "Đọc đoạn văn rồi trả lời từng câu.",
     "App chỉ luôn đoạn chứa đáp án.",
-    "Câu nào sai, app ghi vào sổ kèm giải thích.",
-    "Bạn mở sổ ra và làm lại câu đó.",
     "Làm thử câu VSTEP ngay trên web"
    ],
    "ngang": {
-    "tep": "vstep-ngang-32da8472.mp4",
-    "bia": "vstep-ngang-32da8472.webp",
-    "biaNho": "vstep-ngang-32da8472-nho.webp",
+    "tep": "vstep-ngang-7c3360e0.mp4",
+    "bia": "vstep-ngang-7c3360e0.webp",
+    "biaNho": "vstep-ngang-7c3360e0-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 54.8,
-    "kb": 4819,
+    "dai": 38.8,
+    "kb": 3677,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "vstep-doc-6cb3dd35.mp4",
-    "bia": "vstep-doc-6cb3dd35.webp",
-    "biaNho": "vstep-doc-6cb3dd35-nho.webp",
+    "tep": "vstep-doc-81f8b989.mp4",
+    "bia": "vstep-doc-81f8b989.webp",
+    "biaNho": "vstep-doc-81f8b989-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 59.1,
-    "kb": 4172,
+    "dai": 43.8,
+    "kb": 2843,
     "ngay": "2026-12-22"
    }
   },
@@ -173,27 +171,27 @@
     "Bạn ghi câu hỏi rồi xếp hàng.",
     "Tới lượt, bạn bấm Vào phòng trong 30 giây.",
     "Ngoài giờ trực, bạn nhắn câu hỏi.",
-    "Vào ca, Mentor trả lời ở trang này.",
+    "Hôm sau, Mentor trả lời ở trang này.",
     "Câu nào khó, bạn hỏi Mentor"
    ],
    "ngang": {
-    "tep": "hoi-mentor-ngang-2bcad596.mp4",
-    "bia": "hoi-mentor-ngang-2bcad596.webp",
-    "biaNho": "hoi-mentor-ngang-2bcad596-nho.webp",
+    "tep": "hoi-mentor-ngang-9f903526.mp4",
+    "bia": "hoi-mentor-ngang-9f903526.webp",
+    "biaNho": "hoi-mentor-ngang-9f903526-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 49.2,
-    "kb": 3103,
+    "dai": 48.8,
+    "kb": 3075,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "hoi-mentor-doc-f33838a2.mp4",
-    "bia": "hoi-mentor-doc-f33838a2.webp",
-    "biaNho": "hoi-mentor-doc-f33838a2-nho.webp",
+    "tep": "hoi-mentor-doc-ad63c25a.mp4",
+    "bia": "hoi-mentor-doc-ad63c25a.webp",
+    "biaNho": "hoi-mentor-doc-ad63c25a-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 48.3,
-    "kb": 3145,
+    "dai": 48.9,
+    "kb": 3161,
     "ngay": "2026-12-22"
    }
   },
@@ -205,26 +203,26 @@
     "Chọn số mã rồi bấm Lấy mã.",
     "Mở voucher, bạn tải ảnh hoặc chép lời nhắn.",
     "Gửi xong, bạn thấy ai đã kích hoạt.",
-    "Mỗi mã dùng cho một người"
+    "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "cap-ma-ngang-eea9a11e.mp4",
-    "bia": "cap-ma-ngang-eea9a11e.webp",
-    "biaNho": "cap-ma-ngang-eea9a11e-nho.webp",
+    "tep": "cap-ma-ngang-a8346258.mp4",
+    "bia": "cap-ma-ngang-a8346258.webp",
+    "biaNho": "cap-ma-ngang-a8346258-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 34.3,
-    "kb": 1852,
+    "dai": 35.5,
+    "kb": 1906,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "cap-ma-doc-51b1c72e.mp4",
-    "bia": "cap-ma-doc-51b1c72e.webp",
-    "biaNho": "cap-ma-doc-51b1c72e-nho.webp",
+    "tep": "cap-ma-doc-9fd048bf.mp4",
+    "bia": "cap-ma-doc-9fd048bf.webp",
+    "biaNho": "cap-ma-doc-9fd048bf-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 34.9,
-    "kb": 2370,
+    "dai": 36.5,
+    "kb": 2449,
     "ngay": "2026-12-22"
    }
   },
@@ -233,35 +231,38 @@
    "o": "Web: trang nhận voucher",
    "cau": [
     "Nhập mã, hoặc mở link câu lạc bộ gửi.",
-    "Đây là voucher của bạn.",
+    "Đây là voucher câu lạc bộ gửi bạn.",
     "Chọn khóa rồi nhập số điện thoại.",
     "App mở ra, bạn tạo tài khoản.",
     "Khóa đã mở, bạn chọn chặng rồi vào học.",
     "Nhập mã, tạo tài khoản, vào học"
    ],
    "ngang": {
-    "tep": "nhan-voucher-ngang-46a5c70a.mp4",
-    "bia": "nhan-voucher-ngang-46a5c70a.webp",
-    "biaNho": "nhan-voucher-ngang-46a5c70a-nho.webp",
+    "tep": "nhan-voucher-ngang-b41d1e6a.mp4",
+    "bia": "nhan-voucher-ngang-b41d1e6a.webp",
+    "biaNho": "nhan-voucher-ngang-b41d1e6a-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 43.6,
-    "kb": 2431,
+    "dai": 43.8,
+    "kb": 2411,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "nhan-voucher-doc-bc3eb7bd.mp4",
-    "bia": "nhan-voucher-doc-bc3eb7bd.webp",
-    "biaNho": "nhan-voucher-doc-bc3eb7bd-nho.webp",
+    "tep": "nhan-voucher-doc-08c3fb85.mp4",
+    "bia": "nhan-voucher-doc-08c3fb85.webp",
+    "biaNho": "nhan-voucher-doc-08c3fb85-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 44.4,
-    "kb": 2882,
+    "dai": 47,
+    "kb": 3044,
     "ngay": "2026-12-22"
    }
   }
  },
- "loi": [],
+ "loi": [
+  "cảnh mentor-hang (ngang): máy chủ giả, mentor_live: Phòng này chưa nối với Zoom. Bạn báo quản trị nối phòng giúp nhé.",
+  "cảnh mentor-hang (doc): máy chủ giả, mentor_live: Phòng này chưa nối với Zoom. Bạn báo quản trị nối phòng giúp nhé."
+ ],
  "canh": {
   "doc-hieu": {
    "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
@@ -281,7 +282,7 @@
   "ket-qua-thi": {
    "ten": "Nộp bài thi thử, xem điểm",
    "cau": [
-    "Thi thử xong, app chấm *Nghe và Đọc* ngay."
+    "Nghe, Đọc *có điểm ngay*. Viết, Nói tự chấm."
    ]
   },
   "lam-cau-aptis": {
@@ -317,7 +318,7 @@
    "ten": "Hỏi Mentor: nhắn câu hỏi",
    "cau": [
     "Ngoài giờ trực, bạn *nhắn câu hỏi*.",
-    "Vào ca, Mentor trả lời *ở trang này*."
+    "Hôm sau, Mentor trả lời *ở trang này*."
    ]
   },
   "mo-dau": {
@@ -348,7 +349,7 @@
    "ten": "Tài trợ: thành viên nhận voucher",
    "cau": [
     "Nhập mã, hoặc *mở link* câu lạc bộ gửi.",
-    "Đây là *voucher* của bạn.",
+    "Đây là *voucher* câu lạc bộ gửi bạn.",
     "Chọn khóa rồi nhập *số điện thoại*.",
     "App mở ra, bạn *tạo tài khoản*.",
     "Khóa đã mở, bạn *chọn chặng* rồi vào học."
@@ -372,7 +373,14 @@
    "ten": "Bài giảng TOEIC dừng lại hỏi",
    "cau": [
     "Bạn xem bài giảng, đến chỗ cần nhớ thì *video dừng lại hỏi*.",
-    "Chọn sai, video *giảng lại đúng chỗ đó*."
+    "Chọn sai, video *giảng lại đúng chỗ đó*.",
+    "Trả lời đúng, nghe *vì sao đúng* rồi đi tiếp."
+   ]
+  },
+  "tu-vung": {
+   "ten": "Học từ vựng: lật thẻ có tranh, ví dụ",
+   "cau": [
+    "Từ mới có *tranh và ví dụ*, bấm để xem nghĩa."
    ]
   }
  },
@@ -386,7 +394,7 @@
    "phu": ""
   },
   "cap-ma": {
-   "chu": "Mỗi mã dùng cho *một người*",
+   "chu": "Lấy mã, *gửi voucher* cho thành viên",
    "phu": ""
   },
   "hoi-mentor": {
