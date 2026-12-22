@@ -113,7 +113,7 @@ Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản 
 3. [web] Quản trị web › Cài đặt › Liên kết và form › **Địa chỉ app học**: đổi thành `https://app.thetutors.edu.vn/` → Lưu thay đổi → Xuất bản. Khoảng 10 đến 15 phút sau web đổi theo (workflow dựng lại, `vercel.json` tự đổi CSP, commit vào main).
 4. [web] Kiểm sau khi lên: `curl -sI https://thetutors.edu.vn/ | grep -i content-security` có `https://app.thetutors.edu.vn`; bấm Mở app ở trang chủ, VSTEP, APTIS, một landing; Early bird bật thử ở admin app thì web hiện ngay (không có lỗi CSP trong Console); link "Sửa trong admin app" mở đúng.
 5. [web] Rà link cũ ngoài web: link trong bài fanpage đã hẹn, mẫu tin nhắn Zalo, quảng cáo đang chạy, Google Business; sửa sang địa chỉ mới (không gấp nếu bước 2 đã chuyển tiếp).
-6. [web] Sửa tài liệu: bảng mục 2 ở file này, `docs/00-so-do-tri-thuc.md` (dòng "hiện `https://mittomap.github.io/ITTs-Appweb/`"), README mục "Web luôn đi theo app".
+6. [web] Sửa tài liệu: bảng mục 2 ở file này, `docs/luong/dong-bo-app.md` (dòng "hiện `https://mittomap.github.io/ITTs-Appweb/`"), README mục "Web luôn đi theo app".
 
 Nếu tên miền mới không có dạng `app.<tên miền>`, `build.js` vẫn thêm gốc mới vào CSP nhưng không tự bỏ gốc cũ: xóa tay gốc cũ trong `vercel.json` (để lại cũng không hại gì).
 
