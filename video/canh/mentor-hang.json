@@ -89,7 +89,14 @@
     },
     {
       "nhin": ".dlg-mqcall",
-      "ngay": true
+      "ngay": true,
+      "phong": 1.7,
+      "chi": "ngang"
+    },
+    {
+      "nhin": ".dlg-mqcall",
+      "ngay": true,
+      "chi": "doc"
     },
     {
       "tro": ".mqal-go"

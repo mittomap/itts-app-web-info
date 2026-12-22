@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), http = require('http'), crypto
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
 const L = require('./luat');
-const { mayChuGia } = require('./may-chu');
+const { mayChuGia } = require('./may-chu'), { mayChuWeb } = require('./may-chu-web');
 const WEB = path.resolve(__dirname, '../..');
 const FPS = 30, DT = 1 / FPS;
 const KHO = { ngang: { w: 960, h: 540, ra: [1600, 900], rong: 1100, cao: 620 }, doc: { w: 540, h: 720, ra: [1080, 1440], rong: 390, cao: 760 } };
@@ -16,12 +16,27 @@ const bam = (s) => crypto.createHash('sha1').update(s).digest('hex');
 /* Ngày trong video: ngày 5 của tháng này, 9 giờ sáng. Mỗi tháng tự quay lại một lần nên ngày tháng trong video không bị cũ */
 const ngayQuay = (gio) => { const d = new Date(Date.now() + 7 * 36e5); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 5, (gio || 9) - 7)); };
 
+/* Trang tài trợ của web: nút sang app phải mở app đang quay, còn link in trên voucher vẫn là địa chỉ thật */
+const thay = (s, a, b) => { if (!a.test(s)) throw new Error('trang tài trợ đổi cấu trúc, sửa scripts/video/may.js: ' + a); return s.replace(a, b); };
+const trangWeb = (u, goc) => thay(fs.readFileSync(path.join(WEB, 'thanh-vien-dac-biet/index.html'), 'utf8'), /"appUrl":"[^"]*"/, `"appUrl":"${goc}/ITTs-Appweb/"`);
+const linkThat = (s) => thay(s, /\/\^\(localhost\|127\\\.\)\/\.test\(location\.hostname\) \? location\.origin : /, '');
+
 function mayChu(APP) {
   const sv = http.createServer((q, r) => {
-    const u = decodeURIComponent(q.url.split('?')[0]);
+    /* Trang web và app có cùng đường dẫn /thanh-vien-dac-biet/: từ web sang thì app nằm ở /ITTs-Appweb/, đúng thư mục của app thật trên GitHub Pages */
+    const u0 = decodeURIComponent(q.url.split('?')[0]), laApp = u0.startsWith('/ITTs-Appweb/'), u = laApp ? u0.slice(12) : u0;
     if (u === '/__san-khau') { r.writeHead(200, { 'Content-Type': KIEU['.html'] }); return r.end(fs.readFileSync(path.join(__dirname, 'san-khau.html'))); }
-    const goc = u.startsWith('/__web/assets/') ? WEB : APP, f = path.join(goc, u.replace(/^\/__web/, '') === '/' ? 'index.html' : u.replace(/^\/__web/, ''));
-    if (!f.startsWith(goc + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+    if (!laApp && /^\/thanh-vien-dac-biet(\/|$)/.test(u)) { r.writeHead(200, { 'Content-Type': KIEU['.html'] }); return r.end(trangWeb(u, `http://${q.headers.host}`)); }
+    if (/^\/assets\/tai-tro\/chung\.js$/.test(u)) { r.writeHead(200, { 'Content-Type': KIEU['.js'] }); return r.end(linkThat(fs.readFileSync(path.join(WEB, u), 'utf8'))); }
+    const l = u.replace(/^\/__web/, ''), trong = (goc) => { const f = path.join(goc, l === '/' ? 'index.html' : l); return f.startsWith(goc + path.sep) && fs.existsSync(f) && !fs.statSync(f).isDirectory() && f; };
+    /* Link app không có dấu # (/khoa-hoc/): GitHub Pages trả trang tĩnh hoặc 404.html, trang đó nạp index.html rồi viết đè cả tài liệu, làm mất phông và chỗ ẩn của máy quay (trong-app.js). Ở đây trả thẳng kết quả cuối: index.html kèm gốc */
+    if (u !== '/' && !u.startsWith('/__') && !path.extname(u)) {
+      const goc = laApp ? '/ITTs-Appweb/' : '/', ten = (u.match(/^\/(admin|mentor)(\/|$)/) || ['', 'index'])[1] + '.html';
+      r.writeHead(200, { 'Content-Type': KIEU['.html'] }); return r.end(fs.readFileSync(path.join(APP, ten), 'utf8').replace(/<head>/i, `<head><base href="${goc}"><script>window.ITTS_GOC='${goc}'</script>`));
+    }
+    /* Trang web dùng chung đường dẫn /assets/ với app: không có ở app thì lấy của web */
+    const f = u.startsWith('/__web/') ? trong(WEB) : trong(APP) || (u.startsWith('/assets/') && trong(WEB));
+    if (!f) { r.writeHead(404); return r.end(); }
     const size = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), a = m ? +m[1] : 0, b = m && m[2] ? +m[2] : size - 1;
     r.writeHead(m ? 206 : 200, Object.assign({ 'Content-Type': KIEU[path.extname(f)] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Content-Length': b - a + 1 }, m ? { 'Content-Range': `bytes ${a}-${b}/${size}` } : {}));
     fs.createReadStream(f, { start: a, end: Math.max(a, b) }).pipe(r);
@@ -36,11 +51,13 @@ async function chayCanh(browser, o) {
   const { canh, kho, dau, ra } = o, K = KHO[kho], NQ = ngayQuay(canh.gio);
   const ctx = await browser.newContext({ viewport: { width: K.w, height: K.h }, deviceScaleFactor: ra ? DPR : +process.env.XEM || 0.5, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
   const p = await ctx.newPage(); p.setDefaultTimeout(15000);
-  let ff = null, cuoi = null, t = 0, soKhung = 0, soChup = 0; const van = [], phuDe = [], loiTrang = [];
+  let may3 = null, ff = null, cuoi = null, t = 0, soKhung = 0, soChup = 0; const van = [], phuDe = [], loiTrang = [];
   try {
     await ctx.route((u) => !u.href.startsWith(o.goc) && !/^(data|blob|about):/.test(u.href), (r) => r.abort());
     let gio = NQ.getTime() + 6e4; const may2 = canh.mayChu ? mayChuGia(o.app, () => gio) : null, the = may2 ? may2.the : (x) => x;
     if (may2) { await ctx.route(/^https:\/\/script\.google\.com\//, may2.nhan); for (const l of [].concat(canh.mayChu)) if (l && l.action) may2.lenh(l); }
+    may3 = [].concat(canh.mayChu || []).some((l) => l && l.web) ? await mayChuWeb(() => gio, may2) : null;
+    if (may3) { await ctx.route((u) => u.pathname === '/api/tai-tro', may3.nhan); for (const l of canh.mayChu) if (l.web) await may3.lenh(l); }
     p.on('pageerror', (e) => loiTrang.push(e.message.split('\n')[0]));
     await p.exposeFunction('__choThat', (ms) => new Promise((r) => setTimeout(r, ms)));
     await p.clock.install({ time: NQ });
@@ -78,7 +95,7 @@ async function chayCanh(browser, o) {
       await S((k) => SK.khoi(k), { kho, rong: K.rong, cao: K.cao });
       await S((v) => { localStorage.clear(); sessionStorage.clear(); if (v === 'khach') sessionStorage.setItem('itts-login', ''); }, canh.vai);
       let lanMo = 0;
-      const mo = async (duong) => { await S((u) => new Promise((ok) => { const f = document.querySelector('#app'); f.onload = () => ok(); f.src = u; }), '/' + (canh.trang || 'index.html') + '?q=' + (++lanMo) + duong);
+      const mo = async (duong) => { await S((u) => new Promise((ok) => { const f = document.querySelector('#app'); f.onload = () => ok(); f.src = u; }), /^\/[a-z]/.test(duong) ? duong : '/' + (canh.trang || 'index.html') + '?q=' + (++lanMo) + duong);
         for (let i = 0; i < 40; i++) { await khung(true); if (i % 4 === 0) await new Promise((r) => setTimeout(r, 25)); } await S(() => document.querySelector('#app').contentDocument.fonts.ready.then(() => 1)); };
       await mo(the(canh.duong));
       const F = () => p.frames().find((f) => f !== p.mainFrame());
@@ -87,8 +104,10 @@ async function chayCanh(browser, o) {
         else if (/^#\//.test(c)) await mo(the(c)); else await F().evaluate((x) => { (0, eval)(x); }, the(c));
         await cho(.8, true);
       }
-      if (canh.kieu) await F().evaluate((q) => { const s = document.createElement('style'); s.textContent = q; document.head.appendChild(s); }, canh.kieu);
-      if (canh.an) await F().evaluate((q) => { const s = document.createElement('style'); s.textContent = q + '{display:none!important}'; document.head.appendChild(s); }, [].concat(canh.an).join(','));
+      /* Kiểu riêng và chỗ ẩn của cảnh: gắn lại sau mỗi bước, vì có nút làm app tải lại trang (Dùng thử) */
+      const css = (canh.kieu || '') + (canh.an ? [].concat(canh.an).join(',') + '{display:none!important}' : '');
+      const ganKieu = async () => { if (css) await F().evaluate((q) => { if (document.getElementById('kieu-canh')) return; const s = document.createElement('style'); s.id = 'kieu-canh'; s.textContent = q; document.head.appendChild(s); }, css).catch(() => {}); };
+      await ganKieu();
       /* ---- Công cụ cho các bước ---- */
       const tim = async (sel, buoc) => { const l = F().locator(sel).filter({ visible: true }).first(); if (!(await l.count())) throw new Error(`không thấy "${sel}"`); return l; };
       const khungCua = (l) => l.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
@@ -98,10 +117,10 @@ async function chayCanh(browser, o) {
         const xa = await c.evaluate((o) => Math.abs(o.den - o.tu)); if (xa < 6) return; const n = Math.round(FPS * (dai || Math.min(1.5, .55 + xa / 900)));
         for (let i = 1; i <= n; i++) { await c.evaluate((o, k) => { const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; o.g.scrollTop = o.tu + (o.den - o.tu) * e; }, i / n); await khung(); }
       };
-      const may = async (r, phong) => { const doi = await S(([r, phong]) => { const s0 = SK.macDinh, vua = r ? Math.min((SK.vw - 60) / r.w, (SK.vh - 40) / r.h) : s0; const s = phong ? SK.nho * phong : Math.max(SK.nho, Math.min(SK.kho === 'doc' ? 1.25 : 1.35, vua)); const m = r ? SK.ke(r.x + r.w / 2, r.y + Math.min(r.h / 2, SK.vh / 2 / s - 14), s) : SK.ke(0, 0, s0, true); const c = SK.cam, xa = Math.hypot(m.x - c.x, m.y - c.y) + Math.abs(m.s - c.s) * 400; if (xa < 8) return 0; const d = Math.min(1.25, .7 + xa / 900); SK.may(m, d); return d; }, [r, phong]); if (doi) await cho(doi + .05); };
+      const may = async (r, phong) => { const doi = await S(([r, phong]) => { const s0 = SK.macDinh, vua = r ? Math.min((SK.vw - 60) / r.w, (SK.vh - 40) / r.h) : s0; const s = phong ? SK.nho * phong : Math.max(SK.nho, Math.min(SK.kho === 'doc' ? 1.25 : 1.35, vua)); const m = r ? SK.ke(r.x + r.w / 2, r.y + Math.min(r.h / 2, SK.vh / 2 / s - 30 / s), s) : SK.ke(0, 0, s0, true); const c = SK.cam, xa = Math.hypot(m.x - c.x, m.y - c.y) + Math.abs(m.s - c.s) * 400; if (xa < 8) return 0; const d = Math.min(1.25, .7 + xa / 900); SK.may(m, d); return d; }, [r, phong]); if (doi) await cho(doi + .05); };
       /* Đặt máy ngay vào một chỗ, không lia: mở cảnh hoặc cắt cảnh */
       const dungMay = async (l, phong, vi) => { await l.evaluate((e, vi) => { const r = e.getBoundingClientRect(); if (vi || r.y < 60 || r.bottom > innerHeight - 90) document.scrollingElement.scrollTop += r.y - innerHeight * (vi || .16); }, vi); const r = await khungCua(l);
-        await S(([r, f]) => { const s = f ? SK.nho * f : SK.kho === 'doc' ? SK.macDinh : Math.max(SK.nho, Math.min(1.35, (SK.vw - 60) / r.w)); SK.dat(SK.ke(r.x + r.w / 2, r.y + Math.min(r.h / 2, SK.vh / 2 / s - 14), s)); SK.ve(); }, [r, phong]); };
+        await S(([r, f]) => { const s = f ? SK.nho * f : SK.kho === 'doc' ? SK.macDinh : Math.max(SK.nho, Math.min(1.35, (SK.vw - 60) / r.w)); SK.dat(SK.ke(r.x + r.w / 2, r.y + Math.min(r.h / 2, SK.vh / 2 / s - 30 / s), s)); SK.ve(); }, [r, phong]); };
       /* Chỗ sắp chạm phải nằm trong hình: khuất trong app thì cuộn, khuất vì máy đang phóng thì lia máy */
       const dua = async (l) => {
         let r = await khungCua(l); const day = kho === 'doc' ? 90 : 20;
@@ -133,24 +152,26 @@ async function chayCanh(browser, o) {
         /* Đưa con trỏ tới nhưng không bấm */
         tro: async (b) => { await tuTu(await tim(b.tro)); saoThaoTac = t; },
         /* Nhảy tới mấy giờ sau: hình mờ đi, đồng hồ của app và máy chủ giả cùng nhảy, lệnh trong bước chạy, rồi hình hiện lại */
-        nhay: async (b) => { await ketCau(); await S(() => { SK.hienTro(0); SK.mo(0); }); await cho(.4); const ms = b.nhay * 36e5; gio += ms; await p.clock.fastForward(ms); [].concat(b.lam2 || []).forEach((l) => may2.lenh(l)); await cho(6, true); if (b.toi) { await dungMay(await tim(b.toi), kho === 'ngang' ? b.phong : 0, b.vi); } await S(() => SK.mo(1)); await cho(.35); saoThaoTac = t; },
+        nhay: async (b) => { await ketCau(); await S(() => { SK.hienTro(0); SK.mo(0); }); await cho(.4); const ms = b.nhay * 36e5; gio += ms; await p.clock.fastForward(ms); for (const l of [].concat(b.lam2 || [])) await (l.web ? may3 : may2).lenh(l); if (b.taiLai) await F().evaluate(() => location.reload()).catch(() => {}); await cho(6, true); await ganKieu(); if (b.toi) { await dungMay(await tim(b.toi), kho === 'ngang' ? b.phong : 0, b.vi); } await S(() => SK.mo(1)); await cho(.35); saoThaoTac = t; },
         toan: async () => { await docTruoc(); await S(() => SK.hienTro(0)); await may(null); saoThaoTac = t; },
         cho: async (b) => cho(b.cho, b.bo),
-        doi: async (b) => { const het = b.toiDa || 20; for (let s = 0; s < het; s += .2) { if (await F().locator(b.doi).filter({ visible: true }).count()) { await cho(.3); return; } await cho(.2, b.bo); } throw new Error(`đợi ${het} giây không thấy "${b.doi}"`); },
+        doi: async (b) => { const het = b.toiDa || 20; for (let s = 0; s < het; s += .2) { if (await F().locator(b.doi).filter({ visible: true }).count()) { await ganKieu(); await cho(.3); return; } await cho(.2, b.bo); } throw new Error(`đợi ${het} giây không thấy "${b.doi}"`); },
         /* Làm nhanh vài thao tác lặp lại mà không quay (cắt cảnh) */
         lam: async (b) => { await cho(.25); for (const q of b.lam) { const l = await tim(q); await l.evaluate((e) => e.click()); await cho(.5, true); } if (b.veDau) { await F().evaluate(() => scrollTo(0, 0)); await S(() => { SK.dat(SK.ke(0, 0, SK.macDinh, true)); SK.ve(); }); } saoThaoTac = t; await cho(b.sau == null ? .5 : b.sau); },
         /* Việc phía bên kia (Mentor gọi vào phòng, trả lời...), người xem chỉ thấy kết quả trong app */
-        may: async (b) => { [].concat(b.may).forEach((l) => may2.lenh(l)); },
+        may: async (b) => { for (const l of [].concat(b.may)) await (l.web ? may3 : may2).lenh(l); },
+        /* Màn phải đúng điều phụ đề đang nói: thiếu chữ này thì dừng, không quay nhầm (app đổi nội dung mà nút vẫn bấm được) */
+        thay: async (b) => { const c = await F().evaluate(() => document.body.innerText); const x = [].concat(b.thay).find((k) => !new RegExp(k, 'i').test(c)); if (x) throw new Error(`màn không có chữ "${x}", phụ đề sẽ nói sai`); },
         js: async (b) => { await F().evaluate((x) => { (0, eval)(x); }, the(b.js)); await cho(b.sau || .1, true); }
       };
-      const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'cho'];
+      const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'thay', 'cho'];
       const B = canh.buoc.filter((b) => !b.chi || b.chi === kho);
       if (canh.mo) await dungMay(await tim(canh.mo), kho === 'ngang' ? canh.moPhong : 0, canh.moVi);
       if (dau) { /* khung đầu video: cửa sổ và phụ đề hiện sẵn, trùng ảnh bìa */ const n = B[0]; if (n && n.noi) await S((h) => { SK.phude(h, true); SK.dong(1); }, chuHtml(n.noi)); }
       else { await S(() => { SK.vao = 0; SK.ve(); SK.mo(1); }); await cho(.2); }
       for (let i = 0; i < B.length; i++) {
         const b = B[i]; ke = B[i + 1]; const v = VIEC.find((k) => b[k] != null); if (!v) throw new Error(`bước ${i + 1}: không hiểu ${JSON.stringify(b)}`);
-        try { await buocs[v](b); } catch (e) { e.buoc = `bước ${i + 1} (${v}: ${String(b[v]).slice(0, 80)})`; throw e; }
+        try { await ganKieu(); await buocs[v](b); } catch (e) { e.buoc = `bước ${i + 1} (${v}: ${String(b[v]).slice(0, 80)})`; throw e; }
         await dau_van(`bước ${i + 1}: ${v}`);
       }
       await docXong(); await S(() => { SK.hienTro(0); }); await cho(.1);
@@ -163,7 +184,7 @@ async function chayCanh(browser, o) {
     if (o.anhLoi) await p.screenshot({ path: o.anhLoi }).catch(() => {});
     if (ff) { ff.stdin.destroy(); ff.kill('SIGKILL'); }
     throw e;
-  } finally { await ctx.close(); }
+  } finally { await ctx.close(); if (may3) await may3.dong().catch(() => {}); }
 }
 
 /* Lộ trình mẫu của app về mức app báo Kịp, để video không hiện cảnh báo quá dày (cùng cách scripts/lo-trinh-mau.js) */

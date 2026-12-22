@@ -1,0 +1,56 @@
+{
+  "ten": "Dùng thử app của một học viên mẫu",
+  "vai": "khach",
+  "duong": "#/",
+  "an": ".gx-dev,.try-pill,.as-goi,.toasts,.pl-odds,.po-wait",
+  "mo": ".gx-demo:has([data-trystart])",
+  "moVi": 0.5,
+  "buoc": [
+    {
+      "noi": "Chưa có tài khoản, bạn vẫn *xem thử* được."
+    },
+    {
+      "js": "history.scrollRestoration='manual'"
+    },
+    {
+      "cham": "[data-trystart]",
+      "sau": 0.1
+    },
+    {
+      "doi": ".try-bar",
+      "bo": true
+    },
+    {
+      "lam": [],
+      "veDau": true,
+      "sau": 0.8
+    },
+    {
+      "noi": "Vào là thấy *hôm nay học gì*."
+    },
+    {
+      "nhin": "section:has-text('Lộ trình hôm nay'), .card:has-text('Lộ trình hôm nay')",
+      "ngay": true
+    },
+    {
+      "cho": 0.8
+    },
+    {
+      "cham": ".try-c[href*='so-cau-sai']",
+      "sau": 0.2,
+      "veDau": true
+    },
+    {
+      "noi": "Câu từng sai nằm sẵn *trong sổ*."
+    },
+    {
+      "nhin": ".ws-card[open]",
+      "ngay": true,
+      "phong": 1.55
+    },
+    {
+      "cho": 1
+    }
+  ],
+  "moPhong": 1.35
+}

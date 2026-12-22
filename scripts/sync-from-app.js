@@ -5,6 +5,7 @@
    Cách chạy:
      node scripts/sync-from-app.js <thư mục repo ITTs-Appweb>
      node scripts/build.js
+     Chỉ xem web đang khác app chỗ nào, không ghi: thêm --so
 
    Script mở app bằng Chromium (Playwright) trên một máy chủ tĩnh tạm, rồi:
    1. Ghi src/app-data.json: khóa học và số buổi, cấu trúc đề, số đề luyện tập / thi thử,
@@ -22,7 +23,11 @@ const { execFileSync } = require('child_process'); /* chỉ dùng để đọc m
 const APP = path.resolve(process.argv[2] || '../ITTs-Appweb');
 const ROOT = path.resolve(__dirname, '..');
 const ONLY_CARDS = process.argv.includes('--chi-the'); /* chỉ chụp thẻ cắt cận (CARDS), không đụng dữ liệu, ảnh khác */
-const ONLY_DATA = ONLY_CARDS || process.argv.includes('--chi-du-lieu');
+const SO = process.argv.includes('--so'); /* chỉ so: đọc dữ liệu app, in ra chỗ web đang khác app (giá, số buổi, liên hệ...), không ghi gì. scripts/kiem-tra-dong-bo.js gọi */
+const ONLY_DATA = SO || ONLY_CARDS || process.argv.includes('--chi-du-lieu');
+/* Ghi lại ảnh, clip chụp từ bản app lúc nào (giờ commit của app), để kiem-tra-dong-bo.js biết ảnh nào cũ hơn màn hình */
+const ghiChup = (o) => { const f = path.join(ROOT, 'src/anh-chup.json'); let c = {}; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* chưa có */ }
+  const t = +execFileSync('git', ['-C', APP, 'log', '-1', '--format=%ct']).toString().trim(); Object.keys(o).forEach((k) => { c[k] = Object.assign({}, c[k], Object.fromEntries(o[k].map((n) => [n, t]))); }); fs.writeFileSync(f, JSON.stringify(c, null, 1) + '\n'); };
 if (!fs.existsSync(path.join(APP, 'index.html'))) { console.error('Không thấy app ở', APP); process.exit(1); }
 
 let chromium;
@@ -32,7 +37,9 @@ try { ({ chromium } = require('playwright')); } catch (e) { console.error('Cần
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
-  const f = path.join(APP, u === '/' ? 'index.html' : u);
+  let f = path.join(APP, u === '/' ? 'index.html' : u);
+  /* Đường dẫn app không dấu #: thư mục có index.html, không có thì 404.html của app, như GitHub Pages */
+  if (f.startsWith(APP) && !/\.\w+$/.test(u)) { const x = path.join(f, 'index.html'); f = fs.existsSync(x) ? x : path.join(APP, '404.html'); }
   if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(res);
@@ -46,9 +53,9 @@ const SHOTS = [
   ['doc-hieu', '#/luyen-tap/doc/de-4/khong-bam-gio', 'doc'],
   ['lo-trinh', '#/lo-trinh'],
   ['so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai'],
-  ['thi-thu-vstep', '#/thi-thu'],
+  ['thi-thu-vstep', '#/thi-thu', 'vstep'],
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
-  ['luyen-tap-vstep', '#/luyen-tap'],
+  ['luyen-tap-vstep', '#/luyen-tap', 'vstep'],
   ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
   ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-1', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
   ['toeic-khoa', '#/khoa-hoc/toeic-450'],
@@ -74,6 +81,9 @@ const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,.toasts,.tp
 /* Riêng ảnh Hỏi Mentor: ẩn thanh thử tình huống của bản demo và lời báo nhanh */
 const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 
+/* App tải nội dung đề, mã trang theo gói (22/12/2026): chờ đủ gói rồi mới đọc số liệu, chụp ảnh */
+const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App.goiCo || ['hoc', 'sau', 'de'].every((k) => App.goiCo(k))), null, { timeout: 45000 }).catch(() => console.warn('  chờ gói nội dung quá lâu: ' + p.url()));
+
 (async () => {
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}/index.html`;
@@ -81,7 +91,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 
   /* ---------- 1. Dữ liệu ---------- */
   const page = await browser.newPage();
-  await page.goto(base + '#/'); await page.waitForTimeout(1200);
+  await page.goto(base + '#/'); await choGoi(page); await page.waitForTimeout(1200);
   const data = await page.evaluate(() => {
     /* Kỳ thi bị ẩn ở admin app (A.EXAMS[kỳ thi].on === false): bỏ khỏi mọi dữ liệu trước khi đọc; chưa có trường on thì coi là đang hiện */
     const OFF = Object.keys(window.App.EXAMS || {}).filter((e) => window.App.EXAMS[e] && window.App.EXAMS[e].on === false);
@@ -151,11 +161,23 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
         return { id: t.id, title: t.passage.title, paras, qs: t.qs.slice(0, 3).map((q) => { let para = null; try { para = A.rl.paras(paras, { para: q.para, q: q.p, ex: q.ex }); } catch (e) { /* tự nhận không được */ } const ty = (A.QTYPES || {})[q.t] || {}; return { p: q.p, opts: q.opts, a: q.a, ex: q.ex, type: ty.name || '', tip: ty.tip || '', para }; }) }; })(), brandAccent: A.accentSet('#E11D2A'), icons
     };
   });
+  /* Số đề khách làm thử: đếm lúc CHƯA đăng nhập. Tài khoản demo của app có đủ khóa (23/12/2026) nên đếm bằng nó ra hết mọi đề, web sẽ hứa thừa */
+  { const c = await browser.newContext(), k = await c.newPage(); await k.addInitScript(() => sessionStorage.setItem('itts-login', '')); await k.goto(base + '#/'); await k.waitForTimeout(1200);
+    const n = await k.evaluate(() => { const A = window.App; return A.auth && A.auth.guest && A.tryCount ? Math.min(...['VSTEP', 'APTIS'].map((ex) => A.tryCount(ex).p)) : null; });
+    if (n == null) console.warn('  Không mở được app ở vai khách, số đề làm thử lấy theo tài khoản demo'); else data.guestTry.practice = n; await c.close(); }
   try { data.appCommit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { data.appCommit = ''; }
   /* Họa tiết nền khung chào của từng bé: lấy nguyên từ CSS app */
   data.patterns = {};
   const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
   for (const m of appCss.matchAll(/html\[data-bd=(\w+)\]\{--bdm:(url\("[^"]+"\))\}/g)) data.patterns[m[1]] = m[2];
+  if (SO) {
+    const cu = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), moi = JSON.parse(JSON.stringify(data)), khac = [];
+    const so = (a, b, k) => { if (/^(syncedAt|appCommit|appVersion)$/.test(k) || JSON.stringify(a) === JSON.stringify(b)) return;
+      if (a && b && typeof a === 'object' && typeof b === 'object') return [...new Set([...Object.keys(a), ...Object.keys(b)])].forEach((x) => so(a[x], b[x], (k ? k + '.' : '') + ((b[x] || a[x] || {}).id || x)));
+      khac.push({ o: k, web: a === undefined ? null : a, app: b === undefined ? null : b }); };
+    so(cu, moi, ''); if (cu.goal && fs.readFileSync(path.join(APP, 'src/js/goal-calc.js'), 'utf8') !== fs.readFileSync(path.join(ROOT, 'assets/js/goal-calc.js'), 'utf8')) khac.push({ o: 'công thức giá (goal-calc.js)', web: 'bản cũ', app: 'bản mới' });
+    console.log('@@SO ' + JSON.stringify(khac)); await browser.close(); server.close(); return;
+  }
   if (data.goal && !ONLY_CARDS) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
   if (!ONLY_CARDS) fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
@@ -171,7 +193,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     const p = await ctx.newPage(); p.setDefaultTimeout(5000);
     await p.clock.install({ time: new Date(day + 'T10:05:00+07:00') });
     await p.route(/script\.google\.com/, (r) => r.abort());
-    await p.goto(base + '#/'); await p.waitForTimeout(900);
+    await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(900);
     /* Bản demo không có Mentor nào vào trực sẵn: cho mỗi phòng một Mentor mẫu vào trực (mỗi phòng một mã máy riêng, như 2 Mentor ở 2 máy) */
     await p.evaluate(async () => { const A = window.App; A.MENTOR_ROOM.api = 'demo'; A.MENTOR_ROOM.team = []; /* tên trung tính "Mentor", không đưa tên tài khoản Mentor lên web */
       const old = localStorage.getItem('itts-mq-cid');
@@ -198,17 +220,18 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true });
     const p = await ctx.newPage(), conv = await browser.newPage(), dir = path.join(ROOT, 'assets/img/app/the');
     fs.mkdirSync(dir, { recursive: true });
-    await p.goto(base + '#/'); await p.waitForTimeout(800); await vuaSuc(p, base);
+    await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(800); await vuaSuc(p, base);
     for (const [name, route, sel] of CARDS) {
       try {
         let png;
         if (sel === 'mentor') png = await mentorShot(true, null, '.mq-rc');
-        else { await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE + '.tabbar,.topbar{display:none!important}' }); await p.waitForTimeout(300);
+        else { await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE + '.tabbar,.topbar{display:none!important}' }); await p.waitForTimeout(300);
           png = await p.locator(sel).first().screenshot({ timeout: 6000 }); }
         for (const [w, suf] of [[820, ''], [480, '-480']]) {
           const b64 = await conv.evaluate(async ([src, w]) => { const im = new Image(); im.src = src; await im.decode(); const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, ['data:image/png;base64,' + png.toString('base64'), w]);
           fs.writeFileSync(path.join(dir, name + suf + '.webp'), Buffer.from(b64, 'base64'));
         }
+        ghiChup({ the: [name] });
       } catch (e) { console.warn('  Thẻ cắt cận', name, 'không chụp được, GIỮ ảnh cũ. Sửa bộ chọn trong CARDS:', e.message.split('\n')[0]); }
     }
     await conv.close(); await ctx.close();
@@ -222,14 +245,16 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       const mob = mode === 'dien-thoai';
       const ctx = await browser.newContext(mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1.5 });
       const p = await ctx.newPage();
-      await p.goto(base + '#/'); await p.waitForTimeout(800); await vuaSuc(p, base);
+      await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(800); await vuaSuc(p, base);
       for (const [name, route, act] of SHOTS) {
         if (act === 'mentor') { await mentorShot(mob, path.join(tmp, `${mode}__${name}.png`)); continue; }
-        await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300);
+        await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1300);
         await p.addStyleTag({ content: HIDE });
         try {
           /* Từ 16/12/2026 app chỉ hiện kỳ thi học viên đã mua (A.myExams); tài khoản mẫu chỉ có VSTEP nên phải cho học viên mẫu có thêm khóa APTIS B1,
              lúc đó Luyện tập, Thi thử có hàng chọn kỳ thi (nút data-ex). Không bấm được thì DỪNG (ảnh APTIS sẽ trùng ảnh VSTEP) */
+          /* App nhớ kỳ thi xem lần trước (ảnh thi-thu-aptis vừa chọn APTIS): bấm lại VSTEP, không thì ảnh VSTEP ra màn APTIS */
+          if (act === 'vstep') { const b = p.locator('[data-ex=VSTEP]').first(); if (await b.count()) { await b.click({ timeout: 5000 }); await p.waitForTimeout(500); if (await p.locator('[data-ex=VSTEP][aria-pressed=true]').count() === 0) throw new Error('VSTEP: đã bấm nhưng app chưa chuyển sang VSTEP ở ' + route); } }
           if (act === 'aptis') {
             await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
             await p.waitForTimeout(900);
@@ -238,6 +263,8 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
           }
           if (act === 'tvideo') {
             const ok = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await ok.isVisible().catch(() => false)) await ok.click();
+            /* Học viên mẫu đã học xong phần này thì app hiện màn kết quả: bấm Làm lại cả phần để có lại video */
+            const lam = p.locator('[data-act=restart]').first(); if (!await p.locator('.tv-cover').count() && await lam.count()) { await lam.click(); await p.waitForTimeout(500); const co = p.locator('[data-dlg="1"]').first(); if (await co.isVisible().catch(() => false)) await co.click(); }
             await p.locator('.tv-cover').click();
             await p.waitForSelector('.tv-ask:not([hidden]) .opt', { timeout: 40000 }); await p.waitForTimeout(600);
             await p.evaluate(() => { const s = document.querySelector('.tv-stage'); let h = s; for (const e of document.querySelectorAll('main h1, main h2, main h3')) if (e.getClientRects().length && e.compareDocumentPosition(s) & 4) h = e; window.scrollBy(0, innerWidth < 700 ? s.getBoundingClientRect().top - 136 : h.getBoundingClientRect().top - 76); });
@@ -247,7 +274,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
             await p.getByText('It almost doubled.').click();
             if (mob) { await p.waitForTimeout(400); await p.getByRole('button', { name: /Đoạn 2/ }).first().click(); }
           }
-        } catch (e) { if (act === 'aptis') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
+        } catch (e) { if (act === 'aptis' || act === 'vstep') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
         await p.waitForTimeout(700);
         await p.screenshot({ path: path.join(tmp, `${mode}__${name}.png`) });
       }
@@ -277,6 +304,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       const f = (ex) => fs.readFileSync(path.join(ROOT, 'assets/img/app', mode, `${n}-${ex}.webp`));
       if (f('vstep').equals(f('aptis'))) throw new Error(`Ảnh ${mode}/${n}-aptis giống hệt ảnh VSTEP: chưa chọn được kỳ thi APTIS khi chụp`);
     }
+    ghiChup({ anh: SHOTS.map((x) => x[0]) });
     console.log('Đã chụp lại', SHOTS.length * 2, 'ảnh vào assets/img/app/');
   }
   await browser.close(); server.close();

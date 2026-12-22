@@ -5,27 +5,43 @@
   "chuanBi": [
     "App.findCourse('aptis-b1').owned=true;location.hash='#/khoa-hoc/aptis-b1/buoi-1'",
     "document.querySelector('[data-act=unlockall]').click()",
-    "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-3'"
+    "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'",
+    "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))",
+    "for(const [i,v] of [[1,2],[2,0]])document.querySelector(`[data-qi=\"${i}\"][data-qv=\"${v}\"]`).click()"
   ],
-  "mo": "main .card.quiz",
+  "mo": "main .card table, main table",
   "buoc": [
     {
       "noi": "Mỗi buổi có phần ngữ pháp *kèm câu làm ngay*."
     },
     {
-      "cham": ".quiz .opt >> nth=1",
+      "cho": 1.5
+    },
+    {
+      "thay": "have breakfast"
+    },
+    {
+      "cham": "[data-qi='0'][data-qv='0']",
       "sau": 0.3
     },
     {
       "cham": "[data-act=check]",
-      "sau": 0.6
+      "veDau": "main .card.eq",
+      "sau": 0.6,
+      "vi": 0.3,
+      "phong": 1.7
     },
     {
       "noi": "Chọn sai, app *giải thích vì sao*."
     },
     {
+      "thay": "Đáp án đúng"
+    },
+    {
       "cho": 2
     }
   ],
-  "moPhong": 1.7
+  "moPhong": 1.5,
+  "an": ".toasts",
+  "moVi": 0.2
 }

@@ -7,6 +7,20 @@
       "noi": "Đọc đoạn văn rồi trả lời *từng câu*."
     },
     {
+      "nhin": ".rl-col-p",
+      "phong": 1.7,
+      "chi": "ngang",
+      "ngay": true
+    },
+    {
+      "cho": 0.6
+    },
+    {
+      "nhin": ".rl-col-q article >> nth=0",
+      "phong": 2,
+      "chi": "ngang"
+    },
+    {
       "chi": "doc",
       "cham": "button:has-text('Câu hỏi')",
       "sau": 0.5

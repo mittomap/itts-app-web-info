@@ -32,8 +32,29 @@
       "sau": 0.1
     },
     {
-      "cham": "button:has-text('Xem giải thích')",
-      "sau": 4
+      "nhin": ".tv-ask",
+      "ngay": true,
+      "phong": 1.45,
+      "chi": "ngang"
+    },
+    {
+      "cho": 1.2
+    },
+    {
+      "doi": "text=/Vì sao không chọn/",
+      "toiDa": 12
+    },
+    {
+      "nhin": ".tv-stage",
+      "ngay": true
+    },
+    {
+      "cho": 3
     }
+  ],
+  "chuanBi": [
+    "document.querySelector('[data-act=restart]').click()",
+    "(document.querySelector('[data-dlg=\"1\"]')||{click(){}}).click()",
+    "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))"
   ]
 }

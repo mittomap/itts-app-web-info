@@ -1,0 +1,164 @@
+{
+  "ten": "Tài trợ: thành viên nhận voucher",
+  "vai": "khach",
+  "mayChu": [
+    {
+      "web": "prog",
+      "v": {
+        "name": "Tài trợ câu lạc bộ",
+        "pct": 100,
+        "cids": [
+          "lt-VSTEP",
+          "lt-APTIS"
+        ],
+        "pick": "one",
+        "months": 6,
+        "codeDays": 30,
+        "devs": 3,
+        "on": true
+      },
+      "giu": {
+        "P": "id"
+      }
+    },
+    {
+      "web": "nhanh",
+      "v": {
+        "tname": "Trường Đại học",
+        "cname": "Câu lạc bộ tiếng Anh",
+        "name": "Lê Minh Lan",
+        "phone": "0900000111",
+        "p": "@P",
+        "n": 30
+      },
+      "giu": {
+        "K": "cid",
+        "T": "tok"
+      }
+    },
+    {
+      "web": "give",
+      "tok": "@T",
+      "prog": "@P",
+      "clb": "@K",
+      "n": 3,
+      "giu": {
+        "C": "grants.0.c"
+      }
+    }
+  ],
+  "duong": "/thanh-vien-dac-biet/",
+  "buoc": [
+    {
+      "noi": "Nhập mã, hoặc *mở link* câu lạc bộ gửi."
+    },
+    {
+      "go": "#tt-code",
+      "chu": "TV-@C"
+    },
+    {
+      "cho": 0.9
+    },
+    {
+      "cham": "[data-ttform=code] button[type=submit]",
+      "sau": 0.2
+    },
+    {
+      "doi": ".afi-vc",
+      "bo": true
+    },
+    {
+      "noi": "Đây là *voucher* của bạn."
+    },
+    {
+      "nhin": ".afi-vc",
+      "ngay": true,
+      "phong": 1.5
+    },
+    {
+      "cho": 0.6
+    },
+    {
+      "noi": "Chọn khóa rồi nhập *số điện thoại*."
+    },
+    {
+      "cham": ".afi-list .sh-opt",
+      "sau": 0.4
+    },
+    {
+      "go": "#tt-ph",
+      "chu": "0900000123"
+    },
+    {
+      "cham": "[data-ttform=hold] button[type=submit]",
+      "sau": 0.3
+    },
+    {
+      "doi": "#lg-n",
+      "bo": true
+    },
+    {
+      "nhin": ".dlg",
+      "phong": 1.3,
+      "chi": "ngang",
+      "ngay": true
+    },
+    {
+      "noi": "App mở ra, bạn *tạo tài khoản*."
+    },
+    {
+      "go": "#lg-n",
+      "chu": "Nguyễn Minh Anh"
+    },
+    {
+      "js": "document.querySelector('#lg-pw').value='12345'"
+    },
+    {
+      "cho": 0.9
+    },
+    {
+      "toan": true,
+      "chi": "ngang"
+    },
+    {
+      "cham": ".dlg button[type=submit], .dlg .b-r",
+      "sau": 0.2
+    },
+    {
+      "doi": "a:has-text('Vào học')",
+      "bo": true
+    },
+    {
+      "noi": "Khóa đã mở, bạn *chọn chặng* rồi vào học."
+    },
+    {
+      "nhin": ".afi-vc",
+      "ngay": true
+    },
+    {
+      "thay": "chặng nào"
+    },
+    {
+      "cho": 0.3
+    },
+    {
+      "nhin": ".st-ask",
+      "phong": 1.5
+    },
+    {
+      "cho": 0.9
+    },
+    {
+      "cham": "[data-ststage$='vstep-b1'], [data-ststage] >> nth=1",
+      "sau": 1
+    },
+    {
+      "cham": "a:has-text('Vào học')",
+      "sau": 2.5,
+      "veDau": true
+    }
+  ],
+  "an": ".xemvd,.toasts",
+  "mo": ".one-card",
+  "moPhong": 1.5
+}

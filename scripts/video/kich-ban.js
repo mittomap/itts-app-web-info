@@ -5,7 +5,7 @@ const L = require('./luat');
 const WEB = path.resolve(__dirname, '../..');
 const doc = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { throw new Error(path.relative(WEB, f) + ': ' + e.message); } };
 const thuMuc = (d) => fs.readdirSync(path.join(WEB, 'video', d)).filter((f) => f.endsWith('.json')).sort().map((f) => [f.slice(0, -5), doc(path.join(WEB, 'video', d, f))]);
-const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'cho'];
+const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'thay', 'cho'];
 
 module.exports = function kichBan() {
   const V = (doc(path.join(WEB, 'src/noi-dung.json')).videos) || {}, sua = V.phuDe || {}, loi = [], nhac = [];

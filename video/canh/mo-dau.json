@@ -1,0 +1,70 @@
+{
+  "ten": "Màn mở đầu: chọn ba câu, ra lộ trình",
+  "vai": "khach",
+  "duong": "#/",
+  "an": ".gx-ofee,.gx-stcap",
+  "buoc": [
+    {
+      "noi": "The Tutors là app luyện *VSTEP, APTIS, TOEIC*."
+    },
+    {
+      "cho": 0.9
+    },
+    {
+      "nhin": "h1",
+      "phong": 1.35,
+      "ngay": true,
+      "chi": "ngang"
+    },
+    {
+      "noi": "Bạn thi gì, *cần mức nào*, đang ở đâu?"
+    },
+    {
+      "nhin": ".gx-oroute",
+      "phong": 1.7,
+      "ngay": true,
+      "chi": "ngang"
+    },
+    {
+      "cuon": ".gx-oroute",
+      "vi": 0.12,
+      "chi": "doc"
+    },
+    {
+      "cham": "[data-gxoex=VSTEP]",
+      "sau": 0.7
+    },
+    {
+      "cham": "[data-gxog=B2]",
+      "sau": 0.7
+    },
+    {
+      "cham": "[data-gxon=A2]",
+      "sau": 0.4
+    },
+    {
+      "nhin": ".gx-oout",
+      "phong": 2,
+      "ngay": true,
+      "chi": "ngang"
+    },
+    {
+      "nhin": ".gx-oout",
+      "ngay": true,
+      "chi": "doc"
+    },
+    {
+      "noi": "App tính ngay *số tuần* và từng chặng."
+    },
+    {
+      "thay": "tuần"
+    },
+    {
+      "cho": 0.8
+    },
+    {
+      "cham": "[data-gxoh='2']",
+      "sau": 1.2
+    }
+  ]
+}

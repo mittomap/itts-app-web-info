@@ -10,10 +10,19 @@
   "mo": ".mk-res .score",
   "buoc": [
     {
-      "noi": "Nộp bài xong, app chấm *Nghe và Đọc* ngay."
+      "noi": "Thi thử xong, app chấm *Nghe và Đọc* ngay."
     },
     {
-      "nhin": ".mk-scores"
+      "cho": 0.8
+    },
+    {
+      "nhin": ".mk-scores > :nth-child(1)",
+      "phong": 2,
+      "chi": "ngang"
+    },
+    {
+      "nhin": ".mk-scores",
+      "chi": "doc"
     },
     {
       "cho": 1.6

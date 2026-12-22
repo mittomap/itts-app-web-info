@@ -22,7 +22,9 @@ const ONLY = process.argv[3];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
-  const f = path.join(APP, u === '/' ? 'index.html' : u);
+  let f = path.join(APP, u === '/' ? 'index.html' : u);
+  /* Đường dẫn app không dấu #: thư mục có index.html, không có thì 404.html của app, như GitHub Pages */
+  if (f.startsWith(APP) && !/\.\w+$/.test(u)) { const x = path.join(f, 'index.html'); f = fs.existsSync(x) ? x : path.join(APP, '404.html'); }
   if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
   /* Trả từng khoảng (Range): thiếu thì video trong app không tua được sang đoạn khác */
   const size = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(req.headers.range || ''), from = m ? +m[1] : 0, to = m && m[2] ? +m[2] : size - 1;
@@ -63,7 +65,7 @@ async function lessonRun(p, r, step) {
   await r.hold(900);
   await r.tapText('button', 'Đã hiểu').catch(() => {});
   await r.hold(400);
-  const eq = p.locator('.eq'), n = await eq.count(), ans = await p.evaluate(() => { const m = location.hash.match(/khoa-hoc\/([^/]+)\/buoi-(\d+)\/phan-(\d+)/), S = App.sessionsOf(m[1]).find((x) => String(x.no) === m[2]); return S.parts[m[3] - 1].pages[0].qs.map((q) => q.a); });
+  const eq = p.locator('.eq'), n = await eq.count(), ans = await p.evaluate(() => { const m = (App.loc || location).hash.match(/khoa-hoc\/([^/]+)\/buoi-(\d+)\/phan-(\d+)/), S = App.sessionsOf(m[1]).find((x) => String(x.no) === m[2]); return S.parts[m[3] - 1].pages[0].qs.map((q) => q.a); });
   const opt = (i) => eq.nth(i).locator('.opt').nth(i === 3 ? (ans[i] ? 0 : 1) : ans[i]);
   for (let i = 0; i < Math.min(n, 4); i++) { await opt(i).scrollIntoViewIfNeeded(); await r.tap(opt(i)); await r.hold(i < 2 ? 800 : 500); await r.scroll(step); }
   for (let i = 4; i < n; i++) await opt(i).click();
@@ -150,6 +152,8 @@ const CLIPS = {
     mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-1',
     async steps(p, r) {
       const hint = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await hint.isVisible().catch(() => false)) await hint.click();
+      /* Học viên mẫu đã học xong phần này thì app hiện màn kết quả: bấm Làm lại cả phần để có lại video */
+      if (!await p.locator('.tv-cover').count()) { await p.locator('[data-act=restart]').first().click(); await p.waitForTimeout(500); const co = p.locator('[data-dlg="1"]').first(); if (await co.isVisible().catch(() => false)) await co.click(); await p.waitForSelector('.tv-cover'); }
       await p.evaluate(() => window.scrollBy(0, document.querySelector('.tv-stage').getBoundingClientRect().top - 150));
       await r.hold(500);
       await r.tap(p.locator('.tv-cover')); await r.hold(2000);
@@ -222,6 +226,8 @@ const CLIPS = {
     const SW = C.mob ? 300 : 640;
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', frames[0][0], '-vf', `scale=${SW}:-2:flags=lanczos`, '-quality', '78', path.join(OUT, name + '-' + SW + '.webp')]);
     const kb = Math.round(fs.statSync(path.join(OUT, name + '.mp4')).size / 1024);
+    { /* bản app lúc quay: kiem-tra-dong-bo.js so với màn hình hiện nay */ const f = path.join(ROOT, 'src/anh-chup.json'); let c = {}; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* chưa có */ }
+      c.clip = Object.assign({}, c.clip, { [name]: +execFileSync('git', ['-C', APP, 'log', '-1', '--format=%ct']).toString().trim() }); fs.writeFileSync(f, JSON.stringify(c, null, 1) + '\n'); }
     console.log(`  assets/video/${name}.mp4  ${frames.length} khung, ${((frames[frames.length - 1][1] - t0) / 1000).toFixed(1)} giây, ${kb} KB`);
     fs.rmSync(dir, { recursive: true, force: true });
     await ctx.close();
