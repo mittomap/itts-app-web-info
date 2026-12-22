@@ -18,7 +18,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 
 - **Công thức chọn lộ trình**: `src/js/goal-calc.js` + `A.GOAL` của app → `assets/js/goal-calc.js` + `D.goal` (22/12/2026). Đổi tên hàm hay hình dạng kết quả ở app thì sửa khối `data-planner` trong `site.js`.
 - **Kỳ thi đang ẩn**: `A.EXAMS[x].on=false` → `D.examsOff` (xem luồng trang-ban-hang).
-- **Ảnh, clip video TOEIC** chụp từ `buoi-1/phan-1` (video trung tâm tự dựng `mau-re-nhanh.mp4`). Các buổi này là DEMO: web chỉ gọi là "buổi mẫu", không giới thiệu như bài học chính thức. App đổi bài làm hỏng thao tác chụp thì script giữ ảnh, clip cũ và ghi cảnh báo, không chặn đồng bộ.
+- **Ảnh, clip video TOEIC** chụp từ `buoi-1/phan-1` (video trung tâm tự dựng `be-tu-loai.mp4`, ba bé giảng). Các buổi này là DEMO: web chỉ gọi là "buổi mẫu", không giới thiệu như bài học chính thức. App đổi bài làm hỏng thao tác chụp thì script giữ ảnh, clip cũ và ghi cảnh báo, không chặn đồng bộ.
 
 ## File
 

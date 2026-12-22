@@ -111,7 +111,7 @@ async function chayCanh(browser, o) {
       const ganKieu = async () => { if (css) await F().evaluate((q) => { if (document.getElementById('kieu-canh')) return; const s = document.createElement('style'); s.id = 'kieu-canh'; s.textContent = q; document.head.appendChild(s); }, css).catch(() => {}); };
       await ganKieu();
       /* Chờ ảnh đang nằm trong màn tải xong; ảnh hỏng thì dừng, web giữ video cũ */
-      const anhThieu = () => F().evaluate(() => [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.width > 1 && r.bottom > 0 && r.top < innerHeight && !i.naturalWidth && !/\.svg|^data:/.test(i.src); }).map((i) => i.src));
+      const anhThieu = () => F().evaluate(() => [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.width > 1 && r.bottom > 0 && r.top < innerHeight && !i.naturalWidth && i.checkVisibility() && !/\.svg|^data:/.test(i.src); }).map((i) => i.src));
       for (let n = 0; n < 40 && (await anhThieu()).length; n++) await new Promise((x) => setTimeout(x, 250));
       { const x = await anhThieu(); if (x.length) throw new Error('ảnh trong màn không tải được: ' + x[0]); }
       /* ---- Công cụ cho các bước ---- */

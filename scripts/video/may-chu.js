@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 const KEY = 'quay-video';
 /* bayGio: giờ của trang đang quay (đồng hồ bị giữ), để máy chủ và app cùng một giờ */
 function mayChuGia(app, bayGio) {
-  const props = { MENTOR_KEY: KEY, AFI_SEED: '0' }, cache = {}, sheets = {}; let so = 0;
+  const props = { MENTOR_KEY: KEY, AFI_SEED: '0', ZOOM_SDK_KEY: 'gia', ZOOM_SDK_SECRET: 'gia', ROOM_p1: '81234567890|gia', ROOM_p2: '81234567891|gia' } /* phòng Zoom giả: app chỉ cho Mentor trực phòng đã nối Zoom */, cache = {}, sheets = {}; let so = 0;
   const dai = (v) => [...v].map((b) => (b > 127 ? b - 256 : b)), hai = (n) => String(n).padStart(2, '0');
   const tamGiay = (name) => { const rows = []; return { rows, name, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, hideSheet() {}, getLastRow: () => rows.length, getMaxRows: () => 1e6, insertRowsAfter() {}, deleteRow: (i) => rows.splice(i - 1, 1), deleteRows: (i, n) => rows.splice(i - 1, n),
     getRange(a, c, nr, nc) { if (typeof a === 'string') return { createTextFinder: (t) => ({ matchEntireCell: () => ({ findNext: () => { const i = rows.findIndex((r) => String(r[0]) === t); return i < 0 ? null : { getRow: () => i + 1 }; } }) }) };
