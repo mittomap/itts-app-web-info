@@ -158,6 +158,10 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
         return { id: t.id, title: t.passage.title, paras, qs: t.qs.slice(0, 3).map((q) => { let para = null; try { para = A.rl.paras(paras, { para: q.para, q: q.p, ex: q.ex }); } catch (e) { /* tự nhận không được */ } const ty = (A.QTYPES || {})[q.t] || {}; return { p: q.p, opts: q.opts, a: q.a, ex: q.ex, type: ty.name || '', tip: ty.tip || '', para }; }) }; })(), brandAccent: A.accentSet('#E11D2A'), icons
     };
   });
+  /* Số đề khách làm thử: đếm lúc CHƯA đăng nhập. Tài khoản demo của app có đủ khóa (23/12/2026) nên đếm bằng nó ra hết mọi đề, web sẽ hứa thừa */
+  { const c = await browser.newContext(), k = await c.newPage(); await k.addInitScript(() => sessionStorage.setItem('itts-login', '')); await k.goto(base + '#/'); await k.waitForTimeout(1200);
+    const n = await k.evaluate(() => { const A = window.App; return A.auth && A.auth.guest && A.tryCount ? Math.min(...['VSTEP', 'APTIS'].map((ex) => A.tryCount(ex).p)) : null; });
+    if (n == null) console.warn('  Không mở được app ở vai khách, số đề làm thử lấy theo tài khoản demo'); else data.guestTry.practice = n; await c.close(); }
   try { data.appCommit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { data.appCommit = ''; }
   /* Họa tiết nền khung chào của từng bé: lấy nguyên từ CSS app */
   data.patterns = {};
