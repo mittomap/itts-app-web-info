@@ -75,6 +75,26 @@ srv.listen(0, async () => {
       const r = await p.evaluate(() => ({ form: !!document.querySelector('form[data-lead]'), noidx: /noindex/.test((document.querySelector('meta[name=robots]') || {}).content || ''), gear: !!document.querySelector('.nav-gear'), pop: !!document.querySelector('[data-lead-pop]'), wide: document.documentElement.scrollWidth > innerWidth + 1 }));
       check(!errs.length && r.form && r.pop && r.noidx && !r.gear && !r.wide, `${vp.width}px landing ${pg}: không lỗi JS, có form + popup đăng ký, noindex, không bánh răng, không tràn ngang${errs.length ? ': ' + errs.join(' | ') : ''}${JSON.stringify(r)}`);
     }
+    /* Mọi link trong landing phải tới được chỗ thật: neo có khối, đường dẫn trong web có tệp */
+    if (vp.width > 1000) for (const pg of PAGES.concat(LANDINGS)) {
+      await p.goto(B + pg);
+      const bad = (await p.evaluate(() => [...document.querySelectorAll('main a[href], header a[href], footer a[href]')].map((a) => [a.getAttribute('href'), a.pathname, a.hash, a.origin === location.origin, a.pathname === location.pathname]).filter(([h, , hash, same, here]) => same && (!here || !hash || hash.length < 2 || !document.getElementById(decodeURIComponent(hash.slice(1)))))))
+        .filter(([h, pa, hash, , here]) => { if (here) return hash.length > 1; const f = path.join(ROOT, pa.endsWith('/') ? pa + 'index.html' : pa); return !fs.existsSync(f) || (hash.length > 1 && !fs.readFileSync(f, 'utf8').includes(`id="${hash.slice(1)}"`)); }).map((x) => x[0]);
+      check(!bad.length, `link trong ${pg} đều tới đúng chỗ${bad.length ? ': ' + [...new Set(bad)].join(', ') : ''}`);
+    }
+    /* Menu đầu trang: mỗi mục một dòng, thanh không cao lên, không tràn, ở nhiều bề rộng (= các mức phóng to trình duyệt), có và không có bánh răng quản trị, kể cả khi chữ menu dài hơn */
+    if (vp.width > 1000) { const bad = [];
+      for (const pg of PAGES.concat(LANDINGS)) { await p.goto(B + pg); await p.waitForTimeout(200);
+        for (const w of [320, 390, 768, 981, 1000, 1023, 1024, 1050, 1100, 1152, 1200, 1280, 1366, 1440, 1600, 1920]) for (const dai of [0, 1]) {
+          await p.setViewportSize({ width: w, height: 800 });
+          await p.evaluate((d) => { document.querySelectorAll('.top .nav a').forEach((a) => { a.dataset.t = a.dataset.t || a.textContent; a.textContent = a.dataset.t + (d ? ' thêm chữ' : ''); }); window.dispatchEvent(new Event('resize')); }, dai);
+          await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+          const e = await p.evaluate(() => { const top = document.querySelector('.top'), wr = top.querySelector('.wrap');
+            const hai = [...top.querySelectorAll('.nav a, .cta .t, .lan-call .t')].filter((a) => a.getClientRects().length).filter((a) => { const r = document.createRange(); r.selectNodeContents(a); return new Set([...r.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top / 12))).size > 1; }).map((a) => a.textContent.trim());
+            return (hai.length ? 'xuống dòng: ' + hai.join(' / ') : '') + (top.offsetHeight > 76 ? ' cao ' + top.offsetHeight : '') + (wr.scrollWidth > wr.clientWidth + 1 ? ' tràn' : ''); });
+          if (e) bad.push(`${pg} ${w}px${dai ? ' (chữ dài)' : ''} ${e}`); } }
+      check(!bad.length, 'menu đầu trang một dòng ở 16 bề rộng, mọi trang và landing' + (bad.length ? ': ' + bad.slice(0, 6).join('; ') : ''));
+      await p.setViewportSize(vp); }
     for (const pg of PAGES.concat(LANDINGS)) {
       errs.length = 0; await p.goto(B + 'quan-tri/?song=1&page=' + encodeURIComponent(pg)); await p.waitForTimeout(1200);
       if (vp.width < 1181) await p.evaluate(() => { const x = document.querySelector('[data-a=pvopen]'); if (x) x.click(); });
