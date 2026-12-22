@@ -72,6 +72,9 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F2F3F6">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <title>Quản trị website · App ITTs</title>
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="trang.css?v=${V}">
