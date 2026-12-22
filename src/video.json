@@ -75,23 +75,23 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-aafa5da3.mp4",
-    "bia": "toeic-ngang-aafa5da3.webp",
-    "biaNho": "toeic-ngang-aafa5da3-nho.webp",
+    "tep": "toeic-ngang-5d2de143.mp4",
+    "bia": "toeic-ngang-5d2de143.webp",
+    "biaNho": "toeic-ngang-5d2de143-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 24.8,
-    "kb": 1150,
+    "kb": 1149,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "toeic-doc-2ac328ff.mp4",
-    "bia": "toeic-doc-2ac328ff.webp",
-    "biaNho": "toeic-doc-2ac328ff-nho.webp",
+    "tep": "toeic-doc-94dbccce.mp4",
+    "bia": "toeic-doc-94dbccce.webp",
+    "biaNho": "toeic-doc-94dbccce-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 24.4,
-    "kb": 1417,
+    "kb": 1418,
     "ngay": "2026-12-22"
    }
   },
@@ -177,23 +177,23 @@
     "Câu nào khó, bạn hỏi Mentor"
    ],
    "ngang": {
-    "tep": "hoi-mentor-ngang-0465b821.mp4",
-    "bia": "hoi-mentor-ngang-0465b821.webp",
-    "biaNho": "hoi-mentor-ngang-0465b821-nho.webp",
+    "tep": "hoi-mentor-ngang-d2efc29e.mp4",
+    "bia": "hoi-mentor-ngang-d2efc29e.webp",
+    "biaNho": "hoi-mentor-ngang-d2efc29e-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 49.5,
-    "kb": 3164,
+    "dai": 48.4,
+    "kb": 3088,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "hoi-mentor-doc-353890e7.mp4",
-    "bia": "hoi-mentor-doc-353890e7.webp",
-    "biaNho": "hoi-mentor-doc-353890e7-nho.webp",
+    "tep": "hoi-mentor-doc-35dd215a.mp4",
+    "bia": "hoi-mentor-doc-35dd215a.webp",
+    "biaNho": "hoi-mentor-doc-35dd215a-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 49.6,
-    "kb": 3319,
+    "dai": 48.3,
+    "kb": 3132,
     "ngay": "2026-12-22"
    }
   },
@@ -209,23 +209,23 @@
     "Mỗi mã dùng cho một người"
    ],
    "ngang": {
-    "tep": "tai-tro-ngang-224aa474.mp4",
-    "bia": "tai-tro-ngang-224aa474.webp",
-    "biaNho": "tai-tro-ngang-224aa474-nho.webp",
+    "tep": "tai-tro-ngang-9bb4c266.mp4",
+    "bia": "tai-tro-ngang-9bb4c266.webp",
+    "biaNho": "tai-tro-ngang-9bb4c266-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 56.1,
-    "kb": 3290,
+    "kb": 3292,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "tai-tro-doc-7449b913.mp4",
-    "bia": "tai-tro-doc-7449b913.webp",
-    "biaNho": "tai-tro-doc-7449b913-nho.webp",
+    "tep": "tai-tro-doc-4638e4fb.mp4",
+    "bia": "tai-tro-doc-4638e4fb.webp",
+    "biaNho": "tai-tro-doc-4638e4fb-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 53.8,
-    "kb": 3537,
+    "kb": 3521,
     "ngay": "2026-12-22"
    }
   }
