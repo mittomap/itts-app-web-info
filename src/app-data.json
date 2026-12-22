@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T07:45:06.951Z",
+ "syncedAt": "2026-12-22T08:21:09.144Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -18,7 +18,7 @@
    "info": {
     "from": "A1",
     "to": "A2",
-    "who": "Học viên mất gốc hoặc có nền A1, làm bài kiểm tra đầu vào dưới ngưỡng khóa B1.",
+    "who": "Bạn mới bắt đầu, đã lâu không học tiếng Anh hoặc đang ở mức A1, và bài kiểm tra đầu vào chưa đủ điểm vào khóa B1.",
     "can": [
      "Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng",
      "Phát âm rõ các âm, trọng âm cơ bản",
@@ -49,7 +49,7 @@
       "Tổng kết, xét lên khóa B1"
      ]
     ],
-    "next": "Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Chưa đạt: học bổ trợ 2 tuần rồi kiểm tra lại."
+    "next": "Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Nếu chưa đạt, bạn học bổ trợ 2 tuần rồi kiểm tra lại."
    }
   },
   {
@@ -98,7 +98,7 @@
       "Full Mock 3: luyện theo nhóm kỹ năng yếu"
      ]
     ],
-    "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Chưa đạt: ôn bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần."
+    "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Nếu chưa đạt, bạn ôn thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
    }
   },
   {
@@ -148,7 +148,7 @@
       "Mock 3 cuối khóa + chữa 1-1"
      ]
     ],
-    "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Chưa đạt: luyện bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần."
+    "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
    }
   },
   {
@@ -213,7 +213,7 @@
    "info": {
     "from": "B1",
     "to": "B2",
-    "who": "Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Mock đầu vào 4.0–4.5: nên học khóa VSTEP B2 12 tuần; dưới 4.0: nên học khóa B1.",
+    "who": "Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Nếu Mock đầu vào đạt 4.0–4.5, bạn nên học khóa VSTEP B2 12 tuần. Nếu dưới 4.0, bạn nên học khóa B1.",
     "can": [
      "Viết bài luận 250–300 từ cho 5 dạng đề, luận điểm rõ, thân bài có giải thích và ví dụ, câu phức và từ nối đa dạng",
      "Viết thư trang trọng, bán trang trọng đúng giọng văn",
@@ -246,7 +246,7 @@
       "Thi thử lần 2 trên OLMS, báo điểm, tư vấn ngày thi"
      ]
     ],
-    "next": "Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Chưa đạt: học tiếp khóa VSTEP B2 hoặc luyện bổ trợ kỹ năng yếu."
+    "next": "Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Nếu chưa đạt, bạn học tiếp khóa VSTEP B2 hoặc luyện thêm kỹ năng còn yếu."
    }
   },
   {
@@ -264,7 +264,7 @@
    "info": {
     "from": "A1",
     "to": "A2",
-    "who": "Học viên có kết quả kiểm tra đầu vào dưới ngưỡng khóa B1.",
+    "who": "Bạn có kết quả kiểm tra đầu vào chưa đủ điểm vào khóa B1.",
     "can": [
      "Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng",
      "Làm chắc Đọc Part 1–2, tìm được ai nghĩ gì trong bài ngắn",
@@ -434,7 +434,7 @@
    "info": {
     "from": "250",
     "to": "450",
-    "who": "Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Mới bắt đầu từ đầu thì nên học nền trước. Ngoài giờ trên app nên tự luyện thêm 30 phút mỗi ngày; kết quả tùy đầu vào và thời gian luyện.",
+    "who": "Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Nếu mới học tiếng Anh từ đầu, bạn nên học nền trước. Ngoài giờ học trên app, bạn nên tự luyện thêm 30 phút mỗi ngày. Kết quả còn tùy trình độ đầu vào và thời gian bạn luyện.",
     "can": [
      "Chọn đúng từ loại theo vị trí trong câu",
      "Nghe ra người, việc và nơi chốn trong tranh",
@@ -591,7 +591,7 @@
  },
  "mocks": {
   "VSTEP": 5,
-  "APTIS": 3
+  "APTIS": 4
  },
  "formats": {
   "VSTEP": [
@@ -680,11 +680,11 @@
   "price": "",
   "priceFull": "",
   "moPct": "",
-  "textMo": "Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.",
+  "textMo": "Các gói tháng được giảm thêm {pt}%. Sau thời gian này, giá trở lại như bình thường.",
   "btnMo": "Chọn lộ trình",
   "label": "Early bird",
   "title": "Giá ưu đãi trong {gio} giờ",
-  "text": "Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.",
+  "text": "Khóa lẻ còn {gia}, cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.",
   "btn": "Chọn khóa ngay"
  },
  "vstepLevels": [
@@ -744,7 +744,7 @@
   {
    "id": "full",
    "name": "Trọn bộ {kythi}",
-   "sub": "Cả {n} khóa {kythi}, một hạn chung · tặng 1 buổi Mentor định hướng và 1 module tự chọn",
+   "sub": "Cả {n} khóa {kythi}, dùng chung một thời hạn · tặng 1 buổi Mentor định hướng và 1 module tự chọn",
    "price": 1290000,
    "priceBy": {
     "TOEIC": 1990000
@@ -793,20 +793,20 @@
   "G": {
    "tabName": "Tư vấn đạt mục tiêu",
    "title": "Tư vấn đạt mục tiêu",
-   "intro": "Chọn đầu ra và thời gian bạn có. App tính số giờ cần học, khả năng đạt, gói nên chọn và cách rút ngắn. Bạn giữ gợi ý của app hoặc tự chọn.",
+   "intro": "Bạn cho app biết mức cần đạt và thời gian mình có. App sẽ ước tính số giờ cần học, khả năng đạt và gói nên chọn. Bạn theo gợi ý hoặc tự chọn đều được.",
    "q": {
     "exam": "Bạn thi gì?",
-    "goal": "Bạn cần đầu ra nào?",
-    "now": "Bây giờ bạn đang ở đâu?",
+    "goal": "Bạn cần đạt mức nào?",
+    "now": "Hiện bạn đang ở trình độ nào?",
     "when": "Khi nào bạn thi?",
     "hpd": "Mỗi ngày bạn có thể dành bao nhiêu thời gian để học?",
-    "pace": "Bạn muốn đi thế nào?",
+    "pace": "Bạn muốn học nhanh hay chậm?",
     "focus": "Bạn muốn học theo cách nào?"
    },
    "hint": {
     "now": "",
-    "when": "Chưa chắc thì chọn mốc sớm để không trễ.",
-    "hpd": "Mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần."
+    "when": "Nếu chưa chắc ngày thi, bạn nên chọn mốc sớm hơn một chút.",
+    "hpd": "Bạn nên chọn mức mình giữ đều được. App tính bạn học {ngay} ngày mỗi tuần."
    },
    "whenWeeks": [
     2,
@@ -846,12 +846,12 @@
    "mMarks": "1, 3, 6, 12",
    "mBest": 6,
    "mName": "Lộ trình {kythi} {thang} tháng",
-   "mSub": "Cả lộ trình {kythi}, mọi chặng tới đầu ra, học trong {thang} tháng",
+   "mSub": "Học được mọi chặng của lộ trình {kythi} trong {thang} tháng",
    "paceOptions": [
     [
      "fast",
      "Nhanh",
-     "Vào thẳng dạng đề nếu đủ nền"
+     "Học thẳng vào dạng đề nếu bạn đã có nền"
     ],
     [
      "mid",
@@ -861,24 +861,24 @@
     [
      "slow",
      "Chậm mà chắc",
-     "Ôn kỹ, thêm đề thi thử"
+     "Ôn kỹ hơn và làm thêm đề thi thử"
     ]
    ],
    "focusOptions": [
     [
      "app",
      "Tự học trên app",
-     "Theo lộ trình, chi phí gọn"
+     "Bạn tự học theo lộ trình, chi phí thấp nhất"
     ],
     [
      "addon",
-     "App + Mentor kèm",
-     "Hỏi bài, chấm chữa 1-1"
+     "Học trên app, có Mentor kèm",
+     "Được hỏi bài và chữa bài 1-1"
     ],
     [
      "class",
      "Lớp có giáo viên",
-     "Trực tuyến, lịch cố định"
+     "Học trực tuyến theo lịch cố định"
     ]
    ],
    "ladders": {
@@ -889,7 +889,7 @@
      ],
      [
       "A2",
-      "Có nền A2"
+      "Đã có nền A2"
      ],
      [
       "B1",
@@ -903,7 +903,7 @@
      ],
      [
       "A2",
-      "Có nền A2"
+      "Đã có nền A2"
      ],
      [
       "B1",
@@ -939,11 +939,11 @@
     "VSTEP": [
      [
       "B1",
-      "Bậc 3, phổ biến cho tốt nghiệp"
+      "Bậc 3, thường dùng để xét tốt nghiệp"
      ],
      [
       "B2",
-      "Bậc 4, cao học, giáo viên"
+      "Bậc 4, thường cần cho cao học, giáo viên"
      ]
     ],
     "APTIS": [
@@ -1020,8 +1020,8 @@
      "name": "Mentor 5 buổi",
      "grpName": "Mentor",
      "opt": "5 buổi",
-     "why": "Hợp khi bạn tự học ổn, chỉ cần hỏi vài lần lúc vướng",
-     "desc": "Gọi video hỏi bài, chữa lỗi sai ngay khi vướng",
+     "why": "Hợp khi bạn tự học được, chỉ cần hỏi vài lần khi gặp chỗ khó",
+     "desc": "Gọi video để hỏi bài và chữa lỗi ngay khi bạn vướng",
      "buy": {
       "mentor": "mt5"
      },
@@ -1034,9 +1034,9 @@
      "on": true,
      "name": "Mentor không giới hạn 3 tháng",
      "grpName": "Mentor",
-     "opt": "Không giới hạn 3 tháng",
-     "why": "Hợp khi bạn muốn hỏi bài, chữa lỗi gần như mỗi ngày",
-     "desc": "Hỏi bài, chữa bài ngắn mỗi ngày trong giờ Mentor sẵn sàng",
+     "opt": "3 tháng, hỏi không giới hạn",
+     "why": "Hợp khi bạn muốn hỏi bài và chữa bài gần như mỗi ngày",
+     "desc": "Mỗi ngày bạn đều được hỏi bài và nhờ chữa bài ngắn khi Mentor sẵn sàng",
      "buy": {
       "mentor": "mu3"
      },
@@ -1050,7 +1050,7 @@
      "on": true,
      "name": "Chấm, chữa đề thi thử 1-1 (10 bài)",
      "why": "Hợp khi bạn chưa rõ phần Viết, Nói đang ở mức nào",
-     "desc": "Mentor chấm, chữa trọn đề Viết, Nói 1-1 với bạn",
+     "desc": "Mentor chấm và chữa trọn đề Viết, Nói cùng bạn",
      "buy": {
       "grade": true
      },
@@ -1088,43 +1088,43 @@
    },
    "autoTo": 90,
    "text": {
-    "ok": "Kịp thi nếu học {can} mỗi ngày",
-    "okWhy": "Bạn có tối đa {co}, chỉ cần {can} là xong lộ trình, còn khoảng {du} tuần để ôn.",
+    "ok": "Kịp thi nếu bạn học {can} mỗi ngày",
+    "okWhy": "Mỗi ngày bạn có {co} nhưng chỉ cần học {can}. Như vậy bạn vẫn còn khoảng {du} tuần để ôn trước ngày thi.",
     "addTitle": "Cách tăng khả năng đạt",
-    "total": "Có phần thêm: khả năng đạt {goc}% → {pct}%",
+    "total": "Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%",
     "optBtn": "Theo gợi ý tối ưu",
     "optOn": "Đang theo gợi ý tối ưu",
     "optUndo": "Hoàn tác",
-    "noFast": "Chưa có cho trình độ và cách học này",
+    "noFast": "Chưa có lộ trình học nhanh cho trình độ và cách học này",
     "noClass": "Chưa mở lớp cho kỳ thi này",
-    "noClassHere": "Lớp mở cho {chang}; chặng của bạn học trên app",
-    "okEqWhy": "Học đều {can} mỗi ngày là xong lộ trình, còn khoảng {du} tuần để ôn trước ngày thi.",
-    "tight": "Vừa kịp với {co} mỗi ngày",
-    "tightWhy": "App khuyến nghị {can} để còn tuần ôn; với {co} bạn xong sát ngày thi.",
-    "tightEqWhy": "Học đều {co} mỗi ngày là xong vừa kịp, gần như không còn tuần ôn trước ngày thi.",
-    "late": "Cần {can} mỗi ngày, bạn có {co}",
-    "lateWhy": "Với {co} mỗi ngày bạn cần khoảng {tuan} tuần, ngày thi còn {con} tuần. Tăng giờ học, thêm cách rút ngắn bên dưới hoặc chọn đợt thi sau.",
-    "free": "Khoảng {tuan} tuần, học {can} mỗi ngày",
-    "freeWhy": "Có ngày thi thì nhập vào để app xem bạn có kịp không.",
-    "hopeless": "Chưa kịp với đợt thi này",
-    "hopelessWhy": "Kể cả thêm mọi cách rút ngắn vẫn cần nhiều hơn số tuần còn lại. Đợt thi hợp lý: khoảng tháng {thang} với {co} mỗi ngày.",
-    "classOk": "Kịp thi với lớp {lop} buổi mỗi tuần",
-    "classOkWhy": "Lớp xong khoảng tuần {tuan}, ngoài giờ lớp tự học {phut} phút mỗi ngày.",
-    "classTight": "Vừa kịp với lớp {lop} buổi mỗi tuần",
-    "classTightWhy": "Lớp xong khoảng tuần {tuan}, sát ngày thi, gần như không còn tuần ôn. Nên đi đủ mọi buổi, ngoài giờ lớp tự học {phut} phút mỗi ngày.",
-    "classLow": "Lớp cần tự học {phut} phút mỗi ngày",
-    "classLowWhy": "Ngoài giờ lớp, mỗi ngày cần tự học khoảng {phut} phút; bạn có {co}. Tăng thời gian, hoặc chọn Tự học trên app để học theo nhịp của bạn.",
-    "classLate": "Lớp cần khoảng {tuan} tuần, dài hơn lịch thi",
-    "classLateWhy": "Lớp chạy cố định {lop} buổi mỗi tuần. Nên chọn đợt thi sau, hoặc hỏi tư vấn lịch lớp gần nhất.",
-    "oddsNote": "Ước tính nếu bạn học theo lộ trình, từ thời gian bạn có, khoảng cách trình độ và cách học bạn chọn. Không phải cam kết điểm.",
-    "ifMore": "Nếu học {can} mỗi ngày: khoảng {pct}%",
-    "mNote": "Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.",
-    "mSave": "{thang} tháng: tiết kiệm {pct}%",
-    "note": "Giờ học là ước tính: mỗi buổi khoảng {hb} giờ gồm bài trên app và bài tập, mỗi đề thi thử khoảng {hd} giờ kể cả xem lại lỗi, chừa {du} tuần ôn trước ngày thi."
+    "noClassHere": "Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app",
+    "okEqWhy": "Nếu học đều {can} mỗi ngày, bạn sẽ xong lộ trình và còn khoảng {du} tuần để ôn trước ngày thi.",
+    "tight": "Vừa kịp nếu bạn học {co} mỗi ngày",
+    "tightWhy": "Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.",
+    "tightEqWhy": "Nếu học đều {co} mỗi ngày, bạn học xong ngay trước ngày thi và gần như không còn thời gian ôn.",
+    "late": "Bạn cần học {can} mỗi ngày để kịp thi",
+    "lateWhy": "Với {co} mỗi ngày, bạn cần khoảng {tuan} tuần, trong khi chỉ còn {con} tuần là tới ngày thi. Bạn có thể tăng giờ học, xem các cách rút ngắn thời gian bên dưới, hoặc chọn đợt thi sau.",
+    "free": "Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày",
+    "freeWhy": "Khi có ngày thi, bạn nhập vào để app xem có kịp không.",
+    "hopeless": "Chưa đủ thời gian cho đợt thi này",
+    "hopelessWhy": "Dù dùng hết các cách rút ngắn, bạn vẫn chưa kịp học xong trước ngày thi. Nếu học {co} mỗi ngày, bạn nên chọn đợt thi khoảng tháng {thang}.",
+    "classOk": "Kịp thi nếu bạn học lớp {lop} buổi mỗi tuần",
+    "classOkWhy": "Lớp kết thúc vào khoảng tuần {tuan}. Ngoài giờ học ở lớp, bạn tự học thêm {phut} phút mỗi ngày.",
+    "classTight": "Vừa kịp nếu bạn học lớp {lop} buổi mỗi tuần",
+    "classTightWhy": "Lớp kết thúc vào khoảng tuần {tuan}, sát ngày thi nên gần như không còn thời gian ôn. Bạn nên đi học đủ mọi buổi và tự học thêm {phut} phút mỗi ngày.",
+    "classLow": "Nếu học lớp, bạn cần tự học thêm {phut} phút mỗi ngày",
+    "classLowWhy": "Ngoài giờ học ở lớp, bạn cần tự học khoảng {phut} phút mỗi ngày, trong khi bạn chỉ có {co}. Bạn có thể tăng thời gian học, hoặc chọn tự học trên app để chủ động hơn.",
+    "classLate": "Lớp kéo dài khoảng {tuan} tuần nên không kịp ngày thi",
+    "classLateWhy": "Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.",
+    "oddsNote": "Đây là ước tính nếu bạn học theo lộ trình, dựa trên thời gian bạn có, trình độ hiện tại và cách học bạn chọn. Con số này không phải cam kết điểm.",
+    "ifMore": "Nếu bạn học {can} mỗi ngày thì khoảng {pct}%",
+    "mNote": "Bạn nên chọn {goi} tháng để đủ thời gian cho lộ trình{toi}. Với gói tháng, bạn học được cả lộ trình {kythi}. Mua nhiều tháng thì mỗi tháng rẻ hơn, cứ thêm một tháng, mức giảm tăng thêm {buoc}%.",
+    "mSave": "Gói {thang} tháng tiết kiệm {pct}%.",
+    "note": "Giờ học ở đây là ước tính. App tính mỗi buổi khoảng {hb} giờ, gồm bài trên app và bài tập. Mỗi đề thi thử khoảng {hd} giờ, kể cả lúc xem lại lỗi. App cũng để dành {du} tuần cho bạn ôn trước ngày thi."
    },
    "test": {
     "on": true,
-    "minutes": 10,
+    "minutes": 5,
     "n": 0
    }
   },
@@ -1316,13 +1316,13 @@
  "appBestLabel": "Nên chọn",
  "consult": {
   "on": true,
-  "title": "Được tư vấn trước",
-  "sub": "Chưa chọn gói, cần hỏi thêm",
-  "intro": "Để lại số điện thoại, trung tâm nhắn Zalo tư vấn, chọn gói vừa sức, không tốn phí.",
-  "notePh": "Ví dụ: nên học mấy tháng, có cần Mentor không",
+  "title": "Hỏi tư vấn trước",
+  "sub": "Bạn chưa muốn chọn gói và cần hỏi thêm",
+  "intro": "Bạn để lại số điện thoại, trung tâm sẽ nhắn Zalo để giúp bạn chọn gói phù hợp. Tư vấn không mất phí.",
+  "notePh": "Ví dụ: mình nên học mấy tháng, có cần Mentor không",
   "ok": "Gửi yêu cầu tư vấn",
   "doneTitle": "Đã gửi yêu cầu tư vấn",
-  "doneText": "Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!"
+  "doneText": "Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc. Nếu không tìm thấy bạn trên Zalo, trung tâm sẽ gọi điện. Bạn cứ học tiếp nhé!"
  },
  "trialSes": 1,
  "guestTry": {
@@ -1362,7 +1362,7 @@
    {
     "id": "mt1",
     "name": "Buổi lẻ",
-    "sub": "120.000đ/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong 6 tháng",
+    "sub": "120.000đ/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày đó bạn vào phòng bao nhiêu lượt cũng được) · dùng trong 6 tháng",
     "price": 120000,
     "unit": "buổi"
    },
@@ -1383,7 +1383,7 @@
    },
    {
     "id": "mu3",
-    "name": "Không giới hạn 3 tháng",
+    "name": "3 tháng, hỏi không giới hạn",
     "sub": "Trả một lần, tương đương 450.000đ mỗi tháng · tiết kiệm 150.000đ · hỏi bài, chữa bài ngắn khi gọi video, không giới hạn số lượt",
     "price": 1350000
    }
@@ -1608,7 +1608,7 @@
   {
    "id": "vocab",
    "name": "Bộ sưu tập từ vựng",
-   "desc": "Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.",
+   "desc": "Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Bạn lưu từ vào sổ tay để ôn lại.",
    "price": 300000,
    "trial": 3,
    "unit": "topic",
@@ -1618,7 +1618,7 @@
   {
    "id": "type",
    "name": "Luyện gõ nhanh",
-   "desc": "Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.",
+   "desc": "Bạn nhìn câu mẫu và chép lại để gõ nhanh hơn, nhớ chính tả và mẫu câu VSTEP. App ghi lại kỷ lục số từ mỗi phút của bạn.",
    "price": 300000,
    "trial": 3,
    "unit": "bài",
@@ -1628,7 +1628,7 @@
   {
    "id": "dict",
    "name": "Nghe chép chính tả",
-   "desc": "Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.",
+   "desc": "Bạn nghe đoạn mẫu đang ẩn rồi gõ lại, nhờ đó luyện được cả tai nghe, chính tả và cách nhớ câu.",
    "price": 300000,
    "trial": 3,
    "unit": "bài",
@@ -1638,7 +1638,7 @@
   {
    "id": "pic",
    "name": "Nhìn tranh gõ từ vựng",
-   "desc": "Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.",
+   "desc": "Bạn nhìn hình và gõ đúng từ tiếng Anh. Từ được chia theo chủ đề, có gợi ý chữ cái và phát âm.",
    "price": 300000,
    "trial": 2,
    "unit": "bài",
@@ -1648,7 +1648,7 @@
   {
    "id": "shadow",
    "name": "Shadowing",
-   "desc": "Nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so. Luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.",
+   "desc": "Bạn nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so sánh. Cách này giúp bạn luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.",
    "price": 300000,
    "trial": 2,
    "unit": "bài",
@@ -1658,7 +1658,7 @@
   {
    "id": "phrase",
    "name": "Câu mẫu Writing",
-   "desc": "Kho cụm câu mở bài, chuyển ý, kết luận cho thư và bài luận VSTEP, APTIS. Kèm bài tập ghép câu để nhớ lâu.",
+   "desc": "Các câu mẫu để mở bài, chuyển ý và kết luận trong thư, bài luận VSTEP, APTIS. Mỗi nhóm có bài ghép câu để bạn nhớ lâu hơn.",
    "price": 300000,
    "trial": 2,
    "unit": "nhóm",
@@ -1906,7 +1906,7 @@
     "a": 3,
     "ex": "Cả bài nói về việc người bán hàng rong chuyển sang bán qua ứng dụng giao hàng, cùng lợi ích và khó khăn.",
     "type": "Ý chính",
-    "tip": "Đọc câu đầu mỗi đoạn trước. Đáp án đúng bao quát cả bài, không chỉ một đoạn.",
+    "tip": "Bạn đọc câu đầu mỗi đoạn trước. Đáp án đúng phải nói được ý của cả bài chứ không chỉ một đoạn.",
     "para": []
    },
    {
@@ -1920,7 +1920,7 @@
     "a": 0,
     "ex": "“her income has almost doubled”.",
     "type": "Chi tiết",
-    "tip": "Gạch từ khóa trong câu hỏi, dò tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
+    "tip": "Bạn gạch từ khóa trong câu hỏi, tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
     "para": [
      1
     ]
@@ -1936,7 +1936,7 @@
     "a": 1,
     "ex": "“a commission of up to twenty-five percent on every order”.",
     "type": "Chi tiết",
-    "tip": "Gạch từ khóa trong câu hỏi, dò tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
+    "tip": "Bạn gạch từ khóa trong câu hỏi, tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
     "para": [
      2
     ]
@@ -2021,7 +2021,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "79702669bef0b4e6a6cd7a7ed2df9e56cec54f12",
+ "appCommit": "2776b2814539bc6bbd23ca34a5bcfa273b3c1cd7",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

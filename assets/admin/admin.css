@@ -757,6 +757,12 @@ p.afa-tok.mono{font-size:22px;font-weight:700;letter-spacing:1px;margin:8px 0;ov
   .afa-tb td[data-l]:not(:first-child)>*{grid-column:2;justify-self:start}.afa-tb td[data-l]:not(:first-child)>br{display:none}
   .afa-tb td.act{padding-top:8px}
 }
+.afa-steps .afi-st{box-shadow:none;padding:0;background:none}
+.afa-demo,.afa-part{margin-top:14px}
+.afa-demo summary,.afa-part summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mute)}
+.afa-part>div{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px}
+.afa-part>div>b{min-width:64px}
+.afa-ck:has(input:disabled){opacity:.55}
 .afa-vid{margin-top:10px}
 .afa-vid .qtr-ul a{overflow-wrap:anywhere}
 .afa-vb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
