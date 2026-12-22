@@ -43,6 +43,10 @@ File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `apt
 
 Thêm, sửa, bỏ nút liên hệ, form, landing, học thử hay sự kiện (`data-track`, `track()`, `EVN` trong `site.js`) thì trong cùng lần đẩy sửa `src/do-luong.json` (nguồn chung cho GTM) và bảng trong `docs/do-luong.md`. `scripts/kiem-tra-do-luong.js` (chạy trong `kiem-tra.js`) chặn đăng web nếu lệch; đẩy `main` có đổi `src/do-luong.json` thì workflow `google.yml` tự xuất bản GTM; 8:00 thứ Hai tự kiểm GTM đang chạy. Chi tiết: `docs/do-luong.md` mục đầu.
 
+**Hiệu quả trước, tiết kiệm sau (anh dặn 22/12/2026):**
+- Anh nhớ đâu gõ đó, góp ý tới lẻ tẻ: thread tự ghi từng ý vào checklist để không sót, gom các ý cùng một màn vào một lần sửa, một lần kiểm, một lần đẩy. Tin tới giữa lúc đang làm thì gộp luôn vào lượt đó. Hết ý đang có thì đẩy, không ngồi chờ thêm; lỗi đang làm hỏng app, web thật thì sửa và đẩy ngay.
+- Luật tiết kiệm nào làm giảm chất lượng việc đang làm thì không áp dụng cứng: chọn cách tốt hơn, ghi một dòng lý do trong báo cáo. Điều anh đã yêu cầu rõ thì nêu đề xuất để anh quyết, không tự bỏ.
+
 ## Mời người duyệt: chuẩn mà ít tốn token (anh dặn 22/12/2026)
 
 1. **Mô hình:** audit, tư vấn, kiểm tra chéo dùng Fable (`Agent`, `model: "fable"`), phần làm giữ mô hình của thread. Chỉ dùng người duyệt mô hình mặc định khi sửa rất nhỏ, không đụng logic, con số, giá, lời hứa với học viên; phân vân thì Fable.
