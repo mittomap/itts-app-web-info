@@ -62,6 +62,7 @@ Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, x
 - Mỗi câu ở trên màn ít nhất **1 giây + 0,36 giây mỗi tiếng** (khoảng 165 tiếng một phút, vì người xem vừa đọc vừa nhìn hình), không câu nào dưới 2,5 giây. Bản dọc thêm 15%.
 - Câu hiện trước, người xem đọc được hơn nửa câu thì thao tác mới bắt đầu. Kết quả thao tác được giữ gần 1 giây rồi mới sang câu khác.
 - Câu quá 13 tiếng thì kịch bản bị chặn. Câu nào hiện ngắn hơn luật thì `dung.js` báo lỗi, không dùng clip đó.
+- Không để nút điền sẵn của bản demo lọt vào khung (`trong-app.js` tự ẩn). Màn sắp đổi hẳn thì `toan` trước khi bấm, máy đang phóng to mà đổi màn sẽ cắt lệch.
 - Câu nói tới thứ gì thì phóng vào đúng thứ đó ngay sau câu (`nhin`), giữ ít nhất 2 giây. Lúc giữ hình, máy vẫn tiến rất chậm nên không có cảnh đứng yên.
 - Không để giá tiền, nút mua lọt vào khung (`an`): giá đổi thì video nói sai. Dòng "Video mẫu, giọng đọc máy" nằm sẵn trong bài giảng TOEIC mẫu thì để nguyên, vì đó là sự thật; có buổi TOEIC thật thì đổi `duong` sang buổi đó.
 - Mỗi lúc một câu, nằm ở dải riêng, không che app. Viết theo `docs/giong-van.md`.

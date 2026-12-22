@@ -45,6 +45,9 @@
       "chu": "@T"
     },
     {
+      "toan": true
+    },
+    {
       "cham": "[data-afiform=tok] button[type=submit]",
       "sau": 0.1
     },
