@@ -569,7 +569,7 @@
     var setOf = function (e) { return (LD.by || {})[e] || LD.base || { plans: LD.plans || [], full: (LD.full || {}).price, fullm: (LD.fullm || {}).price }; };
     var setNow = function () { return setOf(lpEx); }, setPage = setOf((document.body.dataset.exam || '').toUpperCase());
     var bun = function (k) { var B = LD[k]; if (!B) return null; var o = {}; for (var x in B) o[x] = B[x]; o.price = setNow()[k]; return o; };
-    var ebP = function (base, kind) { if (!EB) return base; var S = setNow(), v = kind === 'fullm' ? ebFullm(base) : kind === 'full' ? (EB.priceFull == null ? null : EB.priceFull + S.full - setPage.full) : EB.price == null ? null : EB.price + Math.max(0, (S.plans[0] || {}).price - (setPage.plans[0] || {}).price); return v != null && v < base ? v : base; };
+    var ebP = function (base, kind) { if (!EB) return base; var S = setNow(), v = kind === 'fullm' ? ebFullm(base) : kind === 'full' ? (EB.priceFull == null ? null : EB.priceFull + S.full - setPage.full) : EB.price == null ? null : EB.price - ((ebRaw.add || {}).le || 0) + Math.max(0, (S.plans[0] || {}).price - (setOf('').plans[0] || {}).price); /* bỏ phần chênh của trang, cộng phần chênh của kỳ thi đang chọn (đúng A.earlyPrice) */ return v != null && v < base ? v : base; };
     var fin = function (c, kind) { c.eb = c.price < c.base; c.own = kind !== 'le' && lpOwn; c.needEx = lpEx === '?'; c.off = promoOff(c.price); c.price -= c.off; c.code = lpPromo ? lpPromo.code : ''; return c; };
     var cart = function () {
       if (lpKind === 'tv') return { name: TX.tv, sub: TX.tvSub, price: 0, tv: true };
@@ -597,14 +597,16 @@
       $$('[data-lp-m]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(+b.dataset.lpM === +lpM)); });
       $$('[data-lp-mt]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpMt === lpMt)); });
       $$('[data-lp-pane]', popEl).forEach(function (p) { var on = p.dataset.lpPane === lpKind; p.classList.toggle('on', on); p.setAttribute('aria-hidden', String(!on)); $$('button,input', p).forEach(function (x) { x.tabIndex = on ? 0 : -1; }); });
-      popF.elements.exam.value = lpEx === '?' ? 'Chưa biết' : lpEx; popF.elements.course.value = lpEx === '?' ? '' : lpKind === 'le' ? courseName() : lpKind === 'full' ? 'Trọn bộ ' + lpEx : '';
+      popF.elements.exam.value = lpEx === '?' ? 'Chưa biết' : lpEx; popF.elements.course.value = lpEx === '?' ? '' : lpKind === 'le' ? courseName() : lpKind === 'full' ? 'Trọn bộ ' + lpEx : lpAsk && lpAsk === lpCid ? 'Hỏi lịch mở ' + courseName() : '';
       var c = cart(), box = $('[data-lp-cart]', popEl);
       if (box && c) { box.classList.toggle('tv', !!c.tv); $('[data-lp-cart-name]', box).textContent = c.name; var sb = $('[data-lp-cart-sub]', box); sb.classList.toggle('err', !!lpCodeErr && !c.tv); if (c.tv) sb.textContent = c.sub || ''; else if (lpCodeErr) sb.textContent = lpCodeErr; else sb.innerHTML = why(c);
-        $('[data-lp-cart-price]', box).innerHTML = c.tv ? (TX.free || 'Miễn phí') : c.own && !c.eb ? esc(TX.ownPrice || 'Trả phần chênh lệch') : (c.base && c.price < c.base ? '<s>' + vndJ(c.base) + '</s> ' : '') + vndJ(c.price); }
+        $('[data-lp-cart-price]', box).innerHTML = c.tv ? (TX.free || 'Miễn phí') : c.own && !c.eb ? esc(TX.ownPrice || 'Trả phần chênh lệch') : (c.base && c.price < c.base ? '<s>' + vndJ(c.base) + '</s> ' : '') + (c.needEx ? (LD.from || 'Từ') + ' ' : '') + vndJ(c.price); }
+      /* Kỳ thi đang mở dần (LD.openEx, số buổi lấy từ app): nói rõ trước khi gửi đăng ký */
+      var opn = $('[data-lp-open]', popEl); if (opn) { var oo = (LD.open || {})[lpCid], ot = lpEx === '?' || (LD.openEx || []).indexOf(lpEx) < 0 ? '' : lpKind === 'le' ? (oo ? String(oo[0] ? LD.openPart : LD.openNone).replace('{khoa}', courseName()).replace('{so}', oo[0]).replace('{tong}', oo[1]) : '') : lpKind === 'full' && Object.keys(LD.open || {}).length ? String(LD.openFull).replace('{ky}', lpEx) : ''; opn.hidden = !ot; $('span', opn).textContent = ot; }
       var cr = $('[data-lp-code]', popEl); if (cr) { cr.classList.toggle('off', isTv()); $$('button,input', cr).forEach(function (x) { if (isTv()) x.tabIndex = -1; else x.removeAttribute('tabindex'); });
         $('.lp-code-ok', cr).hidden = !lpPromo; $('[data-lp-code-name]', cr).textContent = lpPromo ? lpPromo.code + (lpPromo.pct ? ' · giảm ' + lpPromo.pct + '%' : lpPromo.amount ? ' · giảm ' + vndJ(lpPromo.amount) : '') : '';
         if (lpPromo) { $('.lp-code-in', cr).hidden = true; $('[data-lp-code-ask]', cr).hidden = true; } }
-      var bt = $('[data-lp-btn]', popEl); if (bt) bt.textContent = isTv() ? (TX.btnTv || 'Gửi yêu cầu tư vấn') : (TX.btnBuy || 'Gửi đăng ký') + (c && !(c.own && !c.eb) ? ' · ' + vndJ(c.price) : '');
+      var bt = $('[data-lp-btn]', popEl); if (bt) bt.textContent = isTv() ? (TX.btnTv || 'Gửi yêu cầu tư vấn') : (TX.btnBuy || 'Gửi đăng ký') + (c && !c.needEx && !(c.own && !c.eb) ? ' · ' + vndJ(c.price) : '');
       setTimeout(popMore, 0);
     };
     var setEx = function (e, cid) {
@@ -656,6 +658,7 @@
       var sec = btn.closest('section[id]'), at = btn.dataset.src || (btn.closest('header') ? 'menu' : btn.closest('[data-fab]') ? 'nút nổi' : btn.closest('.eb-bar') ? 'thanh Early bird' : btn.closest('.hero-band') ? 'đầu trang' : sec ? sec.id : 'trang');
       return tx.replace(/\s+/g, ' ').trim().slice(0, 60) + ' @ ' + at;
     };
+    var lpAsk = ''; /* mở từ Hỏi lịch mở khóa: gửi kèm tên khóa */
     var popHist = false, popSkip = 0, popUnwind = false, popPend = false;
     var pushLp = function () { try { if (history.state && history.state.ci) history.replaceState({ lp: 1 }, ''); else history.pushState({ lp: 1 }, ''); popHist = true; } catch (x) { popHist = false; } };
     /* Ô tích Xem giá và chọn gói luôn (form gọn, anh duyệt 17/12): tích = mở rộng tại chỗ, bỏ tích = thu gọn; chữ đã gõ giữ nguyên. Mở rộng đẩy thêm mục lịch sử để nút Quay lại (điện thoại) thu về dạng gọn */
@@ -683,6 +686,7 @@
       if (ret && ret.focus) ret.focus({ preventScroll: true });
     };
     var popOpen = function (btn) {
+      lpAsk = btn && btn.dataset && btn.dataset.pop === 'tv' ? btn.dataset.course || '' : '';
       popPrev = btn; popEl.lastBtn = btn ? btnWhere(btn) : '';
       var srcF = btn && btn.closest && btn.closest('form[data-lead]');
       var exOver = ''; /* link Xem giá trong form trên trang: chép tên, số, kỳ thi đang chọn sang popup (không ghi lên nút) */
@@ -903,7 +907,7 @@
     $$('a[href="#hoc-phi"]').forEach(function (a) { if (a.closest('.nav,.jump,nav')) return; if (a.dataset.pm == null) { if (!/\/tháng|một khóa/.test(a.textContent)) return; a.dataset.pm = a.textContent; } a.textContent = on ? E.label + ': ' + (E.short || '') : a.dataset.pm; }); /* giá theo tháng không còn đúng khi đang 0đ */
     $$('[data-eb-alt]').forEach(function (el) { var best = !!el.closest('.best'); el.classList.toggle('b-f', !on && best); el.classList.toggle('b-r', !on && !best); el.classList.toggle('b-o', on); });
     $$('[data-eb-price]').forEach(function (el) {
-      var full = +el.getAttribute('data-eb-price'), kd = el.getAttribute('data-eb-kind'), v = on ? (kd === 'full' ? E.priceFull : kd === 'fullm' ? ebFullm(full) : E.price) : null;
+      var full = +el.getAttribute('data-eb-price'), kd = el.getAttribute('data-eb-kind'), v = on ? (kd === 'full' ? E.priceFull : kd === 'fullm' ? ebFullm(full) : E.price == null ? null : E.price + (+el.getAttribute('data-eb-add') || 0)) : null;
       if (el.dataset.per == null) el.dataset.per = (el.querySelector('small') || {}).textContent || '';
       var per = el.dataset.per ? ' <small>' + el.dataset.per + '</small>' : '';
       el.innerHTML = v != null && v < full ? '<s>' + vnd(full) + '</s> ' + vnd(v) + per : vnd(full) + per;

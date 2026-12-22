@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T01:30:57.597Z",
+ "syncedAt": "2026-12-22T02:01:45.856Z",
  "appVersion": "",
  "courses": [
   {
@@ -8,7 +8,7 @@
    "name": "Pre-VSTEP",
    "target": "A2",
    "altOf": "",
-   "soon": true,
+   "open": 24,
    "video": false,
    "sessions": 24,
    "mins": 120,
@@ -57,7 +57,7 @@
    "name": "VSTEP B1",
    "target": "B1",
    "altOf": "",
-   "soon": false,
+   "open": 27,
    "video": false,
    "sessions": 27,
    "mins": 120,
@@ -106,7 +106,7 @@
    "name": "VSTEP B2",
    "target": "B2",
    "altOf": "",
-   "soon": true,
+   "open": 36,
    "video": false,
    "sessions": 36,
    "mins": 120,
@@ -156,7 +156,7 @@
    "name": "VSTEP B1 Cấp tốc",
    "target": "B1",
    "altOf": "vstep-b1",
-   "soon": true,
+   "open": 0,
    "video": false,
    "sessions": 12,
    "mins": 120,
@@ -203,7 +203,7 @@
    "name": "VSTEP B2 Cấp tốc",
    "target": "B2",
    "altOf": "vstep-b2",
-   "soon": true,
+   "open": 0,
    "video": false,
    "sessions": 15,
    "mins": 120,
@@ -254,7 +254,7 @@
    "name": "APTIS A2",
    "target": "A2",
    "altOf": "",
-   "soon": true,
+   "open": 24,
    "video": false,
    "sessions": 24,
    "mins": 50,
@@ -300,7 +300,7 @@
    "name": "APTIS B1",
    "target": "B1",
    "altOf": "",
-   "soon": true,
+   "open": 24,
    "video": false,
    "sessions": 24,
    "mins": 55,
@@ -346,7 +346,7 @@
    "name": "APTIS B1 Fast Track",
    "target": "B1",
    "altOf": "aptis-b1",
-   "soon": true,
+   "open": 16,
    "video": false,
    "sessions": 16,
    "mins": 55,
@@ -383,7 +383,7 @@
    "name": "APTIS B2",
    "target": "B2",
    "altOf": "",
-   "soon": true,
+   "open": 24,
    "video": false,
    "sessions": 24,
    "mins": 55,
@@ -424,16 +424,16 @@
    "name": "TOEIC 450",
    "target": "450",
    "altOf": "",
-   "soon": true,
+   "open": 1,
    "video": true,
    "sessions": 20,
    "mins": 45,
    "minsText": "45",
    "perWeek": 4,
    "info": {
-    "from": "Dưới 300",
+    "from": "300",
     "to": "450",
-    "who": "Người mới bắt đầu hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm.",
+    "who": "Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Mới bắt đầu từ đầu thì nên học nền trước. Ngoài giờ trên app nên tự luyện thêm 30 phút mỗi ngày; kết quả tùy đầu vào và thời gian luyện.",
     "can": [
      "Chọn đúng từ loại theo vị trí trong câu",
      "Nghe ra người, việc và nơi chốn trong tranh",
@@ -443,7 +443,7 @@
     "focus": [
      "Ngữ pháp nền: từ loại, thì cơ bản, giới từ, đại từ",
      "Khoảng 600 từ công sở, mua bán, đi lại",
-     "Nghe tranh (Part 1) và hỏi – đáp (Part 2)",
+     "Nghe tranh (Part 1), hỏi – đáp (Part 2), hội thoại dễ (Part 3, 4)",
      "Điền câu (Part 5) theo vị trí từ loại"
     ],
     "checks": [
@@ -456,7 +456,7 @@
       "Đề rút gọn cuối khóa"
      ]
     ],
-    "next": "Lên khóa TOEIC 550 khi làm đúng từ 45% đề rút gọn cuối khóa ở cả Nghe và Đọc."
+    "next": "Lên khóa TOEIC 550 khi làm đúng khoảng 55% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo)."
    }
   },
   {
@@ -465,7 +465,7 @@
    "name": "TOEIC 550",
    "target": "550",
    "altOf": "",
-   "soon": true,
+   "open": 0,
    "video": true,
    "sessions": 20,
    "mins": 45,
@@ -497,7 +497,7 @@
       "Đề rút gọn cuối khóa"
      ]
     ],
-    "next": "Lên khóa TOEIC 650 khi làm đúng từ 55% đề rút gọn cuối khóa."
+    "next": "Lên khóa TOEIC 650 khi làm đúng khoảng 60% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo)."
    }
   },
   {
@@ -506,7 +506,7 @@
    "name": "TOEIC 650",
    "target": "650",
    "altOf": "",
-   "soon": true,
+   "open": 0,
    "video": true,
    "sessions": 24,
    "mins": 45,
@@ -538,7 +538,7 @@
       "Đề rút gọn cuối khóa"
      ]
     ],
-    "next": "Lên khóa TOEIC 750 khi làm đúng từ 65% đề rút gọn cuối khóa."
+    "next": "Lên khóa TOEIC 750 khi làm đúng khoảng 70% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo)."
    }
   },
   {
@@ -547,7 +547,7 @@
    "name": "TOEIC 750",
    "target": "750",
    "altOf": "",
-   "soon": true,
+   "open": 0,
    "video": true,
    "sessions": 24,
    "mins": 45,
@@ -579,7 +579,7 @@
       "Đề rút gọn cuối khóa"
      ]
     ],
-    "next": "Đăng ký thi khi làm đúng từ 75% đề rút gọn cuối khóa ở cả Nghe và Đọc."
+    "next": "Đăng ký thi khi làm đúng khoảng 80% đề rút gọn cuối khóa ở cả Nghe và Đọc (mức tham khảo)."
    }
   }
  ],
@@ -1210,6 +1210,12 @@
    "name": "Đọc to",
    "phase": 2,
    "desc": "Câu mẫu có giọng đọc mẫu. Học viên thu âm, app nhận giọng nói và chấm theo câu chuẩn."
+  },
+  {
+   "code": "VIDEO_BRANCH",
+   "name": "Video tương tác",
+   "phase": 2,
+   "desc": "Video YouTube dừng ở các mốc, câu hỏi trượt lên, trả lời xong video chạy tiếp theo nhánh của câu trả lời."
   }
  ],
  "titles": [
@@ -1412,6 +1418,7 @@
   "boltO": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>",
   "quote": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h6v6H6a2 2 0 0 1-2-2zM14 7h6v6h-4a2 2 0 0 1-2-2z\"/><path d=\"M10 13c0 3-1.5 4.5-4 5M20 13c0 3-1.5 4.5-4 5\"/></svg>",
   "play": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z\"/></svg>",
+  "pause": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/></svg>",
   "stop": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/></svg>",
   "gear": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>",
   "bank": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10l9-6 9 6\"/><path d=\"M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18\"/></svg>",
@@ -1426,7 +1433,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "88a4ce9e7a53a639e0bafc9c69d25eb0b0e5d69e",
+ "appCommit": "c0d4b818273daf67c7672b2cf251c4e2da854528",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

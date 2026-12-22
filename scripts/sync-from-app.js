@@ -49,6 +49,8 @@ const SHOTS = [
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
   ['luyen-tap-vstep', '#/luyen-tap'],
   ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
+  ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-1', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
+  ['toeic-khoa', '#/khoa-hoc/toeic-450'],
   ['so-tay', '#/so-tay'],
   /* Hỏi Mentor (gọi video, hàng chờ): chụp ở bản demo của app (không gọi máy chủ thật), đồng hồ đặt 10:05 giờ Việt Nam cho đúng giờ trực,
      Mentor vào trực cả 2 phòng, hàng trống (xếp hàng là vào ngay). Khối Mentor của web dùng ảnh này (mentorCard.img) */
@@ -73,7 +75,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     /* Trang giới thiệu khóa của app (admin app › Khóa học › Trang giới thiệu): popup Chi tiết khóa trên web đọc phần này */
     const info = (id) => { const I = (A.COURSE_INFO || {})[id]; if (!I) return null; const L = (x) => (Array.isArray(x) ? x : []).map(String).filter(Boolean);
       return { from: I.from || '', to: I.to || '', who: I.who || '', can: L(I.can), focus: L(I.focus), checks: (Array.isArray(I.checks) ? I.checks : []).filter((x) => Array.isArray(x) && x[1]).map((x) => [String(x[0] || ''), String(x[1])]), next: I.next || '' }; };
-    const courses = A.COURSES.map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, altOf: c.altOf || '', soon: c.content === false, video: c.format === 'video', /* soon: app gắn Sắp mở (chưa có bài); video: học bằng video tương tác */ /* khóa đi nhanh thay cho khóa altOf: Lập lộ trình không cộng nó vào lộ trình chính */ sessions: syl(c.id) || c.sessions, mins: A.sesMins ? A.sesMins(c) : A.lessonMins ? A.lessonMins(c.id) : 45, /* khóa có ghi cố định thời lượng buổi (admin app › Khóa học, vd 2 giờ theo chính sách sale) thì web ghi đúng số, không "~" */ minsText: +c.mins ? String(+c.mins) : '', perWeek: +c.perWeek || 0, info: info(c.id) }));
+    const courses = A.COURSES.map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, altOf: c.altOf || '', open: A.courseHasLessons && A.courseHasLessons(c) ? A.sessionsOf(c.id).length : 0, video: c.format === 'video', /* soon: app gắn Sắp mở (chưa có bài); video: học bằng video tương tác */ /* khóa đi nhanh thay cho khóa altOf: Lập lộ trình không cộng nó vào lộ trình chính */ sessions: syl(c.id) || c.sessions, mins: A.sesMins ? A.sesMins(c) : A.lessonMins ? A.lessonMins(c.id) : 45, /* khóa có ghi cố định thời lượng buổi (admin app › Khóa học, vd 2 giờ theo chính sách sale) thì web ghi đúng số, không "~" */ minsText: +c.mins ? String(+c.mins) : '', perWeek: +c.perWeek || 0, info: info(c.id) }));
     const count = (list) => list.reduce((m, t) => { const e = A.examOf(t); m[e] = (m[e] || 0) + 1; return m; }, {});
     const mockExam = (m) => (m.exam || 'VSTEP');
     const mocks = (A.MOCKS || []).reduce((m, t) => { const e = mockExam(t); m[e] = (m[e] || 0) + 1; return m; }, {});
@@ -185,12 +187,18 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
             try { await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 }); await p.waitForTimeout(500); } catch (e) { throw new Error('APTIS: không chọn được kỳ thi APTIS ở ' + route + ' (app đổi cách chọn kỳ thi?). Dừng để không chụp nhầm ảnh VSTEP.'); }
             if (await p.locator('[data-ex=APTIS][aria-pressed=true]').count() === 0) throw new Error('APTIS: đã bấm nhưng app chưa chuyển sang APTIS ở ' + route);
           }
+          if (act === 'tvideo') {
+            const ok = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await ok.isVisible().catch(() => false)) await ok.click();
+            await p.locator('.tv-cover').click();
+            await p.waitForSelector('.tv-ask:not([hidden]) .opt', { timeout: 40000 }); await p.waitForTimeout(600);
+            await p.evaluate(() => { const s = document.querySelector('.tv-stage'); window.scrollBy(0, s.getBoundingClientRect().top - 150); });
+          }
           if (act === 'doc') {
             if (mob) await p.getByText('Câu hỏi').first().click();
             await p.getByText('It almost doubled.').click();
             if (mob) { await p.waitForTimeout(400); await p.getByRole('button', { name: /Đoạn 2/ }).first().click(); }
           }
-        } catch (e) { if (act === 'aptis') throw e; console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
+        } catch (e) { if (act === 'aptis' || act === 'tvideo') throw e; console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
         await p.waitForTimeout(700);
         await p.screenshot({ path: path.join(tmp, `${mode}__${name}.png`) });
       }

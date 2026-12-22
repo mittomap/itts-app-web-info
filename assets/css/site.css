@@ -1390,3 +1390,11 @@ body.fab-tuck .fab:not(.open){opacity:0;transform:translateY(12px);pointer-event
 @media (max-width:900px){.devices::before{inset:-4px -16px -16px}}
 @media (max-width:700px){.buddy .big::before{inset:-24px -48px -8px}}
 @media (max-width:640px){.stage:not(.gm)::before,.lan-v2pic::before,.lan-v5pic::before{display:none}}
+.gd-steps li.vt-act{padding:0;flex:none;flex-wrap:wrap;gap:10px 14px}
+.vt-feat{padding-top:0}
+.fmt td:first-child .ico{display:grid;gap:0}
+.vt-feat .gd-steps .ico svg{margin:0;color:inherit;width:22px;height:22px}
+.lp-open{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;background:var(--ambT);color:var(--amb);font-size:14px;line-height:1.45}
+.lp-open[hidden]{display:none}.lp-open svg{flex:none;margin-top:2px}
+.foot a{overflow-wrap:anywhere}
+@media (min-width:641px) and (max-width:980px){.g3.exams{grid-template-columns:1fr}}

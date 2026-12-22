@@ -2,11 +2,12 @@
 
 > **Bắt đầu ở đây:** [CLAUDE.md](CLAUDE.md) (lệnh, quy trình đẩy) và [docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md) (bản đồ file, việc gì sửa ở đâu). App học, admin app, Cổng Mentor là repo khác: `mittomap/itts-appweb`.
 
-Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** (khóa VSTEP và APTIS), dùng để chạy quảng cáo và lên Google. Mọi trang là HTML dựng sẵn, đăng lên **thetutors.edu.vn** (Vercel) và GitHub Pages (bản dự phòng). Từ 16/12/2026 có thêm **máy chủ API nhỏ** trên chính Vercel (`/api`, database Postgres của Vercel) cho 3 việc: đăng nhập Quản trị web, lưu form Đăng ký tư vấn, lưu nháp và xuất bản nội dung. Xem mục "Máy chủ API".
+Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** (khóa VSTEP, APTIS và TOEIC), dùng để chạy quảng cáo và lên Google. Mọi trang là HTML dựng sẵn, đăng lên **thetutors.edu.vn** (Vercel) và GitHub Pages (bản dự phòng). Từ 16/12/2026 có thêm **máy chủ API nhỏ** trên chính Vercel (`/api`, database Postgres của Vercel) cho 3 việc: đăng nhập Quản trị web, lưu form Đăng ký tư vấn, lưu nháp và xuất bản nội dung. Xem mục "Máy chủ API".
 
 - Trang chủ chung: `/`
 - Trang đích VSTEP: `/vstep/`
 - Trang đích APTIS: `/aptis/`
+- Trang đích TOEIC: `/toeic/` (22/12/2026: giá riêng, khối Video tương tác, khóa đang mở dần; cách dựng: `docs/luong/trang-ban-hang.md` › Nhiều kỳ thi)
 - Chính sách bảo mật: `/chinh-sach-bao-mat/`
 - Landing chạy quảng cáo: `/landing/<đường dẫn>/` (đang có v1 … v5; noindex; thêm, sửa, ẩn ở Quản trị web › Landing quảng cáo; xem `docs/landing-quang-cao.md`)
 
@@ -27,8 +28,8 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin app › Trải nghiệm học viên › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`). Chỉ trải quanh vùng hình (ảnh app `.devices`, `.stage`, hình bé `.buddy .big`, ảnh landing v2/v5), không sau chữ, nút (app docs/10 mục 35, 18/12/2026) |
 | Bộ line icon | `A.icon` |
-| 12 ảnh máy tính + 12 ảnh điện thoại (gồm Sổ tay, Hỏi Mentor) | chụp thật từ app (tài khoản mẫu; ảnh APTIS chụp khi học viên mẫu có thêm khóa APTIS), ẩn nút sửa trực tiếp, bánh răng Quản trị và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
-| 11 clip thao tác (học một buổi, đọc hiểu, sổ câu sai, lộ trình, thi thử VSTEP + APTIS; điện thoại và máy tính) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
+| 14 ảnh máy tính + 14 ảnh điện thoại (gồm Sổ tay, Hỏi Mentor, video tương tác TOEIC) | chụp thật từ app (tài khoản mẫu; ảnh APTIS chụp khi học viên mẫu có thêm khóa APTIS), ẩn nút sửa trực tiếp, bánh răng Quản trị và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
+| 12 clip thao tác (video tương tác TOEIC, học một buổi, đọc hiểu, sổ câu sai, lộ trình, thi thử VSTEP + APTIS; điện thoại và máy tính) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |
 | 6 module mua thêm, danh hiệu | `A.MODULES`, `A.COURSE_TITLES` |
 | Cỡ hiển thị trên máy tính (zoom 90% như app, màn từ 1024px; điện thoại giữ cỡ gốc) | admin app › Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom` → `uiZoom` trong `src/app-data.json`; sau khi trang tải xong web đọc thêm bản đang chạy của app). Áp bằng `zoom` trên thẻ `html` (script đầu trang trong `scripts/render.js`, `window.ITTS_ZOOM`); CSS mới tránh `vh`/`vw` trần cho chiều cao, đặt vị trí theo số đo thì chia mức zoom. Trình duyệt đã tự thu nhỏ (Ctrl −, tỉ lệ màn hình nhỏ) thì web bớt phần thu 90% như app (16/12/2026); chữ nhỏ nhất 12px, theo docs/10 của repo app |
@@ -140,7 +141,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 
 Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về toàn bộ trang, chạy được cả trong Node (`scripts/build.js` ghi file) lẫn trình duyệt (khung xem trước admin). `env.edit` gắn `data-ck` vào chữ để bấm là nhảy tới ô sửa. Chữ trong nội dung dùng được `**đậm**`, `*nghiêng*`, `[chữ](link)` và các biến tự điền số thật của app: `{brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {exOr} {hotline} {zalo} {titles} {branches} {courseNames} {privacy} {discount}`.
 
-Không sửa tay `index.html`, `vstep/`, `aptis/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
+Không sửa tay `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
 
 ## Máy chủ API (`/api`, từ 16/12/2026)
 

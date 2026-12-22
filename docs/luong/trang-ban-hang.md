@@ -2,7 +2,7 @@
 
 > Luồng của repo [web]. Bảng chọn luồng, file dùng chung: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy. Repo CÔNG KHAI: không ghi bí mật.
 
-Trang chủ, trang từng kỳ thi (`/vstep/`, `/aptis/`), học phí, lập lộ trình, popup đăng ký, landing. Nội dung và cách bán **theo app**: app có gì web nói nấy.
+Trang chủ, trang từng kỳ thi (`/vstep/`, `/aptis/`, `/toeic/`), học phí, lập lộ trình, popup đăng ký, landing. Nội dung và cách bán **theo app**: app có gì web nói nấy.
 
 ## File
 
@@ -19,7 +19,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | Muốn đổi | Sửa ở |
 |---|---|
 | Chữ, ảnh, bật tắt khối, học thử, landing | Quản trị web (`src/noi-dung.json`) + ô tương ứng trong `assets/admin/admin.js` nếu là trường mới |
-| Hỏi đáp | `faq` (chung) và `exams.<VSTEP\|APTIS>.faq` (riêng trang kỳ thi) trong `src/noi-dung.json`; tên chủ đề `sections.hoi-dap.groupNames` |
+| Hỏi đáp | `faq` (chung) và `exams.<VSTEP\|APTIS\|TOEIC>.faq` (riêng trang kỳ thi) trong `src/noi-dung.json`; tên chủ đề `sections.hoi-dap.groupNames` |
 | Bố cục một khối / trang / landing | `scripts/render.js` (+ `site.css`, `site.js` nếu có tương tác) |
 | Chữ popup đăng ký, form | `leadPop`, `leadForm` trong `src/noi-dung.json` (Quản trị web › Khối giá & đăng ký › Popup & form đăng ký); câu dự phòng ở `popBlock` trong `render.js`; ý "Chưa chắc, cần tư vấn" để trống thì lấy `A.CONSULT` của app (admin app › Bán hàng › Được tư vấn trước) |
 | Hành vi popup, form, học thử, lập lộ trình, Early bird trên trang | `assets/js/site.js` |
@@ -28,25 +28,20 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
 | Thời lượng buổi cố định của khóa (vd VSTEP 2 giờ, 3 buổi/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/buổi" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
 
-## Thêm kỳ thi thứ 3 (TOEIC): chỗ đang viết cứng VSTEP, APTIS
+## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
 
-Kiểm 22/12/2026. Tìm lại: `grep -nE "'VSTEP', 'APTIS'|=== 'APTIS'|=== 'VSTEP'" scripts/*.js assets/js/site.js assets/admin/admin.js | cut -c1-180`. Nên đổi thành một danh sách kỳ thi chung lấy từ dữ liệu app.
+Danh sách kỳ thi: `EXS` trong `render.js` (và `EXS` trong `assets/admin/admin.js`), chỉ hiện kỳ thi app có khóa **và** `src/noi-dung.json` có `exams.<KỲ THI>`. Code mới dùng `EXS`, `EXTX('hay'|'và')`, biến `{exList}` `{exAnd}`; không viết cứng hai kỳ thi.
 
-| File | Chỗ |
+| Việc | Ở đâu |
 |---|---|
-| `scripts/sync-from-app.js` | `formats` chỉ lấy `VSTEP_FORMAT`, `APTIS_FORMAT`; ảnh theo kỳ thi trong `SHOTS` |
-| `scripts/render.js` | `appLink` (`?ky=`), `ST`, `ALL` (cộng số buổi, đề của hai kỳ thi), `popBlock`, `exAlt` (kỳ thi "còn lại"), `plannerBlock`, `NAV`, chân trang, `home` (hai thẻ kỳ thi), `pages` (danh sách trang), landing |
-| `src/noi-dung.json` | `exams.<KỲ THI>`, `nav`, câu có chữ "VSTEP, APTIS" (SEO, chia sẻ, landing) |
-| `assets/js/site.js` | Chọn khóa theo `utm_campaign`, kỳ thi của landing (`lpEx`) |
-| `assets/admin/admin.js` | Mục Trang theo kỳ thi, `EXAM_OPT`, `PAGE_NAME`, danh sách trang xem trước, `IMGS`, `IMG_NAME` |
-| `scripts/dong-goi.js` (`PUBLIC`), `scripts/kiem-tra.js` (`PAGES`), `server/app.js` (`RESERVED`), `vercel.json` (hai luật có `vstep\|aptis`) | Thêm đường dẫn `toeic` |
-| `.github/workflows/dong-bo-app.yml` (kiểm trang sau khi đăng), `scripts/suc-khoe.js`, `scripts/viec-kem-theo.js` (`GEN`) | Danh sách trang: thiếu thì `/toeic/` hỏng mà không ai báo |
-| `scripts/record-clips.js` | Clip thi thử theo kỳ thi |
-| `CLAUDE.md`, `luong/dong-bo-app.md` | Thêm `toeic/` vào danh sách file SINH RA |
+| Giá riêng của một kỳ thi (TOEIC) | App: `priceBy` trong `A.APP_PLANS`; web chép sang `plans[].by`. `render.js`: `priceEx`, `PLANS(ex)`, `B0(ex)`, `BM(ex)`; `OWNP` = kỳ thi có giá riêng, `BASE` = kỳ thi dùng giá chung. `site.js`: `setOf`, `ebP` (Early bird giảm cùng số tiền cho mọi kỳ thi, như app) |
+| Kỳ thi đang mở dần | `exams.<kỳ thi>.byOpen`: thẻ khóa ghi "Đã mở {so}/{tong} buổi" hoặc "Sắp mở", nút "Hỏi lịch mở khóa", popup nhắc trước khi gửi, JSON-LD `PreOrder`. Số buổi: `courses[].open` (app đang có) |
+| Chữ chung nhưng một kỳ thi cần câu khác | `exams.<kỳ thi>.over` = danh sách `{ k: đường dẫn chữ chung, v: câu riêng, n: tên gợi nhớ }`, `examPage` thay tạm lúc dựng trang đó |
+| Ẩn khối trên một trang kỳ thi | `exams.<kỳ thi>.hide` (mã khối trong `sections`); câu hỏi đáp chung: ô `skip` |
+| Khối Video tương tác | `exams.<kỳ thi>.video`, `videoSec` trong `render.js`; clip `video-toeic-dien-thoai` |
+| Landing không chọn kỳ thi | Chỉ nói, chỉ cộng số liệu các kỳ thi `BASE` (`LANST`) |
 
-**Giá:** app đang có một bảng giá chung cho mọi kỳ thi, `sync-from-app.js` cũng chỉ chép một bảng. App thêm giá riêng theo kỳ thi thì sửa `plans`, `bundles` ở đó, rồi `plansBlock`, `popBlock`, `plannerBlock`.
-
-App phải có khóa TOEIC trên `main` và đã build trước, rồi web mới lấy được dữ liệu (`luong/dong-bo-app.md`). Khóa, giá app chưa có thì web không ghi.
+Thêm kỳ thi thứ 4: app có khóa trên `main` đã build; thêm `exams.<KỲ THI>`, `nav`; thêm vào `EXS` (render.js, admin.js), `sync-from-app.js` (ảnh `SHOTS`), `scripts/dong-goi.js` (`PUBLIC`), `scripts/kiem-tra.js` (`PAGES`), `scripts/suc-khoe.js`, `scripts/viec-kem-theo.js` (`GEN`), `server/app.js` (`RESERVED`), `vercel.json`, `.github/workflows/dong-bo-app.yml`. Khóa, giá app chưa có thì web không ghi.
 
 ## Docs
 

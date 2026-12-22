@@ -18,13 +18,15 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets/video');
 const ONLY = process.argv[3];
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
   const f = path.join(APP, u === '/' ? 'index.html' : u);
   if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
-  fs.createReadStream(f).pipe(res);
+  /* Trả từng khoảng (Range): thiếu thì video trong app không tua được sang đoạn khác */
+  const size = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(req.headers.range || ''), from = m ? +m[1] : 0, to = m && m[2] ? +m[2] : size - 1;
+  res.writeHead(m ? 206 : 200, Object.assign({ 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Content-Length': to - from + 1 }, m ? { 'Content-Range': `bytes ${from}-${to}/${size}` } : {}));
+  fs.createReadStream(f, { start: from, end: Math.max(from, to) }).pipe(res);
 });
 const HIDE = '.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,a[href*="admin"]{display:none!important}';
 /* Ngón tay ảo: chấm tròn đi tới chỗ bấm, có gợn sóng khi chạm */
@@ -150,6 +152,23 @@ const CLIPS = {
       if (await p.locator('[data-ex=APTIS][aria-pressed=true]').count() === 0) throw new Error('APTIS: app chưa chuyển sang APTIS');
       await p.locator('a', { hasText: 'Vào thi' }).first().click(); await p.waitForTimeout(1200);
       await mockRun(p, r);
+    }
+  },
+  /* TOEIC (22/12/2026): video chạy, dừng ở câu hỏi, trả lời sai, video rẽ sang đoạn giảng lại (khối Video tương tác trang TOEIC, ảnh dien-thoai/toeic-video).
+     Đoạn video 14 giây chạy nhanh hơn sau 2 giây đầu cho clip gọn */
+  'video-toeic-dien-thoai': {
+    mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-1',
+    async steps(p, r) {
+      const hint = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await hint.isVisible().catch(() => false)) await hint.click();
+      await p.evaluate(() => window.scrollBy(0, document.querySelector('.tv-stage').getBoundingClientRect().top - 150));
+      await r.hold(500);
+      await r.tap(p.locator('.tv-cover')); await r.hold(2000);
+      await p.evaluate(() => { const v = document.querySelector('.tv-vid video'); if (v) v.playbackRate = 6; });
+      await p.waitForSelector('.tv-ask:not([hidden]) .opt', { timeout: 40000 }); await r.hold(1300);
+      await r.tap(p.locator('.tv-ask .opt').first()); await r.hold(400);
+      await r.tap(p.locator('[data-tv-a=send]')); await r.hold(2000);
+      await p.evaluate(() => { const v = document.querySelector('.tv-vid video'); if (v) v.playbackRate = 1; });
+      await r.tap(p.locator('[data-tv-a=next]')); await r.hold(3000);
     }
   },
   'so-cau-sai-dien-thoai': {

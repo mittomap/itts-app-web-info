@@ -109,7 +109,7 @@
  "exams": {
   "VSTEP": {
    "seoTitle": "Luyện thi VSTEP online: Pre-VSTEP, B1, B2, khóa cấp tốc | App ITTs",
-   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa Pre-VSTEP, B1, B2, B1 Cấp tốc và B2 Cấp tốc, {sessions} buổi học, {practice} đề luyện Nghe Đọc Viết Nói, thi thử quy đổi điểm Nghe, Đọc.",
+   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa Pre-VSTEP, B1, B2 và Cấp tốc, {sessions} buổi học, {practice} đề luyện 4 kỹ năng, thi thử quy đổi điểm Nghe, Đọc.",
    "shareTitle": "Cần VSTEP B1, B2? Luyện đúng dạng đề trên app",
    "shareDesc": "Lộ trình Pre-VSTEP, B1, B2, B1 Cấp tốc, B2 Cấp tốc; {practice} đề luyện 4 kỹ năng, thi thử bấm giờ có quy đổi điểm Nghe, Đọc.",
    "ogTag": "Luyện thi VSTEP",
@@ -605,7 +605,7 @@
   },
   "TOEIC": {
    "seoTitle": "Luyện thi TOEIC 450, 550, 650, 750 bằng video tương tác | App ITTs",
-   "seoDesc": "Luyện TOEIC Nghe và Đọc theo điểm cần đạt: 450, 550, 650, 750. Học bằng video có câu hỏi xen giữa, sai chỗ nào được giảng lại chỗ đó. Từ {leFrom} một khóa.",
+   "seoDesc": "Luyện TOEIC Nghe và Đọc theo điểm cần đạt: 450, 550, 650, 750. Video dừng lại hỏi, sai thì giảng lại. Khóa đang mở dần, có buổi mẫu xem trước.",
    "shareTitle": "Luyện TOEIC theo điểm bạn cần: 450, 550, 650, 750",
    "shareDesc": "Video dừng lại hỏi bạn, sai chỗ nào giảng lại đúng chỗ đó. Chọn điểm cần đạt, xem lộ trình và học phí.",
    "ogTag": "Luyện thi TOEIC",
@@ -620,11 +620,11 @@
    "checks": [
     "Sai chỗ nào, video giảng lại đúng chỗ đó",
     "[Học phí từ {leFrom} một khóa](#hoc-phi)",
-    "Khóa đang mở dần từng buổi, tư vấn viên báo khi có bài"
+    "Đang mở dần: có buổi mẫu TOEIC 450 để xem trước"
    ],
    "imgLaptop": "may-tinh/toeic-video",
    "imgPhone": "dien-thoai/toeic-video",
-   "card": "Bài thi Nghe và Đọc của ETS, thang 10–990 điểm, hay dùng khi xét tốt nghiệp và xin việc.",
+   "card": "Bài thi Nghe và Đọc của ETS, thang 10–990 điểm; nhiều trường, công ty dùng để xét tốt nghiệp, tuyển dụng.",
    "stats": [
     {
      "n": "4",
@@ -632,34 +632,34 @@
     },
     {
      "n": "{sessions}",
-     "t": "buổi trong cả lộ trình"
+     "t": "buổi theo lộ trình, đang mở dần"
     },
     {
      "n": "45 phút",
-     "t": "mỗi buổi, 4 buổi một tuần"
+     "t": "dự kiến mỗi buổi, 4 buổi một tuần"
     },
     {
      "n": "7 phần",
-     "t": "của đề Nghe và Đọc, đi từ dễ đến khó"
+     "t": "của đề Nghe và Đọc, 200 câu"
     }
    ],
    "video": {
     "on": true,
     "eyebrow": "Video tương tác",
-    "h2": "Video hỏi, bạn trả lời, video chạy tiếp theo bạn",
-    "p": "Không chỉ ngồi xem. Đến chỗ cần nhớ, video dừng lại để bạn tự làm.",
+    "h2": "Sai câu nào, xem lại đúng đoạn đó",
+    "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có một buổi mẫu, chưa có tiếng.",
     "steps": [
      {
       "icon": "play",
       "tone": "b",
       "h": "Xem một đoạn ngắn",
-      "p": "Giảng viên giải thích một ý, kèm ví dụ đúng dạng đề TOEIC."
+      "p": "Mỗi đoạn giải thích một ý, kèm ví dụ đúng dạng đề TOEIC."
      },
      {
       "icon": "help",
       "tone": "p",
       "h": "Video dừng, câu hỏi trượt lên",
-      "p": "Bạn chọn đáp án ngay trên video, không phải chuyển sang trang khác."
+      "p": "Câu hỏi hiện ngay dưới video, bạn trả lời luôn, không phải chuyển trang."
      },
      {
       "icon": "next",
@@ -669,15 +669,20 @@
      }
     ],
     "img": "dien-thoai/toeic-video",
-    "alt": "Video TOEIC trong app đang dừng, câu hỏi trượt lên để học viên trả lời"
+    "alt": "Video TOEIC trong app đang dừng, câu hỏi trượt lên để học viên trả lời",
+    "btn": "Xem buổi mẫu trong app",
+    "hash": "#/khoa-hoc/toeic-450/buoi-1",
+    "btnNote": "Khoảng 2 phút, không cần đăng ký"
    },
-   "coursesH2": "Bạn cần TOEIC bao nhiêu điểm?",
-   "coursesP": "Chọn khóa theo điểm cần đạt. Chưa tới mức đầu vào của khóa thì bắt đầu từ khóa thấp hơn.",
+   "coursesH2": "Chọn khóa theo điểm đang có",
+   "coursesP": "Mỗi khóa ghi điểm nên có khi bắt đầu. Các mốc để tham khảo.",
    "formatH2": "Đề TOEIC Nghe và Đọc: 200 câu trong 120 phút",
-   "formatP": "Các khóa đi lần lượt qua đủ 7 phần này.",
+   "formatP": "Khóa 450 học Part 1 đến 5 và Part 7; từ khóa 550 có thêm Part 6.",
    "priceH2": "Học một mức điểm hay cả lộ trình TOEIC?",
-   "priceP": "Học phí TOEIC tính riêng, trả một lần cho cả thời hạn.",
-   "hide": ["lap-lo-trinh", "dan-buoc",
+   "priceP": "Học phí riêng cho TOEIC, trả một lần. Khóa đang mở dần, bạn hỏi lịch mở bài trước khi thanh toán.",
+   "hide": [
+    "lap-lo-trinh",
+    "dan-buoc",
     "van-de",
     "xem-app",
     "tinh-nang",
@@ -694,7 +699,12 @@
     {
      "g": 1,
      "q": "Khóa TOEIC đã học được ngay chưa?",
-     "a": "Các khóa đang mở dần từng buổi. Khóa có nhãn Sắp mở là chưa đủ bài. Bạn để lại số Zalo, tư vấn viên nói rõ khóa đã mở tới đâu trước khi bạn thanh toán."
+     "a": "Chưa đủ buổi. Các khóa đang mở dần, thẻ từng khóa ghi rõ đã mở bao nhiêu buổi, nhãn Sắp mở là chưa có buổi nào. Bạn xem trước buổi mẫu của TOEIC 450, rồi hỏi tư vấn viên lịch mở bài trước khi thanh toán."
+    },
+    {
+     "g": 1,
+     "q": "Học bao lâu thì xong một khóa?",
+     "a": "Theo nhịp 4 buổi một tuần: khóa 20 buổi khoảng 5 tuần, khóa 24 buổi khoảng 6 tuần, chưa tính giờ tự luyện. Con số này áp dụng khi khóa đã mở đủ buổi."
     },
     {
      "g": 2,
@@ -704,14 +714,34 @@
     {
      "g": 2,
      "q": "Tôi nên bắt đầu từ mức nào?",
-     "a": "Dưới 300 điểm hoặc mới học lại thì bắt đầu từ TOEIC 450. Đang khoảng 400 đến 450 thì vào TOEIC 550, khoảng 500 đến 550 vào TOEIC 650, khoảng 600 đến 650 vào TOEIC 750. Chưa thi bao giờ thì nhắn Zalo để được hướng dẫn."
+     "a": "Lấy điểm gần nhất của bạn: dưới 400 vào TOEIC 450, từ 400 vào 550, từ 500 vào 650, từ 600 vào 750. Mới học từ đầu thì nên học nền trước (phát âm, câu đơn, từ thông dụng). Chưa thi bao giờ thì nhắn Zalo để được hướng dẫn. Các mốc này để tham khảo."
+    },
+    {
+     "g": 2,
+     "q": "Trường tôi cần TOEIC 2 hay 4 kỹ năng?",
+     "a": "Tùy nơi nhận: có nơi chỉ cần Nghe và Đọc, có nơi cần thêm Nói và Viết. Bạn xem thông báo chuẩn đầu ra trước khi chọn. Khóa ở đây chỉ luyện Nghe và Đọc."
+    },
+    {
+     "g": 2,
+     "q": "Trong app có đề thi thử TOEIC chưa?",
+     "a": "Chưa. App hiện chưa có đề luyện, đề thi thử và phần đăng ký thi TOEIC. Câu hỏi trong bài do trung tâm soạn theo dạng câu của đề, không phải đề chính thức."
+    },
+    {
+     "g": 2,
+     "q": "Học xong có chắc đạt điểm mình cần không?",
+     "a": "Không ai bảo đảm được điểm thi thay bạn; kết quả tùy đầu vào và thời gian luyện. Trước ngày thi, bạn nên làm vài đề đủ 200 câu có bấm giờ từ sách luyện đề để biết phần nào còn yếu."
+    },
+    {
+     "g": 3,
+     "q": "Nên mua Khóa lẻ hay Trọn bộ?",
+     "a": "Cần lên một mức (ví dụ đang 450, cần 550) thì Khóa lẻ là đủ. Cần đi từ 450 lên 650, 750 thì Trọn bộ lợi hơn. Khóa đang mở dần, bạn hỏi lịch mở bài trước khi chọn."
     }
    ],
    "courses": [
     {
      "id": "toeic-450",
-     "out": "Xây nền, từ dưới 300 điểm",
-     "desc": "Lấy lại ngữ pháp, từ vựng công sở cơ bản và làm chắc Part 1, 2, 5.",
+     "out": "Xây nền, từ khoảng 250–350 điểm",
+     "desc": "Lấy lại ngữ pháp, từ vựng công sở cơ bản và làm chắc Part 1, 2, 5, làm quen Part 3, 4, 7.",
      "main": false
     },
     {
@@ -734,12 +764,12 @@
     }
    ],
    "gameH2": "Làm thử vài câu TOEIC ngay trên trang này",
-   "gameP": "Điền câu Part 5 và hỏi đáp Part 2, đúng dạng đề TOEIC.",
+   "gameP": "Câu ngắn để làm quen ngữ pháp, từ vựng Part 5 và cách trả lời Part 2.",
    "game": {
     "setNames": [
      "Part 5: từ loại",
      "Part 5: từ vựng",
-     "Part 2: hỏi đáp"
+     "Part 2: hỏi đáp (bản đọc)"
     ],
     "items": [
      {
@@ -748,12 +778,13 @@
       "set": 1,
       "q": "The manager gave a very ___ presentation at the meeting.",
       "opts": [
-       "clear",
        "clearly",
-       "clarity"
+       "clear",
+       "clarity",
+       "clearness"
       ],
-      "a": 0,
-      "why": "Trước danh từ **presentation** cần tính từ: clear."
+      "a": 1,
+      "why": "Sau **very** và trước danh từ **presentation** cần tính từ: clear."
      },
      {
       "t": "pick",
@@ -761,18 +792,19 @@
       "set": 1,
       "q": "Please read the contract ___ before you sign it.",
       "opts": [
-       "carefully",
        "careful",
-       "care"
+       "care",
+       "carefully",
+       "careless"
       ],
-      "a": 0,
-      "why": "Bổ nghĩa cho động từ **read** cần trạng từ: carefully."
+      "a": 2,
+      "why": "Từ cần điền nói rõ đọc như thế nào, nên là trạng từ: carefully."
      },
      {
       "t": "gap",
       "on": true,
       "set": 1,
-      "text": "The new {manager*|manage|manageable} will {arrive*|arrival|arriving} on Monday morning.",
+      "text": "The new {manage|manager*|manageable} will {arrival|arriving|arrive*} on Monday morning.",
       "why": "Sau **the new** cần danh từ; sau **will** là động từ nguyên mẫu."
      },
      {
@@ -789,11 +821,12 @@
       "set": 2,
       "q": "The meeting has been ___ until next Friday because the director is away.",
       "opts": [
-       "postponed",
        "reminded",
-       "invited"
+       "invited",
+       "attended",
+       "postponed"
       ],
-      "a": 0,
+      "a": 3,
       "why": "postpone: hoãn lại. The meeting has been postponed: cuộc họp bị hoãn."
      },
      {
@@ -813,7 +846,7 @@
       "on": true,
       "set": 2,
       "ask": "Chọn từ hợp nghĩa",
-      "text": "To get a full {refund*|receipt|salary}, please return the item with the original {receipt*|refund|discount}.",
+      "text": "To get a full {receipt|refund*|salary}, please return the item with the original {discount|refund|receipt*}.",
       "why": "refund: tiền hoàn lại; receipt: biên lai mua hàng."
      },
      {
@@ -822,11 +855,12 @@
       "set": 2,
       "q": "We are looking for a candidate with at least two years of ___.",
       "opts": [
-       "experience",
        "experiment",
-       "expense"
+       "experience",
+       "expense",
+       "expert"
       ],
-      "a": 0,
+      "a": 1,
       "why": "experience: kinh nghiệm. experiment là thí nghiệm, expense là chi phí."
      },
      {
@@ -835,11 +869,11 @@
       "set": 3,
       "q": "When does the store open?",
       "opts": [
-       "At nine o'clock.",
        "On the second floor.",
-       "Yes, it does."
+       "Yes, it does.",
+       "At nine o'clock."
       ],
-      "a": 0,
+      "a": 2,
       "why": "Hỏi **When** thì trả lời thời gian. Câu hỏi Wh- không trả lời bằng Yes, No."
      },
      {
@@ -853,7 +887,7 @@
        "Next to the printer."
       ],
       "a": 0,
-      "why": "Hỏi **Who** thì trả lời người. “too large” là bẫy âm gần giống charge."
+      "why": "Hỏi **Who** thì trả lời người. **large** nghe gần giống **charge**, là bẫy âm."
      },
      {
       "t": "tf",
@@ -869,15 +903,84 @@
       "set": 3,
       "q": "Would you like tea or coffee?",
       "opts": [
-       "Coffee, please.",
        "Yes, I would.",
+       "Coffee, please.",
        "At the café."
       ],
-      "a": 0,
-      "why": "Câu hỏi chọn một trong hai: trả lời bằng thứ mình chọn."
+      "a": 1,
+      "why": "Câu hỏi chọn một trong hai thường không trả lời Yes, No, mà nêu thứ mình chọn."
      }
     ]
-   }
+   },
+   "byOpen": true,
+   "imgLaptopAlt": "Buổi học video TOEIC trong app, video đang dừng để hỏi",
+   "over": [
+    {
+     "n": "Mentor: lời dẫn",
+     "k": "mentorCard.p",
+     "v": "Bí câu nào, chưa rõ vì sao đáp án sai? Xếp hàng gọi video với Mentor ngay trong app, {mentorHours} mỗi ngày."
+    },
+    {
+     "n": "Mentor: câu dưới tiêu đề khối",
+     "k": "sections.mentor-them.p",
+     "v": "Cần người kèm thì chọn Trọn bộ + Mentor: {thangMentor} tháng hỏi bài không giới hạn lượt."
+    },
+    {
+     "n": "Mentor: tiêu đề",
+     "k": "mentorCard.h",
+     "v": "Mentor giải thích câu bạn làm sai"
+    },
+    {
+     "n": "Mentor: ý thứ ba",
+     "k": "mentorCard.points.2",
+     "v": "Giải thích câu sai: ngữ pháp, từ vựng, cách nghe, cách tìm ý"
+    },
+    {
+     "n": "Mentor: nhãn trên ảnh",
+     "k": "mentorCard.chip2",
+     "v": "Giải thích câu sai"
+    },
+    {
+     "n": "Mentor: dòng dưới giá",
+     "k": "mentorCard.offerSub",
+     "v": "Hỏi bài không giới hạn lượt trong {thangMentor} tháng"
+    },
+    {
+     "n": "Học phí: ý của gói có Mentor",
+     "k": "sections.hoc-phi.fullmItems.1",
+     "v": "Hỏi bài với Mentor không giới hạn lượt, trong giờ Mentor"
+    },
+    {
+     "n": "Học phí: quà module",
+     "k": "sections.hoc-phi.fullItems.2",
+     "v": "Tặng {quaModule} module luyện thêm, như từ vựng, nghe chép chính tả"
+    },
+    {
+     "n": "Học phí: nhãn thẻ Trọn bộ (dấu - để ẩn)",
+     "k": "sections.hoc-phi.bestTag",
+     "v": "-"
+    },
+    {
+     "n": "Học thử: lời kết",
+     "k": "game.endText",
+     "v": "Trong app, buổi mẫu TOEIC 450 có video dừng lại hỏi bạn và bài luyện Part 5. Xong mỗi phần, bạn nhận được danh hiệu:"
+    },
+    {
+     "n": "Chi tiết khóa: mục kiểm tra",
+     "k": "sections.khoa-hoc.ciChecks",
+     "v": "Bài kiểm tra trong lộ trình (dự kiến)"
+    },
+    {
+     "n": "Form: gợi ý ghi chú",
+     "k": "leadForm.notePlaceholder",
+     "v": "Ví dụ: thi tháng 3, đang khoảng 400, cần 550"
+    },
+    {
+     "n": "Popup: gợi ý ghi chú",
+     "k": "leadPop.tvNotePh",
+     "v": "Ví dụ: thi tháng 3, cần 550, chưa biết trình độ"
+    }
+   ]
   }
  },
  "sections": {
@@ -915,7 +1018,9 @@
    "ciTest": "Chưa biết trình độ của mình? Nhắn để được kiểm tra đầu vào",
    "ciPay": "Trả một lần cho cả thời hạn học, không đóng theo tháng.",
    "ciMock": "Mock là bài thi thử đủ cấu trúc đề thật, làm trên máy, có đáp án và tiêu chí chấm.",
-   "soonTag": "Sắp mở"
+   "soonTag": "Sắp mở",
+   "partTag": "Đã mở {so}/{tong} buổi",
+   "linkSoon": "Hỏi lịch mở khóa"
   },
   "cau-truc-de": {
    "on": true,
@@ -1067,7 +1172,7 @@
    "bestTag": "Nên chọn",
    "trust": [
     "Tư vấn viên nhắn Zalo xác nhận gói rồi bạn mới thanh toán",
-    "Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi). Học phí không hoàn lại.",
+    "Chọn nhầm khóa được đổi khóa trong 7 ngày (chưa học quá 3 buổi). Học phí không hoàn lại.",
     "Nội dung do giáo viên The Tutors biên soạn"
    ],
    "note": "Đã có khóa lẻ còn hạn cùng kỳ thi? Nâng lên Trọn bộ chỉ cần bù phần chênh lệch.",
@@ -1355,13 +1460,14 @@
   {
    "g": 1,
    "q": "Có được học thử trước khi đóng tiền không?",
-   "a": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi khóa, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi, cùng vài bài đầu của mỗi module. Tạo tài khoản miễn phí để lưu tiến độ và hỏi thử Mentor {freeAsks} câu. Các buổi sau, các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn của kỳ thi đó. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên.",
+   "a": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi khóa VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi đó, cùng vài bài đầu của mỗi module. TOEIC đang mở dần, hiện có buổi mẫu của khóa 450. Tạo tài khoản miễn phí để lưu tiến độ và hỏi thử Mentor {freeAsks} câu. Các buổi sau, các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn của kỳ thi đó. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên.",
    "skip": "TOEIC"
   },
   {
    "g": 2,
    "q": "Đề trong app có phải đề thi chính thức không?",
-   "a": "Không. Bài học và đề do trung tâm soạn theo đúng cấu trúc, dạng câu của kỳ thi. Đề chính thức chỉ có trong kỳ thi thật."
+   "a": "Không. Bài học và đề do trung tâm soạn theo đúng cấu trúc, dạng câu của kỳ thi. Đề chính thức chỉ có trong kỳ thi thật.",
+   "skip": "TOEIC"
   },
   {
    "g": 2,
@@ -1377,8 +1483,9 @@
   },
   {
    "g": 2,
-   "q": "Học xong có chắc đậu không?",
-   "a": "Không ai bảo đảm được kết quả thi thay bạn. App giúp bạn học đều mỗi ngày, biết mình sai ở đâu và còn cách mục tiêu bao xa. Trước ngày thi, làm vài đề thi thử bấm giờ để thấy phần nào còn yếu và ôn thêm đúng phần đó."
+   "q": "Học xong có chắc đạt không?",
+   "a": "Không ai bảo đảm được kết quả thi thay bạn. App giúp bạn học đều mỗi ngày, biết mình sai ở đâu và còn cách mục tiêu bao xa. Trước ngày thi, làm vài đề thi thử bấm giờ để thấy phần nào còn yếu và ôn thêm đúng phần đó.",
+   "skip": "TOEIC"
   },
   {
    "g": 1,
@@ -1388,7 +1495,8 @@
   {
    "g": 3,
    "q": "Nên mua Khóa lẻ hay Trọn bộ?",
-   "a": "Cần một khóa (ví dụ đã có A2, giờ cần B1, hoặc đang 450, cần 550) thì Khóa lẻ là đủ. Cần học từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: cả lộ trình, chung thời hạn {thangFull} tháng, tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn. Đang có Khóa lẻ còn hạn thì nâng lên Trọn bộ chỉ cần bù chênh lệch."
+   "a": "Cần một khóa (ví dụ đã có A2, giờ cần B1) thì Khóa lẻ là đủ. Cần học từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: cả lộ trình, chung thời hạn {thangFull} tháng, tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn. Đang có Khóa lẻ còn hạn thì nâng lên Trọn bộ chỉ cần bù chênh lệch.",
+   "skip": "TOEIC"
   },
   {
    "g": 3,

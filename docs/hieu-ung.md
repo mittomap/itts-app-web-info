@@ -80,6 +80,7 @@ Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ m�
 |---|---|
 | `hoc-buoi-dien-thoai`, `hoc-buoi-may-tinh`, `doc-hieu-may-tinh`, `so-cau-sai-dien-thoai` | Xem app chạy (trang chủ), ảnh điện thoại đầu trang chủ, trang kỳ thi |
 | `thi-thu-vstep-dien-thoai`, `thi-thu-aptis-dien-thoai` (mới 17/12) | Thẻ "Thi thử bấm giờ" landing Đăng ký nhanh, bước Thi thử landing Một buổi học, mọi chỗ dùng ảnh `dien-thoai/thi-thu-*` trừ màn đầu |
+| `video-toeic-dien-thoai` (22/12) | Khối Video tương tác và khung điện thoại đầu trang TOEIC: video chạy, dừng hỏi, trả lời sai, rẽ sang đoạn giảng lại |
 | `thi-thu-vstep-may-tinh`, `thi-thu-aptis-may-tinh`, `lo-trinh-may-tinh` (17/12, lần 3) | Khối tính năng Thi thử, Lộ trình (khung laptop) trang VSTEP, APTIS |
 | `lo-trinh-dien-thoai`, `doc-hieu-dien-thoai` (17/12, lần 3) | Bước 1 (Lộ trình), bước Đọc hiểu landing Một buổi học; mọi chỗ dùng ảnh `dien-thoai/lo-trinh`, `dien-thoai/doc-hieu` trừ màn đầu |
 
