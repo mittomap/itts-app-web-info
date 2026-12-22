@@ -476,7 +476,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadForm.btn')}>${T(L.btn)}</span></button>
   <a class="btn b-o ld-ask" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('chat', 18)}${UT('leadForm.askZalo', 'Hoặc nhắn Zalo ngay')}</a>
   <div class="ld-done" hidden>${art(DEF, 'win')}<h3${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}<a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener" data-pop="">${ic('chat', 16)}${UT('leadForm.doneZalo', 'Nhắn Zalo ngay, kèm tóm tắt')}</a></div>
-  <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở lại Zalo')}</a></div>
+  <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-f btn-sm" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-m="Chép form sang Zalo">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở Zalo và dán tin')}</a></div>
 </form>`; };
 
     /* Nút liên hệ nổi góc phải (mọi màn hình): bấm mở bảng gồm đăng ký (popup), Zalo, Messenger, gọi. Kênh và chữ sửa trong Quản trị web › Cài đặt › Menu và chân trang */
@@ -493,7 +493,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
        Bố cục cố định: các phần trả lời đặt chồng trong cùng một ô (.lp-slot), đổi lựa chọn không làm khung đổi chiều cao.
        Chữ sửa ở Quản trị web › Khối giá & đăng ký › Popup & form đăng ký; gói, giá, khóa lấy từ app. */
     /* Tư vấn qua Zalo (anh chốt 22/12/2026): mọi nút tư vấn mở thẳng Zalo, web chép sẵn tóm tắt lựa chọn để người xem dán vào khung chat (Zalo không cho điền sẵn tin). zlMsg trong site.js */
-    const ZL_TX = { zlT: 'Đã chép tóm tắt, bạn dán vào Zalo nhé', zlTNo: 'Bạn chép đoạn dưới đây rồi dán vào Zalo', zlHi: 'Chào The Tutors, mình cần tư vấn.', zlWant: 'Quan tâm: {dau}', zlPlan: 'Mình cần: {dau}', zlGoi: 'Đang xem: {goi}', zlSoon: 'Mình muốn hỏi lịch mở bài.', zlUns: 'Mình chưa chắc cần đầu ra nào.', zlLv: 'Mình chưa biết trình độ, đang xem chặng {chang}.', zlWhen: 'Dự kiến thi: {khi}', zlAt: 'Xem tại: {trang}' };
+    const ZL_TX = { zlT: 'Tin nhắn đã được chép sẵn', zlTNo: 'Bạn chép đoạn dưới đây rồi dán vào Zalo', zlHi: 'Chào The Tutors, mình cần tư vấn.', zlWant: 'Quan tâm: {dau}', zlPlan: 'Mình cần: {dau}', zlNow: 'Trình độ hiện tại: {nen}', zlHpd: 'Thời gian học: {gio}', zlPace: 'Nhịp học: {nhip}', zlFocus: 'Cách học: {cach}', zlSug: 'Web gợi ý: {goi}', zlGoi: 'Đang xem: {goi}', zlSoon: 'Mình muốn hỏi lịch mở bài.', zlUns: 'Mình chưa chắc cần đầu ra nào.', zlLv: 'Mình chưa biết trình độ, đang xem chặng {chang}.', zlWhen: 'Dự kiến thi: {khi}', zlAt: 'Xem tại: {trang}' };
     const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, CS = D.consult || {};
       const cs = (k) => Q['tv' + k[0].toUpperCase() + k.slice(1)] || CS[k] || '';
       const ex0 = ex || 'VSTEP', CRS = D.courses || [];
@@ -570,14 +570,14 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="tel:${hotline}" data-track="call">${telLabel}</a></p>
     </div>
     <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t"${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}<a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener" data-pop="">${ic('chat', 16)}${UT('leadForm.doneZalo', 'Nhắn Zalo ngay, kèm tóm tắt')}</a></div>
-    <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở lại Zalo')}</a></div>
+    <div class="ld-done ld-zalo" hidden>${art(DEF, 'ok')}${zaloH3()}<p${K('leadForm.zaloDone')}>${T(L.zaloDone)}</p><p class="ld-msg" data-ld="msg"></p><a class="btn b-f btn-sm" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-m="Chép form sang Zalo">${ic('chat', 16)}${UT('leadForm.zaloAgain', 'Mở Zalo và dán tin')}</a></div>
   </form>
 </section></div>
 <div class="dlg-back" data-zl hidden data-tx="${esc(JSON.stringify(Object.fromEntries(Object.keys(ZL_TX).map((k) => [k, UJ('leadPop.' + k, ZL_TX[k])]))))}"><section class="dlg dlg-zl" role="dialog" aria-modal="true" aria-labelledby="zl-t">
   <button type="button" class="dlg-x" data-zl-x aria-label="Đóng">${ic('x', 20)}</button>
-  <h2 id="zl-t" data-zl-t></h2><p class="muted"${K('leadPop.zlP')}>${T(U('leadPop.zlP', 'Dán vào khung chat Zalo rồi bấm gửi, tư vấn viên biết ngay bạn cần gì.'))}</p>
+  <h2 id="zl-t" data-zl-t></h2><p class="muted zl-m"${K('leadPop.zlP')}>${T(U('leadPop.zlP', 'Bấm nút dưới đây để mở Zalo, nhấn giữ khung chat, chọn Dán rồi gửi. Tư vấn viên biết ngay bạn cần gì.'))}</p><p class="muted zl-pc"${K('leadPop.zlPc')}>${T(U('leadPop.zlPc', 'Bấm nút dưới đây để mở Zalo, bấm vào khung chat, nhấn {phim} rồi gửi. Tư vấn viên biết ngay bạn cần gì.')).replace(/\{phim\}/g, '<b data-zl-key>Ctrl + V</b>')}</p>
   <p class="ld-msg" data-zl-msg tabindex="0"></p>
-  <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-zl-go>${ic('chat', 18)}${UT('leadPop.zlGo', 'Mở lại Zalo')}</a><button type="button" class="btn b-o" data-zl-copy>${UT('leadPop.zlCopy', 'Chép lại')}</button></div>
+  <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-zl-go>${ic('chat', 18)}${UT('leadPop.zlGo', 'Mở Zalo và dán tin')}</a><button type="button" class="btn b-o" data-zl-copy>${UT('leadPop.zlCopy', 'Chép lại')}</button></div>
 </section></div>`; };
 
     const endBlock = (ex, appHash) => { const s = SEC['dang-ky'] || {}; return `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
