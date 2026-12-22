@@ -17,7 +17,7 @@ function do_(LECH, goc) {
     return { top: t, bottom: b, width: q - l, height: b - t }; };
   /* mép trên, mép dưới của phần nhìn thấy: chữ, ảnh, nút, nền có màu; bỏ phần bị khung cắt */
   const nhin = (root) => { let t = 1e9, b = -1e9; const w = document.createTreeWalker(root, 5); let n = root;
-    do { let r;
+    do { let r; const E = n.nodeType === 3 ? n.parentElement : n; if (E.checkVisibility && !E.checkVisibility()) continue; /* phần đang gập (details) không tính */
       if (n.nodeType === 3) { if (!n.data.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); r = cat(g.getBoundingClientRect(), n, root); }
       else { const c = getComputedStyle(n); if (c.visibility === 'hidden') continue;
         if (!/^(img|video|svg|input|select|button|canvas)$/i.test(n.tagName) && /^(rgba\(.*, 0\)|transparent)$/.test(c.backgroundColor) && c.backgroundImage === 'none' && c.borderTopWidth === '0px') continue;

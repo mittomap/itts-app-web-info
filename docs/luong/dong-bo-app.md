@@ -24,6 +24,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 
 | Đường dẫn | Lo việc gì |
 |---|---|
+| `assets/data/kiem-tra-trinh-do.json` | SINH RA bởi `build.js` từ `goalTest` trong `src/app-data.json`: đề kiểm tra trình độ (admin app › Trang chọn lộ trình). Trang chỉ tải khi khách mở bài |
 | `src/app-data.json` | SINH RA bởi `sync-from-app.js`: khóa, buổi, giá, Early bird, liên hệ, bé, cấu trúc đề... của app (`appCommit` = commit app đã lấy) |
 | `scripts/build.js` | Ghi `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `sitemap.xml`, `robots.txt`, `quan-tri/`; đổi tiền tố cho Quản trị web: CSS `.ad-`/`.qtr-` → `.qt-` (`AD_CSS`), JS `ad-` → `qt-` (`AD_JS`) |
 | `scripts/sync-from-app.js` | Mở `index.html` **đã build** của repo app trong Chromium (tham số đường dẫn; mặc định `../ITTs-Appweb` sai hoa thường trên Linux, luôn truyền `../itts-appweb`), đọc `window.App` → `src/app-data.json`, chép `src/admin/admin.css`, chụp ảnh `SHOTS` (ẩn phần tử theo `HIDE`) vào `assets/img/app/{may-tinh,dien-thoai}/` |

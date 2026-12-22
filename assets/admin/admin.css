@@ -187,7 +187,6 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 .qtr-acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .qtr-acc-b{color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:10px}
 .qtr-acc-t{font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
-.qtr-acc-d{font-weight:700;font-size:13px;padding:5px 12px;border-radius:10px;background:#1E2128}
 .qtr-acc small{flex-basis:100%;color:var(--mute);font-size:12px}
 /* Audit 13/12: số liệu Bảng điều khiển trên điện thoại 2 ô một hàng (trước đây 10 ô xếp dọc, phải cuộn rất dài) */
 @media (max-width:640px){.qtr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qtr-stat{padding:10px 12px}}
