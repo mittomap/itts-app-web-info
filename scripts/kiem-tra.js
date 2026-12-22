@@ -38,6 +38,17 @@ srv.listen(0, async () => {
   check(dl.status === 0, 'đo lường (GTM, GA4) khớp với nút, form của web');
   /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
+  /* Bán theo tháng: mọi giá trên trang kỳ thi và bảng giá đủ phải đúng công thức của app (assets/js/goal-calc.js chép từ app) */
+  { const gd = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')).goal, w = { App: {} }, G = (gd || {}).G || {};
+    if (G.mOn) {
+      new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/goal-calc.js'), 'utf8'))(w);
+      const vnd = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ', px = (n, ex) => vnd(w.App.goalMonthPrice(G, n, ex).price), marks = String(G.mMarks || '1, 3, 6, 12').split(',').map(Number).filter(Boolean), sai = [];
+      PAGES.filter((p) => /^(vstep|aptis|toeic)\//.test(p)).forEach((p) => { const h = fs.readFileSync(path.join(ROOT, p), 'utf8'), ex = p.split('/')[0].toUpperCase(); marks.forEach((n) => { if (!h.includes(px(n, ex)) && !h.includes('"' + w.App.goalMonthPrice(G, n, ex).price + '"') && !h.includes('"price":' + w.App.goalMonthPrice(G, n, ex).price)) sai.push(ex + ' ' + n + ' tháng ' + px(n, ex)); }); });
+      const v3 = path.join(ROOT, 'landing/v3/index.html'); if (fs.existsSync(v3)) { const h = fs.readFileSync(v3, 'utf8'); for (let n = 1; n <= w.App.goalMonthMax(G); n++) if (!h.includes(px(n, 'VSTEP'))) sai.push('landing v3 ' + n + ' tháng ' + px(n, 'VSTEP')); }
+      check(!sai.length, 'giá theo tháng trên web đúng công thức của app' + (sai.length ? ': thiếu ' + sai.slice(0, 5).join('; ') : ''));
+      const cu = PAGES.concat(LANDINGS).filter((p) => /khóa lẻ|trọn bộ/i.test(fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, '')));
+      check(!cu.length, 'không còn chữ của cách bán cũ (Khóa lẻ, Trọn bộ)' + (cu.length ? ': ' + cu.join(', ') : ''));
+    } }
   /* Địa chỉ app học là ô duy nhất: gốc của nó phải có trong CSP script-src (build.js ghi vào vercel.json), nút mở app phải trỏ đúng địa chỉ đó */
   { const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')), app = String(C.settings.appUrl || '').trim().replace(/\/?$/, '/');
     const csp = (/script-src ([^;"]*)/.exec(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')) || [])[1] || '';

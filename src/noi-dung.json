@@ -18,7 +18,7 @@
  },
  "launch": {
   "on": false,
-  "note": "Đăng ký hôm nay là giữ được chỗ và giá Early bird. App ra mắt tháng 1/2027; trung tâm sẽ kích hoạt tài khoản, thời hạn gói ({thangLe} hoặc {thangLeDai} tháng) tính từ ngày kích hoạt.",
+  "note": "Đăng ký hôm nay là giữ được chỗ và giá. App ra mắt tháng 1/2027; thời hạn gói tính từ ngày tài khoản được kích hoạt.",
   "doneNote": "Bạn đã giữ được chỗ và giá. Khi app ra mắt tháng 1/2027, trung tâm sẽ nhắn Zalo để kích hoạt tài khoản; thời hạn gói tính từ ngày kích hoạt.",
   "barNote": "App ra mắt 1/2027, hạn gói tính từ ngày kích hoạt",
   "gameBtn": "Đăng ký giữ giá"
@@ -34,7 +34,7 @@
   "quyDoi": {
    "on": true,
    "ask": "Đã biết mình cần bậc nào?",
-   "btn": "Chọn khóa vừa sức",
+   "btn": "Chọn đầu ra của bạn",
    "pop": "le"
   }
  },
@@ -50,7 +50,7 @@
    "mocks": "10+"
   },
   "labels": {
-   "courses": "khóa {ex}",
+   "courses": "chặng {ex}, nền tới đầu ra",
    "sessions": "buổi học, mỗi buổi khoảng {mins} phút",
    "practice": "đề luyện theo kỹ năng",
    "mocks": "đề thi thử đủ kỹ năng"
@@ -73,48 +73,49 @@
   "planner": "Chọn lộ trình",
   "price": "Học phí",
   "faq": "Hỏi đáp",
-  "cta": "Đăng ký tư vấn",
-  "jumpLabel": "Xem nhanh trên trang này"
+  "cta": "Tư vấn qua Zalo",
+  "jumpLabel": "Xem nhanh trên trang này",
+  "ctaLan": "Đăng ký học"
  },
  "footer": {
   "about": "App tự học của {brand} cho người luyện thi VSTEP, APTIS, TOEIC, học trên điện thoại hoặc máy tính.",
   "legal": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. TOEIC là bài thi của ETS. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi; bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức.",
-  "colCourses": "Khóa học",
+  "colCourses": "Luyện thi",
   "appLink": "Mở app học",
   "colContact": "Liên hệ"
  },
  "home": {
   "seoTitle": "App ITTs: luyện thi VSTEP, APTIS, TOEIC trên điện thoại | The Tutors",
-  "seoDesc": "Chọn đầu ra và ngày thi, app ITTs của The Tutors gợi ý lộ trình, gói học và học phí. VSTEP, APTIS từ A2 đến B2, TOEIC từ 450 đến 750, học trên điện thoại hoặc máy tính.",
+  "seoDesc": "Chọn đầu ra và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng nên học và học phí. VSTEP, APTIS từ A2 đến B2, TOEIC từ 450 đến 750.",
   "shareTitle": "Cần B1, B2 hay TOEIC? Chọn đầu ra, xem ngay lộ trình",
-  "shareDesc": "Trả lời vài câu là biết cần học bao lâu, có kịp ngày thi không, gói nào vừa đủ. VSTEP, APTIS, TOEIC.",
+  "shareDesc": "Trả lời vài câu là biết cần học mấy tháng, có kịp ngày thi không, học phí bao nhiêu. VSTEP, APTIS, TOEIC.",
   "ogTag": "",
   "ogH": "Cần *VSTEP, APTIS* hay *TOEIC*? Chọn đầu ra, xem lộ trình",
-  "ogSub": "Bao lâu thì đạt · Gói nào vừa đủ · Học phí rõ",
+  "ogSub": "Bao lâu thì đạt · Nên học mấy tháng · Học phí rõ",
   "ogShot": "trang-chu",
   "ogShot2": "buoi-hoc",
   "eyebrow": "VSTEP, APTIS, TOEIC by {brand}",
   "h1": "Luyện thi *VSTEP, APTIS, TOEIC* theo đầu ra và ngày thi của bạn",
-  "lead": "Không cần tìm hiểu từng khóa. Chọn kỳ thi, đầu ra và thời gian bạn có, app gợi ý nên học bao lâu và gói nào vừa đủ.",
-  "btnZalo": "Đăng ký tư vấn",
+  "lead": "Chọn kỳ thi, đầu ra và thời gian bạn có, app gợi ý mỗi ngày học bao lâu và nên học mấy tháng.",
+  "btnZalo": "Tư vấn qua Zalo",
   "btnTry": "Học thử vài câu",
   "checks": [
    "VSTEP, APTIS từ A2 đến B2, TOEIC từ 450 đến 750",
    "Tự học trên app, thêm Mentor khi cần",
-   "[Học phí từ {leFrom} một khóa](#hoc-phi)"
+   "[Học phí {giaThang} cho 1 tháng, mua dài rẻ hơn](#hoc-phi)"
   ],
   "imgLaptop": "may-tinh/trang-chu",
   "imgPhone": "dien-thoai/buoi-hoc"
  },
  "exams": {
   "VSTEP": {
-   "seoTitle": "Luyện thi VSTEP online: Pre-VSTEP, B1, B2, khóa cấp tốc | App ITTs",
-   "seoDesc": "Luyện thi VSTEP trên app ITTs của The Tutors: khóa Pre-VSTEP, B1, B2 và Cấp tốc, {sessions} buổi học, {practice} đề luyện 4 kỹ năng, thi thử quy đổi điểm Nghe, Đọc.",
+   "seoTitle": "Luyện thi VSTEP online B1, B2 theo đầu ra và ngày thi | App ITTs",
+   "seoDesc": "Luyện thi VSTEP B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} buổi học, {practice} đề luyện 4 kỹ năng, thi thử quy đổi điểm Nghe, Đọc.",
    "shareTitle": "Cần VSTEP B1, B2? Luyện đúng dạng đề trên app",
-   "shareDesc": "Lộ trình Pre-VSTEP, B1, B2, B1 Cấp tốc, B2 Cấp tốc; {practice} đề luyện 4 kỹ năng, thi thử bấm giờ có quy đổi điểm Nghe, Đọc.",
+   "shareDesc": "Lộ trình từ nền A1 tới B1, B2; {practice} đề luyện 4 kỹ năng, thi thử bấm giờ có quy đổi điểm Nghe, Đọc.",
    "ogTag": "Luyện thi VSTEP",
    "ogH": "Cần *VSTEP B1, B2*? Luyện đúng dạng đề",
-   "ogSub": "{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ",
+   "ogSub": "Từ nền A1 tới B1, B2 · {practice} đề luyện · Thi thử bấm giờ",
    "ogShot": "luyen-tap-vstep",
    "ogShot2": "thi-thu-vstep",
    "name": "Luyện thi VSTEP",
@@ -123,26 +124,26 @@
    "lead": "Bài học ngắn và đề luyện 4 kỹ năng đúng dạng đề VSTEP. Thi thử quy đổi điểm Nghe, Đọc; lộ trình chia việc tới ngày thi.",
    "checks": [
     "Giải thích chi tiết từng câu",
-    "[Học phí từ {leFrom} một khóa](#hoc-phi)",
+    "[Học phí {giaThang} cho 1 tháng, mua dài rẻ hơn](#hoc-phi)",
     "Phần Nghe chỉ phát 1 lần như thi thật"
    ],
    "imgLaptop": "may-tinh/luyen-tap-vstep",
    "imgPhone": "dien-thoai/buoi-hoc",
    "card": "Thi 4 kỹ năng theo Khung năng lực ngoại ngữ 6 bậc dùng cho Việt Nam. Hay dùng làm chuẩn B1, B2 khi tốt nghiệp, xin việc, học cao học.",
-   "coursesH2": "Lộ trình VSTEP: Pre-VSTEP, B1, B2 và 2 khóa cấp tốc",
-   "coursesP": "Bắt đầu từ khóa hợp trình độ. Mỗi khóa chia chặng, xen bài kiểm tra, Mini Mock và Full Mock.",
+   "coursesH2": "Lộ trình VSTEP từ nền A1 tới B2",
+   "coursesP": "Bạn vào học từ chặng hợp trình độ. Mỗi chặng xen bài kiểm tra, Mini Mock và Full Mock. Gói tháng mở cả lộ trình.",
    "formatH2": "Đề VSTEP gồm 4 kỹ năng",
-   "priceH2": "Học 1 khóa VSTEP hay trọn lộ trình?",
+   "priceH2": "Học phí VSTEP theo số tháng",
    "faq": [
     {
      "g": 1,
-     "q": "App có những khóa VSTEP nào?",
-     "a": "Có {courseNames}. Pre-VSTEP để xây nền A2, B1 và B2 theo bậc mục tiêu. B1 Cấp tốc là đường nhanh cho người A1+ đến A2 cần chứng chỉ B1 sớm; B2 Cấp tốc là đường nhanh cho người đã có nền B1 khá (bài kiểm tra đầu vào từ 5.0) cần chứng chỉ B2 sớm."
+     "q": "Lộ trình VSTEP gồm những gì?",
+     "a": "Có {courses} chặng nối nhau: {courseNames}. Đầu ra bạn chọn được là {goalNames}; bạn vào học từ chặng hợp trình độ và gói tháng mở cả lộ trình. Cần chứng chỉ sớm thì chọn nhịp học nhanh ở phần [Chọn lộ trình](#lap-lo-trinh), app báo có đường nhanh cho trình độ của bạn không."
     },
     {
      "g": 2,
      "q": "Điểm thi thử VSTEP trong app được quy đổi thế nào?",
-     "a": "Nghe, Đọc chấm tự động rồi quy đổi theo bảng bậc VSTEP. Viết, Nói khi luyện trên app thì tự chấm theo tiêu chí, nên điểm tổng chỉ để tham khảo; ở các buổi thi thử của khóa, giáo viên chữa 1-1 cho bạn."
+     "a": "Nghe, Đọc chấm tự động rồi quy đổi theo bảng bậc VSTEP. Viết, Nói khi luyện trên app thì tự chấm theo tiêu chí, nên điểm tổng chỉ để tham khảo; ở các buổi thi thử trong lộ trình, giáo viên chữa 1-1 cho bạn."
     }
    ],
    "courses": [
@@ -383,13 +384,13 @@
    }
   },
   "APTIS": {
-   "seoTitle": "Luyện thi APTIS online: Core, 4 kỹ năng, khóa A2 đến B2 | App ITTs",
-   "seoDesc": "Luyện thi APTIS trên app ITTs của The Tutors: {courses} khóa A2, B1, B1 Fast Track, B2, {sessions} buổi học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
+   "seoTitle": "Luyện thi APTIS online B1, B2: Core và 4 kỹ năng | App ITTs",
+   "seoDesc": "Luyện thi APTIS B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} buổi học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
    "shareTitle": "Luyện APTIS Core và 4 kỹ năng trên app, học đều theo lộ trình",
-   "shareDesc": "{courses} khóa A2 đến B2, {practice} đề luyện Core và 4 kỹ năng, thi thử bấm giờ đủ 5 phần.",
+   "shareDesc": "Lộ trình từ nền A1 tới B1, B2, {practice} đề luyện Core và 4 kỹ năng, thi thử bấm giờ đủ 5 phần.",
    "ogTag": "Luyện thi APTIS",
    "ogH": "Luyện *APTIS* Core và 4 kỹ năng trên điện thoại",
-   "ogSub": "{courses} khóa A2–B2 · {practice} đề luyện · Thi thử đủ 5 phần",
+   "ogSub": "Từ nền A1 tới B1, B2 · {practice} đề luyện · Thi thử đủ 5 phần",
    "ogShot": "luyen-tap-aptis",
    "ogShot2": "thi-thu-aptis",
    "name": "Luyện thi APTIS",
@@ -398,16 +399,16 @@
    "lead": "Bài học ngắn và đề luyện đủ 5 phần thi APTIS. Thi thử bấm giờ từng phần, câu sai tự gom lại để ôn.",
    "checks": [
     "Giải thích chi tiết từng câu",
-    "[Học phí từ {leFrom} một khóa](#hoc-phi)",
+    "[Học phí {giaThang} cho 1 tháng, mua dài rẻ hơn](#hoc-phi)",
     "Mỗi bài Nghe được nghe tối đa 2 lần như thi thật"
    ],
    "imgLaptop": "may-tinh/luyen-tap-aptis",
    "imgPhone": "dien-thoai/thi-thu-aptis",
    "card": "Kỳ thi của Hội đồng Anh: phần Core (ngữ pháp, từ vựng) và 4 kỹ năng, xếp bậc theo CEFR.",
    "coursesH2": "Lộ trình APTIS từ nền tảng đến B2",
-   "coursesP": "Bắt đầu từ khóa hợp trình độ. Mỗi khóa có kiểm tra giữa khóa, Mock cuối khóa và buổi chữa bài.",
+   "coursesP": "Bạn vào học từ chặng hợp trình độ. Mỗi chặng có kiểm tra giữa chặng, Mock cuối chặng và buổi chữa bài. Gói tháng mở cả lộ trình.",
    "formatH2": "Đề APTIS gồm Core và 4 kỹ năng",
-   "priceH2": "Học 1 khóa APTIS hay trọn lộ trình?",
+   "priceH2": "Học phí APTIS theo số tháng",
    "faq": [
     {
      "g": 2,
@@ -416,8 +417,8 @@
     },
     {
      "g": 1,
-     "q": "Nên học APTIS B1 hay B1 Fast Track?",
-     "a": "B1 Fast Track rút gọn còn 16 buổi, hợp với người đã có nền khá, muốn vào nhanh dạng đề. Chưa chắc nền thì bắt đầu từ APTIS A2, hoặc nhắn Zalo tư vấn viên."
+     "q": "Đã có nền khá, có đường nào tới B1 nhanh hơn không?",
+     "a": "Có. Ở phần [Chọn lộ trình](#lap-lo-trinh), chọn trình độ hiện tại và nhịp học nhanh, app gợi ý đường rút gọn khi nền của bạn phù hợp. Chưa chắc nền thì làm bài kiểm tra đầu vào, hoặc nhắn Zalo tư vấn viên."
     }
    ],
    "courses": [
@@ -430,7 +431,7 @@
     {
      "id": "aptis-b1",
      "out": "Mục tiêu B1",
-     "desc": "Luyện đủ 4 kỹ năng và phần Core để đạt B1, có Mock giữa khóa và cuối khóa.",
+     "desc": "Luyện đủ 4 kỹ năng và phần Core để đạt B1, có Mock giữa chặng và cuối chặng.",
      "main": true
     },
     {
@@ -605,7 +606,7 @@
   },
   "TOEIC": {
    "seoTitle": "Luyện thi TOEIC 450, 550, 650, 750 bằng video tương tác | App ITTs",
-   "seoDesc": "Luyện TOEIC Nghe và Đọc theo điểm cần đạt: 450, 550, 650, 750. Video dừng lại hỏi, sai thì giảng lại. Khóa đang mở dần, có buổi mẫu xem trước.",
+   "seoDesc": "Luyện TOEIC Nghe và Đọc theo điểm cần đạt: 450, 550, 650, 750. Video dừng lại hỏi, sai thì giảng lại. Bài học đang mở dần, có buổi mẫu xem trước.",
    "shareTitle": "Luyện TOEIC theo điểm bạn cần: 450, 550, 650, 750",
    "shareDesc": "Video dừng lại hỏi bạn, sai chỗ nào giảng lại đúng chỗ đó. Chọn điểm cần đạt, xem lộ trình và học phí.",
    "ogTag": "Luyện thi TOEIC",
@@ -619,7 +620,7 @@
    "lead": "Học bằng video có câu hỏi xen giữa: video dừng, bạn trả lời, rồi chạy tiếp theo câu trả lời của bạn.",
    "checks": [
     "Sai chỗ nào, video giảng lại đúng chỗ đó",
-    "[Học phí từ {leFrom} một khóa](#hoc-phi)",
+    "[Học phí {giaThang} cho 1 tháng, mua dài rẻ hơn](#hoc-phi)",
     "Đang mở dần: có buổi mẫu TOEIC 450 để xem trước"
    ],
    "imgLaptop": "may-tinh/toeic-video",
@@ -647,7 +648,7 @@
     "on": true,
     "eyebrow": "Video tương tác",
     "h2": "Sai câu nào, xem lại đúng đoạn đó",
-    "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có vài buổi mẫu của khóa 450; video trong hình là bản mẫu, giọng đọc máy.",
+    "p": "Đến chỗ cần nhớ, video dừng lại để bạn tự làm. Hiện có vài buổi mẫu ở chặng tới 450; video trong hình là bản mẫu, giọng đọc máy.",
     "steps": [
      {
       "icon": "play",
@@ -674,12 +675,12 @@
     "hash": "#/khoa-hoc/toeic-450/buoi-1/phan-1",
     "btnNote": "Khoảng 2 phút, không cần đăng ký"
    },
-   "coursesH2": "Chọn khóa theo điểm đang có",
-   "coursesP": "Mỗi khóa ghi điểm nên có khi bắt đầu. Các mốc để tham khảo.",
+   "coursesH2": "Bắt đầu từ điểm đang có, đi tới điểm cần",
+   "coursesP": "Mỗi chặng ghi điểm nên có khi bắt đầu. Các mốc để tham khảo.",
    "formatH2": "Đề TOEIC Nghe và Đọc: 200 câu trong 120 phút",
-   "formatP": "Khóa 450 học Part 1 đến 5 và Part 7; từ khóa 550 có thêm Part 6.",
-   "priceH2": "Học một mức điểm hay cả lộ trình TOEIC?",
-   "priceP": "Học phí riêng cho TOEIC, trả một lần. Khóa đang mở dần, thời hạn chỉ tính từ ngày mở đủ bài.",
+   "formatP": "Chặng tới 450 học Part 1 đến 5 và Part 7; từ chặng tới 550 có thêm Part 6.",
+   "priceH2": "Học phí TOEIC theo số tháng",
+   "priceP": "Một gói mở mọi mức điểm. Bài học đang mở dần, thời hạn chỉ tính từ ngày mở đủ bài.",
    "hide": [
     "dan-buoc",
     "van-de",
@@ -697,18 +698,18 @@
     },
     {
      "g": 1,
-     "q": "Khóa TOEIC đã học được ngay chưa?",
-     "a": "Chưa đủ buổi. Các khóa đang mở dần, thẻ từng khóa ghi rõ có mấy buổi mẫu, nhãn Sắp mở là chưa có buổi nào. Mua sớm thì thời hạn học vẫn chỉ tính từ ngày khóa mở đủ bài (Trọn bộ tính từ khóa mở sau cùng). Bạn xem trước buổi mẫu của TOEIC 450, rồi hỏi tư vấn viên lịch mở bài trước khi thanh toán."
+     "q": "Lộ trình TOEIC đã học được ngay chưa?",
+     "a": "Chưa đủ buổi. Bài học đang mở dần, thẻ từng chặng ghi rõ có mấy buổi mẫu, nhãn Sắp mở là chưa có buổi nào. Mua sớm thì thời hạn học vẫn chỉ tính từ ngày mở đủ bài của cả lộ trình. Bạn xem trước buổi mẫu ở chặng tới 450, rồi hỏi tư vấn viên lịch mở bài trước khi thanh toán."
     },
     {
      "g": 1,
-     "q": "Học bao lâu thì xong một khóa?",
-     "a": "Theo nhịp 4 buổi một tuần: khóa 20 buổi khoảng 5 tuần, khóa 24 buổi khoảng 6 tuần, chưa tính giờ tự luyện. Con số này áp dụng khi khóa đã mở đủ buổi."
+     "q": "Học bao lâu thì xong một chặng?",
+     "a": "Theo nhịp 4 buổi một tuần: chặng 20 buổi khoảng 5 tuần, chặng 24 buổi khoảng 6 tuần, chưa tính giờ tự luyện. Con số này áp dụng khi bài đã mở đủ."
     },
     {
      "g": 2,
-     "q": "Khóa này luyện TOEIC mấy kỹ năng?",
-     "a": "Nghe và Đọc (Listening & Reading), thang 10–990 điểm. Hiện chưa có khóa TOEIC Nói và Viết."
+     "q": "App luyện TOEIC mấy kỹ năng?",
+     "a": "Nghe và Đọc (Listening & Reading), thang 10–990 điểm. Hiện chưa có phần TOEIC Nói và Viết."
     },
     {
      "g": 2,
@@ -718,7 +719,7 @@
     {
      "g": 2,
      "q": "Trường tôi cần TOEIC 2 hay 4 kỹ năng?",
-     "a": "Tùy nơi nhận: có nơi chỉ cần Nghe và Đọc, có nơi cần thêm Nói và Viết. Bạn xem thông báo chuẩn đầu ra trước khi chọn. Khóa ở đây chỉ luyện Nghe và Đọc."
+     "a": "Tùy nơi nhận: có nơi chỉ cần Nghe và Đọc, có nơi cần thêm Nói và Viết. Bạn xem thông báo chuẩn đầu ra trước khi chọn. App chỉ luyện Nghe và Đọc."
     },
     {
      "g": 2,
@@ -732,8 +733,8 @@
     },
     {
      "g": 3,
-     "q": "Nên mua Khóa lẻ hay Trọn bộ?",
-     "a": "Cần lên một mức (ví dụ đang 450, cần 550) thì Khóa lẻ là đủ. Cần đi từ 450 lên 650, 750 thì Trọn bộ lợi hơn. Khóa đang mở dần, bạn hỏi lịch mở bài trước khi chọn."
+     "q": "Nên mua mấy tháng TOEIC?",
+     "a": "Tùy điểm đang có, điểm cần và giờ học mỗi ngày. Trả lời vài câu ở [Chọn lộ trình](#lap-lo-trinh), app gợi ý số tháng đủ cho bạn. Bài học đang mở dần, bạn hỏi lịch mở bài trước khi mua."
     }
    ],
    "courses": [
@@ -922,7 +923,7 @@
     {
      "n": "Mentor: câu dưới tiêu đề khối",
      "k": "sections.mentor-them.p",
-     "v": "Cần người kèm thì chọn Trọn bộ + Mentor: {thangMentor} tháng hỏi bài không giới hạn lượt."
+     "v": "Cần người kèm thì thêm Mentor vào lộ trình: {thangMentor} tháng hỏi bài không giới hạn lượt."
     },
     {
      "n": "Mentor: tiêu đề",
@@ -945,27 +946,12 @@
      "v": "Hỏi bài không giới hạn lượt trong {thangMentor} tháng"
     },
     {
-     "n": "Học phí: ý của gói có Mentor",
-     "k": "sections.hoc-phi.fullmItems.1",
-     "v": "Hỏi bài với Mentor không giới hạn lượt, trong giờ Mentor"
-    },
-    {
-     "n": "Học phí: quà module",
-     "k": "sections.hoc-phi.fullItems.2",
-     "v": "Tặng {quaModule} module luyện thêm, như từ vựng, nghe chép chính tả"
-    },
-    {
-     "n": "Học phí: nhãn thẻ Trọn bộ (dấu - để ẩn)",
-     "k": "sections.hoc-phi.bestTag",
-     "v": "-"
-    },
-    {
      "n": "Học thử: lời kết",
      "k": "game.endText",
      "v": "Trong app, buổi mẫu TOEIC 450 có video dừng lại hỏi bạn và đủ các dạng câu hỏi. Xong mỗi phần, bạn nhận được danh hiệu:"
     },
     {
-     "n": "Chi tiết khóa: mục kiểm tra",
+     "n": "Chi tiết chặng: mục kiểm tra",
      "k": "sections.khoa-hoc.ciChecks",
      "v": "Bài kiểm tra trong lộ trình (dự kiến)"
     },
@@ -980,14 +966,14 @@
      "v": "Ví dụ: thi tháng 3, cần 550, chưa biết trình độ"
     },
     {
-     "n": "Học phí: ý thời hạn của khóa lẻ",
-     "k": "sections.hoc-phi.leItems.0",
-     "v": "1 khóa tùy chọn, thời hạn tính từ ngày khóa mở đủ bài"
+     "n": "Học phí: ý thứ nhất trong phần gồm những gì",
+     "k": "sections.hoc-phi.moItems.0",
+     "v": "Mọi mức điểm từ 450 tới 750, thời hạn tính từ ngày mở đủ bài"
     },
     {
-     "n": "Học phí: ý thời hạn của Trọn bộ",
-     "k": "sections.hoc-phi.fullItems.0",
-     "v": "Một thời hạn chung cho cả lộ trình, tính từ ngày mở đủ bài"
+     "n": "Học phí: ý thứ hai trong phần gồm những gì",
+     "k": "sections.hoc-phi.moItems.1",
+     "v": "Video tương tác, bài luyện và bài kiểm tra trong lộ trình (đang mở dần)"
     }
    ],
    "offText": [
@@ -1005,7 +991,7 @@
     },
     {
      "k": "home.seoDesc",
-     "v": "Chọn đầu ra và ngày thi, app ITTs của The Tutors gợi ý lộ trình, gói học và học phí. VSTEP, APTIS từ A2 đến B2, học trên điện thoại hoặc máy tính."
+     "v": "Chọn đầu ra và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng nên học và học phí. VSTEP, APTIS từ A2 đến B2, học trên điện thoại hoặc máy tính."
     },
     {
      "k": "home.shareTitle",
@@ -1013,7 +999,7 @@
     },
     {
      "k": "home.shareDesc",
-     "v": "Trả lời vài câu là biết cần học bao lâu, có kịp ngày thi không, gói nào vừa đủ. VSTEP, APTIS."
+     "v": "Trả lời vài câu là biết cần học mấy tháng, có kịp ngày thi không, học phí bao nhiêu. VSTEP, APTIS."
     },
     {
      "k": "home.ogH",
@@ -1037,7 +1023,7 @@
     },
     {
      "k": "faq.1.a",
-     "v": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi khóa VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi đó, cùng vài bài đầu của mỗi module. Tạo tài khoản miễn phí để lưu tiến độ và hỏi thử Mentor {freeAsks} câu. Các buổi sau, các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn của kỳ thi đó. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên."
+     "v": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi đó, cùng vài bài đầu của mỗi module. Tạo tài khoản miễn phí để lưu tiến độ và hỏi thử Mentor {freeAsks} câu. Các buổi sau, các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có gói còn hạn của kỳ thi đó. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên."
     },
     {
      "k": "faq.4.q",
@@ -1058,8 +1044,8 @@
   },
   "khoa-hoc": {
    "on": true,
-   "eyebrow": "Các khóa {ex}",
-   "link": "Đăng ký khóa này",
+   "eyebrow": "Lộ trình {ex}",
+   "link": "Học từ chặng này",
    "alt": "Bạn thi {other}?",
    "altGo": "Xem lộ trình {other}",
    "goalTag": "MỤC TIÊU",
@@ -1070,20 +1056,21 @@
    "ciLink": "Xem chi tiết",
    "ciWho": "Hợp với bạn nếu",
    "ciCan": "Học xong, bạn có thể",
-   "ciChecks": "Kiểm tra và thi thử trong khóa",
+   "ciChecks": "Kiểm tra và thi thử trong chặng",
    "ciNext": "Học xong thì đi tiếp",
    "ciPrice": "Học phí",
    "ciFull": "Hoặc cả lộ trình {n} khóa ({goi})",
-   "ciBtn": "Đăng ký khóa này",
-   "ciPlans": "So sánh các gói học phí",
+   "ciBtn": "Chọn số tháng học",
+   "ciPlans": "Xem học phí theo tháng",
    "ciLevel": "{from} → {to}",
    "ciFrom": "Học phí từ {gia} một khóa, trả một lần",
    "ciTest": "Chưa biết trình độ của mình? Nhắn để được kiểm tra đầu vào",
-   "ciPay": "Trả một lần cho cả thời hạn học, không đóng theo tháng.",
+   "ciPay": "Trả một lần cho số tháng bạn chọn. Mua dài hơn thì mỗi tháng rẻ hơn.",
    "ciMock": "Mock là bài thi thử đủ cấu trúc đề thật, làm trên máy, có đáp án và tiêu chí chấm.",
    "soonTag": "Sắp mở",
    "partTag": "Có {so} buổi mẫu",
-   "linkSoon": "Hỏi lịch mở khóa"
+   "linkSoon": "Hỏi lịch mở bài",
+   "ciFromMo": "Học phí {gia} cho 1 tháng, gồm mọi chặng của lộ trình"
   },
   "cau-truc-de": {
    "on": true,
@@ -1176,11 +1163,11 @@
    "mobile": "full",
    "home": true,
    "eyebrow": "Chọn theo mục tiêu",
-   "h2": "Bạn cần đầu ra nào, thi khi nào? App gợi ý gói vừa đủ",
-   "p": "Trả lời vài câu, bạn biết mỗi ngày nên học bao lâu, khả năng đạt và học phí trọn gói.",
+   "h2": "Bạn cần đầu ra nào, thi khi nào? App gợi ý số tháng vừa đủ",
+   "p": "Trả lời vài câu, bạn biết mỗi ngày nên học bao lâu, khả năng đạt, cần mấy tháng và học phí.",
    "h2Exam": "Học bao lâu thì đạt đầu ra {ex} bạn cần?",
    "note": "Giờ học và số tuần là ước tính, cùng cách tính với app.",
-   "btn": "Gửi lộ trình, nhận tư vấn",
+   "btn": "Đăng ký lộ trình này",
    "btnApp": "Xem đủ trong app",
    "testBtn": "Chưa chắc? Làm bài kiểm tra {phut} phút",
    "pickLabel": "Gói app gợi ý",
@@ -1214,13 +1201,13 @@
    "pkLe": "Khóa lẻ {thang} tháng",
    "pkLeN": "{n} khóa lẻ {thang} tháng",
    "pkHan": "hạn {thang} tháng",
-   "pkCls": "Lớp {khoa} có giáo viên",
-   "pkClsSub": "{n} buổi học với giáo viên, {tuan} buổi mỗi tuần. Khác khóa tự học cùng tên trên app.",
+   "pkCls": "Lớp có giáo viên {khoa}",
+   "pkClsSub": "{n} buổi học trực tuyến với giáo viên, {tuan} buổi mỗi tuần.",
    "consult": "Được tư vấn",
    "dateGone": "Ngày này đã qua, chọn lại ngày thi sắp tới",
    "noFast": "Chưa có đường nhanh cho trình độ này, app tính theo nhịp vừa.",
    "noClass": "Trình độ và đầu ra này chưa có lớp, app tính theo cách tự học.",
-   "openNote": "Khóa {kythi} đang mở dần: thời gian ở đây tính khi khóa đã mở đủ bài. Tư vấn viên báo lịch mở trước khi bạn thanh toán.",
+   "openNote": "Bài học {kythi} đang mở dần: thời gian ở đây tính khi đã mở đủ bài. Tư vấn viên báo lịch mở trước khi bạn thanh toán.",
    "pkExt": "cần gia hạn thêm khoảng {thang} tháng vì lộ trình dài hơn hạn gói",
    "whenRange": "Chọn khoảng",
    "whenNone": "Chưa có lịch",
@@ -1236,21 +1223,37 @@
    "tagGone": "Chọn lại ngày",
    "dateAsk": "Chọn ngày thi bạn đã đăng ký.",
    "dateLeft": "Còn khoảng {so} tuần tới ngày thi.",
-   "nHoursCls": "tự học mỗi ngày, ngoài giờ lớp"
+   "nHoursCls": "tự học mỗi ngày, ngoài giờ lớp",
+   "moL": "Số tháng học",
+   "moMk": "{so} tháng",
+   "moSug": "Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Bạn kéo để đổi, mỗi tháng thêm giảm thêm {buoc}%.",
+   "moTo": " tới ngày thi",
+   "moLess": "Ngắn hơn gợi ý {so} tháng, có thể bạn cần gia hạn thêm.",
+   "moOff": "tiết kiệm {pt}%",
+   "moPer": "khoảng {gia} mỗi tháng",
+   "moStep": "chặng {chang}",
+   "btnOpen": "Hỏi lịch mở qua Zalo",
+   "adSomeL": "Bỏ tích nếu bạn không cần, số tiền đổi theo.",
+   "pctLan": false,
+   "btnAsk": "Tư vấn qua Zalo",
+   "tagOpen": "Tùy lịch mở bài",
+   "openSay": "Khi mở đủ bài, mỗi ngày học khoảng {can}",
+   "upGoal": "Bạn đã ở {co} nên app tính tới {dau}.",
+   "moLate": "{goi} tháng là đủ học hết lộ trình, nhưng qua ngày thi này. Vẫn thi đợt này thì {thi} tháng, học được phần nào chắc phần đó."
   },
   "hoc-phi": {
    "on": true,
    "eyebrow": "Học phí",
-   "h2": "Học 1 khóa hay trọn lộ trình?",
-   "p": "Gói nào cũng đủ buổi học, đề luyện và đề thi thử.",
-   "pExam": "Gói nào cũng đủ buổi học, đề luyện và đề thi thử {ex}.",
+   "h2": "Học mấy tháng, trả bấy nhiêu",
+   "p": "Một gói mở cả lộ trình tới đầu ra. Mua nhiều tháng thì mỗi tháng rẻ hơn.",
+   "pExam": "Một gói mở cả lộ trình {ex} tới đầu ra. Mua nhiều tháng thì mỗi tháng rẻ hơn.",
    "bestTag": "Nên chọn",
    "trust": [
-    "Tư vấn viên nhắn Zalo xác nhận gói rồi bạn mới thanh toán",
-    "Chọn nhầm khóa được đổi khóa trong 7 ngày (chưa học quá 3 buổi). Học phí không hoàn lại.",
+    "Tư vấn viên nhắn Zalo xác nhận rồi bạn mới thanh toán",
+    "Chọn nhầm kỳ thi được đổi trong 7 ngày (chưa học quá 3 buổi). Học phí không hoàn lại.",
     "Nội dung do giáo viên The Tutors biên soạn"
    ],
-   "note": "Đã có khóa lẻ còn hạn cùng kỳ thi? Nâng lên Trọn bộ chỉ cần bù phần chênh lệch.",
+   "note": "Đang học mà muốn thêm tháng? Số tháng mua thêm nối tiếp vào hạn đang có.",
    "fine": "",
    "leItems": [
     "1 khóa tùy chọn, thời hạn tính từ ngày mua",
@@ -1269,8 +1272,8 @@
    "leBtn": "Chọn Khóa lẻ",
    "fullBtn": "Chọn Trọn bộ",
    "fullmBtn": "Chọn Trọn bộ + Mentor",
-   "tvAsk": "Chưa biết chọn gói nào?",
-   "tvBtn": "Nhận tư vấn miễn phí",
+   "tvAsk": "Chưa biết cần mấy tháng?",
+   "tvBtn": "Tư vấn qua Zalo",
    "leTitle": "Khóa lẻ",
    "leUnit": "/ khóa · học trong {thang} tháng",
    "fullUnit": "/ cả lộ trình · học trong {thang} tháng",
@@ -1278,14 +1281,57 @@
    "fullSub": "Cả {n} khóa, khoảng {gia}/tháng",
    "fullmSub": "Trọn bộ, thêm {thang} tháng hỏi bài với Mentor",
    "ownPrice": "Khóa {ex} có học phí riêng, từ {gia} một khóa.",
-   "ownPriceBtn": "Xem học phí {ex}"
+   "ownPriceBtn": "Xem học phí {ex}",
+   "moName": "{thang} tháng",
+   "moPer": "khoảng {moithang}/tháng",
+   "moSave": "Tiết kiệm {pt}% so với mua từng tháng",
+   "moSaveS": "tiết kiệm {pt}%",
+   "moBtn": "Đăng ký {thang} tháng",
+   "moPick": "Bạn thi gì?",
+   "moIncT": "Số tháng nào cũng gồm",
+   "moItems": [
+    "Mọi chặng của lộ trình tới đầu ra bạn cần",
+    "Đủ buổi học, đề luyện, đề thi thử",
+    "Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn trên máy bạn đang học"
+   ],
+   "moHowT": "Tính giá thế nào",
+   "moHow": "Chọn từ 1 đến {thangMax} tháng. Mỗi tháng mua thêm giảm thêm {giamThang}%, nhiều nhất {giamMax}% khi mua {thangMax} tháng. Trả một lần cho số tháng bạn chọn; hết hạn thì dừng, không tự trừ tiền.",
+   "moMentor": "Cần người kèm? Thêm {thangMentor} tháng Mentor: {giaMentor}.",
+   "moCalc": "Tính số tháng của bạn",
+   "stripMo": "Học phí cả lộ trình",
+   "stripBtn": "Xem học phí theo tháng",
+   "moColM": "Số tháng",
+   "moColP": "Học phí",
+   "moColPer": "Tính ra mỗi tháng",
+   "moColOff": "Tiết kiệm",
+   "moAsk": "Bạn muốn học mấy tháng?",
+   "moSoon": "Hỏi lịch mở qua Zalo",
+   "moOpen": "Bài học đang mở dần. Thời hạn chỉ tính từ ngày mở đủ bài, bạn hỏi lịch mở trước khi quyết định.",
+   "moFit": [
+    {
+     "m": 1,
+     "t": "Hợp khi bạn muốn làm quen nhịp học trước"
+    },
+    {
+     "m": 2,
+     "t": "Vừa cho một chặng nếu học đều mỗi ngày"
+    },
+    {
+     "m": 4,
+     "t": "Vừa cho hai chặng liền nhau"
+    },
+    {
+     "m": 9,
+     "t": "Học thong thả cả lộ trình, còn thời gian ôn"
+    }
+   ]
   },
   "module": {
    "on": false,
    "eyebrow": "Mua thêm khi cần",
    "h2": "Học thêm theo module khi bạn cần",
    "p": "Không bắt buộc mua. Module nào cũng có vài bài học thử miễn phí trong app, thấy hợp rồi hãy mua.",
-   "note": "Mua một lần, dùng mãi miễn là bạn còn ít nhất một khóa đang trong hạn; chưa có khóa thì mua module cùng khóa trong một đơn. Mua từ 2 module được giảm {discount} trên tổng tiền.",
+   "note": "Mua một lần, dùng mãi miễn là bạn còn một gói học đang trong hạn; chưa có thì mua module cùng gói học trong một đơn. Mua từ 2 module được giảm {discount} trên tổng tiền.",
    "home": false,
    "mobile": "fold"
   },
@@ -1293,9 +1339,9 @@
    "on": true,
    "eyebrow": "Hỏi đáp",
    "h2": "Câu hỏi thường gặp",
-   "h2Exam": "Câu hỏi thường gặp về khóa {ex}",
+   "h2Exam": "Câu hỏi thường gặp về luyện thi {ex}",
    "groupNames": [
-    "Về khóa học",
+    "Về lộ trình",
     "Đề và thi cử",
     "Học phí"
    ]
@@ -1303,15 +1349,15 @@
   "dang-ky": {
    "on": true,
    "eyebrow": "Bắt đầu học",
-   "h2": "Chưa biết chọn khóa nào? Tư vấn viên nhắn Zalo giúp bạn.",
-   "p": "Để lại tên và số Zalo, tư vấn viên hỏi vài câu rồi gợi ý khóa vừa đủ cho bạn.",
+   "h2": "Chưa biết nên học thế nào? Tư vấn viên nhắn Zalo giúp bạn.",
+   "p": "Để lại tên và số Zalo, tư vấn viên hỏi vài câu rồi gợi ý lộ trình và số tháng vừa đủ cho bạn.",
    "say": "Hỏi gì cũng được nha, hỏi kỹ rồi hãy quyết!",
    "appLink": "Hoặc mở app xem thử trước",
    "trustLabel": "Đơn vị biên soạn",
    "trustTitle": "The Tutors: {branches} cơ sở luyện thi IELTS tại TP.HCM",
    "trustText": "Lộ trình VSTEP, APTIS, TOEIC do chính đội ngũ giáo viên trung tâm biên soạn.",
    "trustLink": "Xem website trung tâm",
-   "h2Exam": "Chưa biết chọn khóa {ex} nào? Tư vấn viên nhắn Zalo giúp bạn.",
+   "h2Exam": "Chưa biết học {ex} từ đâu? Tư vấn viên nhắn Zalo giúp bạn.",
    "callLabel": "Gọi điện",
    "chatLabel": "Nhắn Zalo",
    "mailLabel": "Email"
@@ -1336,7 +1382,7 @@
    "on": true,
    "eyebrow": "Mentor",
    "h2": "Tự học, nhưng không phải một mình",
-   "p": "Cần người kèm thì chọn Trọn bộ + Mentor: {thangMentor} tháng hỏi bài, chữa bài ngắn không giới hạn lượt.",
+   "p": "Cần người kèm thì thêm Mentor vào lộ trình: {thangMentor} tháng hỏi bài, chữa bài ngắn không giới hạn lượt.",
    "mobile": "fold"
   }
  },
@@ -1345,7 +1391,7 @@
    "icon": "target",
    "tone": "",
    "h": "Không biết bắt đầu từ đâu",
-   "p": "Chọn khóa, nhập ngày thi: app xếp sẵn hôm nay học buổi nào, luyện đề gì.",
+   "p": "Chọn đầu ra, nhập ngày thi: app xếp sẵn hôm nay học buổi nào, luyện đề gì.",
    "link": "#lo-trinh"
   },
   {
@@ -1416,7 +1462,7 @@
    "items": [
     "Biết đúng sai ngay, có giải thích bằng tiếng Việt",
     "Sổ từ vựng, ngữ pháp của buổi luôn mở sẵn bên cạnh",
-    "Đã mua khóa thì học buổi nào trước cũng được"
+    "Học buổi nào trước cũng được khi gói còn hạn"
    ],
    "img": "dien-thoai/buoi-hoc",
    "alt": "Học một buổi trên điện thoại: lật thẻ từ vựng",
@@ -1492,11 +1538,11 @@
    "on": true,
    "eyebrow": "Học như chơi",
    "h3": "Tim, combo, chuỗi ngày học và danh hiệu",
-   "p": "Câu đúng được cộng XP, đúng liên tiếp lên combo, chuỗi ngày học có khiên bảo vệ. Xong phần, buổi hay khóa đều có danh hiệu.",
+   "p": "Câu đúng được cộng XP, đúng liên tiếp lên combo, chuỗi ngày học có khiên bảo vệ. Xong phần, buổi hay chặng đều có danh hiệu.",
    "items": [
     "Tự đặt mục tiêu XP mỗi ngày",
     "{titles} danh hiệu để sưu tầm, có ảnh để khoe",
-    "Theo dõi tiến độ theo từng khóa và từng kỹ năng"
+    "Theo dõi tiến độ theo từng chặng và từng kỹ năng"
    ],
    "img": "dien-thoai/danh-hieu",
    "alt": "Màn hoàn thành phần học với danh hiệu mới, điểm XP và combo",
@@ -1535,7 +1581,7 @@
   {
    "g": 1,
    "q": "Có được học thử trước khi đóng tiền không?",
-   "a": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi khóa VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi đó, cùng vài bài đầu của mỗi module. TOEIC đang mở dần, hiện có buổi mẫu của khóa 450. Tạo tài khoản miễn phí để lưu tiến độ và hỏi thử Mentor {freeAsks} câu. Các buổi sau, các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có khóa còn hạn của kỳ thi đó. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên.",
+   "a": "Có. Trên trang này bạn làm thử được vài câu. Trong app, chưa cần tạo tài khoản bạn đã học thử được {trialSes} buổi đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi đó, cùng vài bài đầu của mỗi module. TOEIC đang mở dần, hiện có buổi mẫu ở chặng tới 450. Tạo tài khoản miễn phí để lưu tiến độ và hỏi thử Mentor {freeAsks} câu. Các buổi sau, các đề luyện, thi thử còn lại và toàn bộ bài của module mở khi bạn có gói còn hạn của kỳ thi đó. Hết hạn thì gia hạn là học tiếp, tiến độ cũ vẫn còn. Cần hướng dẫn thêm, bạn nhắn Zalo cho tư vấn viên.",
    "skip": "TOEIC"
   },
   {
@@ -1547,13 +1593,13 @@
   {
    "g": 2,
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Khi luyện trên app, Viết và Nói là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để so sánh (Nghe, Đọc và phần Core của APTIS chấm ngay). Muốn có người xem bài, bạn bấm Hỏi Mentor câu này hoặc gọi video với Mentor trong giờ gặp ({mentorHours}); chưa có gói Mentor vẫn được hỏi thử {freeAsks} câu. Các khóa VSTEP có buổi thi thử được giáo viên chữa 1-1 theo lộ trình khóa. Muốn Mentor chấm, chữa thêm đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test trong app.",
+   "a": "Khi luyện trên app, Viết và Nói là tự chấm: có tiêu chí, đồng hồ, ghi âm và bài mẫu để so sánh (Nghe, Đọc và phần Core của APTIS chấm ngay). Muốn có người xem bài, bạn bấm Hỏi Mentor câu này hoặc gọi video với Mentor trong giờ gặp ({mentorHours}); chưa có gói Mentor vẫn được hỏi thử {freeAsks} câu. Lộ trình VSTEP có buổi thi thử được giáo viên chữa 1-1. Muốn Mentor chấm, chữa thêm đề Viết, Nói 1-1 thì mua thêm gói Chấm Mock test trong app.",
    "skip": "TOEIC"
   },
   {
    "g": 2,
    "q": "Tôi nên chọn VSTEP, APTIS hay TOEIC?",
-   "a": "Tùy nơi nhận chứng chỉ: trường, cơ quan hay chương trình bạn đăng ký quy định nhận loại nào. Bạn kiểm tra yêu cầu đó trước, rồi nhắn Zalo tư vấn viên để chọn khóa hợp trình độ.",
+   "a": "Tùy nơi nhận chứng chỉ: trường, cơ quan hay chương trình bạn đăng ký quy định nhận loại nào. Bạn kiểm tra yêu cầu đó trước, rồi nhắn Zalo tư vấn viên để chọn lộ trình hợp trình độ.",
    "homeOnly": true
   },
   {
@@ -1569,31 +1615,36 @@
   },
   {
    "g": 3,
-   "q": "Nên mua Khóa lẻ hay Trọn bộ?",
-   "a": "Cần một khóa (ví dụ đã có A2, giờ cần B1) thì Khóa lẻ là đủ. Cần học từ thấp lên cao hoặc chưa chắc trình độ thì Trọn bộ lợi hơn: cả lộ trình, chung thời hạn {thangFull} tháng, tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn. Đang có Khóa lẻ còn hạn thì nâng lên Trọn bộ chỉ cần bù chênh lệch.",
+   "q": "Nên mua mấy tháng?",
+   "a": "Tùy đầu ra, ngày thi và giờ học mỗi ngày. Trả lời vài câu ở [Chọn lộ trình](#lap-lo-trinh), app gợi ý số tháng đủ cho bạn, gồm cả tuần ôn trước ngày thi. Chưa chắc nhịp học của mình thì mua 1 tháng trước rồi gia hạn, tháng mua thêm nối tiếp vào hạn đang có. Mua dài ngay từ đầu thì rẻ hơn.",
    "skip": "TOEIC"
   },
   {
    "g": 3,
    "q": "Học phí TOEIC có giống VSTEP, APTIS không?",
-   "a": "Không. TOEIC học bằng video tương tác nên có bảng giá riêng, xem ở [trang TOEIC](toeic/#hoc-phi).",
+   "a": "Không. TOEIC học bằng video tương tác nên có giá riêng, xem ở [trang TOEIC](toeic/#hoc-phi).",
    "homeOnly": true,
    "only": "TOEIC"
   },
   {
    "g": 3,
    "q": "Tổng chi phí học là bao nhiêu, có phát sinh không?",
-   "a": "Học phí trả một lần cho cả thời hạn: Khóa lẻ {le6} ({thangLe} tháng) hoặc {le12} ({thangLeDai} tháng); Trọn bộ {full} ({thangFull} tháng); Trọn bộ + Mentor {thangMentor} tháng {fullm}. Đây là giá thường, có ưu đãi thì xem ở [Học phí](#hoc-phi). Ngoài ra, chỉ tốn thêm khi bạn tự chọn: Mentor {mentorSession}/buổi hoặc {mentorMonth}/tháng, module {module}/module. Hết hạn thì gia hạn theo giá thường. Lệ phí thi do nơi tổ chức thi thu riêng."
+   "a": "Học phí trả một lần cho số tháng bạn chọn, từ {giaThang} cho 1 tháng, mở cả lộ trình của một kỳ thi. Mỗi tháng mua thêm giảm thêm {giamThang}%, nên mua {thangMax} tháng còn khoảng {giaThangMin} mỗi tháng. Xem đủ mức giá ở [Học phí](#hoc-phi). Ngoài ra, chỉ tốn thêm khi bạn tự chọn: Mentor {mentorSession}/buổi hoặc {mentorMonth}/tháng, module {module}/module. Lệ phí thi do nơi tổ chức thi thu riêng."
   },
   {
    "g": 3,
-   "q": "Có được đổi khóa hoặc hoàn tiền không?",
-   "a": "Học phí không hoàn lại. Mua nhầm khóa thì được đổi sang khóa khác trong 7 ngày, nếu chưa học quá 3 buổi."
+   "q": "Gói học có tự gia hạn không?",
+   "a": "Không. Bạn trả một lần cho số tháng đã chọn, hết hạn thì dừng, không tự trừ tiền. Muốn học tiếp thì mua thêm tháng, số tháng mới nối vào hạn đang có."
+  },
+  {
+   "g": 3,
+   "q": "Có được đổi kỳ thi hoặc hoàn tiền không?",
+   "a": "Học phí không hoàn lại. Mua nhầm kỳ thi thì được đổi sang kỳ thi khác trong 7 ngày, nếu chưa học quá 3 buổi."
   },
   {
    "g": 3,
    "q": "Đăng ký và thanh toán thế nào?",
-   "a": "Nhắn Zalo cho trung tâm, hoặc bấm Đăng ký tư vấn / nút Chọn ở bảng Học phí rồi để lại họ tên, số Zalo. Tư vấn viên nhắn Zalo xác nhận gói, hướng dẫn thanh toán rồi mở khóa học cho bạn."
+   "a": "Ở bảng Học phí, bạn kéo chọn số tháng, bấm Đăng ký rồi để lại họ tên, số Zalo. Tư vấn viên nhắn Zalo xác nhận và gửi mã QR để bạn chuyển khoản. Trung tâm nhận được tiền thì tài khoản của bạn được mở để học. Còn phân vân thì bấm Tư vấn qua Zalo để hỏi trước."
   }
  ],
  "leadForm": {
@@ -1603,7 +1654,7 @@
   "notePlaceholder": "Ví dụ: thi tháng 3, cần B1 để tốt nghiệp",
   "studentLabel": "Tôi đang là học viên The Tutors",
   "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
-  "btn": "Nhận tư vấn qua Zalo",
+  "btn": "Gửi, chờ tư vấn viên nhắn",
   "thanks": "Trung tâm đã nhận thông tin. Tư vấn viên sẽ nhắn Zalo trong giờ làm việc (không tìm thấy Zalo của bạn thì trung tâm gọi điện).",
   "zaloDone": "Zalo trung tâm đã mở, bạn dán nội dung (giữ ngón tay hoặc Ctrl+V) vào khung chat rồi gửi.",
   "whenLabel": "Dự kiến thi khi nào",
@@ -1645,7 +1696,9 @@
   "sending": "Đang gửi…",
   "sendFail": "Chưa gửi được, bạn thử lại hoặc nhắn Zalo / gọi hotline giúp trung tâm nhé.",
   "slim": true,
-  "priceLink": "Xem giá và chọn gói luôn"
+  "priceLink": "Xem giá và chọn số tháng luôn",
+  "doneZalo": "Nhắn Zalo ngay, kèm tóm tắt",
+  "askZalo": "Hoặc nhắn Zalo ngay"
  },
  "skillIcons": {
   "listening": "ear",
@@ -1664,7 +1717,7 @@
  "game": {
   "flipAsk": "Đọc câu ví dụ, đoán nghĩa rồi lật thẻ xem đáp án",
   "endTitle": "Bạn đã học thử xong!",
-  "endText": "Trong app, mỗi buổi học có nhiều phần như thế này, cùng với đề luyện, thi thử và sổ câu sai. Xong mỗi phần, mỗi buổi, mỗi khóa, bạn nhận được danh hiệu:",
+  "endText": "Trong app, mỗi buổi học có nhiều phần như thế này, cùng với đề luyện, thi thử và sổ câu sai. Xong mỗi phần, mỗi buổi, mỗi chặng, bạn nhận được danh hiệu:",
   "btnApp": "Vào app học tiếp",
   "items": [
    {
@@ -1831,7 +1884,7 @@
   "maxPlays": 5,
   "againLeft": "Làm bộ khác (còn {left} lượt)",
   "outTitle": "Bạn đã hết lượt học thử",
-  "outText": "Bạn đã làm đủ {max} bộ câu. Để lại số điện thoại để trung tâm tư vấn khóa phù hợp và hướng dẫn đăng ký, hoặc nhắn Zalo hỏi ngay.",
+  "outText": "Bạn đã làm đủ {max} bộ câu. Để lại số điện thoại để trung tâm tư vấn lộ trình phù hợp và hướng dẫn đăng ký, hoặc nhắn Zalo hỏi ngay.",
   "btnLead": "Đăng ký học",
   "setNames": [
    "Giới từ đi kèm",
@@ -1863,10 +1916,10 @@
  "reviewsSource": "",
  "leadPop": {
   "badge": "Đăng ký học",
-  "title": "Chọn gói, tư vấn viên nhắn Zalo hướng dẫn thanh toán và vào học",
+  "title": "Chọn đầu ra và số tháng, tư vấn viên nhắn Zalo hướng dẫn thanh toán",
   "badgeTv": "Tư vấn miễn phí",
   "titleTv": "Cần tư vấn thêm?",
-  "sub": "Trả lời 3 câu để xem gói và giá hợp với bạn. Chưa chắc thì chọn nhận tư vấn miễn phí.",
+  "sub": "Trả lời vài câu để xem học phí. Chưa chắc thì chọn nhận tư vấn miễn phí.",
   "btn": "Gửi đăng ký",
   "or": "Muốn hỏi nhanh?",
   "moreLabel": "Xem thêm bên dưới",
@@ -1874,12 +1927,12 @@
   "noteLabel": "Ghi chú hoặc câu hỏi",
   "tvTitle": "",
   "tvSub": "",
-  "tvIntro": "Tư vấn viên nhắn Zalo cho bạn trong giờ làm việc.",
-  "tvOk": "Nhận tư vấn qua Zalo",
+  "tvIntro": "Bấm nút bên dưới để mở Zalo của trung tâm. Web chép sẵn tóm tắt bạn đã chọn, bạn chỉ cần dán vào khung chat.",
+  "tvOk": "Mở Zalo để tư vấn",
   "tvDoneTitle": "",
   "tvDoneText": "",
   "q1": "Bạn thi gì?",
-  "q2": "Bạn muốn học",
+  "q2": "Đầu ra bạn cần",
   "kindLe": "Một khóa",
   "kindFull": "Cả lộ trình",
   "kindFullTag": "Gợi ý",
@@ -1888,7 +1941,7 @@
   "leNote": "Đổi khóa trong 7 ngày nếu chưa học quá 3 buổi.",
   "q3": "Thêm Mentor?",
   "mNo": "Không cần",
-  "mYes": "Thêm Mentor {m} tháng",
+  "mYes": "Mentor {m} tháng",
   "fullGift": "Tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn.",
   "fullNote": "Tích ô này thì chỉ cần bù phần chênh lệch.",
   "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
@@ -1896,12 +1949,37 @@
   "tvNotePh": "Ví dụ: thi tháng 3, cần B1, chưa biết trình độ",
   "incLabel": "Gồm các khóa",
   "incTerm": "{thang} tháng, dùng chung cho các khóa",
-  "slim": true,
-  "subTv": "Tư vấn viên nhắn Zalo gợi ý khóa vừa đủ cho bạn. Không mất phí.",
+  "subTv": "Mở Zalo của trung tâm, dán đoạn tóm tắt web đã chép sẵn. Không mất phí.",
   "openNone": "Khóa {khoa} chưa mở buổi nào. Thời hạn chỉ tính từ ngày mở đủ bài; tư vấn viên báo lịch mở trước khi bạn thanh toán.",
   "openPart": "Khóa {khoa} mới có {so} buổi mẫu, các buổi khác đang mở dần. Thời hạn chỉ tính từ ngày mở đủ bài; tư vấn viên báo lịch mở trước khi bạn thanh toán.",
-  "openFull": "Các khóa {ky} đang mở dần. Thời hạn chỉ tính từ ngày mở đủ cả lộ trình; tư vấn viên báo lịch mở trước khi bạn thanh toán.",
-  "other": "Chọn gói khác"
+  "openFull": "Bài học {ky} đang mở dần. Thời hạn chỉ tính từ ngày mở đủ cả lộ trình; tư vấn viên báo lịch mở trước khi bạn thanh toán.",
+  "other": "Chọn số tháng khác",
+  "pickEx": "Chọn kỳ thi ở câu 1 để thấy các đầu ra",
+  "moQ": "Học mấy tháng?",
+  "moUnit": "tháng",
+  "moAny": "Cả lộ trình {thang} tháng",
+  "moSub": "Mục tiêu {dau}, mở cả lộ trình",
+  "moMt": "Mentor {thang} tháng",
+  "moNote": "Chưa biết chọn mấy tháng? Chọn Chưa chắc ở câu 2 để hỏi qua Zalo. Đang học dở thì tháng mua thêm nối tiếp vào hạn đang có.",
+  "tvPoints": [
+   "Hỏi trình độ và ngày thi của bạn",
+   "Gợi ý đầu ra, số tháng vừa đủ",
+   "Miễn phí, không bắt buộc mua"
+  ],
+  "titleCls": "Để lại số Zalo, tư vấn viên báo lịch lớp cho bạn",
+  "zlT": "Đã chép tóm tắt, bạn dán vào Zalo nhé",
+  "zlTNo": "Bạn chép đoạn dưới đây rồi dán vào Zalo",
+  "zlP": "Dán vào khung chat Zalo rồi bấm gửi, tư vấn viên biết ngay bạn cần gì.",
+  "zlGo": "Mở lại Zalo",
+  "zlCopy": "Chép lại",
+  "zlHi": "Chào The Tutors, mình cần tư vấn.",
+  "zlWant": "Quan tâm: {dau}",
+  "zlPlan": "Mình cần: {dau}",
+  "zlGoi": "Đang xem: {goi}",
+  "zlSoon": "Mình muốn hỏi lịch mở bài.",
+  "zlWhen": "Dự kiến thi: {khi}",
+  "zlAt": "Xem tại: {trang}",
+  "moFrom": "Bắt đầu từ chặng {chang}"
  },
  "guideSteps": [
   {
@@ -1909,7 +1987,7 @@
    "icon": "clock",
    "tone": "",
    "h": "Nhập ngày thi, có ngay lộ trình",
-   "p": "Chọn khóa và ngày thi, app chia đều buổi học và đếm ngược giúp bạn."
+   "p": "Chọn đầu ra và ngày thi, app chia đều buổi học và đếm ngược giúp bạn."
   },
   {
    "img": "dien-thoai/trang-chu",
@@ -1931,7 +2009,7 @@
   "tag": "Khi bạn cần người kèm",
   "h": "Mentor giải đáp và chữa bài cùng bạn",
   "p": "Bí câu nào, muốn biết bài viết sai đâu? Xếp hàng gọi video với Mentor ngay trong app, {mentorHours} mỗi ngày.",
-  "btn": "Chọn Trọn bộ + Mentor",
+  "btn": "Thêm Mentor vào lộ trình",
   "points": [
    "Đến lượt, app báo bạn vào phòng; mỗi lượt tối đa {mentorTurn} phút",
    "Mentor có thể để lại lời dặn, tài liệu để bạn xem lại",
@@ -1943,7 +2021,8 @@
   "alt": "Trang Hỏi Mentor trong app: phòng Mentor đang mở, thời gian chờ để gọi video",
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
-  "offerSub": "Hỏi bài, chữa bài ngắn không giới hạn lượt trong {thangMentor} tháng"
+  "offerSub": "Hỏi bài, chữa bài ngắn không giới hạn lượt trong {thangMentor} tháng",
+  "offerMo": "Mentor {m} tháng"
  },
  "contactFab": {
   "on": true,
@@ -1954,15 +2033,15 @@
    {
     "on": true,
     "t": "zalo",
-    "h": "Nhắn Zalo",
+    "h": "Tư vấn qua Zalo",
     "s": "Zalo {zalo}",
     "href": ""
    },
    {
     "on": true,
     "t": "pop",
-    "h": "Đăng ký tư vấn, mua gói",
-    "s": "Để lại số Zalo, trung tâm nhắn bạn",
+    "h": "Đăng ký học",
+    "s": "Chọn đầu ra, số tháng, xem học phí",
     "href": ""
    },
    {
@@ -2001,24 +2080,24 @@
    "eyebrow": "Luyện thi VSTEP, APTIS trên app ITTs",
    "faqH2": "Hỏi nhanh",
    "endEyebrow": "Nhận tư vấn miễn phí",
-   "endH2": "Chưa biết chọn khóa nào?",
-   "endP": "Để lại số điện thoại, tư vấn viên nhắn Zalo giúp bạn chọn khóa vừa trình độ và kịp ngày thi.",
+   "endH2": "Chưa biết bắt đầu từ đâu?",
+   "endP": "Để lại số điện thoại, tư vấn viên nhắn Zalo gợi ý lộ trình vừa trình độ và kịp ngày thi.",
    "btn": "Nhận tư vấn miễn phí",
-   "seoTitle": "Cần B1, B2? Chọn đúng khóa VSTEP, APTIS | The Tutors",
-   "seoDesc": "Tư vấn viên The Tutors gợi ý khóa VSTEP, APTIS vừa trình độ và kịp ngày thi. Học thử buổi đầu, học phí từ {leFrom} một khóa.",
-   "shareTitle": "Cần chứng chỉ B1, B2? Chọn đúng khóa ngay từ đầu",
-   "shareDesc": "Tư vấn viên gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.",
-   "ogTag": "Tư vấn chọn khóa",
-   "ogH": "Cần *B1, B2*? Chọn đúng khóa ngay từ đầu",
-   "ogSub": "Khóa vừa trình độ · Kịp ngày thi · Không ép mua",
-   "h1": "Cần *B1, B2*? Chọn đúng khóa ngay từ đầu",
-   "lead": "Để lại số Zalo, tư vấn viên gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi. Không mất phí, không ép mua.",
+   "seoTitle": "Cần B1, B2? Chọn đúng lộ trình VSTEP, APTIS | The Tutors",
+   "seoDesc": "Tư vấn viên The Tutors gợi ý lộ trình VSTEP, APTIS vừa trình độ và kịp ngày thi. Học thử buổi đầu, học phí {giaThang} cho 1 tháng.",
+   "shareTitle": "Cần chứng chỉ B1, B2? Chọn đúng lộ trình ngay từ đầu",
+   "shareDesc": "Tư vấn viên gợi ý lộ trình VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.",
+   "ogTag": "Tư vấn lộ trình",
+   "ogH": "Cần *B1, B2*? Chọn đúng lộ trình ngay từ đầu",
+   "ogSub": "Vừa trình độ · Kịp ngày thi · Không ép mua",
+   "h1": "Cần *B1, B2*? Chọn đúng lộ trình ngay từ đầu",
+   "lead": "Để lại số Zalo, tư vấn viên gợi ý lộ trình VSTEP, APTIS vừa trình độ, kịp ngày thi. Không mất phí, không ép mua.",
    "checks": [
-    "{courses} khóa VSTEP, APTIS từ A2 đến B2",
-    "Mỗi khóa học thử miễn phí {trialSes} buổi đầu",
-    "Từ {leFrom} một khóa, trả một lần"
+    "Lộ trình VSTEP, APTIS từ nền A1 tới B1, B2",
+    "Học thử miễn phí {trialSes} buổi đầu mỗi chặng",
+    "{giaThang} cho 1 tháng, mua dài mỗi tháng rẻ hơn"
    ],
-   "formTitle": "Nhận tư vấn chọn khóa",
+   "formTitle": "Nhận tư vấn lộ trình",
    "formSub": "Chỉ cần tên và số Zalo, tư vấn viên nhắn trong giờ làm việc.",
    "featEyebrow": "Cách học",
    "featH2": "Học trên app ITTs thế nào?",
@@ -2050,8 +2129,8 @@
    "faq": [],
    "trustItems": [
     "Do giáo viên The Tutors biên soạn ({branches} cơ sở tại TP.HCM)",
-    "Tư vấn viên nhắn Zalo xác nhận gói rồi bạn mới thanh toán",
-    "Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)"
+    "Tư vấn viên nhắn Zalo xác nhận rồi bạn mới thanh toán",
+    "Chọn nhầm kỳ thi được đổi trong 7 ngày (chưa học quá 3 buổi)"
    ]
   },
   {
@@ -2064,7 +2143,7 @@
    "faqH2": "Hỏi nhanh",
    "endEyebrow": "Nhận tư vấn miễn phí",
    "endH2": "Học thử buổi đầu, thấy hợp rồi hãy đăng ký",
-   "endP": "Để lại số Zalo, tư vấn viên giúp bạn chọn khóa và chỉ cách vào học thử buổi đầu.",
+   "endP": "Để lại số Zalo, tư vấn viên gợi ý lộ trình cho bạn và chỉ cách vào học thử buổi đầu.",
    "btn": "Nhận tư vấn miễn phí",
    "seoTitle": "Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs",
    "seoDesc": "Mở app là biết hôm nay học gì: một buổi khoảng {mins} phút, đề luyện có giải thích, câu sai tự gom lại. Xem một buổi học diễn ra thế nào.",
@@ -2131,32 +2210,32 @@
    "eyebrow": "Học phí rõ ràng, trả một lần",
    "faqH2": "Hỏi về học phí",
    "endEyebrow": "Nhận tư vấn miễn phí",
-   "endH2": "Chưa chắc gói nào? Để tư vấn viên tính giúp",
-   "endP": "Để lại tên và số Zalo, tư vấn viên hỏi kỳ thi, bậc cần đạt, ngày thi rồi gợi ý gói vừa đủ, không mua thừa.",
-   "btn": "Chọn gói học",
-   "seoTitle": "Học phí luyện thi VSTEP, APTIS từ {leFrom} một khóa | App ITTs",
-   "seoDesc": "So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên nhắn Zalo xác nhận gói rồi mới thanh toán.",
-   "shareTitle": "Học phí luyện thi VSTEP, APTIS: 3 gói, từ {leFrom} một khóa",
-   "shareDesc": "Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần cho cả thời hạn học.",
+   "endH2": "Chưa chắc cần mấy tháng? Để tư vấn viên tính giúp",
+   "endP": "Để lại tên và số Zalo, tư vấn viên hỏi kỳ thi, đầu ra, ngày thi rồi gợi ý số tháng vừa đủ, không mua thừa.",
+   "btn": "Chọn số tháng học",
+   "seoTitle": "Học phí luyện thi VSTEP, APTIS: {giaThang} cho 1 tháng | App ITTs",
+   "seoDesc": "Học phí theo số tháng, từ 1 đến {thangMax} tháng, mua nhiều tháng rẻ hơn. Một gói mở cả lộ trình tới B1, B2. Tư vấn viên nhắn Zalo xác nhận rồi mới thanh toán.",
+   "shareTitle": "Học phí luyện thi VSTEP, APTIS: {giaThang} một tháng",
+   "shareDesc": "Chọn từ 1 đến {thangMax} tháng, mua nhiều tháng rẻ hơn. Một gói mở cả lộ trình tới B1, B2.",
    "ogTag": "Học phí VSTEP, APTIS",
-   "ogH": "3 gói học phí, từ *{leFrom}* một khóa",
-   "ogSub": "Trả một lần · Học thử buổi đầu",
-   "h1": "Luyện thi *VSTEP*, *APTIS* từ {leFrom} một khóa",
-   "lead": "Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Học thử buổi đầu; tư vấn viên nhắn Zalo xác nhận gói rồi bạn mới thanh toán.",
-   "btn2": "So sánh 3 gói",
+   "ogH": "Học *1 tháng {giaThang}*, mua dài rẻ hơn",
+   "ogSub": "Cả lộ trình tới B1, B2 · Học thử buổi đầu",
+   "h1": "Luyện thi *VSTEP*, *APTIS*: {giaThang} cho 1 tháng",
+   "lead": "Chọn số tháng bạn cần, một gói mở cả lộ trình tới đầu ra. Học thử buổi đầu; tư vấn viên nhắn Zalo xác nhận rồi bạn mới thanh toán.",
+   "btn2": "Xem giá từng số tháng",
    "checks": [
-    "Trả một lần, học trong {thangLe} hoặc {thangLeDai} tháng",
-    "Học phí không hoàn lại; chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)",
+    "Trả một lần cho số tháng bạn chọn, mua nhiều tháng rẻ hơn",
+    "Chọn nhầm kỳ thi được đổi trong 7 ngày (chưa học quá 3 buổi). Học phí không hoàn lại.",
     "Muốn có người hỏi bài, chữa bài ngắn thì thêm Mentor, không bắt buộc"
    ],
    "plansEyebrow": "Học phí",
-   "plansH2": "Chọn 1 khóa hay trọn lộ trình?",
-   "plansP": "Giá như trong app; có ưu đãi thì giá giảm hiện ngay ở đây.",
-   "cmpEyebrow": "So sánh",
-   "cmpH2": "Mỗi gói có gì",
+   "plansH2": "Gói học gồm những gì?",
+   "plansP": "Số tháng nào cũng mở đủ như nhau, chỉ khác thời hạn học.",
+   "cmpEyebrow": "Bảng giá",
+   "cmpH2": "Học phí đủ từ 1 đến {thangMax} tháng",
    "plannerEyebrow": "Tính trước khi mua",
-   "plannerH2": "Bạn cần học bao lâu, hết bao nhiêu?",
-   "plannerP": "Chọn đầu ra, trình độ và ngày thi: app tính giờ học mỗi ngày, số tuần và gói hợp với bạn.",
+   "plannerH2": "Bạn cần học mấy tháng, hết bao nhiêu?",
+   "plannerP": "Chọn đầu ra, trình độ và ngày thi: app tính giờ học mỗi ngày, số tháng và học phí.",
    "faq": []
   },
   {
@@ -2168,39 +2247,39 @@
    "eyebrow": "Luyện thi {ex} trên app ITTs",
    "faqH2": "Hỏi đáp {ex}",
    "endEyebrow": "Nhận tư vấn miễn phí",
-   "endH2": "Chưa biết chọn khóa {ex} nào?",
-   "endP": "Để lại tên và số Zalo, tư vấn viên hỏi bậc cần đạt, ngày thi rồi gợi ý khóa và lộ trình.",
-   "btn": "Nhận tư vấn chọn khóa",
+   "endH2": "Chưa biết học {ex} từ đâu?",
+   "endP": "Để lại tên và số Zalo, tư vấn viên hỏi đầu ra, ngày thi rồi gợi ý lộ trình và số tháng.",
+   "btn": "Nhận tư vấn lộ trình",
    "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors",
-   "seoDesc": "{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn chọn khóa miễn phí.",
+   "seoDesc": "Lộ trình {ex} từ nền A1 tới B1, B2: {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn miễn phí.",
    "shareTitle": "Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app",
    "shareDesc": "Mỗi buổi khoảng {mins} phút, {practice} đề luyện đúng dạng {ex}, thi thử bấm giờ.",
    "ogTag": "Luyện thi {ex}",
    "ogH": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
-   "ogSub": "{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ",
+   "ogSub": "Từ nền A1 tới B1, B2 · {practice} đề luyện · Thi thử bấm giờ",
    "h1": "Cần *{ex} B1, B2* để tốt nghiệp, học cao học?",
    "lead": "Luyện 4 kỹ năng đúng dạng đề {ex}, mỗi buổi khoảng {mins} phút trên điện thoại hoặc máy tính. Thi thử bấm giờ để biết mình gần bậc nào, còn yếu phần nào.",
-   "btn2": "Xem các khóa {ex}",
+   "btn2": "Xem lộ trình {ex}",
    "checks": [
     "Nghe, Đọc chấm ngay, giải thích từng câu",
     "Thi thử bấm giờ theo đúng cấu trúc đề {ex}",
-    "Từ {leFrom} một khóa, trả một lần"
+    "{giaThang} cho 1 tháng, mua dài mỗi tháng rẻ hơn"
    ],
    "imgLaptop": "",
    "imgPhone": "",
    "coursesEyebrow": "Lộ trình {ex}",
    "coursesH2": "Bắt đầu từ trình độ của bạn",
-   "coursesP": "Không biết mình ở bậc nào? Tư vấn viên giúp bạn chọn khóa đầu tiên.",
+   "coursesP": "Không biết mình ở bậc nào? Tư vấn viên giúp bạn chọn chặng bắt đầu.",
    "scoreEyebrow": "Tự kiểm tra",
    "scoreH2": "Điểm 4 kỹ năng của bạn đạt bậc mấy?",
    "scoreP": "Nhập điểm thi thử hoặc lần thi trước để xem bậc VSTEP.",
    "scoreAsk": "Biết bậc mình cần rồi?",
-   "scoreBtn": "Chọn khóa vừa sức",
+   "scoreBtn": "Chọn đầu ra của bạn",
    "fmtEyebrow": "Cấu trúc đề",
    "fmtH2": "Đề {ex} gồm những phần nào",
    "fmtP": "App luyện đúng từng phần dưới đây.",
    "priceEyebrow": "Học phí",
-   "priceH2": "Học 1 khóa {ex} hay trọn lộ trình?",
+   "priceH2": "Học phí {ex} theo số tháng",
    "faq": []
   },
   {
@@ -2213,36 +2292,36 @@
    "faqH2": "Hỏi đáp {ex}",
    "endEyebrow": "Nhận tư vấn miễn phí",
    "endH2": "Gửi ngày thi, tư vấn viên lên lộ trình giúp bạn",
-   "endP": "Để lại tên và số Zalo, tư vấn viên hỏi ngày thi, trình độ rồi gợi ý khóa và nhịp học vừa sức.",
+   "endP": "Để lại tên và số Zalo, tư vấn viên hỏi ngày thi, trình độ rồi gợi ý lộ trình và nhịp học vừa sức.",
    "btn": "Tính lộ trình theo ngày thi",
    "seoTitle": "Sắp thi {ex}? Nhập ngày thi, xem nên học bao lâu | The Tutors",
-   "seoDesc": "Nhập ngày thi và trình độ, app tính số buổi, số tuần và khóa {ex} nên học (để tham khảo). Nhận tư vấn miễn phí.",
+   "seoDesc": "Nhập ngày thi và trình độ, app tính số buổi, số tuần và số tháng {ex} nên học (để tham khảo). Nhận tư vấn miễn phí.",
    "shareTitle": "Sắp thi {ex}? Nhập ngày thi, xem nên học mỗi ngày bao lâu",
-   "shareDesc": "App tính số buổi, số tuần và khóa {ex} nên học theo ngày thi, trình độ của bạn (để tham khảo).",
+   "shareDesc": "App tính số buổi, số tuần và số tháng {ex} nên học theo ngày thi, trình độ của bạn (để tham khảo).",
    "ogTag": "Sắp thi {ex}",
    "ogH": "Sắp thi *{ex}*? Xem nên học mỗi ngày bao lâu",
    "ogSub": "Nhập ngày thi · Biết số buổi, số tuần · Đúng dạng đề",
    "h1": "Sắp thi *{ex}*? Tính xem học bao lâu thì kịp",
-   "lead": "Nhập ngày thi và trình độ, xem cần bao nhiêu buổi, mấy tuần và nên học khóa nào.",
+   "lead": "Nhập ngày thi và trình độ, xem cần bao nhiêu buổi, mấy tuần và nên mua mấy tháng.",
    "btn2": "Nhận tư vấn",
    "checks": [
-    "{fastTrack}",
+    "Có nền khá thì đi được đường rút gọn",
     "Thi thử bấm giờ từng phần theo cấu trúc đề {ex}",
-    "Từ {leFrom} một khóa, trả một lần"
+    "{giaThang} cho 1 tháng, mua dài mỗi tháng rẻ hơn"
    ],
    "img": "",
    "heroSay": "Cho mình ngày thi, mình tính liền xem kịp không!",
    "plannerEyebrow": "Tính lộ trình",
    "plannerH2": "Còn bao lâu nữa bạn thi?",
    "plannerP": "Chọn đầu ra, trình độ, ngày thi và thời gian học mỗi ngày.",
-   "coursesEyebrow": "Các khóa {ex}",
-   "coursesH2": "Chọn khóa theo trình độ và ngày thi",
-   "coursesP": "{fastTrackP}",
+   "coursesEyebrow": "Lộ trình {ex}",
+   "coursesH2": "Vào học từ chặng hợp trình độ",
+   "coursesP": "Đã có nền khá và cần thi sớm thì chọn nhịp học nhanh ở phần tính lộ trình phía trên.",
    "fmtEyebrow": "Cấu trúc đề",
    "fmtH2": "Đề {ex} gồm những phần nào",
    "fmtP": "App luyện đủ từng phần, có đề thi thử bấm giờ.",
    "priceEyebrow": "Học phí",
-   "priceH2": "Học 1 khóa {ex} hay trọn lộ trình?",
+   "priceH2": "Học phí {ex} theo số tháng",
    "faq": []
   }
  ],
@@ -2267,11 +2346,11 @@
    },
    {
     "h": "6. Bên cung cấp dịch vụ và việc lưu dữ liệu ở nước ngoài",
-    "p": "Để vận hành website và app, trung tâm dùng một số dịch vụ của bên thứ ba. Các bên này chỉ xử lý dữ liệu để cung cấp dịch vụ cho trung tâm: **Vercel** (máy chủ và cơ sở dữ liệu của website, nhận form tư vấn), **Google** (bảng tính Google Sheets, Google Apps Script lưu bản sao form và dữ liệu Hỏi Mentor; Google Tag Manager, Google Analytics đo lường website), **Zoom Video Communications** (truyền hình và tiếng khi gọi gặp Mentor), **GitHub Pages** (nơi đặt app học; khi tải trang, máy chủ có thể ghi nhận địa chỉ IP kỹ thuật). Máy chủ của các dịch vụ này có thể đặt ở nước ngoài, phần lớn ở Hoa Kỳ, nên dữ liệu của bạn có thể được chuyển và lưu ngoài Việt Nam. Trung tâm thực hiện việc chuyển này theo quy định của pháp luật Việt Nam về chuyển dữ liệu cá nhân xuyên biên giới, chọn dịch vụ có cam kết bảo mật và chỉ gửi phần dữ liệu cần thiết. Trung tâm không bán dữ liệu cá nhân. Trung tâm chỉ cung cấp dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu."
+    "p": "Để vận hành website và app, trung tâm dùng một số dịch vụ của bên thứ ba. Các bên này chỉ xử lý dữ liệu để cung cấp dịch vụ cho trung tâm: **Vercel** (máy chủ và cơ sở dữ liệu của website, nhận form tư vấn), **Google** (bảng tính Google Sheets, Google Apps Script lưu bản sao form, dữ liệu Hỏi Mentor và đơn chuyển khoản; Google Tag Manager, Google Analytics đo lường website), **Zoom Video Communications** (truyền hình và tiếng khi gọi gặp Mentor), **GitHub Pages** (nơi đặt app học; khi tải trang, máy chủ có thể ghi nhận địa chỉ IP kỹ thuật). Máy chủ của các dịch vụ này có thể đặt ở nước ngoài, phần lớn ở Hoa Kỳ, nên dữ liệu của bạn có thể được chuyển và lưu ngoài Việt Nam. Trung tâm thực hiện việc chuyển này theo quy định của pháp luật Việt Nam về chuyển dữ liệu cá nhân xuyên biên giới, chọn dịch vụ có cam kết bảo mật và chỉ gửi phần dữ liệu cần thiết. Trung tâm không bán dữ liệu cá nhân. Trung tâm chỉ cung cấp dữ liệu cho cơ quan nhà nước khi pháp luật yêu cầu."
    },
    {
     "h": "7. Trung tâm lưu dữ liệu trong bao lâu",
-    "p": "Thông tin form tư vấn và liên hệ: tối đa **24 tháng** kể từ lần liên hệ cuối, hoặc trong suốt thời gian bạn học tại trung tâm cộng thêm 24 tháng nếu bạn đăng ký học. Dữ liệu Hỏi Mentor (câu hỏi, hồ sơ học ngắn, ghi chú của Mentor): tối đa **12 tháng** kể từ câu hỏi cuối cùng của bạn. Số liệu đo lường Google Analytics: tối đa **14 tháng**. Dữ liệu trong app lưu trên máy bạn cho tới khi bạn tự xóa. Hết thời hạn, hoặc khi bạn yêu cầu xóa, trung tâm xóa hoặc làm cho dữ liệu không còn nhận ra bạn, trừ phần pháp luật bắt buộc phải giữ lâu hơn (ví dụ chứng từ thanh toán, hóa đơn)."
+    "p": "Thông tin form tư vấn và liên hệ: tối đa **24 tháng** kể từ lần liên hệ cuối, hoặc trong suốt thời gian bạn học tại trung tâm cộng thêm 24 tháng nếu bạn đăng ký học. Thông tin đơn chuyển khoản: theo thời hạn lưu chứng từ kế toán pháp luật quy định. Dữ liệu Hỏi Mentor (câu hỏi, hồ sơ học ngắn, ghi chú của Mentor): tối đa **12 tháng** kể từ câu hỏi cuối cùng của bạn. Số liệu đo lường Google Analytics: tối đa **14 tháng**. Dữ liệu trong app lưu trên máy bạn cho tới khi bạn tự xóa. Hết thời hạn, hoặc khi bạn yêu cầu xóa, trung tâm xóa hoặc làm cho dữ liệu không còn nhận ra bạn, trừ phần pháp luật bắt buộc phải giữ lâu hơn (ví dụ chứng từ thanh toán, hóa đơn)."
    },
    {
     "h": "8. Người dưới 16 tuổi",
@@ -2292,7 +2371,7 @@
   "s2h": "2. Khi bạn đăng ký tư vấn hoặc liên hệ trung tâm",
   "s2": "Khi bạn gửi form, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, kỳ thi, nhu cầu học, ghi chú). Trung tâm dùng thông tin này để liên hệ tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ bạn trong quá trình học. Bấm Gửi form là bạn đồng ý cho trung tâm dùng thông tin vào các việc trên. Trung tâm không bán thông tin của bạn và không chia sẻ cho bên khác để quảng cáo. Nếu muốn gửi bạn tin khuyến mãi, trung tâm sẽ hỏi ý bạn riêng và bạn có thể từ chối bất cứ lúc nào.",
   "s3h": "3. Dữ liệu trong app học",
-  "s3": "App có tài khoản học viên: khi tạo tài khoản, bạn nhập họ tên, số điện thoại và mật khẩu. Ở bản hiện tại, tài khoản cùng tiến độ học, câu sai, bài làm, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ; trung tâm không nhận họ tên, số điện thoại này, trừ khi bạn dùng suất tài trợ của câu lạc bộ, xem cuối mục này (chỉ dùng để đăng nhập trên máy đó và điền sẵn ở trang thanh toán; riêng tên được gửi cho Mentor khi bạn đồng ý, xem mục 5). Mật khẩu không lưu dạng chữ thường nhưng chỉ được mã hóa đơn giản, nên hãy đặt mật khẩu riêng cho app. Học trên máy dùng chung thì nên đăng xuất và xóa dữ liệu trang web của app khi xong. Muốn xóa tài khoản và toàn bộ dữ liệu học trên máy đó, bạn vào Hồ sơ › Xóa tài khoản trên máy này (hoặc xóa dữ liệu trang web của app trong cài đặt trình duyệt); trung tâm không giữ bản sao. Ghi âm luyện nói chỉ nằm trên máy bạn. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này mất. Thanh toán trong app hiện chỉ là mô phỏng, app không nhận thông tin thẻ hay tài khoản ngân hàng. Riêng phần Hỏi Mentor có gửi dữ liệu lên máy chủ, xem mục 5. Khi app lưu tài khoản và tiến độ lên máy chủ để học trên nhiều máy, trung tâm sẽ cập nhật chính sách này trước khi áp dụng và hỏi ý bạn trước khi chuyển dữ liệu đang có trên máy lên máy chủ. Suất tài trợ của câu lạc bộ: khi bạn dùng mã kích hoạt do câu lạc bộ gửi, họ tên và số điện thoại của tài khoản, ngày kích hoạt và trạng thái thanh toán được lưu trên máy chủ của trung tâm (Google) để kiểm tra và thu hồi suất. Trung tâm xem được các thông tin này; người gửi mã chỉ xem được họ tên, 3 số cuối điện thoại và trạng thái của mã. Nếu trưởng câu lạc bộ gửi link video review, trung tâm lưu link và lần đồng ý để dùng giới thiệu app; muốn ngừng dùng, bạn liên hệ trung tâm. Muốn xóa, bạn liên hệ trung tâm như mục 11.",
+  "s3": "App có tài khoản học viên: khi tạo tài khoản, bạn nhập họ tên, số điện thoại và mật khẩu. Ở bản hiện tại, tài khoản cùng tiến độ học, câu sai, bài làm, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ; trung tâm không nhận họ tên, số điện thoại này, trừ khi bạn dùng suất tài trợ của câu lạc bộ, xem cuối mục này (chỉ dùng để đăng nhập trên máy đó và điền sẵn ở trang thanh toán; riêng tên được gửi cho Mentor khi bạn đồng ý, xem mục 5). Mật khẩu không lưu dạng chữ thường nhưng chỉ được mã hóa đơn giản, nên hãy đặt mật khẩu riêng cho app. Học trên máy dùng chung thì nên đăng xuất và xóa dữ liệu trang web của app khi xong. Muốn xóa tài khoản và toàn bộ dữ liệu học trên máy đó, bạn vào Hồ sơ › Xóa tài khoản trên máy này (hoặc xóa dữ liệu trang web của app trong cài đặt trình duyệt); trung tâm không giữ bản sao. Ghi âm luyện nói chỉ nằm trên máy bạn. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này mất. Thanh toán trong app hiện chỉ là mô phỏng, app không nhận thông tin thẻ hay tài khoản ngân hàng. Riêng phần Hỏi Mentor có gửi dữ liệu lên máy chủ, xem mục 5. Khi app lưu tài khoản và tiến độ lên máy chủ để học trên nhiều máy, trung tâm sẽ cập nhật chính sách này trước khi áp dụng và hỏi ý bạn trước khi chuyển dữ liệu đang có trên máy lên máy chủ. Suất tài trợ của câu lạc bộ: khi bạn dùng mã kích hoạt do câu lạc bộ gửi, họ tên và số điện thoại của tài khoản, ngày kích hoạt và trạng thái thanh toán được lưu trên máy chủ của trung tâm (Google) để kiểm tra và thu hồi suất. Trung tâm xem được các thông tin này; người gửi mã chỉ xem được họ tên, 3 số cuối điện thoại và trạng thái của mã. Nếu trưởng câu lạc bộ gửi link video review, trung tâm lưu link và lần đồng ý để dùng giới thiệu app; muốn ngừng dùng, bạn liên hệ trung tâm. Muốn xóa, bạn liên hệ trung tâm như mục 11. Khi bạn mua gói trong app bằng chuyển khoản, app gửi lên máy chủ của trung tâm mã đơn, họ tên, số điện thoại, email (nếu có), gói đã chọn và số tiền. Trung tâm dùng thông tin này để đối chiếu tiền chuyển vào, xác nhận đơn và mở tài khoản cho bạn; chỉ nhân viên phụ trách đơn và người quản trị xem được. App không hỏi và không lưu số thẻ hay mật khẩu ngân hàng.",
   "s4h": "4. Quyền của bạn",
   "s5h": "11. Liên hệ về dữ liệu cá nhân",
   "foot": "Trung tâm xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và các quy định liên quan của Việt Nam. Khi chính sách thay đổi, trung tâm cập nhật trang này và ngày cập nhật ở đầu trang; thay đổi quan trọng về loại dữ liệu hay mục đích sử dụng sẽ được báo trước và hỏi lại sự đồng ý của bạn khi cần.",

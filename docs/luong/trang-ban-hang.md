@@ -37,6 +37,29 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 - Thanh kéo ngày thi, giờ học: hàm `slider` trong `plannerBlock`, mốc lấy từ `G.whenWeeks`, `G.hpdOptions` của app, giá trị của thanh là THỨ TỰ mốc (`data-stops`). `{can}`, `{co}` trong câu kết luận của app đã gồm đơn vị ("1 giờ 15 phút"). Vuốt dọc trúng thanh (pointercancel) thì trả lại mốc cũ, đừng bỏ đoạn đó.
 - Chữ trong `planTxt` đừng dùng biến `{ex}` (bị thay lúc dựng trang); dùng `{kythi}`.
 
+## Bán theo tháng (22/12/2026)
+
+Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt cờ `MO`; tắt thì mọi khối tự về nhánh Khóa lẻ, Trọn bộ (code cũ còn giữ, ô chữ cũ gom ở thẻ "Chữ của cách bán cũ" trong Quản trị web › Học phí).
+
+| Việc | Ở đâu |
+|---|---|
+| Công thức giá | `moQ(n, ex, goal)` trong `render.js` (lúc dựng) phải bằng `App.goalMonthPrice` trong `assets/js/goal-calc.js` (lúc chạy, chép từ app); `kiem-tra.js` đối chiếu giá trên trang |
+| Thanh trượt 1 đến 12 tháng, thông tin gói ngay dưới (anh chốt 22/12: mọi chỗ mua) | `moBuy`, `moRange` trong `render.js`, `[data-mo-buy]` trong `site.js`; bản gọn ở đầu landing Học phí; popup dùng `[data-lp-mor]`. Khối Chọn lộ trình tính xong thì phát sự kiện `itts-plan`, thanh trượt và popup lấy theo. Lời khuyên theo số tháng: `sections.hoc-phi.moFit` |
+| Dải giá, bảng giá đủ | `priceStrip`, `lanPhi`; chữ `stripMo`, `moCol*` |
+| Chặng thay tên khóa | `stageOf`, `cName`, `stageTx` |
+| Popup: đầu ra, số tháng, Mentor | `moQ2`, `moPane` trong `render.js`; `lpGoal`, `lpMo`, `buyKind` trong `site.js`; chữ `leadPop.mo*`. Mọi `data-pop` cũ (`le`, `full`, `fullm`, số) đều đổi về gói tháng |
+| Số tháng gợi ý, thanh kéo | `goalCalc` trả `needMonths`; `[data-pl=mobox]`, `st.plan = 'mo:N'`; chữ `sections.lap-lo-trinh.mo*` |
+| Chặng chưa mở đủ buổi | `planData.soon` (từ `courses[].open`): hiện `openNote`, nút đổi thành `btnOpen` |
+| Landing không hiện % khả năng đạt | `plannerBlock(ex, true)` gắn `data-nopct`; bật lại bằng `sections.lap-lo-trinh.pctLan` |
+| Early bird cho gói tháng | `early.moPct` (admin app) hoặc `earlyWeb.moPct` (Web tự đặt): giảm thêm theo %. Trống thì không hiện Early bird |
+| Biến chữ | `{giaThang}` `{giaThangMin}` `{gia3}` `{gia6}` `{gia12}` `{giamThang}` `{giamMax}` `{thangMax}` `{thangMentor}` `{giaMentor}` `{goalNames}` |
+
+**Tư vấn qua Zalo (anh chốt 22/12/2026):** nút có `data-pop=""` hoặc `data-pop="tv"` mở thẳng Zalo của trung tâm, web chép sẵn tóm tắt lựa chọn và hiện hộp `[data-zl]` để dán (Zalo không nhận tin điền sẵn qua link). Code: `zlMsg`, `zlCopy`, `zlOpen` trong `site.js`; mỗi khối có thể chọn gói (Chọn lộ trình, thanh tháng) gắn `box._zl` trả các dòng tóm tắt, khối vừa dùng ghi vào `zlLast`. Chữ: `leadPop.zl*`. `tv` thêm dòng hỏi lịch mở bài. Nút mua (`mo`, `lt`, `fullm`) vẫn mở popup để lại tên, số Zalo. Form cuối trang vẫn gửi về máy chủ, ghi chú kèm tóm tắt. Người bấm Zalo KHÔNG có trong Yêu cầu tư vấn, chỉ đếm ở GA4 (`contact`, method Zalo).
+
+**Kỳ thi chưa mở đủ buổi:** nút chính là Hỏi lịch mở (Zalo), không nói Kịp, không hiện %, không hứa số đề.
+
+Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-VSTEP, "một khóa": `kiem-tra.js` chặn hai cụm đầu.
+
 ## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
 
 **Ẩn cả một kỳ thi:** admin app tắt "Hiện trên app, trang bán" (`A.EXAMS[x].on=false`) → lần đồng bộ sau có `examsOff`: web tự bỏ trang, thẻ, giá, lựa chọn, sitemap; chữ dùng chung đổi theo `exams.<kỳ thi>.offText`; câu hỏi đáp có `only` = kỳ thi đó thì ẩn. Thêm câu mới nhắc TOEIC ở chữ chung thì thêm dòng vào `offText`.

@@ -836,12 +836,12 @@ input[type=checkbox]+.sh-tx{}
 @media (min-width:861px){.pl-in .sh-seg.sm button{min-height:40px}}
 /* Thanh trượt theo mốc: cùng kiểu .gl-sl của app, màu trung tính để nút gửi vẫn là điểm nhấn */
 .pl-when{display:flex;flex-direction:column;gap:8px}.pl-sl{display:flex;flex-direction:column;gap:2px}.pl-sl[hidden]{display:none}.pl-slv{font-size:17px;font-weight:600}
-.pl-in input.pl-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.planner input.pl-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .pl-range::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
 .pl-range::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
 .pl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
 .pl-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
-.pl-in input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
+.planner input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
 .pl-ticks{position:relative;height:18px;margin:0 13px;font-size:12px;color:var(--mute)}
 .pl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pl-ticks span.l{transform:translateX(-13px)}.pl-ticks span.r{transform:translateX(calc(-100% + 13px))}
 .pl-hint,.pl-open{font-size:13.5px;margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
@@ -1423,3 +1423,36 @@ body.fab-tuck .fab:not(.open){opacity:0;transform:translateY(12px);pointer-event
 .lp-open[hidden]{display:none}.lp-open svg{flex:none;margin-top:2px}
 .foot a{overflow-wrap:anywhere}
 @media (min-width:641px) and (max-width:980px){.g3.exams{grid-template-columns:1fr}}
+
+/* Bán theo tháng (22/12/2026): thẻ số tháng, bảng giá đủ, thanh số tháng ở Chọn lộ trình */
+.mo-seg{display:flex;width:max-content;max-width:100%;margin:0 auto 24px}
+.mo-buy{max-width:760px;margin:0 auto;padding:26px 30px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.mo-l{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.mo-l b{font-size:16px}.mo-l output{font-size:24px;font-weight:700;color:var(--acI)}
+.mo-buy input.pl-range,.lp-mo-s input.pl-range,.lp-pane input.pl-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.mo-buy input.pl-range:focus-visible,.lp-pane input.pl-range:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:12px;box-shadow:none}
+.mo-info{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px;padding:16px 18px;border-radius:14px;background:var(--acT)}
+.mo-info>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}.mo-info b{font-size:17px}.mo-info small{font-size:14px;color:var(--ink2)}
+.mo-pr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;flex:none}.mo-pr .price{font-size:30px;font-weight:700;line-height:1.15;white-space:nowrap}.mo-pr .price s{font-size:15px;font-weight:500;color:var(--mute)}
+.mo-off{margin-top:2px;padding:2px 10px;border-radius:99px;background:var(--grnT,#e6f6ec);color:var(--grnI);font-size:13px;font-weight:600}.mo-off.no{background:none}
+.mo-act{display:flex;gap:12px;margin-top:8px}.mo-act .btn{flex:1}.mo-act [hidden]{display:none}.mo-soon{margin:0;font-size:14px}
+.mo-buy.gon{padding:22px;max-width:480px}.mo-buy.gon .mo-info{flex-direction:column;align-items:flex-start}.mo-buy.gon .mo-pr{align-items:flex-start;text-align:left}.mo-buy.gon .mo-act{flex-direction:column}.lan-v3mo{width:100%;max-width:480px;margin:0 auto}
+.lp-mo-n{float:right;font-weight:700;color:var(--acI)}.lp-mo-i{margin:8px 0 0;font-size:14px;color:var(--ink2)}.lp-mo-i b{color:var(--ink)}.lp-pane .pl-ticks{margin-bottom:4px}
+.lp-tv .row2,.lp-tv .agree,.lp-tv .lp-note-f,.lp-tv .lp-code,.lp-tv [data-lp-hold],.lp-cls .lp-other{display:none!important}
+.dlg-zl{max-width:460px;padding:26px 24px 22px}.dlg-zl h2{font-size:21px;margin:0 36px 6px 0}.dlg-zl .ld-msg{white-space:pre-line;text-align:left;margin:14px 0}.dlg-zl .acts{display:flex;gap:10px;flex-wrap:wrap}
+.pl-soon .pl-pc,.pl-soon .pl-gain,.pl-soon .pl-path li:not(:has(.ac)){display:none}.pl-app{align-self:center;font-size:14px;color:var(--ink2);text-decoration:underline;padding:12px 4px}.pl-top .pl-open{margin-top:8px}
+.lp2 .lp-cart small{white-space:normal}.lp2 h2+.lp-sub,.lp2 h2{margin-bottom:10px}
+@media (max-width:640px){.mo-buy{padding:20px 16px}.mo-info{flex-direction:column;align-items:flex-start}.mo-pr{align-items:flex-start;text-align:left}.mo-act{flex-direction:column}.mo-seg button{min-height:44px}.pl-test{display:inline-block;padding:12px 0}}
+.mo-inc{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:16px;padding:20px 24px}
+.mo-inc h3{font-size:16px;margin-bottom:8px}.mo-inc p{font-size:15px}.mo-inc p+p{margin-top:8px}
+.mo-inc ul{list-style:none;display:grid;gap:6px;margin:0;padding:0}.mo-inc li{display:flex;gap:8px;font-size:15px}.mo-inc li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--grnI)}
+@media (max-width:640px){.mo-inc{grid-template-columns:1fr;padding:18px}}
+.lan-mo{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:15px}.lan-mo th,.lan-mo td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.lan-mo th:first-child{text-align:left}.lan-mo thead th{color:var(--mute);font-weight:600;font-size:14px;white-space:normal}.lan-mo tr:last-child>*{border-bottom:0}.lan-mo tbody th{font-weight:600}.lan-mo tr.best>*{background:var(--acT);font-weight:700}.lan-mo-h{padding:14px 18px 0;font-size:16px}@media (max-width:640px){.lan-mo{font-size:14px}.lan-mo th,.lan-mo td{padding:10px 7px}.lan-mo thead th{font-size:12.5px}}
+.pl-mo{margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}.pl-mo[hidden]{display:none}.pl-mo>label{font-size:14px;font-weight:600}
+.lp-goal button[hidden]{display:none}
+.pl-mo .pl-sl{margin-top:4px}.pl-mo .pl-ticks{margin-bottom:4px}
+[data-nopct] .pl-pc,[data-nopct] .pl-gain{display:none}
+.mo-l b,.mo-l output{white-space:nowrap}.mo-buy.gon .mo-act .btn{flex:none;width:100%}@media (max-width:640px){.mo-act .btn{flex:none;width:100%}.mo-l b{font-size:15px}.mo-l output{font-size:20px}}
+.lp-l .lp-mo-n{float:none;margin-left:auto;font-size:17px}
+.ldf .ld-ask{width:100%;margin-top:10px}
+@media (max-width:360px){.mo-l{flex-wrap:wrap;gap:2px 10px}.ldf .btn,.mo-act .btn{padding-left:10px;padding-right:10px;font-size:15px}}.contact a{overflow-wrap:anywhere}
+@media (max-width:360px){.ldf .btn{white-space:normal;line-height:1.25}}

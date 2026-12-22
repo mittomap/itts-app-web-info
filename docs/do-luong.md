@@ -2,6 +2,8 @@
 
 Viết cho người không đọc code. Cập nhật 17/12/2026.
 
+> 22/12/2026: nút tư vấn mở thẳng Zalo nên tính vào sự kiện `contact` (thao tác `zalo`), không còn thành `generate_lead`. `generate_lead` chỉ còn khi gửi popup Đăng ký hoặc form trên trang. So sánh số lead trước và sau ngày này thì cộng cả hai.
+
 ## Tóm tắt
 
 **Đồng ý cookie (18/12/2026, Luật BVDLCN 2025):** mọi trang có công cụ đo lường đặt Google Consent Mode mặc định *từ chối* ở đầu `<head>` (trước GTM), thanh cookie góc dưới hỏi Đồng ý / Từ chối (`ckBar` trong `render.js`, xử lý ở cuối `site.js`, lưu `localStorage 'itts-ck'` = y/n), nút "Cài đặt cookie" ở chân trang mở lại. Chưa đồng ý thì GA4 trong GTM chạy chế độ không cookie (số liệu GA4 ít hơn, GA4 tự ước lượng phần thiếu); Meta/TikTok Pixel (nếu điền mã) chỉ chạy khi đã đồng ý. Chữ: Quản trị web › Trang › Chính sách bảo mật › Thanh cookie. Thẻ mới trong GTM phải bật kiểm tra đồng ý (Consent settings) như thẻ GA4.

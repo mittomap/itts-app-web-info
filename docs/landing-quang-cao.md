@@ -47,7 +47,7 @@ Landing có `<meta name="robots" content="noindex,follow">` và header `X-Robots
 - Prep (prepedu.com) chạy trang "Cam kết đầu ra VSTEP" có thời hạn khuyến mãi (16/9 đến 31/12/2026), kèm nhiều điều kiện (đầu vào, xem đủ video, làm đủ bài) mới được hoàn tiền. Mẫu chung của đối thủ: tiêu đề hứa kết quả, đếm ngược ưu đãi, form ngắn ngay đầu, nhiều số liệu "tỷ lệ đậu".
 - Nhiều trung tâm quảng cáo "tỷ lệ đậu 95%", "B1 sau 1 tháng"; báo Tuổi Trẻ đã cảnh báo kiểu quảng cáo này. Học phí phổ biến 1,5 đến 3,5 triệu một khóa.
 - APTIS ít đối thủ online tiếng Việt hơn VSTEP; có app nước ngoài (Aptis Trainer) tự chấm Viết, Nói bằng AI, miễn phí tải và bán trong app. Lệ phí thi APTIS khoảng 2.000.000đ.
-- Cách mình khác: giá thấp hơn rõ (Khóa lẻ 490.000đ, Trọn bộ 1.290.000đ), học thử buổi đầu, đề có giải thích, không hứa đậu. Landing nhấn vào các điểm này, không chạy theo lời hứa kết quả.
+- Cách mình khác: giá thấp hơn rõ (từ 22/12/2026 bán theo tháng, giá theo app), học thử buổi đầu, đề có giải thích, không hứa đậu. Landing nhấn vào các điểm này, không chạy theo lời hứa kết quả.
 
 **Chính sách quảng cáo cần giữ**
 - Meta duyệt cả trang đích, không chỉ mẫu quảng cáo: trang vi phạm thì quảng cáo bị từ chối. Cấm hứa kết quả phi thực tế trong khoảng thời gian cụ thể, số liệu phần trăm không có bằng chứng, lời chứng thực phóng đại. Trang đích phải chạy được, không bị popup chặn hết nội dung.

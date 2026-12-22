@@ -25,6 +25,15 @@
     return L.length ? L : t.filter((x) => x !== 'A2').map((x) => [x, '']);
   };
 
+  /* Bán theo tháng (anh chốt 22/12/2026): mua N tháng cho cả lộ trình một kỳ thi. Giá = giá 1 tháng × N, mỗi tháng thêm giảm thêm mStep %, tối đa mMaxOff %,
+     làm tròn nghìn. Giá 1 tháng theo kỳ thi (G.mPrice.VSTEP), riêng một đầu ra thì thêm khóa "VSTEP B2". G.mOn === false thì quay về gói Khóa lẻ / Trọn bộ */
+  const mOn = (G) => !!(G && G.mOn !== false && G.mPrice && typeof G.mPrice === 'object');
+  const mBase = (G, exam, goal) => { const P = G.mPrice || {}, v = goal != null && P[exam + ' ' + goal] != null && P[exam + ' ' + goal] !== '' ? P[exam + ' ' + goal] : P[exam] != null && P[exam] !== '' ? P[exam] : P.all; return Math.max(0, num(v, 0)); };
+  const mOff = (G, n) => clamp(num(G.mStep, 2) * (n - 1), 0, num(G.mMaxOff, 30)) / 100;
+  A.goalMonthsOn = mOn;
+  A.goalMonthMax = (G) => clamp(Math.round(num(G && G.mMax, 12)), 1, 36);
+  A.goalMonthPrice = (G, n, exam, goal) => { n = Math.max(1, Math.round(num(n, 1))); const b = mBase(G || {}, exam, goal); return { months: n, base: b, full: b * n, off: Math.round(mOff(G || {}, n) * 100), price: Math.round(b * n * (1 - mOff(G || {}, n)) / 1000) * 1000 }; };
+
   A.goalExams = (G, D) => exams(G, D);
   A.goalLadder = (G, D, exam) => ladder(G, D, exam);
   A.goalGoals = (G, D, exam) => goals(G, D, exam);
@@ -68,6 +77,8 @@
       if (B.cl) return [{ id: 'class', cls: true, price: Math.max(0, num(B.cl.fee, 0)), months: 0 }];
       const n = B.cs.filter((c) => !c.owned).length, P = EPL; /* khóa đã có (còn hạn) không tính tiền lại */
       if (!n) return [];
+      /* Bán theo tháng: mỗi số tháng là một gói 'mo:N' mở cả lộ trình kỳ thi (bundle) */
+      if (mOn(G)) { const out = []; for (let m = 1; m <= A.goalMonthMax(G); m++) { const q = A.goalMonthPrice(G, m, exam, goal); out.push({ id: 'mo:' + m, mo: m, bundle: true, months: m, price: q.price, full: q.full, off: q.off }); } return out; }
       const single = P.filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, n, price: (+p.price || 0) * n, months: +p.months || 12, unit: +p.price || 0, name: p.name }));
       const bundle = n > 1 ? P.filter((p) => p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, bundle: true, price: +p.price || 0, months: +p.months || 12, name: p.name })) : [];
       const all = single.concat(bundle), maxM = Math.max(...all.map((p) => p.months), 0);
@@ -120,7 +131,8 @@
     const noClass = focus === 'class' && !B.cl;
 
     const base0 = run(B, [], hpd), need0 = W ? Math.max(base0.weeks, W) : base0.weeks + BUF; /* có ngày thi: tuần ôn đã nằm trong W */
-    const PL = plansFor(B, need0);
+    const PL = plansFor(B, need0), MO = PL.length && PL[0].mo;
+    const needM = MO ? clamp(Math.ceil(need0 / 4.33), 1, PL.length) : 0; /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
     /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
     const autoN = num((G.auto || {})[focus], 0), autoTo = num(G.autoTo, 90);
     const autoOf = (L) => { const auto = [];
@@ -133,7 +145,7 @@
     /* Gói gợi ý chọn theo TỔNG tiền sau khi cộng phần thêm (vd. Trọn bộ + Mentor có thể rẻ hơn 2 khóa lẻ + Mentor riêng) */
     const costOf = (p, picks) => { const L = addonList(B, p.id); return p.price + picks.map((id) => L.find((a) => a.id === id)).filter((a) => a && !a.soon).reduce((t, a) => t + addonPrice(a, p.id, p.price).price, 0); };
     const fitPL = PL.filter((p) => p.cls || p.months * 4.33 >= need0);
-    const sug = (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
+    const sug = MO ? PL[needM - 1] : (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
       .sort((a, b) => a.t - b.t || (b.p.bundle ? 1 : 0) - (a.p.bundle ? 1 : 0)).map((x) => x.p)[0] || pickPlan(PL, need0);
     const plan = PL.find((p) => p.id === ans.plan) || sug;
     const L = addonList(B, plan && plan.id);
@@ -181,7 +193,7 @@
       noClass, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
       total: P.total, weeks: P.weeks, recD: P.recD, useD: P.useD, pct: P.pct, pctSoon: Ps ? Ps.pct : null, pct0: base0.pct, ifMore, hopeless, fitW,
       plans: PL, plan, suggestedPlan: sug && sug.id, planPrice, addons: rows, steps, picks: chosen, auto, own: own || !!(ans.plan && sug && ans.plan !== sug.id),
-      totalPrice: planPrice + addCost, soonOn, cart, kind, tag,
+      totalPrice: planPrice + addCost, soonOn, cart, kind, tag, byMonth: !!MO, needMonths: needM,
       planShort: plan && !plan.cls && plan.months && P.weeks + (W ? 0 : BUF) > plan.months * 4.33 ? Math.ceil((P.weeks + (W ? 0 : BUF)) / 4.33 - plan.months) : 0 /* lộ trình dài hơn hạn gói: số tháng phải gia hạn thêm */
     };
   };
