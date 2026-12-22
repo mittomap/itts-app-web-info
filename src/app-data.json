@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T23:37:32.316Z",
+ "syncedAt": "2026-12-22T23:14:32.493Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -258,8 +258,8 @@
    "open": 24,
    "video": false,
    "sessions": 24,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 140,
+   "minsText": "",
    "perWeek": 0,
    "info": {
     "from": "A1",
@@ -304,13 +304,13 @@
    "open": 24,
    "video": false,
    "sessions": 24,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 125,
+   "minsText": "",
    "perWeek": 0,
    "info": {
     "from": "A2",
     "to": "B1",
-    "who": "Đã học xong chặng A1 → A2, hoặc kiểm tra đầu vào A2 (Core từ 30/50).",
+    "who": "Đã hoàn thành Foundation, hoặc kiểm tra đầu vào A2 (Core từ 30/50).",
     "can": [
      "Đạt B1 ở cả 4 kỹ năng, Core từ 35/50",
      "Đọc chắc Part 1–3, làm phần lớn Part 4 trong 35 phút",
@@ -350,15 +350,15 @@
    "open": 16,
    "video": false,
    "sessions": 16,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 55,
+   "minsText": "",
    "perWeek": 0,
    "info": {
     "from": "A2+",
     "to": "B1",
     "who": "Đã có nền khá: Core từ 35/50, ít nhất 2 kỹ năng đạt B1, không kỹ năng nào dưới A2.",
     "can": [
-     "Đầu ra như chặng A2 → B1: B1 cả 4 kỹ năng, Core từ 35/50"
+     "Đầu ra như khóa B1 Target: B1 cả 4 kỹ năng, Core từ 35/50"
     ],
     "focus": [
      "Lộ trình rút gọn 16 buổi, đi thẳng vào dạng đề",
@@ -387,8 +387,8 @@
    "open": 24,
    "video": false,
    "sessions": 24,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 55,
+   "minsText": "",
    "perWeek": 0,
    "info": {
     "from": "B1",
@@ -428,7 +428,7 @@
    "open": 6,
    "video": true,
    "sessions": 20,
-   "mins": 120,
+   "mins": 45,
    "minsText": "45",
    "perWeek": 4,
    "info": {
@@ -469,7 +469,7 @@
    "open": 1,
    "video": true,
    "sessions": 20,
-   "mins": 120,
+   "mins": 45,
    "minsText": "45",
    "perWeek": 4,
    "info": {
@@ -510,7 +510,7 @@
    "open": 1,
    "video": true,
    "sessions": 24,
-   "mins": 120,
+   "mins": 45,
    "minsText": "45",
    "perWeek": 4,
    "info": {
@@ -551,7 +551,7 @@
    "open": 1,
    "video": true,
    "sessions": 24,
-   "mins": 120,
+   "mins": 45,
    "minsText": "45",
    "perWeek": 4,
    "info": {
@@ -3626,7 +3626,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "76a0800ac0794703246ad0e6772440b46fae60f9",
+ "appCommit": "89cbac6d17a541b85e4db8a330ca73ce20910e68",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

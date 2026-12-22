@@ -21,13 +21,17 @@
       "veDau": true
     },
     {
-      "nhin": ".exam-bar .timer",
-      "phong": 1.8,
-      "chi": "ngang",
-      "ngay": true
+      "toan": true,
+      "chi": "ngang"
     },
     {
       "noi": "Vào thi là *đồng hồ chạy*."
+    },
+    {
+      "nhin": ".exam-bar .timer",
+      "phong": 2.6,
+      "chi": "ngang",
+      "ngay": true
     },
     {
       "cho": 1

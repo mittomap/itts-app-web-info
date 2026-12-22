@@ -76,7 +76,7 @@ jobs:
           git config user.name "itts-dong-bo"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Video giới thiệu: cập nhật theo app ($(date -u +%F))"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main   # hai lượt quay sát nhau cùng ghi src/video.json: giữ bản mới quay
           git push origin HEAD:main
           gh workflow run dong-bo-app.yml --ref main -f chi_dung=true
       - name: Báo cảnh hỏng
