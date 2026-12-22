@@ -35,5 +35,9 @@
       "cham": "button:has-text('Xem giải thích')",
       "sau": 4
     }
+  ],
+  "chuanBi": [
+    "document.querySelector('[data-act=restart]').click()",
+    "(document.querySelector('[data-dlg=\"1\"]')||{click(){}}).click()"
   ]
 }

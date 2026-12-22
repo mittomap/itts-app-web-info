@@ -9,10 +9,17 @@
       "noi": "Câu nào sai, app *ghi vào sổ* kèm giải thích."
     },
     {
-      "nhin": "[data-mk^=redo] >> nth=0 >> xpath=ancestor::*[contains(.,'Đáp án')][1]"
+      "cham": "summary:has-text('Xem đáp án')",
+      "sau": 0.4
     },
     {
-      "cho": 0.6
+      "nhin": ".ws-card[open]"
+    },
+    {
+      "thay": "Đáp án"
+    },
+    {
+      "cho": 1.6
     },
     {
       "noi": "Bạn mở sổ ra và *làm lại câu đó*."
