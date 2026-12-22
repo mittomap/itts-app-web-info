@@ -12,7 +12,8 @@ name: Đồng bộ với app
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    # 8:00, 13:00, 20:00 giờ Việt Nam: app đổi giá, số buổi, màn hình thì web theo trong ngày. App không đổi thì lượt đó tự bỏ qua
+    - cron: '0 1,6,13 * * *'
   workflow_dispatch:
     inputs:
       chup_lai:
