@@ -13,23 +13,23 @@
     "Làm thử câu APTIS ngay trên web"
    ],
    "ngang": {
-    "tep": "aptis-ngang-7e61f42e.mp4",
-    "bia": "aptis-ngang-7e61f42e.webp",
-    "biaNho": "aptis-ngang-7e61f42e-nho.webp",
+    "tep": "aptis-ngang-4230726d.mp4",
+    "bia": "aptis-ngang-4230726d.webp",
+    "biaNho": "aptis-ngang-4230726d-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 42.8,
-    "kb": 3211,
+    "dai": 43,
+    "kb": 3213,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "aptis-doc-3f1cdea9.mp4",
-    "bia": "aptis-doc-3f1cdea9.webp",
-    "biaNho": "aptis-doc-3f1cdea9-nho.webp",
+    "tep": "aptis-doc-b0866e20.mp4",
+    "bia": "aptis-doc-b0866e20.webp",
+    "biaNho": "aptis-doc-b0866e20-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 45.9,
-    "kb": 2998,
+    "dai": 46.9,
+    "kb": 2970,
     "ngay": "2026-12-22"
    }
   },
@@ -45,23 +45,23 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "buoi-hoc-ngang-e238da14.mp4",
-    "bia": "buoi-hoc-ngang-e238da14.webp",
-    "biaNho": "buoi-hoc-ngang-e238da14-nho.webp",
+    "tep": "buoi-hoc-ngang-a9fdcd4d.mp4",
+    "bia": "buoi-hoc-ngang-a9fdcd4d.webp",
+    "biaNho": "buoi-hoc-ngang-a9fdcd4d-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 46.2,
-    "kb": 3530,
+    "dai": 47.1,
+    "kb": 3538,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "buoi-hoc-doc-c51927a2.mp4",
-    "bia": "buoi-hoc-doc-c51927a2.webp",
-    "biaNho": "buoi-hoc-doc-c51927a2-nho.webp",
+    "tep": "buoi-hoc-doc-a8706e74.mp4",
+    "bia": "buoi-hoc-doc-a8706e74.webp",
+    "biaNho": "buoi-hoc-doc-a8706e74-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 49.5,
-    "kb": 3463,
+    "dai": 49.7,
+    "kb": 3473,
     "ngay": "2026-12-22"
    }
   },
@@ -70,28 +70,29 @@
    "o": "Trang TOEIC",
    "cau": [
     "Bạn xem bài giảng, đến chỗ cần nhớ thì video dừng lại hỏi.",
+    "Bạn chọn đáp án ngay trong video.",
     "Chọn sai, video giảng lại đúng chỗ đó.",
     "Trả lời đúng, nghe vì sao đúng rồi đi tiếp.",
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-edcb359f.mp4",
-    "bia": "toeic-ngang-edcb359f.webp",
-    "biaNho": "toeic-ngang-edcb359f-nho.webp",
+    "tep": "toeic-ngang-d1b33e3b.mp4",
+    "bia": "toeic-ngang-d1b33e3b.webp",
+    "biaNho": "toeic-ngang-d1b33e3b-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 34.9,
-    "kb": 1888,
+    "dai": 36.7,
+    "kb": 2127,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "toeic-doc-acb1040f.mp4",
-    "bia": "toeic-doc-acb1040f.webp",
-    "biaNho": "toeic-doc-acb1040f-nho.webp",
+    "tep": "toeic-doc-e60c7f4a.mp4",
+    "bia": "toeic-doc-e60c7f4a.webp",
+    "biaNho": "toeic-doc-e60c7f4a-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 37.5,
-    "kb": 2234,
+    "dai": 39,
+    "kb": 2610,
     "ngay": "2026-12-22"
    }
   },
@@ -111,23 +112,23 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-a6c507ef.mp4",
-    "bia": "trang-chu-ngang-a6c507ef.webp",
-    "biaNho": "trang-chu-ngang-a6c507ef-nho.webp",
+    "tep": "trang-chu-ngang-c7a079fd.mp4",
+    "bia": "trang-chu-ngang-c7a079fd.webp",
+    "biaNho": "trang-chu-ngang-c7a079fd-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 65.7,
-    "kb": 5229,
+    "dai": 66.6,
+    "kb": 5292,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "trang-chu-doc-e9507c06.mp4",
-    "bia": "trang-chu-doc-e9507c06.webp",
-    "biaNho": "trang-chu-doc-e9507c06-nho.webp",
+    "tep": "trang-chu-doc-c41e194d.mp4",
+    "bia": "trang-chu-doc-c41e194d.webp",
+    "biaNho": "trang-chu-doc-c41e194d-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 71.2,
-    "kb": 5421,
+    "dai": 71.1,
+    "kb": 5410,
     "ngay": "2026-12-22"
    }
   },
@@ -143,23 +144,23 @@
     "Làm thử câu VSTEP ngay trên web"
    ],
    "ngang": {
-    "tep": "vstep-ngang-7c3360e0.mp4",
-    "bia": "vstep-ngang-7c3360e0.webp",
-    "biaNho": "vstep-ngang-7c3360e0-nho.webp",
+    "tep": "vstep-ngang-94c77bdb.mp4",
+    "bia": "vstep-ngang-94c77bdb.webp",
+    "biaNho": "vstep-ngang-94c77bdb-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 38.8,
-    "kb": 3677,
+    "kb": 3675,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "vstep-doc-81f8b989.mp4",
-    "bia": "vstep-doc-81f8b989.webp",
-    "biaNho": "vstep-doc-81f8b989-nho.webp",
+    "tep": "vstep-doc-37a39407.mp4",
+    "bia": "vstep-doc-37a39407.webp",
+    "biaNho": "vstep-doc-37a39407-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 43.8,
-    "kb": 2843,
+    "kb": 2838,
     "ngay": "2026-12-22"
    }
   },
@@ -167,31 +168,31 @@
    "ten": "Hỏi Mentor thế nào",
    "o": "App: trang Hỏi Mentor",
    "cau": [
-    "Trong giờ trực, bạn gọi video hỏi Mentor.",
-    "Bạn ghi câu hỏi rồi xếp hàng.",
-    "Tới lượt, bạn bấm Vào phòng trong 30 giây.",
+    "Trong giờ trực, bạn xếp hàng gặp Mentor.",
+    "Bạn ghi câu hỏi rồi bấm Xếp hàng.",
+    "Tới lượt, bấm Vào phòng để gọi video.",
     "Ngoài giờ trực, bạn nhắn câu hỏi.",
     "Hôm sau, Mentor trả lời ở trang này.",
     "Câu nào khó, bạn hỏi Mentor"
    ],
    "ngang": {
-    "tep": "hoi-mentor-ngang-9f903526.mp4",
-    "bia": "hoi-mentor-ngang-9f903526.webp",
-    "biaNho": "hoi-mentor-ngang-9f903526-nho.webp",
+    "tep": "hoi-mentor-ngang-ffe0101f.mp4",
+    "bia": "hoi-mentor-ngang-ffe0101f.webp",
+    "biaNho": "hoi-mentor-ngang-ffe0101f-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 48.8,
-    "kb": 3075,
+    "dai": 49,
+    "kb": 3164,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "hoi-mentor-doc-ad63c25a.mp4",
-    "bia": "hoi-mentor-doc-ad63c25a.webp",
-    "biaNho": "hoi-mentor-doc-ad63c25a-nho.webp",
+    "tep": "hoi-mentor-doc-6dc99f31.mp4",
+    "bia": "hoi-mentor-doc-6dc99f31.webp",
+    "biaNho": "hoi-mentor-doc-6dc99f31-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 48.9,
-    "kb": 3161,
+    "dai": 49.7,
+    "kb": 3316,
     "ngay": "2026-12-22"
    }
   },
@@ -206,23 +207,23 @@
     "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "cap-ma-ngang-a8346258.mp4",
-    "bia": "cap-ma-ngang-a8346258.webp",
-    "biaNho": "cap-ma-ngang-a8346258-nho.webp",
+    "tep": "cap-ma-ngang-44e1d5a2.mp4",
+    "bia": "cap-ma-ngang-44e1d5a2.webp",
+    "biaNho": "cap-ma-ngang-44e1d5a2-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 35.5,
-    "kb": 1906,
+    "kb": 1898,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "cap-ma-doc-9fd048bf.mp4",
-    "bia": "cap-ma-doc-9fd048bf.webp",
-    "biaNho": "cap-ma-doc-9fd048bf-nho.webp",
+    "tep": "cap-ma-doc-81221b88.mp4",
+    "bia": "cap-ma-doc-81221b88.webp",
+    "biaNho": "cap-ma-doc-81221b88-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 36.5,
-    "kb": 2449,
+    "kb": 2451,
     "ngay": "2026-12-22"
    }
   },
@@ -238,30 +239,29 @@
     "Nhập mã, tạo tài khoản, vào học"
    ],
    "ngang": {
-    "tep": "nhan-voucher-ngang-b41d1e6a.mp4",
-    "bia": "nhan-voucher-ngang-b41d1e6a.webp",
-    "biaNho": "nhan-voucher-ngang-b41d1e6a-nho.webp",
+    "tep": "nhan-voucher-ngang-e334699e.mp4",
+    "bia": "nhan-voucher-ngang-e334699e.webp",
+    "biaNho": "nhan-voucher-ngang-e334699e-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 43.8,
-    "kb": 2411,
+    "kb": 2403,
     "ngay": "2026-12-22"
    },
    "doc": {
-    "tep": "nhan-voucher-doc-08c3fb85.mp4",
-    "bia": "nhan-voucher-doc-08c3fb85.webp",
-    "biaNho": "nhan-voucher-doc-08c3fb85-nho.webp",
+    "tep": "nhan-voucher-doc-a0f18b81.mp4",
+    "bia": "nhan-voucher-doc-a0f18b81.webp",
+    "biaNho": "nhan-voucher-doc-a0f18b81-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 47,
-    "kb": 3044,
+    "kb": 3065,
     "ngay": "2026-12-22"
    }
   }
  },
  "loi": [
-  "cảnh mentor-hang (ngang): máy chủ giả, mentor_live: Phòng này chưa nối với Zoom. Bạn báo quản trị nối phòng giúp nhé.",
-  "cảnh mentor-hang (doc): máy chủ giả, mentor_live: Phòng này chưa nối với Zoom. Bạn báo quản trị nối phòng giúp nhé."
+  "cảnh lam-cau (doc), bước 3 (cuon: main .card.eq): không thấy \"main .card.eq\""
  ],
  "canh": {
   "doc-hieu": {
@@ -309,9 +309,9 @@
   "mentor-hang": {
    "ten": "Hỏi Mentor: xếp hàng gọi video",
    "cau": [
-    "Trong giờ trực, bạn gọi video *hỏi Mentor*.",
-    "Bạn ghi câu hỏi rồi *xếp hàng*.",
-    "Tới lượt, bạn bấm *Vào phòng* trong 30 giây."
+    "Trong giờ trực, bạn *xếp hàng gặp Mentor*.",
+    "Bạn ghi câu hỏi rồi bấm *Xếp hàng*.",
+    "Tới lượt, bấm *Vào phòng* để gọi video."
    ]
   },
   "mentor-nhan": {
@@ -373,6 +373,7 @@
    "ten": "Bài giảng TOEIC dừng lại hỏi",
    "cau": [
     "Bạn xem bài giảng, đến chỗ cần nhớ thì *video dừng lại hỏi*.",
+    "Bạn *chọn đáp án* ngay trong video.",
     "Chọn sai, video *giảng lại đúng chỗ đó*.",
     "Trả lời đúng, nghe *vì sao đúng* rồi đi tiếp."
    ]
