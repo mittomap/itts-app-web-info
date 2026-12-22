@@ -39,15 +39,15 @@
   }
  },
  "counts": {
-  "practice": "100+",
-  "mocks": "20+",
+  "practice": "",
+  "mocks": "",
   "VSTEP": {
-   "practice": "50+",
-   "mocks": "10+"
+   "practice": "",
+   "mocks": ""
   },
   "APTIS": {
-   "practice": "50+",
-   "mocks": "10+"
+   "practice": "",
+   "mocks": ""
   },
   "labels": {
    "courses": "chặng {ex}",
@@ -1635,7 +1635,7 @@
   {
    "g": 3,
    "q": "Tôi có được đổi kỳ thi hoặc hoàn tiền không?",
-   "a": "Học phí không hoàn lại. Mua nhầm kỳ thi thì đổi được trong 7 ngày, khi chưa học quá 3 buổi."
+   "a": "Học phí không hoàn lại. Mua nhầm kỳ thi thì đổi được trong 7 ngày, khi chưa học quá 3 buổi. Nếu khóa mới khác giá, bạn nhắn trung tâm trước khi đổi."
   },
   {
    "g": 3,
@@ -1652,7 +1652,7 @@
   "agree": "Tôi đồng ý để trung tâm liên hệ tư vấn theo [chính sách bảo mật]({privacy}).",
   "btn": "Gửi yêu cầu tư vấn",
   "thanks": "Đã nhận. Tư vấn viên sẽ nhắn Zalo cho bạn trong giờ làm việc, không thấy Zalo thì gọi điện.",
-  "zaloDone": "Chưa gửi được. Nội dung đã chép sẵn, bạn mở Zalo rồi dán vào khung chat nhé.",
+  "zaloDone": "Máy chủ đang bận nên trung tâm chưa nhận được. Nội dung đã chép sẵn, bạn mở Zalo rồi dán vào khung chat nhé.",
   "whenLabel": "Dự kiến thi khi nào",
   "whenOptions": [
    "Dưới 1 tháng",

@@ -42,6 +42,7 @@ jobs:
         if: env.URL_DATABASE != '' && env.BACKUP_PASSPHRASE != ''
         run: |
           set -o pipefail
+          if [ ${#BACKUP_PASSPHRASE} -lt 20 ]; then echo "::warning::BACKUP_PASSPHRASE dưới 20 ký tự, dễ bị dò. Vẫn sao lưu, nhưng nên đổi secret này sang mật khẩu dài hơn."; fi
           mkdir -p sao-luu
           F=sao-luu/web-db-$(date -u +%Y%m%d-%H%M).sql.gz.gpg
           # pg_dump phải cùng hoặc mới hơn bản Postgres của database (Neon đang chạy 18, 12/2026). Neon nâng lên 19 thì đổi các dòng postgres:18 thành postgres:19

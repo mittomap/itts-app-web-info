@@ -738,7 +738,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     /* ---------- Khung trang ---------- */
     const NV = C.nav || {};
     const NAV = [...EXS.map((e) => { const k = e.toLowerCase(); return [k + '/', NV[k] || 'Luyện thi ' + e, k, 'nav.' + k]; }), ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'], ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
-    const A = C.analytics || {};
+    /* Mã đo lường chỉ nhận đúng dạng của từng hãng: dán nhầm, dán cả đoạn mã thì bỏ qua, không để chữ lạ lọt vào thẻ script của mọi trang */
+    const okId = (v, re) => { v = String(v || '').trim(); return re.test(v) ? v : ''; }, A0 = C.analytics || {};
+    const A = Object.assign({}, A0, { ga4: okId(A0.ga4, /^G-[A-Z0-9]+$/i), googleAds: okId(A0.googleAds, /^AW-\d+$/i), googleAdsLead: okId(A0.googleAdsLead, /^AW-\d+\/[\w-]+$/i), metaPixel: okId(A0.metaPixel, /^\d{5,20}$/), tiktokPixel: okId(A0.tiktokPixel, /^[A-Z0-9]{8,40}$/i) });
     /* Google Tag Manager (Quản trị web › Đo lường quảng cáo): đoạn mã chuẩn của GTM ở đầu <head>, khung noscript ngay sau <body> */
     const gtmId = () => { const m = String(A.gtm || '').match(/GTM-[A-Z0-9]+/i); return m ? m[0].toUpperCase() : ''; };
     const gtmBody = () => gtmId() && !env.edit ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId()}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>\n` : '';
