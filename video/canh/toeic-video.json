@@ -2,7 +2,7 @@
   "ten": "Bài giảng TOEIC dừng lại hỏi",
   "vai": "hoc-vien",
   "duong": "#/khoa-hoc/toeic-450/buoi-1/phan-1",
-  "an": ".tv-tt,.tv-top",
+  "an": ".tv-tt,.tv-top,.l-top h1",
   "mo": ".tv-stage",
   "buoc": [
     {
@@ -21,7 +21,7 @@
       "cho": 0.8
     },
     {
-      "noi": "Chọn sai, video *giảng lại đúng chỗ đó*."
+      "noi": "Bạn *chọn đáp án* ngay trong video."
     },
     {
       "cham": ".tv-ask .opt >> nth=0",
@@ -30,6 +30,9 @@
     {
       "cham": "[data-tv-a=send]",
       "sau": 0.1
+    },
+    {
+      "noi": "Chọn sai, video *giảng lại đúng chỗ đó*."
     },
     {
       "nhin": ".tv-ask",

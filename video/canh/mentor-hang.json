@@ -18,7 +18,7 @@
   ],
   "buoc": [
     {
-      "noi": "Trong giờ trực, bạn gọi video *hỏi Mentor*."
+      "noi": "Trong giờ trực, bạn *xếp hàng gặp Mentor*."
     },
     {
       "cho": 0.5
@@ -32,13 +32,13 @@
       "cho": 0.8
     },
     {
+      "noi": "Bạn ghi câu hỏi rồi bấm *Xếp hàng*."
+    },
+    {
       "lam": [
         "[data-mqa='qOpen']"
       ],
       "sau": 0.1
-    },
-    {
-      "noi": "Bạn ghi câu hỏi rồi *xếp hàng*."
     },
     {
       "cuon": "#mq-text",
@@ -88,7 +88,7 @@
       "bo": true
     },
     {
-      "noi": "Tới lượt, bạn bấm *Vào phòng* trong 30 giây."
+      "noi": "Tới lượt, bấm *Vào phòng* để gọi video."
     },
     {
       "nhin": ".dlg-mqcall",
