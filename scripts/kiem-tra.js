@@ -84,10 +84,13 @@ srv.listen(0, async () => {
         const L = [...document.querySelectorAll('a[data-pop=""],button[data-pop=""],[data-pop=tv],a[data-track=zalo]')].filter((a) => !a.closest('[data-zl],.ld-zalo,[data-lead-pop]'));
         for (const a of L) { const t = a.textContent.replace(/\s+/g, ' ').trim().slice(0, 40); mo = 0; went = false; ev.length = 0; a.click(); await new Promise((r) => setTimeout(r, 5));
           const m = zl.querySelector('[data-zl-msg]').textContent;
-          if (zl.hidden) bad.push(t + ': không hiện khung'); if (mo || went) bad.push(t + ': nhảy thẳng sang Zalo'); if (/\d+ tháng|\dđ|Mình cần:/.test(m)) bad.push(t + ': ghi lựa chọn mặc định: ' + m); if (ev.join() !== 'consult_open') bad.push(t + ': đo lường ' + ev.join());
+          if (zl.hidden) bad.push(t + ': không hiện khung'); if (mo || went) bad.push(t + ': nhảy thẳng sang Zalo'); if (/\d+ tháng|\dđ|Mình cần:|Web gợi ý/.test(m) || (!document.body.dataset.exam && !a.dataset.exam && /Quan tâm/.test(m))) bad.push(t + ': ghi lựa chọn mặc định: ' + m); if (ev.join() !== 'consult_open') bad.push(t + ': đo lường ' + ev.join());
           zl.querySelector('[data-zl-x]').click(); if (!zl.hidden) bad.push(t + ': khung không đóng'); }
         if (L[0]) { L[0].click(); ev.length = 0; went = false; zl.querySelector('[data-zl-go]').click(); if (!went || ev.join() !== 'contact') bad.push('nút Mở Zalo: ' + went + ' ' + ev.join()); }
         const s = document.querySelector('[data-mo-buy] [data-mo-r]'); if (s && L[0]) { zl.querySelector('[data-zl-x]').click(); s.value = 4; s.dispatchEvent(new Event('input', { bubbles: true })); const g = L.find((a) => !a.dataset.goal && !a.closest('form,[data-planner]')) || L[0]; g.click(); const m = zl.querySelector('[data-zl-msg]').textContent; if (!/4 tháng/.test(m)) bad.push('kéo thanh 4 tháng mà tin không có: ' + m); }
+        /* Lập lộ trình: chỉ chạm kỳ thi thì tin chỉ có kỳ thi */
+        const ap = document.querySelector('[data-planner] button[data-k=exam]:last-child');
+        if (ap && L[0]) { zl.querySelector('[data-zl-x]').click(); ap.click(); L[0].click(); const m = zl.querySelector('[data-zl-msg]').textContent.split('\n').slice(1, -1).join('|'); if (!/^[^|]*[A-Z]{4,}$/.test(m)) bad.push('Lập lộ trình chỉ chọn kỳ thi mà tin ghi: ' + m); }
         return { n: L.length, bad }; });
       if (!r.none) check(r.n > 0 && !r.bad.length, `${vp.width}px ${pg}: ${r.n} nút tư vấn mở khung tóm tắt trước, không tự nhảy sang Zalo${r.bad.length ? ': ' + r.bad.slice(0, 5).join(' | ') : ''}`);
     }

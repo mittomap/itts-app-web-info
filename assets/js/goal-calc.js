@@ -211,4 +211,15 @@
   /* Lối tắt dùng dữ liệu đang chạy (app hoặc web) */
   A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.shownCourses ? A.shownCourses() : A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0 }) : c; }); })(), PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
   A.goalRun = (ans) => A.goalCalc(ans, A.GOAL, A.goalData());
+  /* Số tuần một chặng nếu học hpd giờ mỗi ngày: cùng công thức giờ của goalCalc (buổi × hoursPerSession, daysPerWeek). Thẻ chặng ở Học phí khách dùng hàm này
+     để khớp số tuần với Tìm lộ trình (22/12/2026, điều phối: "16 tuần lệch 9 + 12 tuần trên thẻ chặng") */
+  A.goalLegWeeks = (cid, hpd) => { const G = A.GOAL || {}, c = (A.COURSES || []).find((x) => x.id === cid); if (!c) return 0;
+    const HB = Number(G.hoursPerSession) || 2, DAYS = Math.min(7, Math.max(1, Number(G.daysPerWeek) || 6)); return Math.ceil((+c.sessions || 0) * HB / (Math.max(0.25, +hpd || 1.5) * DAYS)); };
+  /* Chia số tuần của một kết quả goalRun (R.weeks) cho từng chặng và phần ôn đề, tổng đúng bằng R.weeks (chia theo giờ, làm tròn theo phần dư lớn nhất).
+     Trả [{ id, weeks }] (id 'mock' = ôn đề); lớp có giáo viên trả [] */
+  A.goalSplit = (R) => { if (!R || !R.ok || R.cls || !R.weeks) return []; const HB = R.hb || 2, L = R.courses.map((c) => ({ id: c.id, h: c.sessions * HB }));
+    const sH = L.reduce((t, x) => t + x.h, 0) || 1, k = (R.appH || sH) / sH; L.forEach((x) => { x.h *= k; }); if (R.mockH > 0) L.push({ id: 'mock', h: R.mockH });
+    const T = L.reduce((t, x) => t + x.h, 0) || 1, raw = L.map((x) => x.h / T * R.weeks), out = raw.map(Math.floor); let left = R.weeks - out.reduce((t, x) => t + x, 0);
+    raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } });
+    return L.map((x, i) => ({ id: x.id, weeks: out[i] })); };
 })(window.App = window.App || {});

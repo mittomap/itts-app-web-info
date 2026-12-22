@@ -493,7 +493,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
        Bố cục cố định: các phần trả lời đặt chồng trong cùng một ô (.lp-slot), đổi lựa chọn không làm khung đổi chiều cao.
        Chữ sửa ở Quản trị web › Khối giá & đăng ký › Popup & form đăng ký; gói, giá, khóa lấy từ app. */
     /* Tư vấn qua Zalo (anh chốt 22/12/2026): mọi nút tư vấn mở thẳng Zalo, web chép sẵn tóm tắt lựa chọn để người xem dán vào khung chat (Zalo không cho điền sẵn tin). zlMsg trong site.js */
-    const ZL_TX = { zlT: 'Đã chép sẵn tin, bạn dán vào Zalo nhé', zlTNo: 'Bạn chép đoạn dưới đây rồi dán vào Zalo', zlHi: 'Chào The Tutors, mình cần tư vấn.', zlWant: 'Quan tâm: {dau}', zlPlan: 'Mình cần: {dau}', zlGoi: 'Đang xem: {goi}', zlSoon: 'Mình muốn hỏi lịch mở bài.', zlUns: 'Mình chưa chắc cần đầu ra nào.', zlLv: 'Mình chưa biết trình độ, đang xem chặng {chang}.', zlWhen: 'Dự kiến thi: {khi}', zlAt: 'Xem tại: {trang}' };
+    const ZL_TX = { zlT: 'Tin nhắn đã được chép sẵn', zlTNo: 'Bạn chép đoạn dưới đây rồi dán vào Zalo', zlHi: 'Chào The Tutors, mình cần tư vấn.', zlWant: 'Quan tâm: {dau}', zlPlan: 'Mình cần: {dau}', zlNow: 'Trình độ hiện tại: {nen}', zlHpd: 'Mỗi ngày học được: tối đa {gio}', zlPace: 'Nhịp học: {nhip}', zlFocus: 'Cách học: {cach}', zlSug: 'Web gợi ý: {goi}', zlGoi: 'Đang xem: {goi}', zlSoon: 'Mình muốn hỏi lịch mở bài.', zlUns: 'Mình chưa chắc cần đầu ra nào.', zlLv: 'Mình chưa biết trình độ, đang xem chặng {chang}.', zlWhen: 'Dự kiến thi: {khi}', zlAt: 'Xem tại: {trang}' };
     const popBlock = (ex) => { const L = C.leadForm || {}, Q = C.leadPop || {}, CS = D.consult || {};
       const cs = (k) => Q['tv' + k[0].toUpperCase() + k.slice(1)] || CS[k] || '';
       const ex0 = ex || 'VSTEP', CRS = D.courses || [];
