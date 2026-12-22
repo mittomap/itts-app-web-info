@@ -61,7 +61,7 @@ const SHOTS = [
    Chụp theo phần tử nên app đổi giao diện thì ảnh tự theo. Không tìm thấy thẻ thì giữ ảnh cũ và báo. Chỉ chụp thẻ: node scripts/sync-from-app.js ../itts-appweb --chi-the */
 const { vuaSuc } = require('./lo-trinh-mau');
 const CARDS = [
-  ['trang-chu', '#/', '.hero.bd-hero'],
+  ['trang-chu', '#/', '.hz'],
   ['viec-hom-nay', '#/lo-trinh', 'section.card:has(> .pl-list), section.card:has(.pl-list)'],
   ['dem-ngay', '#/lo-trinh', '.pl-hero'],
   ['cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '.ws-card'],

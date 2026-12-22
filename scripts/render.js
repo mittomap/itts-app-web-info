@@ -1166,9 +1166,8 @@ ${lanEnd(ex)}`;
       if (MO) { /* bán theo tháng: thẻ đầu trang là thanh trượt chọn số tháng, bảng dưới là giá đủ từ 1 đến số tháng nhiều nhất */
         const G = moGroups(ex ? [ex] : BASE);
         const tab = (g) => `<div class="card lan-cmp-wrap rv">${G.length > 1 ? `<h3 class="lan-mo-h">${esc(g.labels.join(', '))}</h3>` : ''}<table class="lan-mo"><caption class="vh">Học phí theo số tháng ${esc(g.labels.join(', '))}</caption><thead><tr><th scope="col">${HPT('moColM', 'Số tháng')}</th><th scope="col">${HPT('moColP', 'Học phí')}</th></tr></thead><tbody>${Array.from({ length: MO_MAX }, (_, i) => moQ(i + 1, g.ex, g.goal)).map((q) => `<tr><th scope="row">${moFill(HP('moName', '{thang} tháng'), q)}</th><td data-eb-price="${q.price}" data-eb-kind="mo">${vnd(q.price)}</td></tr>`).join('')}</tbody></table></div>`;
-        return `${lanHero('lan-v3', lanTxt(lanJump('#so-sanh', 'btn2')), /* nút Đăng ký nằm ngay trên thẻ số tháng bên cạnh, không lặp ở đây */
+        return `${lanHero('lan-v3', lanTxt('', `<div class="lan-v3ok" id="hoc-phi">${plansBlock(true)}</div>`), /* nút Đăng ký, link tính số tháng nằm ngay trên thẻ bên cạnh; gói có gì nói luôn ở đây, không mở thêm một khối nhỏ (22/12/2026) */
         `<div class="lan-v3mo">${moBuy(G, ex, { gon: true })}</div>`)}
-${lsec('hoc-phi', 'plans', plansBlock(true), { center: true })}
 ${lsec('so-sanh', 'cmp', G.map(tab).join(''), { center: true })}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
 ${teamSec()}
