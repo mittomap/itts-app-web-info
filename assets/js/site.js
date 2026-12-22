@@ -1,3 +1,9 @@
+/* Popup đẩy thêm mục lịch sử để nút Quay lại đóng popup. Lùi lịch sử thì trình duyệt tự cuộn về #neo trên địa chỉ, khách mất chỗ đang xem: tắt việc đó cho mục vừa đẩy, đóng xong bật lại */
+(function () {
+  var ps = history.pushState;
+  history.pushState = function () { try { history.scrollRestoration = 'manual'; } catch (e) { /* trình duyệt cũ */ } return ps.apply(history, arguments); };
+  window.addEventListener('popstate', function () { setTimeout(function () { try { history.scrollRestoration = 'auto'; } catch (e) { /* */ } }, 60); });
+})();
 /* Website giới thiệu app ITTs. Trang vẫn đọc đủ nội dung khi tắt JavaScript; phần này chỉ thêm tương tác:
    - chọn bé đồng hành (đổi màu nhấn, hình và câu thoại như app)
    - hiện dần khi cuộn, số đếm, clip app tự chạy khi nhìn thấy, tab Xem app chạy
@@ -846,7 +852,7 @@
       /* Form gọn: mở từ nút tư vấn thì chỉ hỏi tên, số Zalo, kỳ thi (không bắt buộc); bấm Xem giá và chọn gói thì hiện đủ câu hỏi */
       var dlg = $('.dlg', popEl); if (dlg) { dlg.classList.toggle('lp-slim', lpSlim && lpKind === 'tv'); dlg.classList.toggle('lp-exp', lpWasSlim && !lpSlim); dlg.classList.toggle('lp-pickable', lpWasSlim); dlg.classList.toggle('lp-plan', lpKind === 'lt'); dlg.classList.toggle('lp-tv', lpKind === 'tv' || isSoon()); dlg.classList.toggle('lp-cls', lpKind === 'lt' && !!(planOf() || {}).cls); } var pk = $('[data-lp-pick]', popEl); if (pk) pk.checked = !lpSlim; if (lpSlim && lpKind === 'tv' && popF.elements.student) popF.elements.student.checked = false;
       /* Mở từ nút tư vấn (Chưa chắc) thì tiêu đề nói chuyện tư vấn; chọn gói thì nói chuyện đăng ký học (leadPop.titleTv, badgeTv) */
-      $$('[data-lp-swap]', popEl).forEach(function (t) { if (t.dataset.buy == null) t.dataset.buy = t.innerHTML; var h = lpKind === 'tv' ? t.dataset.tv : MO && t.id === 'lp-t' && lpKind === 'lt' && (planOf() || {}).cls ? MO.titleCls : t.dataset.buy; if (t.innerHTML !== h) t.innerHTML = h; });
+      $$('[data-lp-swap]', popEl).forEach(function (t) { if (t.dataset.buy == null) t.dataset.buy = t.innerHTML; var h = lpKind === 'tv' ? t.dataset.tv : MO && t.id === 'lp-t' && lpKind === 'lt' && (planOf() || {}).cls ? MO.titleCls : lpKind === 'lt' && t.dataset.lt ? t.dataset.lt : t.dataset.buy; if (t.innerHTML !== h) t.innerHTML = h; });
       $$('[data-lp-ex]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpEx === lpEx)); });
       $$('[data-lp-kind]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpKind === lpKind)); });
       if (MO) {

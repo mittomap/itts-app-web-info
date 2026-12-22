@@ -523,7 +523,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}<span data-lp-swap data-tv="${P(T(Q.badgeTv || Q.badge))}">${T(Q.badge)}</span></div></div>
-  <h2 id="lp-t"${K('leadPop.title')} data-lp-swap data-tv="${P(T(Q.titleTv || Q.title))}">${T(Q.title)}</h2>
+  <h2 id="lp-t"${K('leadPop.title')} data-lp-swap data-tv="${P(T(Q.titleTv || Q.title))}"${Q.titlePlan ? ` data-lt="${P(T(Q.titlePlan))}"` : ''}>${T(Q.title)}</h2>
   <p class="muted lp-sub"${K('leadPop.sub')} data-lp-swap data-tv="${P(T(Q.subTv || Q.sub))}">${T(Q.sub)}</p>
   <script type="application/json" data-lp-data>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
   <form class="lp-f" data-lead${leadAttrs()}${formTx()} novalidate>
@@ -571,6 +571,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       <p class="er-msg" data-ld="err" hidden></p>
       <div class="lp-cart" data-lp-cart><span><b data-lp-cart-name></b><small data-lp-cart-sub></small></span><b class="sh-price" data-lp-cart-price></b></div>
       <button type="submit" class="btn b-f">${ic('check', 18)}<span data-lp-btn>${T(Q.btn)}</span></button>
+      ${Q.noPay ? `<p class="lp-nopay"${K('leadPop.noPay')}>${T(Q.noPay)}</p>` : ''}
       <p class="lp-or"><span${K('leadPop.or')}>${T(Q.or)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="tel:${hotline}" data-track="call">${telLabel}</a></p>
     </div>
     <div class="ld-done" hidden>${art(DEF, 'win')}<h3 data-ld="done-t"${K('leadForm.doneTitle')}>${T(U('leadForm.doneTitle', 'Đã gửi!'))}</h3><p data-ld="done"${K('leadForm.thanks')}>${T(L.thanks)}</p>${PRE_LAUNCH ? `<p class="ld-launch">${T(LN.doneNote || LN.note)}</p>` : ''}<a class="btn b-o btn-sm" href="${zalo}" target="_blank" rel="noopener" data-pop="">${ic('chat', 16)}${UT('leadForm.doneZalo', 'Nhắn Zalo kèm tóm tắt')}</a></div>
