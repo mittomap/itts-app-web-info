@@ -21,7 +21,7 @@ const get = async (url, opt = {}) => { const c = new AbortController(); const t 
 const NODE_EOL = { '20': '2026-04-30', '22': '2027-04-30', '24': '2028-04-30', '26': '2029-04-30' };
 
 async function pages() {
-  for (const [p, must] of [['', 'VSTEP'], ['vstep/', 'VSTEP'], ['aptis/', 'APTIS'], ['chinh-sach-bao-mat/', ''], ['sitemap.xml', 'urlset'], ['robots.txt', 'Sitemap']]) {
+  for (const [p, must] of [['', 'VSTEP'], ['vstep/', 'VSTEP'], ['aptis/', 'APTIS'], ['toeic/', 'TOEIC'], ['chinh-sach-bao-mat/', ''], ['sitemap.xml', 'urlset'], ['robots.txt', 'Sitemap']]) {
     try {
       const r = await get(B + '/' + p); const t = await r.text();
       if (r.status !== 200) bad('Trang /' + p, 'trả về mã ' + r.status);
