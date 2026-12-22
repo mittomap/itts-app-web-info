@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-19T06:00:49.115Z",
+ "syncedAt": "2026-12-22T01:30:57.597Z",
  "appVersion": "",
  "courses": [
   {
@@ -8,6 +8,8 @@
    "name": "Pre-VSTEP",
    "target": "A2",
    "altOf": "",
+   "soon": true,
+   "video": false,
    "sessions": 24,
    "mins": 120,
    "minsText": "120",
@@ -55,6 +57,8 @@
    "name": "VSTEP B1",
    "target": "B1",
    "altOf": "",
+   "soon": false,
+   "video": false,
    "sessions": 27,
    "mins": 120,
    "minsText": "120",
@@ -102,6 +106,8 @@
    "name": "VSTEP B2",
    "target": "B2",
    "altOf": "",
+   "soon": true,
+   "video": false,
    "sessions": 36,
    "mins": 120,
    "minsText": "120",
@@ -150,6 +156,8 @@
    "name": "VSTEP B1 Cấp tốc",
    "target": "B1",
    "altOf": "vstep-b1",
+   "soon": true,
+   "video": false,
    "sessions": 12,
    "mins": 120,
    "minsText": "120",
@@ -195,6 +203,8 @@
    "name": "VSTEP B2 Cấp tốc",
    "target": "B2",
    "altOf": "vstep-b2",
+   "soon": true,
+   "video": false,
    "sessions": 15,
    "mins": 120,
    "minsText": "120",
@@ -244,6 +254,8 @@
    "name": "APTIS A2",
    "target": "A2",
    "altOf": "",
+   "soon": true,
+   "video": false,
    "sessions": 24,
    "mins": 50,
    "minsText": "",
@@ -288,6 +300,8 @@
    "name": "APTIS B1",
    "target": "B1",
    "altOf": "",
+   "soon": true,
+   "video": false,
    "sessions": 24,
    "mins": 55,
    "minsText": "",
@@ -332,6 +346,8 @@
    "name": "APTIS B1 Fast Track",
    "target": "B1",
    "altOf": "aptis-b1",
+   "soon": true,
+   "video": false,
    "sessions": 16,
    "mins": 55,
    "minsText": "",
@@ -367,6 +383,8 @@
    "name": "APTIS B2",
    "target": "B2",
    "altOf": "",
+   "soon": true,
+   "video": false,
    "sessions": 24,
    "mins": 55,
    "minsText": "",
@@ -398,6 +416,170 @@
      ]
     ],
     "next": "Đăng ký thi B2 khi Mock cuối khóa đạt B2 cả 4 kỹ năng, Core từ 40/50."
+   }
+  },
+  {
+   "id": "toeic-450",
+   "exam": "TOEIC",
+   "name": "TOEIC 450",
+   "target": "450",
+   "altOf": "",
+   "soon": true,
+   "video": true,
+   "sessions": 20,
+   "mins": 45,
+   "minsText": "45",
+   "perWeek": 4,
+   "info": {
+    "from": "Dưới 300",
+    "to": "450",
+    "who": "Người mới bắt đầu hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm.",
+    "can": [
+     "Chọn đúng từ loại theo vị trí trong câu",
+     "Nghe ra người, việc và nơi chốn trong tranh",
+     "Phân biệt câu hỏi Who, When, Where, Why ở Part 2",
+     "Đọc hiểu thông báo, tin nhắn, email ngắn"
+    ],
+    "focus": [
+     "Ngữ pháp nền: từ loại, thì cơ bản, giới từ, đại từ",
+     "Khoảng 600 từ công sở, mua bán, đi lại",
+     "Nghe tranh (Part 1) và hỏi – đáp (Part 2)",
+     "Điền câu (Part 5) theo vị trí từ loại"
+    ],
+    "checks": [
+     [
+      "Buổi 10",
+      "Kiểm tra giữa khóa"
+     ],
+     [
+      "Buổi 20",
+      "Đề rút gọn cuối khóa"
+     ]
+    ],
+    "next": "Lên khóa TOEIC 550 khi làm đúng từ 45% đề rút gọn cuối khóa ở cả Nghe và Đọc."
+   }
+  },
+  {
+   "id": "toeic-550",
+   "exam": "TOEIC",
+   "name": "TOEIC 550",
+   "target": "550",
+   "altOf": "",
+   "soon": true,
+   "video": true,
+   "sessions": 20,
+   "mins": 45,
+   "minsText": "45",
+   "perWeek": 4,
+   "info": {
+    "from": "450",
+    "to": "550",
+    "who": "Đã có khoảng 400 đến 450 điểm hoặc học xong khóa TOEIC 450.",
+    "can": [
+     "Đọc trước câu hỏi để biết cần nghe gì",
+     "Làm chắc các dạng ngữ pháp Part 5 hay ra",
+     "Chọn câu phù hợp để điền vào đoạn",
+     "Tìm nhanh thông tin trong email, quảng cáo, lịch trình"
+    ],
+    "focus": [
+     "Hội thoại và bài nói ngắn (Part 3, 4): bắt ý chính, chi tiết",
+     "Ngữ pháp hay gặp: bị động, câu điều kiện, mệnh đề quan hệ",
+     "Điền đoạn văn (Part 6)",
+     "Đọc một văn bản (Part 7)"
+    ],
+    "checks": [
+     [
+      "Buổi 10",
+      "Kiểm tra giữa khóa"
+     ],
+     [
+      "Buổi 20",
+      "Đề rút gọn cuối khóa"
+     ]
+    ],
+    "next": "Lên khóa TOEIC 650 khi làm đúng từ 55% đề rút gọn cuối khóa."
+   }
+  },
+  {
+   "id": "toeic-650",
+   "exam": "TOEIC",
+   "name": "TOEIC 650",
+   "target": "650",
+   "altOf": "",
+   "soon": true,
+   "video": true,
+   "sessions": 24,
+   "mins": 45,
+   "minsText": "45",
+   "perWeek": 4,
+   "info": {
+    "from": "550",
+    "to": "650",
+    "who": "Đã có khoảng 500 đến 550 điểm, hay thiếu giờ ở phần Đọc hoặc bị đánh lừa ở phần Nghe.",
+    "can": [
+     "Loại đáp án nhiễu có lý do",
+     "Trả lời câu có biểu đồ, bảng ở Part 3, 4",
+     "Hoàn thành Part 5, 6 trong khoảng 20 phút",
+     "Làm hết Part 7 trong giờ"
+    ],
+    "focus": [
+     "Nhận ra cách diễn đạt lại giữa bài và đáp án",
+     "Bẫy âm giống, bẫy nhắc lại từ ở Part 2, 3",
+     "Từ vựng theo cụm: hợp đồng, nhân sự, tài chính",
+     "Chia thời gian 75 phút cho Part 5, 6, 7"
+    ],
+    "checks": [
+     [
+      "Buổi 12",
+      "Kiểm tra giữa khóa"
+     ],
+     [
+      "Buổi 24",
+      "Đề rút gọn cuối khóa"
+     ]
+    ],
+    "next": "Lên khóa TOEIC 750 khi làm đúng từ 65% đề rút gọn cuối khóa."
+   }
+  },
+  {
+   "id": "toeic-750",
+   "exam": "TOEIC",
+   "name": "TOEIC 750",
+   "target": "750",
+   "altOf": "",
+   "soon": true,
+   "video": true,
+   "sessions": 24,
+   "mins": 45,
+   "minsText": "45",
+   "perWeek": 4,
+   "info": {
+    "from": "650",
+    "to": "750",
+    "who": "Đã có khoảng 600 đến 650 điểm, cần 750 cho vị trí dùng tiếng Anh thường xuyên.",
+    "can": [
+     "Hiểu hàm ý của câu nói theo tình huống",
+     "Nối thông tin giữa email, bảng giá, lịch",
+     "Chọn đúng từ gần nghĩa theo cụm",
+     "Giữ độ chính xác khi mệt ở cuối bài thi"
+    ],
+    "focus": [
+     "Câu hỏi ý định người nói, suy luận",
+     "Bài đọc 2 đến 3 văn bản: nối thông tin",
+     "Từ gần nghĩa, cụm từ cố định khó",
+     "Giọng Mỹ, Anh, Úc, Canada ở tốc độ thi"
+    ],
+    "checks": [
+     [
+      "Buổi 12",
+      "Kiểm tra giữa khóa"
+     ],
+     [
+      "Buổi 24",
+      "Đề rút gọn cuối khóa"
+     ]
+    ],
+    "next": "Đăng ký thi khi làm đúng từ 75% đề rút gọn cuối khóa ở cả Nghe và Đọc."
    }
   }
  ],
@@ -467,6 +649,20 @@
     "parts": "4 phần",
     "what": "Trả lời về bản thân, tả ảnh, so sánh 2 ảnh, thảo luận chủ đề trừu tượng (chuẩn bị 1 phút, nói 2 phút)"
    }
+  ],
+  "TOEIC": [
+   {
+    "skill": "listening",
+    "time": "~45 phút",
+    "parts": "Part 1 đến 4, 100 câu",
+    "what": "Part 1: 6 câu tả tranh. Part 2: 25 câu hỏi – đáp. Part 3: 39 câu hội thoại. Part 4: 30 câu bài nói ngắn"
+   },
+   {
+    "skill": "reading",
+    "time": "75 phút",
+    "parts": "Part 5 đến 7, 100 câu",
+    "what": "Part 5: 30 câu điền từ. Part 6: 16 câu điền đoạn. Part 7: 54 câu đọc hiểu"
+   }
   ]
  },
  "xp": {
@@ -514,6 +710,9 @@
    "name": "Khóa lẻ 6 tháng",
    "sub": "1 khóa · trả một lần, tương đương 81.700đ mỗi tháng học",
    "price": 490000,
+   "priceBy": {
+    "TOEIC": 790000
+   },
    "months": 6
   },
   {
@@ -521,6 +720,9 @@
    "name": "Khóa lẻ 12 tháng",
    "sub": "1 khóa · trả một lần, tương đương 65.800đ mỗi tháng học · tiết kiệm 190.000đ",
    "price": 790000,
+   "priceBy": {
+    "TOEIC": 1190000
+   },
    "months": 12
   }
  ],
@@ -539,6 +741,9 @@
    "name": "Trọn bộ {kythi}",
    "sub": "Cả {n} khóa {kythi}, một hạn chung · tặng 1 buổi Mentor định hướng và 1 module tự chọn",
    "price": 1290000,
+   "priceBy": {
+    "TOEIC": 1990000
+   },
    "months": 12,
    "mentorMonths": 0,
    "giftMentor": 1,
@@ -550,6 +755,9 @@
    "name": "Trọn bộ {kythi} + Mentor 3 tháng",
    "sub": "Trọn bộ {n} khóa kèm Mentor không giới hạn 3 tháng (hỏi bài, chữa bài ngắn khi gọi video), bắt đầu khi bạn cần",
    "price": 1990000,
+   "priceBy": {
+    "TOEIC": 2690000
+   },
    "months": 12,
    "mentorMonths": 3,
    "giftMentor": 1,
@@ -568,6 +776,12 @@
    "aptis-b1",
    "aptis-b1ft",
    "aptis-b2"
+  ],
+  "TOEIC": [
+   "toeic-450",
+   "toeic-550",
+   "toeic-650",
+   "toeic-750"
   ]
  },
  "appBestLabel": "Nên chọn",
@@ -1212,7 +1426,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "e934e0c08363ed4932ba3e97b6f284e78b1894e3",
+ "appCommit": "88a4ce9e7a53a639e0bafc9c69d25eb0b0e5d69e",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

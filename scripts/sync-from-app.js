@@ -73,7 +73,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
     /* Trang giới thiệu khóa của app (admin app › Khóa học › Trang giới thiệu): popup Chi tiết khóa trên web đọc phần này */
     const info = (id) => { const I = (A.COURSE_INFO || {})[id]; if (!I) return null; const L = (x) => (Array.isArray(x) ? x : []).map(String).filter(Boolean);
       return { from: I.from || '', to: I.to || '', who: I.who || '', can: L(I.can), focus: L(I.focus), checks: (Array.isArray(I.checks) ? I.checks : []).filter((x) => Array.isArray(x) && x[1]).map((x) => [String(x[0] || ''), String(x[1])]), next: I.next || '' }; };
-    const courses = A.COURSES.map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, altOf: c.altOf || '', /* khóa đi nhanh thay cho khóa altOf: Lập lộ trình không cộng nó vào lộ trình chính */ sessions: syl(c.id) || c.sessions, mins: A.sesMins ? A.sesMins(c) : A.lessonMins ? A.lessonMins(c.id) : 45, /* khóa có ghi cố định thời lượng buổi (admin app › Khóa học, vd 2 giờ theo chính sách sale) thì web ghi đúng số, không "~" */ minsText: +c.mins ? String(+c.mins) : '', perWeek: +c.perWeek || 0, info: info(c.id) }));
+    const courses = A.COURSES.map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, altOf: c.altOf || '', soon: c.content === false, video: c.format === 'video', /* soon: app gắn Sắp mở (chưa có bài); video: học bằng video tương tác */ /* khóa đi nhanh thay cho khóa altOf: Lập lộ trình không cộng nó vào lộ trình chính */ sessions: syl(c.id) || c.sessions, mins: A.sesMins ? A.sesMins(c) : A.lessonMins ? A.lessonMins(c.id) : 45, /* khóa có ghi cố định thời lượng buổi (admin app › Khóa học, vd 2 giờ theo chính sách sale) thì web ghi đúng số, không "~" */ minsText: +c.mins ? String(+c.mins) : '', perWeek: +c.perWeek || 0, info: info(c.id) }));
     const count = (list) => list.reduce((m, t) => { const e = A.examOf(t); m[e] = (m[e] || 0) + 1; return m; }, {});
     const mockExam = (m) => (m.exam || 'VSTEP');
     const mocks = (A.MOCKS || []).reduce((m, t) => { const e = mockExam(t); m[e] = (m[e] || 0) + 1; return m; }, {});
@@ -88,7 +88,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       syncedAt: new Date().toISOString(),
       appVersion: A.VERSION || '',
       courses, practice: count(A.PRACTICE), mocks,
-      formats: { VSTEP: fmt(A.VSTEP_FORMAT), APTIS: fmt(A.APTIS_FORMAT) },
+      formats: Object.fromEntries([...new Set(A.COURSES.map((c) => c.exam))].map((e) => [e, fmt(A[e + '_FORMAT'])])),
       xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ'), hearts: A.rule ? A.rule('hearts') : 5 } : { right: 10, combo: 5, practiceQ: 5, hearts: 5 },
       /* Early bird (admin app › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
       early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: A.ebNum ? (A.ebNum(A.EARLY.price) ?? '') : +A.EARLY.price || 0, priceFull: A.ebNum ? (A.ebNum(A.EARLY.priceFull) ?? '') : A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, /* ô trống = giữ giá thường, không thành 0đ */ label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
@@ -96,10 +96,10 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       /* Dòng phụ gói: app tự tính số ({moiThang}, {tietKiem}, {goc}...) bằng A.priceSub; chép bản đã điền, giữ {kythi} {n} cho web.
          Cách bán từ 15/12/2026: Khóa lẻ 6/12 tháng (cũng là giá gia hạn) và Trọn bộ của kỳ thi (bundle, có thể kèm mentorMonths tháng Mentor).
          Tên, mô tả giữ nguyên {kythi}, {n}; web tự điền theo kỳ thi và số khóa trong lộ trình (paths). */
-      plans: (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, months: p.months })),
+      plans: (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, priceBy: p.priceBy || undefined, /* giá riêng theo kỳ thi, vd { TOEIC: 790000 } */ months: p.months })),
       /* Mã giới thiệu (A.PROMOS): web chỉ giữ mã băm (FNV-1a của mã viết hoa), không để lộ mã gốc trong trang */
       promos: (A.PROMOS || []).filter((x) => x && x.code).map((x) => { let h = 2166136261; for (const ch of String(x.code).trim().toUpperCase()) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return { h: (h >>> 0).toString(36), pct: +x.pct || 0, amount: +x.amount || 0, until: x.until || '', active: x.active !== false }; }),
-      bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
+      bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, priceBy: p.priceBy || undefined, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
       paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
       appBestLabel: A.bestLabel ? A.bestLabel() : '',
       /* Được tư vấn trước (app: admin app › Bán hàng › Được tư vấn trước): popup đăng ký của web dùng cùng chữ, on:false thì ẩn */

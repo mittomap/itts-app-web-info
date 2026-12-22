@@ -3,7 +3,7 @@
    Chỉ là lời nhắc: vẫn đọc bảng trong docs/checklist-dong-bo.md. */
 const { execSync } = require('child_process');
 const base = process.argv[2] || (() => { try { return execSync('git merge-base HEAD origin/main', { encoding: 'utf8' }).trim(); } catch (e) { return 'HEAD~1'; } })();
-const GEN = /^(index\.html|404\.html|sitemap\.xml|robots\.txt|vstep\/|aptis\/|chinh-sach-bao-mat\/|landing\/|quan-tri\/|src\/app-data\.json|src\/sitemap-ngay\.json|assets\/img\/(app|og-|up)\/?|assets\/video\/|assets\/admin\/admin\.css)/;
+const GEN = /^(index\.html|404\.html|sitemap\.xml|robots\.txt|vstep\/|aptis\/|toeic\/|chinh-sach-bao-mat\/|landing\/|quan-tri\/|src\/app-data\.json|src\/sitemap-ngay\.json|assets\/img\/(app|og-|up)\/?|assets\/video\/|assets\/admin\/admin\.css)/;
 const files = execSync(`git diff --name-only ${base}`, { encoding: 'utf8' }).split('\n').concat(execSync('git ls-files -o --exclude-standard', { encoding: 'utf8' }).split('\n')).filter(Boolean).filter((f) => !GEN.test(f));
 const RULES = [
   [/^src\/noi-dung\.json$|^scripts\/render\.js$/, 'Nội dung / bố cục trang: SEO + khung chia sẻ (seoTitle, seoDesc, shareTitle ≤ 60, shareDesc ≤ 110, ogH/ogSub/ogShot), ảnh og dựng lại, sau khi đăng: Facebook Sharing Debugger (Scrape Again) + xem trước Zalo; giọng văn docs/giong-van.md; ô sửa trong Quản trị web'],

@@ -565,13 +565,17 @@
       return hit; })();
     /* Giá Early bird khi đang chạy: Khóa lẻ dùng price, Trọn bộ dùng priceFull; gói có Mentor không giảm (đúng A.earlyPrice của app) */
     /* Trọn bộ + Mentor trong Early bird: giảm đúng phần Trọn bộ được giảm (giống A.earlyBundle của app) */
-    var ebP = function (base, kind) { if (!EB) return base; var v = kind === 'fullm' ? ebFullm(base) : kind === 'full' ? EB.priceFull : EB.price; return v != null && v < base ? v : base; };
+    /* Giá theo kỳ thi đang chọn (kỳ thi có giá riêng nằm trong LD.by). EB đã tính theo kỳ thi của trang, nên cộng phần chênh giữa kỳ thi đang chọn và kỳ thi của trang */
+    var setOf = function (e) { return (LD.by || {})[e] || LD.base || { plans: LD.plans || [], full: (LD.full || {}).price, fullm: (LD.fullm || {}).price }; };
+    var setNow = function () { return setOf(lpEx); }, setPage = setOf((document.body.dataset.exam || '').toUpperCase());
+    var bun = function (k) { var B = LD[k]; if (!B) return null; var o = {}; for (var x in B) o[x] = B[x]; o.price = setNow()[k]; return o; };
+    var ebP = function (base, kind) { if (!EB) return base; var S = setNow(), v = kind === 'fullm' ? ebFullm(base) : kind === 'full' ? (EB.priceFull == null ? null : EB.priceFull + S.full - setPage.full) : EB.price == null ? null : EB.price + Math.max(0, (S.plans[0] || {}).price - (setPage.plans[0] || {}).price); return v != null && v < base ? v : base; };
     var fin = function (c, kind) { c.eb = c.price < c.base; c.own = kind !== 'le' && lpOwn; c.needEx = lpEx === '?'; c.off = promoOff(c.price); c.price -= c.off; c.code = lpPromo ? lpPromo.code : ''; return c; };
     var cart = function () {
       if (lpKind === 'tv') return { name: TX.tv, sub: TX.tvSub, price: 0, tv: true };
-      if (lpKind === 'le') { var p = (LD.plans || []).filter(function (x) { return x.m === +lpM; })[0]; if (!p) return null;
+      if (lpKind === 'le') { var p = setNow().plans.filter(function (x) { return x.m === +lpM; })[0]; if (!p) return null;
         return fin({ name: lpEx === '?' ? 'Khóa lẻ · ' + p.m + ' tháng' : (TX.le || '').replace('{khoa}', courseName()).replace('{thang}', p.m), price: ebP(p.price, 'le'), base: p.price, months: p.m }, 'le'); }
-      var B = lpMt === '1' && LD.fullm ? LD.fullm : LD.full; if (!B) return null; var kind = B === LD.fullm ? 'fullm' : 'full';
+      var kind = lpMt === '1' && LD.fullm ? 'fullm' : 'full', B = bun(kind); if (!B) return null;
       return fin({ name: lpEx === '?' ? ((B.name || {}).VSTEP || '').replace(/\s*VSTEP/, '') + ' · ' + B.months + ' tháng' : (TX.full || '').replace('{goi}', (B.name || {})[lpEx] || '').replace('{n}', (LD.n || {})[lpEx] || '').replace('{thang}', B.months), price: ebP(B.price, kind), base: B.price, months: B.months }, kind);
     };
     var mark = function () {
@@ -585,8 +589,8 @@
       $$('[data-lp-pickex]', popEl).forEach(function (c) { c.hidden = lpEx !== '?'; });
       var own = $('[data-lp-own]', popEl); if (own) own.checked = lpOwn;
       /* Giá trên các nút chọn theo giá đang áp dụng (Early bird) để không lệch với dòng tổng */
-      $$('[data-lp-m]', popEl).forEach(function (b) { var p = (LD.plans || []).filter(function (x) { return x.m === +b.dataset.lpM; })[0], sm = $('small', b); if (p && sm) { var v = ebP(p.price, 'le'); sm.innerHTML = v < p.price ? '<s>' + vndJ(p.price) + '</s> ' + vndJ(v) : vndJ(p.price); } });
-      $$('[data-lp-mt]', popEl).forEach(function (b) { var B = b.dataset.lpMt === '1' ? LD.fullm : LD.full, sm = $('small', b); if (B && sm) { var v = ebP(B.price, b.dataset.lpMt === '1' ? 'fullm' : 'full'); sm.innerHTML = v < B.price ? '<s>' + vndJ(B.price) + '</s> ' + vndJ(v) : vndJ(B.price); } });
+      $$('[data-lp-m]', popEl).forEach(function (b) { var p = setNow().plans.filter(function (x) { return x.m === +b.dataset.lpM; })[0], sm = $('small', b); if (p && sm) { var v = ebP(p.price, 'le'); sm.innerHTML = v < p.price ? '<s>' + vndJ(p.price) + '</s> ' + vndJ(v) : vndJ(p.price); } });
+      $$('[data-lp-mt]', popEl).forEach(function (b) { var B = bun(b.dataset.lpMt === '1' ? 'fullm' : 'full'), sm = $('small', b); if (B && sm) { var v = ebP(B.price, b.dataset.lpMt === '1' ? 'fullm' : 'full'); sm.innerHTML = v < B.price ? '<s>' + vndJ(B.price) + '</s> ' + vndJ(v) : vndJ(B.price); } });
       $$('[data-lp-when]', popEl).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lpWhen === popF.elements.when.value)); });
       var hold = $('[data-lp-hold]', popEl); if (hold) hold.hidden = !EB || isTv();
       $$('[data-lp-cid]', popEl).forEach(function (b) { b.hidden = b.dataset.ex !== lpEx; b.setAttribute('aria-checked', String(b.dataset.lpCid === lpCid)); });
@@ -872,6 +876,7 @@
     /* Ô giá để trống = giữ giá thường (không phải 0đ), đúng A.early() của app; cả hai trống = không có ưu đãi */
     var num = function (x) { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); var d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
     var price = num(E.price), pf = num(E.priceFull); if (price == null && pf == null) return null;
+    var ad = ebRaw.add || {}; if (price != null) price += ad.le || 0; if (pf != null) pf += ad.full || 0; /* trang kỳ thi có giá riêng */
     var gia = price != null ? vnd(price) : '', giatb = pf != null ? vnd(pf) : '';
     /* Ô nào trống thì bỏ vế câu nói về giá đó (giống A.ebDrop của app), không ghi "Khóa lẻ <giá thường>" như thể đang giảm */
     var drop = function (x, tok) { if (!tok || x.indexOf(tok) < 0) return x; var K = x.replace(/([,.;])\s+/g, '$1\u0001').split('\u0001').filter(function (p) { return p.indexOf(tok) < 0; }); if (!K.length) return ''; var r = K.map(function (p) { return p.replace(/[,;]$/, '.'); }).join(' '); return r.charAt(0).toUpperCase() + r.slice(1); };
