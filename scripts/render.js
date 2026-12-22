@@ -901,6 +901,18 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
       const s = SEC['hoc-vien'] || {};
       return sec('hoc-vien', 'hoc-vien', `<div class="grid g3 revs">${L.map(([r, i], k) => `<figure class="rev card rv${r.photo ? ' has-ph' : ''}" style="--d:${(k % 3) * 60}ms">${r.photo ? `<div class="rev-ph"><img src="${esc(r.photo.startsWith('http') ? r.photo : PRE + r.photo)}" alt="${P(r.name)}" width="800" height="500" loading="lazy"${K(`reviews.${i}.photo`)}>${r.score ? `<span class="rev-sc"${K(`reviews.${i}.score`)}>${T(r.score)}</span>` : ''}</div>` : ''}<span class="rev-q" aria-hidden="true">${ic('quote', 22)}</span><blockquote${K(`reviews.${i}.quote`)}>${T(r.quote)}</blockquote><figcaption>${r.photo ? '' : `<span class="rev-av" aria-hidden="true">${esc(initials(r.name))}</span>`}<span><b${K(`reviews.${i}.name`)}>${T(r.name)}</b><small${K(`reviews.${i}.info`)}>${T(r.info)}</small></span>${r.score && !r.photo ? `<span class="tag ac"${K(`reviews.${i}.score`)}>${T(r.score)}</span>` : ''}</figcaption>${r.link ? `<a class="rev-src" href="${esc(r.link)}" target="_blank" rel="noopener nofollow">Xem bài gốc ${ic('ext', 13)}</a>` : ''}</figure>`).join('')}</div>${s.note ? `<p class="muted rev-note"${K('sections.hoc-vien.note')}>${T(s.note)}${C.reviewsSource ? ` <a href="${esc(C.reviewsSource)}" target="_blank" rel="noopener">Xem bảng vàng</a>` : ''}</p>` : ''}`);
     };
+    /* Giáo viên và cơ sở (22/12/2026): ảnh thật của trung tâm (team.teachers, team.places). Giáo viên trong khối dạy IELTS tại trung tâm:
+       lời dẫn và dòng phụ phải nói rõ, không để hiểu nhầm là họ trực tiếp dạy khóa trên app. Chưa có ảnh nào thì khối tự ẩn.
+       Sửa ở Quản trị web › Khối uy tín & hỏi đáp › Giáo viên và cơ sở */
+    const teamSec = () => {
+      const M = C.team || {}, s = SEC['doi-ngu'] || {}, src = (u) => esc(/^https?:/.test(u) ? u : PRE + u);
+      const pick = (L) => (L || []).map((x, i) => [x, i]).filter(([x]) => x && x.on !== false && x.photo);
+      const GV = pick(M.teachers), CS = pick(M.places);
+      if (!on('doi-ngu') || !(GV.length + CS.length)) return '';
+      const gv = GV.length ? `<ul class="tm-l">${GV.map(([x, i]) => `<li class="tm card rv"><img src="${src(x.photo)}" alt="${P(x.name)}" width="240" height="300" loading="lazy"${K(`team.teachers.${i}.photo`)}><div><h3${K(`team.teachers.${i}.name`)}>${T(x.name)}</h3>${x.info ? `<p${K(`team.teachers.${i}.info`)}>${T(x.info)}</p>` : ''}<ul>${(x.facts || []).map((t, n) => `<li${K(`team.teachers.${i}.facts.${n}`)}>${T(t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>` : '';
+      const cs = CS.length ? `<div class="tm-cs">${s.placesH ? `<h3${K('sections.doi-ngu.placesH')}>${T(s.placesH)}</h3>` : ''}<ul class="tm-p">${CS.map(([x, i]) => `<li><img src="${src(x.photo)}" alt="${P(x.name || s.placesH)}" width="640" height="427" loading="lazy"${K(`team.places.${i}.photo`)}>${x.name ? `<small${K(`team.places.${i}.name`)}>${T(x.name)}</small>` : ''}</li>`).join('')}</ul></div>` : '';
+      return sec('doi-ngu', 'doi-ngu', gv + cs);
+    };
     const modSec = () => on('module') && (D.modules || []).length ? sec('module', 'module', modBlock()) : '';
     const faqFor = (ex) => {
       const own = ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, i, `exams.${ex}.faq`]) : [];
@@ -954,6 +966,7 @@ ${guideSec()}
 ${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g${EXS.length > 2 ? 3 : 2} exams">${EXS.map(exCard).join('')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
 ${middle('')}
 ${revSec()}
+${teamSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), { center: true }) : ''}
 ${mentorSec()}
 ${modSec()}
@@ -996,6 +1009,7 @@ ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + priceStrip() + 
 ${middle(ex)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock(ex)) : ''}
 ${revSec()}
+${teamSec()}
 ${on('hoc-phi') ? sec('hoc-phi', 'hoc-phi', plansBlock(), Object.assign({ center: true, h2: X.priceH2, hkey: k + '.priceH2' }, X.priceP ? { p: X.priceP, pkey: k + '.priceP' } : {})) : ''}
 ${mentorSec()}
 ${modSec()}
@@ -1099,6 +1113,7 @@ ${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip"'
     const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt('', lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-hero')), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}
 <div class="wrap">${statsBar(ex ? ST[ex] : LANST, ex)}</div>
 ${lsec('vi-sao', 'feat', lanFeatDemo(ex))}
+${teamSec()}
 ${lanFaqSec(ex)}
 <section class="sec lan-last"><div class="wrap"><div class="plan-tv rv">${lt('lastAsk')}${lanJump('#dang-ky-nhanh', 'lastBtn', 'chat', 'b-f')}</div></div></section>`;
 
@@ -1113,6 +1128,7 @@ ${lsec('buoi-toi', 'steps', `${lanSteps()}
 <div class="plan-tv cta-mid rv">${lt('midAsk')}${lanBtn('midBtn', 'full', ex, 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', MO ? `href="${zalo}" target="_blank" rel="noopener" data-pop="mo" data-src="dải giá"` : 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
 ${gameSec(fill(lv('gameH2')))}
 ${revSec()}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`;
 
@@ -1126,6 +1142,7 @@ ${lanEnd(ex)}`;
 ${lsec('hoc-phi', 'plans', plansBlock(true), { center: true })}
 ${lsec('so-sanh', 'cmp', G.map(tab).join(''), { center: true })}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`; }
       const P6 = PLANS(), pL = P6[0], pH = P6[P6.length - 1], b0 = B0(), bm = BM();
@@ -1148,6 +1165,7 @@ ${lanEnd(ex)}`; }
 ${lsec('hoc-phi', 'plans', plansBlock(), { center: true })}
 ${lsec('so-sanh', 'cmp', table, { center: true })}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`; };
 
@@ -1162,6 +1180,7 @@ ${gameSec()}
 ${lsec('hoc-phi', 'price', plansBlock(), { center: true })}
 ${ex === 'VSTEP' ? lsec('quy-doi', 'score', scoreBlock() + `<div class="plan-tv cta-mid rv">${lt('scoreAsk')}${lanBtn('scoreBtn', 'le', ex, 'giữa trang')}</div>`, { fold: true }) : ''}
 ${lsec('cau-truc-de', 'fmt', fmtTable(ex), { fold: true })}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`; };
 
@@ -1174,6 +1193,7 @@ ${lsec('khoa-hoc', 'courses', courseCards(ex))}
 ${gameSec()}
 ${lsec('hoc-phi', 'price', plansBlock(), { center: true })}
 ${lsec('cau-truc-de', 'fmt', fmtTable(ex), { fold: true })}
+${teamSec()}
 ${lanFaqSec(ex)}
 ${lanEnd(ex)}`;
 
