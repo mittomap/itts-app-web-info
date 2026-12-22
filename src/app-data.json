@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T06:25:17.836Z",
+ "syncedAt": "2026-12-22T07:06:08.554Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -803,9 +803,9 @@
     "focus": "Bạn muốn học theo cách nào?"
    },
    "hint": {
-    "now": "Chưa chắc trình độ? Làm bài kiểm tra đầu vào khoảng 10 phút, app tự xếp cho bạn.",
-    "when": "Kéo tới khoảng thời gian còn lại trước ngày thi; chưa chắc thì chọn mốc sớm để không trễ.",
-    "hpd": "Kéo tới mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần. App sẽ khuyến nghị con số vừa đủ."
+    "now": "",
+    "when": "Chưa chắc thì chọn mốc sớm để không trễ.",
+    "hpd": "Mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần."
    },
    "whenWeeks": [
     2,
@@ -855,7 +855,7 @@
     [
      "mid",
      "Vừa phải",
-     ""
+     "Đều đặn theo lộ trình chuẩn"
     ],
     [
      "slow",
@@ -866,18 +866,18 @@
    "focusOptions": [
     [
      "app",
-     "Tự học trên app là chính",
+     "Tự học trên app",
      "Theo lộ trình, chi phí gọn"
     ],
     [
      "addon",
-     "App + có người kèm",
-     "Mentor hỏi bài, chấm chữa 1-1"
+     "App + Mentor kèm",
+     "Hỏi bài, chấm chữa 1-1"
     ],
     [
      "class",
-     "Học lớp có giáo viên",
-     "Lớp trực tuyến, lịch cố định"
+     "Lớp có giáo viên",
+     "Trực tuyến, lịch cố định"
     ]
    ],
    "ladders": {
@@ -912,11 +912,13 @@
     "TOEIC": [
      [
       "0",
-      "Mới bắt đầu, dưới 250"
+      "Mới bắt đầu, dưới 250",
+      "250"
      ],
      [
       "300",
-      "Khoảng 250–350"
+      "Khoảng 250–350",
+      "300"
      ],
      [
       "450",
@@ -994,6 +996,10 @@
     }
    ],
    "classPerWeek": 3,
+   "mHpdCap": 1.5,
+   "noMock": [
+    "TOEIC"
+   ],
    "odds": {
     "base": 80,
     "min": 25,
@@ -1008,40 +1014,46 @@
    },
    "addons": [
     {
-     "id": "m10",
+     "id": "m5",
      "on": true,
-     "name": "Mentor 10 buổi",
+     "name": "Mentor 5 buổi",
+     "grpName": "Mentor",
+     "opt": "5 buổi",
+     "why": "Hợp khi bạn tự học ổn, chỉ cần hỏi vài lần lúc vướng",
      "desc": "Gọi video hỏi bài, chữa lỗi sai ngay khi vướng",
      "buy": {
-      "mentor": "mt1",
-      "qty": 10
+      "mentor": "mt5"
      },
-     "gain": 5,
-     "cut": 0.05,
+     "gain": 3,
+     "cut": 0.03,
      "grp": "mt"
     },
     {
      "id": "mu3",
      "on": true,
      "name": "Mentor không giới hạn 3 tháng",
+     "grpName": "Mentor",
+     "opt": "Không giới hạn 3 tháng",
+     "why": "Hợp khi bạn muốn hỏi bài, chữa lỗi gần như mỗi ngày",
      "desc": "Hỏi bài, chữa bài ngắn mỗi ngày trong giờ Mentor sẵn sàng",
      "buy": {
       "mentor": "mu3"
      },
      "bundlePlan": "fullm",
-     "gain": 7,
+     "gain": 6,
      "cut": 0.08,
      "grp": "mt"
     },
     {
      "id": "mock",
      "on": true,
-     "name": "Chấm Mock test 1-1 (10 bài)",
-     "desc": "Mentor chấm, chữa full đề Viết, Nói 1-1 với bạn",
+     "name": "Chấm, chữa đề thi thử 1-1 (10 bài)",
+     "why": "Hợp khi bạn chưa rõ phần Viết, Nói đang ở mức nào",
+     "desc": "Mentor chấm, chữa trọn đề Viết, Nói 1-1 với bạn",
      "buy": {
       "grade": true
      },
-     "gain": 6,
+     "gain": 8,
      "cut": 0.04,
      "notFor": [
       "TOEIC"
@@ -1050,7 +1062,7 @@
    ],
    "order": {
     "app": [
-     "m10",
+     "m5",
      "mock",
      "tutor",
      "mu3"
@@ -1058,12 +1070,12 @@
     "addon": [
      "mu3",
      "mock",
-     "m10",
+     "m5",
      "tutor"
     ],
     "class": [
      "mock",
-     "m10",
+     "m5",
      "mu3",
      "tutor"
     ]
@@ -1076,10 +1088,19 @@
    "autoTo": 90,
    "text": {
     "ok": "Kịp thi nếu học {can} mỗi ngày",
-    "okWhy": "Bạn có tối đa {co}, chỉ cần {can} là xong trước ngày thi khoảng {du} tuần để ôn.",
+    "okWhy": "Bạn có tối đa {co}, chỉ cần {can} là xong lộ trình, còn khoảng {du} tuần để ôn.",
+    "addTitle": "Cách tăng khả năng đạt",
+    "total": "Có phần thêm: khả năng đạt {goc}% → {pct}%",
+    "optBtn": "Theo gợi ý tối ưu",
+    "optOn": "Đang theo gợi ý tối ưu",
+    "optUndo": "Hoàn tác",
+    "noFast": "Chưa có cho trình độ và cách học này",
+    "noClass": "Chưa mở lớp cho kỳ thi này",
+    "noClassHere": "Lớp mở cho {chang}; chặng của bạn học trên app",
     "okEqWhy": "Học đều {can} mỗi ngày là xong lộ trình, còn khoảng {du} tuần để ôn trước ngày thi.",
     "tight": "Vừa kịp với {co} mỗi ngày",
     "tightWhy": "App khuyến nghị {can} để còn tuần ôn; với {co} bạn xong sát ngày thi.",
+    "tightEqWhy": "Học đều {co} mỗi ngày là xong vừa kịp, gần như không còn tuần ôn trước ngày thi.",
     "late": "Cần {can} mỗi ngày, bạn có {co}",
     "lateWhy": "Với {co} mỗi ngày bạn cần khoảng {tuan} tuần, ngày thi còn {con} tuần. Tăng giờ học, thêm cách rút ngắn bên dưới hoặc chọn đợt thi sau.",
     "free": "Khoảng {tuan} tuần, học {can} mỗi ngày",
@@ -1793,7 +1814,7 @@
   {
    "id": "nua-duong",
    "title": "Nửa Đường Không Quay Đầu",
-   "desc": "Qua nửa khóa rồi. Giờ quay lại còn xa hơn đi tiếp!",
+   "desc": "Qua nửa chặng rồi. Giờ quay lại còn xa hơn đi tiếp!",
    "pic": "🏃",
    "color": "#BDE7FF",
    "exam": ""
@@ -1801,7 +1822,7 @@
   {
    "id": "ve-dich",
    "title": "Tốt Nghiệp Hạng Chăm",
-   "desc": "Hoàn thành trọn một khóa. Chăm cỡ này thì phòng thi cũng phải nể!",
+   "desc": "Hoàn thành trọn một chặng. Chăm cỡ này thì phòng thi cũng phải nể!",
    "pic": "🎓",
    "color": "#C8F0D5",
    "exam": ""
@@ -1809,7 +1830,7 @@
   {
    "id": "chien-than-vstep",
    "title": "Chiến Thần VSTEP",
-   "desc": "Phá đảo trọn một khóa VSTEP. Phòng thi ơi, đợi đấy!",
+   "desc": "Phá đảo trọn một chặng VSTEP. Phòng thi ơi, đợi đấy!",
    "pic": "⚔️",
    "color": "#FFD1D4",
    "exam": "VSTEP"
@@ -1817,15 +1838,23 @@
   {
    "id": "phu-thuy-aptis",
    "title": "Phù Thủy APTIS",
-   "desc": "Xong trọn một khóa APTIS. Bốn kỹ năng, một cây đũa phép!",
+   "desc": "Xong trọn một chặng APTIS. Bốn kỹ năng, một cây đũa phép!",
    "pic": "🧙",
    "color": "#E2D4FF",
    "exam": "APTIS"
   },
   {
+   "id": "cao-thu-toeic",
+   "title": "Cao Thủ TOEIC",
+   "desc": "Xong trọn một chặng TOEIC. Tai thính, mắt nhanh, tay bấm chuẩn!",
+   "pic": "🎧",
+   "color": "#CDEFEA",
+   "exam": "TOEIC"
+  },
+  {
    "id": "hoc-ba",
    "title": "Học Bá Không Rớt Mic",
-   "desc": "Xong khóa với trung bình từ 90% câu đúng. Đỉnh của chóp!",
+   "desc": "Xong chặng với trung bình từ 90% câu đúng. Đỉnh của chóp!",
    "pic": "🎤",
    "color": "#FFE3F1",
    "exam": ""
@@ -1840,8 +1869,8 @@
   },
   {
    "id": "suu-tam",
-   "title": "Nhà Sưu Tầm Khóa Học",
-   "desc": "Hai khóa về đích. Kệ sách nhà bạn bắt đầu ghen tị rồi.",
+   "title": "Nhà Sưu Tầm Chặng Đường",
+   "desc": "Hai chặng về đích. Kệ sách nhà bạn bắt đầu ghen tị rồi.",
    "pic": "📚",
    "color": "#D6ECFF",
    "exam": ""
@@ -1849,7 +1878,7 @@
   {
    "id": "huyen-thoai",
    "title": "Huyền Thoại Bảng Vàng",
-   "desc": "Ba khóa trọn vẹn. Tên bạn xứng đáng được khắc lên bảng vàng!",
+   "desc": "Ba chặng trọn vẹn. Tên bạn xứng đáng được khắc lên bảng vàng!",
    "pic": "🏆",
    "color": "#FFE6A3",
    "exam": ""
@@ -1989,7 +2018,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "facd56eaac8283b976c3f0defa50f82472dd5b49",
+ "appCommit": "7a67b19aa5fc58db9af603386cb6264ccd0c9b95",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

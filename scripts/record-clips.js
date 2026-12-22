@@ -61,7 +61,7 @@ async function mockRun(p, r) {
 /* Kịch bản từng clip. ctx: { mob, route }, steps(p, rec) chạy các bước, rec.hold(ms) giữ khung. */
 const CLIPS = {
   'hoc-buoi-dien-thoai': {
-    mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1',
+    mob: true, route: '#/khoa-hoc/vstep-b2/buoi-2/phan-the',
     async steps(p, r) {
       await r.hold(900);
       await r.tapText('button', 'Đã hiểu').catch(() => {});
@@ -75,13 +75,14 @@ const CLIPS = {
     }
   },
   'hoc-buoi-may-tinh': {
-    mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1',
+    mob: false, route: '#/khoa-hoc/vstep-b2/buoi-2/phan-the',
     async steps(p, r) {
       await r.hold(800);
       await r.tapText('button', 'Đã hiểu').catch(() => {});
       await r.hold(400);
       const n = await p.locator('.fc').count();
-      for (let i = 0; i < n; i++) { await r.tap(p.locator('.fc').nth(i)); await r.hold(i < 3 ? 900 : 450); }
+      for (let i = 0; i < Math.min(n, 6); i++) { await r.tap(p.locator('.fc').nth(i)); await r.hold(i < 3 ? 900 : 450); }
+      for (let i = 6; i < n; i++) await p.locator('.fc').nth(i).click().catch(() => {});
       await r.tap(p.locator('[data-act=check]').first()).catch(() => {});
       await r.hold(1800);
     }
@@ -200,7 +201,9 @@ const CLIPS = {
     const p = await ctx.newPage();
     await p.goto(base + '#/'); await p.waitForTimeout(700);
     if (C.route === '#/lo-trinh') await vuaSuc(p, base);
-    await p.goto('about:blank'); await p.goto(base + C.route); await p.waitForTimeout(1300);
+    const the = await require('./phan-the')(p, base, C.route);
+    if (the === false) { console.warn('  App đổi buổi mẫu, không thấy thẻ từ vựng: GIỮ clip cũ', name); await ctx.close(); continue; }
+    if (the === null) { await p.goto('about:blank'); await p.goto(base + C.route); await p.waitForTimeout(1300); }
     await p.addStyleTag({ content: HIDE + FINGER });
     await p.evaluate(() => { const f = document.createElement('div'); f.id = 'tf'; f.innerHTML = '<i></i>'; document.body.appendChild(f); });
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clip-'));

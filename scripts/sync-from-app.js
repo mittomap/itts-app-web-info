@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
 /* Ảnh cần chụp: [tên file, đường dẫn trong app, thao tác thêm] */
 const SHOTS = [
   ['trang-chu', '#/'],
-  ['buoi-hoc', '#/khoa-hoc/vstep-b1/buoi-5/phan-1'],
+  ['buoi-hoc', '#/khoa-hoc/vstep-b2/buoi-2/phan-the'],
   ['danh-hieu', '#/khoa-hoc/vstep-b1/buoi-4/phan-1'],
   ['doc-hieu', '#/luyen-tap/doc/de-4/khong-bam-gio', 'doc'],
   ['lo-trinh', '#/lo-trinh'],
@@ -223,7 +223,9 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       await p.goto(base + '#/'); await p.waitForTimeout(800); await vuaSuc(p, base);
       for (const [name, route, act] of SHOTS) {
         if (act === 'mentor') { await mentorShot(mob, path.join(tmp, `${mode}__${name}.png`)); continue; }
-        await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300);
+        const the = await require('./phan-the')(p, base, route);
+        if (the === false) { console.warn('  App đổi buổi mẫu, không thấy thẻ từ vựng: GIỮ ảnh cũ', name, '(' + mode + ')'); continue; }
+        if (the === null) { await p.goto('about:blank'); await p.goto(base + route); await p.waitForTimeout(1300); }
         await p.addStyleTag({ content: HIDE });
         try {
           /* Từ 16/12/2026 app chỉ hiện kỳ thi học viên đã mua (A.myExams); tài khoản mẫu chỉ có VSTEP nên phải cho học viên mẫu có thêm khóa APTIS B1,
