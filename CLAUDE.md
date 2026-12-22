@@ -43,6 +43,14 @@ File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `apt
 
 Thêm, sửa, bỏ nút liên hệ, form, landing, học thử hay sự kiện (`data-track`, `track()`, `EVN` trong `site.js`) thì trong cùng lần đẩy sửa `src/do-luong.json` (nguồn chung cho GTM) và bảng trong `docs/do-luong.md`. `scripts/kiem-tra-do-luong.js` (chạy trong `kiem-tra.js`) chặn đăng web nếu lệch; đẩy `main` có đổi `src/do-luong.json` thì workflow `google.yml` tự xuất bản GTM; 8:00 thứ Hai tự kiểm GTM đang chạy. Chi tiết: `docs/do-luong.md` mục đầu.
 
+## Mời người duyệt: chuẩn mà ít tốn token (anh dặn 22/12/2026)
+
+1. **Mô hình:** audit, tư vấn, kiểm tra chéo dùng Fable (`Agent`, `model: "fable"`), phần làm giữ mô hình của thread. Chỉ dùng người duyệt mô hình mặc định khi sửa rất nhỏ, không đụng logic, con số, giá, lời hứa với học viên; phân vân thì Fable.
+2. **Đúng lúc:** luồng mới, công thức, cách bán thì hỏi Fable phương án một lượt ngắn (dưới 15 dòng) trước khi làm. Còn lại gom xong cả màn hay cả luồng, tự xem ảnh, test qua, rồi mời duyệt một lượt. Một người đóng được nhiều vai (UX, sale, học viên); chỉ thêm người khi cần chuyên môn khác hẳn.
+3. **Đưa đủ, không thừa:** yêu cầu gốc của anh, đường dẫn ảnh màn đã đổi (máy tính + điện thoại; không có giao diện thì ca vào / ra mong đợi), lệnh `git diff <mốc> -- <file nguồn>` để người duyệt tự chạy (không dán diff, bỏ file sinh ra), số mục nguyên tắc liên quan của docs/10 repo app. Không đưa kết luận của mình. Dặn: không sửa file, không đọc cả repo, không chạy lại bộ test; riêng giá, công thức, quyền thì tự thử 2 đến 3 ca, có ca biên.
+4. **Trả về ngắn:** tối đa 10 lỗi, nặng trước, mỗi lỗi có chỗ sai, bằng chứng, cách sửa; dòng cuối ghi phần chưa kiểm được. Lỗi nặng (sai tiền, quyền, mất dữ liệu, học viên kẹt, hứa điều app không có) thì báo hết. Chỉ mời lượt sau khi có lỗi nặng, và chỉ kiểm phần vừa sửa; qua 2 lượt vẫn còn thì đổi cách làm, không lặp tiếp.
+5. **Lỗi có thể lặp lại** thì viết thành bài kiểm tự động (`kiem-tra.js`, `kiem-tra-seo.js`), lần sau không nhờ người dò tay.
+
 ## Nguyên tắc tóm tắt
 
 - Web chỉ nói điều app **đang có thật**; không để web hứa thứ app không có. Ảnh minh họa phải chụp từ app thật.
@@ -52,4 +60,4 @@ Thêm, sửa, bỏ nút liên hệ, form, landing, học thử hay sự kiện (
 - `scripts/render.js` chạy cả trong Node lẫn trình duyệt (khung xem trước): không dùng `require`, `fs`, `__dirname` trực tiếp; cần đọc đĩa thì `build.js` tính sẵn rồi truyền qua `env` (chỗ cũ có dùng thì phải sau kiểm `typeof require === 'function'`).
 - Tiền tố class: mã nguồn `assets/admin/` (admin.js, web-admin.css) dùng `ad-`, `admin.css` chép từ app (dùng `qtr-` từ lần đồng bộ 17/12/2026); `build.js` đổi cả hai sang `qt-` cho bản đăng. Trang công khai không đặt class `ad-`, `ads`, `banner`...
 - Hiệu ứng tương tác (hover chỉ khi có chuột, nhấn lún, vòng xoay khi gửi, popup đẩy mục lịch sử để nút Quay lại đóng popup, tắt khi giảm chuyển động), popup Chi tiết khóa, clip minh họa từ app: `docs/hieu-ung.md`. Clip tự quay lại khi app đổi (`dong-bo-app.yml` chạy `record-clips.js`); thêm clip = thêm kịch bản `CLIPS` + `CLIP_OF`.
-- Thay đổi giao diện: người duyệt độc lập (subagent mới) soát, tự chụp ảnh máy tính + điện thoại. Không dùng remote-browser.
+- Thay đổi giao diện: người duyệt độc lập soát (mục "Mời người duyệt"), tự chụp ảnh máy tính + điện thoại. Không dùng remote-browser.
