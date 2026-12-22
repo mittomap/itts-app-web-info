@@ -1433,6 +1433,7 @@ body.fab-tuck .fab:not(.open){opacity:0;transform:translateY(12px);pointer-event
 .mo-off{margin-top:2px;padding:2px 10px;border-radius:99px;background:var(--grnT,#e6f6ec);color:var(--grnI);font-size:13px;font-weight:600}.mo-off.no{background:none}
 .mo-act{display:flex;gap:12px;margin-top:8px}.mo-act .btn{flex:1}.mo-act [hidden]{display:none}.mo-soon{margin:0;font-size:14px}
 .mo-buy.gon{padding:22px;max-width:480px}.mo-buy.gon .mo-info{flex-direction:column;align-items:flex-start}.mo-buy.gon .mo-pr{align-items:flex-start;text-align:left}.mo-buy.gon .mo-act{flex-direction:column}.lan-v3mo{width:100%;max-width:480px;margin:0 auto}
+.mo-fit{margin:10px 0 0;font-size:14px;color:var(--ink2)}.mo-fit a{color:var(--acI);font-weight:600;text-decoration:underline;text-underline-offset:3px}.mo-buy .mo-fit{min-height:21px}@media (max-width:640px){.mo-fit{min-height:42px}.mo-fit a{display:inline-block;padding:10px 0}}
 .lp-mo-n{float:right;font-weight:700;color:var(--acI)}.lp-mo-i{margin:8px 0 0;font-size:14px;color:var(--ink2)}.lp-mo-i b{color:var(--ink)}.lp-pane .pl-ticks{margin-bottom:4px}
 .lp-tv .row2,.lp-tv .agree,.lp-tv .lp-note-f,.lp-tv .lp-code,.lp-tv [data-lp-hold],.lp-cls .lp-other{display:none!important}
 .dlg-zl{max-width:460px;padding:26px 24px 22px}.dlg-zl h2{font-size:21px;margin:0 36px 6px 0}.dlg-zl .ld-msg{white-space:pre-line;text-align:left;margin:14px 0}.dlg-zl .acts{display:flex;gap:10px;flex-wrap:wrap}
