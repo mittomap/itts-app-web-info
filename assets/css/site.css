@@ -1930,3 +1930,13 @@ main .sec-h.c{text-align:left;margin-left:0}
 /* Dãy mức điểm trên thẻ kỳ thi: một hàng, không treo mũi tên xuống dòng */
 .exam .chain{flex-wrap:nowrap;gap:4px}.exam .chain .ch-i{gap:4px}.exam .chain .tag{padding:4px 8px;font-size:12.5px}.exam .chain svg{width:12px;height:12px}
 @media (max-width:760px){.m-swipe .feat{display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}.m-swipe .feat .pic{flex:1;display:flex}.m-swipe .feat .stage{flex:1;height:auto;min-height:300px;max-height:none}}
+
+/* ---------- Vòng chấm 3 (23/12/2026) ---------- */
+.lp-from .lp-f>.lp-q:not(.lp-q-ex2){display:none}.lp-from .lp-other{display:block}.lp-from .lp-n{display:none}.lp-from .lp-l{padding-left:0} /* mở từ thẻ chặng: đã biết kỳ thi, mức */
+.pl-big>b{flex:none}.pl-big>span{min-width:0}
+.pl-try{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;font-weight:600;color:var(--acI)}
+.mnav .menu .m-app{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:4px;color:var(--acI)}
+.ck .ck-s{display:none}
+@media (max-width:640px){.ck .ck-l{display:none}.ck .ck-s{display:block}.ck{align-items:center;padding:6px 8px 6px 12px}.ck-b .btn{padding:8px 10px;font-size:13px}
+  .foot a[href^="mailto:"]{overflow-wrap:normal;word-break:keep-all;font-size:14px}}
+@media (max-width:420px){.ck{font-size:12px;letter-spacing:-.01em}}

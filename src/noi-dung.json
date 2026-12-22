@@ -138,7 +138,7 @@
     {
      "g": 2,
      "q": "Điểm thi thử VSTEP trong app được quy đổi thế nào?",
-     "a": "Phần Nghe, Đọc được chấm tự động rồi quy đổi theo bảng bậc VSTEP. Phần Viết, Nói bạn tự chấm nên điểm tổng chỉ để tham khảo. Ở các buổi thi thử trong lộ trình, giáo viên chữa bài 1-1 cho bạn."
+     "a": "Phần Nghe, Đọc được chấm tự động rồi quy đổi theo bảng bậc VSTEP. Phần Viết, Nói bạn tự chấm nên điểm tổng chỉ để tham khảo. Muốn giáo viên chấm và chữa cùng bạn thì bạn mua thêm gói Chấm, chữa đề thi thử."
     }
    ],
    "courses": [
@@ -151,7 +151,7 @@
     {
      "id": "vstep-b1",
      "out": "",
-     "desc": "Luyện đủ 4 kỹ năng đúng dạng đề, có đề thi thử và buổi giáo viên chữa bài 1-1.",
+     "desc": "Luyện đủ 4 kỹ năng đúng dạng đề, có đề thi thử làm trên máy và bài mẫu để tự chấm Viết, Nói.",
      "main": true
     },
     {
@@ -1032,7 +1032,7 @@
   "khoa-hoc": {
    "on": true,
    "eyebrow": "",
-   "link": "Học từ chặng này",
+   "link": "Đăng ký từ chặng này",
    "alt": "Bạn thi {other}?",
    "altGo": "Xem lộ trình {other}",
    "goalTag": "CHẶNG",
@@ -1053,10 +1053,12 @@
    "ciFrom": "Học phí từ {gia} một khóa, trả một lần",
    "ciTest": "Chưa rõ trình độ? Nhắn trung tâm để làm bài kiểm tra đầu vào",
    "ciPay": "Bạn trả một lần, hết hạn không tự trừ tiền.",
-   "ciMock": "Mock là bài thi thử đủ phần như đề thật, làm trên máy, có đáp án.",
+   "ciMock": "Bài thi thử có đủ phần như đề thật, làm trên máy, có đáp án.",
    "soonTag": "Sắp mở",
    "partTag": "Có {so} buổi mẫu",
-   "linkSoon": "Hỏi lịch mở bài",
+   "linkSoon": "Hỏi lịch mở qua Zalo",
+   "ciTry": "Học thử Buổi 1",
+   "ciSoon": "Bài học đang mở dần, chưa có ngày mở đủ. Bạn chưa cần đăng ký, để lại lời nhắn là trung tâm báo khi có lịch.",
    "ciFromMo": "{gia} một tháng, học được mọi chặng"
   },
   "cau-truc-de": {
@@ -1242,6 +1244,8 @@
    "adSomeL": "Không cần phần nào thì bỏ tích.",
    "pctLan": false,
    "btnAsk": "Tư vấn qua Zalo",
+   "btnTry": "Học thử Buổi 1",
+   "moHopUp": "Học {gio} mỗi ngày thì cần khoảng {goi} tháng.",
    "tagOpen": "Tùy lịch mở bài",
    "openSay": "Khi mở đủ bài, mỗi ngày học khoảng {can}",
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
@@ -1299,7 +1303,12 @@
    "moPick": "Bạn thi gì?",
    "moItems": [
     "Học mọi chặng của một kỳ thi",
-    "Đủ buổi học, đề luyện, đề thi thử",
+    "Đủ buổi học, đề luyện, đề thi thử{duky}",
+    "Trả một lần, hết hạn không tự trừ tiền"
+   ],
+   "moItemsOpen": [
+    "Học mọi chặng của một kỳ thi",
+    "Hiện có {so} buổi mẫu, các buổi khác đang mở dần",
     "Trả một lần, hết hạn không tự trừ tiền"
    ],
    "moCalc": "Tư vấn lộ trình",
@@ -1309,7 +1318,7 @@
    "moColP": "Học phí",
    "moAsk": "Bạn muốn học mấy tháng?",
    "moSoon": "Hỏi lịch mở qua Zalo",
-   "moOpen": "Bài học đang mở dần, thời hạn chỉ tính từ ngày mở đủ bài.",
+   "moOpen": "Bài học đang mở dần, chưa có ngày mở đủ. Thời hạn chỉ tính từ ngày mở đủ bài.",
    "moUnit": "một tháng",
    "moHan": "Học từ hôm nay tới {ngay}.",
    "moFitOk": "{thang} tháng là đủ để bạn học hết lộ trình.",
@@ -1317,7 +1326,7 @@
    "moFitMore": "Bạn chỉ cần {can} tháng để học hết lộ trình.",
    "moFitAsk": "Chưa biết cần mấy tháng? Trả lời vài câu",
    "moSelf": "Tự chọn số tháng",
-   "moOneSoon": "bài học đang mở dần"
+   "moOneSoon": "mới có {so} buổi mẫu, đang mở dần"
   },
   "module": {
    "on": false,
@@ -1631,7 +1640,7 @@
   {
    "g": 3,
    "q": "Tổng cộng hết bao nhiêu, có phát sinh gì không?",
-   "a": "{giaThang} một tháng, học được cả lộ trình của một kỳ thi. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Mentor ({mentorSession}/buổi hoặc {mentorMonth}/tháng) và module ({module}/module) là phần tự chọn. Lệ phí thi do nơi tổ chức thi thu riêng."
+   "a": "{giaThang} một tháng, học được cả lộ trình của một kỳ thi. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Bạn có thể thêm Mentor để gọi video hỏi bài (5 buổi {mentor5}, hoặc 3 tháng {mentor3}) và bộ bài luyện thêm như từ vựng, nghe chép ({module} mỗi bộ). Hai phần này không bắt buộc. Lệ phí thi do nơi tổ chức thi thu riêng."
   },
   {
    "g": 3,
@@ -1925,7 +1934,9 @@
   "badgeTv": "Tư vấn miễn phí",
   "titleTv": "Cần tư vấn thêm?",
   "sub": "",
-  "btn": "Gửi đăng ký",
+  "btn": "Gửi số Zalo để được tư vấn",
+  "titleFrom": "Chọn số tháng",
+  "otherGoal": "Đổi kỳ thi hoặc mức cần đạt",
   "or": "Muốn hỏi nhanh?",
   "moreLabel": "Xem thêm bên dưới",
   "courseLabel": "Khóa nào?",
@@ -1986,7 +1997,9 @@
   "zlPace": "Nhịp học: {nhip}",
   "zlFocus": "Cách học: {cach}",
   "zlSug": "Web gợi ý: {goi}",
+  "zlSugBy": "(tính theo: {canh})",
   "zlGoi": "Đang xem: {goi}",
+  "zlFrom": "Bắt đầu từ chặng: {chang}",
   "zlSoon": "Mình muốn hỏi lịch mở bài.",
   "zlWhen": "Dự kiến thi: {khi}",
   "zlAt": "Xem tại: {trang}",
@@ -2393,6 +2406,7 @@
   "vdPause": "Dừng video"
  },
  "cookie": {
+  "short": "Cookie đo lượt xem, quảng cáo",
   "text": "Trang web dùng cookie để đo lượt xem và hiệu quả quảng cáo.",
   "link": "Xem chính sách",
   "no": "Từ chối",

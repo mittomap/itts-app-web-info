@@ -28,6 +28,14 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
 | Thời lượng buổi cố định của khóa (vd VSTEP 2 giờ, 3 buổi/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/buổi" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
 
+## Đăng ký từ thẻ chặng, kỳ thi đang mở dần (vòng chấm 3, 23/12/2026)
+
+- Thẻ chặng: "Đăng ký từ chặng này" mở popup giữ chặng (`data-from`), ẩn câu kỳ thi và mức (`lpHide`, class `lp-from`); "Đổi kỳ thi hoặc mức cần đạt" hiện lại. Nút gửi là "Gửi số Zalo để được tư vấn", không kèm giá (giá ở dòng tổng).
+- Kỳ thi `byOpen` (TOEIC): mọi nút là "Hỏi lịch mở qua Zalo", popup chi tiết không có bảng giá (`ciSoon`), gói học dùng `moItemsOpen`, số buổi mẫu lấy từ app (`{so}`). `{duky}` trong `moItems` = các kỳ thi đã đủ bài.
+- Chữa bài với giáo viên là gói mua thêm: không viết như có sẵn trong lộ trình.
+- Từ khó trong Trang giới thiệu khóa (Mock, Mini Test, VSTEP.2, paraphrase) đổi sang tiếng Việt ở `stageTx`. Giờ làm việc chỉ hiện khi app có `CONTACT.hours` (`withHours`).
+- Link sang app trong lúc đã chọn lộ trình mang `?ky=&dau=&nen=&tuan=&gio=` (app đọc ở `guest.js`); mới chọn kỳ thi thì chỉ `?ky=`.
+
 ## Tư vấn lộ trình theo mục tiêu (22/12/2026)
 
 - HTML `plannerBlock`, chữ `PL_TX`, dữ liệu `planData` trong `render.js`; hành vi ở khối `data-planner` trong `site.js`; công thức `assets/js/goal-calc.js` CHÉP NGUYÊN từ app khi đồng bộ (sai thì sửa ở app).
