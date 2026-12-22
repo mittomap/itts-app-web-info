@@ -1,0 +1,15 @@
+{
+  "ten": "Sổ câu sai, làm lại câu đã sai",
+  "vai": "hoc-vien",
+  "duong": "#/khoa-hoc/vstep-b1/so-cau-sai",
+  "an": ".toasts",
+  "mo": "main .ws-list, main section:has([data-mk^=redo]), main .card:has([data-mk^=redo])",
+  "buoc": [
+    {"noi": "Câu nào sai, app *ghi vào sổ* kèm giải thích."},
+    {"cho": 0.6},
+    {"noi": "Bạn mở sổ ra và *làm lại câu đó*."},
+    {"cham": "[data-mk^=redo]", "veDau": "main [data-pick] >> nth=0 >> xpath=..", "sau": 0.5},
+    {"cham": "button:has-text('baggage reclaim')", "sau": 0.3},
+    {"cham": "[data-act=check]", "sau": 1.4}
+  ]
+}

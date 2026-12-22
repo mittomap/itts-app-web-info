@@ -1,0 +1,13 @@
+{
+  "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
+  "vai": "hoc-vien",
+  "duong": "#/luyen-tap/doc/de-4/khong-bam-gio",
+  "buoc": [
+    {"noi": "Đọc đoạn văn rồi trả lời *từng câu*."},
+    {"chi": "doc", "cham": "button:has-text('Câu hỏi')", "sau": 0.5},
+    {"cham": "[data-q='0:3']", "sau": 0.8},
+    {"noi": "App chỉ luôn *đoạn chứa đáp án*."},
+    {"cham": "[data-q='1:1']", "sau": 1.2},
+    {"chi": "doc", "cham": "[data-rlq='1'] button:has-text('Đoạn 2')", "sau": 1.2}
+  ]
+}

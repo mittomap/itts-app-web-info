@@ -1,0 +1,12 @@
+{
+  "ten": "Làm một câu, bé giải thích ngay",
+  "vai": "khach",
+  "duong": "#/hoc-thu",
+  "buoc": [
+    {"noi": "Trong buổi học, bạn làm *từng câu một*."},
+    {"nhin": ".gx-stage"},
+    {"cham": "[data-gxtry='1']", "sau": 1},
+    {"noi": "Chọn xong, bé giải thích *vì sao đúng, vì sao sai*."},
+    {"cho": 1.5}
+  ]
+}

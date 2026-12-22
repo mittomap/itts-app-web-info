@@ -1,0 +1,13 @@
+{
+  "ten": "Lộ trình đến ngày thi",
+  "vai": "hoc-vien",
+  "duong": "#/lo-trinh",
+  "chuanBi": "lo-trinh-vua-suc",
+  "buoc": [
+    {"noi": "Đặt ngày thi, app *chia việc* đến hôm đó."},
+    {"nhin": ".pl-hero"},
+    {"noi": "Mở app là biết *hôm nay làm gì*."},
+    {"cuon": "main section:has(.pl-list)", "vi": 0.14},
+    {"cho": 1.2}
+  ]
+}

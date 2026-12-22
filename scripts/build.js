@@ -18,6 +18,11 @@ const today = new Date().toISOString().slice(0, 10);
 const vdir = path.join(ROOT, 'assets/video');
 const clips = fs.existsSync(vdir) ? fs.readdirSync(vdir).filter((f) => f.endsWith('.mp4')).map((f) => f.replace(/\.mp4$/, '')) : [];
 
+/* Video giới thiệu (scripts/video/, docs/video.md): chỉ đưa lên trang video có đủ file trong assets/video/gt/ (scripts/video/tai.js tải về) */
+const phim = {}; let phimTin = {};
+try { phimTin = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/video.json'), 'utf8')); } catch (e) { /* chưa có video */ }
+for (const [id, p] of Object.entries(phimTin.phim || {})) if (['ngang', 'doc'].every((k) => p[k] && [p[k].tep, p[k].bia, p[k].biaNho].every((f) => fs.existsSync(path.join(vdir, 'gt', f))))) phim[id] = p;
+
 /* Số phiên bản theo nội dung (8 ký tự đầu của sha1) cho css, js, ảnh app, clip: file không đổi thì địa chỉ không đổi, trình duyệt và Vercel giữ cache được lâu */
 const crypto = require('crypto');
 const hashes = {};
@@ -30,7 +35,7 @@ Object.keys(hashes).filter((f) => /^assets\/img\/app\/the\/.*\.webp$/.test(f)).f
    trang đổi thì ghi ngày hôm nay, không đổi thì giữ ngày cũ. Rồi dựng lại có ngày. */
 const SMF = path.join(ROOT, 'src/sitemap-ngay.json');
 let SM = {}; try { SM = JSON.parse(fs.readFileSync(SMF, 'utf8')); } catch (e) { /* lần đầu */ }
-const first = render(C, D, { V, today, clips, hashes }).pages;
+const first = render(C, D, { V, today, clips, phim, hashes }).pages;
 const sitemapDates = {}, SM2 = {};
 Object.keys(first).filter((f) => /(^|\/)index\.html$/.test(f)).forEach((f) => {
   const u = f.replace(/index\.html$/, '');
@@ -40,7 +45,7 @@ Object.keys(first).filter((f) => /(^|\/)index\.html$/.test(f)).forEach((f) => {
   sitemapDates[u] = SM2[u].d;
 });
 if (JSON.stringify(SM2) !== JSON.stringify(SM)) fs.writeFileSync(SMF, JSON.stringify(SM2, null, 1) + '\n');
-const { pages, site, domain } = render(C, D, { V, today, clips, hashes, sitemapDates });
+const { pages, site, domain } = render(C, D, { V, today, clips, phim, hashes, sitemapDates });
 const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); console.log('  ' + rel); };
 /* Landing quảng cáo: xóa thư mục landing/ cũ trước khi dựng, để landing đã xóa hoặc tắt trong Quản trị web không còn trên web */
 if (Array.isArray(C.landings)) fs.rmSync(path.join(ROOT, 'landing'), { recursive: true, force: true }); /* chưa có danh sách (bản cũ): giữ nguyên */
@@ -62,7 +67,7 @@ if (fs.existsSync(vdir)) fs.readdirSync(vdir).filter((f) => /-\d+\.webp$/.test(f
    Dùng giờ commit chứ không dùng giờ dựng để dựng lại không làm đổi file. */
 let builtAt = 0;
 try { builtAt = 1000 * +require('child_process').execSync('git log -1 --format=%ct -- src/noi-dung.json', { cwd: ROOT, encoding: 'utf8' }).trim() || 0; } catch (e) { /* không có git */ }
-out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, V, today, small, hashes, builtAt }).replace(/</g, '\\u003c')};\n`);
+out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, phim, phimTin: { canh: phimTin.canh, ket: phimTin.ket }, V, today, small, hashes, builtAt }).replace(/</g, '\\u003c')};\n`);
 out('quan-tri/render.js', fs.readFileSync(path.join(__dirname, 'render.js'), 'utf8'));
 out('quan-tri/index.html', `<!DOCTYPE html>
 <html lang="vi">

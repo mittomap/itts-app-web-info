@@ -1,0 +1,120 @@
+{
+ "phim": {
+  "trang-chu": {
+   "ten": "Xem app trong một phút",
+   "o": "Trang chủ, landing chung",
+   "cau": [
+    "Bạn trả lời 5 câu, mất khoảng một phút.",
+    "App xếp các chặng và số tuần cần học.",
+    "Trong buổi học, bạn làm từng câu một.",
+    "Chọn xong, bé giải thích vì sao đúng, vì sao sai.",
+    "Đề thi thử có đủ Nghe, Đọc, Viết, Nói.",
+    "Vào thi là đồng hồ chạy.",
+    "Câu nào sai, app ghi vào sổ kèm giải thích.",
+    "Bạn mở sổ ra và làm lại câu đó.",
+    "Làm thử miễn phí ngay trên web"
+   ],
+   "ngang": {
+    "tep": "trang-chu-ngang-166b8d74.mp4",
+    "bia": "trang-chu-ngang-166b8d74.webp",
+    "biaNho": "trang-chu-ngang-166b8d74-nho.webp",
+    "w": 1920,
+    "h": 1080,
+    "dai": 63.5,
+    "kb": 4492,
+    "ngay": "2026-12-22"
+   },
+   "doc": {
+    "tep": "trang-chu-doc-60f1b632.mp4",
+    "bia": "trang-chu-doc-60f1b632.webp",
+    "biaNho": "trang-chu-doc-60f1b632-nho.webp",
+    "w": 1080,
+    "h": 1440,
+    "dai": 63.9,
+    "kb": 2878,
+    "ngay": "2026-12-22"
+   }
+  }
+ },
+ "canh": {
+  "doc-hieu": {
+   "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
+   "cau": [
+    "Đọc đoạn văn rồi trả lời *từng câu*.",
+    "App chỉ luôn *đoạn chứa đáp án*."
+   ]
+  },
+  "lam-cau": {
+   "ten": "Làm một câu, bé giải thích ngay",
+   "cau": [
+    "Trong buổi học, bạn làm *từng câu một*.",
+    "Chọn xong, bé giải thích *vì sao đúng, vì sao sai*."
+   ]
+  },
+  "lo-trinh": {
+   "ten": "Lộ trình đến ngày thi",
+   "cau": [
+    "Đặt ngày thi, app *chia việc* đến hôm đó.",
+    "Mở app là biết *hôm nay làm gì*."
+   ]
+  },
+  "so-cau-sai": {
+   "ten": "Sổ câu sai, làm lại câu đã sai",
+   "cau": [
+    "Câu nào sai, app *ghi vào sổ* kèm giải thích.",
+    "Bạn mở sổ ra và *làm lại câu đó*."
+   ]
+  },
+  "thi-thu-aptis": {
+   "ten": "Thi thử APTIS có đồng hồ",
+   "cau": [
+    "Đề thi thử APTIS có đủ *5 phần thi*.",
+    "Vào thi là *đồng hồ chạy*."
+   ]
+  },
+  "thi-thu-vstep": {
+   "ten": "Thi thử VSTEP có đồng hồ",
+   "cau": [
+    "Đề thi thử có đủ *Nghe, Đọc, Viết, Nói*.",
+    "Vào thi là *đồng hồ chạy*."
+   ]
+  },
+  "toeic-video": {
+   "ten": "Bài giảng TOEIC dừng lại hỏi",
+   "cau": [
+    "Bạn xem bài giảng, đến chỗ cần nhớ thì *video dừng lại hỏi*.",
+    "Chọn sai, thầy *giảng lại đúng chỗ đó*."
+   ]
+  },
+  "tu-van": {
+   "ten": "Trả lời 5 câu, ra lộ trình",
+   "cau": [
+    "Bạn trả lời *5 câu*, mất khoảng một phút.",
+    "App xếp *các chặng* và số tuần cần học."
+   ]
+  }
+ },
+ "ket": {
+  "aptis": {
+   "chu": "Làm thử câu *APTIS* ngay trên web",
+   "phu": "Chưa cần tạo tài khoản"
+  },
+  "buoi-hoc": {
+   "chu": "Làm thử *miễn phí* ngay trên web",
+   "phu": "Chưa cần tạo tài khoản"
+  },
+  "toeic": {
+   "chu": "Làm thử câu *TOEIC* ngay trên web",
+   "phu": "Chưa cần tạo tài khoản"
+  },
+  "trang-chu": {
+   "chu": "Làm thử *miễn phí* ngay trên web",
+   "phu": "Chưa cần tạo tài khoản"
+  },
+  "vstep": {
+   "chu": "Làm thử câu *VSTEP* ngay trên web",
+   "phu": "Chưa cần tạo tài khoản"
+  }
+ },
+ "loi": []
+}

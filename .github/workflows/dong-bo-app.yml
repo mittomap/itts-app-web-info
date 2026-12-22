@@ -117,7 +117,7 @@ jobs:
 
       - name: Dựng trang
         if: steps.check.outputs.mode != 'skip'
-        run: node scripts/build.js
+        run: npm run build
 
       # Máy chủ API: kiểm thử trên Postgres tạm (không đụng database thật), lỗi thì không đăng
       - name: Kiểm thử API

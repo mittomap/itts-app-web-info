@@ -20,6 +20,13 @@ const get = async (url, opt = {}) => { const c = new AbortController(); const t 
 /* Bản Node hết hỗ trợ (nodejs.org/en/about/previous-releases). Gần ngày này Vercel ngừng cho đăng bản mới: docs/bao-tri.md */
 const NODE_EOL = { '20': '2026-04-30', '22': '2027-04-30', '24': '2028-04-30', '26': '2029-04-30' };
 
+/* Video giới thiệu: cảnh nào không quay được thì web giữ video cũ, nhắc để sửa kịch bản (docs/video.md) */
+function video() {
+  let V; try { V = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../src/video.json'), 'utf8')); } catch (e) { return; }
+  if ((V.loi || []).length) warn('Video giới thiệu', 'web đang giữ video cũ vì app đổi: ' + V.loi.join('; ') + '. Sửa kịch bản trong video/canh/');
+  else ok('Video giới thiệu', Object.keys(V.phim || {}).length + ' video khớp với app');
+}
+
 async function pages() {
   for (const [p, must] of [['', 'VSTEP'], ['vstep/', 'VSTEP'], ['aptis/', 'APTIS'], ['toeic/', 'TOEIC'], ['chinh-sach-bao-mat/', ''], ['sitemap.xml', 'urlset'], ['robots.txt', 'Sitemap']]) {
     try {
@@ -220,7 +227,7 @@ function versions() {
 }
 
 (async () => {
-  await dns(); await pages(); await api(); await cert(); await database(); await actions(); await minutes(); await dispatchToken(); await vercel(); versions();
+  await dns(); await pages(); video(); await api(); await cert(); await database(); await actions(); await minutes(); await dispatchToken(); await vercel(); versions();
   const now = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const nBad = rows.filter((r) => r[0] === 'loi').length, nWarn = rows.filter((r) => r[0] === 'chu-y').length;
   const head = nBad ? '🔴 Có ' + nBad + ' mục LỖI' + (nWarn ? ', ' + nWarn + ' mục cần chú ý' : '') : nWarn ? '🟡 Web chạy bình thường, ' + nWarn + ' mục cần chú ý' : '🟢 Mọi thứ bình thường';
