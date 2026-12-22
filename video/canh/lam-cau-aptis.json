@@ -6,12 +6,16 @@
     "App.findCourse('aptis-b1').owned=true;location.hash='#/khoa-hoc/aptis-b1/buoi-1'",
     "document.querySelector('[data-act=unlockall]').click()",
     "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'",
+    "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))",
     "for(const [i,v] of [[1,2],[2,0]])document.querySelector(`[data-qi=\"${i}\"][data-qv=\"${v}\"]`).click()"
   ],
-  "mo": "main .card.eq",
+  "mo": "main .card table, main table",
   "buoc": [
     {
       "noi": "Mỗi buổi có phần ngữ pháp *kèm câu làm ngay*."
+    },
+    {
+      "cho": 1.5
     },
     {
       "thay": "have breakfast"
@@ -37,7 +41,7 @@
       "cho": 2
     }
   ],
-  "moPhong": 1.8,
+  "moPhong": 1.5,
   "an": ".toasts",
-  "moVi": 0.3
+  "moVi": 0.2
 }

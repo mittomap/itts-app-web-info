@@ -7,10 +7,18 @@
       "noi": "Đọc đoạn văn rồi trả lời *từng câu*."
     },
     {
-      "nhin": "[data-q='0:3']",
-      "phong": 1.6,
+      "nhin": ".rl-col-p",
+      "phong": 1.7,
       "chi": "ngang",
       "ngay": true
+    },
+    {
+      "cho": 0.6
+    },
+    {
+      "nhin": ".rl-col-q article >> nth=0",
+      "phong": 2,
+      "chi": "ngang"
     },
     {
       "chi": "doc",

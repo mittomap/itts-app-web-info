@@ -38,7 +38,8 @@
       "cho": 1
     },
     {
-      "nhin": ".opts >> nth=0",
+      "nhin": ".exam-bar .timer",
+      "phong": 1.25,
       "chi": "ngang"
     },
     {

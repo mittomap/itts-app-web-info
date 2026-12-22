@@ -18,7 +18,6 @@ const ngayQuay = (gio) => { const d = new Date(Date.now() + 7 * 36e5); return ne
 
 /* Trang tài trợ của web: nút sang app phải mở app đang quay, còn link in trên voucher vẫn là địa chỉ thật */
 const thay = (s, a, b) => { if (!a.test(s)) throw new Error('trang tài trợ đổi cấu trúc, sửa scripts/video/may.js: ' + a); return s.replace(a, b); };
-const coFile = (...L) => L.find((f) => f.startsWith(path.sep) && fs.existsSync(f));
 const trangWeb = (u, goc) => thay(fs.readFileSync(path.join(WEB, 'thanh-vien-dac-biet/index.html'), 'utf8'), /"appUrl":"[^"]*"/, `"appUrl":"${goc}/ITTs-Appweb/"`);
 const linkThat = (s) => thay(s, /\/\^\(localhost\|127\\\.\)\/\.test\(location\.hostname\) \? location\.origin : /, '');
 
@@ -30,8 +29,13 @@ function mayChu(APP) {
     if (!laApp && /^\/thanh-vien-dac-biet(\/|$)/.test(u)) { r.writeHead(200, { 'Content-Type': KIEU['.html'] }); return r.end(trangWeb(u, `http://${q.headers.host}`)); }
     if (/^\/assets\/tai-tro\/chung\.js$/.test(u)) { r.writeHead(200, { 'Content-Type': KIEU['.js'] }); return r.end(linkThat(fs.readFileSync(path.join(WEB, u), 'utf8'))); }
     const l = u.replace(/^\/__web/, ''), trong = (goc) => { const f = path.join(goc, l === '/' ? 'index.html' : l); return f.startsWith(goc + path.sep) && fs.existsSync(f) && !fs.statSync(f).isDirectory() && f; };
-    /* Trang web dùng chung đường dẫn /assets/ với app: không có ở app thì lấy của web. Link app không có dấu # (/khoa-hoc/): trả như GitHub Pages, <đường dẫn>/index.html rồi tới 404.html của app */
-    const f = u.startsWith('/__web/') ? trong(WEB) : trong(APP) || (u.startsWith('/assets/') ? trong(WEB) : !path.extname(u) && coFile(path.join(APP, u, 'index.html'), path.join(APP, '404.html'), path.join(APP, 'index.html')));
+    /* Link app không có dấu # (/khoa-hoc/): GitHub Pages trả trang tĩnh hoặc 404.html, trang đó nạp index.html rồi viết đè cả tài liệu, làm mất phông và chỗ ẩn của máy quay (trong-app.js). Ở đây trả thẳng kết quả cuối: index.html kèm gốc */
+    if (u !== '/' && !u.startsWith('/__') && !path.extname(u)) {
+      const goc = laApp ? '/ITTs-Appweb/' : '/', ten = (u.match(/^\/(admin|mentor)(\/|$)/) || ['', 'index'])[1] + '.html';
+      r.writeHead(200, { 'Content-Type': KIEU['.html'] }); return r.end(fs.readFileSync(path.join(APP, ten), 'utf8').replace(/<head>/i, `<head><base href="${goc}"><script>window.ITTS_GOC='${goc}'</script>`));
+    }
+    /* Trang web dùng chung đường dẫn /assets/ với app: không có ở app thì lấy của web */
+    const f = u.startsWith('/__web/') ? trong(WEB) : trong(APP) || (u.startsWith('/assets/') && trong(WEB));
     if (!f) { r.writeHead(404); return r.end(); }
     const size = fs.statSync(f).size, m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || ''), a = m ? +m[1] : 0, b = m && m[2] ? +m[2] : size - 1;
     r.writeHead(m ? 206 : 200, Object.assign({ 'Content-Type': KIEU[path.extname(f)] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Content-Length': b - a + 1 }, m ? { 'Content-Range': `bytes ${a}-${b}/${size}` } : {}));

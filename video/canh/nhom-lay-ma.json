@@ -56,11 +56,16 @@
       "bo": true
     },
     {
-      "nhin": "form[data-ttform=give]",
-      "ngay": true
+      "lam": [],
+      "veDau": true,
+      "sau": 0.1
     },
     {
       "noi": "Chọn số mã rồi bấm *Lấy mã*."
+    },
+    {
+      "nhin": "form[data-ttform=give]",
+      "ngay": true
     },
     {
       "js": "(()=>{const e=document.querySelector('#tt-num');e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))})()"
@@ -96,8 +101,15 @@
       "bo": true
     },
     {
+      "nhin": ".vc-img",
+      "ngay": true,
+      "phong": 1.55,
+      "chi": "ngang"
+    },
+    {
       "nhin": ".vc-dlg",
-      "ngay": true
+      "ngay": true,
+      "chi": "doc"
     },
     {
       "cho": 1.4
