@@ -1,0 +1,150 @@
+{
+  "ten": "Tài trợ: trưởng nhóm lấy mã",
+  "vai": "khach",
+  "mayChu": [
+    {
+      "web": "prog",
+      "v": {
+        "name": "Tài trợ câu lạc bộ",
+        "pct": 100,
+        "cids": [
+          "lt-VSTEP",
+          "lt-APTIS"
+        ],
+        "pick": "one",
+        "months": 6,
+        "codeDays": 30,
+        "devs": 3,
+        "on": true
+      },
+      "giu": {
+        "P": "id"
+      }
+    },
+    {
+      "web": "nhanh",
+      "v": {
+        "tname": "Trường Đại học",
+        "cname": "Câu lạc bộ tiếng Anh",
+        "name": "Lê Minh Lan",
+        "phone": "0900000111",
+        "p": "@P",
+        "n": 30
+      },
+      "giu": {
+        "K": "cid",
+        "T": "tok"
+      }
+    }
+  ],
+  "duong": "/thanh-vien-dac-biet/truong-nhom",
+  "mo": ".one-card",
+  "buoc": [
+    {
+      "noi": "Nhập *mã trưởng nhóm* trung tâm gửi bạn."
+    },
+    {
+      "go": "#tt-tok",
+      "chu": "@T"
+    },
+    {
+      "toan": true
+    },
+    {
+      "cham": "[data-ttform=tok] button[type=submit]",
+      "sau": 0.1
+    },
+    {
+      "doi": "#tt-num",
+      "bo": true
+    },
+    {
+      "nhin": "form[data-ttform=give]",
+      "ngay": true
+    },
+    {
+      "noi": "Chọn số mã rồi bấm *Lấy mã*."
+    },
+    {
+      "js": "(()=>{const e=document.querySelector('#tt-num');e.value='';e.dispatchEvent(new Event('input',{bubbles:true}))})()"
+    },
+    {
+      "go": "#tt-num",
+      "chu": "3"
+    },
+    {
+      "cham": ".afi-go",
+      "sau": 0.1
+    },
+    {
+      "doi": ".afi-new",
+      "bo": true
+    },
+    {
+      "nhin": ".afi-res",
+      "ngay": true
+    },
+    {
+      "cho": 0.6
+    },
+    {
+      "noi": "Mở voucher, bạn *tải ảnh* hoặc *chép lời nhắn*."
+    },
+    {
+      "cham": ".afi-new [data-ttvc]",
+      "sau": 0.2
+    },
+    {
+      "doi": ".vc-img",
+      "bo": true
+    },
+    {
+      "nhin": ".vc-dlg",
+      "ngay": true
+    },
+    {
+      "cho": 1.4
+    },
+    {
+      "cham": ".dlg button:has-text('Chép lời nhắn')",
+      "sau": 1
+    },
+    {
+      "nhay": 5,
+      "taiLai": true,
+      "lam2": [
+        {
+          "web": "me",
+          "tok": "@T",
+          "giu": {
+            "C": "grants.0.c"
+          }
+        },
+        {
+          "web": "act",
+          "code": "@C",
+          "phone": "0900000123",
+          "name": "Nguyễn Minh Anh",
+          "cid": "lt-VSTEP",
+          "pk": "videominhanh1",
+          "dev": "video-may-so-0000001"
+        }
+      ],
+      "toi": "#tt-list",
+      "phong": 1.35,
+      "vi": 0.1
+    },
+    {
+      "noi": "Gửi xong, bạn thấy *ai đã kích hoạt*."
+    },
+    {
+      "thay": "kích hoạt"
+    },
+    {
+      "cho": 2
+    }
+  ],
+  "an": ".xemvd",
+  "moPhong": 1.5,
+  "kieu": ".vc-dlg .btn:focus-visible{outline:none}"
+}

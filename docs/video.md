@@ -30,13 +30,13 @@ Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc 
 
 | Khóa | Ý nghĩa |
 |---|---|
-| `ten`, `duong` | Tên cảnh; trang mở đầu (`#/lo-trinh`) |
+| `ten`, `duong` | Tên cảnh; trang mở đầu của app (`#/lo-trinh`), hoặc trang tài trợ của web: `duong` bắt đầu bằng `/` (`/thanh-vien-dac-biet/truong-nhom`). Bấm từ web sang app thì máy quay tự đi theo |
 | `vai` | `khach` (chưa đăng nhập) hoặc `hoc-vien` (học viên mẫu) |
 | `trang` | Trang khác của app, vd `admin.html`, `mentor.html`. Bỏ trống là app học viên |
 | `chuanBi` | Việc làm trước khi quay: đoạn JS, đường dẫn `#/...`, hoặc `lo-trinh-vua-suc` |
 | `mo`, `moPhong`, `moVi` | Mở cảnh bằng cận cảnh một chỗ; độ phóng (chỉ khổ ngang); chỗ đó nằm ở mấy phần chiều cao màn (0.3 khi đầu trang có thanh dính che mất) |
 | `gio` | Giờ trong cảnh (mặc định 9 giờ sáng); vd `21` để quay lúc ngoài giờ trực |
-| `mayChu` | Cảnh cần máy chủ (Hỏi Mentor): danh sách lệnh dựng dữ liệu trước khi quay, hoặc `true`. Chạy `mentor.gs` thật trong bộ nhớ (`may-chu.js`), không bao giờ gọi máy chủ thật. `giu: {"T": "tok"}` nhớ một giá trị, chỗ khác viết `@T`; `lap: true` cho lệnh phải nhắc đều (Mentor đang trực) |
+| `mayChu` | Cảnh cần máy chủ (Hỏi Mentor): danh sách lệnh dựng dữ liệu trước khi quay, hoặc `true`. Chạy `mentor.gs` thật trong bộ nhớ (`may-chu.js`), không bao giờ gọi máy chủ thật. `giu: {"T": "tok"}` nhớ một giá trị, chỗ khác viết `@T`; `lap: true` cho lệnh phải nhắc đều (Mentor đang trực). Lệnh có `web` (`{"web": "prog", ...}`) chạy `server/tai-tro.js` thật với Postgres trong bộ nhớ (`may-chu-web.js`), không bao giờ nối database thật; máy mình cần `npm install --no-save @electric-sql/pglite@0.6.4` |
 | `an` | Ẩn thứ che màn (bộ chọn CSS). Thông báo nổi của app đã ẩn sẵn |
 
 Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-text('Bắt đầu thi')`). Thêm `"chi": "ngang"` hoặc `"chi": "doc"` thì bước đó chỉ có ở một khổ:
@@ -48,9 +48,10 @@ Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-
 | `go` + `chu` | Bấm vào ô rồi gõ từng chữ |
 | `cuon`, `nhin`, `toan` | Cuộn tới; máy quay tiến vào một chỗ (`phong` là độ phóng); lùi về toàn màn. `nhin` thêm `"ngay": true` thì lia máy ngay, không đợi đọc hết nửa câu (sau khi app sang màn khác) |
 | `tro` | Đưa con trỏ tới một nút mà không bấm |
-| `nhay` | Nhảy mấy giờ sau: hình mờ đi rồi hiện lại. `lam2`: lệnh máy chủ giả chạy trong lúc đó; `toi`: chỗ hiện ra |
+| `nhay` | Nhảy mấy giờ sau: hình mờ đi rồi hiện lại. `lam2`: lệnh máy chủ giả chạy trong lúc đó; `taiLai`: tải lại trang để thấy kết quả; `toi`: chỗ hiện ra |
 | `doi`, `cho` | Đợi tới khi thấy; chờ số giây. Thêm `"bo": true` thì đoạn chờ không vào video |
 | `may` | Việc của phía bên kia (Mentor gọi vào phòng, trả lời): lệnh gửi máy chủ giả, người xem chỉ thấy kết quả |
+| `thay` | Màn phải có chữ này (một chữ hoặc danh sách) thì mới quay tiếp, không có thì cảnh hỏng và web giữ video cũ. **Bắt buộc đặt sau câu phụ đề nói tới nội dung bài học**, vì OLMS đổi bài mà nút vẫn bấm được (22/12/2026 video APTIS từng nói "giải thích vì sao" trong khi màn là bài nghe không có giải thích) |
 | `lam` | Bấm nhanh vài chỗ mà không quay (cắt bớt đoạn lặp lại) |
 
 Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, xem file trong `video/_kho/`. Xem nhanh từng bước mà chưa quay: `XEM=1` cho ảnh dò to hơn. Không cần `--len` (chỉ GitHub đưa file lên kho).
@@ -65,6 +66,7 @@ Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, x
 - Không để nút điền sẵn của bản demo lọt vào khung (`trong-app.js` tự ẩn). Màn sắp đổi hẳn thì `toan` trước khi bấm, máy đang phóng to mà đổi màn sẽ cắt lệch.
 - Câu nói tới thứ gì thì phóng vào đúng thứ đó ngay sau câu (`nhin`), giữ ít nhất 2 giây. Lúc giữ hình, máy vẫn tiến rất chậm nên không có cảnh đứng yên.
 - Không để giá tiền, nút mua lọt vào khung (`an`): giá đổi thì video nói sai. Dòng "Video mẫu, giọng đọc máy" nằm sẵn trong bài giảng TOEIC mẫu thì để nguyên, vì đó là sự thật; có buổi TOEIC thật thì đổi `duong` sang buổi đó.
+- Video đầu tiên khách thấy phải nói ngay app là gì trong câu đầu, mở bằng cả màn hình rồi mới phóng vào. Phụ đề hiện SAU khi màn đã đổi (`cham` rồi mới `noi`), không nói trước màn. Video hướng dẫn phải đủ các bước mà trang đang ghi, kể cả bước đầu của người chỉ có mã (người duyệt bắt lỗi 22/12/2026).
 - Mỗi lúc một câu, nằm ở dải riêng, không che app. Viết theo `docs/giong-van.md`.
 
 ## Khi một cảnh hỏng
@@ -78,7 +80,7 @@ App đổi nút, đổi trang làm kịch bản không bấm được: web **gi�
 | `may.js` | Chạy một cảnh. Đồng hồ của trang bị giữ lại, mỗi khung hình nhích đúng 1/30 giây, nên video mượt như nhau trên máy nhanh hay chậm và lần nào cũng ra giống nhau |
 | `san-khau.html` | Khung hình: nền, cửa sổ app (iframe chạy app thật), phụ đề, con trỏ, thẻ kết |
 | `trong-app.js` | Chạy trong app lúc quay: cố định số ngẫu nhiên, đẩy hoạt cảnh và video theo từng khung, ẩn nút quản trị và bé nổi |
-| `may-chu.js` | Máy chủ giả cho cảnh Hỏi Mentor |
+| `may-chu.js`, `may-chu-web.js` | Máy chủ giả cho cảnh Hỏi Mentor; cho cảnh Tài trợ thành viên trên web |
 | `dung.js` | Dò, quay cảnh đổi, ghép, đưa lên kho |
 | `kich-ban.js`, `luat.js`, `tai.js` | Đọc và kiểm kịch bản; luật phụ đề; tải file từ kho |
 
@@ -93,7 +95,8 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 | Mức | Chỗ | Video | Tình trạng |
 |---|---|---|---|
 | 1 | Web: trang chủ, VSTEP, APTIS, TOEIC, 5 landing | 5 video ở `video/phim/` | Đã có |
-| 3 | Web, trang trưởng nhóm câu lạc bộ | Trưởng nhóm lấy mã, thành viên nhận voucher rồi vào app. Video cũ quay trên app đã gỡ 22/12/2026 vì phần này chuyển sang web; máy quay hiện chỉ quay được trang của app | Chưa làm (trang có khối các bước) |
+| 2 | Web, trang Tài trợ thành viên | `cap-ma` (trưởng nhóm lấy mã, nút ở form vào trang trưởng nhóm) và `nhan-voucher` (mở link, tạo tài khoản, vào học, nút ở form nhập mã). Nút: `A.xemVideo` trong `assets/tai-tro/xem-video.js` | Đã có |
+| 2 | App: màn mở đầu của khách, Dùng thử như học viên | Cảnh `mo-dau`, `dung-thu`, nằm trong video `trang-chu`. Trong app các màn khách đã có clip cận cảnh riêng (`scripts/clip-khach.js` repo app) nên không gắn thêm nút video | Đã có |
 | Không | App, thanh toán | | Trang đã có khối các bước; app ngân hàng mỗi người một khác, số tiền đổi theo gói nên video dễ nói sai |
 | 2 | App, Hỏi Mentor | `hoi-mentor`: xếp hàng tới lượt được gọi, nhắn câu hỏi và nhận trả lời | Đã có |
 | 3 | App, Sổ tay: nộp bài thầy giao, đăng ký thi, lập lộ trình | Mỗi việc một đoạn dưới 25 giây, đặt đầu trang Sổ tay của việc đó | Chưa làm |

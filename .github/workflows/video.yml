@@ -41,7 +41,7 @@ jobs:
           node-version: 26
       - name: Cài công cụ quay
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1.66.0
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 @electric-sql/pglite@0.6.4   # pglite: máy chủ tài trợ giả khi quay trang web
           npx playwright install --with-deps chromium
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Dò, quay cảnh đổi, ghép video
