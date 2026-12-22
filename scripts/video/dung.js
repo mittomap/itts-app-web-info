@@ -32,7 +32,10 @@ const khac = (a, b) => {
   await T.tai(['dau-van.json'], { im: true, moi: true });
   const cu = doc(DV, { canh: {} }), ds = doc(DS, { phim: {} }), chi = gt('--chi').split(',').filter(Boolean);
   let commit = ''; try { commit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { /* không phải repo git */ }
-  const may = M.bam(['may.js', 'san-khau.html', 'trong-app.js', 'luat.js', 'may-chu.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\0'));
+  const may = M.bam(['may.js', 'san-khau.html', 'trong-app.js', 'luat.js', 'may-chu.js', 'may-chu-web.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\0'));
+  /* Cảnh quay trang tài trợ của web còn phải dò lại khi trang đó đổi, không chỉ khi app đổi */
+  const webTT = M.bam(['thanh-vien-dac-biet/index.html', 'server/tai-tro.js', ...fs.readdirSync(path.join(M.WEB, 'assets/tai-tro')).map((f) => 'assets/tai-tro/' + f)].map((f) => fs.readFileSync(path.join(M.WEB, f), 'utf8')).join('\0')).slice(0, 12);
+  const banCua = (v) => (commit && [].concat(v.canh.mayChu || []).some((l) => l && l.web) ? commit + '+' + webTT : commit);
   const thang = M.ngayQuay().toISOString().slice(0, 7);
   const phim = Object.entries(K.phim).filter(([id]) => !chi.length || chi.includes(id));
   const viec = {}, cuaPhim = {};
@@ -44,18 +47,18 @@ const khac = (a, b) => {
   const loi = [], bao = []; let giu = 0, quay = 0; const T0 = Date.now();
   const sv = await M.mayChu(APP), hang = Object.values(viec); let browser = null;
   const lam = async (v) => {
-    const c = cu.canh[v.k];
-    if (!co('--ep') && c && c.ma === v.ma && c.app === commit && c.thang === thang && commit) { giu++; return; } /* app và kịch bản y nguyên: khỏi dò */
+    const c = cu.canh[v.k], ban = banCua(v);
+    if (!co('--ep') && c && c.ma === v.ma && c.app === ban && c.thang === thang && commit) { giu++; return; } /* app và kịch bản y nguyên: khỏi dò */
     const o = { goc: sv.goc, app: APP, canh: v.canh, kho: v.kho, dau: v.dau, anhLoi: path.join(LOI, v.k.replace(/\|/g, '-') + '.png') };
     try {
       const d = await M.chayCanh(browser, { ...o, ra: null }), van = d.van.map((x) => ({ ...x, anh: thuNho(x.anh) }));
       const vi = co('--ep') ? 'bắt buộc quay lại' : !c ? 'cảnh mới' : c.ma !== v.ma ? 'kịch bản hoặc máy quay đổi' : khac(c.van, van);
-      if (!vi) { c.app = commit; c.thang = thang; giu++; return; }
+      if (!vi) { c.app = ban; c.thang = thang; giu++; return; }
       const tam = path.join(KHO, `tam-${process.pid}-${v.k.replace(/\|/g, '-')}.mp4`), q = await M.chayCanh(browser, { ...o, ra: tam });
       const tep = `canh-${v.k.split('|').slice(0, 2).join('-')}${v.dau ? '-dau' : ''}-${M.bam(fs.readFileSync(tam)).slice(0, 8)}.mp4`; fs.renameSync(tam, path.join(KHO, tep));
       for (const x of q.phuDe) if (!v.canh.the && x.giay < L.giay(x.chu, v.kho) - .1) throw new Error(`câu "${x.chu}" chỉ hiện ${x.giay} giây, cần ${L.giay(x.chu, v.kho).toFixed(1)}`);
       if (q.loiTrang.length) bao.push(`${v.ten} (${v.kho}): app báo lỗi trong lúc quay: ${q.loiTrang[0]}`);
-      cu.canh[v.k] = { ma: v.ma, app: commit, thang, van, tep, dai: q.dai, phuDe: q.phuDe }; quay++;
+      cu.canh[v.k] = { ma: v.ma, app: ban, thang, van, tep, dai: q.dai, phuDe: q.phuDe }; quay++;
       console.log(`  quay ${v.ten} (${v.kho}): ${vi}, ${q.dai} giây, ${Math.round(fs.statSync(path.join(KHO, tep)).size / 1024)} KB`);
     } catch (e) { const s = `cảnh ${v.ten} (${v.kho})${e.buoc ? ', ' + e.buoc : ''}: ${e.message.split('\n')[0]}`; loi.push(s); console.log(`::error::Video: ${s}. ${c ? 'Giữ clip cũ' : 'Chưa có clip cũ'}, sửa ở video/canh/${v.k.split('|')[0]}.json`); }
   };

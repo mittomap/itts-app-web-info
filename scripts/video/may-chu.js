@@ -30,12 +30,13 @@ function mayChuGia(app, bayGio) {
      giu: { T: 'tok' } nhớ một giá trị trong câu trả lời, chỗ khác viết @T để dùng lại. lap: true là lệnh phải nhắc lại đều (Mentor đang trực) */
   const nho = {}, lap = []; let lanLap = 0;
   const the = (v) => (typeof v === 'string' ? v.replace(/@([A-Z]+)/g, (m, k) => (k in nho ? nho[k] : m)) : Array.isArray(v) ? v.map(the) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [the(k), the(x)])) : v);
+  const nhoGiu = (giu, r, ai) => { for (const [k, d] of Object.entries(giu || {})) { const v = d.split('.').reduce((x, y) => (x == null ? x : x[y]), r); if (v == null) throw new Error(`${ai}: không có ${d}`); nho[k] = v; } };
   const lenh = (o) => { const { giu, lap: L, ...q } = o, p = {}; for (const [k, v] of Object.entries({ key: KEY, ...the(q) })) p[k] = typeof v === 'object' ? JSON.stringify(v) : String(v);
     const r = JSON.parse(goi(p)); if (r.ok === false || r.error) throw new Error(`máy chủ giả, ${o.action}: ${r.error || 'lỗi'}`);
-    for (const [k, d] of Object.entries(giu || {})) { const v = d.split('.').reduce((x, y) => (x == null ? x : x[y]), r); if (v == null) throw new Error(`máy chủ giả, ${o.action}: không có ${d}`); nho[k] = v; }
+    nhoGiu(giu, r, `máy chủ giả, ${o.action}`);
     if (L) lap.push(q); return r; };
   const nhan = async (r) => { if (bayGio() - lanLap > 15000) { lanLap = bayGio(); lap.forEach((q) => lenh(q)); }
     const q = r.request(), u = new URL(q.url()), body = q.postData(); await r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: goi(Object.fromEntries(new URLSearchParams(body || u.search.slice(1)))) }).catch(() => {}); };
-  return { nhan, lenh, the };
+  return { nhan, lenh, the, giu: nhoGiu };
 }
 module.exports = { mayChuGia };

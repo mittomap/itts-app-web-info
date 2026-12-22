@@ -1,0 +1,11 @@
+{
+  "ten": "Cấp mã cho thành viên",
+  "o": "Web: trang trưởng nhóm",
+  "canh": [
+    "nhom-lay-ma"
+  ],
+  "app": true,
+  "ket": {
+    "chu": "Mỗi mã dùng cho *một người*"
+  }
+}
