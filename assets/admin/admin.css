@@ -642,7 +642,7 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 .mqs-qs-ask{border:0;background:var(--ambT);color:var(--amb);font:inherit;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer}.mqs-qs-ask:hover{text-decoration:underline}
 .mqs-qs-b{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;max-height:320px;overflow:auto}
 .mqs-th{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:15px}
-@media (max-width:640px){.mqs-qs-h{gap:8px}.mqs-qs-o{flex-basis:100%;order:5;font-size:12.5px}.mqs-qs-t{flex:1 1 0;font-size:13px}.mqs-qs-t b{max-width:8em}.mqs-qs-av .mp-av:not(.first){display:none}}
+@media (max-width:640px){.mqs-qs-h{gap:8px}.mqs-qs-o{flex-basis:100%;order:5;font-size:12.5px}.mqs-qs-t{flex:1 1 100%;order:4;font-size:13.5px}.mqs-qs-t b{max-width:8em}.mqs-qs-av .mp-av:not(.first){display:none}}
 .mqh-zcall b{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mqh-zc-bar{max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 /* Trang có thẻ (Khóa học, Module, Bảng giá, Danh hiệu, Chữ trên app, Tour hướng dẫn, Sổ tay): thanh thẻ dùng đúng kiểu .st-tabs của trình soạn */
 .qtr-tabs{align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0}
