@@ -81,3 +81,7 @@ Lệnh: `node scripts/kiem-tra-fanpage.js` (chỉ đọc; cần quyền đọc G
 - `scripts/kiem-tra-fanpage.js` (chỉ đọc): số điện thoại, email, website, địa chỉ của trang; bài hẹn giờ (số lạ, link không có trang, thiếu UTM, giá, cụm thúc ép). Không kiểm ảnh bìa, ảnh đại diện, nút CTA, bài ghim, bài đã đăng.
 - `scripts/viec-kem-theo.js`: in việc kèm theo theo file vừa đổi.
 - Sau khi đăng: `kiem-tra-web-that.js` (workflow), `suc-khoe.js` (hằng ngày).
+
+## Chính sách bảo mật theo dữ liệu app gửi (22/12/2026)
+
+App thêm chỗ gửi dữ liệu của học viên lên máy chủ (nộp bài, đơn chuyển khoản, mã tài trợ, Hỏi Mentor...) thì cùng lần đó sửa `privacy` trong `src/noi-dung.json`: mục 3 (gửi gì, lúc nào, ai xem), mục 6 (bên lưu), mục 7 (lưu bao lâu). Đối chiếu với mã máy chủ trong `scripts/apps-script/` của app, không viết theo trí nhớ.

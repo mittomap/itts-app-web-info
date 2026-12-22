@@ -78,7 +78,7 @@
       const n = B.cs.filter((c) => !c.owned).length, P = EPL; /* khóa đã có (còn hạn) không tính tiền lại */
       if (!n) return [];
       /* Bán theo tháng: mỗi số tháng là một gói 'mo:N' mở cả lộ trình kỳ thi (bundle) */
-      if (mOn(G)) { const out = []; for (let m = 1; m <= A.goalMonthMax(G); m++) { const q = A.goalMonthPrice(G, m, exam, goal); out.push({ id: 'mo:' + m, mo: m, bundle: true, months: m, price: q.price, full: q.full, off: q.off }); } return out; }
+      if (mOn(G)) { const out = []; for (let m = 1; m <= A.goalMonthMax(G); m++) { const q = A.goalMonthPrice(G, m, exam, goal), eb = typeof A.earlyBundle === 'function' ? A.earlyBundle({ mo: m, price: q.price }) : null; out.push({ id: 'mo:' + m, mo: m, bundle: true, months: m, price: eb != null ? eb : q.price, pre: q.price, early: eb != null, full: q.full, off: q.off }); } /* Early bird (app: A.earlyBundle, % EARLY.moPct): cùng giá với giỏ hàng */ return out; }
       const single = P.filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, n, price: (+p.price || 0) * n, months: +p.months || 12, unit: +p.price || 0, name: p.name }));
       const bundle = n > 1 ? P.filter((p) => p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, bundle: true, price: +p.price || 0, months: +p.months || 12, name: p.name })) : [];
       const all = single.concat(bundle), maxM = Math.max(...all.map((p) => p.months), 0);

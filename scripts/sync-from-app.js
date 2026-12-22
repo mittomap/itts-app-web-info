@@ -109,7 +109,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       formats: Object.fromEntries([...new Set(A.COURSES.map((c) => c.exam))].map((e) => [e, fmt(A[e + '_FORMAT'])])),
       xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ'), hearts: A.rule ? A.rule('hearts') : 5 } : { right: 10, combo: 5, practiceQ: 5, hearts: 5 },
       /* Early bird (admin app › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
-      early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: A.ebNum ? (A.ebNum(A.EARLY.price) ?? '') : +A.EARLY.price || 0, priceFull: A.ebNum ? (A.ebNum(A.EARLY.priceFull) ?? '') : A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, /* ô trống = giữ giá thường, không thành 0đ */ moPct: +A.EARLY.moPct || 0, /* gói tháng: giảm thêm theo % */ label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
+      early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: A.ebNum ? (A.ebNum(A.EARLY.price) ?? '') : +A.EARLY.price || 0, priceFull: A.ebNum ? (A.ebNum(A.EARLY.priceFull) ?? '') : A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, /* ô trống = giữ giá thường, không thành 0đ */ moPct: A.EARLY.moPct == null ? '' : A.EARLY.moPct, textMo: A.EARLY.textMo || '', btnMo: A.EARLY.btnMo || '', /* gói tháng: giảm thêm theo % (có thể lẻ, 7,5), chữ riêng */ label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
       /* Dòng phụ gói: app tự tính số ({moiThang}, {tietKiem}, {goc}...) bằng A.priceSub; chép bản đã điền, giữ {kythi} {n} cho web.
          Cách bán từ 15/12/2026: Khóa lẻ 6/12 tháng (cũng là giá gia hạn) và Trọn bộ của kỳ thi (bundle, có thể kèm mentorMonths tháng Mentor).
@@ -237,7 +237,7 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
             const ok = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await ok.isVisible().catch(() => false)) await ok.click();
             await p.locator('.tv-cover').click();
             await p.waitForSelector('.tv-ask:not([hidden]) .opt', { timeout: 40000 }); await p.waitForTimeout(600);
-            await p.evaluate(() => { const s = document.querySelector('.tv-stage'); window.scrollBy(0, s.getBoundingClientRect().top - 150); });
+            await p.evaluate(() => { const s = document.querySelector('.tv-stage'); let h = s; for (const e of document.querySelectorAll('main h1, main h2, main h3')) if (e.getClientRects().length && e.compareDocumentPosition(s) & 4) h = e; window.scrollBy(0, innerWidth < 700 ? s.getBoundingClientRect().top - 136 : h.getBoundingClientRect().top - 76); });
           }
           if (act === 'doc') {
             if (mob) await p.getByText('Câu hỏi').first().click();

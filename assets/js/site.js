@@ -8,7 +8,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var vnd = function (n) { return Number(n).toLocaleString('de-DE') + 'đ'; }; /* tiền Việt: 490.000đ */
-  var ebMo = function (v) { return EB && EB.moPct ? Math.round(v * (100 - EB.moPct) / 1e5) * 1000 : v; }; /* Early bird của gói tháng: giảm theo % (app: EARLY.moPct) */
+  var ebMo = function (v) { return EB && EB.moPct ? Math.round(v * (1 - EB.moPct / 100) / 1000) * 1000 : v; }; /* Early bird của gói tháng: giảm theo % (app: EARLY.moPct) */
   var EB = null; /* Early bird đang chạy (xem phần Early bird bên dưới) */
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Giữ nguồn quảng cáo (UTM, gclid, fbclid) từ lần vào đầu tiên trong phiên, kể cả khi chuyển trang chủ ↔ /vstep/ ↔ /aptis/; gửi kèm mỗi lead */
@@ -1043,13 +1043,13 @@
     var end = t0 + h * 36e5; if (now < t0 || now >= end) return null;
     /* Ô giá để trống = giữ giá thường (không phải 0đ), đúng A.early() của app; cả hai trống = không có ưu đãi */
     var num = function (x) { if (x == null) return null; if (typeof x === 'number') return isNaN(x) ? null : Math.max(0, Math.round(x)); var d = String(x).replace(/[^\d]/g, ''); return d === '' ? null : +d; };
-    var price = num(E.price), pf = num(E.priceFull), mp = 0; if (ebRaw.mo) { price = pf = null; mp = Math.min(100, num(E.moPct) || 0); if (!mp) return null; } else if (price == null && pf == null) return null; /* bán theo tháng: chỉ áp ưu đãi theo %, chưa đặt % thì không hiện gì */
+    var price = num(E.price), pf = num(E.priceFull), mp = 0; if (ebRaw.mo) { price = pf = null; mp = Math.min(90, Math.max(0, parseFloat(String(E.moPct == null ? '' : E.moPct).replace(',', '.').replace(/[^\d.]/g, '')) || 0)); /* đọc % như A.early() của app, có thể lẻ: 7,5 */ E.text = T.text || E.textMo || 'Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.'; E.btn = T.btn || E.btnMo || 'Chọn lộ trình'; if (!mp) return null; } else if (price == null && pf == null) return null; /* bán theo tháng: chỉ áp ưu đãi theo %, chưa đặt % thì không hiện gì */
     var ad = ebRaw.add || {}; if (price != null) price += ad.le || 0; if (pf != null) pf += ad.full || 0; /* trang kỳ thi có giá riêng */
     var gia = price != null ? vnd(price) : '', giatb = pf != null ? vnd(pf) : '';
     /* Ô nào trống thì bỏ vế câu nói về giá đó (giống A.ebDrop của app), không ghi "Khóa lẻ <giá thường>" như thể đang giảm */
     var drop = function (x, tok) { if (!tok || x.indexOf(tok) < 0) return x; var K = x.replace(/([,.;])\s+/g, '$1\u0001').split('\u0001').filter(function (p) { return p.indexOf(tok) < 0; }); if (!K.length) return ''; var r = K.map(function (p) { return p.replace(/[,;]$/, '.'); }).join(' '); return r.charAt(0).toUpperCase() + r.slice(1); };
     var ed = new Date(end + 7 * 36e5), p2 = function (n) { return ('0' + n).slice(-2); }, until = p2(ed.getUTCHours()) + ':' + p2(ed.getUTCMinutes()) + ' ngày ' + p2(ed.getUTCDate()) + '/' + p2(ed.getUTCMonth() + 1); /* giờ Việt Nam */
-    var fill = function (x) { return drop(drop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{phantram\}/g, mp).replace(/\{gio\}/g, h); };
+    var fill = function (x) { return drop(drop(String(x || ''), price == null && '{gia}'), pf == null && '{giatb}').replace(/\{gia\}/g, gia).replace(/\{giatb\}/g, giatb).replace(/\{phantram\}|\{pt\}/g, String(mp).replace('.', ',')).replace(/\{gio\}/g, h); };
     return { end: end, moPct: mp, price: price, priceFull: pf, label: fill(E.label) || 'Early bird', title: fill(E.title), text: fill(E.text), btn: fill(E.btn) || 'Chọn khóa', short: fill(E.short), barBtn: fill(E.barBtn) || 'Nhận ưu đãi', hold: fill(E.hold), upNote: fill(E.upNote), start: t0, until: until, who: fill(E.who), whoLine: [fill(E.who), 'đến ' + until, ebRaw.txt && ebRaw.txt.launch].filter(Boolean).join(' · ') };
   };
   var ebFull0 = function () { return ebRaw.full || 0; };

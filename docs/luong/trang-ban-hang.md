@@ -63,7 +63,7 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 | Số tháng gợi ý, thanh kéo | `goalCalc` trả `needMonths`; `[data-pl=mobox]`, `st.plan = 'mo:N'`; chữ `sections.lap-lo-trinh.mo*` |
 | Chặng chưa mở đủ buổi | `planData.soon` (từ `courses[].open`): hiện `openNote`, nút đổi thành `btnOpen` |
 | Landing không hiện % khả năng đạt | `plannerBlock(ex, true)` gắn `data-nopct`; bật lại bằng `sections.lap-lo-trinh.pctLan` |
-| Early bird cho gói tháng | `early.moPct` (admin app) hoặc `earlyWeb.moPct` (Web tự đặt): giảm thêm theo %. Trống thì không hiện Early bird |
+| Early bird cho gói tháng | `early.moPct` (admin app) hoặc `earlyWeb.moPct` (Web tự đặt): giảm thêm theo %. Trống thì không hiện Early bird. Chữ: `textMo`, `btnMo` của app, ô `earlyWeb.text`, `earlyWeb.btn` có chữ thì dùng ô đó. `kiem-tra.js` không bật Early bird; đổi công thức thì so với `A.early`, `A.earlyBundle` trong `account.js` của app |
 | Biến chữ | `{giaThang}` `{giaThangMin}` `{gia3}` `{gia6}` `{gia12}` `{giamThang}` `{giamMax}` `{thangMax}` `{thangMentor}` `{giaMentor}` `{goalNames}` |
 
 **Tư vấn qua Zalo (anh chốt 22/12/2026):** nút có `data-pop=""` hoặc `data-pop="tv"` mở thẳng Zalo của trung tâm, web chép sẵn tóm tắt lựa chọn và hiện hộp `[data-zl]` để dán (Zalo không nhận tin điền sẵn qua link). Code: `zlMsg`, `zlCopy`, `zlOpen` trong `site.js`; mỗi khối có thể chọn gói (Chọn lộ trình, thanh tháng) gắn `box._zl` trả các dòng tóm tắt, khối vừa dùng ghi vào `zlLast`. Chữ: `leadPop.zl*`. `tv` thêm dòng hỏi lịch mở bài. Nút mua (`mo`, `lt`, `fullm`) vẫn mở popup để lại tên, số Zalo. Form cuối trang vẫn gửi về máy chủ, ghi chú kèm tóm tắt. Người bấm Zalo KHÔNG có trong Yêu cầu tư vấn, chỉ đếm ở GA4 (`contact`, method Zalo).
