@@ -6,6 +6,7 @@
    3) Bấm chữ trong khung xem trước mở đúng ô sửa.
    0) Trước hết chạy scripts/kiem-tra-do-luong.js: nút, form, sự kiện của web khớp danh sách đo lường GTM.
    0b) SEO, ảnh chia sẻ, sitemap, liên hệ, nút liên hệ có data-track trên trang đã dựng (scripts/kiem-tra-seo.js, không cần trình duyệt).
+   0c) Khối nhiều cột không để trống lệch một bên (scripts/kiem-tra-cot.js; máy tính, máy tính bảng).
    Quản trị web cần đăng nhập máy chủ (/api): ở đây giả lời /api ngay trong trình duyệt kiểm tra (tài khoản quản trị,
    chưa có bản nháp), không đụng database thật, không thêm cửa sau nào vào code chạy thật.
    Chạy: node scripts/kiem-tra.js   (cần Playwright có Chromium). Lỗi thì thoát mã 1. */
@@ -148,6 +149,8 @@ srv.listen(0, async () => {
     }
     await p.close();
   }
+  /* Khối nhiều cột không để một bên trống (scripts/kiem-tra-cot.js) */
+  fail += (await require('./kiem-tra-cot.js').run(b, B.replace(/\/$/, ''))).fail;
   await b.close(); srv.close();
   console.log(fail ? fail + ' lỗi' : 'all passed'); process.exit(fail ? 1 : 0);
 });

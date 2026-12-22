@@ -10,7 +10,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 - **Địa chỉ app là MỘT ô** (`settings.appUrl`, Quản trị web › Cài đặt › Liên kết và form › Địa chỉ app học): nút mở app, Early bird, Lập lộ trình, link admin app, CSP (`build.js` ghi vào `vercel.json`, máy chủ tự thêm cho trang quản trị) đều theo ô này. Chuyển sang `app.thetutors.edu.vn`: các bước ở `docs/bao-tri.md` mục 7.
 - Lúc chạy, `site.js` đọc thêm `content-data.js` của app tại `appUrl` (hiện `https://mittomap.github.io/ITTs-Appweb/`) để Early bird theo ngay bản admin app vừa xuất bản.
 - Nút "Mở app", "xem thử" dẫn tới `appUrl` + hash route của app (`appLink` trong `render.js`; trang VSTEP, APTIS, landing có kỳ thi thêm `?ky=vstep|aptis` để trang khách của app mở đúng kỳ thi).
-- Học thử của app (số buổi, số đề khách làm thử) vào web qua `guestTry` trong `src/app-data.json`, biến chữ `{trialSes}`, `{luyenThu}`, `{thiThuThu}`.
+- Học thử của app (số buổi, số đề khách làm thử) vào web qua `guestTry` trong `src/app-data.json`, biến chữ `{trialSes}`, `{luyenThu}`, `{thiThuThu}`. `{luyenThu}` lấy từ `A.tryCount` của app (22/12/2026: gồm cả đề Tổng hợp mở cho khách).
 - App đổi tên biến dữ liệu, class mà `sync-from-app.js` bấm khi chụp, hay `src/admin/admin.css` → kiểm web. Web không ghi gì vào repo app.
 - Cùng dự án Apps Script: `scripts/google-apps-script.gs` (form web) và `mentor.gs` (repo app) được workflow repo app đẩy chung.
 - Trùng tên, đừng nhầm: "Yêu cầu tư vấn" (Quản trị web: bảng `web_leads`; admin app: `A.consults()` lưu trên máy), "Tổng quan", "Sửa trực tiếp", "Early bird" có ở cả hai admin; file `admin.js`, `admin.css`, `render.js` có ở cả hai repo; app build bằng `scripts/build.sh`, web bằng `scripts/build.js`.
@@ -30,6 +30,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 | `scripts/lo-trinh-mau.js` | `vuaSuc`: đặt ngày thi, số phút học mẫu về mức app báo "Kịp" trước khi chụp ảnh, quay clip Lộ trình (dùng chung cho `sync-from-app.js` và `record-clips.js`) |
 | `scripts/og-image.js`, `scripts/record-clips.js` | Ảnh chia sẻ link `assets/img/og-*.jpg` (trang chủ, `og-vstep`, `og-aptis`, `og-toeic`, `og-lan-<đường dẫn landing>`; chữ lấy qua `render(...).og`, bố cục `render.ogHtml`, dựng mỗi lượt workflow); clip thao tác `assets/video/` (cần ffmpeg) |
 | `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database); có bước kiểm kiểu dáng Quản trị web (class `qt-` nào cũng có luật CSS); gọi `kiem-tra-seo.js` trước |
+| `scripts/kiem-tra-cot.js` | Đo khối nhiều cột trống lệch một bên, phần dính bị che hay cắt đáy (`kiem-tra.js` tự gọi; luật ở `trang-ban-hang.md`) |
 | `scripts/viec-kem-theo.js` | In việc kèm theo (theo `docs/checklist-dong-bo.md`) từ các file vừa đổi so với `origin/main` |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`); kiểm sức khỏe hằng ngày (chỉ đọc) |
 | `vercel.json` | Lệnh build Vercel, chuyển hướng (www, dấu `/`), rewrite `/api`, ảnh tải lên `/assets/img/up/` (khi chưa có file tĩnh) và đường dẫn bí mật; CSP (gốc app trong `script-src` do `build.js` ghi) |
