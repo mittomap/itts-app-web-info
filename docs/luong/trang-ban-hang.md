@@ -31,6 +31,11 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 ## Chọn lộ trình theo mục tiêu (22/12/2026)
 
 - HTML `plannerBlock`, chữ `PL_TX`, dữ liệu `planData` trong `render.js`; hành vi ở khối `data-planner` trong `site.js`; công thức `assets/js/goal-calc.js` CHÉP NGUYÊN từ app khi đồng bộ (sai thì sửa ở app).
+- **Kiểm tra trình độ là popup ngay trên web** (anh chốt 22/12/2026, không mở app): `levelTest` trong `site.js`, khung `[data-pt]`, chữ `pt*`. Đề ở `assets/data/kiem-tra-trinh-do.json` (sinh từ admin app, chỉ tải khi mở bài), xếp bậc bằng `App.goalTestLevel` chung với app. Làm xong tự đóng, ô trình độ đổi và sáng một lần, các câu khác giữ nguyên. Bài dở và kết quả nhớ theo kỳ thi trong phiên (`sessionStorage`, khóa `itts-web-test`).
+- **Chưa chọn trình độ thì chưa hiện con số nào** (`.pl-wait`). Tốc độ, cách học, Mentor, Đổi số tháng nằm trong `details.pl-more`; mục Mentor đang tích thì ô tự mở.
+- `st.pick` là đầu ra khách tự chọn, `st.goal` là đầu ra công thức trả về: chỉ khác nhau khi trình độ đã bằng hoặc cao hơn mức khách chọn, và phải nói ở `[data-pl=up]`.
+- **Số liệu phải khớp:** `scripts/kiem-tra-lo-trinh.js` (chạy trong `kiem-tra.js`) quét hơn 9.000 tổ hợp câu trả lời, so số giờ, buổi, tuần, tháng, giá, câu kết luận. Thêm câu hay con số nào vào form thì thêm phép so vào đó.
+- Link sang app trong lúc tư vấn: nhãn phải có chữ "app", và `site.js` tự kèm câu trả lời (`?ky=&dau=&nen=&tuan=&gio=`) để khách không phải chọn lại.
 - Trang chủ hiện mọi kỳ thi, trang kỳ thi chỉ kỳ thi đó, landing chung chỉ `BASE`. Mục thêm đang tắt hoặc "Sắp có" không lên web.
 - Nút gửi mang `cta._plan` = { name, sub, price, base, months, note }; popup đọc khi `data-pop="lt"` (`lpKind='lt'`, class `lp-plan`).
 

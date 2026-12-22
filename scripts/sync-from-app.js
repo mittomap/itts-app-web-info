@@ -121,7 +121,8 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
       bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, priceBy: p.priceBy || undefined, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
       paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
       /* Chọn lộ trình theo mục tiêu (app: A.GOAL, A.goalCalc): web dùng đúng công thức của app (assets/js/goal-calc.js chép nguyên file src/js/goal-calc.js).
-         Bỏ mục đang tắt hoặc "Sắp có" vì web chỉ nói thứ có thật; không chép câu hỏi bài kiểm tra đầu vào */
+         Bỏ mục đang tắt hoặc "Sắp có" vì web chỉ nói thứ có thật; câu hỏi bài kiểm tra trình độ để riêng ở goalTest, trang chỉ tải khi khách mở bài */
+      goalTest: A.GOAL && A.goalTestSets && (A.GOAL.test || {}).on !== false ? { minutes: (A.GOAL.test || {}).minutes || 5, cut: (A.GOAL.test || {}).cut, sets: [...new Set((A.COURSES || []).map((c) => c.exam))].filter((e) => !OFF.includes(e)).flatMap((e) => A.goalTestSets(A.GOAL, e).map((x) => ({ id: x.id, exam: e, cut: x.cut, questions: x.questions.map((q) => ({ q: q.q, o: q.o, a: +q.a })) }))) } : null,
       goal: A.GOAL && A.goalData ? (() => { const G = JSON.parse(JSON.stringify(A.GOAL)), D = A.goalData(), T = G.test || {};
         G.addons = (G.addons || []).filter((a) => a && a.on !== false && !a.soon); G.test = { on: T.on !== false, minutes: T.minutes || 5, n: (T.questions || []).length };
         const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] != null).map((k) => [k, o[k]]));

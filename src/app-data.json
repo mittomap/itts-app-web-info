@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T08:40:37.773Z",
+ "syncedAt": "2026-12-22T09:25:51.390Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -18,7 +18,7 @@
    "info": {
     "from": "A1",
     "to": "A2",
-    "who": "Học viên mất gốc hoặc có nền A1, làm bài kiểm tra đầu vào dưới ngưỡng khóa B1.",
+    "who": "Bạn mới bắt đầu, đã lâu không học tiếng Anh hoặc đang ở mức A1, và bài kiểm tra đầu vào chưa đủ điểm vào khóa B1.",
     "can": [
      "Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng",
      "Phát âm rõ các âm, trọng âm cơ bản",
@@ -49,7 +49,7 @@
       "Tổng kết, xét lên khóa B1"
      ]
     ],
-    "next": "Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Chưa đạt: học bổ trợ 2 tuần rồi kiểm tra lại."
+    "next": "Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Nếu chưa đạt, bạn học bổ trợ 2 tuần rồi kiểm tra lại."
    }
   },
   {
@@ -98,7 +98,7 @@
       "Full Mock 3: luyện theo nhóm kỹ năng yếu"
      ]
     ],
-    "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Chưa đạt: ôn bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần."
+    "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Nếu chưa đạt, bạn ôn thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
    }
   },
   {
@@ -148,7 +148,7 @@
       "Mock 3 cuối khóa + chữa 1-1"
      ]
     ],
-    "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Chưa đạt: luyện bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần."
+    "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
    }
   },
   {
@@ -213,7 +213,7 @@
    "info": {
     "from": "B1",
     "to": "B2",
-    "who": "Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Mock đầu vào 4.0–4.5: nên học khóa VSTEP B2 12 tuần; dưới 4.0: nên học khóa B1.",
+    "who": "Đã có nền B1 khá: bài kiểm tra đầu vào Mock Test 49 trên OLMS (làm trước Buổi 1) đạt trung bình từ 5.0 và không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, tuyển sinh sau đại học, chuẩn giáo viên hoặc công việc. Nếu Mock đầu vào đạt 4.0–4.5, bạn nên học khóa VSTEP B2 12 tuần. Nếu dưới 4.0, bạn nên học khóa B1.",
     "can": [
      "Viết bài luận 250–300 từ cho 5 dạng đề, luận điểm rõ, thân bài có giải thích và ví dụ, câu phức và từ nối đa dạng",
      "Viết thư trang trọng, bán trang trọng đúng giọng văn",
@@ -246,7 +246,7 @@
       "Thi thử lần 2 trên OLMS, báo điểm, tư vấn ngày thi"
      ]
     ],
-    "next": "Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Chưa đạt: học tiếp khóa VSTEP B2 hoặc luyện bổ trợ kỹ năng yếu."
+    "next": "Sẵn sàng thi: thi thử lần 2 (buổi 15) đạt trung bình 4 kỹ năng từ 6.0 (tổng từ 24 điểm, không dựa vào làm tròn) và không kỹ năng nào dưới 5.0. Nếu chưa đạt, bạn học tiếp khóa VSTEP B2 hoặc luyện thêm kỹ năng còn yếu."
    }
   },
   {
@@ -264,7 +264,7 @@
    "info": {
     "from": "A1",
     "to": "A2",
-    "who": "Học viên có kết quả kiểm tra đầu vào dưới ngưỡng khóa B1.",
+    "who": "Bạn có kết quả kiểm tra đầu vào chưa đủ điểm vào khóa B1.",
     "can": [
      "Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng",
      "Làm chắc Đọc Part 1–2, tìm được ai nghĩ gì trong bài ngắn",
@@ -434,7 +434,7 @@
    "info": {
     "from": "250",
     "to": "450",
-    "who": "Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Mới bắt đầu từ đầu thì nên học nền trước. Ngoài giờ trên app nên tự luyện thêm 30 phút mỗi ngày; kết quả tùy đầu vào và thời gian luyện.",
+    "who": "Đang khoảng 250 đến 350 điểm hoặc đã lâu không học tiếng Anh, cần TOEIC 450 để xét tốt nghiệp hoặc đi làm. Nếu mới học tiếng Anh từ đầu, bạn nên học nền trước. Ngoài giờ học trên app, bạn nên tự luyện thêm 30 phút mỗi ngày. Kết quả còn tùy trình độ đầu vào và thời gian bạn luyện.",
     "can": [
      "Chọn đúng từ loại theo vị trí trong câu",
      "Nghe ra người, việc và nơi chốn trong tranh",
@@ -680,11 +680,11 @@
   "price": "",
   "priceFull": "",
   "moPct": "",
-  "textMo": "Gói tháng giảm thêm {pt}%. Hết giờ là giá về như cũ.",
+  "textMo": "Các gói tháng được giảm thêm {pt}%. Sau thời gian này, giá trở lại như bình thường.",
   "btnMo": "Chọn lộ trình",
   "label": "Early bird",
   "title": "Giá ưu đãi trong {gio} giờ",
-  "text": "Khóa lẻ còn {gia}, Trọn bộ cả lộ trình còn {giatb}. Hết giờ là giá về như cũ.",
+  "text": "Khóa lẻ còn {gia}, cả lộ trình còn {giatb}. Sau thời gian này, giá trở lại như bình thường.",
   "btn": "Chọn khóa ngay"
  },
  "vstepLevels": [
@@ -744,7 +744,7 @@
   {
    "id": "full",
    "name": "Trọn bộ {kythi}",
-   "sub": "Cả {n} khóa {kythi}, một hạn chung · tặng 1 buổi Mentor định hướng và 1 module tự chọn",
+   "sub": "Cả {n} khóa {kythi}, dùng chung một thời hạn · tặng 1 buổi Mentor định hướng và 1 module tự chọn",
    "price": 1290000,
    "priceBy": {
     "TOEIC": 1990000
@@ -789,24 +789,1623 @@
    "toeic-750"
   ]
  },
+ "goalTest": {
+  "minutes": 5,
+  "cut": [
+   50,
+   85
+  ],
+  "sets": [
+   {
+    "id": "vstep-1",
+    "exam": "VSTEP",
+    "questions": [
+     {
+      "q": "She ___ a nurse at the city hospital.",
+      "o": [
+       "is",
+       "are",
+       "am",
+       "be"
+      ],
+      "a": 0
+     },
+     {
+      "q": "I usually ___ breakfast at 6:30.",
+      "o": [
+       "has",
+       "have",
+       "having",
+       "to have"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Choose the word that means the opposite of \"cheap\".",
+      "o": [
+       "small",
+       "expensive",
+       "easy",
+       "old"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Yesterday we ___ to the museum by bus.",
+      "o": [
+       "go",
+       "goes",
+       "went",
+       "gone"
+      ],
+      "a": 2
+     },
+     {
+      "q": "There isn't ___ milk left in the fridge.",
+      "o": [
+       "some",
+       "many",
+       "any",
+       "a"
+      ],
+      "a": 2
+     },
+     {
+      "q": "I have lived in Da Nang ___ 2019.",
+      "o": [
+       "for",
+       "since",
+       "from",
+       "during"
+      ],
+      "a": 1
+     },
+     {
+      "q": "If it ___ tomorrow, we will stay at home.",
+      "o": [
+       "rains",
+       "rained",
+       "will rain",
+       "raining"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Read: \"The library closes at 8 p.m. on weekdays and at 5 p.m. on Saturdays. It is closed on Sundays.\" Can you visit the library at 6 p.m. on Saturday?",
+      "o": [
+       "Yes, it is open",
+       "No, it closes at 5 p.m.",
+       "Only on Sundays",
+       "It opens at 8 p.m."
+      ],
+      "a": 1
+     },
+     {
+      "q": "The new bridge ___ by the end of next year.",
+      "o": [
+       "will complete",
+       "will be completed",
+       "is completing",
+       "completes"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Had I known about the traffic, I ___ earlier.",
+      "o": [
+       "would leave",
+       "will leave",
+       "would have left",
+       "had left"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "id": "vstep-2",
+    "exam": "VSTEP",
+    "questions": [
+     {
+      "q": "My brother ___ football every Sunday.",
+      "o": [
+       "play",
+       "plays",
+       "playing",
+       "to play"
+      ],
+      "a": 1
+     },
+     {
+      "q": "___ you like a cup of tea?",
+      "o": [
+       "Do",
+       "Would",
+       "Are",
+       "Will"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Choose the word that means the opposite of \"early\".",
+      "o": [
+       "late",
+       "fast",
+       "soon",
+       "slow"
+      ],
+      "a": 0
+     },
+     {
+      "q": "She ___ TV when I called her.",
+      "o": [
+       "watched",
+       "was watching",
+       "watches",
+       "has watched"
+      ],
+      "a": 1
+     },
+     {
+      "q": "This is the ___ film I have ever seen.",
+      "o": [
+       "good",
+       "better",
+       "best",
+       "most good"
+      ],
+      "a": 2
+     },
+     {
+      "q": "You ___ wear a helmet when you ride a motorbike. It is the law.",
+      "o": [
+       "must",
+       "might",
+       "could",
+       "would"
+      ],
+      "a": 0
+     },
+     {
+      "q": "He asked me where I ___ before I moved to Hue.",
+      "o": [
+       "live",
+       "had lived",
+       "have lived",
+       "am living"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"Books must be returned within 14 days. Late books cost 2,000 VND per day.\" A student returns a book 3 days late. How much does he pay?",
+      "o": [
+       "2,000 VND",
+       "6,000 VND",
+       "14,000 VND",
+       "Nothing"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The work ___ by the time the director arrives.",
+      "o": [
+       "will finish",
+       "will have been finished",
+       "finishes",
+       "has finished"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Not until the end of the meeting ___ the real problem.",
+      "o": [
+       "we realised",
+       "did we realise",
+       "we did realise",
+       "realised we"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "vstep-3",
+    "exam": "VSTEP",
+    "questions": [
+     {
+      "q": "They ___ students at Hue University.",
+      "o": [
+       "is",
+       "are",
+       "am",
+       "be"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Where ___ your parents live?",
+      "o": [
+       "do",
+       "does",
+       "are",
+       "is"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Choose the word that means the opposite of \"heavy\".",
+      "o": [
+       "light",
+       "big",
+       "strong",
+       "long"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Last summer my family ___ a trip to Nha Trang.",
+      "o": [
+       "take",
+       "takes",
+       "took",
+       "taken"
+      ],
+      "a": 2
+     },
+     {
+      "q": "How ___ money do you need for the course?",
+      "o": [
+       "many",
+       "much",
+       "lot",
+       "few"
+      ],
+      "a": 1
+     },
+     {
+      "q": "She has worked here ___ five years.",
+      "o": [
+       "since",
+       "for",
+       "ago",
+       "in"
+      ],
+      "a": 1
+     },
+     {
+      "q": "If you heat ice, it ___.",
+      "o": [
+       "melt",
+       "melts",
+       "melted",
+       "will melted"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"Bus 12 leaves the city centre every 20 minutes from 6 a.m. The last bus is at 10 p.m.\" You arrive at the bus stop at 10:15 p.m. What happens?",
+      "o": [
+       "You wait 5 minutes",
+       "You catch the last bus",
+       "There are no more buses",
+       "The bus is free"
+      ],
+      "a": 2
+     },
+     {
+      "q": "The results ___ to all candidates next week.",
+      "o": [
+       "will send",
+       "will be sent",
+       "are sending",
+       "send"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Rarely ___ such a beautiful sunset.",
+      "o": [
+       "I have seen",
+       "have I seen",
+       "I saw",
+       "saw I"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "vstep-4",
+    "exam": "VSTEP",
+    "questions": [
+     {
+      "q": "This bag is ___. It belongs to me.",
+      "o": [
+       "my",
+       "mine",
+       "me",
+       "I"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Look! The children ___ in the garden.",
+      "o": [
+       "play",
+       "plays",
+       "are playing",
+       "played"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Which word is a job?",
+      "o": [
+       "kitchen",
+       "engineer",
+       "holiday",
+       "library"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Lan is ___ than her sister.",
+      "o": [
+       "tall",
+       "taller",
+       "tallest",
+       "more tall"
+      ],
+      "a": 1
+     },
+     {
+      "q": "We ___ go to school on Sundays. It is a day off.",
+      "o": [
+       "don't have to",
+       "mustn't",
+       "can't to",
+       "haven't"
+      ],
+      "a": 0
+     },
+     {
+      "q": "I ___ my homework yet.",
+      "o": [
+       "didn't finish",
+       "haven't finished",
+       "don't finish",
+       "wasn't finishing"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The man ___ car was stolen called the police.",
+      "o": [
+       "who",
+       "which",
+       "whose",
+       "whom"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Read: \"Free English club every Wednesday, 7–9 p.m., Room 204. Bring a friend! No registration needed.\" What do you need to do before joining?",
+      "o": [
+       "Register online",
+       "Pay a fee",
+       "Nothing, just come",
+       "Bring a book"
+      ],
+      "a": 2
+     },
+     {
+      "q": "If I ___ you, I would accept the job offer.",
+      "o": [
+       "am",
+       "was being",
+       "were",
+       "have been"
+      ],
+      "a": 2
+     },
+     {
+      "q": "The government is considering ___ the tax on plastic bags.",
+      "o": [
+       "to raise",
+       "raising",
+       "raise",
+       "raised"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "vstep-5",
+    "exam": "VSTEP",
+    "questions": [
+     {
+      "q": "My mother ___ cooking very much.",
+      "o": [
+       "like",
+       "likes",
+       "liking",
+       "is like"
+      ],
+      "a": 1
+     },
+     {
+      "q": "There are ___ apples on the table.",
+      "o": [
+       "a",
+       "an",
+       "some",
+       "much"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Choose the word that means the opposite of \"noisy\".",
+      "o": [
+       "quiet",
+       "busy",
+       "dirty",
+       "crowded"
+      ],
+      "a": 0
+     },
+     {
+      "q": "What ___ you doing at 8 o'clock last night?",
+      "o": [
+       "are",
+       "were",
+       "did",
+       "was"
+      ],
+      "a": 1
+     },
+     {
+      "q": "He is interested ___ learning Korean.",
+      "o": [
+       "on",
+       "at",
+       "in",
+       "about"
+      ],
+      "a": 2
+     },
+     {
+      "q": "This house ___ in 1990.",
+      "o": [
+       "built",
+       "was built",
+       "is building",
+       "has built"
+      ],
+      "a": 1
+     },
+     {
+      "q": "She told me that she ___ tired.",
+      "o": [
+       "is",
+       "was",
+       "be",
+       "were being"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"Mai has worked at the bank for ten years. Before that, she was a teacher for three years.\" What was Mai's first job?",
+      "o": [
+       "Bank worker",
+       "Teacher",
+       "Student",
+       "Manager"
+      ],
+      "a": 1
+     },
+     {
+      "q": "You'd better ___ a doctor about that cough.",
+      "o": [
+       "to see",
+       "seeing",
+       "see",
+       "saw"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Had it not been for your help, I ___ the project on time.",
+      "o": [
+       "wouldn't finish",
+       "won't finish",
+       "wouldn't have finished",
+       "hadn't finished"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "id": "aptis-1",
+    "exam": "APTIS",
+    "questions": [
+     {
+      "q": "I ___ from Ha Noi.",
+      "o": [
+       "am",
+       "is",
+       "are",
+       "be"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Choose the word that does not belong with the others.",
+      "o": [
+       "apple",
+       "banana",
+       "carrot",
+       "orange"
+      ],
+      "a": 2
+     },
+     {
+      "q": "We ___ dinner when the lights went out.",
+      "o": [
+       "have",
+       "were having",
+       "are having",
+       "has had"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Choose the correct sentence.",
+      "o": [
+       "He don't like coffee.",
+       "He doesn't like coffee.",
+       "He not like coffee.",
+       "He doesn't likes coffee."
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"Dear Lan, I can't come to your party on Friday because I have an exam on Saturday morning. Minh\" Why can't Minh go to the party?",
+      "o": [
+       "He is ill",
+       "He has an exam the next day",
+       "He is working",
+       "He forgot"
+      ],
+      "a": 1
+     },
+     {
+      "q": "I'm looking forward to ___ you next week.",
+      "o": [
+       "see",
+       "seeing",
+       "saw",
+       "be seen"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The weather was bad, ___ we still enjoyed the trip.",
+      "o": [
+       "so",
+       "because",
+       "but",
+       "or"
+      ],
+      "a": 2
+     },
+     {
+      "q": "She suggested ___ a taxi because it was late.",
+      "o": [
+       "take",
+       "taking",
+       "to take",
+       "took"
+      ],
+      "a": 1
+     },
+     {
+      "q": "By the time we got to the cinema, the film ___.",
+      "o": [
+       "has started",
+       "has already started",
+       "had already started",
+       "starts"
+      ],
+      "a": 2
+     },
+     {
+      "q": "The manager was very ___ about the delay and promised it would not happen again.",
+      "o": [
+       "apologetic",
+       "apology",
+       "apologise",
+       "apologetically"
+      ],
+      "a": 0
+     }
+    ]
+   },
+   {
+    "id": "aptis-2",
+    "exam": "APTIS",
+    "questions": [
+     {
+      "q": "There ___ two chairs in the room.",
+      "o": [
+       "is",
+       "are",
+       "be",
+       "am"
+      ],
+      "a": 1
+     },
+     {
+      "q": "What time does the shop ___?",
+      "o": [
+       "open",
+       "opens",
+       "opening",
+       "opened"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Which word means \"very big\"?",
+      "o": [
+       "tiny",
+       "huge",
+       "narrow",
+       "short"
+      ],
+      "a": 1
+     },
+     {
+      "q": "I've never ___ to Japan.",
+      "o": [
+       "go",
+       "went",
+       "been",
+       "gone to"
+      ],
+      "a": 2
+     },
+     {
+      "q": "You look tired. You ___ go to bed early.",
+      "o": [
+       "should",
+       "mustn't",
+       "can't",
+       "needn't"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Read: \"Swimming pool open 6 a.m. to 9 p.m. Children under 10 must swim with an adult.\" Can an 8-year-old swim alone at 7 p.m.?",
+      "o": [
+       "Yes, the pool is open",
+       "No, the child needs an adult",
+       "No, the pool is closed",
+       "Only in the morning"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The book ___ I borrowed from you was very interesting.",
+      "o": [
+       "who",
+       "which",
+       "where",
+       "whose"
+      ],
+      "a": 1
+     },
+     {
+      "q": "If I ___ more time, I would learn another language.",
+      "o": [
+       "have",
+       "had",
+       "will have",
+       "would have"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The report needs ___ before Friday.",
+      "o": [
+       "to finish",
+       "to be finished",
+       "finish",
+       "finished"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Despite ___ hard, he didn't pass the exam.",
+      "o": [
+       "study",
+       "studying",
+       "he studied",
+       "to study"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "aptis-3",
+    "exam": "APTIS",
+    "questions": [
+     {
+      "q": "He ___ a teacher.",
+      "o": [
+       "am",
+       "is",
+       "are",
+       "be"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Which word does not belong with the others?",
+      "o": [
+       "bus",
+       "train",
+       "bicycle",
+       "kitchen"
+      ],
+      "a": 3
+     },
+     {
+      "q": "I can't talk now. I ___ a shower.",
+      "o": [
+       "have",
+       "am having",
+       "had",
+       "has"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Choose the correct sentence.",
+      "o": [
+       "She can to swim.",
+       "She can swims.",
+       "She can swim.",
+       "She cans swim."
+      ],
+      "a": 2
+     },
+     {
+      "q": "Read: \"Hi Nam, the meeting is now in Room 3, not Room 5. See you at 2. Hoa\" Where is the meeting?",
+      "o": [
+       "Room 2",
+       "Room 3",
+       "Room 5",
+       "Hoa's office"
+      ],
+      "a": 1
+     },
+     {
+      "q": "It was ___ cold that we stayed inside all day.",
+      "o": [
+       "such",
+       "so",
+       "too",
+       "very"
+      ],
+      "a": 1
+     },
+     {
+      "q": "I would rather ___ at home tonight.",
+      "o": [
+       "stay",
+       "to stay",
+       "staying",
+       "stayed"
+      ],
+      "a": 0
+     },
+     {
+      "q": "She has been waiting for the bus ___ half an hour.",
+      "o": [
+       "since",
+       "for",
+       "ago",
+       "during"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The tickets, ___ were very expensive, sold out in one hour.",
+      "o": [
+       "that",
+       "which",
+       "what",
+       "who"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The company's profits have risen ___ since the new director arrived.",
+      "o": [
+       "significant",
+       "significance",
+       "significantly",
+       "signify"
+      ],
+      "a": 2
+     }
+    ]
+   },
+   {
+    "id": "aptis-4",
+    "exam": "APTIS",
+    "questions": [
+     {
+      "q": "We ___ happy today.",
+      "o": [
+       "is",
+       "am",
+       "are",
+       "be"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Which word means \"not difficult\"?",
+      "o": [
+       "easy",
+       "hard",
+       "heavy",
+       "busy"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Did you ___ the email I sent you?",
+      "o": [
+       "get",
+       "got",
+       "getting",
+       "gets"
+      ],
+      "a": 0
+     },
+     {
+      "q": "This is ___ restaurant in the city.",
+      "o": [
+       "the most popular",
+       "more popular",
+       "popular",
+       "the more popular"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Read: \"SALE: all shoes 30% off this weekend only. Bags are full price.\" Which items are cheaper this weekend?",
+      "o": [
+       "Bags",
+       "Shoes",
+       "Bags and shoes",
+       "Nothing"
+      ],
+      "a": 1
+     },
+     {
+      "q": "I'm not used to ___ up so early.",
+      "o": [
+       "get",
+       "getting",
+       "got",
+       "gets"
+      ],
+      "a": 1
+     },
+     {
+      "q": "You ___ smoke here. It is not allowed.",
+      "o": [
+       "mustn't",
+       "don't have to",
+       "needn't",
+       "shouldn't to"
+      ],
+      "a": 0
+     },
+     {
+      "q": "If you had told me earlier, I ___ you.",
+      "o": [
+       "would help",
+       "will help",
+       "would have helped",
+       "helped"
+      ],
+      "a": 2
+     },
+     {
+      "q": "The museum is worth ___.",
+      "o": [
+       "visit",
+       "to visit",
+       "visiting",
+       "visited"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Hardly had we arrived ___ it started to rain.",
+      "o": [
+       "than",
+       "when",
+       "then",
+       "that"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "aptis-5",
+    "exam": "APTIS",
+    "questions": [
+     {
+      "q": "My sister and I ___ twins.",
+      "o": [
+       "is",
+       "am",
+       "are",
+       "be"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Which word is a colour?",
+      "o": [
+       "table",
+       "green",
+       "happy",
+       "river"
+      ],
+      "a": 1
+     },
+     {
+      "q": "They ___ to the cinema last night.",
+      "o": [
+       "go",
+       "goes",
+       "went",
+       "going"
+      ],
+      "a": 2
+     },
+     {
+      "q": "How often ___ you visit your grandparents?",
+      "o": [
+       "are",
+       "do",
+       "does",
+       "is"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"Please do not park in front of the gate. Cars parked here will be moved.\" What does the sign say?",
+      "o": [
+       "You can park here",
+       "Do not park at the gate",
+       "Parking is free",
+       "The gate is closed"
+      ],
+      "a": 1
+     },
+     {
+      "q": "I'll call you as soon as I ___ home.",
+      "o": [
+       "get",
+       "will get",
+       "got",
+       "getting"
+      ],
+      "a": 0
+     },
+     {
+      "q": "She is good ___ drawing.",
+      "o": [
+       "in",
+       "on",
+       "at",
+       "for"
+      ],
+      "a": 2
+     },
+     {
+      "q": "This bridge ___ more than a hundred years ago.",
+      "o": [
+       "built",
+       "was built",
+       "has been built",
+       "is built"
+      ],
+      "a": 1
+     },
+     {
+      "q": "I wish I ___ speak French.",
+      "o": [
+       "can",
+       "could",
+       "will",
+       "am able"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The new policy has had a ___ effect on staff morale.",
+      "o": [
+       "benefit",
+       "beneficial",
+       "beneficially",
+       "benefited"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "toeic-1",
+    "exam": "TOEIC",
+    "questions": [
+     {
+      "q": "Please send the report to Ms. Tran ___ Friday.",
+      "o": [
+       "by",
+       "until",
+       "since",
+       "during"
+      ],
+      "a": 0
+     },
+     {
+      "q": "The meeting has been ___ until next Monday.",
+      "o": [
+       "postponed",
+       "postpone",
+       "postponing",
+       "postpones"
+      ],
+      "a": 0
+     },
+     {
+      "q": "All employees must wear ___ ID badges at all times.",
+      "o": [
+       "they",
+       "their",
+       "them",
+       "theirs"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Mr. Lee is ___ for checking the monthly sales figures.",
+      "o": [
+       "responsible",
+       "responsibility",
+       "responsibly",
+       "respond"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Our new office is ___ located near the train station.",
+      "o": [
+       "convenient",
+       "conveniently",
+       "convenience",
+       "more convenient"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"The cafeteria will be closed on Thursday for cleaning. Staff may use the coffee shop on the 2nd floor.\" Where can staff get food on Thursday?",
+      "o": [
+       "In the cafeteria",
+       "In the coffee shop on the 2nd floor",
+       "Outside the building",
+       "Nowhere"
+      ],
+      "a": 1
+     },
+     {
+      "q": "___ the heavy rain, the outdoor event went ahead as planned.",
+      "o": [
+       "Although",
+       "Despite",
+       "Because",
+       "Unless"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The manager asked that the documents ___ by noon.",
+      "o": [
+       "be submitted",
+       "submit",
+       "submitting",
+       "to submit"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Sales increased ___ 15 percent last quarter.",
+      "o": [
+       "by",
+       "at",
+       "on",
+       "with"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Had the shipment arrived on time, we ___ the order last week.",
+      "o": [
+       "would complete",
+       "would have completed",
+       "will complete",
+       "completed"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "toeic-2",
+    "exam": "TOEIC",
+    "questions": [
+     {
+      "q": "Could you ___ me the price list, please?",
+      "o": [
+       "send",
+       "sending",
+       "sent",
+       "to send"
+      ],
+      "a": 0
+     },
+     {
+      "q": "The printer on the third floor is out of ___.",
+      "o": [
+       "order",
+       "duty",
+       "charge",
+       "hand"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Ms. Kim will ___ the training session tomorrow.",
+      "o": [
+       "lead",
+       "leads",
+       "leading",
+       "led"
+      ],
+      "a": 0
+     },
+     {
+      "q": "The hotel offers free breakfast to ___ guests.",
+      "o": [
+       "it",
+       "its",
+       "it's",
+       "theirs"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Applications must be received ___ March 31.",
+      "o": [
+       "no later than",
+       "as soon as",
+       "in case",
+       "so that"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Read: \"Hi Tom, the client moved our call from 2 p.m. to 4 p.m. today. Please update the calendar. Anna\" What does Anna ask Tom to do?",
+      "o": [
+       "Call the client at 2 p.m.",
+       "Change the calendar",
+       "Cancel the call",
+       "Email the client"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The company is looking for an ___ accountant with at least five years of experience.",
+      "o": [
+       "experience",
+       "experienced",
+       "experiencing",
+       "experiences"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Neither the manager ___ his assistant was at the meeting.",
+      "o": [
+       "or",
+       "nor",
+       "and",
+       "but"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The budget ___ approved by the board before the project can start.",
+      "o": [
+       "must be",
+       "must",
+       "has",
+       "must have"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Only after the contract was signed ___ the full cost.",
+      "o": [
+       "they discovered",
+       "did they discover",
+       "they did discover",
+       "discovered they"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "toeic-3",
+    "exam": "TOEIC",
+    "questions": [
+     {
+      "q": "Mr. Park ___ the office at 6 p.m. every day.",
+      "o": [
+       "leave",
+       "leaves",
+       "leaving",
+       "to leave"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Please call the front desk ___ you need extra towels.",
+      "o": [
+       "if",
+       "but",
+       "so",
+       "or"
+      ],
+      "a": 0
+     },
+     {
+      "q": "The conference room is reserved ___ the marketing team this afternoon.",
+      "o": [
+       "for",
+       "at",
+       "of",
+       "by"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Our sales team ___ very hard to reach this year's target.",
+      "o": [
+       "is working",
+       "are work",
+       "working",
+       "work is"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Customers can return items ___ 30 days of purchase.",
+      "o": [
+       "within",
+       "among",
+       "between",
+       "along"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Read: \"Notice: The elevator in Building B will be out of service from May 3 to May 5. Please use the stairs or the elevator in Building A.\" What should staff do on May 4?",
+      "o": [
+       "Use the elevator in Building B",
+       "Use the stairs or Building A elevator",
+       "Stay at home",
+       "Call maintenance"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The new software will make the ordering process much more ___.",
+      "o": [
+       "efficient",
+       "efficiently",
+       "efficiency",
+       "efficiencies"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Ms. Nguyen has worked for the firm ___ fifteen years.",
+      "o": [
+       "since",
+       "for",
+       "ago",
+       "by"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The proposal will be reviewed ___ the board meets next month.",
+      "o": [
+       "when",
+       "during",
+       "while that",
+       "until to"
+      ],
+      "a": 0
+     },
+     {
+      "q": "___ the contract been signed earlier, the project would have started in May.",
+      "o": [
+       "If",
+       "Had",
+       "Has",
+       "Should"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "toeic-4",
+    "exam": "TOEIC",
+    "questions": [
+     {
+      "q": "Ms. Hoang ___ in the accounting department.",
+      "o": [
+       "work",
+       "works",
+       "working",
+       "are working"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The store is open ___ Monday to Saturday.",
+      "o": [
+       "from",
+       "on",
+       "in",
+       "at"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Please turn off the lights ___ you leave the room.",
+      "o": [
+       "before",
+       "because",
+       "although",
+       "unless"
+      ],
+      "a": 0
+     },
+     {
+      "q": "The training session was ___ useful for new employees.",
+      "o": [
+       "extreme",
+       "extremely",
+       "extremity",
+       "more extreme"
+      ],
+      "a": 1
+     },
+     {
+      "q": "We need to hire ___ staff for the holiday season.",
+      "o": [
+       "addition",
+       "additional",
+       "additionally",
+       "add"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"Dear customer, your order #4521 has been shipped and should arrive in 3–5 business days.\" What is the purpose of the message?",
+      "o": [
+       "To cancel an order",
+       "To confirm shipping",
+       "To ask for payment",
+       "To offer a discount"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The director, ___ office is on the tenth floor, will meet you at 10 a.m.",
+      "o": [
+       "who",
+       "whose",
+       "which",
+       "whom"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The company is expected ___ its new product line in June.",
+      "o": [
+       "launch",
+       "launching",
+       "to launch",
+       "launched"
+      ],
+      "a": 2
+     },
+     {
+      "q": "All visitors are required ___ at the reception desk.",
+      "o": [
+       "sign in",
+       "to sign in",
+       "signing in",
+       "signed in"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Not only ___ the deadline, but they also went over budget.",
+      "o": [
+       "they missed",
+       "did they miss",
+       "they did miss",
+       "missed they"
+      ],
+      "a": 1
+     }
+    ]
+   },
+   {
+    "id": "toeic-5",
+    "exam": "TOEIC",
+    "questions": [
+     {
+      "q": "Our office ___ on the fifth floor.",
+      "o": [
+       "is",
+       "are",
+       "be",
+       "am"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Please ___ the form and return it to Human Resources.",
+      "o": [
+       "complete",
+       "completes",
+       "completed",
+       "completing"
+      ],
+      "a": 0
+     },
+     {
+      "q": "The flight to Singapore was delayed ___ bad weather.",
+      "o": [
+       "because of",
+       "because",
+       "so",
+       "although"
+      ],
+      "a": 0
+     },
+     {
+      "q": "Ms. Lim is the ___ candidate for the manager position.",
+      "o": [
+       "strong",
+       "stronger",
+       "strongest",
+       "strongly"
+      ],
+      "a": 2
+     },
+     {
+      "q": "Employees who work overtime will be paid ___.",
+      "o": [
+       "accord",
+       "accordingly",
+       "according",
+       "accordance"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Read: \"Reminder: The quarterly report is due on Friday. Please email it to finance@company.com, not to your manager.\" Who should receive the report?",
+      "o": [
+       "Your manager",
+       "The finance team",
+       "The customer",
+       "Human Resources"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The marketing plan has ___ been approved by the director.",
+      "o": [
+       "yet",
+       "already",
+       "still",
+       "ever"
+      ],
+      "a": 1
+     },
+     {
+      "q": "The package should ___ by Thursday at the latest.",
+      "o": [
+       "deliver",
+       "be delivered",
+       "delivering",
+       "have deliver"
+      ],
+      "a": 1
+     },
+     {
+      "q": "We are looking forward to ___ with your company.",
+      "o": [
+       "work",
+       "working",
+       "worked",
+       "be working"
+      ],
+      "a": 1
+     },
+     {
+      "q": "Should you have any questions, please do not hesitate ___ us.",
+      "o": [
+       "contact",
+       "contacting",
+       "to contact",
+       "contacted"
+      ],
+      "a": 2
+     }
+    ]
+   }
+  ]
+ },
  "goal": {
   "G": {
    "tabName": "Tư vấn đạt mục tiêu",
    "title": "Tư vấn đạt mục tiêu",
-   "intro": "Chọn đầu ra và thời gian bạn có. App tính số giờ cần học, khả năng đạt, gói nên chọn và cách rút ngắn. Bạn giữ gợi ý của app hoặc tự chọn.",
+   "intro": "Bạn trả lời vài câu, app gợi ý lộ trình và gói học.",
    "q": {
     "exam": "Bạn thi gì?",
-    "goal": "Bạn cần đầu ra nào?",
-    "now": "Bây giờ bạn đang ở đâu?",
+    "goal": "Bạn cần đạt mức nào?",
+    "now": "Hiện bạn đang ở trình độ nào?",
     "when": "Khi nào bạn thi?",
     "hpd": "Mỗi ngày bạn có thể dành bao nhiêu thời gian để học?",
-    "pace": "Bạn muốn đi thế nào?",
+    "pace": "Bạn muốn học nhanh hay chậm?",
     "focus": "Bạn muốn học theo cách nào?"
    },
    "hint": {
     "now": "",
-    "when": "Chưa chắc thì chọn mốc sớm để không trễ.",
-    "hpd": "Mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần."
+    "when": "Nếu chưa chắc ngày thi, bạn nên chọn mốc sớm hơn một chút.",
+    "hpd": "Bạn nên chọn mức mình giữ đều được. App tính bạn học {ngay} ngày mỗi tuần."
    },
    "whenWeeks": [
     2,
@@ -846,12 +2445,12 @@
    "mMarks": "1, 3, 6, 12",
    "mBest": 6,
    "mName": "Lộ trình {kythi} {thang} tháng",
-   "mSub": "Cả lộ trình {kythi}, mọi chặng tới đầu ra, học trong {thang} tháng",
+   "mSub": "Học được mọi chặng của lộ trình {kythi} trong {thang} tháng",
    "paceOptions": [
     [
      "fast",
      "Nhanh",
-     "Vào thẳng dạng đề nếu đủ nền"
+     "Học thẳng vào dạng đề nếu bạn đã có nền"
     ],
     [
      "mid",
@@ -861,24 +2460,24 @@
     [
      "slow",
      "Chậm mà chắc",
-     "Ôn kỹ, thêm đề thi thử"
+     "Ôn kỹ hơn và làm thêm đề thi thử"
     ]
    ],
    "focusOptions": [
     [
      "app",
      "Tự học trên app",
-     "Theo lộ trình, chi phí gọn"
+     "Bạn tự học theo lộ trình, chi phí thấp nhất"
     ],
     [
      "addon",
-     "App + Mentor kèm",
-     "Hỏi bài, chấm chữa 1-1"
+     "Học trên app, có Mentor kèm",
+     "Được hỏi bài và chữa bài 1-1"
     ],
     [
      "class",
      "Lớp có giáo viên",
-     "Trực tuyến, lịch cố định"
+     "Học trực tuyến theo lịch cố định"
     ]
    ],
    "ladders": {
@@ -889,7 +2488,7 @@
      ],
      [
       "A2",
-      "Có nền A2"
+      "Đã có nền A2"
      ],
      [
       "B1",
@@ -903,7 +2502,7 @@
      ],
      [
       "A2",
-      "Có nền A2"
+      "Đã có nền A2"
      ],
      [
       "B1",
@@ -939,11 +2538,11 @@
     "VSTEP": [
      [
       "B1",
-      "Bậc 3, phổ biến cho tốt nghiệp"
+      "Bậc 3, thường dùng để xét tốt nghiệp"
      ],
      [
       "B2",
-      "Bậc 4, cao học, giáo viên"
+      "Bậc 4, thường cần cho cao học, giáo viên"
      ]
     ],
     "APTIS": [
@@ -1020,8 +2619,8 @@
      "name": "Mentor 5 buổi",
      "grpName": "Mentor",
      "opt": "5 buổi",
-     "why": "Hợp khi bạn tự học ổn, chỉ cần hỏi vài lần lúc vướng",
-     "desc": "Gọi video hỏi bài, chữa lỗi sai ngay khi vướng",
+     "why": "Hợp khi bạn tự học được, chỉ cần hỏi vài lần khi gặp chỗ khó",
+     "desc": "Gọi video để hỏi bài và chữa lỗi ngay khi bạn vướng",
      "buy": {
       "mentor": "mt5"
      },
@@ -1034,9 +2633,9 @@
      "on": true,
      "name": "Mentor không giới hạn 3 tháng",
      "grpName": "Mentor",
-     "opt": "Không giới hạn 3 tháng",
-     "why": "Hợp khi bạn muốn hỏi bài, chữa lỗi gần như mỗi ngày",
-     "desc": "Hỏi bài, chữa bài ngắn mỗi ngày trong giờ Mentor sẵn sàng",
+     "opt": "3 tháng, hỏi không giới hạn",
+     "why": "Hợp khi bạn muốn hỏi bài và chữa bài gần như mỗi ngày",
+     "desc": "Mỗi ngày bạn đều được hỏi bài và nhờ chữa bài ngắn khi Mentor sẵn sàng",
      "buy": {
       "mentor": "mu3"
      },
@@ -1050,7 +2649,7 @@
      "on": true,
      "name": "Chấm, chữa đề thi thử 1-1 (10 bài)",
      "why": "Hợp khi bạn chưa rõ phần Viết, Nói đang ở mức nào",
-     "desc": "Mentor chấm, chữa trọn đề Viết, Nói 1-1 với bạn",
+     "desc": "Mentor chấm và chữa trọn đề Viết, Nói cùng bạn",
      "buy": {
       "grade": true
      },
@@ -1088,44 +2687,44 @@
    },
    "autoTo": 90,
    "text": {
-    "ok": "Kịp thi nếu học {can} mỗi ngày",
-    "okWhy": "Bạn có tối đa {co}, chỉ cần {can} là xong lộ trình, còn khoảng {du} tuần để ôn.",
+    "ok": "Kịp thi nếu bạn học {can} mỗi ngày",
+    "okWhy": "Mỗi ngày bạn có {co} nhưng chỉ cần học {can}. Như vậy bạn vẫn còn khoảng {du} tuần để ôn trước ngày thi.",
     "addTitle": "Cách tăng khả năng đạt",
     "mHave": "Đã tính cả {ngay} ngày bạn còn hạn.",
-    "total": "Có phần thêm: khả năng đạt {goc}% → {pct}%",
+    "total": "Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%",
     "optBtn": "Theo gợi ý tối ưu",
     "optOn": "Đang theo gợi ý tối ưu",
     "optUndo": "Hoàn tác",
-    "noFast": "Chưa có cho trình độ và cách học này",
+    "noFast": "Chưa có lộ trình học nhanh cho trình độ và cách học này",
     "noClass": "Chưa mở lớp cho kỳ thi này",
-    "noClassHere": "Lớp mở cho {chang}; chặng của bạn học trên app",
-    "okEqWhy": "Học đều {can} mỗi ngày là xong lộ trình, còn khoảng {du} tuần để ôn trước ngày thi.",
-    "tight": "Vừa kịp với {co} mỗi ngày",
-    "tightWhy": "App khuyến nghị {can} để còn tuần ôn; với {co} bạn xong sát ngày thi.",
-    "tightEqWhy": "Học đều {co} mỗi ngày là xong vừa kịp, gần như không còn tuần ôn trước ngày thi.",
-    "late": "Cần {can} mỗi ngày, bạn có {co}",
-    "lateWhy": "Với {co} mỗi ngày bạn cần khoảng {tuan} tuần, ngày thi còn {con} tuần. Tăng giờ học, thêm cách rút ngắn bên dưới hoặc chọn đợt thi sau.",
-    "free": "Khoảng {tuan} tuần, học {can} mỗi ngày",
-    "freeWhy": "Có ngày thi thì nhập vào để app xem bạn có kịp không.",
-    "hopeless": "Chưa kịp với đợt thi này",
-    "hopelessWhy": "Kể cả thêm mọi cách rút ngắn vẫn cần nhiều hơn số tuần còn lại. Đợt thi hợp lý: khoảng tháng {thang} với {co} mỗi ngày.",
-    "classOk": "Kịp thi với lớp {lop} buổi mỗi tuần",
-    "classOkWhy": "Lớp xong khoảng tuần {tuan}, ngoài giờ lớp tự học {phut} phút mỗi ngày.",
-    "classTight": "Vừa kịp với lớp {lop} buổi mỗi tuần",
-    "classTightWhy": "Lớp xong khoảng tuần {tuan}, sát ngày thi, gần như không còn tuần ôn. Nên đi đủ mọi buổi, ngoài giờ lớp tự học {phut} phút mỗi ngày.",
-    "classLow": "Lớp cần tự học {phut} phút mỗi ngày",
-    "classLowWhy": "Ngoài giờ lớp, mỗi ngày cần tự học khoảng {phut} phút; bạn có {co}. Tăng thời gian, hoặc chọn Tự học trên app để học theo nhịp của bạn.",
-    "classLate": "Lớp cần khoảng {tuan} tuần, dài hơn lịch thi",
-    "classLateWhy": "Lớp chạy cố định {lop} buổi mỗi tuần. Nên chọn đợt thi sau, hoặc hỏi tư vấn lịch lớp gần nhất.",
-    "oddsNote": "Ước tính nếu bạn học theo lộ trình, từ thời gian bạn có, khoảng cách trình độ và cách học bạn chọn. Không phải cam kết điểm.",
-    "ifMore": "Nếu học {can} mỗi ngày: khoảng {pct}%",
-    "mNote": "Gợi ý {goi} tháng: đủ cho lộ trình{toi}. Gói tháng mở cả lộ trình {kythi}; mua càng nhiều tháng càng rẻ, mỗi tháng thêm giảm thêm {buoc}%.",
-    "mSave": "{thang} tháng: tiết kiệm {pct}%",
-    "note": "Giờ học là ước tính: mỗi buổi khoảng {hb} giờ gồm bài trên app và bài tập, mỗi đề thi thử khoảng {hd} giờ kể cả xem lại lỗi, chừa {du} tuần ôn trước ngày thi."
+    "noClassHere": "Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app",
+    "okEqWhy": "Nếu học đều {can} mỗi ngày, bạn sẽ xong lộ trình và còn khoảng {du} tuần để ôn trước ngày thi.",
+    "tight": "Vừa kịp nếu bạn học {co} mỗi ngày",
+    "tightWhy": "Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.",
+    "tightEqWhy": "Nếu học đều {co} mỗi ngày, bạn học xong ngay trước ngày thi và gần như không còn thời gian ôn.",
+    "late": "Bạn cần học {can} mỗi ngày để kịp thi",
+    "lateWhy": "Bạn cần khoảng {tuan} tuần nhưng chỉ còn {con} tuần là tới ngày thi. Bạn tăng giờ học hoặc chọn đợt thi sau nhé.",
+    "free": "Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày",
+    "freeWhy": "Khi có ngày thi, bạn nhập vào để app xem có kịp không.",
+    "hopeless": "Chưa đủ thời gian cho đợt thi này",
+    "hopelessWhy": "Dù dùng hết các cách rút ngắn, bạn vẫn chưa kịp học xong trước ngày thi. Nếu học {co} mỗi ngày, bạn nên chọn đợt thi khoảng tháng {thang}.",
+    "classOk": "Kịp thi nếu bạn học lớp {lop} buổi mỗi tuần",
+    "classOkWhy": "Lớp kết thúc vào khoảng tuần {tuan}. Ngoài giờ học ở lớp, bạn tự học thêm {phut} phút mỗi ngày.",
+    "classTight": "Vừa kịp nếu bạn học lớp {lop} buổi mỗi tuần",
+    "classTightWhy": "Lớp kết thúc vào khoảng tuần {tuan}, sát ngày thi nên gần như không còn thời gian ôn. Bạn nên đi học đủ mọi buổi và tự học thêm {phut} phút mỗi ngày.",
+    "classLow": "Nếu học lớp, bạn cần tự học thêm {phut} phút mỗi ngày",
+    "classLowWhy": "Ngoài giờ học ở lớp, bạn cần tự học khoảng {phut} phút mỗi ngày, trong khi bạn chỉ có {co}. Bạn có thể tăng thời gian học, hoặc chọn tự học trên app để chủ động hơn.",
+    "classLate": "Lớp kéo dài khoảng {tuan} tuần nên không kịp ngày thi",
+    "classLateWhy": "Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.",
+    "oddsNote": "Chỉ là ước tính, không phải cam kết điểm.",
+    "ifMore": "Nếu bạn học {can} mỗi ngày thì khoảng {pct}%",
+    "mNote": "Bạn nên chọn {goi} tháng để đủ thời gian cho cả lộ trình {kythi}{toi}.",
+    "mSave": "Gói {thang} tháng tiết kiệm {pct}%.",
+    "note": "Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ, kèm {du} tuần ôn trước ngày thi."
    },
    "test": {
     "on": true,
-    "minutes": 10,
+    "minutes": 5,
     "n": 0
    }
   },
@@ -1317,13 +2916,13 @@
  "appBestLabel": "Nên chọn",
  "consult": {
   "on": true,
-  "title": "Được tư vấn trước",
-  "sub": "Chưa chọn gói, cần hỏi thêm",
-  "intro": "Để lại số điện thoại, trung tâm nhắn Zalo tư vấn, chọn gói vừa sức, không tốn phí.",
-  "notePh": "Ví dụ: nên học mấy tháng, có cần Mentor không",
+  "title": "Hỏi tư vấn trước",
+  "sub": "Bạn chưa muốn chọn gói và cần hỏi thêm",
+  "intro": "Bạn để lại số điện thoại, trung tâm sẽ nhắn Zalo tư vấn miễn phí.",
+  "notePh": "Ví dụ: mình nên học mấy tháng, có cần Mentor không",
   "ok": "Gửi yêu cầu tư vấn",
   "doneTitle": "Đã gửi yêu cầu tư vấn",
-  "doneText": "Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc (chưa thấy bạn trên Zalo thì gọi điện). Bạn cứ học tiếp nhé!"
+  "doneText": "Trung tâm sẽ nhắn Zalo cho bạn trong giờ làm việc. Nếu không tìm thấy bạn trên Zalo, trung tâm sẽ gọi điện. Bạn cứ học tiếp nhé!"
  },
  "trialSes": 1,
  "guestTry": {
@@ -1363,7 +2962,7 @@
    {
     "id": "mt1",
     "name": "Buổi lẻ",
-    "sub": "120.000đ/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày vào phòng mấy lượt cũng được) · dùng trong 6 tháng",
+    "sub": "120.000đ/buổi · mỗi buổi là một ngày gọi video với Mentor ngay trong app (trong ngày đó bạn vào phòng bao nhiêu lượt cũng được) · dùng trong 6 tháng",
     "price": 120000,
     "unit": "buổi"
    },
@@ -1384,7 +2983,7 @@
    },
    {
     "id": "mu3",
-    "name": "Không giới hạn 3 tháng",
+    "name": "3 tháng, hỏi không giới hạn",
     "sub": "Trả một lần, tương đương 450.000đ mỗi tháng · tiết kiệm 150.000đ · hỏi bài, chữa bài ngắn khi gọi video, không giới hạn số lượt",
     "price": 1350000
    }
@@ -1609,7 +3208,7 @@
   {
    "id": "vocab",
    "name": "Bộ sưu tập từ vựng",
-   "desc": "Từ vựng theo topic có hình, phiên âm, nghĩa Anh và Việt, từ đồng nghĩa, trái nghĩa và câu ví dụ. Lưu từ vào sổ tay để ôn.",
+   "desc": "Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.",
    "price": 300000,
    "trial": 3,
    "unit": "topic",
@@ -1619,7 +3218,7 @@
   {
    "id": "type",
    "name": "Luyện gõ nhanh",
-   "desc": "Nhìn câu mẫu và chép lại. Tăng tốc độ gõ, nhớ chính tả và mẫu câu VSTEP, có kỷ lục từ/phút.",
+   "desc": "Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.",
    "price": 300000,
    "trial": 3,
    "unit": "bài",
@@ -1629,7 +3228,7 @@
   {
    "id": "dict",
    "name": "Nghe chép chính tả",
-   "desc": "Đoạn mẫu bị ẩn, nghe rồi gõ lại. Luyện tai nghe, chính tả và trí nhớ câu.",
+   "desc": "Bạn nghe đoạn mẫu rồi gõ lại.",
    "price": 300000,
    "trial": 3,
    "unit": "bài",
@@ -1639,7 +3238,7 @@
   {
    "id": "pic",
    "name": "Nhìn tranh gõ từ vựng",
-   "desc": "Nhìn hình, gõ đúng từ tiếng Anh. Học từ theo chủ đề, có gợi ý chữ cái và phát âm.",
+   "desc": "Bạn nhìn hình và gõ đúng từ tiếng Anh.",
    "price": 300000,
    "trial": 2,
    "unit": "bài",
@@ -1649,7 +3248,7 @@
   {
    "id": "shadow",
    "name": "Shadowing",
-   "desc": "Nghe câu mẫu, ghi âm giọng mình nói theo rồi nghe lại để so. Luyện phát âm, ngữ điệu và độ trôi chảy cho phần Nói.",
+   "desc": "Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.",
    "price": 300000,
    "trial": 2,
    "unit": "bài",
@@ -1659,7 +3258,7 @@
   {
    "id": "phrase",
    "name": "Câu mẫu Writing",
-   "desc": "Kho cụm câu mở bài, chuyển ý, kết luận cho thư và bài luận VSTEP, APTIS. Kèm bài tập ghép câu để nhớ lâu.",
+   "desc": "Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.",
    "price": 300000,
    "trial": 2,
    "unit": "nhóm",
@@ -1907,7 +3506,7 @@
     "a": 3,
     "ex": "Cả bài nói về việc người bán hàng rong chuyển sang bán qua ứng dụng giao hàng, cùng lợi ích và khó khăn.",
     "type": "Ý chính",
-    "tip": "Đọc câu đầu mỗi đoạn trước. Đáp án đúng bao quát cả bài, không chỉ một đoạn.",
+    "tip": "Bạn đọc câu đầu mỗi đoạn trước. Đáp án đúng phải nói được ý của cả bài chứ không chỉ một đoạn.",
     "para": []
    },
    {
@@ -1921,7 +3520,7 @@
     "a": 0,
     "ex": "“her income has almost doubled”.",
     "type": "Chi tiết",
-    "tip": "Gạch từ khóa trong câu hỏi, dò tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
+    "tip": "Bạn gạch từ khóa trong câu hỏi, tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
     "para": [
      1
     ]
@@ -1937,7 +3536,7 @@
     "a": 1,
     "ex": "“a commission of up to twenty-five percent on every order”.",
     "type": "Chi tiết",
-    "tip": "Gạch từ khóa trong câu hỏi, dò tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
+    "tip": "Bạn gạch từ khóa trong câu hỏi, tìm từ đó (hoặc từ đồng nghĩa) trong bài rồi đọc kỹ câu chứa nó.",
     "para": [
      2
     ]
@@ -2022,7 +3621,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "312e7baff97deb8ade6b97cd4fabf054842b5d82",
+ "appCommit": "42c8d7cb3c31c43abc76c5550825a90554d9d331",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

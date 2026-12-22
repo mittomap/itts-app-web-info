@@ -47,6 +47,8 @@ if (Array.isArray(C.landings)) fs.rmSync(path.join(ROOT, 'landing'), { recursive
 ['vstep', 'aptis', 'toeic'].forEach((k) => { if (!pages[k + '/index.html']) fs.rmSync(path.join(ROOT, k), { recursive: true, force: true }); }); /* kỳ thi đang ẩn: bỏ trang cũ */
 console.log('Dựng trang:');
 Object.entries(pages).forEach(([rel, html]) => out(rel, html));
+/* Đề kiểm tra trình độ (popup ở Chọn lộ trình): file riêng, trang chỉ tải khi khách mở bài */
+if (D.goalTest) out('assets/data/kiem-tra-trinh-do.json', JSON.stringify(D.goalTest));
 out('.nojekyll', '');
 /* CNAME cho tên miền riêng (GitHub Pages) */
 if (domain) out('CNAME', domain + '\n'); else if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.unlinkSync(path.join(ROOT, 'CNAME'));

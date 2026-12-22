@@ -380,7 +380,7 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
 .mp-form{display:flex;flex-direction:column;gap:12px}
 .mp-conn p{margin:0}
 .mp-demo{border-style:dashed}
-.mp-login{min-height:100vh;display:grid;place-items:start center;padding:max(24px,8vh) 24px 24px;background:radial-gradient(circle at 20% 10%,var(--redT),transparent 45%),var(--bg)}
+.mp-login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,var(--redT),transparent 45%),var(--bg)}
 .mp-login-card{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;box-shadow:0 12px 40px rgba(18,21,28,.08);display:flex;flex-direction:column;gap:12px}
 .mp-login-card h1{margin:0;font-size:26px}
 .mp-logo{width:150px;height:auto;aspect-ratio:320/164;margin-bottom:6px}

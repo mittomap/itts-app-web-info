@@ -167,7 +167,7 @@
     const P = run(B, real, hpd), Ps = soonOn.length ? run(B, chosen, hpd) : null;
     const maxD = Math.max(...(G.hpdOptions || [3]).map(Number), 1);
     const best = run(B, L.filter((a) => !a.soon).reduce((acc, a) => (a.grp && acc.some((id) => (L.find((x) => x.id === id) || {}).grp === a.grp) ? acc : acc.concat(a.id)), []), maxD);
-    const hopeless = !!W && (B.cl ? P.weeks > W : best.recD > maxD);
+    const hopeless = !!W && (B.cl ? P.weeks > W : best.recD > maxD && P.weeks > W); /* học vừa hết đúng ngày thi (chỉ thiếu tuần ôn) là sát giờ, không phải chưa kịp: bài quét của web bắt được 22/12/2026 */
     const ifMore = !B.cl && W && P.recD > hpd && P.recD <= maxD ? { d: P.recD, pct: run(B, real, P.recD).pct } : null;
 
     const planPrice = plan ? plan.price : 0;
@@ -233,4 +233,19 @@
     const T = L.reduce((t, x) => t + x.h, 0) || 1, raw = L.map((x) => x.h / T * R.weeks), out = raw.map(Math.floor); let left = R.weeks - out.reduce((t, x) => t + x, 0);
     raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } });
     return L.map((x, i) => ({ id: x.id, weeks: out[i] })); };
+  /* Bài kiểm tra trình độ: HAI HÀM THUẦN dùng chung cho Tư vấn lộ trình (guest.js), Chọn lộ trình (goal.js) và web giới thiệu (web chép nguyên file này), để một bài làm chỉ ra một kết quả.
+     Đề: G.test.sets = [{ id, exam (trống = mọi kỳ thi), name, cut?, questions: [{q,o,a}] }]; còn đọc dạng cũ (mảng các mảng câu, test.questions). Kỳ thi có đề riêng thì chỉ lấy đề riêng */
+  A.goalTestSets = (G, ex) => {
+    const T = (G || {}).test || {}, up = (x) => String(x || '').trim().toUpperCase(), Q = (L) => (L || []).filter((q) => q && q.q && Array.isArray(q.o));
+    const L = (Array.isArray(T.sets) && T.sets.length ? T.sets : T.questions ? [{ id: 'mau', name: 'Đề mẫu', questions: T.questions }] : A.GOAL_TEST_SETS || [])
+      .map((x) => (Array.isArray(x) ? { questions: x } : x || {})).map((x, i) => Object.assign({}, x, { id: String(x.id || i), questions: Q(x.questions) })).filter((x) => x.questions.length);
+    const own = L.filter((x) => up(x.exam) === up(ex)), all = L.filter((x) => !up(x.exam)); return own.length ? own : all;
+  };
+  /* Xếp bậc: cut của đề (mỗi mốc % một bậc) nếu có; không thì test.cut cho thang 3 bậc; thang dài hơn (TOEIC) chia đều từ 40% (Fable duyệt chéo 22/12/2026).
+     ans = { số thứ tự câu: số thứ tự đáp án }. Trả { ok, n, L: [mã bậc, tên bậc, ...] } */
+  A.goalTestLevel = (G, D, ex, set, ans) => {
+    const QS = (set || {}).questions || [], ok = QS.filter((q, i) => (ans || {})[i] === +q.a).length, LD = A.goalLadder(G, D, ex), r = ok / Math.max(1, QS.length) * 100;
+    const c = Array.isArray((set || {}).cut) ? set.cut : LD.length > 3 ? LD.slice(1).map((x, i) => Math.round(40 + i * 55 / (LD.length - 1))) : (((G || {}).test || {}).cut || [40, 75]);
+    return { ok, n: QS.length, L: LD[Math.min(LD.length - 1, c.filter((x) => r >= x).length)] || LD[0] };
+  };
 })(window.App = window.App || {});
