@@ -2,13 +2,42 @@
   "ten": "Thi thử APTIS có đồng hồ",
   "vai": "hoc-vien",
   "duong": "#/thi-thu",
-  "chuanBi": ["var c=App.findCourse('aptis-b1');c.owned=true;App.rerenderView&&App.rerenderView()", "document.querySelector('[data-ex=APTIS]').click()", "[...document.querySelectorAll('main a')].find(a=>/Vào thi/.test(a.textContent)).click()"],
+  "chuanBi": [
+    "var c=App.findCourse('aptis-b1');c.owned=true;App.rerenderView&&App.rerenderView()",
+    "document.querySelector('[data-ex=APTIS]').click()",
+    "[...document.querySelectorAll('main a')].find(a=>/Vào thi/.test(a.textContent)).click()"
+  ],
   "buoc": [
-    {"noi": "Đề thi thử APTIS có đủ *5 phần thi*."},
-    {"cham": "button:has-text('Bắt đầu thi')", "veDau": true, "sau": 0.7},
-    {"noi": "Vào thi là *đồng hồ chạy*."},
-    {"nhin": ".exam-bar .timer", "phong": 1.45, "chi": "ngang"},
-    {"cho": 0.5},
-    {"cham": ".opts >> nth=0 >> button.opt >> nth=1", "sau": 1}
+    {
+      "noi": "Đề thi thử APTIS có đủ *5 phần thi*."
+    },
+    {
+      "nhin": ".mk-rows"
+    },
+    {
+      "cho": 1.2
+    },
+    {
+      "lam": [
+        "button:has-text('Bắt đầu thi')"
+      ],
+      "sau": 0.1,
+      "veDau": true
+    },
+    {
+      "noi": "Vào thi là *đồng hồ chạy*."
+    },
+    {
+      "nhin": ".exam-bar .timer",
+      "phong": 1.12,
+      "chi": "ngang"
+    },
+    {
+      "cho": 0.5
+    },
+    {
+      "cham": ".opts >> nth=0 >> button.opt >> nth=1",
+      "sau": 1
+    }
   ]
 }

@@ -24,6 +24,7 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 | Khối uy tín & hỏi đáp › Khối Đăng ký cuối trang | Nhãn Gọi điện, Nhắn tin, Email | `sections.dang-ky.*Label` |
 | Khối giới thiệu app › Học thử | Thẻ **Nhãn và nút trong lúc làm**: nhãn 7 kiểu câu, chữ trên thẻ lật, ô ghép câu, nút Kiểm tra, Tiếp tục, chữ ở màn xong, nút Zalo khi hết lượt | `game.tags.*`, `game.flipHint, orderPh, checkBtn, nextBtn, statCombo, statHearts, btnZalo` |
 | Khối giới thiệu app › Học thử, Tính năng chi tiết | Dòng mời bấm thử trên khung Học thử; chữ dưới thẻ vuốt ngang trên điện thoại | `game.hint`, `ui.swipeHint` |
+| Khối giới thiệu app › Video giới thiệu (22/12/2026) | Tiêu đề khối, nút Làm thử, dòng thời lượng, tên nút phát / dừng, phụ đề từng cảnh, câu kết từng video | `videos.*`, `ui.vdTry, vdLen, vdPlay, vdPause` |
 | Cài đặt › Số liệu hiển thị | Thẻ **Chữ cạnh số liệu** (dải 4 con số đầu trang) | `counts.labels.*` |
 | Cài đặt › Menu và chân trang | Tiêu đề cột Khóa học, Liên hệ, liên kết Mở app học; thẻ **Logo và biểu tượng tab** (tải ảnh lên, xem `docs/anh-tai-len.md`) | `footer.*`, `settings.logo`, `settings.favicon` |
 

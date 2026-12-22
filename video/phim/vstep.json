@@ -1,6 +1,13 @@
 {
   "ten": "Luyện VSTEP trên app",
   "o": "Trang VSTEP, landing VSTEP",
-  "canh": ["thi-thu-vstep", "doc-hieu", "so-cau-sai"],
-  "ket": { "chu": "Làm thử câu *VSTEP* ngay trên web" }
+  "canh": [
+    "thi-thu-vstep",
+    "ket-qua-thi",
+    "doc-hieu",
+    "so-cau-sai"
+  ],
+  "ket": {
+    "chu": "Làm thử câu *VSTEP* ngay trên web"
+  }
 }

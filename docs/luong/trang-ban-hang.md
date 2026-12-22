@@ -93,6 +93,7 @@ Danh sách kỳ thi: `EXS` trong `render.js` (và `EXS` trong `assets/admin/admi
 | Kỳ thi đang mở dần | `exams.<kỳ thi>.byOpen`: thẻ khóa ghi "Đã mở {so}/{tong} buổi" hoặc "Sắp mở", nút "Hỏi lịch mở khóa", popup nhắc trước khi gửi, JSON-LD `PreOrder`. Số buổi: `courses[].open` (app đang có) |
 | Chữ chung nhưng một kỳ thi cần câu khác | `exams.<kỳ thi>.over` = danh sách `{ k: đường dẫn chữ chung, v: câu riêng, n: tên gợi nhớ }`, `examPage` thay tạm lúc dựng trang đó |
 | Ẩn khối trên một trang kỳ thi | `exams.<kỳ thi>.hide` (mã khối trong `sections`); câu hỏi đáp chung: ô `skip` |
+| Khối Video giới thiệu (trang chủ, trang kỳ thi, landing) | `videos.*` trong `noi-dung.json`, `phimSec`, `lanVideo` trong `render.js`, `.vd` trong `site.css`, `[data-vd]` trong `site.js`; `docs/video.md` |
 | Khối Video tương tác | `exams.<kỳ thi>.video`, `videoSec` trong `render.js`; clip `video-toeic-dien-thoai` |
 | Landing không chọn kỳ thi | Chỉ nói, chỉ cộng số liệu các kỳ thi `BASE` (`LANST`) |
 

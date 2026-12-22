@@ -1,0 +1,31 @@
+{
+  "ten": "Làm một câu trong buổi học APTIS",
+  "vai": "hoc-vien",
+  "duong": "#/khoa-hoc",
+  "chuanBi": [
+    "App.findCourse('aptis-b1').owned=true;location.hash='#/khoa-hoc/aptis-b1/buoi-1'",
+    "document.querySelector('[data-act=unlockall]').click()",
+    "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-3'"
+  ],
+  "mo": "main .card.quiz",
+  "buoc": [
+    {
+      "noi": "Mỗi buổi có phần ngữ pháp *kèm câu làm ngay*."
+    },
+    {
+      "cham": ".quiz .opt >> nth=1",
+      "sau": 0.3
+    },
+    {
+      "cham": "[data-act=check]",
+      "sau": 0.6
+    },
+    {
+      "noi": "Chọn sai, app *giải thích vì sao*."
+    },
+    {
+      "cho": 2
+    }
+  ],
+  "moPhong": 1.7
+}

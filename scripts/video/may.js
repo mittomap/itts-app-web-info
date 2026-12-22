@@ -47,13 +47,13 @@ async function chayCanh(browser, o) {
     const S = (f, a) => p.evaluate(f, a);
     await S(() => document.fonts.ready.then(() => Promise.all(['600 27px Lexend', '700 27px Lexend'].map((x) => document.fonts.load(x, 'ăơạ a')))));
     if (ra) {
-      ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-vf', `scale=${kho === 'ngang' ? '1600:900:flags=lanczos:' : ''}out_color_matrix=bt709:out_range=tv,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-g', '150', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-video_track_timescale', '15360', '-an', ra], { stdio: ['pipe', 'inherit', 'inherit'] });
+      ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-vf', `scale=${kho === 'ngang' ? '1600:900:flags=lanczos:' : ''}out_color_matrix=bt709:out_range=tv,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-g', '150', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-video_track_timescale', '15360', '-an', ra], { stdio: ['pipe', 'inherit', 'inherit'] });
       ff.xong = new Promise((ok, ko) => { ff.on('close', (c) => (c ? ko(new Error('ffmpeg lỗi ' + c)) : ok())); ff.on('error', ko); }); ff.xong.catch(() => {}); ff.stdin.on('error', () => {}); ff.setMaxListeners(0); ff.stdin.setMaxListeners(0);
     }
     /* Một khung hình. im = nhích thời gian mà không ghi vào video */
     const khung = async (im) => {
       await p.clock.runFor(1000 / FPS);
-      const muc = await S((dt) => SK.tick(dt), DT);
+      const muc = await S(([dt, im]) => { SK.dungTroi = im; return SK.tick(dt); }, [DT, !!im]);
       if (im) { cuoi = null; return; }
       if (ra) {
         if (!cuoi || muc === 2 || (muc === 1 && soKhung % 2 === 0)) { cuoi = await p.screenshot({ type: 'jpeg', quality: 93 }); soChup++; }
@@ -84,6 +84,7 @@ async function chayCanh(browser, o) {
         else if (/^#\//.test(c)) await mo(c); else await F().evaluate((x) => { (0, eval)(x); }, c);
         await cho(.8, true);
       }
+      if (canh.kieu) await F().evaluate((q) => { const s = document.createElement('style'); s.textContent = q; document.head.appendChild(s); }, canh.kieu);
       if (canh.an) await F().evaluate((q) => { const s = document.createElement('style'); s.textContent = q + '{display:none!important}'; document.head.appendChild(s); }, [].concat(canh.an).join(','));
       /* ---- Công cụ cho các bước ---- */
       const tim = async (sel, buoc) => { const l = F().locator(sel).filter({ visible: true }).first(); if (!(await l.count())) throw new Error(`không thấy "${sel}"`); return l; };
@@ -94,10 +95,10 @@ async function chayCanh(browser, o) {
         const xa = await c.evaluate((o) => Math.abs(o.den - o.tu)); if (xa < 6) return; const n = Math.round(FPS * (dai || Math.min(1.5, .55 + xa / 900)));
         for (let i = 1; i <= n; i++) { await c.evaluate((o, k) => { const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; o.g.scrollTop = o.tu + (o.den - o.tu) * e; }, i / n); await khung(); }
       };
-      const may = async (r, phong) => { const doi = await S(([r, phong]) => { const s0 = SK.macDinh, vua = r ? Math.min((SK.vw - 60) / r.w, (SK.vh - 40) / r.h) : s0; const s = phong ? SK.nho * phong : Math.max(SK.nho, Math.min(SK.kho === 'doc' ? 1.25 : 1.35, vua)); const m = r ? SK.ke(r.x + r.w / 2, r.y + r.h / 2, s) : SK.ke(0, 0, s0, true); const c = SK.cam, xa = Math.hypot(m.x - c.x, m.y - c.y) + Math.abs(m.s - c.s) * 400; if (xa < 8) return 0; const d = Math.min(1.25, .7 + xa / 900); SK.may(m, d); return d; }, [r, phong]); if (doi) await cho(doi + .05); };
+      const may = async (r, phong) => { const doi = await S(([r, phong]) => { const s0 = SK.macDinh, vua = r ? Math.min((SK.vw - 60) / r.w, (SK.vh - 40) / r.h) : s0; const s = phong ? SK.nho * phong : Math.max(SK.nho, Math.min(SK.kho === 'doc' ? 1.25 : 1.35, vua)); const m = r ? SK.ke(r.x + r.w / 2, r.y + Math.min(r.h / 2, SK.vh / 2 / s - 14), s) : SK.ke(0, 0, s0, true); const c = SK.cam, xa = Math.hypot(m.x - c.x, m.y - c.y) + Math.abs(m.s - c.s) * 400; if (xa < 8) return 0; const d = Math.min(1.25, .7 + xa / 900); SK.may(m, d); return d; }, [r, phong]); if (doi) await cho(doi + .05); };
       /* Đặt máy ngay vào một chỗ, không lia: mở cảnh hoặc cắt cảnh */
-      const dungMay = async (l, phong) => { await l.evaluate((e) => { const r = e.getBoundingClientRect(); if (r.y < 60 || r.bottom > innerHeight - 90) document.scrollingElement.scrollTop += r.y - innerHeight * .16; }); const r = await khungCua(l);
-        await S(([r, f]) => { SK.cam = SK.ke(r.x + r.w / 2, r.y + Math.min(r.h, 420) / 2, f ? SK.nho * f : SK.kho === 'doc' ? SK.macDinh : Math.max(SK.nho, Math.min(1.35, (SK.vw - 60) / r.w))); SK.ve(); }, [r, phong]); };
+      const dungMay = async (l, phong, vi) => { await l.evaluate((e, vi) => { const r = e.getBoundingClientRect(); if (vi || r.y < 60 || r.bottom > innerHeight - 90) document.scrollingElement.scrollTop += r.y - innerHeight * (vi || .16); }, vi); const r = await khungCua(l);
+        await S(([r, f]) => { const s = f ? SK.nho * f : SK.kho === 'doc' ? SK.macDinh : Math.max(SK.nho, Math.min(1.35, (SK.vw - 60) / r.w)); SK.dat(SK.ke(r.x + r.w / 2, r.y + Math.min(r.h / 2, SK.vh / 2 / s - 14), s)); SK.ve(); }, [r, phong]); };
       /* Chỗ sắp chạm phải nằm trong hình: khuất trong app thì cuộn, khuất vì máy đang phóng thì lia máy */
       const dua = async (l) => {
         let r = await khungCua(l); const day = kho === 'doc' ? 90 : 20;
@@ -110,7 +111,7 @@ async function chayCanh(browser, o) {
       /* Câu đang hiện phải ở trên màn đủ thời gian đọc, và kết quả thao tác cuối được giữ thêm một nhịp */
       const docXong = async () => { if (!noi) return; await cho(Math.max(0, noi.can - (t - noi.tu), .9 - (t - saoThaoTac))); };
       const ketCau = async () => { if (!noi) return; await docXong(); await S(() => SK.phude(null, false)); noi.den = t; phuDe.push(noi); noi = null; await cho(.3); };
-      const docTruoc = async () => { if (noi && !noi.da) { noi.da = 1; await cho(noi.can * .55 - (t - noi.tu)); } };
+      const docTruoc = async () => { if (noi && !noi.da) { noi.da = 1; await cho(noi.can * (dau && !phuDe.length ? .4 : .55) - (t - noi.tu)); } };
       const tuTu = async (l) => { await docTruoc(); const r = await dua(l); const x = r.x + (r.w > 260 && r.h > 34 ? r.w * .8 : r.w * .5), y = r.y + Math.min(r.h / 2, 60);
         const xa = await S(([x, y, c]) => { const d = Math.hypot(x - SK.tro.x, y - SK.tro.y), s = Math.max(.42, Math.min(.95, .3 + d / 900)); SK.hienTro(1); SK.di(x, y, s, c); return s; }, [x, y, .09 * (lech = -lech)]); await cho(xa + .22); return [x, y]; };
       const buocs = {
@@ -119,9 +120,9 @@ async function chayCanh(browser, o) {
           const loi = await l.evaluate((e, [x, y]) => { const d = document.elementFromPoint(x, y); if (!d || !(e.contains(d) || d.contains(e))) return d ? d.className || d.tagName : 'ngoài màn'; const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, view: window, button: 0 }; for (const k of ['pointerdown', 'mousedown', 'pointerup', 'mouseup']) d.dispatchEvent(new (/^p/.test(k) ? PointerEvent : MouseEvent)(k, o)); (e.contains(d) ? d : e).dispatchEvent(new MouseEvent('click', o)); if (e.matches('input,textarea')) e.focus(); return ''; }, [x, y]);
           if (loi) throw new Error(`"${b.cham}" bị che bởi "${loi}"`); saoThaoTac = t;
           /* veDau: bấm xong app sang màn khác thì cắt thẳng về đầu trang, như một cú cắt cảnh */
-          if (b.veDau) { await F().evaluate(() => scrollTo(0, 0)); await S(() => { SK.tw = SK.tw.filter((w) => 0); SK.tro.an = 1; SK.tro.song = null; SK.tro.o = 0; SK.cam = SK.ke(0, 0, SK.macDinh, true); SK.ve(); });
-            if (typeof b.veDau === 'string') { const l2 = await tim(b.veDau); await dungMay(l2, b.phong); } }
-          else if (ke && !ke.cham && !ke.go && !ke.noi) await S(() => SK.hienTro(0));
+          if (b.veDau) { await F().evaluate(() => scrollTo(0, 0)); await S(() => { SK.tw = SK.tw.filter((w) => 0); SK.tro.an = 1; SK.tro.song = null; SK.tro.o = 0; SK.dat(SK.ke(0, 0, SK.macDinh, true)); SK.ve(); });
+            if (typeof b.veDau === 'string') { const l2 = await tim(b.veDau); await dungMay(l2, kho === 'ngang' ? b.phong : 0, b.vi); } }
+          else if (!ke || (!ke.cham && !ke.go)) { await cho(.35); await S(() => SK.hienTro(0)); }
           await cho(b.sau == null ? .75 : b.sau); },
         go: async (b) => { const l = await tim(b.go); await tuTu(l); await S(() => SK.bam()); await l.evaluate((e) => e.focus()); await cho(.3); let i = 0; for (const c of b.chu) { await l.evaluate((e, c) => { const P = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement; Object.getOwnPropertyDescriptor(P.prototype, 'value').set.call(e, e.value + c); e.dispatchEvent(new InputEvent('input', { bubbles: true, data: c })); }, c); await cho([.07, .1, .05, .13, .08][i++ % 5] + (c === ' ' ? .06 : 0)); } saoThaoTac = t; await cho(.4); },
         cuon: async (b) => { const l = await tim(b.cuon); await docTruoc(); await S(() => SK.hienTro(0)); await cuonToi(l, b.vi == null ? .18 : b.vi); saoThaoTac = t; await cho(.3); },
@@ -130,22 +131,22 @@ async function chayCanh(browser, o) {
         cho: async (b) => cho(b.cho, b.bo),
         doi: async (b) => { const het = b.toiDa || 20; for (let s = 0; s < het; s += .2) { if (await F().locator(b.doi).filter({ visible: true }).count()) { await cho(.3); return; } await cho(.2, b.bo); } throw new Error(`đợi ${het} giây không thấy "${b.doi}"`); },
         /* Làm nhanh vài thao tác lặp lại mà không quay (cắt cảnh) */
-        lam: async (b) => { await cho(.25); for (const q of b.lam) { const l = await tim(q); await l.evaluate((e) => e.click()); await cho(.5, true); } saoThaoTac = t; await cho(b.sau == null ? .5 : b.sau); },
+        lam: async (b) => { await cho(.25); for (const q of b.lam) { const l = await tim(q); await l.evaluate((e) => e.click()); await cho(.5, true); } if (b.veDau) { await F().evaluate(() => scrollTo(0, 0)); await S(() => { SK.dat(SK.ke(0, 0, SK.macDinh, true)); SK.ve(); }); } saoThaoTac = t; await cho(b.sau == null ? .5 : b.sau); },
         js: async (b) => { await F().evaluate((x) => { (0, eval)(x); }, b.js); await cho(b.sau || .1, true); }
       };
       const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'toan', 'doi', 'lam', 'js', 'cho'];
       const B = canh.buoc.filter((b) => !b.chi || b.chi === kho);
-      if (canh.mo) await dungMay(await tim(canh.mo), canh.moPhong);
+      if (canh.mo) await dungMay(await tim(canh.mo), kho === 'ngang' ? canh.moPhong : 0, canh.moVi);
       if (dau) { /* khung đầu video: cửa sổ và phụ đề hiện sẵn, trùng ảnh bìa */ const n = B[0]; if (n && n.noi) await S((h) => { SK.phude(h, true); SK.dong(1); }, chuHtml(n.noi)); }
-      else { await S(() => { SK.vao = 0; SK.ve(); SK.mo(1); }); await cho(.55); }
+      else { await S(() => { SK.vao = 0; SK.ve(); SK.mo(1); }); await cho(.2); }
       for (let i = 0; i < B.length; i++) {
         const b = B[i]; ke = B[i + 1]; const v = VIEC.find((k) => b[k] != null); if (!v) throw new Error(`bước ${i + 1}: không hiểu ${JSON.stringify(b)}`);
         try { await buocs[v](b); } catch (e) { e.buoc = `bước ${i + 1} (${v}: ${String(b[v]).slice(0, 80)})`; throw e; }
         await dau_van(`bước ${i + 1}: ${v}`);
       }
-      await docXong(); await S(() => { SK.hienTro(0); }); await cho(.2);
+      await docXong(); await S(() => { SK.hienTro(0); }); await cho(.1);
       if (noi) { noi.den = t + .2; phuDe.push(noi); }
-      await S(() => { SK.phude(null, false); SK.mo(0); }); await cho(.4);
+      await S(() => { SK.phude(null, false); SK.mo(0); }); await cho(.33);
     }
     if (ff) { ff.stdin.end(); await ff.xong; }
     return { dai: +t.toFixed(2), van, phuDe: phuDe.map((x) => ({ chu: x.chu.replace(/\*/g, ''), giay: +(x.den - x.tu).toFixed(2), tu: +x.tu.toFixed(2) })), soKhung, soChup, loiTrang };

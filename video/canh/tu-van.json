@@ -1,14 +1,43 @@
 {
   "ten": "Trả lời 5 câu, ra lộ trình",
   "vai": "khach",
-  "duong": "#/",
+  "duong": "#/tu-van",
+  "an": ".gx-buyc",
   "buoc": [
-    {"noi": "Bạn trả lời *5 câu*, mất khoảng một phút."},
-    {"cham": "[data-gf=exam][data-gv=VSTEP]", "sau": 0.5},
-    {"cham": "[data-gf=goal][data-gv=B2]", "sau": 0.4},
-    {"lam": ["[data-gf=when][data-gv='26']", "[data-gf=now][data-gv=A2]"], "sau": 0.4},
-    {"cham": "[data-gf=hpd][data-gv='1']", "sau": 0.5},
-    {"noi": "App xếp *các chặng* và số tuần cần học."},
-    {"nhin": ".gx-res .gx-big >> xpath=..", "phong": 1.7, "chi": "ngang"}
+    {
+      "noi": "Bạn trả lời *5 câu*, mất khoảng một phút."
+    },
+    {
+      "cham": "[data-gf=exam][data-gv=VSTEP]",
+      "sau": 0.4
+    },
+    {
+      "cham": "[data-gf=goal][data-gv=B2]",
+      "sau": 0.4
+    },
+    {
+      "cham": "[data-gf=when][data-gv='26']",
+      "sau": 0.4
+    },
+    {
+      "cham": "[data-gf=now][data-gv=A2]",
+      "sau": 0.4
+    },
+    {
+      "cham": "[data-gf=hpd][data-gv='1']",
+      "sau": 0.3,
+      "veDau": true
+    },
+    {
+      "noi": "App xếp *các chặng* và số tuần cần học."
+    },
+    {
+      "nhin": ".gx-res .gx-big >> xpath=..",
+      "phong": 1.75,
+      "chi": "ngang"
+    },
+    {
+      "cho": 0.8
+    }
   ]
 }

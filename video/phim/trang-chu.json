@@ -1,6 +1,14 @@
 {
   "ten": "Xem app trong một phút",
   "o": "Trang chủ, landing chung",
-  "canh": ["tu-van", "lam-cau", "thi-thu-vstep", "so-cau-sai"],
-  "ket": { "chu": "Làm thử *miễn phí* ngay trên web" }
+  "canh": [
+    "tu-van",
+    "lam-cau",
+    "thi-thu-vstep",
+    "ket-qua-thi",
+    "so-cau-sai"
+  ],
+  "ket": {
+    "chu": "Làm thử *miễn phí* ngay trên web"
+  }
 }

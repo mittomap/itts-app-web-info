@@ -45,6 +45,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 ```bash
 node scripts/sync-from-app.js ../ITTs-Appweb   # dữ liệu + ảnh (thêm --chi-du-lieu nếu không cần chụp ảnh, --chi-the nếu chỉ chụp thẻ cắt cận)
 node scripts/og-image.js                         # ảnh chia sẻ 1200x630 cho Facebook, Zalo (chữ từ noi-dung.json; --thu DIR: trang chủ ở 3 kiểu)
+node scripts/video/dung.js ../ITTs-Appweb       # video giới thiệu: chỉ quay lại cảnh đã đổi (docs/video.md)
 node scripts/record-clips.js ../ITTs-Appweb     # quay lại 11 clip thao tác (cần ffmpeg; thêm tên clip để quay một clip)
 node scripts/build.js                            # dựng các trang HTML, sitemap, robots
 node scripts/kiem-tra.js                         # BẮT BUỘC trước khi đẩy: mở mọi trang web và khung xem trước của Quản trị web (máy tính + điện thoại)

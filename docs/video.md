@@ -32,15 +32,15 @@ Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc 
 | `vai` | `khach` (chưa đăng nhập) hoặc `hoc-vien` (học viên mẫu) |
 | `trang` | Trang khác của app, vd `admin.html`, `mentor.html`. Bỏ trống là app học viên |
 | `chuanBi` | Việc làm trước khi quay: đoạn JS, đường dẫn `#/...`, hoặc `lo-trinh-vua-suc` |
-| `mo`, `moPhong` | Mở cảnh bằng cận cảnh một chỗ |
-| `an` | Ẩn thứ che màn (bộ chọn CSS) |
+| `mo`, `moPhong`, `moVi` | Mở cảnh bằng cận cảnh một chỗ; độ phóng (chỉ khổ ngang); chỗ đó nằm ở mấy phần chiều cao màn (0.3 khi đầu trang có thanh dính che mất) |
+| `an` | Ẩn thứ che màn (bộ chọn CSS). Thông báo nổi của app đã ẩn sẵn |
 
 Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-text('Bắt đầu thi')`). Thêm `"chi": "ngang"` hoặc `"chi": "doc"` thì bước đó chỉ có ở một khổ:
 
 | Bước | Làm gì |
 |---|---|
 | `noi` | Hiện câu phụ đề, tối đa 13 tiếng, `*chữ*` là tô đỏ. Bước đầu tiên của cảnh phải là `noi` |
-| `cham` | Đưa con trỏ tới rồi bấm. `sau`: số giây chờ xem kết quả. `veDau`: bấm xong sang màn khác thì cắt cảnh (`true` về đầu trang, hoặc bộ chọn để cắt thẳng tới đó) |
+| `cham` | Đưa con trỏ tới rồi bấm. `sau`: số giây chờ xem kết quả. `veDau`: bấm xong sang màn khác thì cắt cảnh (`true` về đầu trang, hoặc bộ chọn để cắt thẳng tới đó, kèm `phong`, `vi`) |
 | `go` + `chu` | Bấm vào ô rồi gõ từng chữ |
 | `cuon`, `nhin`, `toan` | Cuộn tới; máy quay tiến vào một chỗ (`phong` là độ phóng); lùi về toàn màn |
 | `doi`, `cho` | Đợi tới khi thấy; chờ số giây. Thêm `"bo": true` thì đoạn chờ không vào video |
@@ -55,6 +55,8 @@ Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, x
 - Mỗi câu ở trên màn ít nhất **1 giây + 0,36 giây mỗi tiếng** (khoảng 165 tiếng một phút, vì người xem vừa đọc vừa nhìn hình), không câu nào dưới 2,5 giây. Bản dọc thêm 15%.
 - Câu hiện trước, người xem đọc được hơn nửa câu thì thao tác mới bắt đầu. Kết quả thao tác được giữ gần 1 giây rồi mới sang câu khác.
 - Câu quá 13 tiếng thì kịch bản bị chặn. Câu nào hiện ngắn hơn luật thì `dung.js` báo lỗi, không dùng clip đó.
+- Câu nói tới thứ gì thì phóng vào đúng thứ đó ngay sau câu (`nhin`), giữ ít nhất 2 giây. Lúc giữ hình, máy vẫn tiến rất chậm nên không có cảnh đứng yên.
+- Không để giá tiền, nút mua lọt vào khung (`an`): giá đổi thì video nói sai. Dòng "Video mẫu, giọng đọc máy" nằm sẵn trong bài giảng TOEIC mẫu thì để nguyên, vì đó là sự thật; có buổi TOEIC thật thì đổi `duong` sang buổi đó.
 - Mỗi lúc một câu, nằm ở dải riêng, không che app. Viết theo `docs/giong-van.md`.
 
 ## Khi một cảnh hỏng

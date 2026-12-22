@@ -865,17 +865,18 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
     /* Các khối giữa trang, dùng chung cho trang chủ và trang kỳ thi */
     /* Khối Video tương tác (exams.<kỳ thi>.video): cách học của kỳ thi học bằng video, hiện nay là TOEIC */
     const videoSec = (ex) => { const V = XC().video, k = `exams.${ex}.video`; if (!V || V.on === false) return '';
-      return `<section class="sec" id="video-tuong-tac"><div class="wrap"><div class="sec-h rv"><div class="eyebrow"${K(k + '.eyebrow')}>${T(V.eyebrow)}</div><h2${K(k + '.h2')}>${T(V.h2)}</h2>${V.p ? `<p${K(k + '.p')}>${T(V.p)}</p>` : ''}</div><div class="feat vt-feat"><ol class="gd-steps">${(V.steps || []).map((x, i) => `<li class="card rv"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><h3${K(`${k}.steps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`${k}.steps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}${V.btn && !PRE_LAUNCH ? `<li class="vt-act"><a class="btn b-o" href="${esc(appLink(V.hash || '#/'))}" data-track="app" rel="noopener">${ic('play', 18)}<span${K(k + '.btn')}>${T(V.btn)}</span></a>${V.btnNote ? `<small class="muted"${K(k + '.btnNote')}>${T(V.btnNote)}</small>` : ''}</li>` : ''}</ol>${V.img ? `<div class="pic">${stage(device(V.img, V.alt || V.h2), '', devOf(V.img) === 'laptop' ? 'lap' : 'ph')}</div>` : ''}</div></div></section>`; };
+      return `<section class="sec" id="video-tuong-tac"><div class="wrap"><div class="sec-h rv"><div class="eyebrow"${K(k + '.eyebrow')}>${T(V.eyebrow)}</div><h2${K(k + '.h2')}>${T(V.h2)}</h2>${V.p ? `<p${K(k + '.p')}>${T(V.p)}</p>` : ''}</div><div class="feat vt-feat${phimOf(ex, ex.toLowerCase()) ? ' vt-chu' : ''}"><ol class="gd-steps">${(V.steps || []).map((x, i) => `<li class="card rv"><span class="ico ${esc(x.tone || '')}">${ic(x.icon || 'check', 22)}</span><div><h3${K(`${k}.steps.${i}.h`)}>${T(x.h)}</h3><p class="muted"${K(`${k}.steps.${i}.p`)}>${T(x.p)}</p></div></li>`).join('')}${V.btn && !PRE_LAUNCH ? `<li class="vt-act"><a class="btn b-o" href="${esc(appLink(V.hash || '#/'))}" data-track="app" rel="noopener">${ic('play', 18)}<span${K(k + '.btn')}>${T(V.btn)}</span></a>${V.btnNote ? `<small class="muted"${K(k + '.btnNote')}>${T(V.btnNote)}</small>` : ''}</li>` : ''}</ol>${V.img && !phimOf(ex, ex.toLowerCase()) ? `<div class="pic">${stage(device(V.img, V.alt || V.h2), '', devOf(V.img) === 'laptop' ? 'lap' : 'ph')}</div>` : ''}</div></div></section>`; };
     /* Video giới thiệu (22/12/2026): quay tự động từ app thật, máy tự quay lại khi app đổi. Kịch bản video/, máy quay scripts/video/, hướng dẫn docs/video.md.
        PHIM = src/video.json (build.js chỉ đưa vào video có đủ file). Chọn video cho từng trang: videos.cho (home, VSTEP, APTIS, TOEIC, lan-<đường dẫn>), "-" là không hiện. Không có video thì khối tự ẩn */
     const VD = C.videos || {}, PHIM = env.phim || {};
     const phimOf = (noi, def) => { const v = (VD.cho || {})[noi], F = VD.on === false || v === '-' ? null : PHIM[v && PHIM[v] ? v : def]; return F && F.ngang && F.doc ? F : null; };
-    const phimSec = (noi, def) => { const F = phimOf(noi, def); if (!F) return '';
+    const phimSec = (noi, def, coThu) => { const F = phimOf(noi, def); if (!F) return '';
       const u = (f) => `${PRE}assets/video/gt/${f}`, ph = P(U('ui.vdPlay', 'Phát video')), du = P(U('ui.vdPause', 'Dừng video'));
-      return `<section class="sec" id="video"><div class="wrap"><div class="sec-h rv"><h2${K('videos.h2')}>${T(VD.h2 || 'Xem app chạy thế nào')}</h2>${VD.p ? `<p${K('videos.p')}>${T(VD.p)}</p>` : ''}</div>
+      return `<section class="sec" id="video"><div class="wrap"><div class="sec-h rv"><h2${K('videos.h2')}>${T(VD.h2 || F.ten)}</h2>${VD.p ? `<p${K('videos.p')}>${T(VD.p)}</p>` : ''}</div>
 <div class="vd" data-vd><video muted loop playsinline preload="none" width="${F.ngang.w}" height="${F.ngang.h}" aria-label="${P(`${F.ten}. ${(F.cau || []).join(' ')}`)}" data-ngang="${u(F.ngang.tep)}" data-doc="${u(F.doc.tep)}" data-bia-ngang="${u(F.ngang.bia)}" data-bia-doc="${u(F.doc.biaNho)}"></video>
-<button type="button" class="vd-b" data-vd-b aria-label="${ph}" data-play="${ph}" data-pause="${du}"><svg class="i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg></button>
-<noscript><video controls playsinline preload="none" poster="${u(F.ngang.biaNho)}" src="${u(F.ngang.tep)}"></video></noscript></div></div></section>`; };
+<button type="button" class="vd-b" data-vd-b aria-label="${ph}" data-play="${ph}" data-pause="${du}"><svg class="i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg></button><i class="vd-p" data-vd-p></i>
+<noscript><video controls playsinline preload="none" poster="${u(F.ngang.biaNho)}" src="${u(F.ngang.tep)}"></video></noscript></div>
+<div class="vd-duoi">${coThu ? `<a class="btn b-f" href="#lam-thu"><span${K('ui.vdTry')}>${T(U('ui.vdTry', 'Làm thử miễn phí'))}</span></a>` : PRE_LAUNCH ? '' : `<a class="btn b-f" href="${esc(appLink('#/hoc-thu'))}" data-track="app" rel="noopener"><span${K('ui.vdTry')}>${T(U('ui.vdTry', 'Làm thử miễn phí'))}</span></a>`}<small class="muted" data-vd-len="${P(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng'))}">${esc(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng').replace('{giay}', Math.round(F.ngang.dai)))}</small></div></div></section>`; };
     const phimLd = (noi, def) => { const F = phimOf(noi, def); return F ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: F.ten, description: (F.cau || []).join(' '), thumbnailUrl: [`${site}assets/video/gt/${F.ngang.bia}`], uploadDate: F.ngang.ngay + 'T00:00:00+07:00', duration: `PT${Math.round(F.ngang.dai)}S`, contentUrl: `${site}assets/video/gt/${F.ngang.tep}` }] : []; };
     const middle = (ex) => [
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
@@ -980,7 +981,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
   ${heroPic(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', cutOf(H.imgCut, 'the/viec-hom-nay'))}
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}${H.by ? `<p class="by"${K('home.by')}>${ic('award', 18)}${T(H.by)}</p>` : ''}</div>
-${phimSec('home', 'trang-chu')}
+${phimSec('home', 'trang-chu', HASTRY)}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
 ${gameSec()}
 ${guideSec()}
@@ -1023,7 +1024,7 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
   ${heroPic(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', cutOf(X.imgCut, ex === 'VSTEP' ? 'the/de-thi' : ''))}
 </section></div></div>
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
-${phimSec(ex, ex.toLowerCase())}
+${phimSec(ex, ex.toLowerCase(), HASTRY)}
 ${videoSec(ex)}
 ${gameSec()}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + priceStrip() + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
@@ -1225,7 +1226,7 @@ ${lanEnd(ex)}`;
       'ky-thi': (e) => (e ? { ogShot: 'luyen-tap-' + e, ogShot2: 'thi-thu-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), 'thi-gap': (e) => (e ? { ogShot: 'thi-thu-' + e, ogShot2: 'luyen-tap-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }) };
     const OG_KEYS = ['shareTitle', 'shareDesc', 'ogTag', 'ogH', 'ogSub', 'ogShot', 'ogShot2'];
     /* Video giới thiệu trên landing: ngay dưới màn đầu; landing mà khối đầu tiên là lời hứa chính (thi gấp: tính lộ trình, học phí: bảng giá) thì đứng sau khối đó */
-    const lanVideo = (body, slug, ex) => { const h = phimSec('lan-' + slug, LS === 'buoi-hoc' ? 'buoi-hoc' : ex ? ex.toLowerCase() : 'trang-chu'); if (!h) return body;
+    const lanVideo = (body, slug, ex) => { const h = phimSec('lan-' + slug, LS === 'buoi-hoc' ? 'buoi-hoc' : ex ? ex.toLowerCase() : 'trang-chu', body.includes('id="lam-thu"')); if (!h) return body;
       let n = LS === 'thi-gap' || LS === 'hoc-phi' ? 1 : 0, at = -1; for (const m of body.matchAll(/<section class="sec[ "]/g)) if (n-- === 0) { at = m.index; break; } return at < 0 ? body + h : body.slice(0, at) + h + '\n' + body.slice(at); };
     const landing = (X, i, slug) => {
       LX = X; LI = i; LS = X.style;

@@ -2081,7 +2081,7 @@
  },
  "videos": {
   "on": true,
-  "h2": "Xem app chạy thế nào",
+  "h2": "",
   "p": "",
   "cho": {},
   "phuDe": {}
@@ -2382,7 +2382,11 @@
   "desc": "Trang bạn tìm không có."
  },
  "ui": {
-  "swipeHint": "Vuốt ngang để xem thêm"
+  "swipeHint": "Vuốt ngang để xem thêm",
+  "vdTry": "Làm thử miễn phí",
+  "vdLen": "Video dài {giay} giây, không có tiếng",
+  "vdPlay": "Phát video",
+  "vdPause": "Dừng video"
  },
  "cookie": {
   "text": "Trang web dùng cookie để đo lượt xem và hiệu quả quảng cáo.",

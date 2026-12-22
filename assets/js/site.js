@@ -154,6 +154,10 @@
     var chay = function () { if (dung || !gan || !xong) return; var p = v.play(); if (p && p.catch) p.catch(function () { nut(); }); };
     var chon = function () { if (!gan) return; var k = hep.matches ? 'doc' : 'ngang', src = v.dataset[k]; if (v._src === src) return; v._src = src; v.poster = k === 'doc' ? v.dataset.biaDoc : v.dataset.biaNgang; v.src = src; nut(); if (thay) chay(); };
     v.addEventListener('play', nut); v.addEventListener('pause', nut);
+    /* Vạch thời lượng ở mép dưới: người xem biết video còn bao lâu */
+    var vach = $('[data-vd-p]', box), dem = function () { if (v.duration) vach.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')'; if (!v.paused) requestAnimationFrame(dem); };
+    v.addEventListener('play', dem);
+    var dl = $('[data-vd-len]', box.parentNode); if (dl) v.addEventListener('loadedmetadata', function () { dl.textContent = dl.dataset.vdLen.replace('{giay}', Math.round(v.duration)); }); /* bản dọc dài hơn bản ngang vài giây */
     b.addEventListener('click', function () { if (v.paused) { dung = false; gan = xong = true; chon(); chay(); } else { dung = true; v.pause(); } });
     v.addEventListener('click', function () { b.click(); });
     if (hep.addEventListener) hep.addEventListener('change', chon);
