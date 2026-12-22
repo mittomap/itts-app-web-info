@@ -11,7 +11,7 @@
 
 **Thứ tự khi việc chạm nhiều nơi:** app đẩy xong → đồng bộ web (`node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu`, hoặc chạy tay `dong-bo-app.yml`; đẩy `main` web KHÔNG lấy lại dữ liệu app, tự chờ thì 8:00 sáng hôm sau) → `kiem-tra.js` → fanpage `kiem-tra-fanpage.js`. Kiểm trước khi đồng bộ thì so dữ liệu cũ với dữ liệu cũ, báo ok giả.
 
-**Mẫu báo cáo** (chép vào tin báo xong). Quy định của anh (17/12/2026): **mỗi lần báo kết quả phải kèm ảnh trước và sau, chụp thật, đặt cạnh nhau**.
+**Mẫu báo cáo** (chép vào tin báo xong). Quy định của anh (17/12/2026): **mỗi lần báo kết quả (trừ sửa rất nhỏ, CLAUDE.md mục "Mời người duyệt") phải kèm ảnh trước và sau, chụp thật, đặt cạnh nhau**.
 ```
 Đã đồng bộ kèm theo: <việc kèm đã tự làm: clip ..., ảnh ..., SEO/og ..., đo lường ..., giá ..., tour/Sổ tay ...>
 Việc kèm theo (docs/checklist-dong-bo.md): đã làm B/C: <dòng...>; không áp dụng: <dòng> vì <...>
@@ -28,7 +28,7 @@ docs đã sửa: <danh sách file>
 | `node scripts/build.js` rồi `node scripts/kiem-tra.js` (gồm `kiem-tra-seo.js`) | in `all passed`; commit cả file sinh ra |
 | `git push origin HEAD:main`; workflow `dong-bo-app.yml` tự dựng ảnh chia sẻ, kiểm, đăng Vercel. Không `vercel --prod` tay | xem lượt workflow xanh; sau khi đăng `curl -sI https://thetutors.edu.vn/<trang>` 200 |
 | Cập nhật README (mục tương ứng) / `docs/`; đổi cấu trúc thì file luồng trong `docs/luong/` (+ `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) | báo cáo liệt kê **file docs đã sửa** |
-| Thay đổi giao diện: chụp **máy tính + điện thoại**, tự xem tận mắt; **người duyệt độc lập** (subagent mới) soát; chuyên gia đúng lĩnh vực góp ý | docs/09 repo app (`float-audit.js` 0,3s/1s/3s, 5 cỡ màn, vai khách + admin) |
+| Thay đổi giao diện (trừ sửa rất nhỏ, CLAUDE.md mục "Mời người duyệt"): chụp **máy tính + điện thoại**, tự xem tận mắt; **người duyệt độc lập** (subagent mới) soát; chuyên gia đúng lĩnh vực góp ý | docs/09 repo app (`float-audit.js` 0,3s/1s/3s, 5 cỡ màn, vai khách + admin) |
 
 Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày rà README, docs/ và bảng theo dõi cho khớp web thật.
 
