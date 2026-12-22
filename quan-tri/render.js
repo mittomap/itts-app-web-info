@@ -13,33 +13,33 @@
   const LAN_STYLE = { nhanh: 'Đăng ký nhanh', 'buoi-hoc': 'Kể một buổi học', 'hoc-phi': 'Học phí, so sánh gói', 'ky-thi': 'Tập trung một kỳ thi', 'thi-gap': 'Thi gấp' };
   const LAN_STYLE_D = { nhanh: 'form đăng ký ngay màn đầu, rồi vài điểm mạnh của app', 'buoi-hoc': 'kể từng bước một buổi học trong một khung bấm chuyển, mỗi bước một ảnh chụp app', 'hoc-phi': 'thẻ gói nên chọn, 3 thẻ giá, bảng so sánh, tính học phí', 'ky-thi': 'các khóa, làm thử, học phí, rồi quy đổi điểm (VSTEP) và cấu trúc đề của một kỳ thi', 'thi-gap': 'ô ngày thi ngay màn đầu, rồi tính lộ trình, khóa, học phí' };
   const LAN_DEF = {
-    _: { eyebrow: 'Luyện thi {exOr} trên app ITTs', faqH2: 'Hỏi nhanh', endEyebrow: '', endH2: 'Chưa biết chọn khóa nào?', endP: 'Để lại số điện thoại, tư vấn viên nhắn Zalo giúp bạn chọn khóa vừa trình độ và kịp ngày thi.', btn: 'Nhận tư vấn miễn phí', barBtn: 'Đăng ký học', faqPick: [1, 10, 5] },
+    _: { eyebrow: '', faqH2: 'Hỏi nhanh', endEyebrow: '', endH2: 'Chưa biết chọn khóa nào?', endP: 'Để lại số điện thoại, tư vấn viên nhắn Zalo giúp bạn chọn khóa vừa trình độ và kịp ngày thi.', btn: 'Nhận tư vấn miễn phí', barBtn: 'Đăng ký học', faqPick: [1, 10, 5] },
     nhanh: { name: 'Đăng ký nhanh', shareTitle: 'Cần chứng chỉ B1, B2? Chọn đúng khóa ngay từ đầu', shareDesc: 'Tư vấn viên gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.', ogTag: 'Tư vấn chọn khóa', ogH: 'Cần *B1, B2*? Chọn đúng khóa ngay từ đầu', ogSub: 'Khóa vừa trình độ · Kịp ngày thi · Không ép mua', seoTitle: 'Luyện thi VSTEP, APTIS trên app: nhận tư vấn miễn phí | The Tutors', seoDesc: 'Để lại số điện thoại, tư vấn viên The Tutors nhắn Zalo giúp bạn chọn đúng khóa VSTEP, APTIS theo trình độ và ngày thi. Học phí từ {leFrom} một khóa.',
-      eyebrow: 'Luyện thi VSTEP, APTIS trên app ITTs', h1: 'Cần *B1, B2*? Chọn đúng khóa ngay từ đầu', lead: 'Để lại số điện thoại, tư vấn viên sẽ nhắn Zalo và gợi ý khóa VSTEP, APTIS vừa trình độ, kịp ngày thi của bạn. Không mất phí, không ép mua.',
-      checks: ['{courses} khóa VSTEP, APTIS từ A2 đến B2', 'Mỗi khóa học thử miễn phí {trialSes} buổi đầu', 'Từ {leFrom} một khóa, trả một lần'],
+      eyebrow: '', h1: 'Cần *B1, B2*? Chọn đúng lộ trình', lead: 'Để lại số Zalo, tư vấn viên gợi ý lộ trình',
+      checks: [],
       formTitle: 'Nhận tư vấn chọn khóa', formSub: 'Chỉ cần tên và số điện thoại (có Zalo), các ô còn lại chọn nếu đã biết.',
       featEyebrow: '', featH2: 'Học trên app ITTs thế nào?', img: 'dien-thoai/buoi-hoc',
       feats: [{ icon: 'device', tone: '', img: 'dien-thoai/buoi-hoc', h: 'Mở link là học', p: 'Không cần cài đặt. Điện thoại hay máy tính đều học được, mỗi buổi chia thành nhiều phần ngắn.' }, { icon: 'redo', tone: 'b', img: 'dien-thoai/so-cau-sai', h: 'Câu sai tự gom lại', p: 'Làm sai câu nào, câu đó vào Sổ câu sai để ôn lại tới khi nhớ.' }, { icon: 'timer', tone: 'g', img: 'dien-thoai/thi-thu-{exImg}', h: 'Thi thử bấm giờ', p: 'Đề thi thử bấm giờ theo đúng cấu trúc và số lần được nghe của từng kỳ thi. Nghe, Đọc chấm ngay, có giải thích.' }],
       trustItems: ['Do giáo viên The Tutors biên soạn, trung tâm có {branches} cơ sở tại TP.HCM', 'Tư vấn viên nhắn Zalo xác nhận gói xong mới thanh toán', 'Chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)'], faqPick: [4, 1, 10, 5], lastAsk: 'Còn phân vân? Hỏi thẳng tư vấn viên.', lastBtn: 'Nhận tư vấn miễn phí' },
     'buoi-hoc': { name: 'Một buổi học', shareTitle: 'Bận cả ngày, tối về vẫn luyện thi VSTEP, APTIS được', shareDesc: 'Mở app là biết hôm nay học gì: buổi học chia thành nhiều phần ngắn, câu sai tự gom lại để làm lại.', ogTag: 'Một buổi học trên app', ogH: 'Bận cả ngày, tối về vẫn *luyện thi* được', ogSub: 'Buổi học chia phần ngắn · Học tiếp chỗ dừng · Câu sai tự gom lại', seoTitle: 'Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs', seoDesc: 'Mở app là biết hôm nay học gì: một buổi ngắn, đề luyện có giải thích, câu sai tự gom lại, thi thử bấm giờ. Xem một buổi học diễn ra thế nào.',
-      eyebrow: 'Một buổi học trên app ITTs', checks: ['Ngày mệt thì luyện nhanh 5 phút, vẫn giữ chuỗi ngày học', 'App chia việc theo ngày thi, không phải tự soạn lộ trình'], h1: 'Bận cả ngày, tối về vẫn luyện thi *VSTEP*, *APTIS* được', lead: 'Không cần đến lớp, không phải tự soạn lộ trình. Xem một buổi học trong app diễn ra thế nào, rồi tự quyết.', btn2: 'Xem một buổi học',
-      img: 'dien-thoai/trang-chu', heroSay: 'Tối nay mình học 1 buổi thôi nha!', stepsEyebrow: '', stepsH2: 'Một buổi học trong app', stepsP: 'Ảnh chụp thật từ app. Mỗi buổi chia thành nhiều phần ngắn, học trên điện thoại hay máy tính đều được.',
+      eyebrow: '', checks: [], h1: 'Bận cả ngày, tối vẫn luyện *VSTEP, APTIS*', lead: 'Mỗi buổi chia thành phần ngắn, học trên điện thoại', btn2: 'Xem một buổi học',
+      img: 'dien-thoai/trang-chu', stepsEyebrow: '', stepsH2: 'Một buổi học trong app', stepsP: 'Ảnh chụp thật từ app. Mỗi buổi chia thành nhiều phần ngắn, học trên điện thoại hay máy tính đều được.',
       steps: [{ t: 'Bước 1', h: 'Mở app, biết ngay hôm nay học gì', p: 'App chia sẵn việc mỗi ngày theo ngày thi của bạn, đếm ngược số ngày còn lại. Không phải tự đi tìm bài.', img: 'dien-thoai/lo-trinh' }, { t: 'Bước 2', h: 'Học theo từng chặng nhỏ, như chơi game', p: 'Từ vựng, ngữ pháp, kỹ năng xen nhau thành từng chặng nhỏ, có XP, combo và bạn đồng hành nhắc học.', img: 'dien-thoai/buoi-hoc' }, { t: 'Bước 3', h: 'Làm đề đúng dạng đề thi', p: 'Đề luyện Nghe, Đọc, Viết, Nói theo đúng cấu trúc kỳ thi. Nghe, Đọc chấm ngay và có giải thích; Viết, Nói có bài mẫu và tiêu chí để tự chấm.', img: 'dien-thoai/doc-hieu' }, { t: 'Bước 4', h: 'Ôn lại đúng câu mình sai', p: 'Câu sai tự gom vào Sổ câu sai. Lần sau mở app là ôn lại, tới khi làm đúng mới thôi.', img: 'dien-thoai/so-cau-sai' }, { t: 'Bước 5', h: 'Thi thử bấm giờ theo cấu trúc đề', p: 'Đề thi thử đủ kỹ năng, bấm giờ như thi thật. Biết mình đang ở mức nào, còn yếu phần nào.', img: 'dien-thoai/thi-thu-vstep' }],
       midAsk: 'Muốn học như vậy mỗi tối?', midBtn: 'Đăng ký học', gameH2: 'Làm thử vài câu trước khi đăng ký', faqPick: [1, 4, 3, 10, 5], endH2: 'Học thử buổi đầu, thấy hợp rồi hãy đăng ký', endP: 'Để lại số điện thoại, tư vấn viên nhắn Zalo giúp bạn chọn khóa và chỉ cách vào học thử buổi đầu.' },
-    'hoc-phi': { name: 'Học phí', shareTitle: 'Học phí luyện thi VSTEP, APTIS: 3 gói, từ {leFrom} một khóa', shareDesc: 'Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần cho cả thời hạn học.', ogTag: 'Học phí VSTEP, APTIS', ogH: '3 gói học phí, từ *{leFrom}* một khóa', ogSub: 'Trả một lần · Tư vấn xác nhận rồi mới trả', seoTitle: 'Học phí luyện thi VSTEP, APTIS từ {leFrom} một khóa | App ITTs', seoDesc: 'So sánh 3 gói: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên nhắn Zalo xác nhận gói rồi mới thanh toán.',
-      eyebrow: 'Học phí rõ ràng, trả một lần', h1: 'Luyện thi *VSTEP*, *APTIS* từ {leFrom} một khóa', lead: 'Ba gói, giá ghi rõ, trả một lần cho cả thời hạn. Học thử buổi đầu rồi mới quyết, tư vấn viên nhắn Zalo xác nhận gói xong bạn mới thanh toán.', btn: 'Chọn gói học', btn2: 'So sánh 3 gói',
-      checks: ['Trả một lần, học trong {thangLe} hoặc {thangLeDai} tháng', 'Học phí không hoàn lại; chọn nhầm bậc được đổi khóa trong 7 ngày (chưa học quá 3 buổi)', 'Muốn có người hỏi bài, chữa bài ngắn thì thêm Mentor, không bắt buộc'],
+    'hoc-phi': { name: 'Học phí', shareTitle: 'Học phí luyện thi VSTEP, APTIS: 3 gói, từ {leFrom} một khóa', shareDesc: 'Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần cho cả thời hạn học.', ogTag: 'Học phí VSTEP, APTIS', ogH: '3 gói học phí, từ *{leFrom}* một khóa', ogSub: 'Trả một lần · Tư vấn xác nhận rồi mới trả', seoTitle: 'Học phí luyện thi VSTEP, APTIS từ {leFrom} một khóa | App ITTs', seoDesc: 'Xem giá từng số tháng: Khóa lẻ, Trọn bộ cả lộ trình, Trọn bộ kèm Mentor. Học phí trả một lần, tư vấn viên nhắn Zalo xác nhận gói rồi mới thanh toán.',
+      eyebrow: '', h1: 'Học phí *VSTEP, APTIS* theo tháng', lead: '{giaThang} cho 1 tháng, bạn chọn số tháng cần học', btn: 'Chọn gói học', btn2: 'Xem giá từng số tháng',
+      checks: [],
       plansEyebrow: '', plansH2: 'Chọn 1 khóa hay trọn lộ trình?', plansP: 'Giá giống trong app. Khi có ưu đãi, giá giảm hiện ngay trong bảng này.', cmpEyebrow: '', cmpH2: 'Mỗi gói có gì', plannerEyebrow: '', plannerH2: 'Bạn cần học bao lâu, hết bao nhiêu?', plannerP: 'Chọn trình độ, bậc cần đạt và ngày thi: app tính số buổi, số tuần và gói hợp với bạn.',
       faqH2: 'Hỏi về học phí', faqPick: [8, 7, 4, 9, 10], endH2: 'Chưa chắc gói nào? Để tư vấn viên tính giúp', endP: 'Để lại tên và số Zalo, tư vấn viên hỏi bạn thi gì, cần bậc nào, khi nào thi rồi gợi ý gói vừa đủ, không mua thừa.' },
     'ky-thi': { name: 'Một kỳ thi', exam: 'VSTEP', shareTitle: 'Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app', shareDesc: 'Mỗi buổi chia thành nhiều phần ngắn, {practice} đề luyện đúng dạng {ex}, thi thử bấm giờ.', ogTag: 'Luyện thi {ex}', ogH: 'Cần *{ex} B1, B2* để tốt nghiệp, học cao học?', ogSub: '{courses} khóa A2–B2 · {practice} đề luyện · Thi thử bấm giờ', seoTitle: 'Luyện thi {ex} B1, B2 trên điện thoại | App ITTs · The Tutors', seoDesc: '{courses} khóa {ex} từ A2 đến B2, {sessions} buổi học, {practice} đề luyện đúng dạng đề, thi thử bấm giờ, Nghe Đọc chấm ngay. Nhận tư vấn chọn khóa miễn phí.',
-      eyebrow: 'Luyện thi {ex} trên app ITTs', h1: 'Cần *{ex} B1, B2* để tốt nghiệp, học cao học?', lead: 'Luyện đủ 4 kỹ năng theo dạng đề {ex}, mỗi buổi chia thành nhiều phần ngắn, học trên điện thoại hoặc máy tính. Thi thử bấm giờ để biết mình đang gần bậc nào, còn yếu phần nào.', btn: 'Nhận tư vấn chọn khóa', btn2: 'Xem các khóa {ex}',
-      checks: ['Nghe, Đọc chấm ngay, giải thích từng câu', 'Thi thử bấm giờ theo đúng cấu trúc đề {ex}', 'Từ {leFrom} một khóa, trả một lần'], imgLaptop: '', imgPhone: '',
+      eyebrow: '', h1: 'Cần *{ex} B1, B2* để tốt nghiệp?', lead: 'Thi thử bấm giờ để biết mình gần bậc nào', btn: 'Nhận tư vấn chọn khóa', btn2: 'Xem các khóa {ex}',
+      checks: [], imgLaptop: '', imgPhone: '',
       coursesEyebrow: '', coursesH2: 'Bắt đầu từ trình độ của bạn', coursesP: 'Không biết mình ở bậc nào? Tư vấn viên giúp bạn chọn khóa đầu tiên.',
       scoreEyebrow: '', scoreH2: 'Điểm 4 kỹ năng của bạn đạt bậc mấy?', scoreP: 'Nhập điểm thi thử (hoặc điểm lần thi trước), xem ngay bậc VSTEP theo bảng quy đổi.', scoreAsk: 'Biết bậc mình cần rồi?', scoreBtn: 'Chọn khóa vừa sức',
       fmtEyebrow: '', fmtH2: 'Đề {ex} gồm những phần nào', fmtP: 'App luyện đúng từng phần dưới đây.', priceEyebrow: '', priceH2: 'Học 1 khóa {ex} hay trọn lộ trình?', faqH2: 'Hỏi đáp {ex}', faqPick: [1, 2, 3, 10], endH2: 'Chưa biết chọn khóa {ex} nào?', endP: 'Để lại tên và số Zalo, tư vấn viên hỏi bậc cần đạt, ngày thi rồi gợi ý khóa và lộ trình.' },
     'thi-gap': { name: 'Thi gấp', exam: 'APTIS', shareTitle: 'Sắp thi {ex}? Nhập ngày thi, xem nên học mỗi ngày bao lâu', shareDesc: 'App tính số buổi, số tuần và khóa {ex} nên học theo ngày thi, trình độ của bạn (để tham khảo).', ogTag: 'Sắp thi {ex}', ogH: 'Sắp thi *{ex}*? Xem nên học mỗi ngày bao lâu', ogSub: 'Nhập ngày thi · Biết số buổi, số tuần · Đúng dạng đề', seoTitle: 'Sắp thi {ex}? Xem học bao lâu thì kịp | App ITTs · The Tutors', seoDesc: 'Nhập ngày thi, app tính số buổi, số tuần và khóa {ex} nên học. Nhận tư vấn miễn phí.',
-      eyebrow: 'Luyện thi {ex} trên app ITTs', h1: 'Sắp thi *{ex}*? Tính xem học bao lâu thì kịp', lead: 'Nhập ngày thi và trình độ hiện tại, xem ngay cần bao nhiêu buổi, bao nhiêu tuần và nên học khóa nào. Luyện đủ các phần thi đúng dạng đề {ex}.', btn: 'Tính lộ trình theo ngày thi', btn2: 'Nhận tư vấn', dateLabel: 'Ngày thi của bạn', dateErr: 'Bạn chọn ngày thi trước nhé. Chưa có lịch thi thì bấm Nhận tư vấn.',
-      checks: ['{fastTrack}', 'Thi thử bấm giờ từng phần theo cấu trúc đề {ex}', 'Từ {leFrom} một khóa, trả một lần'], img: '', heroSay: 'Cho mình ngày thi, mình tính liền xem kịp không!',
+      eyebrow: '', h1: 'Sắp thi *{ex}*? Tính xem kịp không', lead: 'Nhập ngày thi, xem mỗi ngày học bao lâu', btn: 'Tính lộ trình theo ngày thi', btn2: 'Nhận tư vấn', dateLabel: 'Ngày thi của bạn', dateErr: 'Bạn chọn ngày thi trước nhé. Chưa có lịch thi thì bấm Nhận tư vấn.',
+      checks: [], img: '',
       plannerEyebrow: '', plannerH2: 'Còn bao lâu nữa bạn thi?', plannerP: 'Chọn trình độ, bậc cần đạt, ngày thi và thời gian học mỗi ngày.', coursesEyebrow: '', coursesH2: 'Chọn khóa theo trình độ và ngày thi', coursesP: '{fastTrackP}',
       fmtEyebrow: '', fmtH2: 'Đề {ex} gồm những phần nào', fmtP: 'App luyện đủ từng phần, có đề thi thử bấm giờ.', priceEyebrow: '', priceH2: 'Học 1 khóa {ex} hay trọn lộ trình?', faqH2: 'Hỏi đáp {ex}', faqPick: [1, 3, 5, 9, 10], endH2: 'Gửi ngày thi, tư vấn viên lên lộ trình giúp bạn', endP: 'Để lại tên và số Zalo, tư vấn viên hỏi ngày thi, trình độ hiện tại rồi gợi ý khóa và nhịp học để kịp ngày thi.' }
   };
@@ -223,7 +223,6 @@
     /* Màn đầu (22/12/2026, chung cho trang chủ, trang kỳ thi, landing): một điện thoại to + một thẻ cắt cận nằm lệch mép, thay cặp laptop + điện thoại nhỏ không đọc được chữ.
        cut = '' thì chỉ còn điện thoại. say = lời bé (HTML) đặt dưới. */
     const heroPic = (phone, alt, cut, say = '') => `<div class="hp${cut ? ' hp-2' : ''}"><div class="hp-phone">${device(phone, alt, true, false).replace(/sizes="[^"]*"/, 'sizes="(max-width: 900px) 260px, 320px"')}</div>${cut ? `<div class="hp-cut" aria-hidden="true">${img(cut, '', true)}</div>` : ''}${say}</div>`;
-    const heroSay = () => `<p class="bd-bub" aria-hidden="true">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-f="hi">${esc(BUD[DEF].hi)}</span></span></p>`;
     const cutOf = (v, def) => (v === '-' ? '' : kindOf(v || '') === 'the' ? v : def);
 
     /* ---------- Khối dùng chung ---------- */
@@ -911,7 +910,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
       if (!on('doi-ngu') || !(GV.length + CS.length)) return '';
       /* Dòng đầu dạng "8.0 IELTS Overall": số điểm hiện to */
       const fact = (t, key, n) => { const m = !n && /^(\d+(?:[.,]\d+)?)\s+(.+)$/.exec(String(t)); return m ? `<p class="tm-sc"${K(key)}><b>${esc(m[1])}</b> <span>${T(m[2])}</span></p>` : `<p class="tm-f"${K(key)}>${T(t)}</p>`; };
-      const gv = GV.length ? `<ul class="tm-l rv">${GV.map(([x, i]) => `<li class="tm"><div class="tm-ph"><img src="${src(x.photo)}" alt="${P(x.name)}" width="560" height="520" loading="lazy"${K(`team.teachers.${i}.photo`)}></div><div class="tm-t"><h3${K(`team.teachers.${i}.name`)}>${T(x.name)}</h3>${x.info ? `<p class="tm-r"${K(`team.teachers.${i}.info`)}>${T(x.info)}</p>` : ''}<div class="tm-b">${(x.facts || []).map((t, n) => fact(t, `team.teachers.${i}.facts.${n}`, n)).join('')}</div></div></li>`).join('')}</ul>` : '';
+      const gv = GV.length ? `<ul class="tm-l rv">${GV.map(([x, i]) => `<li class="tm"><div class="tm-ph"><img src="${src(x.photo)}" alt="${P(x.name)}" width="560" height="350" loading="lazy"${K(`team.teachers.${i}.photo`)}></div><div class="tm-t"><h3${K(`team.teachers.${i}.name`)}>${T(x.name)}</h3>${x.info ? `<p class="tm-r"${K(`team.teachers.${i}.info`)}>${T(x.info)}</p>` : ''}<div class="tm-b">${(x.facts || []).map((t, n) => fact(t, `team.teachers.${i}.facts.${n}`, n)).join('')}</div></div></li>`).join('')}</ul>` : '';
       const cs = CS.length ? `<div class="tm-cs">${s.placesH ? `<h3${K('sections.doi-ngu.placesH')}>${T(s.placesH)}</h3>` : ''}<ul class="tm-p rv">${CS.map(([x, i]) => `<li><img src="${src(x.photo)}" alt="${P(x.name || s.placesH)}" width="660" height="426" loading="lazy"${K(`team.places.${i}.photo`)}>${x.name ? `<div><b${K(`team.places.${i}.name`)}>${T(x.name)}</b>${x.sub ? `<span${K(`team.places.${i}.sub`)}>${T(String(x.sub).replace(/\([^()]*\)/g, (m) => m.replace(/ /g, '\u00a0')))}</span>` : ''}</div>` : ''}</li>`).join('')}</ul></div>` : '';
       return sec('doi-ngu', 'doi-ngu', gv + cs);
     };
@@ -953,13 +952,13 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
       const [faqHtml, faqList] = faqSec('');
       const body = `<div class="hero-band"><div class="wrap"><section class="hero">
   <div class="hero-txt">
-    <div class="eyebrow"${K('home.eyebrow')}>${T(H.eyebrow)}</div>
+    ${H.eyebrow ? `<div class="eyebrow"${K('home.eyebrow')}>${T(H.eyebrow)}</div>` : ''}
     <h1${K('home.h1')}>${T(H.h1)}</h1>
     <p class="lead"${K('home.lead')}>${T(H.lead)}</p>
     <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T(H.btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T(H.btnTry)}</span></a>` : ''}</div>
-    <ul class="chk">${(H.checks || []).map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
+    ${(H.checks || []).length ? `<ul class="chk">${H.checks.map((t, i) => `<li>${ic('check')}<span${K('home.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
   </div>
-  ${heroPic(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', cutOf(H.imgCut, 'the/viec-hom-nay'), heroSay())}
+  ${heroPic(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một buổi trên điện thoại', cutOf(H.imgCut, 'the/viec-hom-nay'))}
 </section></div></div>
 <div class="wrap">${statsBar(ALL)}${H.by ? `<p class="by"${K('home.by')}>${ic('award', 18)}${T(H.by)}</p>` : ''}</div>
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
@@ -995,13 +994,13 @@ ${on('dang-ky') ? endBlock('', '#/') : ''}`;
 <nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${T(X.name)}</span></nav>
 <section class="hero">
   <div class="hero-txt">
-    <div class="eyebrow"${K(k + '.eyebrow')}>${T(X.eyebrow)}</div>
+    ${X.eyebrow ? `<div class="eyebrow"${K(k + '.eyebrow')}>${T(X.eyebrow)}</div>` : ''}
     <h1${K(k + '.h1')}>${T(X.h1)}</h1>
     <p class="lead"${K(k + '.lead')}>${T(X.lead)}</p>
     <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop>${ic('chat', 18)}<span${K('home.btnZalo')}>${T((C.home || {}).btnZalo)}</span></a>${on('lam-thu') ? `<a class="btn b-o" href="#lam-thu">${ic('play', 18)}<span${K('home.btnTry')}>${T((C.home || {}).btnTry)}</span></a>` : ''}</div>
-    <ul class="chk">${(X.checks || []).map((t, i) => `<li>${ic('check')}<span${K(k + '.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>
+    ${(X.checks || []).length ? `<ul class="chk">${X.checks.map((t, i) => `<li>${ic('check')}<span${K(k + '.checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}
   </div>
-  ${heroPic(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', cutOf(X.imgCut, ex === 'VSTEP' ? 'the/de-thi' : ''), heroSay())}
+  ${heroPic(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', cutOf(X.imgCut, ex === 'VSTEP' ? 'the/de-thi' : ''))}
 </section></div></div>
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
 ${videoSec(ex)}
@@ -1080,7 +1079,7 @@ ${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2
     const LK = (k) => K(`landings.${LI}.${k}`);
     const lt = (k) => `<span${LK(k)}>${T(lv(k))}</span>`;
     const lanHero = (cls, txt, side) => `<div class="hero-band lan-hero ${cls}"><div class="wrap"><section class="hero">${txt}${side}</section></div></div>`;
-    const lanTxt = (acts, extra = '') => { const chk = (lv('checks') || []).map((t, i) => [t, i]).filter(([t]) => fill(t).trim()); return `<div class="hero-txt"><div class="eyebrow"${LK('eyebrow')}>${T(lv('eyebrow'))}</div><h1${LK('h1')}>${T(lv('h1'))}</h1><p class="lead"${LK('lead')}>${T(lv('lead'))}</p>${acts ? `<div class="acts">${acts}</div>` : ''}${chk.length ? `<ul class="chk">${chk.map(([t, i]) => `<li>${ic('check')}<span${LK('checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}${extra}</div>`; };
+    const lanTxt = (acts, extra = '') => { const chk = (lv('checks') || []).map((t, i) => [t, i]).filter(([t]) => fill(t).trim()); return `<div class="hero-txt">${lv('eyebrow') ? `<div class="eyebrow"${LK('eyebrow')}>${T(lv('eyebrow'))}</div>` : ''}<h1${LK('h1')}>${T(lv('h1'))}</h1><p class="lead"${LK('lead')}>${T(lv('lead'))}</p>${acts ? `<div class="acts">${acts}</div>` : ''}${chk.length ? `<ul class="chk">${chk.map(([t, i]) => `<li>${ic('check')}<span${LK('checks.' + i)}>${T(t)}</span></li>`).join('')}</ul>` : ''}${extra}</div>`; };
     const lanBtn = (k, pop = '', ex = '', src = 'đầu trang', cls = 'b-f') => `<a class="btn ${cls}" href="${zalo}" target="_blank" rel="noopener" data-pop="${pop}"${ex ? ` data-exam="${ex}"` : ''} data-src="${src}">${ic('chat', 18)}${lt(k)}</a>`;
     const lanJump = (href, k, icon = 'down', cls = 'b-o') => `<a class="btn ${cls}" href="${href}">${ic(icon, 18)}${lt(k)}</a>`;
     const lsec = (id, pre, inner, o = {}) => { const eb = lv(pre + 'Eyebrow'), p = lv(pre + 'P'); return `<section class="sec${o.cls ? ' ' + o.cls : ''}${o.fold ? ' m-fold' : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${o.center ? ' c' : ''} rv">${eb ? `<div class="eyebrow"${LK(pre + 'Eyebrow')}>${T(eb)}</div>` : ''}<h2${LK(pre + 'H2')}>${T(lv(pre + 'H2'))}</h2>${p ? `<p${LK(pre + 'P')}>${T(p)}</p>` : ''}${o.fold ? foldBtn() : ''}</div>${inner}</div></section>`; };
@@ -1095,7 +1094,6 @@ ${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2
 </div></div></section>`;
     const lanTrust = () => { const L = (lv('trustItems') || []).filter((t) => String(t).trim()), IC = [['award', ''], ['phone', 'g'], ['redo', 'b']]; const pick = (t, k) => /zalo/i.test(t) ? ['zalo', 'g'] : /gọi|điện thoại/i.test(t) ? ['phone', 'g'] : /đổi|hoàn/i.test(t) ? ['redo', 'b'] : IC[k % 3]; /* icon theo nội dung câu, không theo vị trí */
       return L.length ? `<ul class="lan-trust rv">${L.map((t, k) => `<li><span class="ico ${pick(t, k)[1]}">${ic(pick(t, k)[0], 18)}</span><span${LK('trustItems.' + (lv('trustItems') || []).indexOf(t))}>${T(t)}</span></li>`).join('')}</ul>` : ''; };
-    const bub = (k, mood) => `<p class="bd-bub" aria-hidden="true">${art(DEF, mood)}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> ${lt(k)}</span></p>`;
     const lanImg = (k, def) => lv(k) || def;
 
     /* Khối "Học trên app ITTs thế nào?" của landing Đăng ký nhanh (17/12/2026): cùng thành phần Xem app chạy của trang chủ (.demo):
@@ -1112,8 +1110,8 @@ ${priceStrip().replace('class="price-strip rv"', 'class="price-strip lan-strip"'
     /* Thanh đáy của landing trên điện thoại: hiện khi nút màn đầu đã trôi khuất, ẩn khi form đăng ký trong tầm nhìn hoặc đang gõ (site.js, body.lb-show). Mẫu Đăng ký nhanh thì cuộn về form đầu trang */
     function lanBar(ex) { return `<div class="lan-bar" data-lan-bar><a class="btn b-f" href="${LS === 'nhanh' && !MO ? '#dang-ky-nhanh' : zalo}"${LS === 'nhanh' && !MO ? '' : ` target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}"${ex ? ` data-exam="${ex}"` : ''} data-src="thanh đáy"`}>${ic('check', 18)}${lt('barBtn')}</a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${zaloLabel}">${ic('zalo', 20)}<span>Zalo</span></a></div>`; }
     /* Mẫu Đăng ký nhanh: form ngắn ngay màn đầu */
-    const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt('', lanTrust().replace('lan-trust rv', 'lan-trust lan-trust-hero')), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}
-<div class="wrap">${statsBar(ex ? ST[ex] : LANST, ex)}</div>
+    const lanNhanh = (ex) => `${lanHero('lan-v1', lanTxt(''), `<div class="lan-form" id="dang-ky-nhanh">${leadBlock(ex, { lean: true, src: 'đầu trang', title: fill(lv('formTitle')), sub: fill(lv('formSub')) }).replace('<h3>', `<h3${LK('formTitle')}>`).replace('<p class="muted">', `<p class="muted"${LK('formSub')}>`)}</div>`)}
+<div class="wrap">${statsBar(ex ? ST[ex] : LANST, ex)}${lanTrust()}</div>
 ${lsec('vi-sao', 'feat', lanFeatDemo(ex))}
 ${teamSec()}
 ${lanFaqSec(ex)}
@@ -1125,7 +1123,7 @@ ${lanFaqSec(ex)}
   <div class="demo-stage">${L.map((x, i) => `<div class="demo-pane dev-phone" role="tabpanel" id="demo-st${i}" aria-labelledby="tab-st${i}"${i ? ' hidden' : ''}>${device(x.img || 'dien-thoai/buoi-hoc', fill(x.h))}</div>`).join('')}</div>
 </div>`; };
     /* Mẫu Một buổi học: kể theo từng bước, mỗi bước một ảnh chụp app */
-    const lanBuoi = (ex) => `${lanHero('lan-v2', lanTxt(lanBtn('btn', '', ex) + lanJump('#buoi-toi', 'btn2')), heroPic(lanImg('img', 'dien-thoai/trang-chu'), 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi', cutOf(LX.imgCut, 'the/viec-hom-nay'), bub('heroSay', 'hi')))}
+    const lanBuoi = (ex) => `${lanHero('lan-v2', lanTxt(lanBtn('btn', '', ex) + lanJump('#buoi-toi', 'btn2')), heroPic(lanImg('img', 'dien-thoai/trang-chu'), 'Trang chủ app ITTs: việc hôm nay, số ngày đến kỳ thi', cutOf(LX.imgCut, 'the/viec-hom-nay')))}
 ${lsec('buoi-toi', 'steps', `${lanSteps()}
 <div class="plan-tv cta-mid rv">${lt('midAsk')}${lanBtn('midBtn', 'full', ex, 'giữa trang')}</div>${priceStrip().replace('href="#hoc-phi"', MO ? `href="${zalo}" target="_blank" rel="noopener" data-pop="mo" data-src="dải giá"` : 'href="#dang-ky"').replace(/Xem 3 gói học phí/, 'Hỏi gói hợp với bạn')}`)}
 ${gameSec(fill(lv('gameH2')))}
@@ -1161,7 +1159,7 @@ ${lanEnd(ex)}`; }
         ['Tính ra mỗi tháng', `từ ${per(pH)}`, b0 ? per(b0) : '', bm ? per(bm) : '']
       ];
       const head = ['', `Khóa lẻ<small data-eb-price="${pL.price}" data-eb-kind="le">${vnd(pL.price)}</small>`, b0 ? `Trọn bộ<small data-eb-price="${b0.price}" data-eb-kind="full">${vnd(b0.price)}</small>` : '', bm ? `Trọn bộ + Mentor<small data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</small>` : ''];
-      const table = `<div class="card lan-cmp-wrap rv"><table class="lan-cmp"><caption class="vh">So sánh 3 gói học phí</caption><thead><tr>${head.map((h, i) => `<th scope="col"${i === 2 ? ' class="best"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) => `<td${i === 1 ? ' class="best"' : ''} data-l="${P(head[i + 1].replace(/<small.*$/, ''))}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      const table = `<div class="card lan-cmp-wrap rv"><table class="lan-cmp"><caption class="vh">Xem giá từng số tháng học phí</caption><thead><tr>${head.map((h, i) => `<th scope="col"${i === 2 ? ' class="best"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) => `<td${i === 1 ? ' class="best"' : ''} data-l="${P(head[i + 1].replace(/<small.*$/, ''))}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
       return `${lanHero('lan-v3', lanTxt(lanBtn('btn', 'full', ex) + lanJump('#so-sanh', 'btn2')),
         `<div class="lan-v3card card"><span class="tag ac">${ic('star', 13)}<span>${T((SEC['hoc-phi'] || {}).bestTag || 'Nên chọn')}</span></span><h3>${esc(planTx(b0 ? b0.name : 'Trọn bộ', ex))}</h3><div class="price" data-eb-price="${b0 ? b0.price : pL.price}" data-eb-kind="${b0 ? 'full' : 'le'}">${vnd(b0 ? b0.price : pL.price)} <small>${b0 ? perGoi(b0.months) : perLe(pL.months)}</small></div><p class="muted">Cả ${n} khóa của kỳ thi, tương đương khoảng ${b0 ? per(b0) : per(pL)} mỗi tháng học</p><div class="eb-plan" hidden><span class="up-cd" role="timer"><b class="eb-pl" data-eb-f="label"></b>${ic('clock', 14)}<span>Còn</span><b data-eb-cd></b></span></div><p class="lan-or">hoặc 1 khóa lẻ <b>${vnd(pH.price)}</b> <span>${perLe(pH.months)}</span> (tương đương khoảng ${per(pH)} mỗi tháng học)</p></div>`)}
 ${lsec('hoc-phi', 'plans', plansBlock(), { center: true })}
@@ -1189,7 +1187,7 @@ ${lanEnd(ex)}`; };
     /* Ô ngày thi ở màn đầu: bấm nút thì site.js điền ngày vào khối Chọn lộ trình rồi cuộn tới kết quả; để trống thì nhắc chọn ngày */
     const lanDate = () => `<form class="hd" data-hero-date onsubmit="return false"><label for="hd-date"${LK('dateLabel')}>${T(lv('dateLabel'))}</label><div><input id="hd-date" type="date"><button type="submit" class="btn b-f">${ic('calendar', 18)}${lt('btn')}</button></div><p class="hd-err" role="alert" hidden${LK('dateErr')}>${T(lv('dateErr'))}</p></form>`;
     /* Mẫu Thi gấp: mở đầu bằng tính lộ trình theo ngày thi */
-    const lanGap = (ex) => `${lanHero('lan-v5', lanTxt(lanDate() + lanBtn('btn2', '', ex, 'đầu trang', 'b-o')), heroPic(lanImg('img', 'dien-thoai/lo-trinh'), 'Lộ trình đếm ngược tới ngày thi trong app ITTs', cutOf(LX.imgCut, 'the/viec-hom-nay'), bub('heroSay', 'think')))}
+    const lanGap = (ex) => `${lanHero('lan-v5', lanTxt(lanDate() + lanBtn('btn2', '', ex, 'đầu trang', 'b-o')), heroPic(lanImg('img', 'dien-thoai/lo-trinh'), 'Lộ trình đếm ngược tới ngày thi trong app ITTs', cutOf(LX.imgCut, 'the/viec-hom-nay')))}
 ${lsec('lap-lo-trinh', 'planner', plannerBlock(ex, true))}
 ${lsec('khoa-hoc', 'courses', courseCards(ex))}
 ${gameSec()}

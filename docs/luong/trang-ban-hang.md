@@ -42,9 +42,10 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải theo:
 
 - **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (giấy ấm) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
-- **Màn đầu**: `heroPic(ảnh điện thoại, mô tả, thẻ cắt cận, câu bé nói)`: một điện thoại to chạm đáy, một thẻ cắt cận chữ đọc được. Chọn thẻ ở ô `imgCut` (`home`, `exams.<KỲ THI>`, `landings[]`; `-` = không hiện).
+- **Màn đầu**: `heroPic(ảnh điện thoại, mô tả, thẻ cắt cận)`: một điện thoại to chạm đáy, một thẻ cắt cận chữ đọc được. Chọn thẻ ở ô `imgCut` (`home`, `exams.<KỲ THI>`, `landings[]`; `-` = không hiện).
 - **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
-- **Nhãn nhỏ trên tiêu đề** chỉ dùng ở màn đầu; ô `eyebrow` các khối khác để trống (điền thì vẫn hiện). Tiêu đề khối căn trái.
+- **Màn đầu gọn (anh chốt 22/12/2026)**: chỉ một tiêu đề tối đa 2 dòng trên máy tính, một dòng phụ (khoảng 50 chữ cái), hai nút. Ô `eyebrow` và `checks` để trống, `render.js` tự ẩn; cần nói thêm thì đưa xuống khối dưới, không nhồi lại. Áp cho trang chủ, 3 trang kỳ thi, 5 landing, không có câu bé nói cạnh ảnh; cả `LAN_DEF` trong `render.js`. Giá trong dòng phụ dùng `{giaThang}`. Từ khóa dài nằm ở title, description. Landing v1: ba lời cam kết (`trustItems`) nằm dưới dải số liệu.
+- **Nhãn nhỏ trên tiêu đề** (`eyebrow`) mọi khối để trống (điền thì vẫn hiện). Tiêu đề khối căn trái.
 - **Dải số liệu** (`statsBar`) chỉ đếm buổi đã mở trên app (`openSes`), không chạy số từ 0.
 - **Điện thoại**: khối ít quan trọng để `mobile: "fold"` thành một hàng tiêu đề có mũi tên; thẻ khóa ẩn đoạn mô tả (đọc ở Xem chi tiết); chỗ bấm cao ít nhất 44px.
 - **Tên nút**: "Tư vấn qua Zalo" (mở khung tóm tắt, rồi khách mở Zalo), "Đăng ký học" (mở popup), "Làm thử vài câu".
@@ -118,7 +119,8 @@ Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: 
 - Ảnh ở `assets/img/trung-tam/`, lấy từ https://ieltsthetutors.edu.vn (trang Đội ngũ giáo viên, trang từng cơ sở). Tên, điểm, bằng cấp chép nguyên văn; chỉ dùng người đang có ở trang Đội ngũ giáo viên của họ. Có người nghỉ hay đổi điểm thì sửa theo.
 - Nhiều ảnh nội thất cơ sở 2, 3, 4, 5 trên web trung tâm là hình dựng 3D: không dùng, chỉ lấy ảnh chụp thật.
 - Bố cục (làm lại 22/12/2026): bốn người đứng chung một nền nhạt như ảnh nhóm, dòng đầu của `facts` dạng "8.0 IELTS Overall" thì số hiện to; điện thoại 2 × 2. Các hàng tên, vai trò, điểm thẳng nhau nhờ `subgrid`. Cơ sở là một ảnh to (dòng đầu trong `team.places`) và các ảnh nhỏ, địa chỉ nằm trên ảnh (`name` là số nhà, tên đường; `sub` là phường, quận). Bớt người, bớt ảnh thì lưới tự giãn.
-- Ảnh giáo viên: webp nền trong suốt 560 × 520, người ở giữa, đỉnh đầu cách mép trên khoảng 46px, từ đỉnh đầu tới cằm khoảng 190px. Thay ảnh mới giữ đúng cỡ này để bốn người bằng nhau.
-- Màu bốn ảnh đã cân ngang nhau (đo trong Lab: da mặt L khoảng 78, áo khoảng 43 / 63 / 24). Thêm ảnh mới thì chỉnh sáng theo mức này, không đổi nét mặt, không làm mịn da.
+- Ảnh giáo viên: webp nền trong suốt 560 × 350, cắt cùng mức ngang ngực, người ở giữa, cằm ở khoảng y = 183, phóng theo bề rộng vai để bốn người cân nhau (thầy Tín mặt nhỏ, vai rộng nên không cân theo mặt). Bản gốc trên web trung tâm chỉ 400 × 300 (cô Huyền 600 × 450), không có bản lớn hơn: đừng cho ảnh hiện to hơn bây giờ, muốn nét hơn thì xin ảnh chụp thật.
+- Màu da giữ như ảnh gốc, chỉ nâng sáng nhẹ cả tấm một đường (anh chê bản cân riêng từng vùng da là giả). Không chỉnh da riêng, không làm mịn, không nắn mặt.
+- **Dây điện** trước mặt tiền 18 Thống Nhất, 85 Trần Minh Quyền, 379 Nguyễn Trọng Tuyển đã xóa khỏi ảnh (`co-so-2`, `co-so-4`, `co-so-5`). Vài dòng chữ nhỏ trên biển bị dây che nên gõ lại đúng nội dung biển. Thay ảnh mới thì nhớ xóa dây.
 - **Áo đồng phục của cô Huyền và cô Nguyên là ảnh ghép** theo yêu cầu của anh (mặt, tóc giữ từ ảnh gốc; logo lấy từ `assets/img/logo-white.png`), vì trang trung tâm chưa có ảnh hai cô mặc đồng phục. Có ảnh chụp thật thì thay ngay.
 - Tiêu đề khối là "Đội ngũ tạo ra app", không có đoạn dẫn (anh chốt 22/12/2026). Đừng thêm lại đoạn giải thích, cũng đừng viết ở chỗ khác rằng các thầy cô này dạy trực tiếp trên app.

@@ -1736,8 +1736,8 @@ main .sec-h.c{text-align:left;margin-left:0}
 .tm-l,.tm-p{list-style:none;margin:0;padding:0}
 .tm-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px -26px rgba(18,21,28,.28)}
 .tm{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;min-width:0}
-.tm-ph{background:linear-gradient(180deg,color-mix(in srgb,var(--acT) 55%,#fff),var(--acT));padding:18px 0 0}
-.tm-ph img{display:block;width:100%;height:auto;aspect-ratio:560/520;object-fit:contain;object-position:50% 100%}
+.tm-ph{overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--acT) 55%,#fff),var(--acT));padding:18px 0 0}
+.tm-ph img{display:block;width:100%;height:auto;aspect-ratio:560/350;object-fit:contain;object-position:50% 100%}
 .tm-t{display:grid;grid-row:2/span 3;grid-template-rows:subgrid;row-gap:0;padding:20px 22px 26px}
 .tm-t h3{grid-row:1}.tm-r{grid-row:2}.tm-b{grid-row:3}
 .tm h3{margin:0;font-size:18px;line-height:1.3}
@@ -1774,3 +1774,9 @@ main .sec-h.c{text-align:left;margin-left:0}
   .gm.has-side{align-items:stretch}.gm-side .gm-pick{flex:1}
 }
 @media (min-width:761px) and (max-width:1023px){.feats .feat-laptop:not(:first-child) .stage-lap{padding:0 0 0 24px;justify-content:flex-start}.feats .feat-laptop:not(:first-child) .laptop{width:180%;flex:none}}
+
+/* Màn đầu gọn: một tiêu đề, một dòng phụ, hai nút (anh chốt 22/12/2026) */
+@media (min-width:901px){.hero .lead{max-width:none}}
+@media (max-width:900px){.hero-txt>h1:first-child{margin-top:26px}}
+/* ảnh gốc thầy cô nhỏ: không cho hiện to hơn 280px để vẫn nét trên màn retina */
+.tm-ph img{max-width:280px;margin-inline:auto}
