@@ -680,9 +680,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       const mkW = (w) => (w >= 52 ? TX0.mkYear : w < 8 ? TX0.mkWeek.replace('{so}', w) : TX0.mkMon.replace('{so}', Math.round(w / 4.33))), mkH = (n) => (n < 1 ? TX0.min.replace('{so}', Math.round(n * 60)) : TX0.hour.replace('{so}', h(n)));
       /* Thanh trượt theo mốc như app (.gl-sl): thanh chạy theo thứ tự mốc nên các mốc cách đều; marks = mốc có nhãn dưới thanh */
       const slider = (k, L, cur, label, marks, mk) => { const n = L.length - 1, i = L.reduce((b, x, j) => (Math.abs(x - cur) < Math.abs(L[b] - cur) ? j : b), 0), at = (j) => (n ? j / n * 100 : 0);
-        return `<div class="pl-sl" data-pl="sl-${k}"><output class="pl-slv" aria-live="off" for="pl-${k}" data-pl="o-${k}"></output><input type="range" class="pl-range" id="pl-${k}" min="0" max="${n}" step="1" value="${i}" data-k="${k}" data-stops="${L.join(',')}" aria-label="${label}" style="--p:${at(i)}%"><div class="pl-ticks" aria-hidden="true">${L.map((v, j) => (marks.includes(v) ? `<span class="${j === 0 ? 'l' : j === n ? 'r' : ''}" style="left:${at(j)}%">${esc(mk(v))}</span>` : '')).join('')}</div></div>`; };
+        return `<div class="pl-sl" data-pl="sl-${k}"><output class="pl-slv" aria-live="off" for="pl-${k}" data-pl="o-${k}"></output><input type="range" class="pl-range" id="pl-${k}" min="0" max="${n}" step="1" value="${i}" data-k="${k}" data-stops="${L.join(',')}" aria-label="${label.replace(/<[^>]*>/g, '')}" style="--p:${at(i)}%"><div class="pl-ticks" aria-hidden="true">${L.map((v, j) => (marks.includes(v) ? `<span class="${j === 0 ? 'l' : j === n ? 'r' : ''}" style="left:${at(j)}%">${esc(mk(v))}</span>` : '')).join('')}</div></div>`; };
       return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}${s.pctLan ? '' : ' data-nopct'}>
-  <form class="pl-in" onsubmit="return false" aria-label="${UT(S + 'formL', 'Câu hỏi để chọn lộ trình')}">
+  <form class="pl-in" onsubmit="return false" aria-label="${P(U(S + 'formL', 'Câu hỏi để chọn lộ trình'))}">
     ${exs.length < 2 ? '' : seg('exam', UT(S + 'lbEx', 'Bạn thi gì?'), exs.map((e) => [e, e]), e0)}
     ${seg('goal', UT(S + 'lbGoal', 'Bạn cần đạt mức nào?'), [], '')}
     <p class="pl-hint pl-up" data-pl="up" role="status" hidden></p>
