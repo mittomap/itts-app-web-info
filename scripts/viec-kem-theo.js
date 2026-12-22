@@ -12,12 +12,12 @@ const RULES = [
   [/^assets\/admin\//, 'Quản trị web: ô sửa, IMGS/IMG_NAME nếu thêm ảnh, kiem-tra.js (khung xem trước, kiểu dáng)'],
   [/^server\//, 'Máy chủ: api-test.js trên Postgres trống, bảng mới tiền tố web_ + LEAK trong dong-goi.js, README "Máy chủ API", docs/bao-mat.md'],
   [/^scripts\/(sync-from-app|record-clips|og-image)\.js$/, 'Đồng bộ từ app: chạy lại với ../itts-appweb, xem ảnh assets/img/app/ và og-*.jpg tận mắt'],
-  [/^\.github\/workflows\//, 'Workflow: phút Actions (docs/bao-tri.md mục 8), không in bí mật (repo công khai), docs/00'],
+  [/^\.github\/workflows\//, 'Workflow: phút Actions (docs/bao-tri.md mục 8), không in bí mật (repo công khai), docs/luong/dong-bo-app.md'],
   [/^vercel\.json$/, 'vercel.json: CSP, chuyển hướng www, curl -sI trang thật sau khi đăng'],
 ];
 const hit = new Map();
 for (const f of files) for (const [re, msg] of RULES) if (re.test(f)) { if (!hit.has(msg)) hit.set(msg, []); hit.get(msg).push(f); }
 console.log(`${files.length} file nguồn đổi so với ${base.slice(0, 8)}.\nLuôn làm: kéo main, build.js, kiem-tra.js (gồm kiem-tra-seo.js), commit cả file sinh ra, đẩy main, README / docs (liệt kê file docs đã sửa).`);
-if (files.some((f) => /^(scripts\/[^/]+\.js|assets\/admin\/[^/]+|\.github\/workflows\/[^/]+)$/.test(f) && !/docs\//.test(f)) && !files.some((f) => /^(docs\/00|CLAUDE\.md)/.test(f))) console.log('! Có file script / workflow / admin đổi: nếu là file mới hoặc đổi vai trò thì sửa docs/00-so-do-tri-thuc.md và CLAUDE.md.');
+if (files.some((f) => /^(scripts\/[^/]+\.js|assets\/admin\/[^/]+|\.github\/workflows\/[^/]+)$/.test(f) && !/docs\//.test(f)) && !files.some((f) => /^(docs\/(00|luong\/)|CLAUDE\.md)/.test(f))) console.log('! Có file script / workflow / admin đổi: nếu là file mới hoặc đổi vai trò thì sửa file luồng trong docs/luong/ (docs/00, CLAUDE.md nếu đổi luồng, file chung).');
 for (const [msg, fs] of hit) console.log('- ' + msg + '\n    (' + fs.slice(0, 4).join(', ') + (fs.length > 4 ? ', …' : '') + ')');
 console.log('Liên hệ / giá / thương hiệu / bài fanpage: node scripts/kiem-tra-fanpage.js. Bảng đầy đủ: docs/checklist-dong-bo.md');

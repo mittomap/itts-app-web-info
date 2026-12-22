@@ -27,7 +27,7 @@ docs đã sửa: <danh sách file>
 | Kéo `main` ngay trước khi đẩy: `git fetch origin main && git merge origin/main` (thread song song, bot đồng bộ và nút Xuất bản của Quản trị web cũng ghi `main`, nhất là `src/noi-dung.json`) | `git log origin/main..HEAD` |
 | `node scripts/build.js` rồi `node scripts/kiem-tra.js` (gồm `kiem-tra-seo.js`) | in `all passed`; commit cả file sinh ra |
 | `git push origin HEAD:main`; workflow `dong-bo-app.yml` tự dựng ảnh chia sẻ, kiểm, đăng Vercel. Không `vercel --prod` tay | xem lượt workflow xanh; sau khi đăng `curl -sI https://thetutors.edu.vn/<trang>` 200 |
-| Cập nhật README (mục tương ứng) / `docs/`; đổi cấu trúc thì `docs/00-so-do-tri-thuc.md` + `CLAUDE.md` | báo cáo liệt kê **file docs đã sửa** |
+| Cập nhật README (mục tương ứng) / `docs/`; đổi cấu trúc thì file luồng trong `docs/luong/` (+ `docs/00-so-do-tri-thuc.md`, `CLAUDE.md` nếu đổi luồng, file chung) | báo cáo liệt kê **file docs đã sửa** |
 | Thay đổi giao diện: chụp **máy tính + điện thoại**, tự xem tận mắt; **người duyệt độc lập** (subagent mới) soát; chuyên gia đúng lĩnh vực góp ý | docs/09 repo app (`float-audit.js` 0,3s/1s/3s, 5 cỡ màn, vai khách + admin) |
 
 Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì xong việc tự đóng mọi tab, nhóm tab Claude đã mở; cuối ngày rà README, docs/ và bảng theo dõi cho khớp web thật.

@@ -5,9 +5,18 @@
 > "Web" anh nói mặc định là repo này. Admin app ≠ Quản trị web: giá, khóa, Early bird của app, liên hệ, bé, cấu trúc đề sửa ở **admin app** (web đọc bản app **đã build**); web chỉ đọc theo. Trùng tên giữa hai admin (Yêu cầu tư vấn, Tổng quan, Sửa trực tiếp, Early bird): docs/00 mục 5.
 > **Repo CÔNG KHAI**: không đưa mật khẩu, token, số điện thoại học viên, link Sheet, đường dẫn trang quản trị vào repo hay nhật ký Actions.
 
-Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)**.
+Đọc tiếp: **[docs/00-so-do-tri-thuc.md](docs/00-so-do-tri-thuc.md)** để **chọn luồng**, rồi mở **đúng một file** trong `docs/luong/`:
 
-**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng file, không dò cả repo. Không đọc trọn file dài (README, `render.js`, `site.js`, `assets/admin/admin.js`, `noi-dung.json`): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in diff của trang sinh ra (`index.html`, `vstep/`, `landing/`, `quan-tri/`). Kiểm tra lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
+| Luồng | File |
+|---|---|
+| Trang chủ, trang kỳ thi (thêm TOEIC), học phí, cách bán, popup, landing | `docs/luong/trang-ban-hang.md` |
+| Lấy dữ liệu, ảnh, clip từ app; build, đăng, workflow | `docs/luong/dong-bo-app.md` |
+| Quản trị web, máy chủ, database, bảo mật | `docs/luong/quan-tri-may-chu.md` |
+| SEO, chia sẻ link, đo lường, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
+
+**Nhiều thread cùng lúc:** mỗi thread giữ một luồng; sửa file chung (`noi-dung.json`, `render.js`, `site.js`, `admin.js`) thì theo luật ở docs/00 mục 3.
+
+**Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng luồng, đúng file, không đọc hết các luồng, không dò cả repo. Không đọc trọn file dài (README, `render.js`, `site.js`, `assets/admin/admin.js`, `noi-dung.json`): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in diff của trang sinh ra (`index.html`, `vstep/`, `landing/`, `quan-tri/`). Kiểm tra lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
 
 ## Lệnh (Node theo `engines` trong package.json, hiện 26.x; `npm ci`; Playwright KHÔNG có trong package.json: `npm install --no-save playwright@1.66.0` như CI, máy có sẵn Chromium thì khỏi `playwright install`)
 
@@ -27,7 +36,7 @@ File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `apt
 
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song, và bot `itts-dong-bo` / Quản trị web cũng ghi vào `main`).
 2. `build.js` → `kiem-tra.js` → commit cả file sinh ra → `git push origin HEAD:main`. Không mở PR. Workflow `dong-bo-app.yml` tự dựng lại, kiểm tra, đăng Vercel + GitHub Pages. Không `vercel --prod` tay.
-3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **đổi cấu trúc (file, thư mục, khối, mục Quản trị web, workflow) thì sửa docs/00-so-do-tri-thuc.md và file này**. Báo cáo liệt kê file docs đã sửa.
+3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **đổi cấu trúc (file, thư mục, khối, mục Quản trị web, workflow) thì sửa file luồng trong docs/luong/ (và docs/00, file này nếu đổi luồng, file chung)**. Báo cáo liệt kê file docs đã sửa.
 4. Nội dung chữ do Quản trị web xuất bản nằm ở `src/noi-dung.json` (workflow ghi vào). Sửa tay file này được, nhưng kéo main trước để không đè bản anh vừa xuất bản.
 
 ## QUAN TRỌNG: đo lường (GTM, GA4) phải theo kịp web
