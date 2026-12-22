@@ -12,7 +12,7 @@
 1. **Bỏ trước khi sửa.** Tiêu đề đã đủ ý thì để trống dòng phụ. Mỗi khối nhiều nhất một dòng phụ. Chỉ giữ dòng mà thiếu nó thì người xem làm sai hoặc hiểu nhầm giá, thời hạn.
 2. **Thử tiêu đề bằng 4 câu:** app khác nói câu này có đúng không (đúng thì bỏ)? Người đọc kể lại được app làm gì không? Có con số, tên kỳ thi hay thứ nhìn thấy trên màn hình không? Đọc to có giống người nói không?
 3. **Không câu đối hai vế, chơi chữ, giả tục ngữ.** Khối quen thuộc gọi thẳng tên: Học phí, Hỏi đáp, Các cơ sở.
-4. **Không giục mua nhiều tháng.** Không "rẻ hơn", "tiết kiệm %", giá chia theo tháng. Nói giá một tháng rồi mời trả lời vài câu ở Chọn lộ trình, app tính số tháng. Không viết chữ "cá nhân hóa" cho khách đọc.
+4. **Không giục mua nhiều tháng.** Không "rẻ hơn", "tiết kiệm %", giá chia theo tháng. Nói giá một tháng rồi mời trả lời vài câu ở Tư vấn lộ trình, app tính số tháng. Không viết chữ "cá nhân hóa" cho khách đọc.
 5. **Số từ nhiều nhất** (máy kiểm `MUC` trong `scripts/kiem-tra-cau-chu.js`): tiêu đề 13, dòng phụ 30 (nên dưới 15), gạch đầu dòng 20 (nên dưới 10), nút 7, câu trả lời Hỏi đáp 75. Dài hơn thì cắt, đừng nới số.
 
 | Câu cũ | Câu mới |

@@ -1873,3 +1873,60 @@ main .sec-h.c{text-align:left;margin-left:0}
 .lp-nopay{margin:0;text-align:center;font-size:13.5px;color:var(--mute)}.lp-tv .lp-nopay{display:none}
 
 @media (max-width:640px){.ck{left:8px;right:8px;bottom:8px;padding:8px 10px;gap:8px;flex-wrap:nowrap;font-size:13px}.ck p{flex:1 1 0}.ck-b{gap:6px}.ck-b .btn{min-height:44px;padding:8px 12px}}
+
+/* ---------- Cùng kiểu với app (23/12/2026): nút bo góc, cạnh đáy đậm, nhấn thì lún (app.css .btn, .b-r, .b-o) ---------- */
+.btn{border-radius:12px;height:48px;font-weight:700;letter-spacing:0}
+.btn-sm{height:40px;border-radius:10px}
+.b-f,.end .btn[type=submit]{box-shadow:0 4px 0 var(--acD)}
+.b-f:hover{background:color-mix(in srgb,var(--ac) 92%,#000);box-shadow:0 4px 0 var(--acD)}
+.b-o{border:2px solid var(--line);font-weight:600}
+.btn:hover{transform:none}
+.btn:active:not(:disabled){transform:translateY(3px)}
+.b-f:active:not(:disabled){box-shadow:0 1px 0 var(--acD)}
+.ck .b-f,.ck .b-f:hover{box-shadow:none}
+.gm-fb.no .btn{box-shadow:0 4px 0 var(--redD)}
+.tone-dark .b-f{box-shadow:0 4px 0 color-mix(in srgb,var(--acD) 80%,#000)}
+
+/* Kết quả tư vấn: số tuần là điểm nhìn chính, dưới là một câu khuyên, các chặng, giá, một nút */
+.pl-big{display:flex;align-items:center;gap:14px;margin:4px 0 2px!important}
+.pl-big>b{font-size:clamp(56px,6vw,76px);line-height:.95;font-weight:700;letter-spacing:-.03em;color:var(--acI)}
+.pl-big>span{display:flex;flex-direction:column;gap:2px;font-size:18px;font-weight:600;color:var(--ink);line-height:1.3}
+.pl-big small{font-size:14px;font-weight:400;color:var(--mute)}
+.pl-wait .pl-big{display:none}
+.pl-vh{font-size:18px}.pl-vh[hidden],.pl-top p[hidden]{display:none}
+.pl-path{flex-direction:column;align-items:stretch;gap:0}
+.pl-path li{justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.pl-path li:last-child{border-bottom:0}
+.pl-path li small{font-size:14px;color:var(--mute)}
+.pl-ask{border-color:transparent;background:none}.pl-ask:hover{background:var(--soft2)}
+@media (max-width:520px){.pl-out .acts{flex-direction:column}.pl-out .acts .btn{width:100%}}
+.pl-lv button[hidden]{display:none}
+
+/* Thẻ chặng: ô số thứ tự nền nhạt, không viền */
+.course .badge{border:0;background:var(--acT);color:var(--acI);font-size:22px}
+.course .badge small{font-size:10.5px;letter-spacing:.02em}
+.chain .ch-i{display:inline-flex;align-items:center;gap:inherit;white-space:nowrap}
+
+/* Nút nổi: Zalo, không dùng hình bé (trong app bé là trợ lý hỏi bài) */
+.fab-btn{width:56px;height:56px;border:0;background:var(--blu);color:#fff;box-shadow:0 10px 24px -10px rgba(29,78,216,.7)}
+.fab-btn:hover{box-shadow:0 14px 28px -10px rgba(29,78,216,.75)}
+.fab-ic svg{width:30px;height:30px}.fab-l{background:var(--blu);bottom:-9px}
+@media (max-width:760px){.fab-btn{width:48px;height:48px}.fab-ic svg{width:26px;height:26px}.fab-l{display:none}}
+
+/* Đội ngũ ở trang kỳ thi: một hàng ảnh, tên, điểm */
+.tm-gon .tm-t{padding:14px 18px 18px}.tm-gon .tm-sc{margin:8px 0 0!important}
+.tm-more{margin:16px 0 0}.tm-more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--acI)}
+@media (max-width:760px){.tm-gon{grid-template-columns:1fr}
+  .tm-gon .tm,.tm-gon .tm:last-child:nth-child(odd){display:grid;grid-template:auto/84px 1fr;grid-row:auto;grid-column:auto;align-items:center}.tm-gon .tm+.tm{border-top:1px solid var(--line)}
+  .tm-gon .tm-ph{height:100%;padding:8px 0 0;display:flex;align-items:flex-end}.tm-gon .tm-t{display:block;grid-row:auto;padding:12px 14px}.tm-gon .tm .tm-sc{flex-direction:row;align-items:baseline;gap:6px;margin:4px 0 0!important}.tm-gon .tm-sc b{font-size:20px}}
+
+/* Màn thấp: thanh tổng tiền của form đăng ký không ghim, để ô Họ tên, Số điện thoại không bị che */
+@media (max-height:800px){.lp2 .lp-foot{position:static;box-shadow:none}}
+.dlg-zl .acts{display:grid;gap:12px}.dlg-zl .acts .btn{width:100%}
+
+/* Chân trang điện thoại: hai cột link */
+@media (max-width:760px){.foot .cols{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:24px 14px}.foot .cols>:first-child{grid-column:1/-1}.foot ul{gap:0;font-size:14px}}
+
+/* Dãy mức điểm trên thẻ kỳ thi: một hàng, không treo mũi tên xuống dòng */
+.exam .chain{flex-wrap:nowrap;gap:4px}.exam .chain .ch-i{gap:4px}.exam .chain .tag{padding:4px 8px;font-size:12.5px}.exam .chain svg{width:12px;height:12px}
+@media (max-width:760px){.m-swipe .feat{display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}.m-swipe .feat .pic{flex:1;display:flex}.m-swipe .feat .stage{flex:1;height:auto;min-height:300px;max-height:none}}

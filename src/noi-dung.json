@@ -70,7 +70,7 @@
   "vstep": "Luyện thi VSTEP",
   "aptis": "Luyện thi APTIS",
   "toeic": "Luyện thi TOEIC",
-  "planner": "Chọn lộ trình",
+  "planner": "Tư vấn lộ trình",
   "price": "Học phí",
   "faq": "Hỏi đáp",
   "cta": "Tư vấn qua Zalo",
@@ -86,7 +86,7 @@
  },
  "home": {
   "seoTitle": "App ITTs: luyện thi VSTEP, APTIS, TOEIC trên điện thoại | The Tutors",
-  "seoDesc": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng cần học và học phí. VSTEP, APTIS từ A2 đến B2, TOEIC từ 450 đến 750.",
+  "seoDesc": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng cần học và học phí. VSTEP, APTIS từ A1 đến B2, TOEIC từ 450 đến 750.",
   "shareTitle": "Cần B1, B2 hay TOEIC? Chọn mục tiêu để xem lộ trình",
   "shareDesc": "Bạn trả lời vài câu để biết cần học mấy tháng, có kịp ngày thi không và học phí bao nhiêu.",
   "ogTag": "",
@@ -104,7 +104,7 @@
   "imgLaptop": "may-tinh/trang-chu",
   "imgPhone": "dien-thoai/buoi-hoc",
   "imgCut": "",
-  "btnPlan": "Xem cần học mấy tháng"
+  "btnPlan": "Tư vấn lộ trình"
  },
  "exams": {
   "VSTEP": {
@@ -119,7 +119,7 @@
    "ogShot2": "thi-thu-vstep",
    "name": "Luyện thi VSTEP",
    "eyebrow": "",
-   "h1": "Luyện thi *VSTEP* online từ A2 đến B2",
+   "h1": "Luyện thi *VSTEP* online từ A1 đến B2",
    "lead": "Luyện đúng dạng đề VSTEP, {giaThang} cho 1 tháng",
    "checks": [],
    "imgLaptop": "may-tinh/luyen-tap-vstep",
@@ -133,7 +133,7 @@
     {
      "g": 1,
      "q": "Lộ trình VSTEP gồm những gì?",
-     "a": "Lộ trình có {courses} chặng nối nhau, gồm {courseNames}. Bạn chọn mục tiêu {goalNames} rồi bắt đầu từ chặng hợp trình độ. Cần chứng chỉ sớm thì chọn tốc độ học nhanh ở [Chọn lộ trình](#lap-lo-trinh)."
+     "a": "Lộ trình có {courses} chặng nối nhau, gồm {courseNames}. Bạn chọn mục tiêu {goalNames} rồi bắt đầu từ chặng hợp trình độ. Cần chứng chỉ sớm thì chọn tốc độ học nhanh ở [Tư vấn lộ trình](#lap-lo-trinh)."
     },
     {
      "g": 2,
@@ -144,31 +144,31 @@
    "courses": [
     {
      "id": "vstep-a2",
-     "out": "Mục tiêu A2",
+     "out": "",
      "desc": "Bạn học ngữ pháp, từ vựng nền A1–A2 và làm quen dạng đề VSTEP trước khi lên B1.",
      "main": false
     },
     {
      "id": "vstep-b1",
-     "out": "Mục tiêu B1",
+     "out": "",
      "desc": "Luyện đủ 4 kỹ năng đúng dạng đề, có đề thi thử và buổi giáo viên chữa bài 1-1.",
      "main": true
     },
     {
      "id": "vstep-b2",
-     "out": "Mục tiêu B2",
+     "out": "",
      "desc": "Bạn luyện đọc bài dài, nghe bài giảng, viết luận và nói lập luận về các chủ đề xã hội.",
      "main": false
     },
     {
      "id": "vstep-b1ct",
-     "out": "Mục tiêu B1",
+     "out": "",
      "desc": "Lộ trình rút gọn cho bạn đã có nền A1+ đến A2 và cần chứng chỉ B1 sớm. Chặng này có 12 buổi, 2 lần thi thử, giáo viên chấm 6 bài Viết và 2 lượt Nói. Bài học trên app đang được soạn.",
      "main": false
     },
     {
      "id": "vstep-b2ct",
-     "out": "Mục tiêu B2",
+     "out": "",
      "desc": "Lộ trình rút gọn cho bạn đã có nền B1 khá (đầu vào từ 5.0) và cần chứng chỉ B2 sớm. Chặng này có 15 buổi trong 5 tuần, 2 lần thi thử, giáo viên chấm 8 bài Viết và 3 lượt Nói. Bài học trên app đang được soạn.",
      "main": false
     }
@@ -390,7 +390,7 @@
    "ogShot2": "thi-thu-aptis",
    "name": "Luyện thi APTIS",
    "eyebrow": "",
-   "h1": "Luyện thi *APTIS* online từ A2 đến B2",
+   "h1": "Luyện thi *APTIS* online từ A1 đến B2",
    "lead": "Luyện đủ 5 phần thi APTIS, {giaThang} cho 1 tháng",
    "checks": [],
    "imgLaptop": "may-tinh/luyen-tap-aptis",
@@ -409,7 +409,7 @@
     {
      "g": 1,
      "q": "Tôi đã có nền khá, có cách nào lên B1 nhanh hơn không?",
-     "a": "Có. Ở [Chọn lộ trình](#lap-lo-trinh), bạn chọn trình độ hiện tại và tốc độ học nhanh. Nếu nền của bạn phù hợp, app sẽ gợi ý lộ trình rút gọn."
+     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn trình độ hiện tại và tốc độ học nhanh. Nếu nền của bạn phù hợp, app sẽ gợi ý lộ trình rút gọn."
     }
    ],
    "courses": [
@@ -421,7 +421,7 @@
     },
     {
      "id": "aptis-b1",
-     "out": "Mục tiêu B1",
+     "out": "",
      "desc": "Bạn luyện phần Core và đủ 4 kỹ năng để đạt B1, có đề thi thử giữa chặng và cuối chặng.",
      "main": true
     },
@@ -433,7 +433,7 @@
     },
     {
      "id": "aptis-b2",
-     "out": "Mục tiêu B2",
+     "out": "",
      "desc": "Bạn học ngữ pháp nâng cao, đọc và nghe bài dài, viết email trang trọng và làm đề thi thử đủ 5 phần.",
      "main": false
     }
@@ -624,7 +624,7 @@
     },
     {
      "n": "45 phút",
-     "t": "dự kiến mỗi buổi, 4 buổi một tuần"
+     "t": "video mỗi buổi, thêm bài luyện là khoảng 2 giờ"
     },
     {
      "n": "7 phần",
@@ -721,7 +721,7 @@
     {
      "g": 3,
      "q": "Cần học TOEIC mấy tháng?",
-     "a": "Bạn trả lời vài câu ở [Chọn lộ trình](#lap-lo-trinh), app tính số tháng theo điểm đang có, điểm cần đạt và giờ học mỗi ngày. Bài học đang mở dần nên bạn hỏi lịch mở bài trước khi mua."
+     "a": "Bạn trả lời vài câu ở [Tư vấn lộ trình](#lap-lo-trinh), app tính số tháng theo điểm đang có, điểm cần đạt và giờ học mỗi ngày. Bài học đang mở dần nên bạn hỏi lịch mở bài trước khi mua."
     }
    ],
    "courses": [
@@ -978,7 +978,7 @@
     },
     {
      "k": "home.seoDesc",
-     "v": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng nên học và học phí. VSTEP, APTIS từ A2 đến B2."
+     "v": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng nên học và học phí. VSTEP, APTIS từ A1 đến B2."
     },
     {
      "k": "home.shareTitle",
@@ -1002,7 +1002,7 @@
     },
     {
      "k": "home.checks.0",
-     "v": "VSTEP, APTIS từ A2 đến B2"
+     "v": "VSTEP, APTIS từ A1 đến B2"
     },
     {
      "k": "sections.dang-ky.trustText",
@@ -1035,7 +1035,7 @@
    "link": "Học từ chặng này",
    "alt": "Bạn thi {other}?",
    "altGo": "Xem lộ trình {other}",
-   "goalTag": "MỤC TIÊU",
+   "goalTag": "CHẶNG",
    "mainTag": "Nên chọn",
    "sesUnit": "buổi",
    "minUnit": "phút/buổi",
@@ -1048,7 +1048,7 @@
    "ciPrice": "Học phí",
    "ciFull": "Hoặc học cả lộ trình {n} khóa ({goi})",
    "ciBtn": "Đăng ký học",
-   "ciPlans": "Xem mình cần mấy tháng",
+   "ciPlans": "Tư vấn lộ trình",
    "ciLevel": "{from} → {to}",
    "ciFrom": "Học phí từ {gia} một khóa, trả một lần",
    "ciTest": "Chưa rõ trình độ? Nhắn trung tâm để làm bài kiểm tra đầu vào",
@@ -1249,7 +1249,11 @@
    "moSugOpen": "App gợi ý {goi} tháng, tính từ ngày mở đủ bài.",
    "moSugFar": "App gợi ý {goi} tháng, vừa với lộ trình {tuan} tuần. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
    "moHop": "Học {gio} mỗi ngày thì cần {goi} tháng, sẽ qua ngày thi này. Học nhiều hơn mỗi ngày thì cần ít tháng hơn.",
-   "moLateW": "Lộ trình cần {tuan} tuần, bạn còn {con} tuần tới ngày thi. App gợi ý {goi} tháng."
+   "moLateW": "Lộ trình cần {tuan} tuần, bạn còn {con} tuần tới ngày thi. App gợi ý {goi} tháng.",
+   "bigH": "nếu học",
+   "moSugWhy": "App gợi ý {goi} tháng vì lộ trình {tuan} tuần dài hơn {it} tháng.",
+   "moFarWhy": "App gợi ý {goi} tháng vì lộ trình {tuan} tuần dài hơn {it} tháng. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
+   "moOpenWhy": "App gợi ý {goi} tháng vì lộ trình {tuan} tuần dài hơn {it} tháng. Thời hạn tính từ ngày mở đủ bài."
   },
   "hoc-phi": {
    "on": true,
@@ -1298,9 +1302,9 @@
     "Đủ buổi học, đề luyện, đề thi thử",
     "Trả một lần, hết hạn không tự trừ tiền"
    ],
-   "moCalc": "Xem mình cần mấy tháng",
+   "moCalc": "Tư vấn lộ trình",
    "stripMo": "Học phí một tháng",
-   "stripBtn": "Xem mình cần mấy tháng",
+   "stripBtn": "Tư vấn lộ trình",
    "moColM": "Số tháng",
    "moColP": "Học phí",
    "moAsk": "Bạn muốn học mấy tháng?",
@@ -1380,7 +1384,8 @@
    "eyebrow": "",
    "h2": "Đội ngũ tạo ra app",
    "p": "",
-   "placesH": "Các cơ sở của trung tâm"
+   "placesH": "Các cơ sở của trung tâm",
+   "moreEx": "Xem đội ngũ và {n} cơ sở"
   }
  },
  "pains": [
@@ -1613,7 +1618,7 @@
   {
    "g": 3,
    "q": "Tôi cần học mấy tháng?",
-   "a": "Bạn trả lời vài câu ở [Chọn lộ trình](#lap-lo-trinh), app tính số tháng theo mục tiêu, ngày thi và giờ học mỗi ngày. Chưa chắc mình học đều được thì mua 1 tháng trước, hết hạn gia hạn tiếp.",
+   "a": "Bạn trả lời vài câu ở [Tư vấn lộ trình](#lap-lo-trinh), app tính số tháng theo mục tiêu, ngày thi và giờ học mỗi ngày. Chưa chắc mình học đều được thì mua 1 tháng trước, hết hạn gia hạn tiếp.",
    "skip": "TOEIC"
   },
   {
@@ -1626,7 +1631,7 @@
   {
    "g": 3,
    "q": "Tổng cộng hết bao nhiêu, có phát sinh gì không?",
-   "a": "{giaThang} một tháng, học được cả lộ trình của một kỳ thi. Tổng tiền hiện ra khi bạn tính số tháng ở [Chọn lộ trình](#lap-lo-trinh). Mentor ({mentorSession}/buổi hoặc {mentorMonth}/tháng) và module ({module}/module) là phần tự chọn. Lệ phí thi do nơi tổ chức thi thu riêng."
+   "a": "{giaThang} một tháng, học được cả lộ trình của một kỳ thi. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Mentor ({mentorSession}/buổi hoặc {mentorMonth}/tháng) và module ({module}/module) là phần tự chọn. Lệ phí thi do nơi tổ chức thi thu riêng."
   },
   {
    "g": 3,
@@ -2229,7 +2234,7 @@
    "ogSub": "Cả lộ trình tới B1, B2 · Học thử buổi đầu",
    "h1": "Học phí *VSTEP, APTIS* theo tháng",
    "lead": "{giaThang} cho 1 tháng, bạn chọn số tháng cần học",
-   "btn2": "Xem mình cần mấy tháng",
+   "btn2": "Tư vấn lộ trình",
    "checks": [],
    "plansEyebrow": "",
    "plansH2": "Gói học có gì?",

@@ -10,7 +10,7 @@ Từ 17/12/2026 landing quản lý trong **Quản trị web › Landing quảng 
 |---|---|---|---|
 | `/landing/v1/` | Đăng ký nhanh, tối giản | Người đã biết mình cần B1/B2, ít kiên nhẫn (quảng cáo chuyển đổi, retarget) | Màn đầu: tiêu đề + form ngắn (tên, số, kỳ thi, dự kiến thi). Dưới: số liệu, 3 điểm chính + ảnh app, dòng tin cậy, 4 hỏi đáp |
 | `/landing/v2/` | Kể chuyện: một buổi học | Người bận đi làm, chưa tin tự học được (quảng cáo nhận thức) | 5 bước của một buổi học, mỗi bước một ảnh chụp app thật, dải giá, học thử 30 giây, hỏi đáp, form |
-| `/landing/v3/` | Học phí theo tháng | Người đang so giá nhiều nơi | Thẻ thanh trượt chọn số tháng ở màn đầu, gói học có gì, bảng giá đủ từ 1 đến 12 tháng, Chọn lộ trình để biết cần mấy tháng, hỏi đáp học phí, form |
+| `/landing/v3/` | Học phí theo tháng | Người đang so giá nhiều nơi | Thẻ thanh trượt chọn số tháng ở màn đầu, gói học có gì, bảng giá đủ từ 1 đến 12 tháng, Tư vấn lộ trình để biết cần mấy tháng, hỏi đáp học phí, form |
 | `/landing/v4/` | Tập trung VSTEP | Người tìm VSTEP B1/B2 (tốt nghiệp, cao học) | Các khóa VSTEP + dải giá, quy đổi điểm, học thử VSTEP, cấu trúc đề, học phí, hỏi đáp VSTEP, form |
 | `/landing/v5/` | APTIS thi gấp | Người đã có lịch thi APTIS, sợ không kịp | Nút đầu là tính lộ trình theo ngày thi, các khóa APTIS (có B1 Fast Track), cấu trúc đề, học thử APTIS, học phí, hỏi đáp, form |
 
@@ -22,9 +22,9 @@ Chung cho cả 5: đầu trang chỉ có logo, nút Zalo (từ 17/12, trước l
 |---|---|---|
 | v1 | Chữ + form | Số liệu, điểm mạnh kèm clip, giá, hỏi nhanh |
 | v2 | Điện thoại + thẻ Việc hôm nay | Năm bước trong một khung bấm chuyển (`lanSteps`), làm thử, hỏi nhanh, form |
-| v3 | Chữ, gói học có gì (3 dòng) + thanh trượt số tháng | Bảng giá 1 đến 12 tháng (chỉ số tháng và học phí), Chọn lộ trình, hỏi đáp, form |
+| v3 | Chữ, gói học có gì (3 dòng) + thanh trượt số tháng | Bảng giá 1 đến 12 tháng (chỉ số tháng và học phí), Tư vấn lộ trình, hỏi đáp, form |
 | v4 | Điện thoại + thẻ đề thi | Số liệu, khóa, làm thử, giá, quy đổi điểm, cấu trúc đề (gập trên điện thoại), hỏi đáp, form |
-| v5 | Ô ngày thi (`lanDate`: `dateLabel`, `dateErr`) | Chọn lộ trình điền sẵn ngày, khóa, làm thử, giá, cấu trúc đề, hỏi đáp, form |
+| v5 | Ô ngày thi (`lanDate`: `dateLabel`, `dateErr`) | Tư vấn lộ trình điền sẵn ngày, khóa, làm thử, giá, cấu trúc đề, hỏi đáp, form |
 
 - v5: chưa chọn ngày thì nhắc tại chỗ; có ngày thì điện thoại cuộn thẳng tới kết quả.
 - Thanh đáy trên điện thoại (`lanBar`, chữ `barBtn`, nút mở popup Đăng ký học, kế bên là Zalo): hiện khi cuộn qua màn đầu, tự ẩn khi form hoặc một nút chính khác đang trong tầm nhìn.

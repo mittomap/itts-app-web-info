@@ -5,7 +5,7 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 ## Cách làm trong code
 
 - `scripts/render.js`: `U(path, mặc định)` đọc chữ trong `src/noi-dung.json`, ô trống thì dùng chữ mặc định ghi ngay trong code. `UT(path, mặc định)` in chữ kèm `data-ck` để bấm sửa trực tiếp. `UJ(path, mặc định)` trả chữ thuần để gửi cho `assets/js/site.js`.
-- Chữ do `site.js` hiện sau khi người xem bấm (báo lỗi form, kết quả Chọn lộ trình, kết quả Quy đổi điểm) được trang gửi kèm: form có `data-tx` (JSON), Quy đổi điểm có `data-tx`, Chọn lộ trình nằm ở `tx` trong `<script data-plan-data>`. `site.js` đọc bằng `txOf()`, điền biến bằng `tpl()`; thiếu thì dùng chữ mặc định.
+- Chữ do `site.js` hiện sau khi người xem bấm (báo lỗi form, kết quả Tư vấn lộ trình, kết quả Quy đổi điểm) được trang gửi kèm: form có `data-tx` (JSON), Quy đổi điểm có `data-tx`, Tư vấn lộ trình nằm ở `tx` trong `<script data-plan-data>`. `site.js` đọc bằng `txOf()`, điền biến bằng `tpl()`; thiếu thì dùng chữ mặc định.
 - Chữ mặc định đã được ghi sẵn vào `src/noi-dung.json`, nên ô trong admin hiện đúng chữ đang chạy.
 - **Thêm chữ mới trên web:** dùng `UT`/`U`, thêm ô vào thẻ đúng chỗ trong `PAGES` (`assets/admin/admin.js`), ghi chữ mặc định vào `src/noi-dung.json`. Không viết chữ trần trong HTML.
 
@@ -16,8 +16,8 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 | Trang › Chính sách bảo mật (trang mới) | Ngày cập nhật, tiêu đề, lời mở đầu, tiêu đề và nội dung mục 1–5, các quyền, **mục thêm**, chữ trước email, dòng cuối, SEO, chữ liên kết ở chân trang. Danh sách những gì web thu thập ở mục 1 vẫn tự viết theo cài đặt để luôn đúng sự thật | `privacy.*` (`{company}` = tên công ty trong app) |
 | Trang › Trang không tìm thấy (trang mới) | Nhãn, tiêu đề, lời dẫn, nút, tiêu đề tab, mô tả của trang 404 | `notFound.*` |
 | Khối giá & đăng ký › Popup & form đăng ký | Thẻ **Nhãn ô và form** (họ tên, số điện thoại, gợi ý số, kỳ thi, chưa biết, bậc, chưa rõ, dự kiến thi, ghi chú, không bắt buộc) và thẻ **Thông báo khi gửi** (3 báo lỗi, gửi trùng, đang gửi, gửi không được, gửi xong, chép sang Zalo, nút mở lại Zalo) | `leadForm.*` |
-| Khối giá & đăng ký › Chọn lộ trình | Thẻ **Câu hỏi**, **Kết quả**, **Cách tăng khả năng đạt và gói**. Lựa chọn, số %, câu kết luận sửa ở admin app › Bán hàng › Trang chọn lộ trình | `sections.lap-lo-trinh.*` |
-| Khối giá & đăng ký › Học phí, Chọn lộ trình, Popup (22/12/2026) | Chữ bán theo tháng: thẻ mốc tháng, cách tính giá, thanh số tháng, câu 3 và 4 của popup | `sections.hoc-phi.mo*`, `sections.lap-lo-trinh.mo*`, `leadPop.mo*`, `mentorCard.offerMo` |
+| Khối giá & đăng ký › Tư vấn lộ trình | Thẻ **Câu hỏi**, **Kết quả**, **Cách tăng khả năng đạt và gói**. Lựa chọn, số %, câu kết luận sửa ở admin app › Bán hàng › Trang chọn lộ trình | `sections.lap-lo-trinh.*` |
+| Khối giá & đăng ký › Học phí, Tư vấn lộ trình, Popup (22/12/2026) | Chữ bán theo tháng: thẻ mốc tháng, cách tính giá, thanh số tháng, câu 3 và 4 của popup | `sections.hoc-phi.mo*`, `sections.lap-lo-trinh.mo*`, `leadPop.mo*`, `mentorCard.offerMo` |
 | Khối giá & đăng ký › Học phí (cách bán cũ) | Tên thẻ Khóa lẻ, chữ nhỏ ngay sau giá (`leUnit` khóa lẻ, `fullUnit` Trọn bộ; `{thang}`; ghi rõ giá một khóa / một gói, trả một lần), dòng dưới giá của 3 thẻ (`{gia}`, `{thang}`, `{n}`) | `sections.hoc-phi.leTitle, leUnit, fullUnit, leSub, fullSub, fullmSub` |
 | Khối giới thiệu app › Các khóa, cấu trúc đề | Nhãn MỤC TIÊU, Nên chọn, chữ sau số buổi, số phút; tên 4 cột bảng cấu trúc đề; Quy đổi điểm: nhãn, kết quả bậc, chưa đạt, gợi ý lên bậc, cột bảng | `sections.khoa-hoc.*`, `sections.cau-truc-de.col*`, `sections.quy-doi.*` |
 | Khối giới thiệu app › Khối Bạn đồng hành | Nhãn ba câu thoại (lúc mở app, làm đúng, làm sai) | `sections.be-dong-hanh.line*` |

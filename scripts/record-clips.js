@@ -153,6 +153,7 @@ const CLIPS = {
     async steps(p, r) {
       const hint = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await hint.isVisible().catch(() => false)) await hint.click();
       /* Học viên mẫu đã học xong phần này thì app hiện màn kết quả: bấm Làm lại cả phần để có lại video */
+      await p.waitForSelector('.tv-cover, [data-act=restart]'); /* gói của màn học tải sau trang chủ */
       if (!await p.locator('.tv-cover').count()) { await p.locator('[data-act=restart]').first().click(); await p.waitForTimeout(500); const co = p.locator('[data-dlg="1"]').first(); if (await co.isVisible().catch(() => false)) await co.click(); await p.waitForSelector('.tv-cover'); }
       await p.evaluate(() => window.scrollBy(0, document.querySelector('.tv-stage').getBoundingClientRect().top - 150));
       await r.hold(500);
@@ -162,7 +163,7 @@ const CLIPS = {
       await r.tap(p.locator('.tv-ask .opt').first()); await r.hold(400);
       await r.tap(p.locator('[data-tv-a=send]')); await r.hold(2000);
       await p.evaluate(() => { const v = document.querySelector('.tv-vid video'); if (v) v.playbackRate = 1; });
-      await r.tap(p.locator('[data-tv-a=next]')); await r.hold(3000);
+      await r.hold(4500); /* app tự chạy tiếp sau vài giây, nút Tiếp đang động đậy nên không bấm */
     }
   },
   'so-cau-sai-dien-thoai': {

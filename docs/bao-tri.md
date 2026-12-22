@@ -99,7 +99,7 @@ Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản 
 |---|---|
 | Nút, link "Mở app", "xem thử" (trang chủ, VSTEP, APTIS, landing, chân trang, Học thử) | `render.js`: `appLink()` = `APP` + đường dẫn không dấu # (`hoc-thu/`) |
 | Early bird đọc `content-data.js` đang chạy của app | `site.js` lấy từ dữ liệu trong trang (`eb-data`), cũng là `APP` |
-| Chọn lộ trình (nút mở app, bài kiểm tra đầu vào) | `planData().app` = `APP` |
+| Tư vấn lộ trình (nút mở app, bài kiểm tra đầu vào) | `planData().app` = `APP` |
 | Sự kiện đo lường bấm mở app (GA4 `select_content`, Pixel `ViewContent`, TikTok) | gắn theo `data-track="app"` trên nút, không theo địa chỉ, nên không phải sửa |
 | CSP trang công khai (`script-src` trong `vercel.json`) | `build.js` ghi gốc của ô vào `vercel.json` mỗi lần dựng (gốc cũ dạng `*.github.io` hoặc `app.*` tự bỏ); `kiem-tra.js` báo lỗi nếu lệch |
 | CSP trang quản trị (khung xem trước) | `server/app.js` `appOrigins()` đọc ô ở bản đã xuất bản và file đi kèm (mỗi phút; không đọc bản nháp để tài khoản Soạn nội dung không tự mở quyền chạy mã lạ) |
