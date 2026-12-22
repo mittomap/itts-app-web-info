@@ -527,6 +527,8 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 /* Điều hành buổi (16/12/2026): thứ bậc nút, trạng thái ngưng nhận, thẻ Phòng Mentor khi chưa vào phòng có hình minh họa */
 .qt-btn.ok{background:var(--grn);border-color:var(--grn);color:#fff}.qt-btn.ok:hover{filter:brightness(.94)}
 .qt-btn.ghost.danger{border-color:transparent;background:transparent;color:var(--bad)}@media (hover:hover){.qt-btn.ghost.danger:hover{background:var(--redT)}}
+/* Nút Đăng xuất: chữ, icon đỏ, giống trang Hồ sơ của app (anh 22/12/2026) */
+.qt-btn[data-a="admlogout"],.qt-ib[data-a="mplogout"],.qt-ib[data-a="mplogout"]:hover{color:var(--redI)}
 .mqc-acts{align-items:center}
 .mqc-sep{width:1px;height:28px;background:var(--line);margin:0 2px}
 .mqc-bar .mqs-clock.pause b{font-size:15px;font-weight:600}

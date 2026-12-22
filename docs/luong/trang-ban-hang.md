@@ -56,7 +56,8 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 | Việc | Ở đâu |
 |---|---|
 | Công thức giá | `moQ(n, ex, goal)` trong `render.js` (lúc dựng) phải bằng `App.goalMonthPrice` trong `assets/js/goal-calc.js` (lúc chạy, chép từ app); `kiem-tra.js` đối chiếu giá trên trang |
-| Thanh trượt 1 đến 12 tháng, thông tin gói ngay dưới (anh chốt 22/12: mọi chỗ mua) | `moBuy`, `moRange` trong `render.js`, `[data-mo-buy]` trong `site.js`; bản gọn ở đầu landing Học phí; popup dùng `[data-lp-mor]`. Khối Chọn lộ trình tính xong thì phát sự kiện `itts-plan`, thanh trượt và popup lấy theo. Lời khuyên theo số tháng: `sections.hoc-phi.moFit` |
+| Khối Học phí gọn (trang chủ, trang kỳ thi, landing kỳ thi): giá 1 tháng, 3 ý, nút Xem mình cần mấy tháng xuống Chọn lộ trình, nút Tự chọn số tháng mở popup | `moPlans` trong `render.js`, `.mo-simple` trong `site.css`; chữ `moUnit`, `moItems`, `moCalc`, `moSelf`, `trust`. Không ghi tiết kiệm %, giá chia theo tháng (anh chốt 22/12: không khuyến khích mua nhiều) |
+| Thanh trượt 1 đến 12 tháng, để sẵn 1 tháng (popup, đầu landing Học phí, kết quả Chọn lộ trình) | `moBuy`, `moRange` trong `render.js`, `[data-mo-buy]` trong `site.js`; bản gọn ở đầu landing Học phí; popup dùng `[data-lp-mor]`. Khối Chọn lộ trình tính xong thì phát sự kiện `itts-plan`, thanh trượt và popup lấy theo. |
 | Dải giá, bảng giá đủ | `priceStrip`, `lanPhi`; chữ `stripMo`, `moCol*` |
 | Chặng thay tên khóa | `stageOf`, `cName`, `stageTx` |
 | Popup: đầu ra, số tháng, Mentor | `moQ2`, `moPane` trong `render.js`; `lpGoal`, `lpMo`, `buyKind` trong `site.js`; chữ `leadPop.mo*`. Mọi `data-pop` cũ (`le`, `full`, `fullm`, số) đều đổi về gói tháng |

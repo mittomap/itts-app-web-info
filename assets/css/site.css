@@ -1441,7 +1441,7 @@ body.fab-tuck .fab:not(.open){opacity:0;transform:translateY(12px);pointer-event
 @media (max-width:640px){.mo-buy{padding:20px 16px}.mo-info{flex-direction:column;align-items:flex-start}.mo-pr{align-items:flex-start;text-align:left}.mo-act{flex-direction:column}.mo-seg button{min-height:44px}.pl-test{display:inline-block;padding:12px 0}}
 /* Khối Học phí gọn: giá một tháng + 3 ý + nút sang phần chọn lộ trình */
 .mo-simple{max-width:640px;margin:0 auto;padding:28px;display:flex;flex-direction:column;align-items:center;gap:18px}
-.mo-ones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;width:100%}.mo-one{text-align:center}.mo-one b{display:block;font-size:15px;color:var(--ink2)}.mo-one .price{margin:0;display:inline;font-size:30px;font-weight:700;color:var(--acI)}.mo-one .price s{font-size:16px;font-weight:500;color:var(--mute)}
+.mo-ones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;width:100%}.mo-one{text-align:center}.mo-one-s{display:block}.mo-one b{display:block;font-size:15px;color:var(--ink2)}.mo-one .price{margin:0;display:inline;font-size:30px;font-weight:700;color:var(--acI)}.mo-one .price s{font-size:16px;font-weight:500;color:var(--mute)}
 .mo-simple ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}.mo-simple li{display:flex;gap:8px;font-size:15.5px}.mo-simple li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--grnI)}
 .mo-simple .mo-act{width:100%;justify-content:center}.plan-trust p{margin:0}
 @media (max-width:640px){.mo-simple{padding:22px 18px;align-items:stretch}.mo-simple .mo-soon{text-align:center}}

@@ -5,7 +5,29 @@
 
 ## Câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự")
 
-Đọc to từng câu trước khi xuất bản. Đủ chủ ngữ và từ nối, mỗi câu một ý, điều kiện viết đủ "Nếu / Khi bạn …". Gói không tự "học": viết "Với một gói, bạn học được cả lộ trình". Không dùng chữ nội bộ: đầu ra, kịp hạn, mua dài, vừa trình độ, đường nhanh, nhịp học. 10 quy tắc và bảng câu cũ / câu mới: `docs/12-cach-viet-cau-chu.md` của **repo app**. `scripts/kiem-tra-cau-chu.js` (chạy trong `kiem-tra.js`) chặn đăng web khi còn câu cũ.
+Đọc to từng câu trước khi xuất bản. Đủ chủ ngữ và từ nối, mỗi câu một ý, điều kiện viết đủ "Nếu / Khi bạn …". Gói không tự "học": viết "Với một gói, bạn học được cả lộ trình". Không dùng chữ nội bộ: đầu ra, kịp hạn, vừa trình độ, đường nhanh, nhịp học. 10 quy tắc và bảng câu cũ / câu mới: `docs/12-cach-viet-cau-chu.md` của **repo app**. `scripts/kiem-tra-cau-chu.js` (chạy trong `kiem-tra.js`) chặn đăng web khi còn câu cũ.
+
+## Ngắn, cụ thể, không khẩu hiệu (22/12/2026, anh: "1 nùi chữ", "rất chi là vô tri", "học mấy tháng, trả bấy nhiêu =))))")
+
+1. **Bỏ trước khi sửa.** Tiêu đề đã đủ ý thì để trống dòng phụ. Mỗi khối nhiều nhất một dòng phụ. Chỉ giữ dòng mà thiếu nó thì người xem làm sai hoặc hiểu nhầm giá, thời hạn.
+2. **Thử tiêu đề bằng 4 câu:** app khác nói câu này có đúng không (đúng thì bỏ)? Người đọc kể lại được app làm gì không? Có con số, tên kỳ thi hay thứ nhìn thấy trên màn hình không? Đọc to có giống người nói không?
+3. **Không câu đối hai vế, chơi chữ, giả tục ngữ.** Khối quen thuộc gọi thẳng tên: Học phí, Hỏi đáp, Các cơ sở.
+4. **Không giục mua nhiều tháng.** Không "rẻ hơn", "tiết kiệm %", giá chia theo tháng. Nói giá một tháng rồi mời trả lời vài câu ở Chọn lộ trình, app tính số tháng. Không viết chữ "cá nhân hóa" cho khách đọc.
+5. **Số từ nhiều nhất** (máy kiểm `MUC` trong `scripts/kiem-tra-cau-chu.js`): tiêu đề 13, dòng phụ 30 (nên dưới 15), gạch đầu dòng 20 (nên dưới 10), nút 7, câu trả lời Hỏi đáp 75. Dài hơn thì cắt, đừng nới số.
+
+| Câu cũ | Câu mới |
+|---|---|
+| Từ hôm nay tới ngày thi, app hướng dẫn từng bước | Mở app là biết hôm nay học gì |
+| Bạn học mấy tháng thì trả bấy nhiêu | Học phí |
+| Bạn làm thử vài câu, câu nào sai có giải thích ngay | Làm thử 5 câu, sai có giải thích |
+| Bạn cần đạt mức nào và khi nào thi? | Bạn cần mức nào, bao giờ thi? |
+| Mỗi buổi có nhiều phần ngắn, bạn học lần lượt | Một buổi học có gì? |
+| 4 khó khăn khi tự luyện thi và cách app giúp bạn | Tự luyện thi, bạn hay kẹt ở đâu? |
+| Khi quên cách dùng, bạn mở Sổ tay | Không rõ nút nào thì mở Sổ tay |
+| Tự học nhưng vẫn có người để hỏi | Có Mentor để hỏi bài |
+| Chưa biết nên học thế nào? Bạn cứ hỏi tư vấn viên. | Hỏi tư vấn viên |
+
+Cách viết học từ trang quen (đọc đoạn trích trên Google 22/12/2026): Cake "Mở Cake 2 phút, nhận voucher 100k", MoMo "Mua sắm tháng này, trả vào tháng sau", STUDY4 "Thư viện đề thi". Điểm chung: tiêu đề ngắn, gọi đúng tên thứ đang nói, có số hoặc thời gian, không giải thích thêm.
 
 ## Viết như ai, cho ai
 

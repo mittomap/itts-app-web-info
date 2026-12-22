@@ -22,7 +22,7 @@ Chung cho cả 5: đầu trang chỉ có logo, nút Zalo (từ 17/12, trước l
 |---|---|---|
 | v1 | Chữ + form | Số liệu, điểm mạnh kèm clip, giá, hỏi nhanh |
 | v2 | Điện thoại + thẻ Việc hôm nay | Năm bước trong một khung bấm chuyển (`lanSteps`), làm thử, hỏi nhanh, form |
-| v3 | Chữ + thanh trượt số tháng | Gói học gồm gì, bảng giá 1 đến 12 tháng, Chọn lộ trình, hỏi đáp, form |
+| v3 | Chữ + thanh trượt số tháng | Gói học có gì, bảng giá 1 đến 12 tháng (chỉ số tháng và học phí), Chọn lộ trình, hỏi đáp, form |
 | v4 | Điện thoại + thẻ đề thi | Số liệu, khóa, làm thử, giá, quy đổi điểm, cấu trúc đề (gập trên điện thoại), hỏi đáp, form |
 | v5 | Ô ngày thi (`lanDate`: `dateLabel`, `dateErr`) | Chọn lộ trình điền sẵn ngày, khóa, làm thử, giá, cấu trúc đề, hỏi đáp, form |
 

@@ -50,10 +50,10 @@
    "mocks": "10+"
   },
   "labels": {
-   "courses": "chặng {ex}, từ nền tảng tới mục tiêu",
+   "courses": "chặng {ex}",
    "sessions": "buổi học đã mở trên app",
-   "practice": "đề luyện theo kỹ năng và tổng hợp",
-   "mocks": "đề thi thử đủ kỹ năng"
+   "practice": "đề luyện",
+   "mocks": "đề thi thử có bấm giờ"
   }
  },
  "analytics": {
@@ -102,8 +102,8 @@
   "btnTry": "Làm thử vài câu",
   "checks": [
    "VSTEP, APTIS từ A2 đến B2, TOEIC từ 450 đến 750",
-   "Tự học trên app, có Mentor khi bạn cần hỏi",
-   "[Học phí {giaThang} một tháng](#hoc-phi)"
+   "Tự học trên app, cần hỏi bài thì thêm Mentor",
+   "[Học phí từ {giaThang} một tháng](#hoc-phi)"
   ],
   "imgLaptop": "may-tinh/trang-chu",
   "imgPhone": "dien-thoai/buoi-hoc",
@@ -123,7 +123,7 @@
    "name": "Luyện thi VSTEP",
    "eyebrow": "App ITTs của {brand}",
    "h1": "Luyện thi *VSTEP* online từ A2 đến B2",
-   "lead": "Bài ngắn, luyện 4 kỹ năng đúng dạng đề, thi thử có quy đổi điểm Nghe, Đọc.",
+   "lead": "Mỗi buổi chia nhiều phần ngắn, luyện 4 kỹ năng đúng dạng đề. Thi thử có quy đổi điểm Nghe, Đọc.",
    "checks": [
     "Câu nào cũng có giải thích",
     "[Học phí {giaThang} một tháng](#hoc-phi)",
@@ -151,14 +151,14 @@
    "courses": [
     {
      "id": "vstep-a2",
-     "out": "Mục tiêu A2 vững",
+     "out": "Mục tiêu A2",
      "desc": "Bạn học ngữ pháp, từ vựng nền A1–A2 và làm quen dạng đề VSTEP trước khi lên B1.",
      "main": false
     },
     {
      "id": "vstep-b1",
      "out": "Mục tiêu B1",
-     "desc": "Bạn luyện đủ 4 kỹ năng theo đúng dạng đề VSTEP, làm Mini Mock, Full Mock trên máy và được chữa bài 1-1.",
+     "desc": "Luyện đủ 4 kỹ năng đúng dạng đề, có đề thi thử và buổi giáo viên chữa bài 1-1.",
      "main": true
     },
     {
@@ -398,7 +398,7 @@
    "name": "Luyện thi APTIS",
    "eyebrow": "App ITTs của {brand}",
    "h1": "Luyện thi *APTIS* online: Core và 4 kỹ năng, từ A2 đến B2",
-   "lead": "Bài ngắn, luyện đủ 5 phần thi, thi thử có bấm giờ. Câu nào sai, app lưu lại để bạn ôn.",
+   "lead": "Mỗi buổi chia nhiều phần ngắn, luyện đủ 5 phần thi. Câu nào sai, app lưu lại để bạn ôn.",
    "checks": [
     "Câu nào cũng có giải thích",
     "[Học phí {giaThang} một tháng](#hoc-phi)",
@@ -682,7 +682,7 @@
    "formatH2": "Đề TOEIC Nghe và Đọc: 200 câu trong 120 phút",
    "formatP": "Chặng tới 450 học Part 1 đến 5 và Part 7. Từ chặng tới 550, bạn học thêm Part 6.",
    "priceH2": "Học phí TOEIC",
-   "priceP": "Cần mấy tháng, app tính theo mục tiêu của bạn.",
+   "priceP": "",
    "hide": [
     "dan-buoc",
     "van-de",
@@ -970,7 +970,7 @@
     {
      "n": "Học phí: ý thứ nhất trong phần gồm những gì",
      "k": "sections.hoc-phi.moItems.0",
-     "v": "Học được mọi mức điểm từ 450 tới 750"
+     "v": "Khi mở đủ bài, học được cả 4 chặng tới 750"
     },
     {
      "n": "Học phí: ý thứ hai trong phần gồm những gì",
@@ -1154,9 +1154,9 @@
   "be-dong-hanh": {
    "on": true,
    "eyebrow": "",
-   "h2": "Chọn bạn học cùng: Cam nhây, Đào ngọt hay Dâu đanh đá?",
-   "p": "Làm đúng bé khen, làm sai bé dỗ, nghỉ học bé nhắc. Bấm thử từng bé nhé.",
-   "note": "Màu app đổi theo bé. Bạn đổi bé hay đặt tên lại lúc nào cũng được.",
+   "h2": "Chọn một bé học cùng bạn",
+   "p": "Bé khen khi bạn làm đúng, nhắc khi bạn nghỉ học. Bấm thử từng bé nhé.",
+   "note": "Đổi bé lúc nào cũng được.",
    "mobile": "fold",
    "lineHi": "Lúc mở app",
    "lineOk": "Lúc bạn làm đúng",
@@ -1168,7 +1168,7 @@
    "home": true,
    "eyebrow": "",
    "h2": "Bạn cần mức nào, bao giờ thi?",
-   "p": "Trả lời vài câu, app tính số tháng và học phí cho bạn.",
+   "p": "Trả lời vài câu để biết cần học mấy tháng, hết bao nhiêu.",
    "h2Exam": "Bạn cần {ex} mức nào, bao giờ thi?",
    "note": "Giờ học và số tuần chỉ là ước tính.",
    "btn": "Đăng ký lộ trình này",
@@ -1230,8 +1230,8 @@
    "nHoursCls": "tự học mỗi ngày, ngoài giờ lớp",
    "moL": "Số tháng học",
    "moMk": "{so} tháng",
-   "moSug": "App gợi ý {goi} tháng để học hết lộ trình{toi}. Bạn kéo để đổi.",
-   "moTo": " tới ngày thi",
+   "moSug": "App gợi ý {goi} tháng{toi}. Bạn kéo để đổi.",
+   "moTo": ", đủ để học và ôn tới ngày thi",
    "moLess": "Ít hơn gợi ý {so} tháng, có thể bạn sẽ phải gia hạn.",
    "moStep": "chặng {chang}",
    "btnOpen": "Hỏi lịch mở qua Zalo",
@@ -1248,8 +1248,8 @@
    "on": true,
    "eyebrow": "",
    "h2": "Học phí",
-   "p": "Cần mấy tháng, app tính theo mục tiêu của bạn.",
-   "pExam": "Cần mấy tháng, app tính theo mục tiêu của bạn.",
+   "p": "",
+   "pExam": "",
    "bestTag": "Nên chọn",
    "trust": [
     "Học phí không hoàn lại. Nhầm kỳ thi thì đổi được trong 7 ngày, khi chưa học quá 3 buổi."
@@ -1287,7 +1287,7 @@
    "moBtn": "Đăng ký {thang} tháng",
    "moPick": "Bạn thi gì?",
    "moItems": [
-    "Học được mọi chặng tới mục tiêu",
+    "Học mọi chặng của một kỳ thi",
     "Đủ buổi học, đề luyện, đề thi thử",
     "Trả một lần, hết hạn không tự trừ tiền"
    ],
@@ -1300,7 +1300,8 @@
    "moSoon": "Hỏi lịch mở qua Zalo",
    "moOpen": "Bài học đang mở dần, thời hạn chỉ tính từ ngày mở đủ bài.",
    "moUnit": "một tháng",
-   "moSelf": "Tự chọn số tháng"
+   "moSelf": "Tự chọn số tháng",
+   "moOneSoon": "bài học đang mở dần"
   },
   "module": {
    "on": false,
@@ -1331,7 +1332,7 @@
    "appLink": "Hoặc mở app xem thử trước",
    "trustLabel": "Đơn vị biên soạn",
    "trustTitle": "The Tutors: {branches} cơ sở luyện thi IELTS tại TP.HCM",
-   "trustText": "Lộ trình VSTEP, APTIS, TOEIC do giáo viên của trung tâm biên soạn.",
+   "trustText": "",
    "trustLink": "Xem website trung tâm",
    "h2Exam": "Hỏi tư vấn viên về {ex}",
    "callLabel": "Gọi điện",
@@ -1357,7 +1358,7 @@
   "mentor-them": {
    "on": true,
    "eyebrow": "",
-   "h2": "Có Mentor để hỏi bài",
+   "h2": "Thêm Mentor để hỏi bài",
    "p": "",
    "mobile": "show"
   },
@@ -1553,7 +1554,7 @@
    "icon": "mic",
    "tone": "b",
    "h": "Luyện Nói có ghi âm",
-   "p": "Có giờ chuẩn bị và giờ nói. Nói xong nghe lại rồi so với bài mẫu."
+   "p": "Soạn bài trước nếu cần, rồi nói theo đồng hồ. Nói xong nghe lại, so với bài mẫu."
   }
  ],
  "faq": [
