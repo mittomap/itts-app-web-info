@@ -29,8 +29,7 @@
   A.goalLadder = (G, D, exam) => ladder(G, D, exam);
   A.goalGoals = (G, D, exam) => goals(G, D, exam);
 
-  A.goalCalc = (ans, G, D) => {
-    G = G || {}; D = D || {};
+  const calc = (ans, G, D) => {
     const O = Object.assign({ base: 80, min: 25, max: 95, jump: 5, shortK: 55, extraK: 15, extraMax: 5, slow: 3, classBonus: 5, noDate: 1.1 }, G.odds || {});
     const HB = num(G.hoursPerSession, 2), HD = num(G.hoursPerMock, 3), DAYS = clamp(num(G.daysPerWeek, 6), 1, 7), BUF = Math.max(0, num(G.bufferWeeks, 2)), PW = Math.max(1, num(G.classPerWeek, 3));
     const EX = exams(G, D), exam = EX.includes(ans.exam) ? ans.exam : EX[0];
@@ -79,7 +78,7 @@
 
     const mentorP = (id) => ((D.MENTOR || []).concat(D.MENTOR_MONTHLY || []).find((m) => m.id === id) || {}).price;
     const addonList = (B, planId) => {
-      const AD = (G.addons || []).filter((a) => a && a.on !== false && a.id), ord = ((G.order || {})[focus] || AD.map((a) => a.id)).slice();
+      const AD = (G.addons || []).filter((a) => a && a.on !== false && a.id && !(Array.isArray(a.notFor) && a.notFor.includes(exam))), ord = ((G.order || {})[focus] || AD.map((a) => a.id)).slice();
       AD.forEach((a) => { if (!ord.includes(a.id)) ord.push(a.id); });
       let L = ord.map((id) => AD.find((a) => a.id === id)).filter(Boolean);
       if (B.cl) L = L.filter((a) => !a.soon || a.id !== 'tutor');
@@ -121,16 +120,24 @@
     const noClass = focus === 'class' && !B.cl;
 
     const base0 = run(B, [], hpd), need0 = W ? Math.max(base0.weeks, W) : base0.weeks + BUF; /* có ngày thi: tuần ôn đã nằm trong W */
-    const PL = plansFor(B, need0), sug = pickPlan(PL, need0);
+    const PL = plansFor(B, need0);
+    /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
+    const autoN = num((G.auto || {})[focus], 0), autoTo = num(G.autoTo, 90);
+    const autoOf = (L) => { const auto = [];
+      for (const a of L) {
+        if (auto.length >= autoN || run(B, auto, hpd).pct >= autoTo) break;
+        if (a.soon || (a.grp && auto.some((id) => (L.find((x) => x.id === id) || {}).grp === a.grp))) continue;
+        if (run(B, auto.concat(a.id), hpd).pct <= run(B, auto, hpd).pct) continue;
+        auto.push(a.id);
+      } return auto; };
+    /* Gói gợi ý chọn theo TỔNG tiền sau khi cộng phần thêm (vd. Trọn bộ + Mentor có thể rẻ hơn 2 khóa lẻ + Mentor riêng) */
+    const costOf = (p, picks) => { const L = addonList(B, p.id); return p.price + picks.map((id) => L.find((a) => a.id === id)).filter((a) => a && !a.soon).reduce((t, a) => t + addonPrice(a, p.id, p.price).price, 0); };
+    const fitPL = PL.filter((p) => p.cls || p.months * 4.33 >= need0);
+    const sug = (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
+      .sort((a, b) => a.t - b.t || (b.p.bundle ? 1 : 0) - (a.p.bundle ? 1 : 0)).map((x) => x.p)[0] || pickPlan(PL, need0);
     const plan = PL.find((p) => p.id === ans.plan) || sug;
     const L = addonList(B, plan && plan.id);
-    /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có */
-    const autoN = num((G.auto || {})[focus], 0), autoTo = num(G.autoTo, 90), auto = [];
-    for (const a of L) {
-      if (auto.length >= autoN || run(B, auto, hpd).pct >= autoTo) break;
-      if (a.soon || (a.grp && auto.some((id) => (L.find((x) => x.id === id) || {}).grp === a.grp))) continue;
-      auto.push(a.id);
-    }
+    const auto = autoOf(L);
     const own = Array.isArray(ans.picks);
     const chosen = (own ? ans.picks : auto).filter((id) => L.some((a) => a.id === id));
     const real = chosen.filter((id) => !(L.find((a) => a.id === id) || {}).soon), soonOn = chosen.filter((id) => !real.includes(id));
@@ -146,6 +153,7 @@
       const with1 = a.soon ? run(B, b0.concat(a.id), hpd) : run(B, b0.concat(a.id), hpd), r0 = run(B, b0, hpd), pr = addonPrice(a, plan && plan.id, planPrice);
       return { id: a.id, name: a.name, desc: a.desc || '', on, soon: !!a.soon, gain: with1.pct - r0.pct, to: with1.pct, saveW: Math.max(0, r0.weeks - with1.weeks), price: pr.price, up: pr.up || '', consult: !!pr.consult };
     });
+    for (let i = rows.length - 1; i >= 0; i--) if (!rows[i].on && !rows[i].soon && rows[i].gain <= 0 && rows[i].saveW <= 0) rows.splice(i, 1); /* không chào mục không giúp gì */
     const steps = [{ name: '', pct: base0.pct }];
     { let acc = []; L.forEach((a) => { if (a.soon) return; if (a.grp && acc.some((id) => (L.find((x) => x.id === id) || {}).grp === a.grp)) return; acc = acc.concat(a.id); steps.push({ id: a.id, name: a.name, soon: !!a.soon, pct: run(B, acc, hpd).pct }); }); }
     const addCost = rows.filter((r) => r.on && !r.soon).reduce((s, r) => s + r.price, 0);
@@ -160,8 +168,8 @@
     rows.filter((r) => r.on && !r.soon && !r.up).forEach((r) => { const a = L.find((x) => x.id === r.id), b = a.buy || {}; if (b.mentor) { cart.mentor = b.mentor; cart.qty = num(b.qty, 1); } if (b.grade) cart.grade = true; });
 
     /* Kết luận */
-    let kind = !W ? 'free' : B.cl ? (P.weeks + BUF <= W ? 'classOk' : P.weeks <= W ? 'classTight' : 'classLate') : hopeless ? 'hopeless' : P.weeks > W ? 'late' : P.recD <= hpd && P.weeks + BUF <= W ? 'ok' : 'tight';
-    const tag = { free: 'grn', ok: 'grn', classOk: 'grn', classTight: 'amb', tight: 'amb', late: 'red', hopeless: 'red', classLate: 'red' }[kind];
+    let kind = B.cl && hpd < num(B.cl.selfMin, 45) / 60 ? 'classLow' : !W ? 'free' : B.cl ? (P.weeks + BUF <= W ? 'classOk' : P.weeks <= W ? 'classTight' : 'classLate') : hopeless ? 'hopeless' : P.weeks > W ? 'late' : P.recD <= hpd && P.weeks + BUF <= W ? 'ok' : 'tight';
+    const tag = { free: 'grn', ok: 'grn', classOk: 'grn', classTight: 'amb', classLow: 'amb', tight: 'amb', late: 'red', hopeless: 'red', classLate: 'red' }[kind];
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
@@ -173,11 +181,22 @@
       noClass, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
       total: P.total, weeks: P.weeks, recD: P.recD, useD: P.useD, pct: P.pct, pctSoon: Ps ? Ps.pct : null, pct0: base0.pct, ifMore, hopeless, fitW,
       plans: PL, plan, suggestedPlan: sug && sug.id, planPrice, addons: rows, steps, picks: chosen, auto, own: own || !!(ans.plan && sug && ans.plan !== sug.id),
-      totalPrice: planPrice + addCost, soonOn, cart, kind, tag
+      totalPrice: planPrice + addCost, soonOn, cart, kind, tag,
+      planShort: plan && !plan.cls && plan.months && P.weeks + (W ? 0 : BUF) > plan.months * 4.33 ? Math.ceil((P.weeks + (W ? 0 : BUF)) / 4.33 - plan.months) : 0 /* lộ trình dài hơn hạn gói: số tháng phải gia hạn thêm */
     };
+  };
+  /* Khóa đã có nhưng hết hạn trước khi học xong lộ trình (hoặc trước ngày thi) thì không coi là "đã có": tính lại như phải mua (gia hạn).
+     D.COURSES[i].left = số ngày còn hạn (A.goalData điền từ tài khoản; không có thì coi như đủ hạn) */
+  A.goalCalc = (ans, G, D) => {
+    G = G || {}; D = D || {};
+    const R1 = calc(ans, G, D); if (!R1.ok) return R1;
+    const needD = (R1.W || R1.weeks) * 7, renew = R1.courses.filter((c) => c.owned).map((c) => findC(D, c.id)).filter((c) => c && c.left != null && +c.left < needD);
+    if (!renew.length) return R1;
+    const ids = renew.map((c) => c.id), D2 = Object.assign({}, D, { COURSES: (D.COURSES || []).map((c) => (c && ids.includes(c.id) ? Object.assign({}, c, { owned: false }) : c)) });
+    return Object.assign(calc(ans, G, D2), { renew: renew.map((c) => ({ id: c.id, left: +c.left })) });
   };
 
   /* Lối tắt dùng dữ liệu đang chạy (app hoặc web) */
-  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: A.COURSES, PATHS: A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
+  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0 }) : c; }); })(), PATHS: A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
   A.goalRun = (ans) => A.goalCalc(ans, A.GOAL, A.goalData());
 })(window.App = window.App || {});

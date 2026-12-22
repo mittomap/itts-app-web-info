@@ -34,6 +34,9 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 - Trang chủ hiện mọi kỳ thi, trang kỳ thi chỉ kỳ thi đó, landing chung chỉ `BASE`. Mục thêm đang tắt hoặc "Sắp có" không lên web.
 - Nút gửi mang `cta._plan` = { name, sub, price, base, months, note }; popup đọc khi `data-pop="lt"` (`lpKind='lt'`, class `lp-plan`).
 
+- Thanh kéo ngày thi, giờ học: hàm `slider` trong `plannerBlock`, mốc lấy từ `G.whenWeeks`, `G.hpdOptions` của app, giá trị của thanh là THỨ TỰ mốc (`data-stops`). `{can}`, `{co}` trong câu kết luận của app đã gồm đơn vị ("1 giờ 15 phút"). Vuốt dọc trúng thanh (pointercancel) thì trả lại mốc cũ, đừng bỏ đoạn đó.
+- Chữ trong `planTxt` đừng dùng biến `{ex}` (bị thay lúc dựng trang); dùng `{kythi}`.
+
 ## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
 
 **Ẩn cả một kỳ thi:** admin app tắt "Hiện trên app, trang bán" (`A.EXAMS[x].on=false`) → lần đồng bộ sau có `examsOff`: web tự bỏ trang, thẻ, giá, lựa chọn, sitemap; chữ dùng chung đổi theo `exams.<kỳ thi>.offText`; câu hỏi đáp có `only` = kỳ thi đó thì ẩn. Thêm câu mới nhắc TOEIC ở chữ chung thì thêm dòng vào `offText`.

@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T03:50:27.198Z",
+ "syncedAt": "2026-12-22T04:02:55.138Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -787,7 +787,6 @@
  },
  "goal": {
   "G": {
-   "on": true,
    "tabName": "Theo mục tiêu",
    "title": "Chọn lộ trình theo mục tiêu",
    "intro": "Chọn đầu ra và thời gian bạn có. App tính số giờ cần học, khả năng đạt, gói nên chọn và cách rút ngắn. Bạn giữ gợi ý của app hoặc tự chọn.",
@@ -796,47 +795,40 @@
     "goal": "Bạn cần đầu ra nào?",
     "now": "Bây giờ bạn đang ở đâu?",
     "when": "Khi nào bạn thi?",
-    "hpd": "Mỗi ngày bạn có tối đa bao lâu?",
+    "hpd": "Mỗi ngày bạn có thể dành bao nhiêu thời gian để học?",
     "pace": "Bạn muốn đi thế nào?",
     "focus": "Bạn muốn học theo cách nào?"
    },
    "hint": {
     "now": "Chưa chắc trình độ? Làm bài kiểm tra đầu vào khoảng 10 phút, app tự xếp cho bạn.",
-    "when": "Chọn khoảng thì app tính theo mốc sớm để không trễ.",
-    "hpd": "Thời gian tối đa bạn dành được, tính {ngay} ngày mỗi tuần. App sẽ khuyến nghị con số vừa đủ."
+    "when": "Kéo tới khoảng thời gian còn lại trước ngày thi; chưa chắc thì chọn mốc sớm để không trễ.",
+    "hpd": "Kéo tới mức bạn giữ được đều đặn, tính {ngay} ngày mỗi tuần. App sẽ khuyến nghị con số vừa đủ."
    },
-   "whenOptions": [
-    [
-     3,
-     "Trong 1 tháng"
-    ],
-    [
-     6,
-     "1–2 tháng"
-    ],
-    [
-     10,
-     "2–3 tháng"
-    ],
-    [
-     18,
-     "3–6 tháng"
-    ],
-    [
-     30,
-     "Trên 6 tháng"
-    ],
-    [
-     0,
-     "Chưa có lịch"
-    ]
+   "whenWeeks": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    13,
+    17,
+    22,
+    26,
+    35,
+    52
    ],
    "hpdOptions": [
+    0.25,
     0.5,
+    0.75,
     1,
+    1.25,
     1.5,
     2,
-    3
+    2.5,
+    3,
+    4
    ],
    "paceOptions": [
     [
@@ -1034,7 +1026,10 @@
       "grade": true
      },
      "gain": 6,
-     "cut": 0.04
+     "cut": 0.04,
+     "notFor": [
+      "TOEIC"
+     ]
     }
    ],
    "order": {
@@ -1064,24 +1059,26 @@
    },
    "autoTo": 90,
    "text": {
-    "ok": "Kịp thi nếu học {can} giờ mỗi ngày",
-    "okWhy": "Bạn có tối đa {co} giờ, chỉ cần {can} giờ là xong trước ngày thi khoảng {du} tuần để ôn.",
-    "tight": "Vừa kịp với {co} giờ mỗi ngày",
-    "tightWhy": "App khuyến nghị {can} giờ để còn tuần ôn; với {co} giờ bạn xong sát ngày thi.",
-    "late": "Cần {can} giờ mỗi ngày, bạn có {co} giờ",
-    "lateWhy": "Với {co} giờ mỗi ngày bạn cần khoảng {tuan} tuần, ngày thi còn {con} tuần. Tăng giờ học, thêm cách rút ngắn bên dưới hoặc chọn đợt thi sau.",
-    "free": "Khoảng {tuan} tuần, học {can} giờ mỗi ngày",
+    "ok": "Kịp thi nếu học {can} mỗi ngày",
+    "okWhy": "Bạn có tối đa {co}, chỉ cần {can} là xong trước ngày thi khoảng {du} tuần để ôn.",
+    "tight": "Vừa kịp với {co} mỗi ngày",
+    "tightWhy": "App khuyến nghị {can} để còn tuần ôn; với {co} bạn xong sát ngày thi.",
+    "late": "Cần {can} mỗi ngày, bạn có {co}",
+    "lateWhy": "Với {co} mỗi ngày bạn cần khoảng {tuan} tuần, ngày thi còn {con} tuần. Tăng giờ học, thêm cách rút ngắn bên dưới hoặc chọn đợt thi sau.",
+    "free": "Khoảng {tuan} tuần, học {can} mỗi ngày",
     "freeWhy": "Có ngày thi thì nhập vào để app xem bạn có kịp không.",
     "hopeless": "Chưa kịp với đợt thi này",
-    "hopelessWhy": "Kể cả thêm mọi cách rút ngắn vẫn cần nhiều hơn số tuần còn lại. Đợt thi hợp lý: khoảng tháng {thang} với {co} giờ mỗi ngày.",
+    "hopelessWhy": "Kể cả thêm mọi cách rút ngắn vẫn cần nhiều hơn số tuần còn lại. Đợt thi hợp lý: khoảng tháng {thang} với {co} mỗi ngày.",
     "classOk": "Kịp thi với lớp {lop} buổi mỗi tuần",
     "classOkWhy": "Lớp xong khoảng tuần {tuan}, ngoài giờ lớp tự học {phut} phút mỗi ngày.",
     "classTight": "Vừa kịp với lớp {lop} buổi mỗi tuần",
     "classTightWhy": "Lớp xong khoảng tuần {tuan}, sát ngày thi, gần như không còn tuần ôn. Nên đi đủ mọi buổi, ngoài giờ lớp tự học {phut} phút mỗi ngày.",
+    "classLow": "Lớp cần tự học {phut} phút mỗi ngày",
+    "classLowWhy": "Ngoài giờ lớp, mỗi ngày cần tự học khoảng {phut} phút; bạn có {co}. Tăng thời gian, hoặc chọn Tự học trên app để học theo nhịp của bạn.",
     "classLate": "Lớp cần khoảng {tuan} tuần, dài hơn lịch thi",
     "classLateWhy": "Lớp chạy cố định {lop} buổi mỗi tuần. Nên chọn đợt thi sau, hoặc hỏi tư vấn lịch lớp gần nhất.",
     "oddsNote": "Ước tính nếu bạn học theo lộ trình, từ thời gian bạn có, khoảng cách trình độ và cách học bạn chọn. Không phải cam kết điểm.",
-    "ifMore": "Nếu học {can} giờ mỗi ngày: khoảng {pct}%",
+    "ifMore": "Nếu học {can} mỗi ngày: khoảng {pct}%",
     "note": "Giờ học là ước tính: mỗi buổi khoảng {hb} giờ gồm bài trên app và bài tập, mỗi đề thi thử khoảng {hd} giờ kể cả xem lại lỗi, chừa {du} tuần ôn trước ngày thi."
    },
    "test": {
@@ -1924,7 +1921,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "de05b33480e70f91b2dd19107e8c20f4b89c73a6",
+ "appCommit": "285acca9300719e1df886b44cae9bfc5ec64bd9d",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
