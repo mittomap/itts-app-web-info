@@ -29,12 +29,13 @@ node scripts/build.js                                         # dựng mọi tra
 node scripts/video/dung.js ../itts-appweb                      # quay lại cảnh video giới thiệu nào đã đổi (docs/video.md; mỗi đêm video.yml tự chạy)
 node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (đối chiếu đo lường + SEO/og/sitemap/liên hệ qua kiem-tra-seo.js + mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
 node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat         # TRƯỚC KHI BÁO XONG: giá, số buổi, liên hệ khác app; link chết giữa app và web; tên gọi cũ; ảnh, clip cũ hơn màn hình (~15 giây); kiem-tra.js tự gọi (không --chat)
+node scripts/kiem-tra-toc-do.js                              # khi đụng tốc độ học, hộp chương trình từng tốc độ (data-cur trong site.js); kiem-tra.js tự gọi (~10 giây)
 node scripts/kiem-tra-lo-trinh.js                            # khi đụng form Chọn lộ trình, goal-calc.js: quét mọi tổ hợp số liệu (~20 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/api-test.js   # khi sửa server/ (cần Postgres TRỐNG, script xóa bảng)
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/tai-tro-test.js   # khi sửa server/tai-tro.js (Postgres TRỐNG)
 ```
 
-File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, `thanh-vien-dac-biet/`, `assets/tai-tro/app.css`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/data/`, `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`, ảnh tải lên `assets/img/up/` (`lay-noi-dung.js` chép từ database khi xuất bản, `docs/anh-tai-len.md`). Gốc app trong CSP `script-src` của `vercel.json` do `build.js` ghi theo `settings.appUrl` (Địa chỉ app học: ô DUY NHẤT giữ địa chỉ app, không viết cứng địa chỉ app ở chỗ khác).
+File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, `thanh-vien-dac-biet/`, `assets/tai-tro/app.css`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/data/` (đề kiểm tra trình độ, chương trình từng tốc độ), `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`, ảnh tải lên `assets/img/up/` (`lay-noi-dung.js` chép từ database khi xuất bản, `docs/anh-tai-len.md`). Gốc app trong CSP `script-src` của `vercel.json` do `build.js` ghi theo `settings.appUrl` (Địa chỉ app học: ô DUY NHẤT giữ địa chỉ app, không viết cứng địa chỉ app ở chỗ khác).
 
 ## Đẩy code
 
