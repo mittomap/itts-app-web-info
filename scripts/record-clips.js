@@ -183,7 +183,7 @@ const CLIPS = {
       await r.hold(1200);
       await r.tapText('button', 'Còn sai').catch(() => {});
       await r.hold(900);
-      await r.tapText('button', 'Làm lại câu này').catch(() => {});
+      await r.tapText('button', /Làm lại (?:câu|bài) này/).catch(() => {}); /* thẻ một câu ghi "câu", bộ nhiều câu ghi "bài" */
       await r.hold(1800);
     }
   }
