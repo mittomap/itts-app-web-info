@@ -72,7 +72,7 @@ Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, x
 
 ## Khi một cảnh hỏng
 
-App đổi nút, đổi trang làm kịch bản không bấm được: web **giữ video cũ**, lượt chạy đỏ (GitHub gửi email), nhật ký ghi cảnh nào, bước nào, bộ chọn nào; ảnh màn hình lúc hỏng ở mục Artifacts `canh-hong`. Sửa đúng file `video/canh/<tên>.json` rồi đẩy, workflow tự chạy lại. Báo cáo sức khỏe mỗi sáng cũng nhắc.
+App đổi nút, đổi trang làm kịch bản không bấm được: web **giữ video cũ**, commit mang dấu ✗ *Video giới thiệu* (GitHub gửi email ở lần hỏng đầu), nhật ký ghi cảnh nào, bước nào, bộ chọn nào; ảnh màn hình lúc hỏng ở mục Artifacts `canh-hong`. Sửa đúng file `video/canh/<tên>.json` rồi đẩy, workflow tự chạy lại. Báo cáo sức khỏe mỗi sáng cũng nhắc.
 
 ## Máy quay
 

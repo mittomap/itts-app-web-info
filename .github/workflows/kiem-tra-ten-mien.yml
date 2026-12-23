@@ -10,9 +10,13 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 jobs:
   kiem-tra:
+    continue-on-error: true
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -48,3 +52,21 @@ jobs:
             done
           done
           [ $bad = 0 ] || exit 1
+
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit; chỉ báo đỏ (một mail) ở lần hỏng đầu tiên (scripts/bao-loi.js)
+  bao:
+    name: Báo kết quả
+    needs: [kiem-tra]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Tên miền
+          LOI: ${{ !needs.kiem-tra.outputs.dat && 'thetutors.edu.vn không mở được hoặc thiếu CSS, JS' || '' }}

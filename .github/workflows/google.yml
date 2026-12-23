@@ -20,6 +20,7 @@ on:
 concurrency:
   group: google-gtm
   cancel-in-progress: false
+  queue: max   # lượt chờ không bị hủy (mỗi lượt bị hủy là một mail)
 permissions:
   contents: read
 jobs:

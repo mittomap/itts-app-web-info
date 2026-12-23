@@ -296,7 +296,7 @@ Từ 16/12/2026 workflow còn: lấy bản Quản trị web vừa xuất bản (
 
 **Bền lâu, ít đụng (17/12/2026, xem `docs/bao-tri.md`):** phiên bản thư viện và công cụ khóa cứng, cài bằng `npm ci`, không tự cập nhật; lượt đồng bộ mỗi sáng mà app và nội dung không đổi thì **không dựng, không đăng lại**. Workflow **Sức khỏe web** (`suc-khoe-web.yml`) mỗi sáng 7:30 kiểm web, form, đăng nhập, database, sao lưu, Node trên Vercel và ghi báo cáo vào issue "Sức khỏe web (tự động)".
 
-Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi mail cho người đẩy commit; trang trên mạng giữ nguyên bản trước.
+Theo dõi ở tab **Actions** của repo. Hỏng thì trang trên mạng giữ nguyên bản trước, commit mang dấu ✗; lần hỏng đầu gửi một mail, vẫn hỏng thì không gửi nữa, quá 24 giờ mới nhắc lại (`scripts/bao-loi.js`, `docs/bao-tri.md` mục 6). Lượt chạy xanh chưa chắc là đạt: xem dấu của commit.
 
 **Cài một lần** (repo › Settings › Secrets and variables › Actions › New repository secret):
 

@@ -19,14 +19,35 @@ on:
 
 permissions:
   contents: write
+  statuses: write
   actions: write
 
 concurrency:
   group: video
   cancel-in-progress: false
+  queue: max   # mọi lượt xếp hàng, không lượt nào bị hủy (mỗi lượt bị hủy là một mail)
 
 jobs:
+  # Lượt đang chờ mà đã có lượt mới hơn thì bỏ qua (xong xanh). Không hủy lượt nào: GitHub gửi mail cho mỗi lượt bị hủy
+  xep-hang:
+    name: Có bản mới hơn đang chờ không
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      chay: ${{ steps.x.outputs.chay }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: x
+        run: node scripts/bao-loi.js xep-hang
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   video:
+    needs: xep-hang
+    if: needs.xep-hang.outputs.chay
+    continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
     timeout-minutes: 90   # quay lại hết khoảng 20 phút; chừa chỗ cho hôm máy GitHub cài đặt chậm
     steps:
@@ -85,3 +106,21 @@ jobs:
           echo "Có cảnh không quay được, web đang giữ video cũ. Ảnh màn hình lúc hỏng ở mục Artifacts (canh-hong)."
           grep '::error' /tmp/video.txt | sed 's/::error:://'
           exit 1
+
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit; chỉ báo đỏ (một mail) ở lần hỏng đầu tiên (scripts/bao-loi.js)
+  bao:
+    name: Báo kết quả
+    needs: [xep-hang, video]
+    if: ${{ !cancelled() && needs.xep-hang.outputs.chay }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Video giới thiệu
+          LOI: ${{ !needs.video.outputs.dat && 'có cảnh không quay được hoặc không đưa lên được' || '' }}

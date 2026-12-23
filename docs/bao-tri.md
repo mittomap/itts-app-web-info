@@ -88,6 +88,8 @@ Web đang chạy luôn được giữ nguyên khi máy chạy tự động lỗi
 | 🟡 Vercel: token không mở được project | `VERCEL_TOKEN` hết hạn hoặc bị thu hồi. Lượt đăng đã tự hỏi lại 5 lần; nhật ký ghi mã lỗi và `tokenHong` (true = token hỏng thật) | Tạo token mới (mục 4, Mỗi năm). Chưa làm thì web vẫn chạy nhưng không đăng bản mới |
 | 🟡 Lỗ hổng mức cao trong thư viện | Có lỗi bảo mật đã biết trong `pg` | Báo dev, mục 5. Không tự cập nhật |
 
+**Mail báo lỗi từ GitHub (23/12/2026):** GitHub gửi mail cho mỗi lượt đỏ và mỗi lượt bị hủy. *Đồng bộ với app*, *Video giới thiệu*, *Kiểm tra tên miền* nay chỉ gửi một mail ở lần hỏng đầu, quá 24 giờ chưa sửa mới nhắc lại; các lần giữa ghi dấu ✗ vào commit (*Dựng và đăng web*, *Video giới thiệu*, *Tên miền*). Đẩy liền nhau thì lượt chờ đã cũ tự bỏ qua, không bị hủy. Riêng lượt do bấm Xuất bản trong Quản trị web vẫn báo đỏ mỗi lần hỏng, vì trang quản trị đọc kết quả đó. Code: `scripts/bao-loi.js`, giống hệt file cùng tên ở repo app.
+
 **Khôi phục database từ bản sao lưu:** xem `docs/bao-mat.md`, mục Vận hành.
 **Quay về bản web trước:** Vercel › Deployments › Promote to Production (không cần code).
 
