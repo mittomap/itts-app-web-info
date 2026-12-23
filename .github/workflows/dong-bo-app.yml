@@ -8,6 +8,7 @@
 # Workflow kiểm thử API trên Postgres tạm, tạo/cập nhật bảng trong database thật, chép URL_DATABASE sang biến môi trường của project Vercel.
 # Nội dung web: mỗi lượt lấy bản Quản trị web vừa xuất bản (database) về src/noi-dung.json, lưu vào main rồi mới dựng.
 # Workflow "Xuất bản từ Quản trị web" (xuat-ban.yml) gọi workflow này mỗi khi có bản mới.
+# Đẩy liền nhau: lượt chờ mà đã có bản mới hơn thì tự bỏ qua. Hỏng: commit mang dấu ✗, chỉ lần hỏng đầu gửi mail (scripts/bao-loi.js).
 name: Đồng bộ với app
 
 on:
@@ -31,13 +32,37 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
+  statuses: write
 
 concurrency:
   group: dong-bo
   cancel-in-progress: false
+  queue: max   # mọi lượt xếp hàng, không lượt nào bị hủy (mỗi lượt bị hủy là một mail)
 
 jobs:
+  # Lượt đang chờ mà đã có lượt mới hơn thì bỏ qua (xong xanh). Không hủy lượt nào: GitHub gửi mail cho mỗi lượt bị hủy
+  xep-hang:
+    name: Có bản mới hơn đang chờ không
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      chay: ${{ steps.x.outputs.chay }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: x
+        run: node scripts/bao-loi.js xep-hang
+        env:
+          CHI_DUNG: ${{ inputs.chi_dung }}
+          GH_TOKEN: ${{ github.token }}
+
   dong-bo:
+    needs: xep-hang
+    if: needs.xep-hang.outputs.chay
+    # Quản trị web bấm Xuất bản (chi_dung) đọc kết quả lượt chạy để báo người bấm, nên lượt đó hỏng thì để đỏ thật
+    continue-on-error: ${{ !inputs.chi_dung }}
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -257,3 +282,20 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         run: echo "::warning::Không đăng được bản dự phòng GitHub Pages. thetutors.edu.vn không bị ảnh hưởng. Kiểm tra Settings › Pages › Source = GitHub Actions."
 
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit; chỉ báo đỏ (một mail) ở lần hỏng đầu tiên (scripts/bao-loi.js)
+  bao:
+    name: Báo kết quả
+    needs: [xep-hang, dong-bo]
+    if: ${{ !cancelled() && needs.xep-hang.outputs.chay && !inputs.chi_dung }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Dựng và đăng web
+          LOI: ${{ !needs.dong-bo.outputs.dat && 'dựng, kiểm tra hoặc đăng web' || '' }}

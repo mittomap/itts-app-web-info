@@ -46,13 +46,19 @@ Người chưa đặt trần ở đợt nào thì trần đợt đó là 0; tạ
 10. **Đã có mã thì không xóa** được đợt, câu lạc bộ, người; chỉ tắt.
 
 ## Thành viên
-Nhập mã trên web → chọn khóa → nhập số điện thoại → mã giữ cho số đó (chưa mở khóa) → sang app tạo tài khoản → khóa mở, lúc này mã mới tính là đã dùng. Thoát giữa chừng thì mở lại link, nhập đúng mã và số là làm tiếp. Mã đã giữ cho số khác thì báo rõ. Tạo tài khoản bằng số khác thì mã tự ghi theo số của tài khoản. Trưởng nhóm, quản trị gỡ được số gõ nhầm. Giữ chỗ 3 ngày mà chưa tạo tài khoản thì mã tự nhả ra cho người khác. Mở lại link trên máy đã nhận thì thấy "Bạn đã mở..." và nút Vào học.
+Nhập mã trên web → (chỉ hỏi khóa khi voucher có nhiều hơn một học phí, vd kèm TOEIC; VSTEP và APTIS chung một học phí nên không hỏi) → nhập số điện thoại → mã giữ cho số đó (chưa mở khóa) → sang app tạo tài khoản → khóa mở, lúc này mã mới tính là đã dùng. Thoát giữa chừng thì mở lại link, nhập đúng mã và số là làm tiếp. Mã đã giữ cho số khác thì báo rõ. Tạo tài khoản bằng số khác thì mã tự ghi theo số của tài khoản. Trưởng nhóm, quản trị gỡ được số gõ nhầm. Giữ chỗ 3 ngày mà chưa tạo tài khoản thì mã tự nhả ra cho người khác. Mở lại link trên máy đã nhận thì thấy "Bạn đã mở..." và nút Vào học.
 Mã đã giữ chỗ mà quá hạn mã thì hết hạn như mã thường, suất về lại.
 
 Một số điện thoại chỉ là của một trưởng nhóm. Hết phân công thì hết quyền xem và thu hồi mã của câu lạc bộ đó.
 
 ## Popup chi tiết một mã
 Trang trưởng nhóm: mỗi dòng có nút Chi tiết (`see` trong `trang.js`): khóa, ngày kích hoạt, học đến, máy đang học, đợt, người cấp, ghi chú; số điện thoại và mã người khác cấp che như danh sách. Chuyển câu lạc bộ, Thu hồi mã nằm trong popup, không ở dòng. Quản trị web có popup riêng (thêm đổi máy, nhật ký); các dòng khóa, ngày tháng dùng chung `F.mocs`. Web chỉ biết suất tài trợ, không biết tiến độ học hay khóa tự mua thêm trong app.
+
+## ITTs: trung tâm tặng học viên của mình
+Anh giao 23/12/2026. `ITTS`, `seedItts` trong `server/tai-tro.js`: đơn vị IELTS The Tutors (dấu `tt: 1`), Phòng Tư vấn, Trưởng Phòng Tư vấn, đợt "Tặng học viên" 100%, mở cả VSTEP và APTIS, 6 tháng, 100 suất. Tạo một lần (cài đặt `seed_itts`), không có dữ liệu đặt ra. **Đơn vị dùng thật, giữ lại khi mở bán**, sửa và xóa như mọi đơn vị khác.
+- Đơn vị có dấu `tt`: voucher, lời nhắn chỉ ghi tên trung tâm, không ghi tên phòng; Quản trị web gọi "phòng" thay cho "câu lạc bộ".
+- Đang xem thử nên mã TN cũng nằm ở nút Bấm để điền. Ở trang nhập mã, nút chỉ dùng mã do chính nó lấy (ghi chú "Xem thử"), không đụng mã Trưởng Phòng lấy sẵn; lọc ghi chú này để thu hồi trước khi mở bán. Chỉ được giao suất của đợt riêng ITTs khi mã còn công khai. Tạo mã mới trong Quản trị web (Gửi mã đăng nhập › Tạo mã mới) thì mã công khai hết dùng, nút tự mất (`itts_mo` = 0), không cần sửa code. Mã này nằm trong repo công khai: mở bán xong thì đổi luôn `ITTS.tok` thành chuỗi trống trong code, để lỡ dựng lại database trống cũng không sống lại.
+- Chữ chung của trang (đăng nhập, nhập mã, hết suất, ảnh chia sẻ link) không gọi tên "câu lạc bộ", vì người gửi có thể là trung tâm.
 
 ## Hai trường demo
 Dữ liệu (23/12/2026): `G` là phần gốc, `G2` là phần thêm để trang trưởng nhóm có đủ tình huống: kích hoạt VSTEP, APTIS, chưa gửi, đang tạo tài khoản, chưa chọn khóa, sắp hết hạn mã, hết hạn mã, thu hồi, hết hạn học. Tên, số đều đặt ra, không có tài khoản trên app. Máy chủ đã có demo cũ thì `seedThem` thêm `G2` một lần (cài đặt `demo_ban` = 2; lần sau thêm nữa thì tăng số này), chỉ thêm, không đổi trạng thái mã đang có. Mã demo chưa ai đụng (`mau` còn khớp `dauMau`) mỗi ngày tự dời mốc thời gian theo ngày thật (`doiMau`, cài đặt `demo_ngay`), nên mở lúc nào cũng đủ tình huống. Nhãn trạng thái dùng chung trang trưởng nhóm và Quản trị web: `F.tt` trong `chung.js`. Trang trưởng nhóm ghi khóa và ngày học hết (`F.hocDen`: ngày mở khóa cộng số tháng bằng `A.moAdd`, đúng cách app tính hạn), thanh suất tách đã / chưa kích hoạt.

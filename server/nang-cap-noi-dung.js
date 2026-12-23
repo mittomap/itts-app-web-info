@@ -1,7 +1,8 @@
 /* Nâng cấp nội dung cũ trong database cho khớp với các trường mới thêm trong repo (src/noi-dung.json).
    Bản nháp, bản xuất bản lưu trước khi có trường mới không bị mất tính năng khi xuất bản lại.
    - Hỏi đáp chia chủ đề (17/12/2026): bản cũ chưa có sections.hoi-dap.groupNames thì lấy tên chủ đề của repo;
-     câu chưa có ô chủ đề (g) thì lấy chủ đề của câu cùng nội dung câu hỏi trong repo. Đã có (kể cả để trống có chủ ý) thì giữ nguyên. */
+     câu chưa có ô chủ đề (g) thì lấy chủ đề của câu cùng nội dung câu hỏi trong repo. Đã có (kể cả để trống có chủ ý) thì giữ nguyên.
+   - Công tắc Cho Google hiện web (settings.googleOn, 23/12/2026): bản cũ chưa có thì theo repo, để công tắc trong Quản trị web hiện đúng trạng thái đang chạy. */
 const fs = require('fs');
 const path = require('path');
 let REPO = null;
@@ -23,4 +24,9 @@ function faqTopics(data, ref) {
   Object.keys(out.exams || {}).forEach((ex) => { if (out.exams[ex]) out.exams[ex].faq = fill(out.exams[ex].faq, ((ref.exams || {})[ex] || {}).faq); });
   return out;
 }
-module.exports = { upgrade: (data, ref) => faqTopics(data, ref) };
+function googleOn(data, ref) {
+  const st = data && typeof data === 'object' && data.settings;
+  if (!st || typeof st !== 'object' || 'googleOn' in st) return data;
+  return Object.assign({}, data, { settings: Object.assign({}, st, { googleOn: ((ref || repo()).settings || {}).googleOn === true }) });
+}
+module.exports = { upgrade: (data, ref) => googleOn(faqTopics(data, ref), ref) };

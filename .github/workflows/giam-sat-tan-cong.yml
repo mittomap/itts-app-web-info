@@ -16,6 +16,7 @@ permissions:
 concurrency:
   group: giam-sat-tan-cong
   cancel-in-progress: false
+  queue: max   # lượt chờ không bị hủy (mỗi lượt bị hủy là một mail)
 
 jobs:
   canh:

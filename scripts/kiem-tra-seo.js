@@ -3,10 +3,10 @@
    sitemap là chuyện anh phải nhắc. Giờ máy kiểm, docs/checklist-dong-bo.md chỉ còn phần phải xem tận mắt.
    Kiểm từng trang công khai, landing, 404:
    - có title, description, og:title/description/url/image/image:alt, twitter:card/title/image; og:url = canonical;
-   - canonical đúng tên miền (CNAME) + đường dẫn trang; trang chính index, landing và 404 noindex, 404 không canonical;
+   - canonical đúng tên miền (CNAME) + đường dẫn trang; trang chính index (hoặc noindex khi công tắc Cho Google hiện web tắt), landing và 404 noindex, 404 không canonical;
    - ảnh chia sẻ có thật, JPEG 1200 × 630, ?v= khớp nội dung file (ảnh dựng lại mà trang chưa dựng lại là lệch), landing dùng ảnh riêng og-lan-<đường dẫn>;
    - đúng một h1, JSON-LD đọc được;
-   - sitemap.xml gồm đúng các trang không noindex (trừ SITEMAP_SKIP), file của mỗi dòng có thật;
+   - sitemap.xml gồm đúng các trang chính (trừ landing, 404, SITEMAP_SKIP), cả lúc đang chặn Google, file của mỗi dòng có thật;
    - số điện thoại, Zalo, email trên trang (link tel:, zalo.me, mailto:, schema telephone, số viết trong chữ) khớp liên hệ trong app (src/app-data.json contact).
    - mọi nút liên hệ (tel:, Zalo, Messenger) và mở app có data-track hoặc data-pop để GTM, GA4 đếm được (docs/do-luong.md).
    CẢNH BÁO (không làm hỏng lần chạy): độ dài tiêu đề, mô tả ngoài khoảng nên dùng, tiêu đề chia sẻ trùng giữa các trang.
@@ -35,6 +35,8 @@ function run(log) {
   const jpgSize = (buf) => { for (let i = 2; i < buf.length - 9;) { if (buf[i] !== 0xFF) return null; const m = buf[i + 1], len = buf.readUInt16BE(i + 2);
     if (m >= 0xC0 && m <= 0xC3) return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) }; i += 2 + len; } return null; };
   const ogTitles = {}, indexable = [];
+  /* Công tắc Cho Google hiện web (settings.googleOn): khác true thì trang chính phải noindex, sitemap vẫn đủ trang */
+  const GG = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')).settings.googleOn === true;
   for (const pg of pages) {
     const h = fs.readFileSync(path.join(ROOT, pg), 'utf8'), head = h.slice(0, h.indexOf('</head>'));
     const is404 = pg === '404.html', isLan = /^landing\//.test(pg), isTT = fs.existsSync(path.join(ROOT, path.dirname(pg), '.tai-tro')) /* trang nhận voucher: link mang mã riêng từng người nên cấm Google, không og:url, không canonical */, url = ORIGIN + '/' + pg.replace(/index\.html$/, '');
@@ -47,8 +49,8 @@ function run(log) {
     if (is404 || isTT) check(noidx && !canon && !(isTT && og.u), `SEO ${pg}: noindex, không canonical${isTT ? ', không og:url' : ''}`);
     else {
       check(canon === url && og.u === canon, `SEO ${pg}: canonical và og:url = ${url} (canonical ${canon || 'không có'}, og:url ${og.u || 'không có'})`);
-      check(isLan ? noidx : !noidx, `SEO ${pg}: ${isLan ? 'landing quảng cáo noindex' : 'trang chính cho Google lập chỉ mục'} (robots "${robots}")`);
-      if (!noidx) indexable.push(url);
+      check(isLan || !GG ? noidx : !noidx, `SEO ${pg}: ${isLan ? 'landing quảng cáo noindex' : GG ? 'trang chính cho Google lập chỉ mục' : 'đang chặn Google (công tắc Cho Google hiện web tắt)'} (robots "${robots}")`);
+      if (!isLan) indexable.push(url);
     }
     /* Ảnh chia sẻ: file có thật, đúng cỡ, ?v= khớp nội dung (Facebook, Zalo chỉ lấy ảnh mới khi địa chỉ đổi) */
     if (og.i) {
@@ -98,9 +100,9 @@ function run(log) {
   const want = indexable.filter((u) => !skipped.includes(u.slice(ORIGIN.length + 1)));
   const lost = want.filter((u) => !locs.includes(u)), extra = locs.filter((u) => !want.includes(u));
   const noFile = locs.filter((u) => !fs.existsSync(path.join(ROOT, u.slice(ORIGIN.length + 1), u.endsWith('/') ? 'index.html' : '')));
-  check(locs.length > 0 && !lost.length && !extra.length && !noFile.length, `sitemap.xml: ${locs.length} trang, khớp các trang cho lập chỉ mục${lost.length ? '; thiếu ' + lost.join(', ') : ''}${extra.length ? '; thừa ' + extra.join(', ') : ''}${noFile.length ? '; không có file ' + noFile.join(', ') : ''}`);
+  check(locs.length > 0 && !lost.length && !extra.length && !noFile.length, `sitemap.xml: ${locs.length} trang, khớp các trang chính${lost.length ? '; thiếu ' + lost.join(', ') : ''}${extra.length ? '; thừa ' + extra.join(', ') : ''}${noFile.length ? '; không có file ' + noFile.join(', ') : ''}`);
   const rb = fs.existsSync(path.join(ROOT, 'robots.txt')) ? fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8') : '';
-  check(rb.includes('Sitemap: ' + ORIGIN + '/sitemap.xml') && /Disallow: \/api\//.test(rb), 'robots.txt trỏ sitemap, chặn /api/');
+  check(rb.includes('Sitemap: ' + ORIGIN + '/sitemap.xml') && /Disallow: \/api\//.test(rb) && !/Disallow: \/\s*$/m.test(rb), 'robots.txt trỏ sitemap, chặn /api/, không cấm cả web (cấm thì Google không đọc được noindex)');
   return { fail, warn, pages: pages.length };
 }
 

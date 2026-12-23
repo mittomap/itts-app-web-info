@@ -142,9 +142,10 @@ async function call(method, path, body, token, headers = {}) {
   assert.strictEqual(await markLive(tmp), 1);
   r = await call('GET', '/api/content', undefined, ed); assert.ok(r.body.published.deployedAt); assert.strictEqual(r.body.live.settings.siteName, 'Bản 1'); ok('ghi đã lên web');
   require('fs').writeFileSync(tmp, '{"dev":"sửa tay"}'); got = await pull(tmp, tmpImg); assert.strictEqual(got.changed, false); ok('dev sửa file trong git: bản đã lên web không ghi đè');
-  r = await call('PUT', '/api/content/draft', { data: Object.assign({}, C1, { settings: { siteName: 'Bản 2' } }), rev: 1 }, ed);
+  r = await call('PUT', '/api/content/draft', { data: Object.assign({}, C1, { settings: { siteName: 'Bản 2', googleOn: true } }), rev: 1 }, ed);
   await call('POST', '/api/content/publish', {}, ed);
   r = await call('POST', '/api/content/restore', { id: 1 }, ed); assert.strictEqual(r.body.draft.data.settings.siteName, 'Bản 1'); assert.strictEqual(r.body.versions.length, 2); ok('quay lại bản cũ');
+  assert.strictEqual(r.body.draft.data.settings.googleOn, true); ok('lấy lại bản cũ giữ công tắc Cho Google hiện web của bản nháp hiện tại');
   /* Ảnh tải lên: chỉ nhận JPG/PNG/WebP thật, trùng thì một bản, trả ảnh công khai, không xóa ảnh đang dùng, workflow chép ảnh vào repo */
   { const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
     r = await call('POST', '/api/images', { data: 'data:image/png;base64,' + PNG, name: 'logo.png', w: 1, h: 1 }); assert.strictEqual(r.status, 401); ok('tải ảnh: phải đăng nhập');

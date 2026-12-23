@@ -250,7 +250,7 @@ Rút ra từ bản đánh giá landing cũ:
   - Quản trị web: Trang chủ / Trang VSTEP / Trang APTIS › thẻ **Chia sẻ link …**; từng landing › thẻ **Chia sẻ link landing**. Tải ảnh riêng (`ogImage`) thì ảnh đó thay ảnh tự tạo.
   - Landing quảng cáo: `noindex,follow` + canonical về chính nó (nội dung trùng ý trang chủ, VSTEP, APTIS và chỉ dành cho người đến từ quảng cáo, nên không để Google xếp hạng thay trang chính); robots.txt không chặn để Google đọc được `noindex` và Facebook, Zalo vẫn lấy được ảnh, tiêu đề (đã thử 17/12/2026 với user agent `facebookexternalhit`, `Zalo`: trang và ảnh đều 200, ảnh 1200 × 630). Đổi tiêu đề lớn của landing thì sửa luôn tiêu đề chia sẻ và chữ trên ảnh ở thẻ Chia sẻ link landing cho khớp.
   - Sau khi đăng: mở Facebook Sharing Debugger (developers.facebook.com/tools/debug), dán từng link, bấm **Scrape Again** để Facebook bỏ bản cũ đã lưu.
-- **Sitemap tự lập:** mỗi lần dựng, mọi trang `…/index.html` không có `noindex` tự vào sitemap (trang mới thêm cũng vậy); landing quảng cáo, 404, trang quản trị tự bị loại; danh sách bỏ riêng `SITEMAP_SKIP` trong `render.js` (hiện là chính sách bảo mật). `lastmod` là ngày nội dung trang thật sự đổi: `build.js` so dấu nội dung từng trang với `src/sitemap-ngay.json` (workflow tự lưu file này). `robots.txt`: cho đọc tất cả, chặn `/api/`, trỏ sitemap; không ghi đường dẫn quản trị (bí mật). Landing không chặn trong robots để Google đọc được thẻ `noindex`.
+- **Sitemap tự lập:** mỗi lần dựng, mọi trang `…/index.html` tự vào sitemap (kể cả lúc đang chặn Google bằng công tắc `settings.googleOn`, xem docs/luong/seo-do-luong-fanpage.md) (trang mới thêm cũng vậy); landing quảng cáo, 404, trang quản trị tự bị loại; danh sách bỏ riêng `SITEMAP_SKIP` trong `render.js` (hiện là chính sách bảo mật). `lastmod` là ngày nội dung trang thật sự đổi: `build.js` so dấu nội dung từng trang với `src/sitemap-ngay.json` (workflow tự lưu file này). `robots.txt`: cho đọc tất cả, chặn `/api/`, trỏ sitemap; không ghi đường dẫn quản trị (bí mật). Landing không chặn trong robots để Google đọc được thẻ `noindex`.
 
 ### Tốc độ (16/12/2026)
 
@@ -296,7 +296,7 @@ Từ 16/12/2026 workflow còn: lấy bản Quản trị web vừa xuất bản (
 
 **Bền lâu, ít đụng (17/12/2026, xem `docs/bao-tri.md`):** phiên bản thư viện và công cụ khóa cứng, cài bằng `npm ci`, không tự cập nhật; lượt đồng bộ mỗi sáng mà app và nội dung không đổi thì **không dựng, không đăng lại**. Workflow **Sức khỏe web** (`suc-khoe-web.yml`) mỗi sáng 7:30 kiểm web, form, đăng nhập, database, sao lưu, Node trên Vercel và ghi báo cáo vào issue "Sức khỏe web (tự động)".
 
-Theo dõi ở tab **Actions** của repo. Lượt chạy đỏ thì GitHub gửi mail cho người đẩy commit; trang trên mạng giữ nguyên bản trước.
+Theo dõi ở tab **Actions** của repo. Hỏng thì trang trên mạng giữ nguyên bản trước, commit mang dấu ✗; lần hỏng đầu gửi một mail, vẫn hỏng thì không gửi nữa, quá 24 giờ mới nhắc lại (`scripts/bao-loi.js`, `docs/bao-tri.md` mục 6). Lượt chạy xanh chưa chắc là đạt: xem dấu của commit.
 
 **Cài một lần** (repo › Settings › Secrets and variables › Actions › New repository secret):
 
