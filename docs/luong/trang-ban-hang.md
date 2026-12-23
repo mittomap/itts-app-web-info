@@ -62,7 +62,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 
 - **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (giấy ấm) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
 - **Màn đầu**: `heroPic(ảnh điện thoại, mô tả, thẻ cắt cận)`: một điện thoại to chạm đáy, một thẻ cắt cận chữ đọc được. Chọn thẻ ở ô `imgCut` (`home`, `exams.<KỲ THI>`, `landings[]`; `-` = không hiện).
-- **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
+- **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`, số cuối là chiều cao tối đa), ở ba bước trang chủ nằm trong khung điện thoại `.gd-cut` (repo app docs/10 mục 55), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
 - **Màn đầu gọn (anh chốt 22/12/2026)**: chỉ một tiêu đề tối đa 2 dòng trên máy tính, một dòng phụ (khoảng 50 chữ cái), hai nút. Ô `eyebrow` và `checks` để trống, `render.js` tự ẩn; cần nói thêm thì đưa xuống khối dưới, không nhồi lại. Áp cho trang chủ, 3 trang kỳ thi, 5 landing, không có câu bé nói cạnh ảnh; cả `LAN_DEF` trong `render.js`. Giá trong dòng phụ dùng `{giaThang}`. Từ khóa dài nằm ở title, description. Landing v1: ba lời cam kết (`trustItems`) nằm dưới dải số liệu.
 - **Nhãn nhỏ trên tiêu đề** (`eyebrow`) mọi khối để trống (điền thì vẫn hiện). Tiêu đề khối căn trái.
 - **Dải số liệu** (`statsBar`) chỉ đếm buổi đã mở trên app (`openSes`), không chạy số từ 0.
