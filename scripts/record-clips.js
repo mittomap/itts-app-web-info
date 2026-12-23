@@ -77,6 +77,9 @@ async function lessonRun(p, r, step) {
 const CLIPS = {
   'hoc-buoi-dien-thoai': { mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 230) },
   'hoc-buoi-may-tinh': { mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 210) },
+  /* Trang APTIS: cùng cảnh, buổi học của APTIS (vòng chấm 8: trang APTIS chiếu clip VSTEP) */
+  'hoc-buoi-aptis-dien-thoai': { mob: true, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 230) },
+  'hoc-buoi-aptis-may-tinh': { mob: false, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 210) },
   'doc-hieu-may-tinh': {
     mob: false, route: '#/luyen-tap/doc/de-4/khong-bam-gio',
     async steps(p, r) {

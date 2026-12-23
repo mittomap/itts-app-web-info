@@ -215,6 +215,7 @@
     const devOf = (ref) => kindOf(ref) === 'the' ? 'cut' : kindOf(ref) === 'dien-thoai' ? 'phone' : 'laptop'; /* cut = thẻ cắt cận assets/img/app/the/ (CARDS trong sync-from-app.js): chữ trong ảnh đọc được */
     /* Ảnh chụp nào có clip quay thật thì phát clip */
     const CLIP_OF = { 'dien-thoai/toeic-video': 'video-toeic-dien-thoai', 'dien-thoai/buoi-hoc': 'hoc-buoi-dien-thoai', 'may-tinh/buoi-hoc': 'hoc-buoi-may-tinh', 'may-tinh/doc-hieu': 'doc-hieu-may-tinh', 'dien-thoai/so-cau-sai': 'so-cau-sai-dien-thoai', 'dien-thoai/thi-thu-vstep': 'thi-thu-vstep-dien-thoai', 'dien-thoai/thi-thu-aptis': 'thi-thu-aptis-dien-thoai',
+      'dien-thoai/buoi-hoc-aptis': 'hoc-buoi-aptis-dien-thoai', 'may-tinh/buoi-hoc-aptis': 'hoc-buoi-aptis-may-tinh',
       'dien-thoai/lo-trinh': 'lo-trinh-dien-thoai', 'may-tinh/lo-trinh': 'lo-trinh-may-tinh', 'dien-thoai/doc-hieu': 'doc-hieu-dien-thoai', 'may-tinh/thi-thu-vstep': 'thi-thu-vstep-may-tinh', 'may-tinh/thi-thu-aptis': 'thi-thu-aptis-may-tinh' };
     /* Màn đầu (hero) gọi device(..., false) nên luôn là ảnh tĩnh: ảnh lớn nhất màn đầu quyết định điểm tốc độ (LCP). docs/hieu-ung.md mục 3 */
     /* Ảnh chờ của clip: HTML gắn sẵn bản nhỏ (-300 điện thoại, -640 máy tính) để tắt JS vẫn thấy ảnh, Google vẫn có ảnh đại diện; site.js đổi lên bản lớn (data-poster) khi clip hiện to trên màn nét */
@@ -265,10 +266,15 @@
       { k: 'doc', icon: 'read', dev: 'laptop', ref: 'may-tinh/doc-hieu' },
       { k: 'sai', icon: 'redo', dev: 'phone', ref: 'dien-thoai/so-cau-sai' }
     ];
-    const demoBlock = () => {
-      const L = DEMO_SRC.map((x, i) => Object.assign({}, x, (C.demos || [])[i] || {}));
+    /* Trang APTIS chỉ chiếu cảnh APTIS: buổi học APTIS và thi thử APTIS (nút thứ 4 trong C.demos) */
+    const DEMO_AP = [
+      { k: 'hoc', n: 0, icon: 'book', dev: 'laptop', ref: 'may-tinh/buoi-hoc-aptis', mRef: 'dien-thoai/buoi-hoc-aptis' },
+      { k: 'thi', n: 3, icon: 'clock', dev: 'laptop', ref: 'may-tinh/thi-thu-aptis', mRef: 'dien-thoai/thi-thu-aptis' }
+    ];
+    const demoBlock = (ex) => {
+      const L = (ex === 'APTIS' && clips.has('hoc-buoi-aptis-may-tinh') && (C.demos || [])[3] ? DEMO_AP : DEMO_SRC).map((x, i) => { const n = x.n != null ? x.n : i; return Object.assign({}, x, (C.demos || [])[n] || {}, { n }); });
       return `<div class="demo rv" data-demo>
-  <div class="demo-tabs" role="tablist" aria-label="Chọn đoạn xem">${L.map((x, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="demo-${x.k}" id="tab-${x.k}" data-tab="${x.k}"><span class="ico ${['', 'p', 'b'][i]}">${ic(x.icon)}</span><span><b${K(`demos.${i}.t`)}>${T(x.t)}</b><small${K(`demos.${i}.d`)}>${T(x.d)}</small></span><i class="bar"></i></button>`).join('')}</div>
+  <div class="demo-tabs" role="tablist" aria-label="Chọn đoạn xem">${L.map((x, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="demo-${x.k}" id="tab-${x.k}" data-tab="${x.k}"><span class="ico ${['', 'p', 'b'][i]}">${ic(x.icon)}</span><span><b${K(`demos.${x.n}.t`)}>${T(x.t)}</b><small${K(`demos.${x.n}.d`)}>${T(x.d)}</small></span><i class="bar"></i></button>`).join('')}</div>
   <div class="demo-stage stage stage-lg">${L.map((x, i) => `<div class="demo-pane dev-${x.dev}" role="tabpanel" id="demo-${x.k}" aria-labelledby="tab-${x.k}"${i ? ' hidden' : ''}>${x.mRef && clips.has(CLIP_OF[x.mRef]) ? `<div class="only-d">${device(x.ref, x.t + ' trong app')}</div><div class="only-m">${device(x.mRef, x.t + ' trên điện thoại')}</div>` : device(x.ref, x.t + ' trong app')}</div>`).join('')}
     ${coSay('tl', 'ok', 'ok', 1)}
   </div>
@@ -847,7 +853,7 @@ ${body}
 </main>
 <footer class="foot${lean ? ' lan-foot' : ''}">
   <div class="wrap">
-    ${lean ? `<div class="lan-fl"><img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy"><p><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> <a href="tel:${hotline}" data-track="call">${telLabel}</a> <a href="${pre}">Website app ITTs</a> <a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></p></div>` : `<div class="cols">
+    ${lean ? `<div class="lan-fl"><img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy"><p><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> <a href="tel:${hotline}" data-track="call">${telLabel}</a> <a href="${pre}"${K('ui.toWeb')}>${T(U('ui.toWeb', 'Trang web The Tutors'))}</a> <a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></p></div>` : `<div class="cols">
       <div>
         <img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
@@ -888,7 +894,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
     const phimLd = (noi, def) => { const F = phimOf(noi, def); return F ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: F.ten, description: (F.cau || []).join(' '), thumbnailUrl: [`${site}assets/video/gt/${F.ngang.bia}`], uploadDate: F.ngang.ngay + 'T00:00:00+07:00', duration: `PT${Math.round(F.ngang.dai)}S`, contentUrl: `${site}assets/video/gt/${F.ngang.tep}` }] : []; };
     const middle = (ex) => [
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
-      on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
+      on('xem-app') ? sec('xem-app', 'xem-app', demoBlock(ex)) : '',
             on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
       on('chi-tiet') ? `<section class="sec sec-tight${mob('chi-tiet')}"><div class="wrap"><div class="feats">${FEATS(ex)}</div>${mob('chi-tiet') === ' m-swipe' ? `<div class="sw-nav"><span class="sw-dots" aria-hidden="true"></span><span class="sw-hint">${UT('ui.swipeHint', 'Vuốt ngang để xem thêm')}</span></div>` : ''}${ctaRow('chiTiet', 'Bạn thấy cách học này hợp với mình?', 'Đăng ký học', 'full', ex, 'Xem học phí')}</div></section>` : '',
     ].join('\n');
