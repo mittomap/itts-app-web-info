@@ -55,7 +55,7 @@ const shut = (D, p, now) => (!p.on ? 'Đợt này đang tạm dừng cấp mã.'
 const fits = (p, c) => !!c && ((p.ts || []).length ? p.ts.includes(c.t) : !DEMO[c.t]); /* đợt "mọi trường" không tính trường demo, để xóa demo không đụng đợt thật */
 const isOn = (a, now) => a.from <= now && (!a.to || now < a.to);
 const clubsOf = (D, lid, now) => D.C.filter((c) => D.A.some((a) => a.l === lid && a.c === c.id && isOn(a, now)));
-const clubShut = (D, c) => { const t = get(D.T, c.t); return !c.on ? 'Câu lạc bộ này đang tạm ngừng lấy mã.' : t && !t.on ? 'Trường này đang tạm ngừng lấy mã.' : ''; };
+const clubShut = (D, c) => { const t = get(D.T, c.t); return !c.on ? 'Nơi này đang tạm ngừng lấy mã.' : t && !t.on ? 'Đơn vị này đang tạm ngừng lấy mã.' : ''; };
 /* Còn lấy được bao nhiêu mã: mức nhỏ nhất của trần người, giới hạn câu lạc bộ, trần cả đợt (hai cái sau trống là không giới hạn) */
 const leftOf = (D, l, c, p, now) => { if (!fits(p, c)) return 0; let n = ((l.caps || {})[p.id] || 0) - used(D, { p: p.id, l: l.id }, now); const m = (c.caps || {})[p.id];
   if (m > 0) n = Math.min(n, m - used(D, { p: p.id, c: c.id }, now)); if (p.cap) n = Math.min(n, p.cap - used(D, { p: p.id }, now)); return Math.max(0, n); };
@@ -63,11 +63,11 @@ const choose = (g) => g.snap.pick === 'one' && !g.pick && cidsOf(g).length > 1;
 const grantOut = (g, now) => { const h = held(g, now); return { heldTo: h && !g.acc ? g.held + HOLD : 0, id: g.id, c: g.c, l: g.l, o: own(g), cl: g.cl, p: g.p, n: g.n || '', ph: bound(g, now), nt: g.nt || '', sent: g.sent ? 1 : 0, at: g.at, st: st(g, now), until: g.snap.until, actAt: g.actAt || 0, paidAt: g.paidAt || 0, offAt: g.offAt || 0, pct: g.snap.pct, months: g.snap.months,
   cids: h && g.want ? [g.want] : cidsOf(g), one: choose(g) && !(h && g.want), held: h ? 1 : 0, acc: h && g.acc ? 1 : 0, offBy: g.offBy ? (g.offBy === 'admin' ? 'admin' : 'lead') : '', ord: g.ord || '', devs: (g.devs || []).length, maxDevs: g.snap.devs }; };
 /* Tên hiện cho người nhận mã: kèm trường, để không nhầm với câu lạc bộ trùng tên ở trường khác */
-const fullName = (D, c) => { const t = c && get(D.T, c.t), s = t && t.id !== 'khac' ? t.name.replace(/^(Trường )?Đại học /i, 'ĐH ') : ''; return !c ? '' : !s || c.name.includes(s) ? c.name : c.name + ' - ' + s; };
+const fullName = (D, c) => { const t = c && get(D.T, c.t), s = t && t.id !== 'khac' ? t.name.replace(/^(Trường )?Đại học /i, 'ĐH ') : ''; return !c ? '' : t && t.tt ? t.name /* trung tâm tặng học viên của mình: voucher chỉ ghi tên trung tâm, không ghi phòng */ : !s || c.name.includes(s) ? c.name : c.name + ' - ' + s; };
 /* Người mở mã thấy: không có họ tên, số điện thoại, chỉ 3 số cuối. ve: đúng vé của người đã kích hoạt trên web thì trả thêm số điện thoại, khóa đã chọn để app điền sẵn */
 const isVe = (g, ve) => !!ve && !!g.ve && g.ve === sha(ve);
 const memberOut = (D, g, dev, now, ve) => { const c = get(D.C, g.cl) || {}, p = get(D.P, g.p) || {};
-  return Object.assign({ code: g.c, st: st(g, now), any: !!DEMO[c.t], club: fullName(D, get(D.C, g.cl)), prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: cidsOf(g), pick: g.snap.pick, got: g.pick || null, months: g.snap.months, until: g.snap.until || 0, held: held(g, now) ? 1 : 0, acc: held(g, now) && g.acc ? 1 : 0,
+  return Object.assign({ code: g.c, st: st(g, now), any: !!DEMO[c.t] || (c.t === ITTS.id && !!D.S.itts_mo), club: fullName(D, get(D.C, g.cl)), prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: cidsOf(g), pick: g.snap.pick, got: g.pick || null, months: g.snap.months, until: g.snap.until || 0, held: held(g, now) ? 1 : 0, acc: held(g, now) && g.acc ? 1 : 0,
     tail: bound(g, now).slice(-3), mine: !!dev && (g.devs || []).includes(dev), devs: (g.devs || []).length, maxDevs: g.snap.devs, start: g.snap.pct >= 100 ? g.actAt || 0 : g.paidAt || 0 }, isVe(g, ve) && !g.actAt ? { ve: 1, ph: g.ph || '', want: g.want || '' } : {}); };
 
 /* ---------- Hai trường có sẵn (anh dặn 22/12/2026: "2 trường demo đi cho dễ: Văn Hiến, Văn Lang") ----------
@@ -92,6 +92,16 @@ const DEMO = {
     G2: [[0, 0, 'Đỗ Phương Uyên', 188, 'V', 'đợt tháng 6'], [0, 0, 'Hà Quốc Đạt', 45, 'A', 'đợt tháng 11'], [0, 0, '', 38, 'new', 'đợt tháng 11'], [0, 0, '', 28, 'new', 'đợt 1'], [0, 0, 'Lương Gia Huy', 4, 'V', 'đợt 2'], [0, 0, '', 1, 'giu', 'đợt 2'], [0, 0, '', 0, 'moi', 'đợt 3'], [0, 0, '', 0, 'moi', 'đợt 3'], [0, 1, '', 36, 'new', 'năm nhất'], [0, 1, 'Thái Ngọc Hân', 6, 'A', 'năm nhất'],
       [1, 0, '', 35, 'new', 'mùa hè xanh'], [1, 0, 'Quách Minh Thư', 20, 'V', 'mùa hè xanh'], [1, 0, 'Ngụy Hoài Nam', 3, 'A', 'tiếp sức mùa thi'], [1, 0, 'Đinh Tường Vy', 1, 'acc', 'tiếp sức mùa thi'], [1, 0, '', 0, 'moi', 'tiếp sức mùa thi'], [2, 2, '', 37, 'new', 'ngày hội'], [2, 2, 'Tăng Hải Yến', 5, 'V', 'ngày hội']] }
 };
+/* ITTs: Trưởng Phòng Tư vấn của trung tâm tặng khóa cho học viên của mình (anh giao 23/12/2026). Đơn vị DÙNG THẬT, không có dữ liệu đặt ra, giữ lại khi mở bán: sửa, xóa như mọi đơn vị khác.
+   Đang trong lúc xem thử nên mã trưởng nhóm cũng hiện ở nút bấm là điền. Tạo mã mới ở Quản trị web là mã này hết dùng và nút tự mất (cài đặt itts_mo = 0) */
+const ITTS = { id: 'itts', name: 'IELTS The Tutors', nut: 'ITTs', tok: 'TN-ITTS-2026-TUVA', clb: 'Phòng Tư vấn', lead: 'Trưởng Phòng Tư vấn', suat: 100, cids: ['lt-VSTEP', 'lt-APTIS'] };
+const ittsMo = (D, l) => !!l && !!D.S.itts_mo && l.h === tokHash(ITTS.tok);
+function seedItts(D, now) {
+  const id = ITTS.id, cl = 'itts-c-tuvan', lid = 'itts-tuvan'; if (get(D.T, id)) return;
+  D.add('T', { id, at: now, name: ITTS.name, on: true, tt: 1 }); D.add('C', { id: cl, at: now, t: id, name: ITTS.clb, on: true, caps: {} });
+  D.add('P', { id, at: now, name: 'Tặng học viên', on: true, ts: [id], pct: 100, cids: ITTS.cids, pick: 'all', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' });
+  D.add('L', { id: lid, at: now, name: ITTS.lead, phone: '', on: true, com: '', vn: 0, vdue: '', caps: { [id]: ITTS.suat }, ...(ITTS.tok ? { tok: ITTS.tok } : {}), h: tokHash(ITTS.tok || newTok()), tokAt: now }); D.add('A', { id: 'a-' + lid, l: lid, c: cl, from: now, to: 0 }); D.set('itts_mo', ITTS.tok ? 1 : 0); /* tok trống: phải tạo mã trong Quản trị web mới đăng nhập được */
+}
 const demoTok = (l) => Object.keys(DEMO).find((id) => l && l.tok === DEMO[id].tok);
 function seed(D, id, now) {
   const X = DEMO[id]; if (!X || (get(D.T, id) && D.S['seed_' + id] !== 0)) return; const add = (k, x) => { if (!get(D[k], x.id)) D.add(k, x); }; /* xóa rồi tạo lại mà còn dữ liệu thật thì chỉ thêm phần thiếu */
@@ -146,7 +156,7 @@ const ADM = /^(admin|truong|truongdel|clb|clbdel|nhanh|bangiao|prog|progdel|lead
 function adminView(D, now) {
   return { ok: true, now, com: comCfg(D), exams: exams(D), demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name, on: get(D.T, id) && D.S['seed_' + id] !== 0 ? 1 : 0 })), truong: D.T, clb: D.C, pc: D.A,
     progs: D.P.map((x) => Object.assign(clone(x), { used: used(D, { p: x.id }, now), all: D.G.filter((g) => g.p === x.id).length, shut: shut(D, x, now) })),
-    leads: D.L.map((x) => { const o = clone(x); delete o.h; o.demo = demoTok(x) || ''; o.used = {}; D.P.forEach((q) => { o.used[q.id] = used(D, { p: q.id, l: x.id }, now); }); o.all = D.G.filter((g) => g.l === x.id || own(g) === x.id).length; o.cs = comSum(D, x.id); return o; }),
+    leads: D.L.map((x) => { const o = clone(x); delete o.h; o.demo = demoTok(x) || ''; o.mo = ittsMo(D, x) ? 1 : 0; o.used = {}; D.P.forEach((q) => { o.used[q.id] = used(D, { p: q.id, l: x.id }, now); }); o.all = D.G.filter((g) => g.l === x.id || own(g) === x.id).length; o.cs = comSum(D, x.id); return o; }),
     grants: D.G.slice(-5000).reverse().map((g) => Object.assign(grantOut(g, now), { amt: g.amt || 0, rec: g.rec || 0, recAt: g.recAt || 0, cp: g.cp || 0, cv: comOf(g), cpAt: g.cpAmt ? g.cpAt : 0, cpAmt: g.cpAmt || 0 })), total: D.G.length };
 }
 const key = (o) => o.cids.slice().sort().join() + (o.cids.length > 1 ? '|' + o.pick : '');
@@ -160,7 +170,7 @@ function move(D, now, old, E, codes, dry) {
   return { n: G.length, p: P.length, ok: 1 };
 }
 /* Người dùng mã TN ai cũng thấy chỉ được ở trường demo của mình */
-const demoBad = (D, l, cs, caps) => { const id = demoTok(l); if (!id) return ''; return cs.some((c) => c.t !== id) || Object.keys(caps || {}).some((p) => caps[p] > 0 && (get(D.P, p) || { ts: [] }).ts.join() !== id) ? 'Trưởng nhóm này dùng mã ai cũng thấy nên chỉ ở trong ' + DEMO[id].name + '. Bạn thêm người khác nhé.' : ''; };
+const demoBad = (D, l, cs, caps) => { if (ittsMo(D, l)) return cs.some((c) => c.t !== ITTS.id) || Object.keys(caps || {}).some((p) => caps[p] > 0 && (get(D.P, p) || { ts: [] }).ts.join() !== ITTS.id) ? 'Mã của người này đang hiện công khai để xem thử. Bạn bấm Tạo mã mới trước, rồi giao thêm nhé.' : ''; const id = demoTok(l); if (!id) return ''; return cs.some((c) => c.t !== id) || Object.keys(caps || {}).some((p) => caps[p] > 0 && (get(D.P, p) || { ts: [] }).ts.join() !== id) ? 'Trưởng nhóm này dùng mã ai cũng thấy nên chỉ ở trong ' + DEMO[id].name + '. Bạn thêm người khác nhé.' : ''; };
 const NOLEAD = 'Không tìm thấy trưởng nhóm này.', NOCLUB = 'Không tìm thấy câu lạc bộ này.';
 /* Tạo người mới từ {name, phone}. Số điện thoại không được trùng: một người chỉ một mã đăng nhập dù phụ trách nhiều nơi */
 function person(D, v, now, self) {
@@ -246,10 +256,10 @@ function admin(act, p, D, now) {
     if (was !== JSON.stringify(caps)) D.log('tran', { l: l.id, ct: { tran: caps } }); D.log('nhom', { l: l.id, ct: { ten: l.name, on: l.on } }); extra.id = l.id;
   } else if (act === 'leadtok') {
     x = get(D.L, p.id); if (!x) return err(NOLEAD); if (demoTok(x)) return err('Mã của người này là mã cố định, không đổi được.');
-    const t = newTok(); x.h = tokHash(t); x.tokAt = now; if (x.tok) x.tok = t; D.save('L', x); D.newTok = t; D.log('doi-ma-tn', { l: x.id }); extra.id = x.id;
+    const t = newTok(); if (ittsMo(D, x)) D.set('itts_mo', 0); x.h = tokHash(t); x.tokAt = now; delete x.tok; /* chỉ giữ bản băm */ D.save('L', x); D.newTok = t; D.log('doi-ma-tn', { l: x.id }); extra.id = x.id;
   } else if (act === 'leaddel') {
     x = get(D.L, p.id); if (!x) return err(NOLEAD); if (D.G.some((g) => g.l === x.id || own(g) === x.id)) return err('Người này đã cấp mã nên không xóa được. Bạn tắt Được lấy mã để ngừng.');
-    D.A.filter((a) => a.l === x.id).forEach((a) => D.del('A', a)); D.del('L', x); D.log('nhom-xoa', { ct: { ten: x.name } });
+    D.A.filter((a) => a.l === x.id).forEach((a) => D.del('A', a)); D.del('L', x); if (ittsMo(D, x)) D.set('itts_mo', 0); D.log('nhom-xoa', { ct: { ten: x.name } });
   } else if (act === 'leadoff') { /* lộ mã trưởng nhóm, cấp nhầm: thu hồi một lượt mã CHƯA AI NHẬN người này đang giữ */
     x = get(D.L, p.id); if (!x) return err(NOLEAD); let hit = 0; D.G.forEach((g) => { if (own(g) === x.id && free(g, now)) { undo(D, g, now, 'admin'); hit++; } }); extra.hit = hit;
   } else if (act === 'doi') { const r = toClub(D, String(p.ids || '').split(',').slice(0, 500), get(D.C, p.clb), now, () => true); if (typeof r === 'string') return err(r); extra.hit = r;
@@ -404,7 +414,7 @@ async function open(c, ai, where, args) { /* where: null không đọc mã, '' �
    Web gọi máy chủ cũ kèm một số ngẫu nhiên (n); máy chủ cũ gửi toàn bộ dữ liệu tới đúng địa chỉ thetutors.edu.vn kèm lại số đó. Chỉ hai bên biết n
    nên người ngoài không lấy được dữ liệu, không gửi dữ liệu giả được. Xong thì n thành khóa riêng để máy chủ cũ báo việc (quen: học viên được cấp lại mật khẩu). */
 let ready = false, importing = null;
-const SEEDS = Object.keys(DEMO).map((id) => 'seed_' + id), cfg = async (keys) => { const s = {}; (await db.q('select khoa, gia_tri from web_tt_cai_dat where khoa = any($1)', [keys])).rows.forEach((r) => { s[r.khoa] = r.gia_tri; }); return s; };
+const SEEDS = Object.keys(DEMO).map((id) => 'seed_' + id).concat('seed_itts', 'itts_mo'), cfg = async (keys) => { const s = {}; (await db.q('select khoa, gia_tri from web_tt_cai_dat where khoa = any($1)', [keys])).rows.forEach((r) => { s[r.khoa] = r.gia_tri; }); return s; };
 async function askSheet() {
   const n = crypto.randomBytes(24).toString('hex');
   await db.q(`insert into web_tt_cai_dat (khoa, gia_tri) values ('cho_nhap', jsonb_build_array($1::text)) on conflict (khoa) do update set gia_tri = (select jsonb_agg(v) from (select v from jsonb_array_elements(web_tt_cai_dat.gia_tri || jsonb_build_array($1::text)) with ordinality t(v, i) order by i desc limit 5) z), luc = now()`, [n]);
@@ -413,7 +423,7 @@ async function askSheet() {
 async function prepare(now = Date.now()) {
   const nay = ngayVN(now); if (ready === nay) return true; let s = await cfg(['nhap', 'demo_ban', 'demo_ngay', ...SEEDS]);
   if (!s.nhap && process.env.VERCEL_ENV === 'production') { importing = importing || askSheet().finally(() => { importing = null; }); await importing; s = await cfg(['nhap', 'demo_ban', 'demo_ngay', ...SEEDS]); if (!s.nhap) return false; }
-  if (s.demo_ban !== 2 || (s.demo_ngay || 0) < nay || Object.keys(DEMO).some((id) => s['seed_' + id] === undefined)) await locked(async (c) => { const D = await open(c, 'he-thong', ''); if (D.S.demo_ngay) doiMau(D, nay - D.S.demo_ngay); Object.keys(DEMO).forEach((id) => { if (D.S['seed_' + id] === 1 && D.S.demo_ban !== 2) seedThem(D, id, now); if (D.S['seed_' + id] === undefined) { seed(D, id, now); D.set('seed_' + id, 1); D.log('demo-tao', { ct: { truong: id } }); } }); D.set('demo_ban', 2); if ((D.S.demo_ngay || 0) < nay) D.set('demo_ngay', nay); await D.flush(); });
+  if (s.demo_ban !== 2 || !s.seed_itts || (s.demo_ngay || 0) < nay || Object.keys(DEMO).some((id) => s['seed_' + id] === undefined)) await locked(async (c) => { const D = await open(c, 'he-thong', ''); if (D.S.demo_ngay) doiMau(D, nay - D.S.demo_ngay); Object.keys(DEMO).forEach((id) => { if (D.S['seed_' + id] === 1 && D.S.demo_ban !== 2) seedThem(D, id, now); if (D.S['seed_' + id] === undefined) { seed(D, id, now); D.set('seed_' + id, 1); D.log('demo-tao', { ct: { truong: id } }); } }); if (!D.S.seed_itts) { seedItts(D, now); D.set('seed_itts', 1); } D.set('demo_ban', 2); if ((D.S.demo_ngay || 0) < nay) D.set('demo_ngay', nay); await D.flush(); });
   ready = nay; return true;
 }
 /* Dữ liệu cũ mỗi trưởng nhóm là một câu lạc bộ: tách thành câu lạc bộ, người, phân công. Mã, link, mã trưởng nhóm giữ nguyên */
@@ -443,7 +453,9 @@ async function congKhai(p, ip) {
   if (act === 'quen') { const k = (await cfg(['khoa_sheet'])).khoa_sheet, ph = phoneOf(p.phone); if (!k || k !== sha(String(p.k || '')) || !ph) return err('action'); await locked((c) => c.query(`update web_tt_ma set data = data || '{"pk":"","pf":0}' where sdt = $1`, [ph])); return { ok: true }; }
   if (!PUB.test(act)) return err(ADM.test(act) ? 'moved' : 'action');
   if (!(await prepare(now))) return err('old');
-  if (act === 'ping') { const s = await cfg(['nhap', ...SEEDS]); return { ok: true, afi: 2, web: 1, nhap: s.nhap || null, vh: s['seed_van-hien'] !== 0, demo: Object.keys(DEMO).filter((id) => s['seed_' + id] !== 0) }; }
+  if (act === 'ping') { const s = await cfg(['nhap', ...SEEDS]);
+    /* nút ITTs chỉ hiện khi mã đó còn lấy được mã: người chưa khóa, còn phụ trách, đơn vị còn cấp mã */
+    const mo = s.itts_mo && (await db.q(`select 1 from web_tt_truong_nhom l join web_tt_phan_cong a on a.data->>'l' = l.id join web_tt_cau_lac_bo c on c.id = a.data->>'c' join web_tt_truong t on t.id = c.data->>'t' where l.data->>'h' = $1 and l.data->>'on' = 'true' and c.data->>'on' = 'true' and t.data->>'on' = 'true' and coalesce((a.data->>'to')::numeric, 0) in (0, greatest(coalesce((a.data->>'to')::numeric, 0), $2)) limit 1`, [tokHash(ITTS.tok), now])).rows.length; return { ok: true, afi: 2, web: 1, nhap: s.nhap || null, vh: s['seed_van-hien'] !== 0, demo: Object.keys(DEMO).filter((id) => s['seed_' + id] !== 0).concat(mo ? ITTS.id : []) }; }
   const code = codeOf(p.code), tok = tokIn(p.tok), needCode = /^(look|hold|act|paid)$/.test(act);
   if (needCode && !new RegExp('^[' + ABC + ']{8}$').test(code)) return err('code');
   if (LEAD.test(act) && !/^TN(-[A-Z0-9]{4}){3}$/.test(tok)) return err('tok');
@@ -475,4 +487,4 @@ async function quanTri(p, ai) {
   return act === 'admin' ? run({ query: db.q }) : locked(run);
 }
 
-module.exports = { congKhai, quanTri, DEMO, _moi: () => { ready = false; } };
+module.exports = { congKhai, quanTri, DEMO, ITTS, _moi: () => { ready = false; } };

@@ -1,11 +1,11 @@
 /* Dựng trang tài trợ thành viên /<đường dẫn>/ (docs/luong/tai-tro.md). build.js gọi. Trang có thông tin nội bộ nên chặn Google (noindex), không vào sitemap, không gắn mã đo lường. */
-const fs = require('fs'), path = require('path'), crypto = require('crypto'), CHU = require('../src/tai-tro-chu.js'), { DEMO } = require('../server/tai-tro.js');
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), CHU = require('../src/tai-tro-chu.js'), { DEMO, ITTS } = require('../server/tai-tro.js');
 const OG = 'assets/img/og-voucher.jpg', SLUG0 = 'thanh-vien-dac-biet', slugify = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
 const slugOf = (C) => slugify((C.taiTro || {}).slug) || SLUG0, cu = (C) => [...new Set([SLUG0].concat(String((C.taiTro || {}).oldSlugs || '').split(/[\s,;]+/).map(slugify)))].filter((s) => s && s !== slugOf(C));
 const JS = ['chung.js', 'qr.js', 'voucher.js', 'xem-video.js', 'trang.js'], CSS = ['app.css', 'trang.css'];
 const appUrlOf = (C) => { const u = String((C.taiTro || {}).appUrl || '').trim(); return /^https:\/\//.test(u) ? u : String(C.settings.appUrl || ''); }; /* app đích sau khi kích hoạt; trống thì theo Địa chỉ app học */
 const data = (C, D) => { const cam = (D.buddies || []).find((b) => b.id === (C.settings.buddy || 'cam')) || D.buddies[0], I = D.icons, T = C.taiTro || {};
-  return { root: '../', web: C.settings.domain, appUrl: appUrlOf(C), cfg: { on: T.on !== false, demo: T.demo !== false, slug: slugOf(C), text: T.text || {} }, chu: CHU, demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name.replace(/^Đại học /, 'ĐH '), tok: DEMO[id].tok })),
+  return { root: '../', web: C.settings.domain, appUrl: appUrlOf(C), cfg: { on: T.on !== false, demo: T.demo !== false, slug: slugOf(C), text: T.text || {} }, chu: CHU, demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name.replace(/^Đại học /, ''), tok: DEMO[id].tok })).concat(ITTS.tok ? { id: ITTS.id, name: ITTS.nut, tok: ITTS.tok, that: 1 } : []),
     contact: { hotline: D.contact.hotline, zalo: D.contact.zalo }, icons: Object.fromEntries(['check', 'info', 'x', 'copy', 'share', 'prev', 'next', 'plus', 'edit', 'play', 'pause', 'redo'].filter((k) => I[k]).map((k) => [k, I[k]])), arts: cam.arts || cam.art, paths: D.paths, goal: D.goal && { G: D.goal.G }, camps: (D.ban || {}).camps || [],
     courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions })) }; };
 function dung(C, D, ROOT, out) {
