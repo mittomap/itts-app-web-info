@@ -9,23 +9,31 @@
     },
     {
       "nhin": ".pl-hero",
-      "ngay": true
+      "ngay": true,
+      "chi": "ngang"
     },
     {
-      "cho": 0.4
+      "cho": 1.2
+    },
+    {
+      "cuon": ".pl-hero",
+      "vi": -0.35,
+      "ngay": true
     },
     {
       "noi": "Mở app là biết *hôm nay làm gì*."
     },
     {
       "cuon": "main section:has(.pl-list)",
-      "vi": 0.14
+      "vi": 0.14,
+      "ngay": true
     },
     {
-      "nhin": ".pl-list"
+      "nhin": ".pl-list",
+      "ngay": true
     },
     {
-      "cho": 2.4
+      "cho": 3
     }
   ],
   "an": ".pl-hero .pl-miss,.pl-exp"

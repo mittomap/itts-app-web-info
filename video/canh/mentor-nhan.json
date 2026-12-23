@@ -28,7 +28,8 @@
     },
     {
       "cham": "[data-mqa='ask']",
-      "sau": 1
+      "sau": 1.6,
+      "ngay": true
     },
     {
       "nhay": 12.4,
@@ -59,5 +60,6 @@
       "cho": 2.5
     }
   ],
-  "an": ".mq-pk"
+  "an": ".mq-pk",
+  "kieu": "@media(max-width:759px){.topbar .brand-logo{width:auto}.topbar .brand-logo img{width:auto!important;height:40px!important}}"
 }

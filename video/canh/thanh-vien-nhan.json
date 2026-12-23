@@ -76,14 +76,15 @@
       "phong": 1.5
     },
     {
-      "cho": 0.6
+      "cho": 0.1
     },
     {
       "noi": "Chọn khóa rồi nhập *số điện thoại*."
     },
     {
       "cham": ".afi-list .sh-opt",
-      "sau": 0.4
+      "sau": 0.4,
+      "ngay": true
     },
     {
       "go": "#tt-ph",
