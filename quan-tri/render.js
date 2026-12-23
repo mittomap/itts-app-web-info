@@ -215,6 +215,7 @@
     const devOf = (ref) => kindOf(ref) === 'the' ? 'cut' : kindOf(ref) === 'dien-thoai' ? 'phone' : 'laptop'; /* cut = thẻ cắt cận assets/img/app/the/ (CARDS trong sync-from-app.js): chữ trong ảnh đọc được */
     /* Ảnh chụp nào có clip quay thật thì phát clip */
     const CLIP_OF = { 'dien-thoai/toeic-video': 'video-toeic-dien-thoai', 'dien-thoai/buoi-hoc': 'hoc-buoi-dien-thoai', 'may-tinh/buoi-hoc': 'hoc-buoi-may-tinh', 'may-tinh/doc-hieu': 'doc-hieu-may-tinh', 'dien-thoai/so-cau-sai': 'so-cau-sai-dien-thoai', 'dien-thoai/thi-thu-vstep': 'thi-thu-vstep-dien-thoai', 'dien-thoai/thi-thu-aptis': 'thi-thu-aptis-dien-thoai',
+      'dien-thoai/buoi-hoc-aptis': 'hoc-buoi-aptis-dien-thoai', 'may-tinh/buoi-hoc-aptis': 'hoc-buoi-aptis-may-tinh',
       'dien-thoai/lo-trinh': 'lo-trinh-dien-thoai', 'may-tinh/lo-trinh': 'lo-trinh-may-tinh', 'dien-thoai/doc-hieu': 'doc-hieu-dien-thoai', 'may-tinh/thi-thu-vstep': 'thi-thu-vstep-may-tinh', 'may-tinh/thi-thu-aptis': 'thi-thu-aptis-may-tinh' };
     /* Màn đầu (hero) gọi device(..., false) nên luôn là ảnh tĩnh: ảnh lớn nhất màn đầu quyết định điểm tốc độ (LCP). docs/hieu-ung.md mục 3 */
     /* Ảnh chờ của clip: HTML gắn sẵn bản nhỏ (-300 điện thoại, -640 máy tính) để tắt JS vẫn thấy ảnh, Google vẫn có ảnh đại diện; site.js đổi lên bản lớn (data-poster) khi clip hiện to trên màn nét */
@@ -265,10 +266,15 @@
       { k: 'doc', icon: 'read', dev: 'laptop', ref: 'may-tinh/doc-hieu' },
       { k: 'sai', icon: 'redo', dev: 'phone', ref: 'dien-thoai/so-cau-sai' }
     ];
-    const demoBlock = () => {
-      const L = DEMO_SRC.map((x, i) => Object.assign({}, x, (C.demos || [])[i] || {}));
+    /* Trang APTIS chỉ chiếu cảnh APTIS: buổi học APTIS và thi thử APTIS (nút thứ 4 trong C.demos) */
+    const DEMO_AP = [
+      { k: 'hoc', n: 0, icon: 'book', dev: 'laptop', ref: 'may-tinh/buoi-hoc-aptis', mRef: 'dien-thoai/buoi-hoc-aptis' },
+      { k: 'thi', n: 3, icon: 'clock', dev: 'laptop', ref: 'may-tinh/thi-thu-aptis', mRef: 'dien-thoai/thi-thu-aptis' }
+    ];
+    const demoBlock = (ex) => {
+      const L = (ex === 'APTIS' && clips.has('hoc-buoi-aptis-may-tinh') && (C.demos || [])[3] ? DEMO_AP : DEMO_SRC).map((x, i) => { const n = x.n != null ? x.n : i; return Object.assign({}, x, (C.demos || [])[n] || {}, { n }); });
       return `<div class="demo rv" data-demo>
-  <div class="demo-tabs" role="tablist" aria-label="Chọn đoạn xem">${L.map((x, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="demo-${x.k}" id="tab-${x.k}" data-tab="${x.k}"><span class="ico ${['', 'p', 'b'][i]}">${ic(x.icon)}</span><span><b${K(`demos.${i}.t`)}>${T(x.t)}</b><small${K(`demos.${i}.d`)}>${T(x.d)}</small></span><i class="bar"></i></button>`).join('')}</div>
+  <div class="demo-tabs" role="tablist" aria-label="Chọn đoạn xem">${L.map((x, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="demo-${x.k}" id="tab-${x.k}" data-tab="${x.k}"><span class="ico ${['', 'p', 'b'][i]}">${ic(x.icon)}</span><span><b${K(`demos.${x.n}.t`)}>${T(x.t)}</b><small${K(`demos.${x.n}.d`)}>${T(x.d)}</small></span><i class="bar"></i></button>`).join('')}</div>
   <div class="demo-stage stage stage-lg">${L.map((x, i) => `<div class="demo-pane dev-${x.dev}" role="tabpanel" id="demo-${x.k}" aria-labelledby="tab-${x.k}"${i ? ' hidden' : ''}>${x.mRef && clips.has(CLIP_OF[x.mRef]) ? `<div class="only-d">${device(x.ref, x.t + ' trong app')}</div><div class="only-m">${device(x.mRef, x.t + ' trên điện thoại')}</div>` : device(x.ref, x.t + ' trong app')}</div>`).join('')}
     ${coSay('tl', 'ok', 'ok', 1)}
   </div>
@@ -335,7 +341,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 </div>`;
     };
 
-    const stepsBlock = (ex) => `<ol class="steps">${(C.steps || []).map((x, i, A) => `<li class="card rv" style="--d:${i * 60}ms"><span class="n">Phần ${i + 1}</span><b${i === A.length - 1 && ex ? '' : K(`steps.${i}.b`)}>${i === A.length - 1 && ex ? ex : T(x.b)}</b><span${K(`steps.${i}.s`)}>${T(x.s)}</span></li>`).join('')}</ol>`;
+    const stepsBlock = (ex) => `<ol class="steps">${(C.steps || []).map((x, i, A) => `<li class="card rv" style="--d:${i * 60}ms"><span class="n">${i + 1}</span><b${i === A.length - 1 && ex ? '' : K(`steps.${i}.b`)}>${i === A.length - 1 && ex ? ex : T(x.b)}</b><span${K(`steps.${i}.s`)}>${T(x.s)}</span></li>`).join('')}</ol>`;
 
     /* Khối tính năng chi tiết: chữ, ảnh, chú thích nổi sửa trong quản trị; vị trí chú thích và câu bé nói theo mã khối */
     const DECOR = {
@@ -673,7 +679,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const planTxt = () => Object.fromEntries(Object.keys(PL_TX).map((k) => [k, UJ('sections.lap-lo-trinh.' + k, PL_TX[k])]));
     const GO = D.goal && D.goal.G && D.goal.D ? D.goal : null;
     const planData = (exs) => { const only = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => exs.includes(k))), { q, hint, test, title, intro, tabName, ...G } = GO.G; /* chỉ gửi phần của kỳ thi trên trang */
-      return JSON.stringify({ G: Object.assign(G, { addons: (G.addons || []).filter((x) => !(x.notFor && exs.every((e) => x.notFor.includes(e)))), ladders: only(G.ladders), goals: only(G.goals) }), D: Object.assign({}, GO.D, { PATHS: only(GO.D.PATHS), EXAMS_ORDER: GO.D.EXAMS_ORDER && GO.D.EXAMS_ORDER.filter((e) => exs.includes(e)), COURSES: GO.D.COURSES.filter((c) => exs.includes(c.exam)), APP_PLANS: GO.D.APP_PLANS.map((p) => (p.priceBy ? Object.assign({}, p, { priceBy: only(p.priceBy) }) : p)) }), exs, cur: curInfo(exs), names: Object.fromEntries(D.courses.map((c) => [c.id, MO ? cName(c) : c.name])), stages: MO ? Object.fromEntries(D.courses.map((c) => [c.id, stageOf(c)])) : null, dau: Object.fromEntries(D.courses.map((c) => [c.id, c.exam + ' ' + c.target])), mo: MO ? { name: GG.mName || 'Lộ trình {kythi} {thang} tháng', step: moNum(GG.mStep, 2) } : null, full: Object.fromEntries(exs.map((e) => [e, Object.fromEntries((D.bundles || []).map((b) => [b.id, planTx(b.name, e)]))])), open: exs.filter((e) => byOpen(e) && byExam(e).some((c) => c.open < c.sessions)), soon: D.courses.filter((c) => exs.includes(c.exam) && c.open < c.sessions).map((c) => c.id), app: APP, test: ptInfo(exs), tx: planTxt() }).replace(/</g, '\\u003c'); };
+      return JSON.stringify({ G: Object.assign(G, { addons: (G.addons || []).filter((x) => !(x.notFor && exs.every((e) => x.notFor.includes(e)))).map(({ tips, tipT, ...x }) => x), ladders: only(G.ladders), goals: only(G.goals) }), D: Object.assign({}, GO.D, { PATHS: only(GO.D.PATHS), EXAMS_ORDER: GO.D.EXAMS_ORDER && GO.D.EXAMS_ORDER.filter((e) => exs.includes(e)), COURSES: GO.D.COURSES.filter((c) => exs.includes(c.exam)), APP_PLANS: GO.D.APP_PLANS.map((p) => (p.priceBy ? Object.assign({}, p, { priceBy: only(p.priceBy) }) : p)) }), exs, cur: curInfo(exs), names: Object.fromEntries(D.courses.map((c) => [c.id, MO ? cName(c) : c.name])), stages: MO ? Object.fromEntries(D.courses.map((c) => [c.id, stageOf(c)])) : null, dau: Object.fromEntries(D.courses.map((c) => [c.id, c.exam + ' ' + c.target])), mo: MO ? { name: GG.mName || 'Lộ trình {kythi} {thang} tháng', step: moNum(GG.mStep, 2) } : null, full: Object.fromEntries(exs.map((e) => [e, Object.fromEntries((D.bundles || []).map((b) => [b.id, planTx(b.name, e)]))])), open: exs.filter((e) => byOpen(e) && byExam(e).some((c) => c.open < c.sessions)), soon: D.courses.filter((c) => exs.includes(c.exam) && c.open < c.sessions).map((c) => c.id), app: APP, test: ptInfo(exs), tx: planTxt() }).replace(/</g, '\\u003c'); };
     /* Bài kiểm tra trình độ trong popup (anh chốt 22/12/2026): đề ở assets/data/kiem-tra-trinh-do.json (build.js ghi từ D.goalTest, chép từ app), chỉ tải khi khách mở bài */
     const ptInfo = (exs) => { const o = {}; exs.forEach((e) => { const x = ((D.goalTest || {}).sets || []).find((y) => y.exam === e); if (x) o[e] = { n: x.questions.length, phut: (D.goalTest || {}).minutes || 5 }; }); return Object.keys(o).length ? { src: PRE + 'assets/data/kiem-tra-trinh-do.json?v=' + String(D.appCommit || '').slice(0, 8), ex: o } : null; };
     /* Chương trình từng tốc độ: số buổi để ghi trên nút, chữ dùng chung với app; danh sách buổi ở assets/data/chuong-trinh.json */
@@ -681,6 +687,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const seg = (name, label, opts, cur) => `<div class="field"><span class="lbl" id="lb-${name}">${label}</span><div class="sh-seg sm" role="radiogroup" aria-labelledby="lb-${name}">${opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-v="${v}" data-k="${name}">${t}</button>`).join('')}</div></div>`;
     const plSel = (k, label, opts, cur, more) => `<div class="field"><label for="pl-${k}">${label}</label><select id="pl-${k}" data-k="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>${more || ''}</div>`;
     /* Mặc định ẩn mọi phần trăm khả năng đạt (dễ bị đọc thành hứa kết quả, app cũng không hiện cho khách), bật lại ở sections.lap-lo-trinh.pctLan */
+    const TT = (GO && GO.G.text) || {}, TIPS = (exs) => (GO ? GO.G.addons || [] : []).filter((a) => (a.tips || []).length && !(a.notFor && exs.every((e) => a.notFor.includes(e)))); /* popup nút chữ i cạnh Bạn có muốn thêm người kèm: chữ theo app (admin app › Trang chọn lộ trình, ô addons › tips và text › tip*) */
     const plannerBlock = (ex, lan) => { if (!GO) return ''; const s = SEC['lap-lo-trinh'] || {}, S = 'sections.lap-lo-trinh.', G = GO.G, TX0 = planTxt(), h = (n) => String(n).replace('.', ',');
       const exs = ex ? [ex] : (PG === 'home' ? EXS : BASE), e0 = exs[0], opt3 = (L) => (L || []).map((x) => [x[0], esc(x[1])]);
       const nums = (L, d) => { const a = (L || []).map(Number).filter((x) => x > 0).sort((x, y) => x - y); return a.length ? a : d; }, WW = nums(G.whenWeeks, [2, 4, 8, 13, 26, 52]), HP0 = nums(G.hpdOptions, [0.5, 1, 2, 3]), HP1 = HP0.filter((x) => x <= (+G.mHpdCap || 3)), HP = HP1.length ? HP1 : HP0; /* công thức tính số tháng dừng ở mHpdCap giờ: không cho chọn hơn, để số tuần luôn đúng với số giờ đang chọn */
@@ -708,14 +715,15 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     <ol class="pl-path" data-pl="path"></ol>
     <p class="vh"><span data-pl="sessions"></span> <span data-pl="ls"></span></p>
     <div class="pl-pick" data-pl="pick"><span class="pl-pick-l"${K(S + 'pickLabel')}>${T(s.pickLabel || 'Gói app gợi ý')}</span><div class="pl-pick-r"><span><b data-pl="pk-name"></b><small data-pl="pk-why"></small></span><b class="pl-pick-p" data-pl="pk-price"></b></div>${MO ? `<div class="pl-mo" data-pl="mobox"><small class="muted" data-pl="mon"></small> <button type="button" class="b-link pl-back" data-pl="moback" hidden></button><details class="pl-more"><summary>${UT(S + 'moreMo', PL_TX.moreMo)}${ic('down', 18)}</summary><div><label for="pl-months">${UT(S + 'moL', PL_TX.moL)}</label>${slider('months', Array.from({ length: MO_MAX }, (_, i) => i + 1), MO_BEST || 6, PL_TX.moL, MO_MARKS.concat(MO_MARKS.includes(MO_MAX) ? [] : [MO_MAX]), (v) => (v === MO_MAX ? TX0.moMk.replace('{so}', v) : String(v)))}</div></details></div>` : ''}</div>
-    <details class="pl-more pl-ad" data-pl="adbox"><summary><span${K(S + 'adH')}>${UT(S + 'adH', 'Thêm người kèm')}</span>${ic('down', 18)}</summary><div><div data-pl="ads"></div><p class="muted" data-pl="adn"></p></div></details>
+    <div class="pl-adw">${TIPS(exs).length ? `<button type="button" class="pl-i" data-adtip aria-haspopup="dialog" aria-label="${P(TT.tipBtn || 'Xem mỗi gói làm được gì')}" title="${P(TT.tipBtn || 'Xem mỗi gói làm được gì')}">${ic('info', 20)}</button>` : ''}<details class="pl-more pl-ad" data-pl="adbox"><summary><span${K(S + 'adH')}>${UT(S + 'adH', 'Thêm người kèm')}</span>${ic('down', 18)}</summary><div><div data-pl="ads"></div><p class="muted" data-pl="adn"></p></div></details></div>
     <div class="acts"><a class="btn b-f" href="#dang-ky" data-pl="cta" data-pop="mo"><span${K(S + 'btn')}>${T(s.btn)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pl="ask" data-pop="">${ic('chat', 18)}<span data-pl="asktx"${K(S + 'btnAsk')}>${T(s.btnAsk || 'Tư vấn qua Zalo')}</span></a>${PRE_LAUNCH ? '' : `<a class="pl-try" href="${appLink('hoc-thu')}" data-track="app" rel="noopener">${UT(S + 'btnTry', 'Học thử Buổi 1')} ${ic('ext', 14)}</a>`}</div>
     <p class="muted pl-note"${K(S + 'note')}>${T(s.note)}</p>
   </div>
   <script type="application/json" data-plan-data>${planData(exs)}</script>
 </div>
 <div class="dlg-back pt-back" data-pt hidden><section class="dlg dlg-pt" role="dialog" aria-modal="true" aria-labelledby="pt-t" tabindex="-1"><button type="button" class="dlg-x" data-pt-x aria-label="Đóng">${ic('x', 20)}</button><h2 id="pt-t">${UT(S + 'ptT', PL_TX.ptT)}</h2><div data-pt-b></div></section></div>
-<div class="dlg-back ci-back" data-cur-pop hidden><section class="dlg ci dlg-cur" role="dialog" aria-modal="true" aria-labelledby="cur-t" tabindex="-1"><span class="ci-grip" aria-hidden="true"></span><button type="button" class="dlg-x" data-cur-x aria-label="Đóng">${ic('x', 20)}</button><h2 id="cur-t"></h2><div class="cur" data-cur-b></div></section></div>`; };
+<div class="dlg-back ci-back" data-cur-pop hidden><section class="dlg ci dlg-cur" role="dialog" aria-modal="true" aria-labelledby="cur-t" tabindex="-1"><span class="ci-grip" aria-hidden="true"></span><button type="button" class="dlg-x" data-cur-x aria-label="Đóng">${ic('x', 20)}</button><h2 id="cur-t"></h2><div class="cur" data-cur-b></div></section></div>${TIPS(exs).length ? `
+<div class="dlg-back" data-adtip-pop hidden><section class="dlg dlg-tip" role="dialog" aria-modal="true" aria-labelledby="adt-t" tabindex="-1"><button type="button" class="dlg-x" data-adtip-x aria-label="Đóng">${ic('x', 20)}</button><h2 id="adt-t">${T(TT.tipTitle || 'Mentor giúp bạn được gì?')}</h2>${TIPS(exs).map((a) => `<div data-tip="${esc(a.id)}"><h3>${T(a.name)}</h3><ul>${a.tips.map((t) => `<li>${T(t)}</li>`).join('')}</ul></div>`).join('')}${TT.tipNote ? `<p class="muted">${T(TT.tipNote)}</p>` : ''}<button type="button" class="btn b-f" data-adtip-x>${T(TT.tipOk || 'Đã hiểu')}</button></section></div>` : ''}`; };
 
     /* Quy đổi điểm VSTEP: trung bình 4 kỹ năng, làm tròn đến 0,5; xếp bậc theo bảng Quy đổi điểm của app */
     const SC_TX = { empty: 'Nhập điểm 4 kỹ năng', level: 'Bậc {bac}', below: 'Chưa đạt', need: 'Bạn cần thêm {diem} điểm trung bình để lên {bac}.', top: 'Bạn đã ở bậc cao nhất của bảng.' }; /* {bac} bậc, {diem} điểm còn thiếu */
@@ -850,7 +858,7 @@ ${body}
 </main>
 <footer class="foot${lean ? ' lan-foot' : ''}">
   <div class="wrap">
-    ${lean ? `<div class="lan-fl"><img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy"><p><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> <a href="tel:${hotline}" data-track="call">${telLabel}</a> <a href="${pre}">Website app ITTs</a> <a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></p></div>` : `<div class="cols">
+    ${lean ? `<div class="lan-fl"><img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy"><p><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> <a href="tel:${hotline}" data-track="call">${telLabel}</a> <a href="${pre}"${K('ui.toWeb')}>${T(U('ui.toWeb', 'Trang web The Tutors'))}</a> <a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></p></div>` : `<div class="cols">
       <div>
         <img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
@@ -891,7 +899,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
     const phimLd = (noi, def) => { const F = phimOf(noi, def); return F ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: F.ten, description: (F.cau || []).join(' '), thumbnailUrl: [`${site}assets/video/gt/${F.ngang.bia}`], uploadDate: F.ngang.ngay + 'T00:00:00+07:00', duration: `PT${Math.round(F.ngang.dai)}S`, contentUrl: `${site}assets/video/gt/${F.ngang.tep}` }] : []; };
     const middle = (ex) => [
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
-      on('xem-app') ? sec('xem-app', 'xem-app', demoBlock()) : '',
+      on('xem-app') ? sec('xem-app', 'xem-app', demoBlock(ex)) : '',
             on('tinh-nang') ? sec('tinh-nang', 'tinh-nang', stepsBlock(ex)) : '',
       on('chi-tiet') ? `<section class="sec sec-tight${mob('chi-tiet')}"><div class="wrap"><div class="feats">${FEATS(ex)}</div>${mob('chi-tiet') === ' m-swipe' ? `<div class="sw-nav"><span class="sw-dots" aria-hidden="true"></span><span class="sw-hint">${UT('ui.swipeHint', 'Vuốt ngang để xem thêm')}</span></div>` : ''}${ctaRow('chiTiet', 'Bạn thấy cách học này hợp với mình?', 'Đăng ký học', 'full', ex, 'Xem học phí')}</div></section>` : '',
     ].join('\n');
@@ -1284,6 +1292,7 @@ ${lanEnd(ex)}`;
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',

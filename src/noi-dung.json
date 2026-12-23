@@ -1437,6 +1437,10 @@
   {
    "t": "Xem lại câu sai trên điện thoại",
    "d": "Lọc câu còn sai, bấm Làm lại là mở đúng câu đó."
+  },
+  {
+   "t": "Thi thử có đồng hồ",
+   "d": "Đề đúng thứ tự các phần của APTIS, hết giờ là nộp."
   }
  ],
  "steps": [
@@ -1602,7 +1606,7 @@
   {
    "g": 2,
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Nghe, Đọc và phần Core của APTIS được chấm ngay. Viết, Nói thì bạn tự chấm theo tiêu chí và bài mẫu, hoặc hỏi Mentor (gọi video trong giờ {mentorHours}, hỏi thử được {freeAsks} câu). Muốn Mentor chấm cả đề Viết, Nói thì mua thêm gói Chấm Mock test trong app.",
+   "a": "Nghe, Đọc và phần Core của APTIS được chấm ngay. Viết, Nói thì bạn tự chấm theo tiêu chí và bài mẫu, hoặc hỏi Mentor (gọi video trong giờ {mentorHours}, hỏi thử được {freeAsks} câu). Muốn Mentor chấm cả đề Viết, Nói thì mua thêm gói Chấm, chữa đề thi thử 1-1 trong app.",
    "skip": "TOEIC"
   },
   {
@@ -2405,6 +2409,7 @@
   "desc": "Trang bạn tìm không có."
  },
  "ui": {
+  "toWeb": "Trang web The Tutors",
   "swipeHint": "Vuốt ngang để xem thêm",
   "vdTry": "Làm thử miễn phí",
   "vdLen": "Video dài {giay} giây, không có tiếng",
