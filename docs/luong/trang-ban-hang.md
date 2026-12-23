@@ -105,7 +105,7 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 | Popup: đầu ra, số tháng, Mentor | `moQ2`, `moPane` trong `render.js`; `lpGoal`, `lpMo`, `buyKind` trong `site.js`; chữ `leadPop.mo*`. Mọi `data-pop` cũ (`le`, `full`, `fullm`, số) đều đổi về gói tháng |
 | Số tháng gợi ý, thanh kéo | `goalCalc` trả `needMonths`; `[data-pl=mobox]`, `st.plan = 'mo:N'`; chữ `sections.lap-lo-trinh.mo*` |
 | Chặng chưa mở đủ buổi | `planData.soon` (từ `courses[].open`): hiện `openNote`, nút đổi thành `btnOpen` |
-| Landing không hiện % khả năng đạt | `plannerBlock(ex, true)` gắn `data-nopct`; bật lại bằng `sections.lap-lo-trinh.pctLan` |
+| Khối Khả năng đạt ở kết quả tư vấn | `App.goalOdds` (goal-calc.js chép từ app), vẽ ở `site.js` (`data-pl=odds`). Số ở admin app › Trang chọn lộ trình › Khả năng đạt; còn là số tạm mà app đang bán thật thì không hiện % |
 | Early bird cho gói tháng | `early.moPct` (admin app) hoặc `earlyWeb.moPct` (Web tự đặt): giảm thêm theo %. Trống thì không hiện Early bird. Chữ: `textMo`, `btnMo` của app, ô `earlyWeb.text`, `earlyWeb.btn` có chữ thì dùng ô đó. `kiem-tra.js` không bật Early bird; đổi công thức thì so với `A.early`, `A.earlyBundle` trong `account.js` của app |
 | Biến chữ | `{giaThang}` `{giaThangMin}` `{gia3}` `{gia6}` `{gia12}` `{giamThang}` `{giamMax}` `{thangMax}` `{thangMentor}` `{giaMentor}` `{goalNames}` |
 

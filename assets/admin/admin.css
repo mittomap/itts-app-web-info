@@ -6,7 +6,7 @@ body.qtr{background:var(--bg)}
    Riêng admin có nhóm thu gọn (nhiều trang hơn app), dòng con thấp hơn một chút để menu không phải cuộn trên laptop. */
 .qtr-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;scrollbar-width:thin;display:flex;flex-direction:column}
 .qtr-brand{display:flex;align-items:center;justify-content:center;padding:4px 6px;margin:0 0 10px;text-decoration:none;color:var(--ink);border-radius:14px}
-.qtr-brand img{display:block;width:100%;max-width:124px;height:auto}.qtr-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
+.qtr-brand img{display:block;width:100%;max-width:156px;height:auto}.qtr-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
 .qtr-g{margin-top:2px}.qtr-g0{margin-bottom:6px}
 .qtr-gh{display:flex;align-items:center;gap:12px;width:100%;min-height:38px;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);padding:0 14px;border-radius:12px;text-align:left}
 .qtr-gh:hover{background:var(--soft)}.qtr-gh svg{flex:none;color:currentColor}.qtr-g.open>.qtr-gh{font-weight:600;color:var(--ink)}.qtr-gh span{flex:1}
@@ -801,3 +801,6 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .st-child.rp-mark{background:var(--ambT);border-radius:14px;box-shadow:0 0 0 8px var(--ambT)}
 .mq-ansc{width:42%;min-width:min(380px,72vw)}.mq-ansc textarea{min-height:120px;resize:vertical;field-sizing:content;max-height:420px}
 .hwa-de{background:var(--qtr-soft,#F6F7F9);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+
+/* Xem trước giá chiến dịch ưu đãi */
+.qtr-camp+.qtr-camp{margin-top:20px}.qtr-camp h4{margin:0 0 4px;font-size:15px}.qtr-camp-w{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFF7E6;margin:8px 0}.qtr-camp-w svg{flex:none;margin-top:2px}
