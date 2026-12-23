@@ -788,10 +788,14 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .qtr-tbl td a.qtr-btn:hover{color:var(--ink);text-decoration:none}
 .qtr-need{flex-wrap:wrap}.qtr-need>p{flex:1 1 320px}.qtr-keyf{flex:1 1 260px;justify-content:flex-start}.qtr-keyf .pw-box{flex:1 1 180px;max-width:280px}
 /* Lời phản ánh ghim ở đầu trình soạn */
-.qtr-pin{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--ambT)}
+.mq-all.msg{display:flex;flex-direction:column}.mq-all.msg>*{order:2}.mq-all.msg>.qtr-ph{order:0}.mq-all.msg>.mq-askg{order:1}.mq-all.msg .mq-asks-h{display:none}.mq-all.msg .mq-askg{margin-top:14px}.mq-all.msg:not(.duty)>:not(.qtr-ph):not(.mq-askg){display:none}
+.qtr-pin{position:sticky;top:0;z-index:6;box-shadow:0 6px 16px -10px rgba(0,0,0,.35);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--ambT)}
 .qtr-pin>div:first-of-type{flex:1 1 280px;min-width:0}.qtr-pin p{margin:2px 0 0;overflow-wrap:anywhere}.qtr-pin-i{color:var(--amb);display:inline-flex;padding-top:2px}
 /* Cổng Mentor: thanh phòng chỉ đứng yên trong khối buổi học, không đè lên phần Tin nhắn hỏi; nhảy tới tiêu đề thì chừa chỗ */
 .mq-asks-h{scroll-margin-top:24px}
 .mp-bye-l{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px;text-align:left}.mp-bye-l li{display:flex;gap:10px;align-items:flex-start}.mp-bye-l svg{color:var(--grn);flex:none;margin-top:2px}
 .oda-acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;width:270px;max-width:100%;margin-left:auto}@media (max-width:700px){.oda-acts{width:auto;justify-content:flex-start}}
 .dlg .qtr-f{width:100%;align-self:stretch}.dlg textarea.qtr-in{width:100%;min-width:100%;box-sizing:border-box;text-align:left}
+
+/* Câu nhỏ học viên phản ánh: tô nền để thấy ngay trong trình soạn */
+.st-child.rp-mark{background:var(--ambT);border-radius:14px;box-shadow:0 0 0 8px var(--ambT)}
