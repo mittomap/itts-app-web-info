@@ -710,7 +710,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   </form>
   <div class="pl-out">
     <div class="pl-be" aria-hidden="true">${art(DEF, 'think')}</div>
-    <div class="pl-top" aria-live="polite"><span class="tag" data-pl="tag"></span><p class="pl-big"><b data-pl="weeks"></b><span><span data-pl="lw"></span><small>${UT(S + 'bigH', PL_TX.bigH)} <span data-pl="hours"></span> <span data-pl="lh"></span></small></span></p><h3 class="pl-vh" data-pl="vh">${UT(S + 'sayStart', 'Bạn trả lời xong, gói gợi ý hiện ở đây.')}</h3><p class="muted" data-pl="vt"></p><button type="button" class="btn b-f pl-minb" data-pl="minb" hidden></button><p class="pl-open" data-pl="open" hidden></p></div>
+    <div class="pl-top" aria-live="polite"><span class="tag" data-pl="tag"></span><p class="pl-big"><b data-pl="weeks"></b><span><span data-pl="lw"></span><small>${UT(S + 'bigH', PL_TX.bigH)} <span data-pl="hours"></span> <span data-pl="lh"></span></small></span></p><h3 class="pl-vh" data-pl="vh">${UT(S + 'sayStart', 'Bạn trả lời xong, gói gợi ý hiện ở đây.')}</h3><p class="muted" data-pl="vt"></p><button type="button" class="btn b-o pl-minb" data-pl="minb" hidden></button><p class="pl-open" data-pl="open" hidden></p></div>
     <div class="pl-pc" data-pl="pcbox"><b data-pl="pct"></b><div><span data-pl="pcl"></span><i class="pl-bar"><i data-pl="bar"></i></i><small class="muted" data-pl="more"></small></div></div>
     <ol class="pl-path" data-pl="path"></ol>
     <p class="muted pl-tong" data-pl="tong"></p>
