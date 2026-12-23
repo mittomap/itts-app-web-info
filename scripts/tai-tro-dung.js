@@ -6,7 +6,7 @@ const JS = ['chung.js', 'qr.js', 'voucher.js', 'xem-video.js', 'trang.js'], CSS 
 const appUrlOf = (C) => { const u = String((C.taiTro || {}).appUrl || '').trim(); return /^https:\/\//.test(u) ? u : String(C.settings.appUrl || ''); }; /* app đích sau khi kích hoạt; trống thì theo Địa chỉ app học */
 const data = (C, D) => { const cam = (D.buddies || []).find((b) => b.id === (C.settings.buddy || 'cam')) || D.buddies[0], I = D.icons, T = C.taiTro || {};
   return { root: '../', web: C.settings.domain, appUrl: appUrlOf(C), cfg: { on: T.on !== false, demo: T.demo !== false, slug: slugOf(C), text: T.text || {} }, chu: CHU, demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name.replace(/^Đại học /, 'ĐH '), tok: DEMO[id].tok })),
-    contact: { hotline: D.contact.hotline, zalo: D.contact.zalo }, icons: Object.fromEntries(['check', 'info', 'x', 'copy', 'share', 'prev', 'next', 'plus', 'edit', 'play', 'pause', 'redo'].filter((k) => I[k]).map((k) => [k, I[k]])), arts: cam.arts || cam.art, paths: D.paths, goal: D.goal && { G: D.goal.G },
+    contact: { hotline: D.contact.hotline, zalo: D.contact.zalo }, icons: Object.fromEntries(['check', 'info', 'x', 'copy', 'share', 'prev', 'next', 'plus', 'edit', 'play', 'pause', 'redo'].filter((k) => I[k]).map((k) => [k, I[k]])), arts: cam.arts || cam.art, paths: D.paths, goal: D.goal && { G: D.goal.G }, camps: (D.ban || {}).camps || [],
     courses: D.courses.map((c) => ({ id: c.id, exam: c.exam, name: c.name, target: c.target, sessions: c.sessions })) }; };
 function dung(C, D, ROOT, out) {
   const slug = slugOf(C), ver = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8), as = (f) => `../${f}?v=${ver(f)}`, X = data(C, D);

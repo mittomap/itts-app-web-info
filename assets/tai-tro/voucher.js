@@ -29,13 +29,13 @@
     if (bud) c.drawImage(bud, X + w - 64 - 170, Y + 40, 170, 170);
     /* Nửa trên: ai gửi, khóa gì, được gì */
     let y = Y + 236; c.fillStyle = RED; c.font = font(700, 30); c.fillText(t('vcTitle').toUpperCase(), L, y); y += 50; const from = fit(c, t('vcFrom'), IW, 36, 26, 2, 500); c.fillStyle = MUTE; from.L.forEach((l) => { c.fillText(l, L, y); y += from.s * 1.3; }); y -= from.s * 0.35;
-    if (g.one && g.cids.length > 1) { c.font = font(700, 34); c.fillStyle = INK; c.fillText(t('vcPick'), L, y + 28); y += 62; }
+    if (g.one && F.chon(g)) { c.font = font(700, 34); c.fillStyle = INK; c.fillText(t('vcPick'), L, y + 28); y += 62; }
     const gy = Y + CUT - 134, name = fit(c, F.units({ cids: g.cids, pct: g.pct }).map((u) => u.name.replace(/ /g, '\u00a0')).join(', '), IW, 110, 30, 4, 700, gy - 14 - y); y += name.s * 0.9; c.fillStyle = INK; name.L.forEach((l) => { c.fillText(l, L, y); y += name.s * 1.18; });
     const gift = fit(c, t(free ? 'vcFree' : 'vcOff'), IW - 72, 44, 28, 1, 700), gw = c.measureText(gift.L[0]).width + 72; c.fillStyle = '#FDECEC'; c.beginPath(); c.moveTo(L + 42, gy); c.arcTo(L + gw, gy, L + gw, gy + 84, 42); c.arcTo(L + gw, gy + 84, L, gy + 84, 42); c.arcTo(L, gy + 84, L, gy, 42); c.arcTo(L, gy, L + gw, gy, 42); c.fill(); c.fillStyle = '#B4141F'; c.fillText(gift.L[0], L + 36, gy + 42 + gift.s * 0.36);
     /* Nửa dưới: QR, mã, cách dùng */
     const Q = 372, qy = Y + CUT + 46; A.qrDraw(c, F.link(g.c), L - 26, qy - 10, Q, INK); const TX = L + Q + 12, TW = X + w - 48 - TX;
     c.fillStyle = MUTE; c.font = font(500, 30); c.fillText(t('vcCode'), TX, qy + 52); const code = fit(c, v.ma, TW, 58, 36, 1, 700); c.fillStyle = RED; c.fillText(v.ma, TX, qy + 122);
-    let sy = qy + 182; String(t(!free ? 'vcStepsPay' : g.one && g.cids.length > 1 ? 'vcStepsPick' : 'vcSteps')).split('\n').filter(Boolean).slice(0, 4).forEach((s) => { const k = fit(c, s, TW, 34, 28, 2, 500); c.fillStyle = INK; k.L.forEach((l) => { c.fillText(l, TX, sy); sy += k.s * 1.25; }); sy += 10; });
+    let sy = qy + 182; String(t(!free ? 'vcStepsPay' : g.one && F.chon(g) ? 'vcStepsPick' : 'vcSteps')).split('\n').filter(Boolean).slice(0, 4).forEach((s) => { const k = fit(c, s, TW, 34, 28, 2, 500); c.fillStyle = INK; k.L.forEach((l) => { c.fillText(l, TX, sy); sy += k.s * 1.25; }); sy += 10; });
     if (g.until) { c.fillStyle = INK; const e = fit(c, t('vcHan'), IW, 34, 26, 1, 700); c.fillText(e.L[0], L, Y + h - 46); }
     /* Chân */
     c.textAlign = 'center'; c.fillStyle = '#FFFFFF'; const f1 = fit(c, t('vcFoot'), w, 34, 24, 1, 700); c.fillText(f1.L[0], W / 2, 1318); const C = A.contact ? A.contact() : A.CONTACT || {}, hot = C.hotline || C.zalo; if (hot) { const f2 = fit(c, F.tx('vcHelp', { sdt: hot, web: F.link().replace(/^https?:\/\//, '') }), w, 31, 22, 1, 500); c.fillStyle = '#FFFFFF'; c.fillText(f2.L[0], W / 2, 1370); }

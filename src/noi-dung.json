@@ -930,7 +930,7 @@
     {
      "n": "Mentor: dòng dưới giá",
      "k": "mentorCard.offerSub",
-     "v": "Hỏi bài không giới hạn lượt trong {thangMentor} tháng"
+     "v": "Trong thời gian đã mua, bạn gọi hỏi bài mấy lượt cũng được."
     },
     {
      "n": "Học thử: lời kết",
@@ -1198,9 +1198,6 @@
    "adNone": "Không chọn cũng được.",
    "adSome": "Không cần phần nào thì bỏ tích.",
    "adGain": "+{pct}%",
-   "adSes": "Theo buổi",
-   "adWeek": "Theo tuần",
-   "adMon": "Theo tháng",
    "pkLe": "Khóa lẻ {thang} tháng",
    "pkLeN": "{n} khóa lẻ {thang} tháng",
    "pkHan": "hạn {thang} tháng",
@@ -1247,7 +1244,7 @@
    "pExam": "",
    "bestTag": "Nên chọn",
    "trust": [
-    "Học phí không hoàn lại. Nhầm kỳ thi thì đổi được trong 7 ngày, khi chưa học quá 3 buổi."
+    "Học phí không hoàn lại."
    ],
    "note": "",
    "fine": "",
@@ -1282,12 +1279,12 @@
    "moBtn": "Đăng ký {thang} tháng",
    "moPick": "Bạn thi gì?",
    "moItems": [
-    "Học mọi chặng của một kỳ thi",
+    "Học được mọi đầu ra {goiThi}, đổi mục tiêu lúc nào cũng được",
     "Đủ buổi học, đề luyện, đề thi thử{duky}",
     "Trả một lần, hết hạn không tự trừ tiền"
    ],
    "moItemsOpen": [
-    "Học mọi chặng của một kỳ thi",
+    "Học được mọi đầu ra {goiThi}, đổi mục tiêu lúc nào cũng được",
     "Hiện có {so} buổi mẫu, các buổi khác đang mở dần",
     "Trả một lần, hết hạn không tự trừ tiền"
    ],
@@ -1624,7 +1621,7 @@
   {
    "g": 3,
    "q": "Tổng cộng hết bao nhiêu, có phát sinh gì không?",
-   "a": "{giaThang} một tháng, học được cả lộ trình của một kỳ thi. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Bạn có thể thêm Mentor để gọi video hỏi bài (5 buổi {mentor5}, hoặc 3 tháng {mentor3}) và bộ bài luyện thêm như từ vựng, nghe chép ({module} mỗi bộ). Hai phần này không bắt buộc. Lệ phí thi do nơi tổ chức thi thu riêng."
+   "a": "{giaThang} một tháng, học được mọi đầu ra {goiThi}. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Bạn có thể thêm Mentor để gọi video hỏi bài (một ngày {mentorNgay}, một tuần {mentorTuan}, một tháng {mentorMonth}) và bộ bài luyện thêm như từ vựng, nghe chép ({module} mỗi bộ). Hai phần này không bắt buộc. Lệ phí thi do nơi tổ chức thi thu riêng."
   },
   {
    "g": 3,
@@ -1634,7 +1631,7 @@
   {
    "g": 3,
    "q": "Tôi có được đổi kỳ thi hoặc hoàn tiền không?",
-   "a": "Học phí không hoàn lại. Mua nhầm kỳ thi thì đổi được trong 7 ngày, khi chưa học quá 3 buổi. Nếu khóa mới khác giá, bạn nhắn trung tâm trước khi đổi."
+   "a": "{goiChung} chung một học phí nên bạn đổi qua lại lúc nào cũng được khi gói còn hạn. {goiRieng} Học phí không hoàn lại."
   },
   {
    "g": 3,
@@ -1938,7 +1935,7 @@
   "kindFullTag": "Gợi ý",
   "kindTv": "Chưa chắc",
   "termLabel": "Thời hạn",
-  "leNote": "Bạn được đổi khóa trong 7 ngày nếu chưa học quá 3 buổi.",
+  "leNote": "",
   "q3": "Thêm Mentor?",
   "mNo": "Không cần",
   "mYes": "Mentor không giới hạn {m} tháng",
@@ -1957,9 +1954,8 @@
   "pickEx": "Bạn chọn kỳ thi ở câu 1 để xem các mục tiêu",
   "moQ": "Học mấy tháng?",
   "moUnit": "tháng",
-  "moAny": "Cả lộ trình {thang} tháng",
-  "moSub": "Mục tiêu {dau}, học được cả lộ trình",
-  "moMt": "Mentor không giới hạn {thang} tháng",
+  "moAny": "Gói {thang} tháng",
+  "moSub": "Mục tiêu {dau}",
   "moNote": "Chưa biết học mấy tháng thì chọn Chưa chắc ở câu 2 để hỏi qua Zalo.",
   "tvPoints": [
    "Hỏi trình độ và ngày thi của bạn",
@@ -2039,8 +2035,7 @@
   "alt": "Trang Hỏi Mentor trong app: phòng Mentor đang mở, thời gian chờ để gọi video",
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
-  "offerSub": "Hỏi bài và chữa bài ngắn không giới hạn lượt trong {thangMentor} tháng",
-  "offerMo": "Mentor không giới hạn {m} tháng"
+  "offerSub": "Trong thời gian đã mua, bạn gọi hỏi bài, chữa bài ngắn mấy lượt cũng được."
  },
  "contactFab": {
   "on": true,
@@ -2151,7 +2146,7 @@
    "trustItems": [
     "Do đội ngũ IELTS The Tutors biên soạn, hệ thống {branches} cơ sở tại TP.HCM",
     "Tư vấn viên nhắn Zalo xác nhận trước khi thanh toán",
-    "Nhầm kỳ thi thì đổi được trong 7 ngày, khi chưa học quá 3 buổi"
+    "{goiChung} chung một học phí, đổi mục tiêu lúc nào cũng được"
    ]
   },
   {
@@ -2503,7 +2498,7 @@
    "isLead": "Bạn là trưởng nhóm?",
    "isLeadBtn": "Mở trang lấy mã",
    "giftBy": "{clb} gửi bạn",
-   "ltName": "Lộ trình {kythi}",
+   "ltName": "Gói {kythi}",
    "vcFree": "Đã gồm học phí {thang} tháng",
    "vcOff": "Giảm {giam}% · học {thang} tháng",
    "vcHan": "Dùng trước {han}",

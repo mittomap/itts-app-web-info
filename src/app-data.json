@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T09:30:52.124Z",
+ "syncedAt": "2026-12-23T09:32:09.871Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -4928,8 +4928,44 @@
      "best": false
     }
    ],
-   "MENTOR_WEEKLY": [],
-   "MENTOR_MONTHLY": []
+   "MENTOR_UNITS": {
+    "day": {
+     "on": true,
+     "tam": true,
+     "price": 120000,
+     "step": 2,
+     "maxOff": 20,
+     "max": 10,
+     "name": "Mentor {n} ngày",
+     "sub": "Ngày nào cần thì dùng, trong ngày gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
+     "lab": "Theo ngày",
+     "dv": "ngày"
+    },
+    "week": {
+     "on": true,
+     "tam": true,
+     "price": 240000,
+     "step": 12,
+     "maxOff": 24,
+     "max": 3,
+     "name": "Mentor {n} tuần",
+     "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
+     "lab": "Theo tuần",
+     "dv": "tuần"
+    },
+    "month": {
+     "on": true,
+     "tam": true,
+     "price": 590000,
+     "step": 5,
+     "maxOff": 25,
+     "max": 6,
+     "name": "Mentor {n} tháng",
+     "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
+     "lab": "Theo tháng",
+     "dv": "tháng"
+    }
+   }
   }
  },
  "appBestLabel": "Nên chọn",
@@ -4976,9 +5012,107 @@
   "freeAsks": 1
  },
  "mentor": {
-  "price": 0,
-  "session": [],
-  "monthly": []
+  "rows": [
+   {
+    "id": "md:1",
+    "unit": "day",
+    "months": 0,
+    "name": "Mentor 1 ngày",
+    "sub": "Ngày nào cần thì dùng, trong ngày gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
+    "price": 120000,
+    "tam": true
+   },
+   {
+    "id": "mw:1",
+    "unit": "week",
+    "months": 0,
+    "name": "Mentor 1 tuần",
+    "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
+    "price": 240000,
+    "tam": true
+   },
+   {
+    "id": "mm:1",
+    "unit": "month",
+    "months": 1,
+    "name": "Mentor 1 tháng",
+    "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
+    "price": 590000,
+    "tam": true
+   }
+  ]
+ },
+ "ban": {
+  "camps": [
+   {
+    "id": "dau-nam-2027",
+    "on": true,
+    "name": "Ưu đãi đầu năm",
+    "from": "2027-01-01",
+    "to": "2027-06-30",
+    "marks": "3, 6, 12",
+    "pct": 50,
+    "exams": "",
+    "renew": true,
+    "promo": false,
+    "text": "Mua {moc} tháng, mỗi tháng {gia}."
+   }
+  ],
+  "tx": {
+   "packNote": "Học được mọi đầu ra {goi}, đổi mục tiêu lúc nào cũng được.",
+   "packNote1": "Học được mọi đầu ra {goi}.",
+   "packOther": "{kythi} mua riêng.",
+   "giaTam": "Giá tạm",
+   "campEnd": "đến hết {ngay}",
+   "campOr": "hoặc",
+   "campBetter": "{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.",
+   "campPick": "Chọn {moc} tháng",
+   "campIdle": "Mua {moc} tháng đang có giá ưu đãi {het}.",
+   "campUntil": "Áp dụng {het}.",
+   "campBtn": "Xem học phí",
+   "whyPromoCamp": "Mã {ma} không dùng chung với giá ưu đãi"
+  },
+  "tutor": {
+   "tam": true,
+   "title": "Học 1-1 với giáo viên",
+   "sub": "Lớp trực tuyến chỉ có bạn và giáo viên.",
+   "btn": "Hỏi tư vấn viên",
+   "gifts": [
+    "Có cam kết đầu ra. Tư vấn viên gửi bạn điều kiện trước khi đăng ký.",
+    "Hỏi Mentor 8 ngày ngoài giờ học 1-1",
+    "Tặng 2 năm dùng app"
+   ],
+   "rows": [
+    {
+     "exam": "VSTEP",
+     "goal": "B1",
+     "sub": "10 buổi, mỗi buổi 90 phút",
+     "price": 4000000,
+     "ask": "mình muốn hỏi về học 1-1 VSTEP B1"
+    },
+    {
+     "exam": "VSTEP",
+     "goal": "B2",
+     "sub": "12 buổi, mỗi buổi 90 phút",
+     "price": 5500000,
+     "ask": "mình muốn hỏi về học 1-1 VSTEP B2"
+    },
+    {
+     "exam": "APTIS",
+     "goal": "B1",
+     "sub": "10 buổi, mỗi buổi 90 phút",
+     "price": 4000000,
+     "ask": "mình muốn hỏi về học 1-1 APTIS B1"
+    },
+    {
+     "exam": "APTIS",
+     "goal": "B2",
+     "sub": "12 buổi, mỗi buổi 90 phút",
+     "price": 5500000,
+     "ask": "mình muốn hỏi về học 1-1 APTIS B2"
+    }
+   ]
+  }
  },
  "uiZoom": 90,
  "contact": {
@@ -5611,7 +5745,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "5a3a960acfaf3e8dcf000bb760a1330f636b90cd",
+ "appCommit": "f76dd7bcbae9d03b4ab06d795852985ca2651c4d",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

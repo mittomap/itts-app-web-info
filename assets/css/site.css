@@ -1952,6 +1952,18 @@ main .sec-h.c{text-align:left;margin-left:0}
 .cur-st b{font-size:15px;font-weight:600;color:var(--ink)}.cur-st small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}.cur>.btn{flex:none}
 @media (max-width:640px){.dlg.dlg-cur{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}}
 .cur-only{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px;flex:none}
+
+/* Cách bán 23/12/2026: nhãn Giá tạm, dòng chiến dịch ưu đãi, học 1-1, bảng giá Mentor */
+.tag.tam{font-style:normal;font-weight:600;background:var(--ambT);color:var(--amb);vertical-align:1px;white-space:nowrap}
+.mo-camp:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--ink)}.mo-camp .b-link{min-height:32px;padding:4px 0}
+.mo-campbar{margin:0;padding:10px 16px;border-radius:12px;background:var(--acT);font-size:15px;line-height:1.5;text-align:center}.lsec .mo-campbar,.lan-cmp-wrap+.tu11{margin-bottom:16px}
+.mo-goi{margin:0;font-size:14px;text-align:center}.mo-buy .mo-goi{text-align:left}
+.tu11{max-width:640px;margin:20px auto 0;padding:26px 28px;display:grid;gap:18px;text-align:left}.tu11 h3{margin:0 0 4px}.tu11-h>p{margin:0 0 12px}
+.tu11 ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}.tu11 li{display:flex;gap:8px;font-size:15px}.tu11 li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--grnI)}
+.tu11-i{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}.tu11-i>span{display:flex;flex-direction:column;min-width:0}.tu11-i small{font-size:13px;color:var(--mute)}.tu11-p{white-space:nowrap}
+@media (max-width:640px){.tu11{padding:20px 18px}.tu11-i{grid-template-columns:1fr auto}.tu11-i .btn{grid-column:1/-1;width:100%;min-height:44px}}
+.mt-rows{flex-direction:column;align-items:stretch;gap:0}.mt-rows>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0}.mt-rows>div+div{border-top:1px solid var(--line)}.mt-rows>small{padding-top:8px}
+.tone-dark .mt-rows>div+div{border-color:rgba(255,255,255,.14)}
 /* Tư vấn lộ trình (anh chọn 23/12/2026): nút mốc thay thanh kéo; kết quả nêu số buổi trước, rồi 3 thẻ tốc độ, như app (.gl-moc, .gl-paces) */
 .pl-in .sh-seg.sm:is([aria-labelledby=lb-when],[aria-labelledby=lb-hpd]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:none;padding:0;border:0;background:none;border-radius:0;grid-auto-flow:row;grid-auto-columns:auto}
 .pl-in .sh-seg.sm[aria-labelledby=lb-hpd]{grid-template-columns:repeat(5,minmax(0,1fr))}
