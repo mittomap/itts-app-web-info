@@ -823,9 +823,7 @@ input[type=checkbox]+.sh-tx{}
 /* Lập lộ trình theo mục tiêu (22/12/2026): câu hỏi bên trái, kết quả và gói gợi ý bên phải */
 .pl-top{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.pl-top p{font-size:14.5px;margin:0}
 .pl-t-ok{background:var(--grnT);color:var(--grnI)}.pl-t-mid{background:var(--ambT);color:var(--amb)}.pl-t-no{background:var(--redT);color:var(--redI)}
-.pl-pc{display:flex;gap:16px;align-items:flex-start;--pc:var(--grnI)}.pl-pc.mid{--pc:var(--amb)}.pl-pc.no{--pc:var(--redI)}
-.pl-pc>b{font-size:44px;line-height:1;color:var(--pc);min-width:104px}.pl-pc>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14.5px}.pl-pc small{font-weight:400;font-size:12.5px;line-height:1.45}
-.pl-bar{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.pl-bar i{display:block;height:100%;border-radius:99px;background:var(--pc);transition:width .3s}
+.pl-bar{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.pl-bar i{display:block;height:100%;border-radius:99px;background:var(--pc,var(--grnI));transition:width .3s}
 .pl-ad>div{display:flex;flex-direction:column;gap:8px}.pl-ad p{font-size:13px;margin:8px 0 0}
 .pl-ad[hidden],.pl-open[hidden],.pl-hint[hidden],.pl-in input[hidden]{display:none}
 .pl-opt{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}.pl-opt.on{background:var(--acT)}
@@ -881,7 +879,7 @@ button.pl-test{display:flex;align-items:center;gap:12px;width:100%;min-height:52
 .pl-pick-r b{font-size:16px}.pl-pick-r small{font-size:13px;color:var(--mute)}
 .pl-pick-p{flex:none;font-size:22px!important;color:var(--acI);white-space:nowrap}
 .pl-pick-p s{font-size:13px;color:var(--mute);font-weight:500;margin-right:4px}
-@media (max-width:520px){.pl-num div{padding:10px}.pl-num b{font-size:17px}.pl-pc>b{font-size:36px;min-width:84px}.pl-pick-r{flex-direction:column;align-items:flex-start}}
+@media (max-width:520px){.pl-num div{padding:10px}.pl-num b{font-size:17px}.pl-pick-r{flex-direction:column;align-items:flex-start}}
 /* Khối Mentor: dùng lại .feat + .stage + .co như các khối tính năng */
 .mt-feat{padding-top:0}
 .mt-stage{min-height:300px}
@@ -1084,7 +1082,7 @@ body:not(.eb-show) .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-even
 .mt-stage{min-height:0}
 
 /* ===== Landing chạy quảng cáo (/landing/v1/ … /v5/, 16/12/2026): đầu trang gọn, mỗi mẫu một bố cục. Dùng lại thẻ, nút, form, bảng giá của web ===== */
-.lan .lan-call{margin-left:auto}
+.lan .lan-call{margin-left:auto;height:42px;min-height:0;font-size:14.5px}
 .lan .top .cta{margin-left:0}
 .lan-foot{padding-top:28px}
 .lan-fl{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px}
@@ -1463,7 +1461,7 @@ body.pop-on .ck{visibility:hidden}
 .lp-mo-n{float:right;font-weight:700;color:var(--acI)}.lp-mo-i{margin:8px 0 0;font-size:14px;color:var(--ink2)}.lp-mo-i b{color:var(--ink)}.lp-pane .pl-ticks{margin-bottom:4px}
 .lp-tv .row2,.lp-tv .agree,.lp-tv .lp-note-f,.lp-tv .lp-code,.lp-tv [data-lp-hold],.lp-cls .lp-other{display:none!important}
 .dlg-zl{max-width:460px;padding:26px 24px 22px}.dlg-zl h2{font-size:21px;margin:0 36px 6px 0}.dlg-zl .ld-msg{white-space:pre-line;text-align:left;margin:14px 0}.dlg-zl .acts{display:flex;gap:10px;flex-wrap:wrap}
-.pl-soon .pl-pc,.pl-soon .pl-gain,.pl-soon .pl-path li:not(:has(.ac)){display:none}.pl-app{align-self:center;font-size:14px;color:var(--ink2);text-decoration:underline;padding:12px 4px}.pl-top .pl-open{margin-top:8px}
+.pl-soon .pl-gain,.pl-soon .pl-path li:not(:has(.ac)){display:none}.pl-app{align-self:center;font-size:14px;color:var(--ink2);text-decoration:underline;padding:12px 4px}.pl-top .pl-open{margin-top:8px}
 .lp2 .lp-cart small{white-space:normal}.lp2 h2+.lp-sub,.lp2 h2{margin-bottom:10px}
 @media (max-width:640px){.mo-buy{padding:20px 16px}.mo-info{flex-direction:column;align-items:flex-start}.mo-pr{align-items:flex-start;text-align:left}.mo-act{flex-direction:column}.mo-seg button{min-height:44px}}
 /* Khối Học phí gọn: giá một tháng + 3 ý + nút sang phần chọn lộ trình */
@@ -1476,7 +1474,6 @@ body.pop-on .ck{visibility:hidden}
 .pl-mo{margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}.pl-mo[hidden]{display:none}.pl-mo>label{font-size:14px;font-weight:600}
 .lp-goal button[hidden]{display:none}
 .pl-mo .pl-sl{margin-top:4px}.pl-mo .pl-ticks{margin-bottom:4px}
-[data-nopct] .pl-pc,[data-nopct] .pl-gain{display:none}
 .mo-l b,.mo-l output{white-space:nowrap}.mo-buy.gon .mo-act .btn{flex:none;width:100%}@media (max-width:640px){.mo-act .btn{flex:none;width:100%}.mo-l b{font-size:15px}.mo-l output{font-size:20px}}
 .lp-l .lp-mo-n{float:none;margin-left:auto;font-size:17px}
 .ldf .ld-ask{width:100%;margin-top:10px}
@@ -1992,3 +1989,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 @media (max-width:560px){.pl-opt{flex-wrap:wrap}.pl-opt .pl-otx{flex:1 1 200px}.pl-opt:not(.has-q)>.pl-oprice{flex:1 0 100%}}
 .pl-ph b{white-space:nowrap}.pl-paces .pl-ph{flex-wrap:wrap}.pl-adw .pl-adm{margin-bottom:8px!important}
 @media (max-width:420px){.pl-when .sh-seg button{padding-left:4px;padding-right:4px;white-space:nowrap}}
+/* Khả năng đạt ở kết quả tư vấn (App.goalOdds), số giờ cần mỗi ngày trên thẻ tốc độ */
+.pl-odds{padding:14px 16px;border-radius:14px;background:var(--soft)}.pl-odds[hidden]{display:none}.pl-odds h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pl-odds h4 .tag{font-style:normal}.pl-odds p{margin:10px 0 0;font-size:13px}
+.pl-or{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:14px;--pc:var(--ink2)}.pl-or>b{font-size:17px}.pl-or.on{--pc:var(--grnI)}.pl-or.on>b{font-size:22px;color:var(--grnI)}.pl-or .pl-bar{grid-column:1/-1;background:var(--line)}
+.pl-odds ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.pl-paces .pl-per{color:var(--ink);font-weight:600}
