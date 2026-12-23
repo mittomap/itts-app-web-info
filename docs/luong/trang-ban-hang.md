@@ -34,7 +34,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 - Kỳ thi `byOpen` (TOEIC): mọi nút là "Hỏi lịch mở qua Zalo", popup chi tiết không có bảng giá (`ciSoon`), gói học dùng `moItemsOpen`, số buổi mẫu lấy từ app (`{so}`). `{duky}` trong `moItems` = các kỳ thi đã đủ bài.
 - Chữa bài với giáo viên là gói mua thêm: không viết như có sẵn trong lộ trình.
 - Từ khó trong Trang giới thiệu khóa (Mock, Mini Test, VSTEP.2, paraphrase) đổi sang tiếng Việt ở `stageTx`. Giờ làm việc chỉ hiện khi app có `CONTACT.hours` (`withHours`).
-- Link sang app trong lúc đã chọn lộ trình mang `?ky=&dau=&nen=&tuan=&gio=` (app đọc ở `guest.js`); mới chọn kỳ thi thì chỉ `?ky=`.
+- Link sang app trong lúc đã chọn lộ trình mang `?ky=&dau=&nen=&tuan=&gio=&nhip=` (app đọc ở `guest.js`); mới chọn kỳ thi thì chỉ `?ky=`.
 
 ## Tư vấn lộ trình theo mục tiêu (22/12/2026)
 
@@ -44,7 +44,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 - `st.pick` là đầu ra khách tự chọn, `st.goal` là đầu ra công thức trả về: chỉ khác nhau khi trình độ đã bằng hoặc cao hơn mức khách chọn, và phải nói ở `[data-pl=up]`.
 - **Một nguồn số như app (22/12/2026):** số tuần = `R.ownW` ở đúng số giờ khách chọn, số tháng = `R.needMonths` (số tháng lịch nhỏ nhất đủ số tuần đó, không cộng tuần ôn), kịp hay trễ so `ownW` với ngày thi (`KD`). Thanh giờ học dừng ở `GOAL.mHpdCap`. Không dùng `R.weeks`, `R.useD` cho phần tự học.
 - **Số liệu phải khớp:** `scripts/kiem-tra-lo-trinh.js` (chạy trong `kiem-tra.js`) quét hơn 8.000 tổ hợp câu trả lời, so số giờ, buổi, tuần, tháng, giá, câu kết luận. Thêm câu hay con số nào vào form thì thêm phép so vào đó.
-- Link sang app trong lúc tư vấn: nhãn phải có chữ "app", và `site.js` tự kèm câu trả lời (`?ky=&dau=&nen=&tuan=&gio=`) để khách không phải chọn lại.
+- Link sang app trong lúc tư vấn: nhãn phải có chữ "app", và `site.js` tự kèm câu trả lời (`?ky=&dau=&nen=&tuan=&gio=&nhip=`) để khách không phải chọn lại.
 - Trang chủ hiện mọi kỳ thi, trang kỳ thi chỉ kỳ thi đó, landing chung chỉ `BASE`. Mục thêm đang tắt hoặc "Sắp có" không lên web.
 - Nút gửi mang `cta._plan` = { name, sub, price, base, months, note }; popup đọc khi `data-pop="lt"` (`lpKind='lt'`, class `lp-plan`).
 

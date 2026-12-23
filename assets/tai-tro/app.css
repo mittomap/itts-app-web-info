@@ -140,6 +140,7 @@ p{margin:0}
 .co-spin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:coSpin .8s linear infinite}
 :root{--ac:var(--red);--acD:var(--redD);--acT:var(--redT);--acI:var(--redI)}
 .price b s{white-space:nowrap}
+.nw{white-space:nowrap}
 .ph{display:flex;align-items:center;gap:14px;padding:14px 20px;flex-wrap:wrap}
 .ph>.mascot{flex:none;width:52px;height:52px}
 .ph-tx{flex:1 1 320px;min-width:0}
