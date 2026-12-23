@@ -278,7 +278,7 @@ Web chạy ở **https://thetutors.edu.vn/**, đặt trên **Vercel** (dev dựn
 
 1. **DNS ở PA Việt Nam** (xong 17/12/2026): `@` bản ghi **A** `216.150.1.1` (Vercel), `www` **CNAME** → `cname.vercel-dns.com`. Không thêm bản ghi `127.0.0.1`.
    - `www.thetutors.edu.vn` **chuyển hướng 308 cả trang về `thetutors.edu.vn`** (anh chốt 16/12/2026), bằng 2 luật đầu trong `redirects` của `vercel.json` (`/` và `/(.*)` theo host www). Phải chuyển hướng cả trang: nếu trang hiện ở www mà chỉ file CSS, JS bị chuyển sang tên chính thì CSP (`style-src 'self'`) chặn, trang vỡ thành chữ trơn (lỗi 17/12/2026).
-   - Workflow **Kiểm tra tên miền** (`.github/workflows/kiem-tra-ten-mien.yml`) chạy mỗi 3 giờ: in bản ghi DNS của `@` và `www`, mở trang chủ và mọi file CSS, JS của trang (không mở được thì báo đỏ), báo vàng nếu có `127.0.0.1` hoặc `www` chưa chuyển hướng.
+   - Workflow **Kiểm tra tên miền** (`.github/workflows/kiem-tra-ten-mien.yml`) chạy mỗi 3 giờ: in bản ghi DNS của `@` và `www`, mở trang chủ và mọi file CSS, JS của trang (không mở được thì commit mang dấu ✗ *Tên miền*), báo vàng nếu có `127.0.0.1` hoặc `www` chưa chuyển hướng.
 2. **Google:** đã xác minh bằng thẻ HTML (thuộc tính Tiền tố URL, mã ở Quản trị web, 17/12/2026); gửi sitemap là việc tồn, xem mục SEO. Địa chỉ github.io vẫn chạy làm bản dự phòng; canonical trỏ về thetutors.edu.vn nên Google tính cho tên miền chính.
 3. **Quảng cáo:** đổi link đích trong Google Ads, Meta, TikTok sang tên miền mới; xác minh tên miền trong Meta Business nếu chạy Pixel.
 
@@ -296,7 +296,7 @@ Từ 16/12/2026 workflow còn: lấy bản Quản trị web vừa xuất bản (
 
 **Bền lâu, ít đụng (17/12/2026, xem `docs/bao-tri.md`):** phiên bản thư viện và công cụ khóa cứng, cài bằng `npm ci`, không tự cập nhật; lượt đồng bộ mỗi sáng mà app và nội dung không đổi thì **không dựng, không đăng lại**. Workflow **Sức khỏe web** (`suc-khoe-web.yml`) mỗi sáng 7:30 kiểm web, form, đăng nhập, database, sao lưu, Node trên Vercel và ghi báo cáo vào issue "Sức khỏe web (tự động)".
 
-Theo dõi ở tab **Actions** của repo. Hỏng thì trang trên mạng giữ nguyên bản trước, commit mang dấu ✗; lần hỏng đầu gửi một mail, vẫn hỏng thì không gửi nữa, quá 24 giờ mới nhắc lại (`scripts/bao-loi.js`, `docs/bao-tri.md` mục 6). Lượt chạy xanh chưa chắc là đạt: xem dấu của commit.
+Theo dõi ở tab **Actions** của repo. Hỏng thì trang trên mạng giữ nguyên bản trước, commit mang dấu ✗. Không gửi mail nào, lượt chạy hỏng vẫn xanh: đọc lỗi bằng `node scripts/bao-loi.js xem` (`docs/bao-tri.md` mục 6).
 
 **Cài một lần** (repo › Settings › Secrets and variables › Actions › New repository secret):
 

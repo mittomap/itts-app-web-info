@@ -1,6 +1,6 @@
 # Sao lưu database của web mỗi ngày (2 giờ sáng giờ Việt Nam): xuất các bảng web_* (tài khoản quản trị, đăng ký tư vấn, nội dung web...),
 # MÃ HÓA bằng mật khẩu BACKUP_PASSPHRASE rồi lưu vào mục Artifacts của lượt chạy (giữ 90 ngày, mức tối đa của repo công khai).
-# Mỗi lượt còn THỬ KHÔI PHỤC: giải mã bản vừa lưu, nạp vào một Postgres tạm, đếm bảng và dòng. Không khôi phục được thì lượt chạy đỏ.
+# Mỗi lượt còn THỬ KHÔI PHỤC: giải mã bản vừa lưu, nạp vào một Postgres tạm, đếm bảng và dòng. Không khôi phục được thì commit mang dấu ✗.
 # Repo công khai: file sao lưu bắt buộc mã hóa; chưa có secret BACKUP_PASSPHRASE thì KHÔNG lưu gì (chỉ nhắc).
 # Không đụng bảng khác trong database dùng chung (bảng users của dev...). Cách khôi phục: docs/bao-mat.md mục Sao lưu.
 name: Sao lưu database web
@@ -11,14 +11,20 @@ on:
   workflow_dispatch:
 
 permissions:
+  statuses: write
+  actions: read
   contents: read
 
 concurrency:
   group: sao-luu-db
   cancel-in-progress: false
+  queue: max   # lượt chờ không bị hủy (mỗi lượt bị hủy là một mail)
 
 jobs:
   sao-luu:
+    continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
     services:
       postgres:   # database tạm để thử khôi phục, mất khi lượt chạy xong
@@ -78,3 +84,22 @@ jobs:
           path: sao-luu/
           retention-days: 90
           if-no-files-found: error
+
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit, không gửi mail (scripts/bao-loi.js; đọc lỗi: node scripts/bao-loi.js xem)
+  bao:
+    name: Báo kết quả
+    continue-on-error: true
+    needs: [sao-luu]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Sao lưu database
+          LOI: ${{ !needs.sao-luu.outputs.dat && 'không sao lưu hoặc không khôi phục thử được' || '' }}

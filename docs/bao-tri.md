@@ -44,7 +44,7 @@ Kể cả khi quá hạn, web **đang chạy vẫn sống**: Vercel chỉ chặn
 
 ## 4. Lịch bảo trì
 
-**Mỗi sáng, tự động (7:30 giờ Việt Nam):** workflow **Sức khỏe web** (`.github/workflows/suc-khoe-web.yml`) kiểm và ghi báo cáo vào issue **"Sức khỏe web (tự động)"** của repo (tab Issues). Mỗi lượt đều ghi, kể cả khi ổn. Có mục đỏ thì issue có thêm bình luận và GitHub gửi mail.
+**Mỗi sáng, tự động (7:30 giờ Việt Nam):** workflow **Sức khỏe web** (`.github/workflows/suc-khoe-web.yml`) kiểm và ghi báo cáo vào issue **"Sức khỏe web (tự động)"** của repo (tab Issues). Mỗi lượt đều ghi, kể cả khi ổn. Có mục đỏ thì commit mang thêm dấu ✗ *Sức khỏe web*. Không gửi mail, nên phải tự mở xem.
 Báo cáo gồm: tên miền trỏ đúng Vercel không (còn bản ghi sai 127.0.0.1 là đỏ), các trang mở được không, `www` chuyển hướng, máy chủ và database, đường nhận form (gửi thử một form thiếu tên, máy chủ phải từ chối, không tạo đăng ký giả), cổng đăng nhập Quản trị web, chứng chỉ HTTPS còn bao nhiêu ngày, dung lượng database và số đăng ký 7 ngày qua, phút GitHub Actions (mục 8), lượt Actions đỏ trong 24 giờ, sao lưu gần nhất, phiên bản Node trên Vercel và ngày hết hỗ trợ, lỗ hổng thư viện.
 
 **Mỗi tuần (1 phút, ai cũng làm được):** mở issue "Sức khỏe web (tự động)". Đầu issue có 🟢 / 🟡 / 🔴. Xanh thì thôi. Vàng hay đỏ: xem mục 6.
@@ -82,13 +82,13 @@ Web đang chạy luôn được giữ nguyên khi máy chạy tự động lỗi
 | 🔴 Form đăng ký tư vấn trả lời lạ | Đường nhận form hỏng | Như dòng trên; khách vẫn liên hệ được qua Zalo |
 | 🔴 / 🟡 Chứng chỉ HTTPS còn ít ngày | Vercel không tự gia hạn được (thường do DNS trỏ sai) | Vercel › Project › Settings › Domains xem có cảnh báo; DNS ở PA Việt Nam phải trỏ đúng Vercel (README mục Tên miền riêng) |
 | 🔴 / 🟡 Dung lượng database | Gần hết 0,5 GB gói miễn phí | Nâng gói Neon, hoặc nhờ dev dọn bảng cũ |
-| 🔴 Sao lưu lỗi | Không sao lưu hoặc không khôi phục thử được | Actions › Sao lưu database web › mở lượt đỏ xem dòng báo; thường do đổi secret `URL_DATABASE` hay `BACKUP_PASSPHRASE` |
+| 🔴 Sao lưu lỗi | Không sao lưu hoặc không khôi phục thử được | Actions › Sao lưu database web › mở lượt gần nhất xem dòng báo; thường do đổi secret `URL_DATABASE` hay `BACKUP_PASSPHRASE` |
 | 🔴 Phiên bản Node đã hết hỗ trợ | Vercel sẽ chặn đăng bản mới (web đang chạy vẫn sống) | Cần dev, mục 5 "Nâng Node" |
-| 🟡 Lượt Actions đỏ | Một lượt tự động lỗi, web giữ bản cũ | Actions › mở lượt đỏ. Thường tự hết ở lượt sau; lặp lại nhiều ngày thì gọi dev |
+| 🟡 Máy chạy tự động: hỏng trong 24 giờ qua | Một lượt tự động lỗi, web giữ bản cũ | Mở commit có dấu ✗, bấm Details. Thường tự hết ở lượt sau; lặp lại nhiều ngày thì gọi dev |
 | 🟡 Vercel: token không mở được project | `VERCEL_TOKEN` hết hạn hoặc bị thu hồi. Lượt đăng đã tự hỏi lại 5 lần; nhật ký ghi mã lỗi và `tokenHong` (true = token hỏng thật) | Tạo token mới (mục 4, Mỗi năm). Chưa làm thì web vẫn chạy nhưng không đăng bản mới |
 | 🟡 Lỗ hổng mức cao trong thư viện | Có lỗi bảo mật đã biết trong `pg` | Báo dev, mục 5. Không tự cập nhật |
 
-**Mail báo lỗi từ GitHub (23/12/2026):** GitHub gửi mail cho mỗi lượt đỏ và mỗi lượt bị hủy. *Đồng bộ với app*, *Video giới thiệu*, *Kiểm tra tên miền* nay chỉ gửi một mail ở lần hỏng đầu, quá 24 giờ chưa sửa mới nhắc lại; các lần giữa ghi dấu ✗ vào commit (*Dựng và đăng web*, *Video giới thiệu*, *Tên miền*). Đẩy liền nhau thì lượt chờ đã cũ tự bỏ qua, không bị hủy. Riêng lượt do bấm Xuất bản trong Quản trị web vẫn báo đỏ mỗi lần hỏng, vì trang quản trị đọc kết quả đó. Code: `scripts/bao-loi.js`, giống hệt file cùng tên ở repo app.
+**Không gửi mail nào (anh dặn 23/12/2026):** GitHub gửi mail cho mỗi lượt đỏ, mỗi lượt bị hủy, mỗi issue và bình luận mới, nên mọi workflow nay đều xong xanh và ghi kết quả thật vào commit (✓ / ✗). Đọc lỗi của hai repo: `node scripts/bao-loi.js xem`. Bản hỏng vẫn không được đăng. Bấm Xuất bản mà hỏng thì Quản trị web vẫn báo "chưa lên web" kèm nút Thử lại. Báo cáo sức khỏe mỗi sáng gom cả lỗi trong 24 giờ qua. Code và mẫu cho workflow mới: đầu file `scripts/bao-loi.js`, giống hệt file cùng tên ở repo app.
 
 **Khôi phục database từ bản sao lưu:** xem `docs/bao-mat.md`, mục Vận hành.
 **Quay về bản web trước:** Vercel › Deployments › Promote to Production (không cần code).

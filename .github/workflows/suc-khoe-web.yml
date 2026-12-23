@@ -2,7 +2,7 @@
 # không gửi form thật. Kiểm: các trang, máy chủ + database, đường nhận form, cổng đăng nhập Quản trị web, chứng chỉ HTTPS,
 # dung lượng database, lượt Actions đỏ trong 24 giờ, sao lưu gần nhất, phiên bản Node trên Vercel, lỗ hổng thư viện.
 # Báo cáo MỖI LƯỢT (kể cả khi mọi thứ ổn): tóm tắt của lượt chạy + issue "Sức khỏe web (tự động)" luôn ghi bản mới nhất.
-# Có mục đỏ thì lượt chạy đỏ (GitHub gửi mail) và issue có thêm bình luận. Cách đọc báo cáo: docs/bao-tri.md.
+# Có mục đỏ thì commit mang dấu ✗ "Sức khỏe web" (không gửi mail). Cách đọc báo cáo: docs/bao-tri.md.
 name: Sức khỏe web
 
 on:
@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  statuses: write
   contents: write   # chỉ để ghi nhật ký giữ lịch khi repo quá 40 ngày không ai sửa
   issues: write
   actions: read
@@ -18,11 +19,15 @@ permissions:
 concurrency:
   group: suc-khoe
   cancel-in-progress: false
+  queue: max   # lượt chờ không bị hủy (mỗi lượt bị hủy là một mail)
 
 jobs:
   kiem-tra:
+    continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     env:
       URL_DATABASE: ${{ secrets.URL_DATABASE }}
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -42,13 +47,14 @@ jobs:
 
       - name: Kiểm tra
         id: kiem
+        timeout-minutes: 12
         run: |
           set +e
           node scripts/suc-khoe.js "$(cat CNAME 2>/dev/null || echo thetutors.edu.vn)"
           echo "loi=$?" >> $GITHUB_OUTPUT
           cat suc-khoe.md >> $GITHUB_STEP_SUMMARY
 
-      # Một issue cố định, nội dung luôn là báo cáo mới nhất (sửa issue không gửi mail). Có lỗi thì bình luận thêm (có mail báo).
+      # Một issue cố định, nội dung luôn là báo cáo mới nhất (sửa issue không gửi mail).
       - name: Ghi báo cáo vào issue
         continue-on-error: true
         run: |
@@ -58,17 +64,10 @@ jobs:
 
           ---
           Lượt chạy: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Issue này do workflow \`suc-khoe-web.yml\` tự cập nhật mỗi sáng, đừng đóng hay sửa tay."
-          if [ -z "$N" ]; then
-            gh api "repos/${{ github.repository }}/issues" -f title="$T" -f body="$BODY" --jq .html_url
-          else
-            gh api -X PATCH "repos/${{ github.repository }}/issues/$N" -f body="$BODY" -f state=open --jq .html_url
-            if [ "${{ steps.kiem.outputs.loi }}" != "0" ]; then
-              gh api "repos/${{ github.repository }}/issues/$N/comments" -f body="$(cat .suc-khoe-tom-tat). Chi tiết ở đầu issue và ở lượt chạy ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Cách xử lý: docs/bao-tri.md mục \"Khi có lỗi\"." --jq .html_url
-            fi
-          fi
+          # Chỉ sửa nội dung issue có sẵn: tạo issue, mở lại, bình luận đều làm GitHub gửi mail
+          if [ -n "$N" ]; then gh api -X PATCH "repos/${{ github.repository }}/issues/$N" -f body="$BODY" --jq .html_url
+          else echo "Không có issue \"$T\": báo cáo chỉ nằm ở tóm tắt lượt chạy này"; fi
 
-      # GitHub tự tắt lịch chạy (sao lưu, kiểm tra...) của repo công khai sau 60 ngày không có commit.
-      # Quá 40 ngày thì ghi một dòng nhật ký; [skip ci] để không dựng và đăng lại web.
       - name: Giữ lịch chạy khi lâu không ai sửa
         if: hashFiles('.giu-lich') != ''
         run: |
@@ -86,3 +85,22 @@ jobs:
         run: |
           echo "::error::$(cat .suc-khoe-tom-tat). Xem tóm tắt lượt chạy và docs/bao-tri.md"
           exit 1
+
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit, không gửi mail (scripts/bao-loi.js; đọc lỗi: node scripts/bao-loi.js xem)
+  bao:
+    name: Báo kết quả
+    continue-on-error: true
+    needs: [kiem-tra]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Sức khỏe web
+          LOI: ${{ !needs.kiem-tra.outputs.dat && 'có mục lỗi, xem issue Sức khỏe web' || '' }}

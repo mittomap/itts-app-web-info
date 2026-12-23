@@ -3,10 +3,10 @@
    1. Web còn sống không: mở trang chủ và /api/health từ máy GitHub (mã lỗi 5xx, quá chậm, không mở được).
    2. Dấu hiệu dồn dập trong database 15 phút gần nhất: lượt đăng nhập sai, số máy (IP) khác nhau đăng nhập sai, lượt gửi form.
    Quyết định (ngưỡng đặt cao để ngày chạy quảng cáo đông khách không bật nhầm):
-   - Có dấu hiệu dồn dập: mở issue "Cảnh báo tấn công web (tự động)" (GitHub gửi mail cho anh). Máy chủ vốn đã tự chặn
+   - Có dấu hiệu dồn dập: ghi dấu ✗ "Canh tấn công web" ở commit và tóm tắt lượt chạy, không gửi mail (scripts/bao-loi.js). Máy chủ vốn đã tự chặn
      (khóa dò mật khẩu, giới hạn form), nên chỉ báo.
    - Web trục trặc 2 lượt liền VÀ có dấu hiệu dồn dập: tự bật Attack Challenge Mode của Vercel 60 phút (Vercel tự tắt khi hết
-     hạn; còn bị thì lượt sau bật tiếp), ghi vào issue. Web trục trặc mà không có dấu hiệu tấn công (lỗi code, database,
+     hạn; còn bị thì lượt sau bật tiếp), ghi như trên. Web trục trặc mà không có dấu hiệu tấn công (lỗi code, database,
      Vercel) thì KHÔNG bật màn chặn (bật cũng không giúp gì, chỉ làm khách chờ), chỉ báo.
    Trạng thái giữa các lượt: web_settings khóa 'giam_sat' (JSON, không có dữ liệu cá nhân). */
 const db = require('../server/db');
@@ -18,20 +18,20 @@ const NG = { /* ngưỡng trong 15 phút */
   chamMs: 8000
 };
 const PHUT_CHAN = 60;
-const GH = process.env.GITHUB_TOKEN, REPO = process.env.GITHUB_REPOSITORY, RUN = process.env.GITHUB_SERVER_URL + '/' + REPO + '/actions/runs/' + process.env.GITHUB_RUN_ID;
+const REPO = process.env.GITHUB_REPOSITORY, RUN = process.env.GITHUB_SERVER_URL + '/' + REPO + '/actions/runs/' + process.env.GITHUB_RUN_ID;
 const VT = process.env.VERCEL_TOKEN, VP = process.env.VERCEL_PROJECT_ID;
 
 async function mo(url) {
   const t0 = Date.now();
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
-    const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; itts-giam-sat)' } }); clearTimeout(tm);
-    await r.arrayBuffer();
+    const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; itts-giam-sat)' } });
+    await r.arrayBuffer(); clearTimeout(tm);
     return { status: r.status, ms: Date.now() - t0, chan: r.headers.get('x-vercel-mitigated') || '' };
   } catch (e) { return { status: 0, ms: Date.now() - t0, chan: '' }; }
 }
 const vercel = async (method, path, body, q = '') => {
-  const r = await fetch('https://api.vercel.com' + path + q, { method, headers: { Authorization: 'Bearer ' + VT, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch('https://api.vercel.com' + path + q, { method, signal: AbortSignal.timeout(20000), headers: { Authorization: 'Bearer ' + VT, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   return { ok: r.ok, status: r.status, j: await r.json().catch(() => null) };
 };
 async function vercelProject() {
@@ -40,13 +40,11 @@ async function vercelProject() {
   if (!p.ok) { const t = await vercel('GET', '/v2/teams'); for (const x of (t.j && t.j.teams) || []) { const y = await vercel('GET', `/v9/projects/${VP}`, null, '?teamId=' + x.id); if (y.ok) { p = y; q = '?teamId=' + x.id; break; } } }
   return p.ok ? { q, sec: p.j.security || {} } : null;
 }
-async function issue(tieuDe, noiDung) {
-  if (!GH || !REPO) return console.log('(không có GITHUB_TOKEN: bỏ qua issue)');
-  const h = { Authorization: 'Bearer ' + GH, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
-  const ds = await (await fetch(`https://api.github.com/repos/${REPO}/issues?state=open&per_page=50`, { headers: h })).json();
-  const cu = Array.isArray(ds) && ds.find((x) => x.title === tieuDe);
-  if (cu) await fetch(cu.comments_url, { method: 'POST', headers: h, body: JSON.stringify({ body: noiDung }) });
-  else await fetch(`https://api.github.com/repos/${REPO}/issues`, { method: 'POST', headers: h, body: JSON.stringify({ title: tieuDe, body: noiDung }) });
+/* Không gửi mail (anh dặn 23/12/2026): việc "Báo kết quả" ghi dòng ngắn thành dấu ✗ ở commit, chi tiết nằm ở tóm tắt lượt chạy */
+function bao(ngan, noiDung) {
+  if (process.env.GITHUB_OUTPUT) require('fs').appendFileSync(process.env.GITHUB_OUTPUT, 'loi=' + ngan + '\n');
+  if (process.env.GITHUB_STEP_SUMMARY) require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, noiDung + '\n');
+  console.log(noiDung);
 }
 
 (async () => {
@@ -89,8 +87,8 @@ async function issue(tieuDe, noiDung) {
 
   /* Báo */
   const gio = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
-  if (batChan) await issue('Cảnh báo tấn công web (tự động)', `**${gio}: đã tự bật màn chặn (Attack Challenge Mode) ${PHUT_CHAN} phút.** Web trục trặc 2 lượt kiểm liền và có dấu hiệu: ${dauHieu.join('; ')}. Vercel tự tắt khi hết hạn; còn bị thì lượt kiểm sau bật tiếp. Tắt sớm: Actions › Tường lửa Vercel › tat-thu-thach. [Lượt kiểm](${RUN})`);
-  else if (dauHieu.length) await issue('Cảnh báo tấn công web (tự động)', `**${gio}: có dấu hiệu dồn dập** (${dauHieu.join('; ')}). Máy chủ đang tự chặn (khóa dò mật khẩu, giới hạn form); web ${trucTrac ? 'đang trục trặc' : 'vẫn chạy bình thường'}, chưa bật màn chặn. [Lượt kiểm](${RUN})`);
-  else if (trucTrac && st.trucTrac === 2) await issue('Web trục trặc (tự động)', `**${gio}: web trục trặc 2 lượt kiểm liền** (trang chủ ${trang.status} ${trang.ms}ms, API ${api.status} ${api.ms}ms) nhưng không có dấu hiệu tấn công: có thể lỗi code, database hoặc Vercel. Không bật màn chặn. [Lượt kiểm](${RUN})`);
+  if (batChan) bao('đã tự bật màn chặn, web trục trặc và có dấu hiệu tấn công', `**${gio}: đã tự bật màn chặn (Attack Challenge Mode) ${PHUT_CHAN} phút.** Web trục trặc 2 lượt kiểm liền và có dấu hiệu: ${dauHieu.join('; ')}. Vercel tự tắt khi hết hạn; còn bị thì lượt kiểm sau bật tiếp. Tắt sớm: Actions › Tường lửa Vercel › tat-thu-thach. [Lượt kiểm](${RUN})`);
+  else if (dauHieu.length) bao('có dấu hiệu dồn dập, máy chủ đang tự chặn', `**${gio}: có dấu hiệu dồn dập** (${dauHieu.join('; ')}). Máy chủ đang tự chặn (khóa dò mật khẩu, giới hạn form); web ${trucTrac ? 'đang trục trặc' : 'vẫn chạy bình thường'}, chưa bật màn chặn. [Lượt kiểm](${RUN})`);
+  else if (trucTrac && st.trucTrac >= 2) bao('web trục trặc nhiều lượt kiểm liền, không có dấu hiệu tấn công', `**${gio}: web trục trặc ${st.trucTrac} lượt kiểm liền** (trang chủ ${trang.status} ${trang.ms}ms, API ${api.status} ${api.ms}ms) nhưng không có dấu hiệu tấn công: có thể lỗi code, database hoặc Vercel. Không bật màn chặn. [Lượt kiểm](${RUN})`);
   console.log(batChan ? 'KẾT QUẢ: đã bật màn chặn' : dauHieu.length ? 'KẾT QUẢ: có dấu hiệu dồn dập, đã báo' : trucTrac ? 'KẾT QUẢ: web trục trặc, theo dõi lượt sau' : 'KẾT QUẢ: bình thường');
 })().catch((e) => { console.log('::error::' + e.message); process.exit(1); });
