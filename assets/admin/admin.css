@@ -801,3 +801,6 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .st-child.rp-mark{background:var(--ambT);border-radius:14px;box-shadow:0 0 0 8px var(--ambT)}
 .mq-ansc{width:42%;min-width:min(380px,72vw)}.mq-ansc textarea{min-height:120px;resize:vertical;field-sizing:content;max-height:420px}
 .hwa-de{background:var(--qtr-soft,#F6F7F9);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+
+/* Xem trước giá chiến dịch ưu đãi */
+.qtr-camp+.qtr-camp{margin-top:20px}.qtr-camp h4{margin:0 0 4px;font-size:15px}.qtr-camp-w{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFF7E6;margin:8px 0}.qtr-camp-w svg{flex:none;margin-top:2px}

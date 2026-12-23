@@ -802,6 +802,9 @@ p.qt-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .mq-ansc{width:42%;min-width:min(380px,72vw)}.mq-ansc textarea{min-height:120px;resize:vertical;field-sizing:content;max-height:420px}
 .hwa-de{background:var(--qtr-soft,#F6F7F9);border-radius:12px;padding:12px 14px;margin:0 0 14px}
 
+/* Xem trước giá chiến dịch ưu đãi */
+.qt-camp+.qt-camp{margin-top:20px}.qt-camp h4{margin:0 0 4px;font-size:15px}.qt-camp-w{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#FFF7E6;margin:8px 0}.qt-camp-w svg{flex:none;margin-top:2px}
+
 /* Trang quản trị website giới thiệu (/quan-tri/).
    Thành phần ad-* lấy nguyên từ admin app (assets/admin/admin.css, chép từ repo ITTs-Appweb khi đồng bộ).
    File này chỉ có bộ màu chung (giống app), phần nền cơ bản và các phần riêng của web: khung xem trước, chọn bé, chọn ảnh (tiền tố wa-). */

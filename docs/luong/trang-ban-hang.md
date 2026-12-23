@@ -28,6 +28,19 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
 | Thời lượng buổi cố định của khóa (vd VSTEP 2 giờ, 3 buổi/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/buổi" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
 
+## Cách bán 23/12/2026: gói chung, chiến dịch ưu đãi, Mentor, học 1-1
+
+Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` chép vào `src/app-data.json` (`goal.G.mPacks`, `goal.D.MENTOR_UNITS`, `mentor.rows`, `ban`). Không viết lại ở web.
+
+| Việc | Ở đâu |
+|---|---|
+| Kỳ thi nào chung một học phí (hiện VSTEP và APTIS; TOEIC mua riêng) | Chỗ khai duy nhất: `mPacks` ở admin app. `packOf`, `packTx`, `packOut`, `moGroups`, `moNm`, `goiLine` trong `render.js`; biến chữ `{goiThi}` `{goiChung}` `{goiRieng}` |
+| Chiến dịch ưu đãi | HTML dựng sẵn và JSON-LD luôn ghi giá thường. `site.js` nhận `camps` trong `#eb-data` (và `CAMPS` trong `content-data.js` đang chạy của app), tự bật tắt theo ngày Việt Nam: `campBars` (dải ở Học phí), `campLine` (dòng dưới thanh số tháng), `moPr` (giá). Không cộng dồn Early bird, mã giới thiệu (trừ mã 100% hoặc chiến dịch bật `promo`) |
+| Mentor một ngày, tuần, tháng | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói) |
+| Học 1-1 | `tutorBlock` ngay dưới Học phí và ở landing Học phí; nút mở khung nhắn tư vấn viên với câu `ask` của app. Chưa có giá cho kỳ thi nào thì khối tự ẩn |
+| Trang tài trợ | `pack`, `gom`, `chon` trong `assets/tai-tro/chung.js`: hai kỳ thi cùng gói là một suất |
+| Bài kiểm | `scripts/kiem-tra-ban.js` (chỉnh đồng hồ trước, trong, sau chiến dịch), `kiem-tra.js` tự gọi |
+
 ## Đăng ký từ thẻ chặng, kỳ thi đang mở dần (vòng chấm 3, 23/12/2026)
 
 - Thẻ chặng: "Đăng ký từ chặng này" mở popup giữ chặng (`data-from`), ẩn câu kỳ thi và mức (`lpHide`, class `lp-from`); "Đổi kỳ thi hoặc mức cần đạt" hiện lại. Nút gửi là "Gửi đăng ký", không kèm giá (giá ở dòng tổng).
@@ -38,7 +51,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 
 ## Tư vấn lộ trình theo mục tiêu (22/12/2026)
 
-- Ô Bạn có muốn thêm người kèm (23/12/2026): hiện đủ gói Mentor như popup Gia hạn của app (thanh `data-pl="adm"` Theo buổi / Theo tháng, buổi lẻ có nút − +), dựng ở `R.addons.forEach` trong `site.js`; tên, dòng lợi ích, giá từ `goal.D.MENTOR`, `MENTOR_WEEKLY`, `MENTOR_MONTHLY`. Gói có giá tạm trong admin app (`tam`) bị `sync-from-app.js` bỏ ra, tắt Giá tạm thì nút Theo tuần tự hiện.
+- Ô Bạn có muốn thêm người kèm (23/12/2026): hiện các cách mua Mentor như popup Mua thêm của app (thanh `data-pl="adm"` Theo ngày / Theo tuần / Theo tháng, nút − + đổi số lượng), dựng ở `R.addons.forEach` trong `site.js`; tên, dòng lợi ích, giá từ `goal.D.MENTOR_UNITS`. Giá tạm trong admin app (`tam`) thì web gắn nhãn Giá tạm như app (anh 23/12: web chưa public nên cứ hiện).
 - Nút chữ i cạnh Bạn có muốn thêm người kèm (23/12/2026): popup `data-adtip-pop` do `plannerBlock` dựng (`TIPS`, `TT`), mở đóng ở khối Nút chữ i trong `site.js`. Chữ lấy từ app (`addons[].tips`, `text.tip*`, `sync-from-app.js` điền sẵn số phút, hạn dùng, giờ Mentor), sửa ở admin app › Trang chọn lộ trình.
 - HTML `plannerBlock`, chữ `PL_TX`, dữ liệu `planData` trong `render.js`; hành vi ở khối `data-planner` trong `site.js`; công thức `assets/js/goal-calc.js` CHÉP NGUYÊN từ app khi đồng bộ (sai thì sửa ở app).
 - **Kiểm tra trình độ là popup ngay trên web** (anh chốt 22/12/2026, không mở app): `levelTest` trong `site.js`, khung `[data-pt]`, chữ `pt*`. Đề ở `assets/data/kiem-tra-trinh-do.json` (sinh từ admin app, chỉ tải khi mở bài), xếp bậc bằng `App.goalTestLevel` chung với app. Làm xong tự đóng, ô trình độ đổi và sáng một lần, các câu khác giữ nguyên. Bài dở và kết quả nhớ theo kỳ thi trong phiên (`sessionStorage`, khóa `itts-web-test`).
@@ -107,7 +120,7 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 | Chặng chưa mở đủ buổi | `planData.soon` (từ `courses[].open`): hiện `openNote`, nút đổi thành `btnOpen` |
 | Landing không hiện % khả năng đạt | `plannerBlock(ex, true)` gắn `data-nopct`; bật lại bằng `sections.lap-lo-trinh.pctLan` |
 | Early bird cho gói tháng | `early.moPct` (admin app) hoặc `earlyWeb.moPct` (Web tự đặt): giảm thêm theo %. Trống thì không hiện Early bird. Chữ: `textMo`, `btnMo` của app, ô `earlyWeb.text`, `earlyWeb.btn` có chữ thì dùng ô đó. `kiem-tra.js` không bật Early bird; đổi công thức thì so với `A.early`, `A.earlyBundle` trong `account.js` của app |
-| Biến chữ | `{giaThang}` `{giaThangMin}` `{gia3}` `{gia6}` `{gia12}` `{giamThang}` `{giamMax}` `{thangMax}` `{thangMentor}` `{giaMentor}` `{goalNames}` |
+| Biến chữ | `{giaThang}` `{giaThangMin}` `{gia3}` `{gia6}` `{gia12}` `{giamThang}` `{giamMax}` `{thangMax}` `{thangMentor}` `{giaMentor}` `{mentorNgay}` `{mentorTuan}` `{mentorMonth}` `{goiThi}` `{goiChung}` `{goiRieng}` `{goalNames}` |
 
 **Tư vấn qua Zalo (anh chốt 22/12/2026):** nút có `data-pop=""` hoặc `data-pop="tv"` **chỉ mở khung tóm tắt** `[data-zl]` và chép sẵn; Zalo chỉ mở khi khách bấm nút `[data-zl-go]` trong khung (Zalo không nhận tin điền sẵn qua link). Mọi link Zalo khác cũng qua khung này; form lỗi cũng không tự nhảy sang Zalo. **Tin viết như người thật nhắn (anh 23/12/2026):** `zlJoin` ghép lời chào, câu hỏi, một đoạn kể ngắn, câu nhờ; mỗi phần tử là một mệnh đề (`zx`), vế nối vào câu trước dùng `zm`. Không nhãn, gạch đầu dòng, "Xem tại". Cùng cách với `A.zaloMsg` của app (docs/02, docs/12 repo app). Khách chưa tự chọn thì không ghi số tháng, giá, câu trả lời mặc định vào tin. Lời dẫn: `zlP` điện thoại, `zlPc` máy tính. `kiem-tra.js` kiểm các luật này. Code: `zlMsg`, `zlCopy`, `zlOpen` trong `site.js`; mỗi khối có thể chọn gói (Tư vấn lộ trình, thanh tháng) gắn `box._zl` trả các mệnh đề, khối vừa dùng ghi vào `zlLast`. Chữ: `leadPop.zl*`. `tv` thêm dòng hỏi lịch mở bài. Nút mua (`mo`, `lt`, `fullm`) vẫn mở popup để lại tên, số Zalo. Form cuối trang vẫn gửi về máy chủ, ghi chú kèm tóm tắt. Người bấm Zalo KHÔNG có trong Yêu cầu tư vấn, chỉ đếm ở GA4 (`contact`, method Zalo).
 

@@ -3,7 +3,7 @@
 module.exports = {
   title: 'Thành viên đặc biệt', sub: 'Nhập mã câu lạc bộ đã gửi cho bạn.', codeLabel: 'Mã kích hoạt', codePh: 'TV-XXXXXXXX', codeBtn: 'Xem voucher', otherBtn: 'Nhập mã khác', needHelp: 'Cần hỗ trợ?', isLead: 'Bạn là trưởng nhóm?', isLeadBtn: 'Mở trang lấy mã',
   vdNhan: 'Xem cách nhận voucher', vdCap: 'Xem cách cấp mã', vdDung: 'Dừng', vdChay: 'Chạy tiếp', vdLai: 'Xem lại', vdNote: 'Video không có tiếng.', vdErr: 'Chưa mở được video. Bạn thử lại sau nhé.',
-  giftBy: '{clb} gửi bạn', ltName: 'Lộ trình {kythi}', vcFree: 'Đã gồm học phí {thang} tháng', vcOff: 'Giảm {giam}% · học {thang} tháng', vcHan: 'Dùng trước {han}', payLeft: 'Bạn trả',
+  giftBy: '{clb} gửi bạn', ltName: 'Gói {kythi}', vcFree: 'Đã gồm học phí {thang} tháng', vcOff: 'Giảm {giam}% · học {thang} tháng', vcHan: 'Dùng trước {han}', payLeft: 'Bạn trả',
   stMem: 'Các bước vào học', stCode: 'Nhập mã', stPick: 'Chọn khóa học', stPhone: 'Nhập số điện thoại', stAcc: 'Tạo tài khoản', stPay: 'Thanh toán', stGo: 'Vào học',
   pickAsk: 'Bạn muốn học khóa nào?', pickErr: 'Bạn chọn một khóa học trước nhé.', phoneLabel: 'Số điện thoại của bạn', phoneHint: 'Dùng để đăng nhập vào app', phoneErr: 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0.', holdBtn: 'Kích hoạt', seeNote: 'Trung tâm thấy số điện thoại của bạn. Trưởng nhóm chỉ thấy họ tên và 3 số cuối.', inclNote: 'Gồm khóa học trong app, chưa gồm buổi học với Mentor.',
   okTitle: 'Đã nhận voucher', okSub: 'Bạn vào app bằng số {sdt} để mở {khoa}.', okBtn: 'Vào app', okGo: 'Đang mở app The Tutors…', okEdit: 'Đổi khóa hoặc số điện thoại', okPay: 'Bạn thanh toán phần còn lại sau khi tạo tài khoản.',
