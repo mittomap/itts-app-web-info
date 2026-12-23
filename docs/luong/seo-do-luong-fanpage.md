@@ -18,6 +18,7 @@
 | Muốn đổi | Sửa ở |
 |---|---|
 | SEO, schema, sitemap | `scripts/render.js`, `scripts/build.js` |
+| **Chặn hay cho Google hiện web** (đang CHẶN tới lúc mở bán, anh chốt 23/12/2026) | Quản trị web › Cài đặt › Liên kết và form › Hiện trên Google (`settings.googleOn`), rồi Xuất bản. Khác `true` thì mọi trang `noindex,follow`. Không chặn bằng `robots.txt`: Google không vào đọc được thì không thấy `noindex`, kết quả cũ vẫn nằm lại. Sitemap giữ nguyên. Mở lại thì chạy workflow `google.yml` việc `gui-sitemap` cho nhanh |
 | Tiêu đề, mô tả, ảnh khi chia sẻ link (Facebook, Zalo) | Chữ: Quản trị web, thẻ "Chia sẻ link …" (`shareTitle`, `shareDesc`, `ogTag`, `ogH`, `ogSub`, `ogShot`, `ogShot2`; kiểu ảnh `settings.ogLook`), mặc định landing ở `LAN_DEF`; bố cục ảnh `render.ogHtml` trong `scripts/render.js`; dựng ảnh `scripts/og-image.js`. README mục "Khung chia sẻ link" |
 
 ## Docs

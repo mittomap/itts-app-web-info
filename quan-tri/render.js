@@ -825,7 +825,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <title>${P(title)}</title>
 <meta name="description" content="${P(desc)}">
 <link rel="canonical" href="${url}">
-<meta name="robots" content="${lean ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
+<meta name="robots" content="${slug === '404.html' ? 'noindex' : lean || S.googleOn !== true ? 'noindex,follow' : 'index,follow,max-image-preview:large'}">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
@@ -1120,7 +1120,7 @@ ${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2
       PRE = env.edit ? '../' : site; PG = 'home'; setVars(''); /* xem trước trong Quản trị web: đường dẫn tương đối để có CSS */
       const body = `<div class="hero-band"><div class="wrap"><section class="hero" style="grid-template-columns:auto 1fr"><div style="width:140px">${art(DEF, 'think')}</div><div><div class="eyebrow"${K('notFound.eyebrow')}>${T(U('notFound.eyebrow', 'Lỗi 404'))}</div><h1${K('notFound.h1')}>${T(U('notFound.h1', 'Trang này không có'))}</h1><p class="lead"${K('notFound.p')}>${T(U('notFound.p', 'Bạn về trang chủ hoặc chọn kỳ thi đang luyện nhé.'))}</p><div class="acts"><a class="btn b-f" href="${site}">${UT('notFound.btn', 'Về trang chủ')}</a>${EXS.map((e) => `<a class="btn b-o" href="${site}${e.toLowerCase()}/">${T(NV[e.toLowerCase()] || 'Luyện thi ' + e)}</a>`).join('')}</div></div></section></div></div>`;
       /* 404 có thể hiện ở bất kỳ đường dẫn nào nên dùng đường dẫn tuyệt đối */
-      return layout({ slug: '404.html', navKey: '', title: U('notFound.title', 'Không tìm thấy trang | The Tutors'), desc: U('notFound.desc', 'Trang bạn tìm không có.'), body }).replace('content="index,follow,max-image-preview:large"', 'content="noindex"').replace(/<link rel="canonical"[^>]*>\n/, ''); /* trang lỗi không đặt canonical */
+      return layout({ slug: '404.html', navKey: '', title: U('notFound.title', 'Không tìm thấy trang | The Tutors'), desc: U('notFound.desc', 'Trang bạn tìm không có.'), body }).replace(/<link rel="canonical"[^>]*>\n/, ''); /* trang lỗi không đặt canonical */
     }
 
     /* ---------- Landing chạy quảng cáo: /landing/<đường dẫn>/ (16/12/2026, nối Quản trị web 17/12/2026) ----------
@@ -1279,8 +1279,10 @@ ${lanEnd(ex)}`;
     /* Sitemap tự lập mỗi lần dựng (17/12/2026): mọi trang .../index.html cho Google lập chỉ mục (không có noindex) đều vào sitemap, trang mới thêm cũng tự vào.
        Tự loại: landing quảng cáo, 404 (noindex), trang quản trị (không nằm trong pages), /api. SITEMAP_SKIP: trang vẫn cho Google đọc nhưng không đẩy (chính sách bảo mật).
        Ngày sửa (lastmod) do build.js ghi theo lúc nội dung trang thật sự đổi (src/sitemap-ngay.json), không phải ngày dựng. */
+    /* settings.googleOn (Quản trị web › Liên kết và form › Hiện trên Google, anh chốt chặn tới lúc mở bán 23/12/2026): khác true thì mọi trang noindex, thiếu khóa cũng là chặn.
+       Lúc chặn, sitemap và robots.txt VẪN để như thường: Google phải vào đọc được trang thì mới thấy noindex mà gỡ khỏi kết quả tìm kiếm. */
     const SITEMAP_SKIP = ['chinh-sach-bao-mat/'];
-    const smUrls = Object.keys(pages).filter((f) => /(^|\/)index\.html$/.test(f) && !/<meta name="robots" content="noindex/.test(pages[f])).map((f) => f.replace(/index\.html$/, '')).filter((u) => !SITEMAP_SKIP.includes(u)).sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
+    const smUrls = Object.keys(pages).filter((f) => /(^|\/)index\.html$/.test(f) && !/^landing\//.test(f)).map((f) => f.replace(/index\.html$/, '')).filter((u) => !SITEMAP_SKIP.includes(u)).sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
     const smDate = env.sitemapDates || {};
     pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${smUrls.map((u) => `  <url><loc>${site}${u}</loc>${smDate[u] ? `<lastmod>${smDate[u]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
     /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */

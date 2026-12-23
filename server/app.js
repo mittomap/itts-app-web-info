@@ -405,6 +405,8 @@ async function restore(me, b) {
     const v = (await c.query('select data from web_content_versions where id = $1', [+b.id || 0])).rows[0];
     if (!v) fail(404, 'not_found', 'Không tìm thấy bản này');
     await giuMa(me, v.data, cur && cur.data, c);
+    /* Lấy lại bản cũ không được lặng lẽ chặn hay mở Google: công tắc giữ như bản nháp hiện tại */
+    if (v.data.settings) { const now = upgrade((cur && cur.data) || { settings: {} }).settings; v.data.settings.googleOn = !!now && now.googleOn === true; }
     await c.query(`insert into web_content_draft (id, data, updated_by) values (1, $1, $2)
               on conflict (id) do update set data = excluded.data, rev = web_content_draft.rev + 1, updated_by = excluded.updated_by, updated_at = now()`, [JSON.stringify(v.data), me.id]);
   });

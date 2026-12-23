@@ -3,6 +3,7 @@
   "domain": "thetutors.edu.vn",
   "githubPagesUrl": "https://mittomap.github.io/itts-app-web-info/",
   "siteName": "The Tutors",
+  "googleOn": false,
   "appUrl": "https://mittomap.github.io/ITTs-Appweb/",
   "zalo": "https://zalo.me/{zalo}",
   "zaloPhone": "0359253864",

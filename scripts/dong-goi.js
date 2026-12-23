@@ -56,7 +56,7 @@ function audit(f, txt) {
 (async () => {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  for (const p of PUBLIC) fs.cpSync(path.join(ROOT, p), path.join(OUT, p), { recursive: true });
+  for (const p of PUBLIC) fs.cpSync(path.join(ROOT, p), path.join(OUT, p), { recursive: true, filter: (s) => !/\.html\.txt$/.test(s) /* bản chữ lưu tay khi audit, không đăng: Google đọc được mà không có noindex */ });
   fs.rmSync(path.join(OUT, 'assets', 'admin'), { recursive: true, force: true });
   if (PAGES) { fs.writeFileSync(path.join(OUT, '.nojekyll'), ''); if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.copyFileSync(path.join(ROOT, 'CNAME'), path.join(OUT, 'CNAME')); }
 
