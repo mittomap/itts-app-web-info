@@ -30,7 +30,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 
 ## Đăng ký từ thẻ chặng, kỳ thi đang mở dần (vòng chấm 3, 23/12/2026)
 
-- Thẻ chặng: "Đăng ký từ chặng này" mở popup giữ chặng (`data-from`), ẩn câu kỳ thi và mức (`lpHide`, class `lp-from`); "Đổi kỳ thi hoặc mức cần đạt" hiện lại. Nút gửi là "Gửi số Zalo để được tư vấn", không kèm giá (giá ở dòng tổng).
+- Thẻ chặng: "Đăng ký từ chặng này" mở popup giữ chặng (`data-from`), ẩn câu kỳ thi và mức (`lpHide`, class `lp-from`); "Đổi kỳ thi hoặc mức cần đạt" hiện lại. Nút gửi là "Gửi đăng ký", không kèm giá (giá ở dòng tổng).
 - Kỳ thi `byOpen` (TOEIC): mọi nút là "Hỏi lịch mở qua Zalo", popup chi tiết không có bảng giá (`ciSoon`), gói học dùng `moItemsOpen`, số buổi mẫu lấy từ app (`{so}`). `{duky}` trong `moItems` = các kỳ thi đã đủ bài.
 - Chữa bài với giáo viên là gói mua thêm: không viết như có sẵn trong lộ trình.
 - Từ khó trong Trang giới thiệu khóa (Mock, Mini Test, VSTEP.2, paraphrase) đổi sang tiếng Việt ở `stageTx`. Giờ làm việc chỉ hiện khi app có `CONTACT.hours` (`withHours`).
