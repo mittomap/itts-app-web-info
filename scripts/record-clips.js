@@ -82,11 +82,14 @@ const CLIPS = {
     async steps(p, r) {
       await r.hold(800);
       await r.tap(p.getByText('Street food sellers moving to delivery apps'));
+      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'Street food sellers moving' }).getByRole('button', { name: 'Kiểm tra' }));
       await r.hold(1500);
       await r.tap(p.getByText('It almost doubled.'));
+      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'It almost doubled.' }).getByRole('button', { name: 'Kiểm tra' }));
       await r.hold(1600);
       await r.scroll(420);
       await r.tap(p.getByText('Up to 25%'));
+      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'Up to 25%' }).getByRole('button', { name: 'Kiểm tra' }));
       await r.hold(1800);
     }
   },
@@ -125,8 +128,9 @@ const CLIPS = {
     async steps(p, r) {
       await r.hold(900);
       await r.tap(p.getByText('Câu hỏi').first()); await r.hold(700);
-      await r.tap(p.getByText('It almost doubled.')); await r.hold(1500);
-      await r.tap(p.getByRole('button', { name: /Đoạn 2/ }).first()); await r.hold(1800);
+      await r.tap(p.getByText('It almost doubled.')); await r.hold(400);
+      await r.tap(p.locator('article').filter({ hasText: 'It almost doubled.' }).getByRole('button', { name: 'Kiểm tra' })); await r.hold(1500);
+      await r.tap(p.locator('button:visible').filter({ hasText: /Xem trong bài/ }).first()); await r.hold(1800);
     }
   },
   /* Thi thử trên máy tính: khối Thi thử trang kỳ thi (ảnh may-tinh/thi-thu-vstep, thi-thu-aptis) */

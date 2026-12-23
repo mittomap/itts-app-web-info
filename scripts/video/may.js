@@ -2,6 +2,7 @@
    Đồng hồ của trang bị giữ lại và chỉ nhích 1/30 giây sau mỗi khung, nên video luôn mượt, lần nào quay cũng ra y như nhau.
    Hai chế độ: quay (ra file mp4) và dò (không chụp từng khung, chỉ lấy dấu vân tay ở mỗi bước để biết cảnh có đổi). Hướng dẫn: docs/video.md */
 'use strict';
+const ANH = new Map();
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto');
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
@@ -55,7 +56,12 @@ async function chayCanh(browser, o) {
   try {
     await ctx.route((u) => !u.href.startsWith(o.goc) && !/^(data|blob|about):/.test(u.href), (r) => r.abort());
     /* Tranh trong bài học nằm ở kho ảnh OLMS (chỉ đọc, ai mở app cũng tải): cho tải, không thì thẻ từ hiện ô trống */
-    await ctx.route(/^https:\/\/olms\.ieltsthetutors\.edu\.vn\/api\/media\/file\//, (r) => (r.request().method() === 'GET' ? r.continue() : r.abort()));
+    await ctx.route(/^https:\/\/olms\.ieltsthetutors\.edu\.vn\/api\/media\/file\//, async (r) => {
+      /* Kho ảnh OLMS có lúc treo từng lượt gọi: chờ ngắn rồi gọi lại, giữ sẵn cho cảnh sau */
+      const u = r.request().url(); if (r.request().method() !== 'GET') return r.abort();
+      for (let i = 0; i < 5 && !ANH.has(u); i++) { try { const k = await r.fetch({ timeout: 6000 }); if (k.ok()) ANH.set(u, { status: 200, contentType: k.headers()['content-type'], body: await k.body() }); } catch (e) { /* gọi lại */ } }
+      return (ANH.has(u) ? r.fulfill(ANH.get(u)) : r.abort()).catch(() => {});
+    });
     let gio = NQ.getTime() + 6e4; const may2 = canh.mayChu ? mayChuGia(o.app, () => gio) : null, the = may2 ? may2.the : (x) => x;
     if (may2) { await ctx.route(/^https:\/\/script\.google\.com\//, may2.nhan); for (const l of [].concat(canh.mayChu)) if (l && l.action) may2.lenh(l); }
     may3 = [].concat(canh.mayChu || []).some((l) => l && l.web) ? await mayChuWeb(() => gio, may2) : null;
@@ -112,7 +118,7 @@ async function chayCanh(browser, o) {
       await ganKieu();
       /* Chờ ảnh đang nằm trong màn tải xong; ảnh hỏng thì dừng, web giữ video cũ */
       const anhThieu = () => F().evaluate(() => [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.width > 1 && r.bottom > 0 && r.top < innerHeight && !i.naturalWidth && i.checkVisibility() && !/\.svg|^data:/.test(i.src); }).map((i) => i.src));
-      for (let n = 0; n < 40 && (await anhThieu()).length; n++) await new Promise((x) => setTimeout(x, 250));
+      for (let n = 0; n < 120 && (await anhThieu()).length; n++) await new Promise((x) => setTimeout(x, 250));
       { const x = await anhThieu(); if (x.length) throw new Error('ảnh trong màn không tải được: ' + x[0]); }
       /* ---- Công cụ cho các bước ---- */
       const tim = async (sel, buoc) => { const l = F().locator(sel).filter({ visible: true }).first(); if (!(await l.count())) throw new Error(`không thấy "${sel}"`); return l; };
