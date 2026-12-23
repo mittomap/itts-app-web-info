@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T10:21:16.986Z",
+ "syncedAt": "2026-12-23T10:46:09.978Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -4782,7 +4782,7 @@
     "leftDone": "Đã đổi mục tiêu sang {kythi} {muc}. Tiến độ cũ vẫn được giữ.",
     "addSum": "Phần chọn thêm {gia}",
     "addAll": "Tổng cộng",
-    "noteCls": "Đây là số ước tính, mỗi bài học khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ.",
+    "noteCls": "Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ.",
     "note": "Đây là số ước tính, mỗi bài học khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ."
    },
    "test": {
@@ -5563,7 +5563,7 @@
   },
   {
    "id": "muoi-buoi",
-   "title": "Mười Bài học Bất Bại",
+   "title": "Mười Bài Bất Bại",
    "desc": "Mười bài học rồi đó! Học đã thành nếp, giữ lửa đều tay nhé.",
    "pic": "🔥",
    "color": "#FFC9A8",
