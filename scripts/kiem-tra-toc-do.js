@@ -6,7 +6,7 @@ let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI 
 const len = (id) => C[id].gd.reduce((n, g) => n + g.length, 0);
 const chay = async (br, w, trang, ex) => {
   const t = `${ex} ${w}: `, c = await br.newContext({ viewport: { width: w, height: w < 500 ? 844 : 860 }, isMobile: w < 500, hasTouch: w < 500 }), p = await c.newPage(), er = []; p.setDefaultTimeout(10000); p.on('pageerror', (e) => er.push(e.message));
-  await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort()); const shot = (n) => (ANH ? p.screenshot({ path: `${ANH}/web-${ex}-${w}-${n}.png` }) : null);
+  await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort()); const shot = (n) => (ANH ? p.screenshot({ path: `${ANH}/web-${ex}-${w}-${n}.png` }) : null);
   await p.goto(O + trang); await p.addStyleTag({ content: '[data-ck-bar]{display:none!important}' }); await p.waitForSelector('[data-planner]');
   /* tìm chặng của trang có từ 2 tốc độ; không có thì chỉ kiểm nút xem buổi học */
   const nhieu = Object.entries(C).find(([, x]) => x.exam === ex && x.sp !== 'mid'), base0 = nhieu ? nhieu[1].base : Object.keys(C).find((id) => C[id].exam === ex), muc = C[base0].chang.split(' → ');
