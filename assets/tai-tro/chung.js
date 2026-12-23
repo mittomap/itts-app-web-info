@@ -54,6 +54,17 @@
   const names = (cids, pct) => units({ cids, pct: pct == null ? 100 : pct }).map((u) => u.name).join(', ') || (cids || []).join(', ');
   const low = (s) => s.replace(/^Lộ/, 'lộ').replace(/, Lộ/g, ', lộ');
   const orNames = (g) => units({ cids: g.cids, pct: g.pct }).map((u, i) => (i ? low(u.name) : u.name)).join(' hoặc ') || names(g.cids, g.pct);
+  /* Học đến ngày nào: từ ngày mở khóa, cộng số tháng của voucher */
+  const hocDen = (g) => { const t = g.paidAt || g.actAt; if (!t) return 0; const d = new Date(t), n = d.getDate(); d.setMonth(d.getMonth() + g.months); if (d.getDate() !== n) d.setDate(0); return d.getTime(); };
+  /* Trạng thái một mã, dùng chung cho trang trưởng nhóm và Quản trị web. own: mã do người đang xem giữ */
+  const ST = { 'new': ['amb', 'Chưa kích hoạt'], claim: ['blu', 'Chờ thanh toán'], act: ['grn', 'Đã kích hoạt'], off: ['gray', 'Đã thu hồi'], exp: ['gray', 'Hết hạn mã'] };
+  const hetHoc = (g) => g.st === 'act' && hocDen(g) < Date.now();
+  const tt = (g, own) => { const con = (t, n) => t && t - Date.now() < n * 864e5; return hetHoc(g) ? ['gray', 'Hết hạn học'] : g.st === 'act' && con(hocDen(g), 14) ? ['amb', 'Sắp hết hạn học'] : g.st !== 'new' ? ST[g.st] : g.held ? ['blu', g.acc ? 'Chưa chọn khóa' : 'Đang tạo tài khoản'] : con(g.until, 3) ? ['amb', 'Sắp hết hạn mã'] : own && !g.sent ? ['gray', 'Chưa gửi'] : ST.new; };
+  /* Các dòng trong popup chi tiết của một mã, dùng chung trang trưởng nhóm và Quản trị web. Dòng trống tự bỏ */
+  const mocs = (g) => { const act = g.st === 'act', d = act ? Math.ceil((hocDen(g) - Date.now()) / 864e5) : 0, mo = g.paidAt || g.actAt, phi = g.st === 'claim' && !g.one ? units(g).reduce((n, u) => n + priceOf(u, g).price, 0) : 0;
+    return [[g.one && g.cids.length > 1 && /^(new|claim)$/.test(g.st) ? 'Chọn 1 khóa' : 'Khóa học', what(g)], [g.paidAt ? 'Ngày mở khóa' : 'Ngày kích hoạt', act ? dmy(mo) : ''], ['Học đến', act ? dmy(hocDen(g)) + (d > 0 ? ` (còn ${d} ngày)` : ' (đã hết hạn)') : ''],
+      ['Máy đang học', act && !hetHoc(g) ? g.devs + '/' + g.maxDevs : ''], ['Suất học', g.months + ' tháng, ' + (g.pct >= 100 ? 'đã gồm học phí' : 'giảm ' + g.pct + '% học phí')], ['Ngày nhận mã', g.st === 'claim' ? dmy(g.actAt) : ''], ['Ngày lấy mã', dmy(g.at)], ['Cần thanh toán', g.st === 'claim' && phi > 0 ? A.money(phi) : ''], [g.st === 'claim' ? 'Thanh toán trước' : 'Dùng trước', g.st === 'new' || g.st === 'claim' ? dmy(g.until) : ''], ['Hết hạn mã', g.st === 'exp' ? dmy(g.until) : ''], ['Ngày thu hồi', g.st === 'off' ? dmy(g.offAt) : '']].filter((x) => x[1]); };
+  const bang = (L) => `<dl class="afa-dl">${L.map(([k, v]) => `<div><dt>${k}</dt><dd>${A.esc(v)}</dd></div>`).join('')}</dl>`;
   const what = (g) => (g.one && g.cids.length > 1 ? orNames(g) : names(g.cids, g.pct));
   const fullPrice = (n, exam) => (A.goalMonthPrice ? A.goalMonthPrice((X.goal || {}).G || {}, n, exam).price : 0), cutPrice = (full, pct) => Math.floor(full * (100 - Math.max(1, Math.min(100, +pct || 0))) / 100 / 1000) * 1000;
   const priceOf = (u, g) => { const full = fullPrice(g.months, u.ex || u.exam); return { full, price: cutPrice(full, g.pct) }; };
@@ -65,5 +76,5 @@
   const leadMsg = (l, t, club, p, n) => tx('leadMsg', { ten: l.name, clb: club, suat: p && n ? tx('leadMsgSuat', { ct: p.name, n, khoa: (p.pick === 'one' && p.cids.length > 1 ? 'mỗi bạn chọn 1 trong ' : '') + low(names(p.cids, p.pct)), muc: p.pct >= 100 ? 'đã gồm học phí' : 'giảm ' + p.pct + '%', thang: p.months }) : '', link: leadLink(), ma: t });
   const copy = (t, ok) => (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).catch(() => { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const r = document.execCommand('copy'); a.remove(); if (!r) throw new Error('copy'); })
     .then(() => A.toast(ok || 'Đã chép', 'ok'), () => A.toast('Trình duyệt không cho chép. Bạn chọn chữ rồi chép tay nhé.', 'warn'));
-  A.afi = { data: X, cfg, tx, codeOf, show, isCode, isTok, send, slug, link, leadLink, appLink, names, orNames, what, units, fullPrice, cutPrice, priceOf, steps, dmy, message, leadMsg, copy, low, ADMIN };
+  A.afi = { data: X, cfg, tx, codeOf, show, isCode, isTok, send, slug, link, leadLink, appLink, names, orNames, what, hocDen, hetHoc, tt, mocs, bang, units, fullPrice, cutPrice, priceOf, steps, dmy, message, leadMsg, copy, low, ADMIN };
 })();

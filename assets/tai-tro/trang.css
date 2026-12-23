@@ -121,3 +121,16 @@ a.afi-sb:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-ra
 .tt .is-spin.b-o::after,.tt .is-spin.demo-b::after{border-color:var(--ink);border-right-color:transparent}
 @keyframes tt-xoay{to{transform:rotate(1turn)}}
 @media (max-width:640px){#tt{padding:16px 14px 32px}#tt .one-card{margin-top:0}.afi-pg{padding-bottom:0}.afi-clb{grid-template-columns:1fr 1fr}.afi-clb .pad{padding:12px 14px}}
+
+/* Thanh suất hai màu: đã kích hoạt, chưa kích hoạt */
+.afi-prog .tt-bar{display:flex;overflow:hidden}.tt-bar i{border-radius:0;flex:none}.tt-bar .w,.tt-leg .w{background:#F0B04F}
+.tt-bar .h,.tt-leg .h{background:var(--line2)}
+.tt-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.tt-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--grn,#1E9E5A)}
+@media (max-width:640px){.afi-prog .tt-bar{display:flex}}
+@media (min-width:641px){.afi-r{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(250px,1.1fr)}.afi-tools .filters{flex-wrap:wrap;overflow:visible;gap:6px}.afi-tools .filters button{padding-left:12px;padding-right:12px}}
+@media (min-width:900px){.afi-r{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 330px}}
+@media (max-width:640px){.afi-tools .filters{flex-wrap:wrap;overflow:visible;gap:6px}.afi-tools .filters button{height:36px;padding:0 11px;gap:5px}.tt .afi-ra [data-ttcopy] svg{display:none}.tt .afi-ra .btn-sm{padding:0 12px}.tt .afi-ra .b-link{padding:0 6px}.tt .afi-ra [data-ttdoi]+[data-ttdrop]{margin-left:0}}
+/* Popup chi tiết một mã */
+.tt-see .afa-dl{margin:0;width:100%;text-align:left}.tt-see .afa-dl>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}.tt-see .afa-dl>div:last-child{border-bottom:0}.tt-see .afa-dl dt{color:var(--mute)}.tt-see .afa-dl dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+.tt-see .tt-ct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tt-see h2{padding-right:32px}
+.tt-see .dlg-acts{position:sticky;bottom:-24px;background:var(--card);padding:10px 0 24px;margin-bottom:-24px}

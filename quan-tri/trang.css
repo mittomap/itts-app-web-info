@@ -1088,6 +1088,8 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .tt-ts{display:flex;gap:10px;align-items:center;max-width:460px;background:#12151C;color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.45;box-shadow:0 10px 30px rgba(18,21,28,.28)}
 .tt-ts svg{display:block}
 @keyframes tt-xoay{to{transform:rotate(1turn)}}
+@media (max-width:640px){.afi-tools .filters{flex-wrap:wrap;overflow:visible;gap:6px}.afi-tools .filters button{height:36px;padding:0 11px;gap:5px}.tt .afi-ra [data-ttcopy] svg{display:none}.tt .afi-ra .btn-sm{padding:0 12px}.tt .afi-ra .b-link{padding:0 6px}.tt .afi-ra [data-ttdoi]+[data-ttdrop]{margin-left:0}}
+.tt-see .dlg-acts{position:sticky;bottom:-24px;background:var(--card);padding:10px 0 24px;margin-bottom:-24px}
 /* Kiểu gốc của trang tài trợ cũ trong admin app, chuyển sang web 23/12/2026; phần dưới sửa đè lên */
 .qt-ra.afa-act{justify-content:flex-start;gap:8px;margin-top:14px}
 .afa-cs{border:0;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
