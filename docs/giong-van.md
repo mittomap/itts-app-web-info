@@ -1,7 +1,7 @@
 # Giọng văn The Tutors (áp dụng cho web giới thiệu và app)
 
 > Tóm tắt từ skill giọng văn thương hiệu anh gửi 17/12/2026 (bản đầy đủ: `/mnt/project-files/skills/ielts-the-tutors-voice/SKILL.md`, viết cho blog IELTS). Ở đây chỉ giữ phần áp dụng cho web, app luyện thi **VSTEP, APTIS**. Bản giống hệt nằm ở `docs/10-nguyen-tac-hien-thi.md` mục 19 của repo app.
-> **Tên thương hiệu của app, web là "The Tutors"** (anh chốt 17/12/2026), không dùng "IELTS The Tutors" làm tên thương hiệu. **Ngoại lệ cố ý, giữ nguyên:** câu nói về nguồn gốc nội dung, trung tâm đứng sau app (vd. "Nội dung do đội ngũ giáo viên IELTS The Tutors biên soạn", khối Uy tín trung tâm, bảng vàng học viên IELTS). Tên app vẫn là "App ITTs". Tên fanpage và đường link có chữ `ielts` là tên, link thật, giữ nguyên. Không chắc thì để nguyên và hỏi anh.
+> **Tên thương hiệu của app, web là "The Tutors"** (anh chốt 17/12/2026), không dùng "IELTS The Tutors" làm tên thương hiệu. **Ngoại lệ cố ý, giữ nguyên:** câu nói về nguồn gốc nội dung, trung tâm đứng sau app (vd. "Nội dung do đội ngũ IELTS The Tutors biên soạn", khối Uy tín trung tâm, bảng vàng học viên IELTS). Tên app vẫn là "App ITTs". Tên fanpage và đường link có chữ `ielts` là tên, link thật, giữ nguyên. Không chắc thì để nguyên và hỏi anh.
 
 ## Câu nghe tự nhiên (22/12/2026, anh: "đọc nhiều chỗ ghê thật sự")
 
@@ -28,6 +28,10 @@
 | Chưa biết nên học thế nào? Bạn cứ hỏi tư vấn viên. | Hỏi tư vấn viên |
 
 Cách viết học từ trang quen (đọc đoạn trích trên Google 22/12/2026): Cake "Mở Cake 2 phút, nhận voucher 100k", MoMo "Mua sắm tháng này, trả vào tháng sau", STUDY4 "Thư viện đề thi". Điểm chung: tiêu đề ngắn, gọi đúng tên thứ đang nói, có số hoặc thời gian, không giải thích thêm.
+
+## Tin viết sẵn cho khách gửi đi (23/12/2026)
+
+Tin chép sẵn để dán vào Zalo là lời của khách, đọc lên phải giống một người đang nhắn: "Chào trung tâm, mình muốn hỏi về khóa luyện thi VSTEP trên app. Trung tâm tư vấn giúp mình nhé." Không nhãn có dấu hai chấm, gạch đầu dòng, link trang. `kiem-tra.js` chặn.
 
 ## Viết như ai, cho ai
 

@@ -200,7 +200,7 @@ Viết bằng JavaScript (Node 26) + SQL, chạy như hàm serverless trên chí
 
 ## Nguyên tắc nội dung
 
-**Giọng văn và tên thương hiệu:** xem [`docs/giong-van.md`](docs/giong-van.md) (viết tự nhiên, trả lời trước, có chừng mực, không thúc ép, xưng "bạn"; tên thương hiệu của app, web là **The Tutors**; câu nói về nguồn gốc nội dung như "đội ngũ giáo viên IELTS The Tutors biên soạn" là cố ý, giữ nguyên). Landing Đăng ký nhanh: ba dòng uy tín dưới khối Học trên app sửa được ở Quản trị web (`landings.<i>.trustItems`, 17/12/2026).
+**Giọng văn và tên thương hiệu:** xem [`docs/giong-van.md`](docs/giong-van.md) (viết tự nhiên, trả lời trước, có chừng mực, không thúc ép, xưng "bạn"; tên thương hiệu của app, web là **The Tutors**; câu nói về nguồn gốc nội dung như "đội ngũ IELTS The Tutors biên soạn" là cố ý, giữ nguyên). Landing Đăng ký nhanh: ba dòng uy tín dưới khối Học trên app sửa được ở Quản trị web (`landings.<i>.trustItems`, 17/12/2026).
 
 Rút ra từ bản đánh giá landing cũ:
 

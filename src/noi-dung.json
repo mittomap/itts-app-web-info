@@ -95,7 +95,7 @@
   "ogShot": "trang-chu",
   "ogShot2": "buoi-hoc",
   "eyebrow": "",
-  "by": "Nội dung do giáo viên The Tutors biên soạn, trung tâm có 5 cơ sở tại TP.HCM",
+  "by": "Nội dung do đội ngũ IELTS The Tutors biên soạn, hệ thống 5 cơ sở tại TP.HCM",
   "h1": "Luyện thi *VSTEP, APTIS, TOEIC*",
   "lead": "Lộ trình theo ngày thi của bạn, từ {giaThang} cho 1 tháng",
   "btnZalo": "Tư vấn qua Zalo",
@@ -1006,7 +1006,7 @@
     },
     {
      "k": "sections.dang-ky.trustText",
-     "v": "Lộ trình VSTEP, APTIS do chính đội ngũ giáo viên của trung tâm biên soạn."
+     "v": "Lộ trình VSTEP, APTIS do đội ngũ IELTS The Tutors biên soạn."
     },
     {
      "k": "faq.1.a",
@@ -1989,23 +1989,27 @@
   "zlPc": "Bạn mở Zalo, bấm vào khung chat, nhấn {phim} rồi gửi nhé.",
   "zlGo": "Mở Zalo và dán tin",
   "zlCopy": "Chép lại",
-  "zlHi": "Chào The Tutors, mình cần tư vấn.",
-  "zlWant": "Quan tâm: {dau}",
-  "zlPlan": "Mình cần: {dau}",
-  "zlNow": "Trình độ hiện tại: {nen}",
-  "zlHpd": "Thời gian học: {gio}",
-  "zlPace": "Nhịp học: {nhip}",
-  "zlFocus": "Cách học: {cach}",
-  "zlSug": "Web gợi ý: {goi}",
-  "zlSugBy": "(tính theo: {canh})",
-  "zlGoi": "Đang xem: {goi}",
-  "zlFrom": "Bắt đầu từ chặng: {chang}",
-  "zlSoon": "Mình muốn hỏi lịch mở bài.",
-  "zlWhen": "Dự kiến thi: {khi}",
-  "zlAt": "Xem tại: {trang}",
-  "moFrom": "Bắt đầu từ chặng {chang}",
-  "zlUns": "Mình chưa chắc nên chọn mục tiêu nào.",
-  "zlLv": "Mình chưa rõ trình độ của mình, đang xem chặng {chang}."
+  "zlHi": "Chào trung tâm,",
+  "zlNone": "mình muốn hỏi về khóa luyện thi trên app",
+  "zlWant": "mình muốn hỏi về khóa luyện thi {dau} trên app",
+  "zlNow": "hiện mình {nen}",
+  "zlWhen": "định thi {khi}",
+  "zlWhenLp": "còn {khi} nữa là thi",
+  "zlWhenNo": "chưa có ngày thi",
+  "zlHpd": "học được khoảng {gio}",
+  "zlPace": "muốn học với tốc độ {nhip}",
+  "zlFocus": "mình chọn {cach}",
+  "zlLegs": "web gợi ý mình học {chang}, khoảng {tuan} tuần",
+  "zlSug": "web gợi ý {goi}",
+  "zlGoi": "mình đang xem {goi}",
+  "zlFrom": "muốn bắt đầu từ chặng {chang}",
+  "zlUns": "chưa biết nên chọn mức nào",
+  "zlLv": "đang xem chặng {chang} mà chưa rõ trình độ của mình",
+  "zlSoon": "mình cũng muốn biết khi nào mở đủ bài",
+  "zlBuy": "mình muốn đăng ký {goi}",
+  "zlMe": "mình tên {ten}, số điện thoại {sdt}",
+  "zlEnd": "Trung tâm tư vấn giúp mình nhé.",
+  "moFrom": "Bắt đầu từ chặng {chang}"
  },
  "guideSteps": [
   {
@@ -2157,7 +2161,7 @@
    "lastBtn": "Nhận tư vấn miễn phí",
    "faq": [],
    "trustItems": [
-    "Do giáo viên The Tutors biên soạn ({branches} cơ sở tại TP.HCM)",
+    "Do đội ngũ IELTS The Tutors biên soạn, hệ thống {branches} cơ sở tại TP.HCM",
     "Tư vấn viên nhắn Zalo xác nhận trước khi thanh toán",
     "Nhầm kỳ thi thì đổi được trong 7 ngày, khi chưa học quá 3 buổi"
    ]
