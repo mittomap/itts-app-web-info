@@ -846,7 +846,7 @@ input[type=checkbox]+.sh-tx{}
 .planner input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
 .pl-ticks{position:relative;height:18px;margin:0 13px;font-size:12px;color:var(--mute)}
 .pl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pl-ticks span.l{transform:translateX(-13px)}.pl-ticks span.r{transform:translateX(calc(-100% + 13px))}
-.pl-speed[hidden],.pl-pick-l[hidden],.pl-try[hidden],.pl-spa[hidden],.pl-more[hidden]{display:none}.pl-spn,.pl-spa p{margin:8px 0 0;font-size:14px}.pl-spa{margin-top:10px;padding:14px;border-radius:14px;background:var(--soft)}.pl-spa p{margin:0;color:var(--ink)}.pl-spa>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pl-spa .btn{flex:1 1 auto}
+.pl-minb{margin:10px 0 0}.pl-minb[hidden]{display:none}.pl-rec{margin:8px 0 0;font-size:14px}.pl-rec:empty,.pl-tong:empty{display:none}.pl-tong{font-size:14px;margin:8px 0 0}.pl-speed[hidden],.pl-pick-l[hidden],.pl-try[hidden],.pl-spa[hidden],.pl-more[hidden]{display:none}.pl-spn,.pl-spa p{margin:8px 0 0;font-size:14px}.pl-spa{margin-top:10px;padding:14px;border-radius:14px;background:var(--soft)}.pl-spa p{margin:0;color:var(--ink)}.pl-spa>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pl-spa .btn{flex:1 1 auto}
 .pl-hint,.pl-open{font-size:13.5px;margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
 /* Phần chỉnh thêm thu lại (tốc độ, cách học, người kèm, đổi số tháng): khách chỉ thấy câu cần trả lời */
 .pl-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}.pl-more summary::-webkit-details-marker{display:none}
@@ -1950,3 +1950,14 @@ main .sec-h.c{text-align:left;margin-left:0}
 @media (max-width:640px){.ck{align-items:center;padding:6px 8px 6px 12px}.ck-b .btn{padding:8px 10px;font-size:13px}
   .foot a[href^="mailto:"]{overflow-wrap:normal;word-break:keep-all;font-size:14px}}
 @media (max-width:420px){.ck{font-size:12px;letter-spacing:-.01em}}
+
+/* Chương trình học theo tốc độ (site.js data-cur, cùng bố cục với app: src/js/toc-do.js) */
+.b-link.cur-b{border:0;background:none;color:var(--acI);cursor:pointer;padding:0;min-height:32px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;text-align:left;text-decoration:underline;text-underline-offset:3px}.pl-speed>.cur-b{margin-top:8px}.pl-speed>.cur-b[hidden]{display:none}
+.dlg.dlg-cur{width:min(640px,100%);max-height:min(88dvh,820px);display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:24px;outline:none}.dlg-cur h2{padding-right:36px;font-size:20px}
+.cur{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1}.cur .sh-seg.sm{display:flex;flex-wrap:nowrap}.cur .sh-seg.sm button{flex:1;justify-content:center;min-height:44px;white-space:nowrap}
+.cur-sum{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink2)}.cur-sum b{font-size:20px;color:var(--ink)}.cur-sum p{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
+.cur-st{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}.cur-st h3{font-size:14px;margin:0 0 6px}.cur-st ol{list-style:none;margin:0;padding:0}
+.cur-st li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.cur-st li:first-child{border-top:0}.cur-st .n{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft)}.cur-st li.test .n{background:var(--acT);color:var(--acI)}
+.cur-st b{font-size:15px;font-weight:600;color:var(--ink)}.cur-st small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}.cur>.btn{flex:none}
+@media (max-width:640px){.dlg.dlg-cur{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}}
+.cur-only{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px;flex:none}

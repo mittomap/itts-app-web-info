@@ -54,6 +54,8 @@ console.log('Dựng trang:');
 Object.entries(pages).forEach(([rel, html]) => out(rel, html));
 /* Đề kiểm tra trình độ (popup ở Chọn lộ trình): file riêng, trang chỉ tải khi khách mở bài */
 if (D.goalTest) out('assets/data/kiem-tra-trinh-do.json', JSON.stringify(D.goalTest));
+/* Chương trình từng tốc độ (hộp Xem buổi học ở Chọn lộ trình): file riêng, chỉ tải khi khách mở */
+if (D.curricula) out('assets/data/chuong-trinh.json', JSON.stringify(D.curricula.c));
 /* Trang tài trợ thành viên (docs/luong/tai-tro.md) */
 require('./tai-tro-dung.js').dung(C, D, ROOT, out);
 out('.nojekyll', '');

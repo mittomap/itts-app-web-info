@@ -133,7 +133,7 @@
     {
      "g": 1,
      "q": "Lộ trình VSTEP gồm những gì?",
-     "a": "Lộ trình có {courses} chặng nối nhau, gồm {courseNames}. Bạn chọn mục tiêu {goalNames} rồi bắt đầu từ chặng hợp trình độ. Cần chứng chỉ sớm và đã đủ đầu vào thì bạn chọn tốc độ cấp tốc ở [Tư vấn lộ trình](#lap-lo-trinh), học lớp trực tuyến có giáo viên."
+     "a": "Lộ trình có {courses} chặng nối nhau, gồm {courseNames}. Bạn chọn mục tiêu {goalNames} rồi bắt đầu từ chặng hợp trình độ. Sắp thi và đã đủ đầu vào thì bạn chọn tốc độ cấp tốc ở [Tư vấn lộ trình](#lap-lo-trinh), học lớp trực tuyến có giáo viên, tập trung luyện đề và mẹo làm bài."
     },
     {
      "g": 2,
@@ -409,7 +409,7 @@
     {
      "g": 1,
      "q": "Tôi đã có nền khá, có cách nào lên B1 nhanh hơn không?",
-     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 16 buổi thay vì 24. Tốc độ này cần điểm Core từ 35/50, ít nhất 2 kỹ năng B1 và không kỹ năng nào dưới A2."
+     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 16 buổi thay vì 24, học thẳng từng phần của đề thi. Tốc độ này cần điểm Core từ 35/50, ít nhất 2 kỹ năng B1 và không kỹ năng nào dưới A2."
     }
    ],
    "courses": [
@@ -1199,7 +1199,6 @@
    "moMore": "App gợi ý {goi} tháng là đủ. Bạn đang chọn nhiều hơn {so} tháng.",
    "moBack": "Về {goi} tháng",
    "moOver": "Học {gio} mỗi ngày thì {thang} tháng chưa đủ hết lộ trình. Bạn nên tăng giờ học mỗi ngày.",
-   "hopeMin": "ít nhất {gio}",
    "moreQ": "Chỉnh cách học",
    "moreMo": "Đổi số tháng",
    "nWeeks": "tuần học hết lộ trình",

@@ -533,6 +533,7 @@
     var paint = function (k) { var r = rg(k), t = rTx[k](rv(k)); r.style.setProperty('--p', (+r.max ? r.value / r.max * 100 : 0) + '%'); r.setAttribute('aria-valuetext', t); out('o-' + k).textContent = t; };
     date.min = t0.getFullYear() + '-' + ('0' + (t0.getMonth() + 1)).slice(-2) + '-' + ('0' + t0.getDate()).slice(-2);
     /* Số tuần tới ngày thi: 0 = chưa có lịch, -1 = ngày đã qua; còn dưới 1 tuần tính là 1 tuần */
+    var daysTo = function () { var a = date.value.split('-'); return Math.round((new Date(+a[0], a[1] - 1, +a[2]) - t0) / 864e5); };
     var weeks = function () {
       if (st.whenMode !== 'date') return st.whenMode === 'none' ? 0 : rv('when');
       if (!date.value) return 0;
@@ -571,18 +572,18 @@
     /* Tốc độ học: chỉ hiện tốc độ đã có chương trình cho chặng này (R.speeds của app). Khóa có đầu vào riêng (G.paceNeed) thì hỏi khách đã có điểm chưa rồi mới tính. Lựa chọn chỉ đúng cho đúng kỳ thi, mức, trình độ lúc chọn */
     var sig = function () { return [st.exam, st.goal, sel('now').value].join('|'); };
     var spTx = function (R, id) { var o = (G.paceOptions || []).filter(function (x) { return x[0] === id; })[0] || [id, id, ''], s = (R.speeds || []).filter(function (x) { return x.id === id; })[0] || {}, need = (G.paceNeed || {})[s.cid] || '';
-      var V = { ten: String(o[1]).toLowerCase(), buoi: s.sessions, tuan: s.weeks, dauvao: need }; return { name: o[1], need: need, V: V, sub: tpl(o[2] || '', V) }; };
+      var V = { ten: String(o[1]).toLowerCase(), buoi: s.sessions, tuan: s.weeks, tong: s.total, hocphi: s.fee ? vnd(s.fee) : px('consult').toLowerCase(), dauvao: need }; return { name: o[1], need: need, V: V, sub: tpl([s.why, id === 'rush' && !s.cls ? '{buoi} buổi' : o[2]].filter(Boolean).join('. '), V) }; }; /* why: tốc độ hợp với nhu cầu nào (admin app, GOAL.paceWhy), như app */
     var spPaint = function (R, on) {
       var L = on ? R.speeds || [] : [], g = $('[aria-labelledby=lb-pace]', box), X = G.text || {}, ask = L.some(function (s) { return s.id === st.ask; }) && st.askFor === sig() ? spTx(R, st.ask) : null, had = g.contains(document.activeElement); st.R = R;
-      out('spd').hidden = L.length < 2; out('focbox').hidden = !!R.cls; /* lớp đã có giáo viên, không hỏi cách học */ if (L.length < 2) return;
+      out('spd').hidden = L.length < 2; out('curcmp').hidden = !P.cur; if (P.cur && L[0]) { out('curcmp').textContent = P.cur.tx.curCmp || ''; out('curcmp').dataset.cur = L[0].cid; } out('focbox').hidden = !!R.cls; /* lớp đã có giáo viên, không hỏi cách học */ if (L.length < 2) return;
       g.textContent = ''; L.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.k = 'pace'; b.dataset.v = s.id; b.textContent = spTx(R, s.id).name; g.appendChild(b); }); press('pace', ask ? st.ask : R.pace); if (had) $('[aria-checked=true]', g).focus({ preventScroll: true });
-      var c = ask || spTx(R, R.pace), need = c.need ? tpl(X.paceNeedLine || 'Cần {dauvao}', c.V) : ''; out('spn').textContent = c.sub + (need && !ask ? '. ' + need : '');
+      var SY = App.goalSay(R, G); out('rec').textContent = SY.rec ? tpl('{a}: {b}. {c}', { a: X.advTag || '', b: spTx(R, SY.rec).name, c: SY.recWhy }) : SY.note; var c = ask || spTx(R, R.pace), need = c.need ? tpl(X.paceNeedLine || 'Cần {dauvao}', c.V) : ''; out('spn').textContent = c.sub + (need && !ask ? '. ' + need : '');
       out('spa').hidden = !ask; if (ask) { out('spq').textContent = need + '. ' + (X.paceAskT || '') + (X.paceAsk ? ' ' + X.paceAsk : ''); var B = $$('[data-pace-ok]', box); B[0].textContent = X.paceYes || ''; B[1].textContent = tpl(X.paceNo || '', { thuong: spTx(R, 'mid').name }); }
     };
     var spSet = function (v) { st.pace = v; st.paceFor = sig(); st.ask = ''; st.picks = null; st.adm = ''; st.plan = null; };
     var calc = function () {
       var W = weeks(), hint = '', nw = sel('now').value;
-      var ANS = function (hp) { return { exam: st.exam, goal: st.pick, now: sel('now').value, weeks: Math.max(0, W), hpd: hp, pace: st.paceFor === sig() ? st.pace : 'mid', focus: st.focus, qty: G.addons.reduce(function (o, a) { if (a.per) o[a.id] = st.qty || 1; return o; }, {}), picks: st.picks, plan: st.plan }; }, R = GC(ANS(rv('hpd')), G, P.D); if (!R.ok) return;
+      var ANS = function (hp) { return { exam: st.exam, goal: st.pick, now: sel('now').value, weeks: Math.max(0, W), examDays: st.whenMode === 'date' && W > 0 ? daysTo() : 0, hpd: hp, pace: st.paceFor === sig() ? st.pace : 'mid', focus: st.focus, qty: G.addons.reduce(function (o, a) { if (a.per) o[a.id] = st.qty || 1; return o; }, {}), picks: st.picks, plan: st.plan }; }, R = GC(ANS(rv('hpd')), G, P.D); if (!R.ok) return;
       if (!st.base) st.base = GC({ exam: st.exam }, G, P.D).goal || R.goal; /* mức mặc định khi khách chưa chọn gì */ st.goal = R.goal; press('goal', R.goal); press('focus', st.focus); press('exam', st.exam); press('whenMode', st.whenMode); lvPaint();
       /* Đầu ra không cao hơn trình độ hiện tại thì không chọn được */
       var rk = App.goalLadder(G, P.D, st.exam).map(function (x) { return x[0]; }), at = nw ? rk.indexOf(R.now) : -1;
@@ -594,15 +595,15 @@
       /* Một nguồn số như app (22/12/2026): số tuần RW tính ở đúng số giờ khách chọn (R.ownW), câu kịp hay không cũng so RW với ngày thi. Lớp có giáo viên giữ số của lịch lớp */
       var RW = R.cls ? R.weeks : R.ownW || R.weeks, HD = R.cls ? R.useD : R.hpd, KD = R.cls || !R.W ? R.kind : RW > R.W ? 'late' : RW >= R.W - Math.min(R.buffer, Math.floor(R.W / 4)) + (R.W >= 4 ? 1 : 0) ? 'tight' : 'ok';
       /* Số giờ khuyên: mốc nhỏ nhất trên thanh giờ học đủ để kịp (đang trễ) hay đủ để còn tuần ôn (đang sát giờ). Kéo hết thanh vẫn trễ thì khuyên đợt thi sau */
-      var upH = !R.cls && /^(late|tight)$/.test(KD) ? rg('hpd').dataset.stops.split(',').map(Number).filter(function (x) { return x > R.hpd && GC(ANS(x), G, P.D).ownW <= R.W - (KD === 'tight' ? Math.min(R.buffer, Math.max(1, Math.floor(R.W / 4))) : 0); })[0] : 0; if (KD === 'late' && !R.cls && !upH) KD = 'hopeless';
-      /* Học bình thường không kịp mà tốc độ khác kịp: nói ngay dưới các câu hỏi, khách tự chọn */
-      if (nw && W > 0 && !R.cls && /^(late|tight|hopeless)$/.test(KD) && R.alt && R.alt.pace !== 'mid' && R.alt.weeks < RW && !(st.ask && st.askFor === sig())) { var sx = spTx(R, R.alt.pace); sx.V.tuan = R.alt.weeks; hint = tpl((G.text || {}).paceSug || '', sx.V) + (sx.need ? ' ' + tpl((G.text || {}).paceSugNeed || '', sx.V) : ''); }
+      var upH = !R.cls && /^(late|tight)$/.test(KD) ? rg('hpd').dataset.stops.split(',').map(Number).filter(function (x) { return x > R.hpd && GC(ANS(x), G, P.D).ownW <= R.W - (KD === 'tight' ? Math.min(R.buffer, Math.max(1, Math.floor(R.W / 4))) : 0); })[0] : 0; if (/^(late|hopeless)$/.test(KD) && !R.cls) { upH = R.minH; KD = upH ? 'late' : 'hopeless'; } /* số giờ ít nhất: goal-calc.js, chung với app */ var SAY = App.goalSay(R, G);
+      /* Đang chọn tốc độ khác với gợi ý, hoặc ngày thi quá gần: nói ngay dưới các câu hỏi, khách tự chọn (câu chung với app: App.goalSay) */
+      if (nw && W > 0 && !(st.ask && st.askFor === sig())) hint = (R.speeds || []).length > 1 || KD === 'hopeless' ? '' : SAY.note; /* có từ 2 tốc độ: câu gợi ý đã nằm dưới nút tốc độ */
+      var mb = out('minb'); mb.hidden = !nw || W < 0 || !SAY.minH; mb.textContent = SAY.minBtn; mb.dataset.h = SAY.minH; out('tong').textContent = nw && W >= 0 ? SAY.hours : '';
       out('hint').textContent = hint; out('hint').hidden = !hint;
       var X = G.text || {}, V = { can: hTx(upH || HD), co: hTx(R.hpd), tuan: R.cls && /^class(Ok|Tight)$/.test(R.kind) ? Math.ceil(R.courses[0].sessions / R.perWeek) : RW /* lớp xong trước, sau đó luyện đề */, con: R.W, du: Math.max(0, R.W - RW), lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0 };
-      if (KD === 'hopeless') { var dd = new Date(t0.getTime() + (R.fitW || GC(ANS(Math.max(1, R.hpd)), G, P.D).ownW + R.buffer) * 6048e5); V.thang = (dd.getMonth() + 1) + '/' + dd.getFullYear(); V.co = R.hpd < 1 ? px('hopeMin', { gio: hTx(1) }) : hTx(R.hpd); }
       var L = W < 0 ? LABEL.free : LABEL[KD] || LABEL.free, tag = out('tag');
       tag.textContent = px(W < 0 ? 'tagGone' : L[0]); tag.className = 'tag pl-t-' + L[1];
-      out('vh').textContent = tpl(X[KD] || '', V); out('vh').hidden = KD === 'free'; /* số to phía trên đã nói */ out('vt').hidden = KD === 'ok' && V.can === V.co; out('vt').textContent = tpl((V.can === V.co && X[KD + 'EqWhy']) || X[KD + 'Why'] || '', V);
+      out('vh').textContent = tpl(X[KD] || '', V); out('vh').hidden = KD === 'free'; /* số to phía trên đã nói */ out('vt').hidden = KD === 'ok' && V.can === V.co; out('vt').textContent = tpl((V.can === V.co && X[KD + 'EqWhy']) || X[KD + 'Why'] || SAY.lateWhy || SAY.late || '', V);
       /* Ngày thi đã qua: chỉ nhắc chọn lại, không hiện con số nào */
       $('.pl-out', box).classList.toggle('pl-wait', W < 0 || !nw); if (W < 0 || !nw) out('vh').hidden = out('vt').hidden = false; if (W < 0) { out('vh').textContent = px('dateGone'); out('vt').textContent = ''; }
       /* Chưa chọn trình độ: chưa hiện con số nào, chỉ mời chọn hoặc làm bài kiểm tra */
@@ -611,7 +612,7 @@
       out('bar').style.width = R.pct + '%'; out('pcbox').className = 'pl-pc ' + (R.pct >= 75 ? 'ok' : R.pct >= 55 ? 'mid' : 'no');
       out('more').textContent = (R.ifMore ? tpl(X.ifMore || '', { can: hTx(R.ifMore.d), pct: R.ifMore.pct }) + '. ' : '') + (X.oddsNote || '');
       var pt = out('path'); pt.innerHTML = '';
-      R.courses.map(function (c, i) { return [stgR(R, c, i), 'tag ac', c.sessions + ' ' + px('nSessions')]; }).concat(R.mocks ? [[px('nMocks', { n: R.mocks }), 'tag', '']] : []).forEach(function (x) { var li = document.createElement('li'); li.innerHTML = '<span class="' + x[1] + '"></span><small></small>'; $('span', li).textContent = x[0]; $('small', li).textContent = x[2]; pt.appendChild(li); });
+      R.courses.map(function (c, i) { return [stgR(R, c, i), 'tag ac', c.sessions + ' ' + px('nSessions'), P.cur && P.cur.n[c.id] ? c.id : '']; }).concat(R.mocks ? [[px('nMocks', { n: R.mocks }), 'tag', '']] : []).forEach(function (x) { var li = document.createElement('li'); li.innerHTML = '<span class="' + x[1] + '"></span><small></small>'; $('span', li).textContent = x[0]; $('small', li).textContent = x[2]; if (x[3]) { var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'b-link cur-b'; cb.dataset.cur = x[3]; cb.textContent = tpl(P.cur.tx.curBtn, { n: P.cur.n[x[3]] }); $('small', li).replaceWith(cb); } pt.appendChild(li); });
       var ses = R.courses.reduce(function (s, c) { return s + c.sessions; }, 0);
       out('hours').textContent = R.cls ? '' : hTx(HD); out('lh').textContent = R.cls ? tpl((G.text || {}).classWk || '', { lop: R.perWeek, phut: R.cls.selfMin }) : px('nHoursEq'); $('.pl-pick-l', box).hidden = !!R.cls; if ($('.pl-try', box)) $('.pl-try', box).hidden = !!R.cls; /* lớp: không gọi là gói, học thử trên app không phải buổi của lớp */ out('weeks').textContent = RW; out('lw').textContent = px('nWeeks'); out('sessions').textContent = ses; out('ls').textContent = px('nSessions');
       /* Cách tăng khả năng đạt: tích thêm thì % và tổng tiền đổi theo */
@@ -679,10 +680,37 @@
       cta._plan = { cls: !!R.cls, ex: R.exam, goal: R.goal, name: name + (extra.length ? ' + ' + extra.join(' + ') : ''), sub: P.stages ? R.exam + ' ' + R.goal + ', ' + px('moStep', { chang: chang }) : R.courses.map(function (c) { return nm(c.id); }).join(' → '), price: total, base: R.totalPrice, months: p.months || 0, note: box._sum, zl: function () { return box._own(Object.assign({}, box._ans ? box._ans() : {}, { exam: 1, goal: 1, legs: 1, months: 1 })); /* chỉ kể câu khách đã tự trả lời */ } };
     };
     box.addEventListener('click', function (e) {
+      var mh = e.target.closest('[data-pl=minb]'); if (mh) { var hr = rg('hpd'); hr.value = hr.dataset.stops.split(',').map(Number).indexOf(+mh.dataset.h); hr.dispatchEvent(new Event('input', { bubbles: true })); hr.dispatchEvent(new Event('change', { bubbles: true })); return; }
       var b = e.target.closest('.sh-seg button'); if (!b || b.disabled || b.dataset.adm) return; /* thanh Theo buổi / Theo tháng tự xử lý ở dưới */
       var k = b.dataset.k; if (k === 'pace') { var pv = b.dataset.v; if (spTx(st.R, pv).need && st.R.pace !== pv) { st.ask = pv; st.askFor = sig(); } else spSet(pv); return calc(); }
       st[k] = b.dataset.v; if (k === 'goal') st.pick = st.goal; if (k !== 'whenMode') st.picks = null; st.adm = ''; st.plan = null; if (k === 'exam') fillExam(); calc(); if (k === 'whenMode' && !date.hidden) date.focus();
     });
+    /* Chương trình từng tốc độ (app: src/js/toc-do.js): mở từ nút Xem N buổi học hoặc So sánh; đổi tốc độ ngay trong hộp, chọn được luôn. Dữ liệu chỉ tải khi mở */
+    (function () {
+      var el = box.parentNode.querySelector('[data-cur-pop]'), data = null, back = null, hist = false, at = '', bd; if (!el || !P.cur) return; bd = $('[data-cur-b]', el);
+      var X = function (k, o) { return tpl(P.cur.tx[k] || '', o || {}); }, mk = function (n, c, t) { var x = document.createElement(n); if (c) x.className = c; if (t != null) x.textContent = t; return x; };
+      var draw = function () {
+        bd.innerHTML = ''; var c = data && data[at]; $('#cur-t', el).textContent = c ? X('curT', { kythi: c.exam, chang: c.chang }) : X('curCmp');
+        if (!c) { bd.appendChild(mk('p', 'muted', data === false ? px('ptErr') : '…')); return; }
+        var L = ['mid', 'fast', 'rush'].map(function (s) { return Object.keys(data).filter(function (id) { return data[id].base === c.base && data[id].sp === s; })[0]; }).filter(Boolean), nmSp = function (s) { return ((G.paceOptions || []).filter(function (o) { return o[0] === s; })[0] || [s, s])[1]; };
+        if (L.length > 1) { var g = mk('div', 'sh-seg sm'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', X('curCmp')); L.forEach(function (id) { var b = mk('button', '', nmSp(data[id].sp)); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.curGo = id; b.setAttribute('aria-checked', String(id === at)); g.appendChild(b); }); bd.appendChild(g); }
+        var R0 = [].concat.apply([], c.gd), n = R0.length, HD = rv('hpd'), w = c.lop ? Math.ceil(n / c.lop) : Math.ceil(n * (+G.hoursPerSession || 2) / (HD * Math.min(7, Math.max(1, +G.daysPerWeek || 6)))), k = function (t) { return R0.filter(function (r) { return r[3] === t; }).length; };
+        var s = mk('div', 'cur-sum'); if (c.why) s.appendChild(mk('p', '', c.why)); s.appendChild(mk('b', '', X('curSum', { buoi: n, tuan: w }))); s.appendChild(mk('span', '', c.lop ? X('curClass', { lop: c.lop, phut: c.phut }) : X('curHpd', { gio: hTx(HD) }))); s.appendChild(mk('span', '', [['learn', 'curLearn'], ['review', 'curReview'], ['test', 'curTest']].filter(function (t) { return k(t[0]); }).map(function (t) { return X(t[1], { n: k(t[0]) }); }).join(', ')));
+        var need = (G.paceNeed || {})[at]; if (c.sp !== 'mid' && need) s.appendChild(mk('span', '', tpl((G.text || {}).paceNeedLine || 'Cần {dauvao}', { dauvao: need }))); bd.appendChild(s);
+        var box2 = mk('div', 'cur-st'); box2.tabIndex = 0; box2.setAttribute('role', 'region'); box2.setAttribute('aria-label', X('curBtn', { n: n }));
+        c.gd.forEach(function (g2, i) { var sc = mk('section'), ol = mk('ol'); if (c.gd.length > 1) sc.appendChild(mk('h3', '', X('curStage', { so: i + 1, tu: g2[0][0], den: g2[g2.length - 1][0] }))); g2.forEach(function (r) { var li = mk('li', r[3] === 'learn' ? '' : r[3]), d = mk('div'); li.appendChild(mk('span', 'n', r[0])); d.appendChild(mk('b', '', r[1])); if (r[2]) d.appendChild(mk('small', '', r[2])); li.appendChild(d); ol.appendChild(li); }); sc.appendChild(ol); box2.appendChild(sc); }); bd.appendChild(box2);
+        var o = (st.R.speeds || []).filter(function (x) { return x.cid === at; })[0]; if (!(o && st.R.speeds.length > 1) && c.sp !== 'mid') bd.appendChild(mk('p', 'cur-only', X('curOnly', { muc: c.chang.split(' → ')[0] }))); if (o && st.R.speeds.length > 1 && o.id !== st.R.pace) { var pb = mk('button', 'btn b-f', X('curPick', { ten: nmSp(o.id) })); pb.type = 'button'; pb.dataset.curPick = o.id; bd.appendChild(pb); }
+      };
+      var shut = function (byHist) { if (el.hidden) return; el.hidden = true; document.body.classList.remove('pop-on'); if (hist && !byHist) { try { if (history.state && history.state.cur) history.back(); } catch (x) { /* */ } } hist = false; if (back && back.isConnected) back.focus({ preventScroll: true }); };
+      var open = function (b) { back = b; at = b.dataset.cur; var on = (st.R.speeds || []).filter(function (x) { return x.id === st.R.pace; })[0]; if (b === out('curcmp') && on) at = on.cid; el.hidden = false; document.body.classList.add('pop-on'); try { history.pushState({ cur: 1 }, ''); hist = true; } catch (x) { hist = false; } track('try', 'Chương trình học ' + at);
+        if (data) draw(); else { data = null; draw(); fetch(P.cur.src).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { data = d; if (!el.hidden) draw(); }).catch(function () { data = false; draw(); data = null; }); } $('.dlg', el).focus({ preventScroll: true }); };
+      box.addEventListener('click', function (e) { var b = e.target.closest('[data-cur]'); if (b) open(b); });
+      el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (e.target === el || (b && b.hasAttribute('data-cur-x'))) return shut(); if (!b) return;
+        if (b.dataset.curGo) { at = b.dataset.curGo; draw(); var f = $('[aria-checked=true]', bd); if (f) f.focus({ preventScroll: true }); }
+        else if (b.dataset.curPick) { var v = b.dataset.curPick; shut(); var t = $('button[data-k=pace][data-v=' + v + ']', box); if (t) { t.click(); used({ target: t }); var q = out('spa').hidden ? out('spd') : out('spa'); setTimeout(function () { q.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); }, 60); } } });
+      window.addEventListener('popstate', function () { if (!el.hidden) shut(true); });
+      document.addEventListener('keydown', function (e) { if (el.hidden) return; if (e.key === 'Escape') return shut(); if (e.key !== 'Tab') return; var f = $$('button,[tabindex="0"]', el).filter(function (x) { return x.offsetParent; }), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
+    })();
     $$('[data-pace-ok]', box).forEach(function (b) { b.addEventListener('click', function () { spSet(b.dataset.paceOk ? st.ask : 'mid'); calc(); var c = $('[aria-labelledby=lb-pace] [aria-checked=true]', box); used({ target: c }); c.focus({ preventScroll: true }); }); });
     ['now'].forEach(function (k) { sel(k).addEventListener('change', function () { st.picks = null; st.adm = ''; st.plan = null; if (k === 'now') { box._pt.res(null); showRes(null); box._pt.label(); } calc(); }); });
     if (out('moback')) out('moback').addEventListener('click', function () { st.plan = null; calc(); used({ target: rg('months') }); rg('months').closest('details').querySelector('summary').focus({ preventScroll: true }); });
