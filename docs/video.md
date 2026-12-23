@@ -22,7 +22,7 @@ Thêm video là **thêm một file**, không viết code:
 | `video/canh/<tên>.json` | Một cảnh: vào trang nào, câu phụ đề, các thao tác. Nhiều video dùng chung một cảnh thì chỉ quay một lần |
 | `video/phim/<tên>.json` | Một video: `ten`, `canh` (thứ tự các cảnh), `ket.chu` (câu kết) |
 
-Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc định: trang chủ `trang-chu`; trang kỳ thi `vstep`, `aptis`, `toeic`; landing Một buổi học `buoi-hoc`; landing có kỳ thi theo kỳ thi; còn lại `trang-chu`.
+Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc định: trang chủ `trang-chu`; trang kỳ thi `vstep`, `aptis`, `toeic`; landing Một bài học `buoi-hoc`; landing có kỳ thi theo kỳ thi; còn lại `trang-chu`.
 
 **Video chiếu trong app:** thêm `"app": true` vào `video/phim/<tên>.json`. `tai.js` chép thêm bản tên cố định `assets/vd/<tên>-ngang.mp4`, `-doc.mp4` (không lưu đệm vĩnh viễn như `assets/video/`). App gọi bằng `A.xemVideo('<tên>', '<khóa chữ>')` (`src/js/xem-video.js` repo app); web chưa có file thì nút tự ẩn.
 
@@ -65,7 +65,7 @@ Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, x
 - Câu quá 13 tiếng thì kịch bản bị chặn. Câu nào hiện ngắn hơn luật thì `dung.js` báo lỗi, không dùng clip đó.
 - Không để nút điền sẵn của bản demo lọt vào khung (`trong-app.js` tự ẩn). Màn sắp đổi hẳn thì `toan` trước khi bấm, máy đang phóng to mà đổi màn sẽ cắt lệch.
 - Câu nói tới thứ gì thì phóng vào đúng thứ đó ngay sau câu (`nhin`), giữ ít nhất 2 giây. Lúc giữ hình, máy vẫn tiến rất chậm nên không có cảnh đứng yên.
-- Không để giá tiền, nút mua lọt vào khung (`an`): giá đổi thì video nói sai. Dòng "Video mẫu, giọng đọc máy" nằm sẵn trong bài giảng TOEIC mẫu thì để nguyên, vì đó là sự thật; có buổi TOEIC thật thì đổi `duong` sang buổi đó.
+- Không để giá tiền, nút mua lọt vào khung (`an`): giá đổi thì video nói sai. Dòng "Video mẫu, giọng đọc máy" nằm sẵn trong bài giảng TOEIC mẫu thì để nguyên, vì đó là sự thật; có bài học TOEIC thật thì đổi `duong` sang bài đó.
 - Bản ngang: cảnh cả cửa sổ chỉ giữ khoảng 2 giây cho người xem định vị, rồi phóng vào chỗ câu đang nói (`nhin` với `ngay`, `phong` 1.3 tới 2). Bản dọc đã to sẵn, thường không cần `phong`.
 - Video đầu tiên khách thấy phải nói ngay app là gì trong câu đầu, mở bằng cả màn hình rồi mới phóng vào. Phụ đề hiện SAU khi màn đã đổi (`cham` rồi mới `noi`), không nói trước màn. Video hướng dẫn phải đủ các bước mà trang đang ghi, kể cả bước đầu của người chỉ có mã (người duyệt bắt lỗi 22/12/2026).
 - Mỗi lúc một câu, nằm ở dải riêng, không che app. Viết theo `docs/giong-van.md`.

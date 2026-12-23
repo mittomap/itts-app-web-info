@@ -1,5 +1,5 @@
 {
-  "ten": "Làm một câu trong buổi học APTIS",
+  "ten": "Làm một câu trong bài học APTIS",
   "vai": "hoc-vien",
   "duong": "#/khoa-hoc",
   "chuanBi": [
@@ -12,7 +12,7 @@
   "mo": "main .card table, main table",
   "buoc": [
     {
-      "noi": "Mỗi buổi có phần ngữ pháp *kèm câu làm ngay*."
+      "noi": "Mỗi bài có phần ngữ pháp *kèm câu làm ngay*."
     },
     {
       "cho": 1.5

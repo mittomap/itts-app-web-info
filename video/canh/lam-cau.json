@@ -1,5 +1,5 @@
 {
-  "ten": "Làm một câu trong buổi học, bé giải thích ngay",
+  "ten": "Làm một câu trong bài học, bé giải thích ngay",
   "vai": "hoc-vien",
   "duong": "#/khoa-hoc/vstep-b1/buoi-1/phan-3",
   "an": ".toasts",
@@ -12,7 +12,7 @@
   ],
   "buoc": [
     {
-      "noi": "Trong buổi học, bạn làm *từng câu một*."
+      "noi": "Trong bài học, bạn làm *từng câu một*."
     },
     {
       "cho": 0.3

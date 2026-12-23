@@ -10,7 +10,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 - **Địa chỉ app là MỘT ô** (`settings.appUrl`, Quản trị web › Cài đặt › Liên kết và form › Địa chỉ app học): nút mở app, Early bird, Lập lộ trình, link admin app, CSP (`build.js` ghi vào `vercel.json`, máy chủ tự thêm cho trang quản trị) đều theo ô này. Chuyển sang `app.thetutors.edu.vn`: các bước ở `docs/bao-tri.md` mục 7.
 - Lúc chạy, `site.js` đọc thêm `content-data.js` của app tại `appUrl` (hiện `https://mittomap.github.io/ITTs-Appweb/`) để Early bird theo ngay bản admin app vừa xuất bản.
 - Nút "Mở app", "xem thử" dẫn tới `appUrl` + đường dẫn của app, không có dấu # (`appLink` trong `render.js`, vd `…/hoc-thu/?ky=vstep`; link cũ có # app tự đổi, `src/js/duong-dan.js` repo app; trang VSTEP, APTIS, landing có kỳ thi thêm `?ky=vstep|aptis` để trang khách của app mở đúng kỳ thi).
-- Học thử của app (số buổi, số đề khách làm thử) vào web qua `guestTry` trong `src/app-data.json`, biến chữ `{trialSes}`, `{luyenThu}`, `{thiThuThu}`. `{luyenThu}` lấy từ `A.tryCount` của app (22/12/2026: gồm cả đề Tổng hợp mở cho khách).
+- Học thử của app (số bài, số đề khách làm thử) vào web qua `guestTry` trong `src/app-data.json`, biến chữ `{trialSes}`, `{luyenThu}`, `{thiThuThu}`. `{luyenThu}` lấy từ `A.tryCount` của app (22/12/2026: gồm cả đề Tổng hợp mở cho khách).
 - App đổi tên biến dữ liệu, class mà `sync-from-app.js` bấm khi chụp, hay `src/admin/admin.css` → kiểm web. Web không ghi gì vào repo app.
 - Cùng dự án Apps Script: `scripts/google-apps-script.gs` (form web) và `mentor.gs` (repo app) được workflow repo app đẩy chung.
 - Trùng tên, đừng nhầm: "Yêu cầu tư vấn" (Quản trị web: bảng `web_leads`; admin app: `A.consults()` lưu trên máy), "Tổng quan", "Sửa trực tiếp", "Early bird" có ở cả hai admin; file `admin.js`, `admin.css`, `render.js` có ở cả hai repo; app build bằng `scripts/build.sh`, web bằng `scripts/build.js`.
@@ -18,21 +18,21 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 
 - **Công thức chọn lộ trình**: `src/js/goal-calc.js` + `A.GOAL` của app → `assets/js/goal-calc.js` + `D.goal` (22/12/2026). Đổi tên hàm hay hình dạng kết quả ở app thì sửa khối `data-planner` trong `site.js`.
 - **Kỳ thi đang ẩn**: `A.EXAMS[x].on=false` → `D.examsOff` (xem luồng trang-ban-hang).
-- **Ảnh, clip video TOEIC** chụp từ `buoi-1/phan-1` (video trung tâm tự dựng `be-tu-loai.mp4`, ba bé giảng). Các buổi này là DEMO: web chỉ gọi là "buổi mẫu", không giới thiệu như bài học chính thức. App đổi bài làm hỏng thao tác chụp thì script giữ ảnh, clip cũ và ghi cảnh báo, không chặn đồng bộ.
+- **Ảnh, clip video TOEIC** chụp từ `buoi-1/phan-1` (video trung tâm tự dựng `be-tu-loai.mp4`, ba bé giảng). Các bài này là DEMO: web chỉ gọi là "bài học mẫu", không giới thiệu như bài học chính thức. App đổi bài làm hỏng thao tác chụp thì script giữ ảnh, clip cũ và ghi cảnh báo, không chặn đồng bộ.
 
 ## File
 
 | Đường dẫn | Lo việc gì |
 |---|---|
 | `assets/data/kiem-tra-trinh-do.json` | SINH RA bởi `build.js` từ `goalTest` trong `src/app-data.json`: đề kiểm tra trình độ (admin app › Trang chọn lộ trình). Trang chỉ tải khi khách mở bài |
-| `src/app-data.json` | SINH RA bởi `sync-from-app.js`: khóa, buổi, giá, Early bird, liên hệ, bé, cấu trúc đề... của app (`appCommit` = commit app đã lấy) |
+| `src/app-data.json` | SINH RA bởi `sync-from-app.js`: khóa, bài học, giá, Early bird, liên hệ, bé, cấu trúc đề... của app (`appCommit` = commit app đã lấy) |
 | `scripts/build.js` | Ghi `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `sitemap.xml`, `robots.txt`, `quan-tri/`; đổi tiền tố cho Quản trị web: CSS `.ad-`/`.qtr-` → `.qt-` (`AD_CSS`), JS `ad-` → `qt-` (`AD_JS`) |
 | `scripts/sync-from-app.js` | Mở `index.html` **đã build** của repo app trong Chromium (tham số đường dẫn; mặc định `../ITTs-Appweb` sai hoa thường trên Linux, luôn truyền `../itts-appweb`), đọc `window.App` → `src/app-data.json`, chép `src/admin/admin.css`, chụp ảnh `SHOTS` (ẩn phần tử theo `HIDE`) vào `assets/img/app/{may-tinh,dien-thoai}/` |
 | `scripts/lo-trinh-mau.js` | `vuaSuc`: đặt ngày thi, số phút học mẫu về mức app báo "Kịp" trước khi chụp ảnh, quay clip Lộ trình (dùng chung cho `sync-from-app.js` và `record-clips.js`) |
 | `video/canh/`, `video/phim/`, `scripts/video/`, `src/video.json` | Video giới thiệu quay tự động từ app thật: kịch bản từng cảnh, danh sách cảnh của từng video, máy quay, danh sách file. File mp4 nằm ở GitHub Release `video`, không vào repo; `npm run build` tự tải về. Hướng dẫn: `docs/video.md` |
 | `scripts/og-image.js`, `scripts/record-clips.js` | Ảnh chia sẻ link `assets/img/og-*.jpg` (trang chủ, `og-vstep`, `og-aptis`, `og-toeic`, `og-lan-<đường dẫn landing>`; chữ lấy qua `render(...).og`, bố cục `render.ogHtml`, dựng mỗi lượt workflow); clip thao tác `assets/video/` (cần ffmpeg) |
 | `scripts/kiem-tra.js` | Kiểm trước khi đẩy (giả lập `/api`, không đụng database); có bước kiểm kiểu dáng Quản trị web (class `qt-` nào cũng có luật CSS); gọi `kiem-tra-seo.js` trước |
-| `scripts/kiem-tra-dong-bo.js` | Web có khớp app không: giá, số buổi, liên hệ (`sync-from-app.js --so`), link chết giữa app và web, tên gọi cũ, ảnh và clip cũ hơn màn hình (`src/anh-chup.json` ghi lúc chụp), sơ đồ tri thức. `--chat`: chạy trước khi báo xong. `kiem-tra.js` tự gọi, trên GitHub chỉ báo chứ không chặn xuất bản khi lỗi do app |
+| `scripts/kiem-tra-dong-bo.js` | Web có khớp app không: giá, số bài, liên hệ (`sync-from-app.js --so`), link chết giữa app và web, tên gọi cũ, ảnh và clip cũ hơn màn hình (`src/anh-chup.json` ghi lúc chụp), sơ đồ tri thức. `--chat`: chạy trước khi báo xong. `kiem-tra.js` tự gọi, trên GitHub chỉ báo chứ không chặn xuất bản khi lỗi do app |
 | `scripts/kiem-tra-cot.js` | Đo khối nhiều cột trống lệch một bên, phần dính bị che hay cắt đáy (`kiem-tra.js` tự gọi; luật ở `trang-ban-hang.md`) |
 | `scripts/viec-kem-theo.js` | In việc kèm theo (theo `docs/checklist-dong-bo.md`) từ các file vừa đổi so với `origin/main` |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`, gồm `web_tt_`); kiểm sức khỏe hằng ngày (chỉ đọc) |

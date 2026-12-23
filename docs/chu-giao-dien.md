@@ -19,7 +19,7 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 | Khối giá & đăng ký › Tư vấn lộ trình | Thẻ **Câu hỏi**, **Kết quả**, **Cách tăng khả năng đạt và gói**. Lựa chọn, số %, câu kết luận sửa ở admin app › Bán hàng › Trang chọn lộ trình | `sections.lap-lo-trinh.*` |
 | Khối giá & đăng ký › Học phí, Tư vấn lộ trình, Popup (22/12/2026) | Chữ bán theo tháng: thẻ mốc tháng, cách tính giá, thanh số tháng, câu 3 và 4 của popup | `sections.hoc-phi.mo*`, `sections.lap-lo-trinh.mo*`, `leadPop.mo*`, `mentorCard.offerMo` |
 | Khối giá & đăng ký › Học phí (cách bán cũ) | Tên thẻ Khóa lẻ, chữ nhỏ ngay sau giá (`leUnit` khóa lẻ, `fullUnit` Trọn bộ; `{thang}`; ghi rõ giá một khóa / một gói, trả một lần), dòng dưới giá của 3 thẻ (`{gia}`, `{thang}`, `{n}`) | `sections.hoc-phi.leTitle, leUnit, fullUnit, leSub, fullSub, fullmSub` |
-| Khối giới thiệu app › Các khóa, cấu trúc đề | Nhãn MỤC TIÊU, Nên chọn, chữ sau số buổi, số phút; tên 4 cột bảng cấu trúc đề; Quy đổi điểm: nhãn, kết quả bậc, chưa đạt, gợi ý lên bậc, cột bảng | `sections.khoa-hoc.*`, `sections.cau-truc-de.col*`, `sections.quy-doi.*` |
+| Khối giới thiệu app › Các khóa, cấu trúc đề | Nhãn MỤC TIÊU, Nên chọn, chữ sau số bài, số phút; tên 4 cột bảng cấu trúc đề; Quy đổi điểm: nhãn, kết quả bậc, chưa đạt, gợi ý lên bậc, cột bảng | `sections.khoa-hoc.*`, `sections.cau-truc-de.col*`, `sections.quy-doi.*` |
 | Khối giới thiệu app › Khối Bạn đồng hành | Nhãn ba câu thoại (lúc mở app, làm đúng, làm sai) | `sections.be-dong-hanh.line*` |
 | Khối uy tín & hỏi đáp › Khối Đăng ký cuối trang | Nhãn Gọi điện, Nhắn tin, Email | `sections.dang-ky.*Label` |
 | Khối giới thiệu app › Học thử | Thẻ **Nhãn và nút trong lúc làm**: nhãn 7 kiểu câu, chữ trên thẻ lật, ô ghép câu, nút Kiểm tra, Tiếp tục, chữ ở màn xong, nút Zalo khi hết lượt | `game.tags.*`, `game.flipHint, orderPh, checkBtn, nextBtn, statCombo, statHearts, btnZalo` |
@@ -34,5 +34,5 @@ Kiểm tra: dựng lại toàn bộ trang và so chữ người xem thấy với
 
 - **Landing quảng cáo** (`/landing/…`): do mục Landing quảng cáo quản lý (đã có chữ mặc định từng mẫu trong `LAN_DEF`, sửa được ở Quản trị web).
 - **Schema, sitemap**: thuộc việc SEO đang làm riêng. Ảnh chia sẻ (thumbnail), tiêu đề và mô tả khi chia sẻ link: thẻ Chia sẻ link của từng trang, landing (chữ trên ảnh tự tạo, ô xem trước, ô tải ảnh riêng); README mục Khung chia sẻ link.
-- **Chữ "tháng" sau giá, "Còn" trên đồng hồ Early bird, "Phần 1…" ở Một buổi học, "Bỏ qua menu", nhãn cho trình đọc màn hình (aria-label), "Trang chủ" ở đường dẫn trang**: là đơn vị hay chữ kỹ thuật đi theo số liệu, không có nhu cầu đổi; thêm ô chỉ làm admin rối.
+- **Chữ "tháng" sau giá, "Còn" trên đồng hồ Early bird, "Phần 1…" ở Một bài học, "Bỏ qua menu", nhãn cho trình đọc màn hình (aria-label), "Trang chủ" ở đường dẫn trang**: là đơn vị hay chữ kỹ thuật đi theo số liệu, không có nhu cầu đổi; thêm ô chỉ làm admin rối.
 - **Nội dung tin nhắn chép sang Zalo, dữ liệu gửi về Sheet**: là dữ liệu nội bộ cho tư vấn viên đọc, giữ cố định để cột Sheet không lệch.

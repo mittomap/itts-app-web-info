@@ -51,7 +51,7 @@
   },
   "labels": {
    "courses": "chặng {ex}",
-   "sessions": "buổi học đã mở trên app",
+   "sessions": "bài học đã mở trên app",
    "practice": "đề luyện",
    "mocks": "đề thi thử có bấm giờ"
   }
@@ -109,7 +109,7 @@
  "exams": {
   "VSTEP": {
    "seoTitle": "Luyện thi VSTEP online B1, B2 theo ngày thi của bạn | The Tutors",
-   "seoDesc": "Luyện thi VSTEP B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} buổi học, {practice} đề luyện 4 kỹ năng, thi thử quy đổi điểm Nghe, Đọc.",
+   "seoDesc": "Luyện thi VSTEP B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} bài học, {practice} đề luyện 4 kỹ năng, thi thử quy đổi điểm Nghe, Đọc.",
    "shareTitle": "Cần VSTEP B1, B2? Luyện đúng dạng đề trên app",
    "shareDesc": "Lộ trình từ nền A1 tới B1, B2, có {practice} đề luyện 4 kỹ năng và đề thi thử bấm giờ, quy đổi điểm Nghe, Đọc.",
    "ogTag": "Luyện thi VSTEP",
@@ -380,7 +380,7 @@
   },
   "APTIS": {
    "seoTitle": "Luyện thi APTIS online B1, B2: Core và 4 kỹ năng | The Tutors",
-   "seoDesc": "Luyện thi APTIS B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} buổi học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
+   "seoDesc": "Luyện thi APTIS B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} bài học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
    "shareTitle": "Luyện APTIS Core và 4 kỹ năng trên app, học đều theo lộ trình",
    "shareDesc": "Lộ trình từ nền A1 tới B1, B2, có {practice} đề luyện Core và 4 kỹ năng, đề thi thử bấm giờ đủ 5 phần.",
    "ogTag": "Luyện thi APTIS",
@@ -409,7 +409,7 @@
     {
      "g": 1,
      "q": "Tôi đã có nền khá, có cách nào lên B1 nhanh hơn không?",
-     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 16 buổi thay vì 24, học thẳng từng phần của đề thi. Tốc độ này cần điểm Core từ 35/50, ít nhất 2 kỹ năng B1 và không kỹ năng nào dưới A2."
+     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 16 bài thay vì 24, học thẳng từng phần của đề thi. Tốc độ này cần điểm Core từ 35/50, ít nhất 2 kỹ năng B1 và không kỹ năng nào dưới A2."
     }
    ],
    "courses": [
@@ -428,7 +428,7 @@
     {
      "id": "aptis-b1ft",
      "out": "B1 rút gọn",
-     "desc": "Lộ trình rút gọn cho bạn đã có nền khá. Mỗi buổi luyện 2 kỹ năng và học thẳng vào dạng đề.",
+     "desc": "Lộ trình rút gọn cho bạn đã có nền khá. Mỗi bài luyện 2 kỹ năng và học thẳng vào dạng đề.",
      "main": false
     },
     {
@@ -597,7 +597,7 @@
   },
   "TOEIC": {
    "seoTitle": "Luyện thi TOEIC 450, 550, 650, 750 bằng video tương tác | The Tutors",
-   "seoDesc": "Luyện TOEIC Nghe và Đọc theo điểm bạn cần, từ 450 đến 750. Video dừng lại để bạn trả lời, sai chỗ nào giảng lại chỗ đó. Có buổi mẫu để xem trước.",
+   "seoDesc": "Luyện TOEIC Nghe và Đọc theo điểm bạn cần, từ 450 đến 750. Video dừng lại để bạn trả lời, sai chỗ nào giảng lại chỗ đó. Có bài học mẫu để xem trước.",
    "shareTitle": "Luyện TOEIC theo điểm bạn cần: 450, 550, 650, 750",
    "shareDesc": "Video dừng lại để bạn trả lời, sai chỗ nào giảng lại đúng chỗ đó. Bạn chọn điểm cần đạt để xem lộ trình và học phí.",
    "ogTag": "Luyện thi TOEIC",
@@ -620,11 +620,11 @@
     },
     {
      "n": "{openSes}",
-     "t": "buổi mẫu xem được ngay, lộ trình {sessions} buổi đang mở dần"
+     "t": "bài học mẫu xem được ngay, lộ trình {sessions} bài đang mở dần"
     },
     {
      "n": "45 phút",
-     "t": "video mỗi buổi, thêm bài luyện là khoảng 2 giờ"
+     "t": "video mỗi bài học, thêm bài luyện là khoảng 2 giờ"
     },
     {
      "n": "7 phần",
@@ -635,7 +635,7 @@
     "on": true,
     "eyebrow": "",
     "h2": "Sai câu nào, xem lại đúng đoạn đó",
-    "p": "Video dừng giữa chừng để hỏi bạn. Trong video là buổi mẫu do ba bé Cam, Đào, Dâu giảng, dùng giọng đọc máy.",
+    "p": "Video dừng giữa chừng để hỏi bạn. Trong video là bài học mẫu do ba bé Cam, Đào, Dâu giảng, dùng giọng đọc máy.",
     "steps": [
      {
       "icon": "play",
@@ -658,7 +658,7 @@
     ],
     "img": "dien-thoai/toeic-video",
     "alt": "Video TOEIC trong app đang dừng, câu hỏi trượt lên để học viên trả lời",
-    "btn": "Xem buổi mẫu trong app",
+    "btn": "Xem bài học mẫu trong app",
     "hash": "khoa-hoc/toeic-450/buoi-1/phan-1",
     "btnNote": "Khoảng 5 phút, không cần đăng ký"
    },
@@ -686,12 +686,12 @@
     {
      "g": 1,
      "q": "Tôi học được ngay cả lộ trình TOEIC chưa?",
-     "a": "Chưa, bài học đang mở dần. Mỗi chặng có ghi số buổi mẫu; nhãn Sắp mở nghĩa là chưa có buổi nào. Mua sớm thì thời hạn vẫn chỉ tính từ ngày mở đủ bài. Bạn nên xem buổi mẫu và hỏi lịch mở bài trước khi trả tiền."
+     "a": "Chưa, bài học đang mở dần. Mỗi chặng có ghi số bài mẫu; nhãn Sắp mở nghĩa là chưa có bài nào. Mua sớm thì thời hạn vẫn chỉ tính từ ngày mở đủ bài. Bạn nên xem bài học mẫu và hỏi lịch mở bài trước khi trả tiền."
     },
     {
      "g": 1,
      "q": "Học xong một chặng mất bao lâu?",
-     "a": "Nếu học 4 buổi một tuần, bạn cần khoảng 5 tuần cho chặng 20 buổi và khoảng 6 tuần cho chặng 24 buổi, chưa tính giờ tự luyện. Thời gian này áp dụng khi bài đã mở đủ."
+     "a": "Nếu học 4 bài một tuần, bạn cần khoảng 5 tuần cho chặng 20 bài và khoảng 6 tuần cho chặng 24 bài, chưa tính giờ tự luyện. Thời gian này áp dụng khi bài đã mở đủ."
     },
     {
      "g": 2,
@@ -900,7 +900,7 @@
     ]
    },
    "byOpen": true,
-   "imgLaptopAlt": "Buổi học video TOEIC trong app, video đang dừng để hỏi",
+   "imgLaptopAlt": "Bài học video TOEIC trong app, video đang dừng để hỏi",
    "over": [
     {
      "n": "Mentor: lời dẫn",
@@ -935,7 +935,7 @@
     {
      "n": "Học thử: lời kết",
      "k": "game.endText",
-     "v": "Trong app, mỗi chặng TOEIC có buổi mẫu do ba bé giảng, video dừng lại để bạn trả lời. Xong mỗi phần, bạn nhận được danh hiệu:"
+     "v": "Trong app, mỗi chặng TOEIC có bài học mẫu do ba bé giảng, video dừng lại để bạn trả lời. Xong mỗi phần, bạn nhận được danh hiệu:"
     },
     {
      "n": "Chi tiết chặng: mục kiểm tra",
@@ -1010,7 +1010,7 @@
     },
     {
      "k": "faq.1.a",
-     "v": "Có. Bạn làm thử được vài câu ngay trên trang này. Trong app, bạn chưa cần tạo tài khoản mà vẫn học thử được {trialSes} buổi đầu của mỗi chặng VSTEP, APTIS, làm {luyenThu} đề luyện và {thiThuThu} đề thi thử cho mỗi kỳ thi, cùng vài bài đầu của mỗi module. Khi tạo tài khoản miễn phí, bạn lưu được tiến độ và hỏi thử Mentor {freeAsks} câu. Các bài còn lại mở khi bạn có gói còn hạn của kỳ thi đó."
+     "v": "Có. Bạn làm thử được vài câu ngay trên trang này. Trong app, bạn chưa cần tạo tài khoản mà vẫn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, làm {luyenThu} đề luyện và {thiThuThu} đề thi thử cho mỗi kỳ thi, cùng vài bài đầu của mỗi module. Khi tạo tài khoản miễn phí, bạn lưu được tiến độ và hỏi thử Mentor {freeAsks} câu. Các bài còn lại mở khi bạn có gói còn hạn của kỳ thi đó."
     },
     {
      "k": "faq.4.q",
@@ -1037,9 +1037,9 @@
    "altGo": "Xem lộ trình {other}",
    "goalTag": "CHẶNG",
    "mainTag": "Nên chọn",
-   "sesUnit": "buổi",
-   "minUnit": "phút/buổi",
-   "hourUnit": "giờ/buổi",
+   "sesUnit": "bài học",
+   "minUnit": "phút/bài học",
+   "hourUnit": "giờ/bài học",
    "ciLink": "Xem chi tiết",
    "ciWho": "Hợp với bạn nếu",
    "ciCan": "Học xong, bạn có thể",
@@ -1055,9 +1055,9 @@
    "ciPay": "Bạn trả một lần, hết hạn không tự trừ tiền.",
    "ciMock": "Bài thi thử có đủ phần như đề thật, làm trên máy, có đáp án.",
    "soonTag": "Sắp mở",
-   "partTag": "Có {so} buổi mẫu",
+   "partTag": "Có {so} bài mẫu",
    "linkSoon": "Hỏi lịch mở qua Zalo",
-   "ciTry": "Học thử Buổi 1",
+   "ciTry": "Học thử Bài 1",
    "ciSoon": "Bài học đang mở dần, chưa có ngày mở đủ. Bạn để lại lời nhắn, trung tâm báo khi có lịch. Mua trước thì hạn học chỉ tính từ ngày mở đủ bài.",
    "ciFromMo": "{gia} một tháng, học được mọi chặng"
   },
@@ -1118,7 +1118,7 @@
    "on": true,
    "eyebrow": "",
    "eyebrowExam": "",
-   "h2": "Một buổi học có gì?",
+   "h2": "Một bài học có gì?",
    "p": "Từ vựng, ngữ pháp trước, rồi làm bài đúng dạng đề.",
    "pExam": "Từ vựng, ngữ pháp trước, rồi làm bài đúng dạng đề {ex}.",
    "home": false,
@@ -1224,7 +1224,7 @@
    "btnOpen": "Hỏi lịch mở qua Zalo",
    "btnCls": "Hỏi lịch lớp qua Zalo",
    "btnAsk": "Tư vấn qua Zalo",
-   "btnTry": "Học thử Buổi 1",
+   "btnTry": "Học thử Bài 1",
    "moHopUp": "Học {gio} mỗi ngày thì cần khoảng {goi} tháng.",
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
    "moLate": "Vẫn thi đợt này thì bạn chọn {thi} tháng và học chắc từng phần. Muốn học hết lộ trình thì cần {goi} tháng, bạn dời ngày thi nhé.",
@@ -1280,12 +1280,12 @@
    "moPick": "Bạn thi gì?",
    "moItems": [
     "Học được mọi đầu ra {goiThi}, đổi mục tiêu lúc nào cũng được",
-    "Đủ buổi học, đề luyện, đề thi thử{duky}",
+    "Đủ bài học, đề luyện, đề thi thử{duky}",
     "Trả một lần, hết hạn không tự trừ tiền"
    ],
    "moItemsOpen": [
     "Học được mọi đầu ra {goiThi}, đổi mục tiêu lúc nào cũng được",
-    "Hiện có {so} buổi mẫu, các buổi khác đang mở dần",
+    "Hiện có {so} bài mẫu, các bài khác đang mở dần",
     "Trả một lần, hết hạn không tự trừ tiền"
    ],
    "moCalc": "Tư vấn lộ trình",
@@ -1303,7 +1303,7 @@
    "moFitMore": "Bạn chỉ cần {can} tháng để học hết lộ trình.",
    "moFitAsk": "Chưa biết cần mấy tháng? Trả lời vài câu",
    "moSelf": "Tự chọn số tháng",
-   "moOneSoon": "mới có {so} buổi mẫu, đang mở dần"
+   "moOneSoon": "mới có {so} bài mẫu, đang mở dần"
   },
   "module": {
    "on": false,
@@ -1379,7 +1379,7 @@
    "icon": "target",
    "tone": "",
    "h": "Không biết bắt đầu từ đâu",
-   "p": "Bạn chọn mục tiêu và ngày thi, app xếp sẵn hôm nay học buổi nào.",
+   "p": "Bạn chọn mục tiêu và ngày thi, app xếp sẵn hôm nay học bài nào.",
    "link": "#lo-trinh"
   },
   {
@@ -1406,7 +1406,7 @@
  ],
  "demos": [
   {
-   "t": "Học một buổi",
+   "t": "Học một bài",
    "d": "Ôn nhanh bài cũ rồi học phần mới."
   },
   {
@@ -1433,7 +1433,7 @@
   },
   {
    "b": "Đọc, nghe, nói, viết",
-   "s": "Đọc, nghe theo chủ đề của buổi, có bài mẫu"
+   "s": "Đọc, nghe theo chủ đề của bài học, có bài mẫu"
   },
   {
    "b": "Luyện tập",
@@ -1449,15 +1449,15 @@
    "id": "buoi-hoc",
    "on": true,
    "eyebrow": "",
-   "h3": "Mỗi buổi chia nhiều phần ngắn",
+   "h3": "Mỗi bài chia nhiều phần ngắn",
    "p": "Làm xong câu nào biết đúng sai câu đó, có giải thích bằng tiếng Việt.",
    "items": [
     "Hôm nay học tới đâu, mai học tiếp từ đó",
     "Từ vựng, ngữ pháp luôn mở sẵn bên cạnh",
-    "Học buổi nào trước cũng được"
+    "Học bài nào trước cũng được"
    ],
    "img": "dien-thoai/buoi-hoc",
-   "alt": "Học một buổi trên điện thoại: làm bài ôn đầu buổi",
+   "alt": "Học một bài trên điện thoại: làm bài ôn đầu bài học",
    "chips": [
     "**+5 XP** xem hết thẻ",
     "Flashcard · Đúng / Sai · Nối cặp · Đọc to…"
@@ -1470,7 +1470,7 @@
    "h3": "Câu sai tự vào Sổ câu sai",
    "p": "Trong đó có đáp án bạn chọn, đáp án đúng và giải thích.",
    "items": [
-    "Lọc theo buổi, kỹ năng, dạng câu",
+    "Lọc theo bài học, kỹ năng, dạng câu",
     "Làm lại đúng thì câu đó chuyển sang Đã xong",
     "Luyện nhanh 5 phút mỗi ngày"
    ],
@@ -1489,12 +1489,12 @@
    "p": "Bạn chọn số phút học và ngày rảnh. Việc chưa xong tự dời sang hôm sau.",
    "items": [
     "Báo trước có kịp ngày thi không, còn thiếu mấy giờ",
-    "Thời lượng mỗi buổi đổi theo tốc độ học của bạn",
+    "Thời lượng mỗi bài đổi theo tốc độ học của bạn",
     "Có ước tính khả năng đạt, chỉ để tham khảo"
    ],
    "itemsAptis": [
     "Báo trước có kịp ngày thi không, còn thiếu mấy giờ",
-    "Thời lượng mỗi buổi đổi theo tốc độ học của bạn",
+    "Thời lượng mỗi bài đổi theo tốc độ học của bạn",
     "Bé đồng hành nhắc khi bạn làm quá vội"
    ],
    "img": "may-tinh/lo-trinh",
@@ -1573,7 +1573,7 @@
   {
    "g": 1,
    "q": "Tôi có được học thử trước khi đóng tiền không?",
-   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} buổi đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. TOEIC đang mở dần, hiện có buổi mẫu ở cả bốn chặng, 1 đề luyện Tổng hợp và 1 đề thi thử đủ 200 câu. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
+   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. TOEIC đang mở dần, hiện có bài học mẫu ở cả bốn chặng, 1 đề luyện Tổng hợp và 1 đề thi thử đủ 200 câu. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
    "skip": "TOEIC"
   },
   {
@@ -1709,7 +1709,7 @@
  "game": {
   "flipAsk": "Bạn đọc câu ví dụ, đoán nghĩa rồi lật thẻ xem đáp án",
   "endTitle": "Bạn đã học thử xong!",
-  "endText": "Buổi học trong app cũng gồm nhiều phần như vậy. Xong mỗi phần, bạn có danh hiệu:",
+  "endText": "Bài học trong app cũng gồm nhiều phần như vậy. Xong mỗi phần, bạn có danh hiệu:",
   "btnApp": "Vào app học tiếp",
   "items": [
    {
@@ -1947,8 +1947,8 @@
   "incLabel": "Gồm các khóa",
   "incTerm": "{thang} tháng, dùng chung cho các khóa",
   "subTv": "Tóm tắt đã chép sẵn, bạn mở Zalo rồi dán vào là gửi được.",
-  "openNone": "Khóa {khoa} chưa mở buổi nào nên thời hạn chỉ tính từ ngày mở đủ bài. Tư vấn viên sẽ báo lịch mở bài trước khi bạn thanh toán.",
-  "openPart": "Khóa {khoa} mới có {so} buổi mẫu, các buổi khác đang mở dần. Thời hạn chỉ tính từ ngày mở đủ bài. Tư vấn viên sẽ báo lịch mở bài trước khi bạn thanh toán.",
+  "openNone": "Khóa {khoa} chưa mở bài nào nên thời hạn chỉ tính từ ngày mở đủ bài. Tư vấn viên sẽ báo lịch mở bài trước khi bạn thanh toán.",
+  "openPart": "Khóa {khoa} mới có {so} bài mẫu, các bài khác đang mở dần. Thời hạn chỉ tính từ ngày mở đủ bài. Tư vấn viên sẽ báo lịch mở bài trước khi bạn thanh toán.",
   "openFull": "Bài học {ky} đang mở dần, thời hạn chỉ tính từ ngày mở đủ cả lộ trình. Tư vấn viên báo lịch mở bài trước khi bạn thanh toán.",
   "other": "Chọn số tháng khác",
   "pickEx": "Bạn chọn kỳ thi ở câu 1 để xem các mục tiêu",
@@ -2008,7 +2008,7 @@
    "icon": "play",
    "tone": "g",
    "h": "Mỗi ngày bấm Học tiếp",
-   "p": "Trang chủ hiện sẵn việc hôm nay và buổi đang học dở."
+   "p": "Trang chủ hiện sẵn việc hôm nay và bài đang học dở."
   },
   {
    "img": "the/so-tay",
@@ -2104,7 +2104,7 @@
    "endP": "Để lại số Zalo, tư vấn viên nhắn cho bạn trong giờ làm việc.",
    "btn": "Nhận tư vấn miễn phí",
    "seoTitle": "Cần B1, B2? Chọn đúng lộ trình VSTEP, APTIS | The Tutors",
-   "seoDesc": "Tư vấn viên The Tutors gợi ý lộ trình VSTEP, APTIS hợp với trình độ và ngày thi của bạn. Học thử buổi đầu, học phí {giaThang} cho 1 tháng.",
+   "seoDesc": "Tư vấn viên The Tutors gợi ý lộ trình VSTEP, APTIS hợp với trình độ và ngày thi của bạn. Học thử bài đầu, học phí {giaThang} cho 1 tháng.",
    "shareTitle": "Cần chứng chỉ B1, B2? Hỏi xem nên học gì trước",
    "shareDesc": "Tư vấn viên gợi ý lộ trình VSTEP, APTIS theo trình độ và ngày thi của bạn. Tư vấn miễn phí.",
    "ogTag": "Tư vấn lộ trình",
@@ -2152,28 +2152,28 @@
   {
    "id": "v2",
    "on": true,
-   "name": "Một buổi học",
+   "name": "Một bài học",
    "style": "buoi-hoc",
    "exam": "",
    "eyebrow": "",
    "faqH2": "Hỏi nhanh",
    "endEyebrow": "",
-   "endH2": "Học thử buổi đầu rồi hãy đăng ký",
+   "endH2": "Học thử bài đầu rồi hãy đăng ký",
    "endP": "Để lại số Zalo, tư vấn viên chỉ bạn cách học thử.",
    "btn": "Nhận tư vấn miễn phí",
-   "seoTitle": "Bận cả ngày vẫn luyện thi VSTEP, APTIS: một buổi học trên app ITTs",
-   "seoDesc": "Mỗi buổi học trên app chia nhiều phần ngắn, có đề luyện kèm giải thích và Sổ câu sai để ôn lại. Xem một buổi học diễn ra thế nào.",
+   "seoTitle": "Bận cả ngày vẫn luyện thi VSTEP, APTIS: một bài học trên app ITTs",
+   "seoDesc": "Mỗi bài học trên app chia nhiều phần ngắn, có đề luyện kèm giải thích và Sổ câu sai để ôn lại. Xem một bài học diễn ra thế nào.",
    "shareTitle": "Bận cả ngày, tối về vẫn luyện thi VSTEP, APTIS được",
-   "shareDesc": "Mỗi buổi chia nhiều phần ngắn. App xếp sẵn việc hôm nay và lưu câu sai để bạn ôn lại.",
-   "ogTag": "Một buổi học trên app",
+   "shareDesc": "Mỗi bài chia nhiều phần ngắn. App xếp sẵn việc hôm nay và lưu câu sai để bạn ôn lại.",
+   "ogTag": "Một bài học trên app",
    "ogH": "Bận cả ngày, tối về vẫn *luyện thi* được",
-   "ogSub": "Mỗi buổi nhiều phần ngắn · Học tiếp chỗ đang dở · Ôn lại câu sai",
+   "ogSub": "Mỗi bài nhiều phần ngắn · Học tiếp chỗ đang dở · Ôn lại câu sai",
    "h1": "Bận cả ngày, tối vẫn luyện *VSTEP, APTIS*",
-   "lead": "Mỗi buổi chia thành phần ngắn, học trên điện thoại",
-   "btn2": "Xem một buổi học",
+   "lead": "Mỗi bài chia thành phần ngắn, học trên điện thoại",
+   "btn2": "Xem một bài học",
    "img": "dien-thoai/trang-chu",
    "stepsEyebrow": "",
-   "stepsH2": "Một buổi học trong app",
+   "stepsH2": "Một bài học trong app",
    "stepsP": "Clip quay từ app thật.",
    "steps": [
     {
@@ -2231,14 +2231,14 @@
    "shareDesc": "Học được cả lộ trình tới B1, B2. Nhập mục tiêu và ngày thi để biết cần học mấy tháng.",
    "ogTag": "Học phí VSTEP, APTIS",
    "ogH": "Luyện thi *VSTEP, APTIS*: {giaThang} một tháng",
-   "ogSub": "Cả lộ trình tới B1, B2 · Học thử buổi đầu",
+   "ogSub": "Cả lộ trình tới B1, B2 · Học thử bài đầu",
    "h1": "Học phí *VSTEP, APTIS* theo tháng",
    "lead": "{giaThang} cho 1 tháng, bạn chọn số tháng cần học",
    "btn2": "Tư vấn lộ trình",
    "checks": [],
    "plansEyebrow": "",
    "plansH2": "Gói học có gì?",
-   "plansP": "Học thử được buổi đầu mỗi chặng trước khi mua.",
+   "plansP": "Học thử được bài đầu mỗi chặng trước khi mua.",
    "cmpEyebrow": "",
    "cmpH2": "Bảng học phí",
    "plannerEyebrow": "",
@@ -2259,7 +2259,7 @@
    "endP": "Để lại số Zalo, tư vấn viên nhắn cho bạn trong giờ làm việc.",
    "btn": "Nhận tư vấn lộ trình",
    "seoTitle": "Luyện thi {ex} B1, B2 trên điện thoại | The Tutors",
-   "seoDesc": "Lộ trình {ex} từ nền A1 tới B1, B2, gồm {sessions} buổi học, {practice} đề luyện đúng dạng đề và đề thi thử bấm giờ. Tư vấn miễn phí.",
+   "seoDesc": "Lộ trình {ex} từ nền A1 tới B1, B2, gồm {sessions} bài học, {practice} đề luyện đúng dạng đề và đề thi thử bấm giờ. Tư vấn miễn phí.",
    "shareTitle": "Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app",
    "shareDesc": "App có {practice} đề luyện đúng dạng {ex} và đề thi thử bấm giờ.",
    "ogTag": "Luyện thi {ex}",
@@ -2341,7 +2341,7 @@
   "extra": [
    {
     "h": "5. Hỏi Mentor",
-    "p": "Mentor là nhân sự của trung tâm. Trước lần đầu gửi câu hỏi hoặc xếp hàng gặp Mentor, app hỏi bạn có đồng ý chia sẻ tên, câu hỏi, tệp kèm và kết quả học với Mentor không. Khi chưa đồng ý, app chỉ gửi lên máy chủ một mã ngẫu nhiên của trình duyệt để biết hàng chờ, không gửi tên hay nội dung nào. Khi đã đồng ý, app gửi: tên của bạn, kỹ năng, nội dung câu hỏi, tệp đính kèm, bài hoặc câu bạn đang làm, tóm tắt kết quả học (khóa đang học, tiến độ, buổi gần nhất, vài điểm bài làm gần nhất, dạng câu còn yếu, kết quả bài Mentor giao, chuỗi ngày học), vị trí trong hàng chờ, lịch sử hỏi; cùng thời điểm bạn đồng ý. Dữ liệu và tệp lưu trong Google Sheets, Google Drive của trung tâm; chỉ Mentor và người quản trị xem được. Ghi chú riêng bạn tự viết cho mình thì Mentor không xem được. Gọi gặp Mentor dùng Zoom: hình, tiếng, camera, micro do Zoom xử lý theo chính sách của Zoom; trung tâm không ghi lại buổi gọi. Dữ liệu Hỏi Mentor lưu tối đa 12 tháng kể từ câu hỏi cuối của bạn. Bạn rút lại đồng ý bất cứ lúc nào bằng nút Rút đồng ý ở mục \"Hỏi Mentor hoạt động thế nào?\" trên trang Hỏi Mentor, hoặc liên hệ theo mục 11 để xin xóa dữ liệu đã gửi. Đừng gửi trong câu hỏi những thông tin không cần cho việc học như số giấy tờ tùy thân, tình trạng sức khỏe hay mật khẩu. **Hỏi bé (trợ lý trả lời tự động trong app):** câu trả lời lấy từ thông tin có sẵn ngay trên máy bạn, không dùng AI của bên thứ ba. Khi bé chưa trả lời được hoặc bạn báo chưa đúng ý, app gửi riêng câu hỏi đó, tên trang đang xem và bạn là khách hay học viên về Google Sheets của trung tâm để bổ sung câu trả lời; app che số điện thoại, email trong câu và không gửi tên hay tài khoản của bạn. Trung tâm giữ tối đa 500 câu mới nhất."
+    "p": "Mentor là nhân sự của trung tâm. Trước lần đầu gửi câu hỏi hoặc xếp hàng gặp Mentor, app hỏi bạn có đồng ý chia sẻ tên, câu hỏi, tệp kèm và kết quả học với Mentor không. Khi chưa đồng ý, app chỉ gửi lên máy chủ một mã ngẫu nhiên của trình duyệt để biết hàng chờ, không gửi tên hay nội dung nào. Khi đã đồng ý, app gửi: tên của bạn, kỹ năng, nội dung câu hỏi, tệp đính kèm, bài hoặc câu bạn đang làm, tóm tắt kết quả học (khóa đang học, tiến độ, bài học gần nhất, vài điểm bài làm gần nhất, dạng câu còn yếu, kết quả bài Mentor giao, chuỗi ngày học), vị trí trong hàng chờ, lịch sử hỏi; cùng thời điểm bạn đồng ý. Dữ liệu và tệp lưu trong Google Sheets, Google Drive của trung tâm; chỉ Mentor và người quản trị xem được. Ghi chú riêng bạn tự viết cho mình thì Mentor không xem được. Gọi gặp Mentor dùng Zoom: hình, tiếng, camera, micro do Zoom xử lý theo chính sách của Zoom; trung tâm không ghi lại buổi gọi. Dữ liệu Hỏi Mentor lưu tối đa 12 tháng kể từ câu hỏi cuối của bạn. Bạn rút lại đồng ý bất cứ lúc nào bằng nút Rút đồng ý ở mục \"Hỏi Mentor hoạt động thế nào?\" trên trang Hỏi Mentor, hoặc liên hệ theo mục 11 để xin xóa dữ liệu đã gửi. Đừng gửi trong câu hỏi những thông tin không cần cho việc học như số giấy tờ tùy thân, tình trạng sức khỏe hay mật khẩu. **Hỏi bé (trợ lý trả lời tự động trong app):** câu trả lời lấy từ thông tin có sẵn ngay trên máy bạn, không dùng AI của bên thứ ba. Khi bé chưa trả lời được hoặc bạn báo chưa đúng ý, app gửi riêng câu hỏi đó, tên trang đang xem và bạn là khách hay học viên về Google Sheets của trung tâm để bổ sung câu trả lời; app che số điện thoại, email trong câu và không gửi tên hay tài khoản của bạn. Trung tâm giữ tối đa 500 câu mới nhất."
    },
    {
     "h": "6. Bên cung cấp dịch vụ và việc lưu dữ liệu ở nước ngoài",
@@ -2370,7 +2370,7 @@
   "s2h": "2. Khi bạn đăng ký tư vấn hoặc liên hệ trung tâm",
   "s2": "Khi bạn gửi form, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, kỳ thi, nhu cầu học, ghi chú). Trung tâm dùng thông tin này để liên hệ tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ bạn trong quá trình học. Bấm Gửi form là bạn đồng ý cho trung tâm dùng thông tin vào các việc trên. Trung tâm không bán thông tin của bạn và không chia sẻ cho bên khác để quảng cáo. Nếu muốn gửi bạn tin khuyến mãi, trung tâm sẽ hỏi ý bạn riêng và bạn có thể từ chối bất cứ lúc nào.",
   "s3h": "3. Dữ liệu trong app học",
-  "s3": "App có tài khoản học viên: khi tạo tài khoản, bạn nhập họ tên, số điện thoại và mật khẩu. Họ tên, số điện thoại, tiến độ học, kết quả luyện tập và thi thử, câu sai, khóa đã mua và các lựa chọn của bạn được lưu trên trình duyệt của máy đang học và trên máy chủ của trung tâm (Google), để bạn đăng nhập máy khác vẫn học tiếp được. Người quản trị của trung tâm xem được phần lưu trên máy chủ khi cần hỗ trợ bạn. Tài khoản tạo trước ngày 22/12/2026 chỉ được đưa lên máy chủ khi bạn bấm Lưu và nhập mật khẩu. App không gửi mật khẩu của bạn lên máy chủ, chỉ gửi một chuỗi đã mã hóa để kiểm tra khi đăng nhập. Bạn nên đặt mật khẩu riêng cho app. Quên mật khẩu thì nhân viên trung tâm cấp mật khẩu tạm qua Zalo của số điện thoại đó. Ghi âm luyện nói, hồ sơ đăng ký thi và ảnh giấy tờ chỉ nằm trên máy bạn, không gửi lên máy chủ. Tên cũng được gửi cho Mentor khi bạn đồng ý, xem mục 5. Học trên máy dùng chung thì bạn nên đăng xuất và gỡ tài khoản khỏi máy đó khi xong: vào Hồ sơ, chọn Gỡ tài khoản khỏi máy này. Thao tác này chỉ xóa dữ liệu trên máy. Muốn xóa cả phần trên máy chủ, bạn liên hệ trung tâm như mục 11. Voucher của câu lạc bộ: khi bạn nhập mã trên website và để lại số điện thoại, số đó được lưu trên máy chủ của website (Vercel) để giữ voucher cho bạn; bạn chưa tạo tài khoản trong 3 ngày thì số được gỡ khỏi mã. Khi bạn tạo tài khoản trong app, họ tên, số điện thoại, ngày kích hoạt, mã ngẫu nhiên của máy đang dùng và trạng thái thanh toán được lưu cùng mã để kiểm tra và thu hồi suất. Trung tâm xem được các thông tin này; người gửi mã chỉ xem được họ tên, 3 số cuối điện thoại và trạng thái của mã. Nếu trưởng câu lạc bộ gửi link video review, trung tâm lưu link và lần đồng ý để dùng giới thiệu app; muốn ngừng dùng, bạn liên hệ trung tâm. Muốn xóa, bạn liên hệ trung tâm như mục 11. Tài liệu và bài thầy giao ở cuối buổi: khi bạn bấm nộp bài, app gửi lên máy chủ của trung tâm (Google) tên của bạn, mã ngẫu nhiên của trình duyệt, khóa, buổi, tên bài, phần bài viết, link và ảnh bạn chọn, cùng thời điểm nộp. Khi bạn mở tài liệu hoặc đánh dấu đã nhận, app gửi tên của bạn, mã ngẫu nhiên của trình duyệt, khóa, buổi, tên tài liệu và thời điểm. Khi bạn nộp lại, phần viết, link, điểm và nhận xét của tối đa 3 lần đã chấm trước vẫn được giữ. Giáo viên chấm bài (Mentor) và người quản trị xem được để chấm điểm, viết nhận xét. Bạn chỉ nên chụp phần bài làm, tránh để lộ giấy tờ hay người khác trong ảnh. Muốn xóa bài đã nộp, bạn liên hệ trung tâm như mục 11. Khi bạn mua gói trong app bằng chuyển khoản, app gửi lên máy chủ của trung tâm mã đơn, họ tên, số điện thoại, email (nếu có), gói đã chọn và số tiền. Trung tâm dùng thông tin này để đối chiếu tiền chuyển vào, xác nhận đơn và mở tài khoản cho bạn; chỉ nhân viên phụ trách đơn và người quản trị xem được. App không hỏi và không lưu số thẻ hay mật khẩu ngân hàng.",
+  "s3": "App có tài khoản học viên: khi tạo tài khoản, bạn nhập họ tên, số điện thoại và mật khẩu. Họ tên, số điện thoại, tiến độ học, kết quả luyện tập và thi thử, câu sai, khóa đã mua và các lựa chọn của bạn được lưu trên trình duyệt của máy đang học và trên máy chủ của trung tâm (Google), để bạn đăng nhập máy khác vẫn học tiếp được. Người quản trị của trung tâm xem được phần lưu trên máy chủ khi cần hỗ trợ bạn. Tài khoản tạo trước ngày 22/12/2026 chỉ được đưa lên máy chủ khi bạn bấm Lưu và nhập mật khẩu. App không gửi mật khẩu của bạn lên máy chủ, chỉ gửi một chuỗi đã mã hóa để kiểm tra khi đăng nhập. Bạn nên đặt mật khẩu riêng cho app. Quên mật khẩu thì nhân viên trung tâm cấp mật khẩu tạm qua Zalo của số điện thoại đó. Ghi âm luyện nói, hồ sơ đăng ký thi và ảnh giấy tờ chỉ nằm trên máy bạn, không gửi lên máy chủ. Tên cũng được gửi cho Mentor khi bạn đồng ý, xem mục 5. Học trên máy dùng chung thì bạn nên đăng xuất và gỡ tài khoản khỏi máy đó khi xong: vào Hồ sơ, chọn Gỡ tài khoản khỏi máy này. Thao tác này chỉ xóa dữ liệu trên máy. Muốn xóa cả phần trên máy chủ, bạn liên hệ trung tâm như mục 11. Voucher của câu lạc bộ: khi bạn nhập mã trên website và để lại số điện thoại, số đó được lưu trên máy chủ của website (Vercel) để giữ voucher cho bạn; bạn chưa tạo tài khoản trong 3 ngày thì số được gỡ khỏi mã. Khi bạn tạo tài khoản trong app, họ tên, số điện thoại, ngày kích hoạt, mã ngẫu nhiên của máy đang dùng và trạng thái thanh toán được lưu cùng mã để kiểm tra và thu hồi suất. Trung tâm xem được các thông tin này; người gửi mã chỉ xem được họ tên, 3 số cuối điện thoại và trạng thái của mã. Nếu trưởng câu lạc bộ gửi link video review, trung tâm lưu link và lần đồng ý để dùng giới thiệu app; muốn ngừng dùng, bạn liên hệ trung tâm. Muốn xóa, bạn liên hệ trung tâm như mục 11. Tài liệu và bài thầy giao ở cuối bài học: khi bạn bấm nộp bài, app gửi lên máy chủ của trung tâm (Google) tên của bạn, mã ngẫu nhiên của trình duyệt, khóa, bài học, tên bài, phần bài viết, link và ảnh bạn chọn, cùng thời điểm nộp. Khi bạn mở tài liệu hoặc đánh dấu đã nhận, app gửi tên của bạn, mã ngẫu nhiên của trình duyệt, khóa, bài học, tên tài liệu và thời điểm. Khi bạn nộp lại, phần viết, link, điểm và nhận xét của tối đa 3 lần đã chấm trước vẫn được giữ. Giáo viên chấm bài (Mentor) và người quản trị xem được để chấm điểm, viết nhận xét. Bạn chỉ nên chụp phần bài làm, tránh để lộ giấy tờ hay người khác trong ảnh. Muốn xóa bài đã nộp, bạn liên hệ trung tâm như mục 11. Khi bạn mua gói trong app bằng chuyển khoản, app gửi lên máy chủ của trung tâm mã đơn, họ tên, số điện thoại, email (nếu có), gói đã chọn và số tiền. Trung tâm dùng thông tin này để đối chiếu tiền chuyển vào, xác nhận đơn và mở tài khoản cho bạn; chỉ nhân viên phụ trách đơn và người quản trị xem được. App không hỏi và không lưu số thẻ hay mật khẩu ngân hàng.",
   "s4h": "4. Quyền của bạn",
   "s5h": "11. Liên hệ về dữ liệu cá nhân",
   "foot": "Trung tâm xử lý dữ liệu cá nhân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP và các quy định liên quan của Việt Nam. Khi chính sách thay đổi, trung tâm cập nhật trang này và ngày cập nhật ở đầu trang; thay đổi quan trọng về loại dữ liệu hay mục đích sử dụng sẽ được báo trước và hỏi lại sự đồng ý của bạn khi cần.",

@@ -54,7 +54,7 @@
   const gom = (cids) => { const seen = {}; return (cids || []).filter((id) => { const k = /^lt-/.test(id) ? pack(id.slice(3)).join() : id; return seen[k] ? false : (seen[k] = true); }); }, chon = (g) => units({ cids: g.cids, pct: g.pct }).length > 1;
   const units = (g) => { const out = [], seen = {}, all = +g.pct < 100; (g.got || g.cids || []).forEach((id) => { const c = A.findCourse(id), ex = /^lt-/.test(id) ? id.slice(3) : all && c ? c.exam : '', k = ex ? 'lt:' + pack(ex).join() : id; if (seen[k]) return; seen[k] = 1;
     if (ex) { const path = ((X.paths || {})[ex] || []).filter((q) => A.findCourse(q)); if (path.length) out.push({ id: 'lt-' + ex, ex, name: tx('ltName', { kythi: packTx(ex) }), sub: pack(ex).length > 1 ? 'Mọi đầu ra ' + packTx(ex) : path.length + ' chặng, tới ' + (A.findCourse(path[path.length - 1]).target || '') }); }
-    else if (c) out.push({ id, ex: '', exam: c.exam, name: c.name, sub: c.sessions + ' buổi' }); }); return out; };
+    else if (c) out.push({ id, ex: '', exam: c.exam, name: c.name, sub: c.sessions + ' bài học' }); }); return out; };
   const names = (cids, pct) => units({ cids, pct: pct == null ? 100 : pct }).map((u) => u.name).join(', ') || (cids || []).join(', ');
   const low = (s) => s.replace(/(^|, )(Lộ|Gói)/g, (m, a, b) => a + b.toLowerCase());
   const orNames = (g) => units({ cids: g.cids, pct: g.pct }).map((u, i) => (i ? low(u.name) : u.name)).join(' hoặc ') || names(g.cids, g.pct);

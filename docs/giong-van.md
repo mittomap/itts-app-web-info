@@ -21,7 +21,7 @@
 | Bạn học mấy tháng thì trả bấy nhiêu | Học phí |
 | Bạn làm thử vài câu, câu nào sai có giải thích ngay | Làm thử 5 câu, sai có giải thích |
 | Bạn cần đạt mức nào và khi nào thi? | Bạn cần mức nào, bao giờ thi? |
-| Mỗi buổi có nhiều phần ngắn, bạn học lần lượt | Một buổi học có gì? |
+| Mỗi bài có nhiều phần ngắn, bạn học lần lượt | Một bài học có gì? |
 | 4 khó khăn khi tự luyện thi và cách app giúp bạn | Tự luyện thi, bạn hay kẹt ở đâu? |
 | Khi quên cách dùng, bạn mở Sổ tay | Không rõ nút nào thì mở Sổ tay |
 | Tự học nhưng vẫn có người để hỏi | Có Mentor để hỏi bài |
@@ -58,7 +58,7 @@ Viết như người tư vấn am hiểu luyện thi đang trả lời đúng c�
 
 - Đọc riêng tiêu đề và câu đầu: người đọc đã biết câu trả lời chưa?
 - Các cụm cần đọc lại (không phải danh sách cấm, mà là dấu hiệu câu đang rỗng): "Trong bối cảnh hiện nay", "đóng vai trò vô cùng quan trọng", "không chỉ... mà còn..." lặp lại, "hoàn toàn miễn phí", "giúp bạn" ở mọi câu. Thử bỏ cụm đó; câu còn mơ hồ thì thay bằng hành động hoặc hệ quả cụ thể.
-- Không bịa số liệu, lời học viên, kết quả thi. Giá, chính sách, số buổi lấy từ app (biến `{...}`), không ghi cứng. Câu đã được anh duyệt giữ nguyên ý. Câu "Hơn 300 học viên đã đạt mục tiêu IELTS" đã bỏ (17/12/2026, chưa có số đối chiếu); có số thật từ sale thì mới thêm lại.
+- Không bịa số liệu, lời học viên, kết quả thi. Giá, chính sách, số bài lấy từ app (biến `{...}`), không ghi cứng. Câu đã được anh duyệt giữ nguyên ý. Câu "Hơn 300 học viên đã đạt mục tiêu IELTS" đã bỏ (17/12/2026, chưa có số đối chiếu); có số thật từ sale thì mới thêm lại.
 - Bỏ lời mời đăng ký đi, phần còn lại vẫn phải có ích.
 
 ## Độ dài cho người đọc lướt (gọt toàn web 17/12/2026)
@@ -82,8 +82,8 @@ Học viên lướt trên điện thoại, nhiều khối thu lại chỉ còn n
 | Trước | Sau | Vì sao |
 |---|---|---|
 | Học xong có chắc chắn đậu không? … phần còn lại nằm ở sự chăm chỉ của bạn. | Học xong có chắc đậu không? … Trước ngày thi, làm vài đề thi thử bấm giờ để thấy phần nào còn yếu và ôn thêm đúng phần đó. | Bỏ câu lên lớp, thay bằng một việc làm được |
-| Lộ trình này ổn áp đó! / Học đều … là về đích. | Nhịp này vừa sức, mình bắt đầu thôi nha! / Giữ đều mỗi ngày một buổi ngắn nha. | Không hứa "về đích", không lặp tiêu đề "Kịp ngày thi" ngay bên dưới |
-| Học xong một buổi, bạn có cả kiến thức lẫn kỹ năng làm bài. | Mỗi buổi đi từ từ vựng, ngữ pháp tới bài làm đúng dạng đề, nên học xong là làm thử được ngay dạng câu đó. | Nói cụ thể buổi học có gì |
+| Lộ trình này ổn áp đó! / Học đều … là về đích. | Nhịp này vừa sức, mình bắt đầu thôi nha! / Giữ đều mỗi ngày một bài ngắn nha. | Không hứa "về đích", không lặp tiêu đề "Kịp ngày thi" ngay bên dưới |
+| Học xong một bài, bạn có cả kiến thức lẫn kỹ năng làm bài. | Mỗi buổi đi từ từ vựng, ngữ pháp tới bài làm đúng dạng đề, nên học xong là làm thử được ngay dạng câu đó. | Nói cụ thể bài học có gì |
 | … thi thử có chấm điểm (landing kỳ thi) | … thi thử bấm giờ, Nghe Đọc chấm ngay | Viết, Nói trong app là tự chấm |
 | Chỉ {gio} giờ thôi, nhanh tay kẻo lỡ (app, Early bird) | Giá ưu đãi trong {gio} giờ | Bỏ giọng thúc ép |
 | Thầy tạm nghỉ chút, quay lại ngay (app, Hỏi Mentor) | Mentor tạm nghỉ một lát, sẽ quay lại | Mentor có thể là cô |

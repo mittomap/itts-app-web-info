@@ -40,7 +40,7 @@ Web tự đẩy sự kiện vào GTM khi người xem làm các việc sau. GTM 
 | `generate_lead` | Gửi form Đăng ký tư vấn **thành công** (popup hoặc form cuối trang, kể cả form đầu trang của landing) | **Sự kiện chính** trong GA4. Dùng làm chuyển đổi cho quảng cáo. Chỉ tính khi máy chủ nhận được, bấm nút mà lỗi thì không tính |
 | `consult_open` | Bấm nút tư vấn hoặc link Zalo, khung tóm tắt hiện ra, chưa sang Zalo | Đo số người dừng ở khung; không phải chuyển đổi |
 | `contact` | Bấm mở Zalo trong khung tóm tắt, Gọi hotline, Messenger, fanpage, Gửi lộ trình; hoặc mở Zalo từ form lỗi | Người quan tâm nhưng chưa để lại số |
-| `select_content` | Bấm Mở app học (chân trang, menu điện thoại) hoặc Học thử Buổi 1 (popup Chi tiết chặng, kết quả Tư vấn lộ trình) | |
+| `select_content` | Bấm Mở app học (chân trang, menu điện thoại) hoặc Học thử Bài 1 (popup Chi tiết chặng, kết quả Tư vấn lộ trình) | |
 | `try_demo` | Học thử trên web: bắt đầu, làm xong, hết lượt; mở bài kiểm tra trình độ (nhãn "Kiểm tra trình độ VSTEP"...) | Không tính là liên hệ |
 | `view_item` | Mở popup Chi tiết khóa (bấm thẻ khóa hoặc "Xem chi tiết" ở trang VSTEP, APTIS, TOEIC, landing Một kỳ thi, Thi gấp); `method` = tên khóa | Từ 17/12/2026. Đo khóa nào được xem nhiều, không phải chuyển đổi. Trigger, thẻ `ITTs · GA4 view_item` do bot tự tạo khi đẩy |
 

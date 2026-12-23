@@ -46,7 +46,7 @@ Nguyên tắc:
 Làm thử 17/12 (anh bảo "làm thử đi", chờ anh xem clip rồi bỏ cái nào không hợp; mỗi cái là vài dòng cuối `site.css`, khối "Làm thử 17/12"):
 | Chỗ | Hiệu ứng | Kích hoạt |
 |---|---|---|
-| Số liệu màn đầu (8 khóa, 190 buổi...) | Đếm từ 0 lên một lần, 1,2 giây (đã có từ trước, kéo dài từ 0,9 giây cho rõ) | Lúc tải trang / cuộn tới |
+| Số liệu màn đầu (8 khóa, 190 bài...) | Đếm từ 0 lên một lần, 1,2 giây (đã có từ trước, kéo dài từ 0,9 giây cho rõ) | Lúc tải trang / cuộn tới |
 | Thẻ khó khăn đầu tiên trang kỳ thi | Mũi tên "Xem app giúp thế nào" nhích 2 lần (`goNudge`), chỉ thẻ đầu | Thẻ hiện ra |
 | Nút gửi form cuối trang | Vệt sáng mờ (trắng 28%) chạy qua một lần (`btnShine`) | Khối form hiện ra |
 | Nút tư vấn nổi | Bé Cam vẫy một lần rồi đứng yên (`fabWave`), thay cho nhún 3 đợt | Nút vừa hiện ra |
@@ -80,15 +80,15 @@ Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ m�
 
 | Clip (`assets/video/`) | Dùng ở |
 |---|---|
-| `hoc-buoi-dien-thoai`, `hoc-buoi-may-tinh`, `doc-hieu-may-tinh`, `so-cau-sai-dien-thoai` | Xem app chạy (trang chủ), ảnh điện thoại đầu trang chủ, trang kỳ thi. Hai clip `hoc-buoi-*` quay trang Mini-test nhiều câu của VSTEP B1 buổi 5 (hàm `lessonRun` trong `record-clips.js`), vì buổi học của app nay lấy nội dung từ OLMS và không còn mở đầu bằng thẻ từ |
-| `thi-thu-vstep-dien-thoai`, `thi-thu-aptis-dien-thoai` (mới 17/12) | Thẻ "Thi thử bấm giờ" landing Đăng ký nhanh, bước Thi thử landing Một buổi học, mọi chỗ dùng ảnh `dien-thoai/thi-thu-*` trừ màn đầu |
+| `hoc-buoi-dien-thoai`, `hoc-buoi-may-tinh`, `doc-hieu-may-tinh`, `so-cau-sai-dien-thoai` | Xem app chạy (trang chủ), ảnh điện thoại đầu trang chủ, trang kỳ thi. Hai clip `hoc-buoi-*` quay trang Mini-test nhiều câu của VSTEP B1 bài 5 (hàm `lessonRun` trong `record-clips.js`), vì bài học của app nay lấy nội dung từ OLMS và không còn mở đầu bằng thẻ từ |
+| `thi-thu-vstep-dien-thoai`, `thi-thu-aptis-dien-thoai` (mới 17/12) | Thẻ "Thi thử bấm giờ" landing Đăng ký nhanh, bước Thi thử landing Một bài học, mọi chỗ dùng ảnh `dien-thoai/thi-thu-*` trừ màn đầu |
 | `video-toeic-dien-thoai` (22/12) | Khối Video tương tác và khung điện thoại đầu trang TOEIC: video chạy, dừng hỏi, trả lời sai, rẽ sang đoạn giảng lại |
 | `thi-thu-vstep-may-tinh`, `thi-thu-aptis-may-tinh`, `lo-trinh-may-tinh` (17/12, lần 3) | Khối tính năng Thi thử, Lộ trình (khung laptop) trang VSTEP, APTIS |
-| `lo-trinh-dien-thoai`, `doc-hieu-dien-thoai` (17/12, lần 3) | Bước 1 (Lộ trình), bước Đọc hiểu landing Một buổi học; mọi chỗ dùng ảnh `dien-thoai/lo-trinh`, `dien-thoai/doc-hieu` trừ màn đầu |
+| `lo-trinh-dien-thoai`, `doc-hieu-dien-thoai` (17/12, lần 3) | Bước 1 (Lộ trình), bước Đọc hiểu landing Một bài học; mọi chỗ dùng ảnh `dien-thoai/lo-trinh`, `dien-thoai/doc-hieu` trừ màn đầu |
 
 ### Nguyên tắc: chỗ nào phải dùng clip (anh dặn 17/12: "chỗ nào cần dùng video hoặc ảnh động là phải dùng")
 
-- **Dùng clip** ở mọi khối minh họa một thao tác thật trong app (học buổi, làm đề, thi thử, sổ câu sai, lộ trình...). Ảnh tĩnh chỉ khi có lý do dưới đây. Thêm khối mới có ảnh app thì kiểm `CLIP_OF` có clip hợp chưa; chưa có thì quay thêm (`CLIPS` + `CLIP_OF`).
+- **Dùng clip** ở mọi khối minh họa một thao tác thật trong app (học bài học, làm đề, thi thử, sổ câu sai, lộ trình...). Ảnh tĩnh chỉ khi có lý do dưới đây. Thêm khối mới có ảnh app thì kiểm `CLIP_OF` có clip hợp chưa; chưa có thì quay thêm (`CLIPS` + `CLIP_OF`).
 - **Giữ ảnh tĩnh, có lý do**: ảnh màn đầu (hero) mọi trang (tốc độ tải, LCP); 3 điện thoại nhỏ khối "Dẫn bước" trang chủ (3 clip cùng chạy cạnh nhau rối mắt và chữ quá nhỏ); ảnh Mentor (màn tĩnh, không có thao tác); landing v3, v4, v5 (màn đầu tĩnh, v4/v5 đã có trò chơi tương tác thay cho clip).
 - **Nhẹ trang**: clip `preload="none"`, chỉ tải khi cuộn tới, ảnh chờ bản nhỏ; không đặt nhiều clip chạy cùng lúc trong một khung nhìn.
 - **Khung clip**: video nằm trong `.scr` (khung có tỉ lệ cố định, video phủ tuyệt đối) nên không có dải trắng đầu màn và không nhảy khi clip tải. Khung không có ảnh giữ cỡ: chỗ cha là flex căn giữa (thẻ trượt điện thoại `.m-swipe`) phải cho `.pic` giãn hết bề ngang, không thì khung co về 0 (lỗi đã gặp 17/12). Kiểm nhanh: đo mọi `.scr` ở 390px và 1440px, không cái nào đang hiện mà rộng 0.

@@ -25,8 +25,8 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | Hành vi popup, form, học thử, lập lộ trình, Early bird trên trang | `assets/js/site.js` |
 | Popup Chi tiết khóa (thẻ khóa) | Nội dung: **admin app** › Khóa học › khóa › Trang giới thiệu (`courses[].info`); chữ tiêu đề: Quản trị web › Các khóa, cấu trúc đề (`sections.khoa-hoc.ci*`); bố cục `coursePop` trong `render.js`. `docs/hieu-ung.md` |
 | Early bird trên web | Mặc định theo app (`A.EARLY`, admin app › Bán hàng › Early bird); Quản trị web › Ưu đãi & ra mắt › Early bird trên web chọn Theo app / Web tự đặt / Tắt (`earlyWeb`) |
-| **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, buổi, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
-| Thời lượng buổi cố định của khóa (vd VSTEP 2 giờ, 3 buổi/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/buổi" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
+| **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, bài học, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
+| Thời lượng bài học cố định của khóa (vd VSTEP 2 giờ, 3 bài/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/bài học" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
 
 ## Cách bán 23/12/2026: gói chung, chiến dịch ưu đãi, Mentor, học 1-1
 
@@ -44,7 +44,7 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 ## Đăng ký từ thẻ chặng, kỳ thi đang mở dần (vòng chấm 3, 23/12/2026)
 
 - Thẻ chặng: "Đăng ký từ chặng này" mở popup giữ chặng (`data-from`), ẩn câu kỳ thi và mức (`lpHide`, class `lp-from`); "Đổi kỳ thi hoặc mức cần đạt" hiện lại. Nút gửi là "Gửi đăng ký", không kèm giá (giá ở dòng tổng).
-- Kỳ thi `byOpen` (TOEIC): mọi nút là "Hỏi lịch mở qua Zalo", popup chi tiết không có bảng giá (`ciSoon`), gói học dùng `moItemsOpen`, số buổi mẫu lấy từ app (`{so}`). `{duky}` trong `moItems` = các kỳ thi đã đủ bài.
+- Kỳ thi `byOpen` (TOEIC): mọi nút là "Hỏi lịch mở qua Zalo", popup chi tiết không có bảng giá (`ciSoon`), gói học dùng `moItemsOpen`, số bài học mẫu lấy từ app (`{so}`). `{duky}` trong `moItems` = các kỳ thi đã đủ bài.
 - Chữa bài với giáo viên là gói mua thêm: không viết như có sẵn trong lộ trình.
 - Từ khó trong Trang giới thiệu khóa (Mock, Mini Test, VSTEP.2, paraphrase) đổi sang tiếng Việt ở `stageTx`. Giờ làm việc chỉ hiện khi app có `CONTACT.hours` (`withHours`).
 - Link sang app trong lúc đã chọn lộ trình mang `?ky=&dau=&nen=&tuan=&gio=&nhip=` (app đọc ở `guest.js`); mới chọn kỳ thi thì chỉ `?ky=`.
@@ -57,11 +57,11 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 - **Kiểm tra trình độ là popup ngay trên web** (anh chốt 22/12/2026, không mở app): `levelTest` trong `site.js`, khung `[data-pt]`, chữ `pt*`. Đề ở `assets/data/kiem-tra-trinh-do.json` (sinh từ admin app, chỉ tải khi mở bài), xếp bậc bằng `App.goalTestLevel` chung với app. Làm xong tự đóng, ô trình độ đổi và sáng một lần, các câu khác giữ nguyên. Bài dở và kết quả nhớ theo kỳ thi trong phiên (`sessionStorage`, khóa `itts-web-test`).
 - **Chưa chọn trình độ thì chưa hiện con số nào** (`.pl-wait`). Cách học, Mentor, Đổi số tháng nằm trong `details.pl-more`; mục Mentor đang tích thì ô tự mở.
 - **Tốc độ học (23/12/2026):** nút `data-k=pace` do `spPaint` vẽ từ `R.speeds`, ẩn khi chỉ có một tốc độ. Khóa có `GOAL.paceNeed` thì hỏi khách đã đủ điểm chưa (`[data-pl=spa]`) rồi mới tính. Tên, điều kiện, câu hỏi sửa ở admin app. Cấp tốc là lớp: nút chính hỏi lịch lớp (`btnCls`), ẩn học thử và cách học.
-- **Chương trình từng tốc độ (23/12/2026):** nút Xem N buổi học ở mỗi chặng và So sánh dưới câu tốc độ (`data-cur`) mở hộp `[data-cur-pop]`. Danh sách buổi ở `assets/data/chuong-trinh.json` (`build.js` ghi từ `D.curricula`, `sync-from-app.js` chép từ app), chỉ tải khi mở. Chữ sửa ở admin app (`cur*`), buổi sửa ở admin app › Soạn bài. Kiểm: `scripts/kiem-tra-toc-do.js`.
+- **Chương trình từng tốc độ (23/12/2026):** nút Xem N bài học ở mỗi chặng và So sánh dưới câu tốc độ (`data-cur`) mở hộp `[data-cur-pop]`. Danh sách bài học ở `assets/data/chuong-trinh.json` (`build.js` ghi từ `D.curricula`, `sync-from-app.js` chép từ app), chỉ tải khi mở. Chữ sửa ở admin app (`cur*`), bài học sửa ở admin app › Soạn bài. Kiểm: `scripts/kiem-tra-toc-do.js`.
 - **Khuyến nghị tốc độ (23/12/2026):** câu gợi ý, số giờ ít nhất khi chưa kịp ngày thi và nút nhận mức giờ (`data-pl=rec`, `data-pl=minb`) đều lấy từ `App.goalSay(R, GOAL)` trong `goal-calc.js` của app, chữ sửa ở **admin app**. Không tính riêng trong `site.js`. Kiểm: `scripts/kiem-tra-lo-trinh.js`. Thi quá gấp (`R.adv.kind` là short, none hoặc hopeless) thì Tư vấn qua Zalo là nút chính, Đăng ký lộ trình là nút phụ.
 - `st.pick` là đầu ra khách tự chọn, `st.goal` là đầu ra công thức trả về: chỉ khác nhau khi trình độ đã bằng hoặc cao hơn mức khách chọn, và phải nói ở `[data-pl=up]`.
 - **Một nguồn số như app (22/12/2026):** số tuần = `R.ownW` ở đúng số giờ khách chọn, số tháng = `R.needMonths` (số tháng lịch nhỏ nhất đủ số tuần đó, không cộng tuần ôn), kịp hay trễ so `ownW` với ngày thi (`KD`). Thanh giờ học dừng ở `GOAL.mHpdCap`. Không dùng `R.weeks`, `R.useD` cho phần tự học.
-- **Số liệu phải khớp:** `scripts/kiem-tra-lo-trinh.js` (chạy trong `kiem-tra.js`) quét hơn 8.000 tổ hợp câu trả lời, so số giờ, buổi, tuần, tháng, giá, câu kết luận. Thêm câu hay con số nào vào form thì thêm phép so vào đó.
+- **Số liệu phải khớp:** `scripts/kiem-tra-lo-trinh.js` (chạy trong `kiem-tra.js`) quét hơn 8.000 tổ hợp câu trả lời, so số giờ, bài học, tuần, tháng, giá, câu kết luận. Thêm câu hay con số nào vào form thì thêm phép so vào đó.
 - Link sang app trong lúc tư vấn: nhãn phải có chữ "app", và `site.js` tự kèm câu trả lời (`?ky=&dau=&nen=&tuan=&gio=&nhip=`) để khách không phải chọn lại.
 - Trang chủ hiện mọi kỳ thi, trang kỳ thi chỉ kỳ thi đó, landing chung chỉ `BASE`. Mục thêm đang tắt hoặc "Sắp có" không lên web.
 - Nút gửi mang `cta._plan` = { name, sub, price, base, months, note }; popup đọc khi `data-pop="lt"` (`lpKind='lt'`, class `lp-plan`).
@@ -78,7 +78,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`, số cuối là chiều cao tối đa), ở ba bước trang chủ nằm trong khung điện thoại `.gd-cut` (repo app docs/10 mục 55), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
 - **Màn đầu gọn (anh chốt 22/12/2026)**: chỉ một tiêu đề tối đa 2 dòng trên máy tính, một dòng phụ (khoảng 50 chữ cái), hai nút. Ô `eyebrow` và `checks` để trống, `render.js` tự ẩn; cần nói thêm thì đưa xuống khối dưới, không nhồi lại. Áp cho trang chủ, 3 trang kỳ thi, 5 landing, không có câu bé nói cạnh ảnh; cả `LAN_DEF` trong `render.js`. Giá trong dòng phụ dùng `{giaThang}`. Từ khóa dài nằm ở title, description. Landing v1: ba lời cam kết (`trustItems`) nằm dưới dải số liệu.
 - **Nhãn nhỏ trên tiêu đề** (`eyebrow`) mọi khối để trống (điền thì vẫn hiện). Tiêu đề khối căn trái.
-- **Dải số liệu** (`statsBar`) chỉ đếm buổi đã mở trên app (`openSes`), không chạy số từ 0.
+- **Dải số liệu** (`statsBar`) chỉ đếm bài đã mở trên app (`openSes`), không chạy số từ 0.
 - **Điện thoại**: khối ít quan trọng để `mobile: "fold"` thành một hàng tiêu đề có mũi tên; thẻ khóa ẩn đoạn mô tả (đọc ở Xem chi tiết); chỗ bấm cao ít nhất 44px.
 - **Tên nút**: "Tư vấn qua Zalo" (mở khung tóm tắt, rồi khách mở Zalo), "Đăng ký học" (mở popup), "Làm thử vài câu".
 
@@ -89,19 +89,19 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Chọn kỳ thi** nằm ngay dưới màn đầu trang chủ. Bỏ hàng số liệu.
 - **Form Tư vấn lộ trình:** trình độ là hàng nút `.pl-lv` (ô `select` vẫn có, ẩn, giữ dữ liệu); chưa chọn thì cột kết quả là bé và câu mời (`.pl-be`).
 - **Landing:** bỏ thẻ cắt cận đè lên ảnh; v3 màn đầu có Tư vấn lộ trình là nút chính, Đăng ký là nút phụ.
-- Biến `{openSes}` dùng được trong dải số liệu: số buổi đang mở thật trên app.
+- Biến `{openSes}` dùng được trong dải số liệu: số bài đang mở thật trên app.
 - Màn rộng từ 1500px: khung nội dung 1320px.
 - Soi bố cục: chạy `scripts/bo-cuc.js` của repo app với `WEB=http://localhost:8799/`, rồi đưa người chấm chỉ xem ảnh (docs/14 mục 4 của repo app).
 
 ## Cùng kiểu với app, gọn trang kỳ thi (23/12/2026)
 
 - **Nút theo app**: bo góc 12px, cạnh đáy đậm, nhấn thì lún (cụm "Cùng kiểu với app" cuối `site.css`). App đổi `.btn`, `.b-r` thì sửa cụm này.
-- **Kết quả tư vấn**: `.pl-big` là số tuần (điểm nhìn chính, kèm "nếu học N giờ mỗi ngày"), một câu khuyên, từng chặng kèm số buổi, giá, một nút chính. Chưa có lịch thì ẩn câu khuyên vì trùng số to. Câu gợi ý từ 2 tháng nói vì sao (`moSugWhy`, `moFarWhy`, `moOpenWhy`).
+- **Kết quả tư vấn**: `.pl-big` là số tuần (điểm nhìn chính, kèm "nếu học N giờ mỗi ngày"), một câu khuyên, từng chặng kèm số bài, giá, một nút chính. Chưa có lịch thì ẩn câu khuyên vì trùng số to. Câu gợi ý từ 2 tháng nói vì sao (`moSugWhy`, `moFarWhy`, `moOpenWhy`).
 - **Trình độ bằng hoặc cao hơn đầu ra** thì ẩn nút (`lvPaint`), ô chọn gốc vẫn đủ.
 - **Thẻ chặng**: ô trái là số thứ tự chặng (`goalTag`), không lặp đầu ra.
 - **Trang kỳ thi**: đội ngũ chỉ ảnh, tên, điểm (`teamSec(true)`), các cơ sở xem ở trang chủ (`doi-ngu.moreEx`).
 - **Nút nổi**: biểu tượng Zalo (bé là trợ lý trong app); trên điện thoại tự ẩn khi đè lên chữ.
-- **TOEIC**: 45 phút là video, form tính 2 giờ mỗi buổi gồm bài luyện (`hoursPerSession` của app).
+- **TOEIC**: 45 phút là video, form tính 2 giờ mỗi bài học gồm bài luyện (`hoursPerSession` của app).
 - **Cần người thật**: giờ làm việc cụ thể của tư vấn viên (chưa có trong cấu hình), giáo viên có chứng chỉ hay kinh nghiệm dạy VSTEP, APTIS, TOEIC.
 
 ## Bán theo tháng (22/12/2026)
@@ -117,14 +117,14 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 | Chặng thay tên khóa | `stageOf`, `cName`, `stageTx` |
 | Popup: đầu ra, số tháng, Mentor | `moQ2`, `moPane` trong `render.js`; `lpGoal`, `lpMo`, `buyKind` trong `site.js`; chữ `leadPop.mo*`. Mọi `data-pop` cũ (`le`, `full`, `fullm`, số) đều đổi về gói tháng |
 | Số tháng gợi ý, thanh kéo | `goalCalc` trả `needMonths`; `[data-pl=mobox]`, `st.plan = 'mo:N'`; chữ `sections.lap-lo-trinh.mo*` |
-| Chặng chưa mở đủ buổi | `planData.soon` (từ `courses[].open`): hiện `openNote`, nút đổi thành `btnOpen` |
+| Chặng chưa mở đủ bài học | `planData.soon` (từ `courses[].open`): hiện `openNote`, nút đổi thành `btnOpen` |
 | Khối Khả năng đạt ở kết quả tư vấn | `App.goalOdds` (goal-calc.js chép từ app), vẽ ở `site.js` (`data-pl=odds`). Số ở admin app › Trang chọn lộ trình › Khả năng đạt; còn là số tạm mà app đang bán thật thì không hiện % |
 | Early bird cho gói tháng | `early.moPct` (admin app) hoặc `earlyWeb.moPct` (Web tự đặt): giảm thêm theo %. Trống thì không hiện Early bird. Chữ: `textMo`, `btnMo` của app, ô `earlyWeb.text`, `earlyWeb.btn` có chữ thì dùng ô đó. `kiem-tra.js` không bật Early bird; đổi công thức thì so với `A.early`, `A.earlyBundle` trong `account.js` của app |
 | Biến chữ | `{giaThang}` `{giaThangMin}` `{gia3}` `{gia6}` `{gia12}` `{giamThang}` `{giamMax}` `{thangMax}` `{thangMentor}` `{giaMentor}` `{mentorNgay}` `{mentorTuan}` `{mentorMonth}` `{goiThi}` `{goiChung}` `{goiRieng}` `{goalNames}` |
 
 **Tư vấn qua Zalo (anh chốt 22/12/2026):** nút có `data-pop=""` hoặc `data-pop="tv"` **chỉ mở khung tóm tắt** `[data-zl]` và chép sẵn; Zalo chỉ mở khi khách bấm nút `[data-zl-go]` trong khung (Zalo không nhận tin điền sẵn qua link). Mọi link Zalo khác cũng qua khung này; form lỗi cũng không tự nhảy sang Zalo. **Tin viết như người thật nhắn (anh 23/12/2026):** `zlJoin` ghép lời chào, câu hỏi, một đoạn kể ngắn, câu nhờ; mỗi phần tử là một mệnh đề (`zx`), vế nối vào câu trước dùng `zm`. Không nhãn, gạch đầu dòng, "Xem tại". Cùng cách với `A.zaloMsg` của app (docs/02, docs/12 repo app). Khách chưa tự chọn thì không ghi số tháng, giá, câu trả lời mặc định vào tin. Lời dẫn: `zlP` điện thoại, `zlPc` máy tính. `kiem-tra.js` kiểm các luật này. Code: `zlMsg`, `zlCopy`, `zlOpen` trong `site.js`; mỗi khối có thể chọn gói (Tư vấn lộ trình, thanh tháng) gắn `box._zl` trả các mệnh đề, khối vừa dùng ghi vào `zlLast`. Chữ: `leadPop.zl*`. `tv` thêm dòng hỏi lịch mở bài. Nút mua (`mo`, `lt`, `fullm`) vẫn mở popup để lại tên, số Zalo. Form cuối trang vẫn gửi về máy chủ, ghi chú kèm tóm tắt. Người bấm Zalo KHÔNG có trong Yêu cầu tư vấn, chỉ đếm ở GA4 (`contact`, method Zalo).
 
-**Kỳ thi chưa mở đủ buổi:** nút chính là Hỏi lịch mở (Zalo), không nói Kịp, không hiện %, không hứa số đề.
+**Kỳ thi chưa mở đủ bài học:** nút chính là Hỏi lịch mở (Zalo), không nói Kịp, không hiện %, không hứa số đề.
 
 Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-VSTEP, "một khóa": `kiem-tra.js` chặn hai cụm đầu.
 
@@ -139,7 +139,7 @@ Danh sách kỳ thi: `EXS` trong `render.js` (và `EXS` trong `assets/admin/admi
 | Việc | Ở đâu |
 |---|---|
 | Giá riêng của một kỳ thi (TOEIC) | App: `priceBy` trong `A.APP_PLANS`; web chép sang `plans[].by`. `render.js`: `priceEx`, `PLANS(ex)`, `B0(ex)`, `BM(ex)`; `OWNP` = kỳ thi có giá riêng, `BASE` = kỳ thi dùng giá chung. `site.js`: `setOf`, `ebP` (Early bird giảm cùng số tiền cho mọi kỳ thi, như app) |
-| Kỳ thi đang mở dần | `exams.<kỳ thi>.byOpen`: thẻ khóa ghi "Đã mở {so}/{tong} buổi" hoặc "Sắp mở", nút "Hỏi lịch mở khóa", popup nhắc trước khi gửi, JSON-LD `PreOrder`. Số buổi: `courses[].open` (app đang có) |
+| Kỳ thi đang mở dần | `exams.<kỳ thi>.byOpen`: thẻ khóa ghi "Đã mở {so}/{tong} bài" hoặc "Sắp mở", nút "Hỏi lịch mở khóa", popup nhắc trước khi gửi, JSON-LD `PreOrder`. Số bài: `courses[].open` (app đang có) |
 | Chữ chung nhưng một kỳ thi cần câu khác | `exams.<kỳ thi>.over` = danh sách `{ k: đường dẫn chữ chung, v: câu riêng, n: tên gợi nhớ }`, `examPage` thay tạm lúc dựng trang đó |
 | Ẩn khối trên một trang kỳ thi | `exams.<kỳ thi>.hide` (mã khối trong `sections`); câu hỏi đáp chung: ô `skip` |
 | Khối Video giới thiệu (trang chủ, trang kỳ thi, landing) | `videos.*` trong `noi-dung.json`, `phimSec`, `lanVideo` trong `render.js`, `.vd` trong `site.css`, `[data-vd]` trong `site.js`; `docs/video.md` |

@@ -4,7 +4,7 @@
   { "name": "generate_lead", "note": "Gửi form đăng ký tư vấn thành công (popup hoặc form cuối trang). Sự kiện chính, dùng làm chuyển đổi quảng cáo." },
   { "name": "contact", "note": "Bấm nút mở Zalo thật (trong khung tóm tắt), gọi hotline, Messenger, fanpage, liên kết trong nút liên hệ nổi, hoặc mở Zalo từ form lỗi." },
   { "name": "consult_open", "note": "Bấm nút tư vấn: mở khung tóm tắt, chưa sang Zalo. So với contact (channel zalo) để biết bao nhiêu người dừng ở khung." },
-  { "name": "select_content", "note": "Bấm Mở app học hoặc Học thử Buổi 1." },
+  { "name": "select_content", "note": "Bấm Mở app học hoặc Học thử Bài 1." },
   { "name": "try_demo", "note": "Học thử trên web: bắt đầu, làm xong, hết lượt." },
   { "name": "view_item", "note": "Mở popup Chi tiết khóa trên thẻ khóa (trang kỳ thi, landing); method = tên khóa. Đo mức quan tâm từng khóa, không phải chuyển đổi." }
  ],

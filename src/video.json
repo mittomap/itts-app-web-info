@@ -6,7 +6,7 @@
    "cau": [
     "Đề thi thử APTIS có đủ 5 phần thi.",
     "Vào thi là đồng hồ chạy.",
-    "Mỗi buổi có phần ngữ pháp kèm câu làm ngay.",
+    "Mỗi bài có phần ngữ pháp kèm câu làm ngay.",
     "Chọn sai, app giải thích vì sao.",
     "Đặt ngày thi, app chia việc đến hôm đó.",
     "Mở app là biết hôm nay làm gì.",
@@ -34,11 +34,11 @@
    }
   },
   "buoi-hoc": {
-   "ten": "Một buổi học trên app",
-   "o": "Landing một buổi học",
+   "ten": "Một bài học trên app",
+   "o": "Landing một bài học",
    "cau": [
     "Từ mới có tranh và ví dụ, bấm để xem nghĩa.",
-    "Trong buổi học, bạn làm từng câu một.",
+    "Trong bài học, bạn làm từng câu một.",
     "Chọn sai, app chỉ câu đúng và giải thích vì sao.",
     "Câu nào sai, app ghi vào sổ kèm giải thích.",
     "Bạn mở sổ ra và làm lại câu đó.",
@@ -104,7 +104,7 @@
     "The Tutors là app luyện VSTEP, APTIS, TOEIC.",
     "Bạn thi gì, cần mức nào, đang ở đâu?",
     "App tính ngay số tuần và từng chặng.",
-    "Trong buổi học, bạn làm từng câu một.",
+    "Trong bài học, bạn làm từng câu một.",
     "Chọn sai, app chỉ câu đúng và giải thích vì sao.",
     "Thi xong, Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.",
     "Chưa có tài khoản, bạn vẫn xem thử được.",
@@ -289,16 +289,16 @@
    ]
   },
   "lam-cau-aptis": {
-   "ten": "Làm một câu trong buổi học APTIS",
+   "ten": "Làm một câu trong bài học APTIS",
    "cau": [
-    "Mỗi buổi có phần ngữ pháp *kèm câu làm ngay*.",
+    "Mỗi bài có phần ngữ pháp *kèm câu làm ngay*.",
     "Chọn sai, app *giải thích vì sao*."
    ]
   },
   "lam-cau": {
-   "ten": "Làm một câu trong buổi học, bé giải thích ngay",
+   "ten": "Làm một câu trong bài học, bé giải thích ngay",
    "cau": [
-    "Trong buổi học, bạn làm *từng câu một*.",
+    "Trong bài học, bạn làm *từng câu một*.",
     "Chọn sai, app chỉ câu đúng và *giải thích vì sao*."
    ]
   },
