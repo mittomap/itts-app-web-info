@@ -5,7 +5,7 @@
   "gio": 21,
   "mayChu": true,
   "chuanBi": [
-    "localStorage['itts-mq-consent']=JSON.stringify({at:Date.now(),v:1})",
+    "localStorage['itts-mq-consent']=JSON.stringify({at:Date.now(),v:2})",
     "#/hoi-mentor"
   ],
   "mo": ".card:has(button:has-text('Nhắn câu hỏi'))",
