@@ -85,7 +85,7 @@ Web đang chạy luôn được giữ nguyên khi máy chạy tự động lỗi
 | 🔴 Sao lưu lỗi | Không sao lưu hoặc không khôi phục thử được | Actions › Sao lưu database web › mở lượt đỏ xem dòng báo; thường do đổi secret `URL_DATABASE` hay `BACKUP_PASSPHRASE` |
 | 🔴 Phiên bản Node đã hết hỗ trợ | Vercel sẽ chặn đăng bản mới (web đang chạy vẫn sống) | Cần dev, mục 5 "Nâng Node" |
 | 🟡 Lượt Actions đỏ | Một lượt tự động lỗi, web giữ bản cũ | Actions › mở lượt đỏ. Thường tự hết ở lượt sau; lặp lại nhiều ngày thì gọi dev |
-| 🟡 Vercel: token không mở được project | `VERCEL_TOKEN` hết hạn hoặc bị thu hồi | Tạo token mới (mục 4, Mỗi năm). Chưa làm thì web vẫn chạy nhưng không đăng bản mới |
+| 🟡 Vercel: token không mở được project | `VERCEL_TOKEN` hết hạn hoặc bị thu hồi. Lượt đăng đã tự hỏi lại 5 lần; nhật ký ghi mã lỗi và `tokenHong` (true = token hỏng thật) | Tạo token mới (mục 4, Mỗi năm). Chưa làm thì web vẫn chạy nhưng không đăng bản mới |
 | 🟡 Lỗ hổng mức cao trong thư viện | Có lỗi bảo mật đã biết trong `pg` | Báo dev, mục 5. Không tự cập nhật |
 
 **Khôi phục database từ bản sao lưu:** xem `docs/bao-mat.md`, mục Vận hành.

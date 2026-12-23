@@ -59,7 +59,7 @@
   const ngayVN = (at) => new Date(at + 7 * 36e5).toISOString().slice(0, 10), laNgay = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '').trim());
   const mocs = (c) => [...new Set(String(c.marks == null ? '' : c.marks).split(/[^\d]+/).map(Number).filter((m) => m > 0))].sort((a, b) => a - b);
   A.campMarks = mocs;
-  A.campLive = (exam, at) => { if (at === 0) return []; const d = ngayVN(at || A.priceAt || Date.now()); return (A.CAMPS || []).filter((c) => c && c.on !== false && laNgay(c.from) && laNgay(c.to) && d >= c.from.trim() && d <= c.to.trim() && num(c.pct, 0) > 0 && mocs(c).length && (!exam || !String(c.exams || '').trim() || String(c.exams).toUpperCase().split(/[\s,;]+/).some((e) => A.goalPack(A.GOAL || {}, exam).includes(e) || e === String(exam).toUpperCase()))); };
+  A.campLive = (exam, at) => { if (at === 0) return []; const d = ngayVN(at || A.priceAt || Date.now()); return (A.CAMPS || []).filter((c) => c && c.on !== false && laNgay(c.from) && laNgay(c.to) && d >= c.from.trim() && d <= c.to.trim() && num(c.pct, 0) > 0 && mocs(c).length && !(c.renew === false && exam && typeof A.campGh === 'function' && A.campGh(exam)) && (!exam || !String(c.exams || '').trim() || String(c.exams).toUpperCase().split(/[\s,;]+/).some((e) => A.goalPack(A.GOAL || {}, exam).includes(e) || e === String(exam).toUpperCase()))); };
   /* price: giá bán lúc at (đã gồm chiến dịch nếu đúng mốc); was: giá thường; camp: chiến dịch đang áp cho số tháng này. Ưu đãi chỉ áp khi thật sự thấp hơn giá thường; nhiều chiến dịch trùng ngày thì lấy giá thấp nhất */
   A.goalMonthPrice = (G, n, exam, goal, at) => { n = Math.max(1, Math.round(num(n, 1))); G = G || {}; const b = mBase(G, exam, goal), was = lenDan(b, n, (i) => mOff(G, i)); let price = was, camp = null;
     A.campLive(exam, at).forEach((c) => { if (!mocs(c).includes(n)) return; const v = Math.round(b * n * (1 - clamp(num(c.pct, 0), 0, 90) / 100) / 100) * 100; if (v < price) { price = v; camp = c; } });
@@ -213,7 +213,9 @@
     /* Gói gợi ý chọn theo TỔNG tiền sau khi cộng phần thêm (vd. Trọn bộ + Mentor có thể rẻ hơn 2 khóa lẻ + Mentor riêng) */
     const costOf = (p, picks) => { const L = addonList(B, p.id); return p.price + picks.map((id) => L.find((a) => a.id === id)).filter((a) => a && !a.soon).reduce((t, a) => t + addonPrice(a, p.id, p.price).price, 0); };
     const fitPL = PL.filter((p) => p.cls || p.months * MW >= need0);
-    const sug = MO ? PL[needM - 1] : (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
+    /* Đang có chiến dịch mà mốc dài hơn lại rẻ hơn số tháng cần học: gợi ý thẳng mốc đó (23/12/2026). needMonths vẫn là số tháng cần, sugMonths là số tháng app gợi ý mua */
+    const upM = MO && needM ? A.campBetter(needM, exam, (m) => (typeof A.moPay === 'function' ? A.moPay(A.goalMonthPrice(G, m, exam, goal)) /* web: giá đã trừ Early bird như trên màn */ : (PL[m - 1] || {}).price), PL.length) : null, sugM = upM ? upM.m : needM;
+    const sug = MO ? PL[sugM - 1] : (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
       .sort((a, b) => a.t - b.t || (b.p.bundle ? 1 : 0) - (a.p.bundle ? 1 : 0)).map((x) => x.p)[0] || pickPlan(PL, need0);
     const plan = PL.find((p) => p.id === ans.plan) || sug;
     if (MO && W && plan && plan.months) WS = Math.min(W, Math.floor(Math.max(plan.months, needM) * MW + haveD / 7));
@@ -263,7 +265,7 @@
       adv, minH: !B.cs.length ? 0 : B.cl ? STOPS.find((x) => x >= needOf(pace) - 1e-9) || CAP : minOf(pace), speeds, paceLegs: B.cs.length > 1 && speeds.length < 2 && (D.COURSES || []).some((c) => c && c.exam === exam && c.altOf && c.cur !== false && B.cs.some((x) => x.id === c.altOf)) /* đi liền nhiều chặng thì chỉ có Bình thường, dù từng chặng có tốc độ khác */, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
       total: P.total, weeks: P.weeks, recD: P.recD, useD: P.useD, pct: P.pct, pctSoon: Ps ? Ps.pct : null, pct0: base0.pct, ifMore, hopeless, fitW,
       plans: PL, plan, suggestedPlan: sug && sug.id, planPrice, addons: rows, steps, picks: chosen, auto, own: own || !!(ans.plan && sug && ans.plan !== sug.id),
-      totalPrice: planPrice + addCost, soonOn, cart, kind, tag, byMonth: !!MO, needMonths: needM,
+      totalPrice: planPrice + addCost, soonOn, cart, kind, tag, byMonth: !!MO, needMonths: needM, sugMonths: sugM,
       planShort: plan && !plan.cls && plan.months && P.weeks + (W ? 0 : BUF) > plan.months * MW ? Math.ceil((P.weeks + (W ? 0 : BUF)) / MW - plan.months) : 0 /* lộ trình dài hơn hạn gói: số tháng phải gia hạn thêm */
     };
   };
