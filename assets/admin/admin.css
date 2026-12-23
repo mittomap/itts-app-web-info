@@ -197,7 +197,7 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 /* Audit 13/12: số liệu Bảng điều khiển trên điện thoại 2 ô một hàng (trước đây 10 ô xếp dọc, phải cuộn rất dài) */
 @media (max-width:640px){.qtr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qtr-stat{padding:10px 12px}}
 
-/* Sổ tay bằng ảnh: núm ẩn menu trái để đọc rộng (vẽ ở app.css .gb-grip) */
+/* Sổ tay bằng ảnh: tai ẩn menu trái để đọc rộng (vẽ ở app.css .gb-grip) */
 .qtr-content .gb-grip{--sbw:260px}
 @media (min-width:1001px){
   .gb-wide #admin:has(.gb){grid-template-columns:minmax(0,1fr)}
@@ -525,11 +525,11 @@ html.mq-dk-drag,html.mq-dk-drag *{cursor:var(--mqdkcur,grabbing)!important;user-
 html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 @media (max-width:900px){.mq-dk-top{height:44px}.mq-dk-b{height:36px}.mq-dk-h.ne,.mq-dk-h.nw,.mq-dk-h.se,.mq-dk-h.sw{width:32px;height:32px}.mq-dk-h.sw::after{left:15px;bottom:15px}}
 .mqs-side{position:relative;flex:0 0 var(--mqsw,400px);width:var(--mqsw,400px);min-width:0;display:flex;flex-direction:column;gap:16px}
-.mqs-side .l-grip{left:-15px;right:auto}
-.mqs-min .mqs-side{flex-basis:14px;width:14px}
+.mqs-side .l-grip{left:-18px;right:auto}
+.mqs-side .l-grip::before{left:6px}
+.mqs-min .mqs-side{flex-basis:14px;width:14px;align-self:stretch}
 .mqs-min .mqs-side>:not(.l-grip){display:none}
 .mqs-min .mqs-side .l-grip{cursor:w-resize}
-.mqs-min .mqs-side .l-grip i{height:44px;border-color:#94A3B8}
 .mqs-main .mqh-zslot{min-height:420px}
 @media (max-width:900px){.mqs-grid2{flex-direction:column}.mqs-main{position:static;width:100%}.mqs-side{flex-basis:auto;width:100%}.mqs-min .mqs-side{width:100%}.mqs-min .mqs-side>:not(.l-grip){display:flex}}
 /* Chuông gọi Mentor: có học viên chờ mà chưa vào phòng Mentor / đang ngưng nhận; trình duyệt tắt tiếng (cùng màu với .er-alert) */
