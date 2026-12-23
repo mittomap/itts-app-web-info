@@ -61,6 +61,11 @@
       "sau": 0.6
     },
     {
+      "chi": "doc",
+      "doi": ".rl-col-p mark",
+      "toiDa": 3
+    },
+    {
       "nhin": ".rl-col-p mark, .rl-col-p .rl-on, .rl-col-p .hl",
       "phong": 1.7,
       "chi": "ngang"

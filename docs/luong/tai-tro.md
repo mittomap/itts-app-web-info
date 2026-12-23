@@ -52,6 +52,8 @@ Mã đã giữ chỗ mà quá hạn mã thì hết hạn như mã thường, su�
 Một số điện thoại chỉ là của một trưởng nhóm. Hết phân công thì hết quyền xem và thu hồi mã của câu lạc bộ đó.
 
 ## Hai trường demo
+Dữ liệu (23/12/2026): `G` là phần gốc, `G2` là phần thêm để trang trưởng nhóm có đủ tình huống: kích hoạt VSTEP, APTIS, chưa gửi, đang tạo tài khoản, chưa chọn khóa, sắp hết hạn mã, hết hạn mã, thu hồi, hết hạn học. Tên, số đều đặt ra, không có tài khoản trên app. Máy chủ đã có demo cũ thì `seedThem` thêm `G2` một lần (cài đặt `demo_ban` = 2; lần sau thêm nữa thì tăng số này), chỉ thêm, không đổi trạng thái mã đang có. Mã demo chưa ai đụng (`mau` còn khớp `dauMau`) mỗi ngày tự dời mốc thời gian theo ngày thật (`doiMau`, cài đặt `demo_ngay`), nên mở lúc nào cũng đủ tình huống. Nhãn trạng thái dùng chung trang trưởng nhóm và Quản trị web: `F.tt` trong `chung.js`. Trang trưởng nhóm ghi khóa và ngày học hết (`F.hocDen`: ngày mở khóa cộng số tháng), thanh suất tách đã / chưa kích hoạt.
+
 Văn Hiến, Văn Lang (`DEMO` trong `server/tai-tro.js`): tên, số đặt ra, mỗi trường ba câu lạc bộ. Mã trưởng nhóm in ngay trên trang để bấm là điền, nên **ai mở trang cũng lấy được mã thật của hai trường này**. Trước khi bán thật: Quản trị web › Tài trợ thành viên › Cài đặt, xóa từng trường demo và tắt nút điền mã (Chữ và đường dẫn). Xóa demo chỉ xóa bản ghi có dấu `demo`; câu lạc bộ, người, mã thật tạo thêm trong trường đó vẫn còn. Tên trường chỉ hiện ở trang trưởng nhóm, voucher, Quản trị web; trang chặn Google (noindex, không vào sitemap).
 
 ## File
