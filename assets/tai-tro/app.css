@@ -64,7 +64,7 @@ p{margin:0}
 .end h3{font-size:30px;font-weight:700}
 .note{font-size:14px;padding:10px 14px;border-radius:10px;background:var(--grnT);color:var(--grnI);font-weight:500}
 .dlg{border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6;background:var(--soft2)}
-.dlg b{color:var(--grnI)}
+.dlg:not([role=dialog]) b{color:var(--grnI)}
 .path{display:flex;flex-direction:column;gap:12px}
 .sent{font-size:17px;padding:10px 16px}
 .pic>div{width:220px}

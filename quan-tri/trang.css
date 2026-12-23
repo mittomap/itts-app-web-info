@@ -995,7 +995,7 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .field input,.field select{height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:15px}
 .tag.up{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 12px}
 .dlg{border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6;background:var(--soft2)}
-.dlg b{color:var(--grnI)}
+.dlg:not([role=dialog]) b{color:var(--grnI)}
 .dlg{padding:10px 16px;gap:2px;font-size:15px;line-height:1.55}
 .exam .btn.b-r{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
 .exam .btn.b-r:hover{background:var(--ac);color:#fff}
