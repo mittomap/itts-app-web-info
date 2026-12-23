@@ -36,6 +36,7 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 |---|---|
 | Kỳ thi nào chung một học phí (hiện VSTEP và APTIS; TOEIC mua riêng) | Chỗ khai duy nhất: `mPacks` ở admin app. `packOf`, `packTx`, `packOut`, `moGroups`, `moNm`, `goiLine` trong `render.js`; biến chữ `{goiThi}` `{goiChung}` `{goiRieng}` |
 | Chiến dịch ưu đãi | HTML dựng sẵn và JSON-LD luôn ghi giá thường. `site.js` nhận `camps` trong `#eb-data` (và `CAMPS` trong `content-data.js` đang chạy của app), tự bật tắt theo ngày Việt Nam: `campBars` (dải ở Học phí), `campLine` (dòng dưới thanh số tháng), `moPr` (giá). Không cộng dồn Early bird, mã giới thiệu (trừ mã 100% hoặc chiến dịch bật `promo`) |
+| Gợi ý mốc ưu đãi | Form Tư vấn lộ trình đặt sẵn `R.sugMonths` (mốc dài hơn mà rẻ hơn số tháng cần `R.needMonths`), lý do do `campLine(..., need)` viết từ `campNeed` của app; chữ `moDu`, `moVua` ở `noi-dung.json` |
 | Mentor một ngày, tuần, tháng | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói) |
 | Học 1-1 | `tutorBlock` ngay dưới Học phí và ở landing Học phí; nút mở khung nhắn tư vấn viên với câu `ask` của app. Chưa có giá cho kỳ thi nào thì khối tự ẩn |
 | Trang tài trợ | `pack`, `gom`, `chon` trong `assets/tai-tro/chung.js`: hai kỳ thi cùng gói là một suất |
