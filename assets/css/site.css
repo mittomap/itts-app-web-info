@@ -29,6 +29,8 @@ h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:600;letter-spacing:-.01em}
 p{margin:0}
 ul{margin:0;padding:0}
 :focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+/* Vừa bấm bằng chuột, tay (site.js đặt .by-ptr) thì không bật khung quanh nút; đi bằng bàn phím mới hiện (giống app) */
+html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:none}
 .vh{position:absolute;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,3vw,32px)}
@@ -77,7 +79,7 @@ ul{margin:0;padding:0}
 .top.sc{border-bottom-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;height:72px}
 .logo{display:flex;align-items:center;flex:none}
-.logo img{height:52px;width:auto;aspect-ratio:320/164}
+.logo img{height:62px;width:auto;aspect-ratio:320/164}
 .foot .flogo{height:56px;width:auto;aspect-ratio:320/164}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
