@@ -107,6 +107,7 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 
 ## Khung hình và dữ liệu: rút từ các vòng chấm (23/12/2026)
 
+- Phụ đề và hình đổi cùng lúc: bước `cham`, `cuon`, `nhin` ngay sau `noi` thêm `"ngay": true`, không thì máy chờ người xem đọc hơn nửa câu rồi mới làm (thành ra chữ đi trước hình).
 - Cảnh mở phim cho thấy cả cửa sổ app khoảng 2 giây rồi mới phóng vào (bỏ `mo`, dùng `nhin` với `"ngay": true` sau câu phụ đề). Mở ngay bằng cận cảnh thì người xem không biết đang ở đâu.
 - Hai video không dùng chung cảnh nếu người xem dễ gặp cả hai: `vstep` giữ thi thử, chấm điểm, đọc hiểu; `buoi-hoc` giữ từ vựng (`tu-vung`), làm câu, sổ câu sai.
 - Tranh bài học lấy từ kho ảnh OLMS (máy quay chỉ cho tải ảnh). Ảnh trong màn không tải được thì cảnh báo hỏng, web giữ video cũ.

@@ -76,7 +76,7 @@
     },
     {
       "cham": ".afi-go",
-      "sau": 0.1
+      "sau": 0.9
     },
     {
       "doi": ".afi-new",
@@ -94,7 +94,8 @@
     },
     {
       "cham": ".afi-new [data-ttvc]",
-      "sau": 0.2
+      "sau": 0.2,
+      "ngay": true
     },
     {
       "doi": ".vc-img",

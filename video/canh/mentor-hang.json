@@ -94,7 +94,7 @@
       "bo": true
     },
     {
-      "noi": "Bấm *Vào phòng* là gặp Mentor."
+      "noi": "Tới lượt, bạn bấm *Vào phòng*."
     },
     {
       "nhin": ".dlg-mqcall",
@@ -111,8 +111,9 @@
       "tro": ".mqal-go"
     },
     {
-      "cho": 1.2
+      "cho": 0.6
     }
   ],
-  "an": ".mq-pk"
+  "an": ".mq-pk",
+  "kieu": "@media(max-width:759px){.topbar .brand-logo{width:auto}.topbar .brand-logo img{width:auto!important;height:40px!important}}"
 }

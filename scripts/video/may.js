@@ -140,11 +140,11 @@ async function chayCanh(browser, o) {
       const docXong = async () => { if (!noi) return; await cho(Math.max(0, noi.can - (t - noi.tu), .9 - (t - saoThaoTac))); };
       const ketCau = async () => { if (!noi) return; await docXong(); await S(() => SK.phude(null, false)); noi.den = t; phuDe.push(noi); noi = null; await cho(.3); };
       const docTruoc = async () => { if (noi && !noi.da) { noi.da = 1; await cho(noi.can * (dau && !phuDe.length ? .4 : .55) - (t - noi.tu)); } };
-      const tuTu = async (l) => { await docTruoc(); const r = await dua(l); const x = r.x + (r.w > 260 && r.h > 34 ? r.w * .8 : r.w * .5), y = r.y + Math.min(r.h / 2, 60);
+      const tuTu = async (l, ngay) => { if (!ngay) await docTruoc(); const r = await dua(l); const x = r.x + (r.w > 260 && r.h > 34 ? r.w * .8 : r.w * .5), y = r.y + Math.min(r.h / 2, 60);
         const xa = await S(([x, y, c]) => { const d = Math.hypot(x - SK.tro.x, y - SK.tro.y), s = Math.max(.42, Math.min(.95, .3 + d / 900)); SK.hienTro(1); SK.di(x, y, s, c); return s; }, [x, y, .09 * (lech = -lech)]); await cho(xa + .22); return [x, y]; };
       const buocs = {
         noi: async (b) => { await ketCau(); const can = L.giay(b.noi, kho) + (phuDe.length ? 0 : .5); await S((h) => SK.phude(h, true), chuHtml(b.noi)); noi = { chu: b.noi.replace(/\*/g, ''), tu: t, can }; },
-        cham: async (b) => { const l = await tim(b.cham); const [x, y] = await tuTu(l); await S(() => SK.bam()); await cho(.12);
+        cham: async (b) => { const l = await tim(b.cham); const [x, y] = await tuTu(l, b.ngay); await S(() => SK.bam()); await cho(.12);
           const loi = await l.evaluate((e, [x, y]) => { const d = document.elementFromPoint(x, y); if (!d || !(e.contains(d) || d.contains(e))) return d ? d.className || d.tagName : 'ngoài màn'; const o = { bubbles: true, cancelable: true, clientX: x, clientY: y, view: window, button: 0 }; for (const k of ['pointerdown', 'mousedown', 'pointerup', 'mouseup']) d.dispatchEvent(new (/^p/.test(k) ? PointerEvent : MouseEvent)(k, o)); (e.contains(d) ? d : e).dispatchEvent(new MouseEvent('click', o)); if (e.matches('input,textarea')) e.focus(); return ''; }, [x, y]);
           if (loi) throw new Error(`"${b.cham}" bị che bởi "${loi}"`); saoThaoTac = t;
           /* veDau: bấm xong app sang màn khác thì cắt thẳng về đầu trang, như một cú cắt cảnh */
@@ -153,7 +153,7 @@ async function chayCanh(browser, o) {
           else if (!ke || (!ke.cham && !ke.go)) { await cho(.35); await S(() => SK.hienTro(0)); }
           await cho(b.sau == null ? .75 : b.sau); },
         go: async (b) => { const l = await tim(b.go); await tuTu(l); await S(() => SK.bam()); await l.evaluate((e) => e.focus()); await cho(.3); let i = 0; for (const c of the(b.chu)) { await l.evaluate((e, c) => { const P = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement; Object.getOwnPropertyDescriptor(P.prototype, 'value').set.call(e, e.value + c); e.dispatchEvent(new InputEvent('input', { bubbles: true, data: c })); }, c); await cho([.07, .1, .05, .13, .08][i++ % 5] + (c === ' ' ? .06 : 0)); } saoThaoTac = t; await cho(.4); },
-        cuon: async (b) => { const l = await tim(b.cuon); await docTruoc(); await S(() => SK.hienTro(0)); await cuonToi(l, b.vi == null ? .18 : b.vi); saoThaoTac = t; await cho(.3); },
+        cuon: async (b) => { const l = await tim(b.cuon); if (!b.ngay) await docTruoc(); await S(() => SK.hienTro(0)); await cuonToi(l, b.vi == null ? .18 : b.vi); saoThaoTac = t; await cho(.3); },
         nhin: async (b) => { const l = await tim(b.nhin); if (!b.ngay) await docTruoc(); await S(() => SK.hienTro(0)); const r0 = await khungCua(l); if (r0.y < 0 || r0.y + Math.min(r0.h, K.cao * .7) > K.cao - (kho === 'doc' ? 80 : 0)) await cuonToi(l, .16); await may(await khungCua(l), b.phong); saoThaoTac = t; },
         /* Đưa con trỏ tới nhưng không bấm */
         tro: async (b) => { await tuTu(await tim(b.tro)); saoThaoTac = t; },

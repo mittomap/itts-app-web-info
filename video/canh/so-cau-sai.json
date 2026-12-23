@@ -19,15 +19,13 @@
       "thay": "Đáp án"
     },
     {
-      "cho": 1.6
-    },
-    {
       "noi": "Bạn mở sổ ra và *làm lại câu đó*."
     },
     {
       "cham": "[data-mk^=redo]",
       "veDau": "main .card.quiz",
-      "sau": 0.5
+      "sau": 0.5,
+      "ngay": true
     },
     {
       "cham": "button:has-text('baggage reclaim')",

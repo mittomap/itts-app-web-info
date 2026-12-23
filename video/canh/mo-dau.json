@@ -41,7 +41,10 @@
     },
     {
       "cham": "[data-gxon=A2]",
-      "sau": 0.4
+      "sau": 0.1
+    },
+    {
+      "noi": "App tính ngay *số tuần* và từng chặng."
     },
     {
       "nhin": ".gx-oout",
@@ -53,9 +56,6 @@
       "nhin": ".gx-oout",
       "ngay": true,
       "chi": "doc"
-    },
-    {
-      "noi": "App tính ngay *số tuần* và từng chặng."
     },
     {
       "thay": "tuần"
