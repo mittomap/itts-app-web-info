@@ -87,8 +87,10 @@ jobs:
           NEW=$(git -C _app rev-parse HEAD)
           OLD=$(node -e "try{console.log(require('./src/app-data.json').appCommit||'')}catch(e){console.log('')}")
           echo "App main: $NEW (lần trước: $OLD)"
+          # Ảnh cũ hơn app: có lần đẩy chỉ lấy dữ liệu (--chi-du-lieu) nên appCommit đã mới mà ảnh vẫn cũ
+          CU=$(node -e "const t=Object.values(require('./src/anh-chup.json').anh||{});console.log(t.length&&Math.min(...t)<+process.argv[1]?1:0)" "$(git -C _app log -1 --format=%ct)" 2>/dev/null || echo 1)
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.chi_dung }}" = "true" ]; then echo "mode=build" >> $GITHUB_OUTPUT
-          elif [ "$NEW" != "$OLD" ] || [ "${{ inputs.chup_lai }}" = "true" ]; then echo "mode=sync" >> $GITHUB_OUTPUT
+          elif [ "$NEW" != "$OLD" ] || [ "$CU" = "1" ] || [ "${{ inputs.chup_lai }}" = "true" ]; then echo "mode=sync" >> $GITHUB_OUTPUT
           elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.noidung.outputs.changed }}" != "true" ]; then
             # Lượt hằng ngày mà app và nội dung đều không đổi: KHÔNG dựng và đăng lại (ít lần đăng = ít dịp hỏng, docs/bao-tri.md)
             echo "mode=skip" >> $GITHUB_OUTPUT; echo "::notice::App và nội dung không đổi, giữ nguyên bản đang chạy trên web."
