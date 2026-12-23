@@ -1063,6 +1063,27 @@
     });
   }
 
+  /* ---------- Nút chữ i: mỗi gói người kèm làm được gì ----------
+     Chỉ hiện gói đang có trong danh sách của form (TOEIC không có gói chấm Viết, Nói). Đóng: X, Đã hiểu, bấm nền, Esc, nút Quay lại. */
+  $$('[data-adtip-pop]').forEach(function (back) {
+    var btn = $('[data-adtip]'), dlg = $('.dlg', back), hist = false; if (!btn) return;
+    var close = function (viaBack) { if (back.hidden) return; back.hidden = true; document.body.classList.remove('pop-on'); if (hist && !viaBack) try { if (history.state && history.state.adt) history.back(); } catch (x) { /* */ } hist = false; btn.focus({ preventScroll: true }); };
+    btn.addEventListener('click', function () {
+      var on = $$('[data-plad]').map(function (x) { return x.dataset.plad; });
+      $$('[data-tip]', back).forEach(function (x) { x.hidden = on.length > 0 && on.indexOf(x.dataset.tip) < 0; });
+      back.hidden = false; dlg.scrollTop = 0; document.body.classList.add('pop-on');
+      try { history.pushState({ adt: 1 }, ''); hist = true; } catch (x) { hist = false; }
+      dlg.focus({ preventScroll: true });
+    });
+    back.addEventListener('click', function (e) { if (e.target === back || e.target.closest('[data-adtip-x]')) close(); });
+    window.addEventListener('popstate', function () { close(true); });
+    document.addEventListener('keydown', function (e) {
+      if (back.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { var f = $$('button', dlg), a = f[0], z = f[f.length - 1], n = document.activeElement; if (e.shiftKey && (n === a || n === dlg)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && n === z) { e.preventDefault(); a.focus(); } }
+    });
+  });
+
   /* ---------- Chi tiết khóa (thẻ khóa ở trang kỳ thi, landing) ----------
      Bấm thẻ hoặc "Xem chi tiết" mở popup (điện thoại: trượt từ dưới lên). Đóng: nút X, bấm nền, Esc, nút Quay lại của điện thoại.
      "Đăng ký khóa này" trong popup đóng popup này rồi mở popup đăng ký đã chọn sẵn khóa. */
