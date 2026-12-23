@@ -799,3 +799,5 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 
 /* Câu nhỏ học viên phản ánh: tô nền để thấy ngay trong trình soạn */
 .st-child.rp-mark{background:var(--ambT);border-radius:14px;box-shadow:0 0 0 8px var(--ambT)}
+.mq-ansc{width:42%;min-width:min(380px,72vw)}.mq-ansc textarea{min-height:120px;resize:vertical;field-sizing:content;max-height:420px}
+.hwa-de{background:var(--qtr-soft,#F6F7F9);border-radius:12px;padding:12px 14px;margin:0 0 14px}
