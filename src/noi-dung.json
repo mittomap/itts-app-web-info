@@ -1437,6 +1437,10 @@
   {
    "t": "Xem lại câu sai trên điện thoại",
    "d": "Lọc câu còn sai, bấm Làm lại là mở đúng câu đó."
+  },
+  {
+   "t": "Thi thử có đồng hồ",
+   "d": "Đề đúng thứ tự các phần của APTIS, hết giờ là nộp."
   }
  ],
  "steps": [
@@ -2405,6 +2409,7 @@
   "desc": "Trang bạn tìm không có."
  },
  "ui": {
+  "toWeb": "Trang web The Tutors",
   "swipeHint": "Vuốt ngang để xem thêm",
   "vdTry": "Làm thử miễn phí",
   "vdLen": "Video dài {giay} giây, không có tiếng",

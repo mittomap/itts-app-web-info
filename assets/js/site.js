@@ -311,7 +311,7 @@
     var say = function (ok, extra) {
       var mood = ok ? (st.streak >= 3 ? 'combo' : 'ok') : 'sad';
       var svg = $('.say svg.mascot', fb); if (svg) { swapArt(svg, mood); svg = $('.say svg.mascot', fb); if (svg) svg.classList.add('wig'); } /* bé lắc nhanh một đợt theo câu trả lời */
-      var t = BD ? (ok ? (st.streak >= 3 ? line('combo') : line('ok')) : line('no')) : '';
+      var t = BD ? (ok ? (st.streak >= 3 ? line('combo') : line('ok')) : line('no')).replace(/([xX×])\s?\d+/, '$1' + st.streak) /* câu mẫu ghi sẵn x4: nói đúng số câu đang liền */ : '';
       $('[data-say]', fb).innerHTML = '';
       $('[data-say]', fb).appendChild(document.createTextNode(t ? t + (/[.!?…]$/.test(t) ? ' ' : '. ') : ''));
       if (extra) { var w = document.createElement('span'); w.innerHTML = extra; $('[data-say]', fb).appendChild(w); }
@@ -888,7 +888,7 @@
       if (MO) {
         $$('[data-lp-goal]', popEl).forEach(function (b) { if (!b.dataset.lpGoal) return; b.hidden = b.dataset.ex !== lpEx; b.setAttribute('aria-checked', String(lpKind === 'mo' && b.dataset.ex === lpEx && b.dataset.lpGoal === lpGoal)); });
         var mr = $('[data-lp-mor]', popEl); if (mr) { var q = moP(lpMo), w = ebMo(q.price); mr.value = lpMo; mr.style.setProperty('--p', (lpMo - 1) / Math.max(1, mr.max - 1) * 100 + '%'); $('[data-lp-mon]', popEl).textContent = lpMo + ' tháng'; mr.setAttribute('aria-valuetext', lpMo + ' tháng, ' + vndJ(w));
-          $('[data-lp-moi]', popEl).innerHTML = '<b>' + (w < q.price ? '<s>' + vndJ(q.price) + '</s> ' : '') + vndJ(w) + '</b>' + (isSoon() ? '' : ' · ' + esc(moHan(MO.fit, lpMo))); var hasPl = moFitTx($('[data-lp-fit]', popEl), MO.fit, lpMo, [lpEx], lpGoal, isSoon()), nt = $('[data-lp-monote]', popEl); if (nt) nt.hidden = hasPl; }
+          $('[data-lp-moi]', popEl).innerHTML = '<b>' + (w < q.price ? '<s>' + vndJ(q.price) + '</s> ' : '') + vndJ(w) + '</b>' + (isSoon() ? '' : ' · ' + esc(moHan(MO.fit, lpMo))); if (lpEx === '?') $('[data-lp-moi]', popEl).textContent = TX.pickExCart || ''; var hasPl = moFitTx($('[data-lp-fit]', popEl), MO.fit, lpMo, [lpEx], lpGoal, isSoon()), nt = $('[data-lp-monote]', popEl); if (nt) nt.hidden = hasPl; }
         var gf = popF.elements.goal; if (gf) gf.value = lpKind === 'lt' ? (planOf() || {}).goal || '' : lpKind === 'mo' && lpEx !== '?' ? lpGoal : '';
       }
       $$('.lp-chips', popEl).forEach(function (c) { c.hidden = c.dataset.ex !== lpEx; });
@@ -1195,7 +1195,7 @@
       /* Chưa nối máy chủ hoặc máy chủ không trả lời: chép nội dung, hiện khung kèm nút mở Zalo (không tự nhảy sang Zalo) */
       var toZalo = function () {
         var ZW = data.when, LM = lp && lp.leadNote && lp.leadNote() && lp.zlPlan ? lp.zlPlan().slice(data.plan ? 1 : 0) : [], ex = data.exam && /^[A-Z]+$/.test(data.exam) ? data.exam + (data.goal ? ' ' + data.goal : '') : '';
-        var msg = zlJoin([data.plan ? zx('zlBuy', { goi: lowF(data.plan) + owned.replace(/\.$/, '').replace(/^ /, '. ') + held.replace(/\.$/, '').replace(/^ /, '. ') }) : ex && !LM.length ? zx('zlWant', { dau: ex }) : LM.length ? '' : zx('zlNone'), data.promo ? '+' + zx('zlCode', { ma: data.promo }) : ''].concat(LM, [ZW && !LM.length ? (/\d/.test(ZW) ? zm('zlWhenLp', { khi: lowF(ZW) }) : zm('zlWhenNo')) : '', zx('zlMe', { ten: data.name, sdt: phone })]), data.plan ? zx('zlBuyEnd') : '', g('note'));
+        var msg = zlJoin([data.plan ? zx('zlBuy', { goi: lowF(data.plan) + owned.replace(/\.$/, '').replace(/^ /, '. ') + held.replace(/\.$/, '').replace(/^ /, '. ') }) : ex && !LM.length ? zx('zlWant', { dau: ex }) : LM.length ? '' : zx('zlNone'), data.promo ? '+' + zx('zlCode', { ma: data.promo }) : ''].concat(data.plan ? LM.filter(function (x) { return x.indexOf(zx('zlGoi', { goi: '' }).trim()) < 0; }) /* gói đã nói ở câu trên */ : LM, [ZW && !LM.length ? (/\d/.test(ZW) ? zm('zlWhenLp', { khi: lowF(ZW) }) : zm('zlWhenNo')) : '', zx('zlMe', { ten: data.name, sdt: phone })]), data.plan ? zx('zlBuyEnd') : '', g('note'));
         /* Chỉ báo "đã chép" khi chép được thật; chép không được thì mời bấm giữ đoạn tin để chép tay */
         var zt = $('.ld-zalo h3', f), copied = function (ok) { if (zt) zt.textContent = ok ? (zt.dataset.ok || zt.textContent) : (zt.dataset.no || 'Bạn chép đoạn tin dưới đây rồi dán vào Zalo nhé'); };
         if (zt && !zt.dataset.ok) zt.dataset.ok = zt.textContent;
