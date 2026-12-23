@@ -13,7 +13,7 @@
     }
   ],
   "chuanBi": [
-    "localStorage['itts-mq-consent']=JSON.stringify({at:Date.now(),v:1})",
+    "localStorage['itts-mq-consent']=JSON.stringify({at:Date.now(),v:2})",
     "#/hoi-mentor"
   ],
   "buoc": [

@@ -169,8 +169,8 @@
     /* Mentor mua thêm: một ngày, một tuần, một tháng (app: A.MENTOR_UNITS), cộng vào giá gói; mua nhiều hơn thì kéo số lượng ở Tư vấn lộ trình */
     const mRow = (u) => ((D.mentor || {}).rows || []).find((m) => m.unit === u) || null, moMentor = () => mRow('month') || ((D.mentor || {}).rows || [])[0] || null;
     let PRE = '';
-    /* Quà tặng theo app có thể về 0: bỏ vế "và 0 module tự chọn" / "0 buổi Mentor định hướng và" cho câu còn tự nhiên (dòng chỉ còn "Tặng 0 ..." thì checks ẩn) */
-    const gift0 = (t) => t.replace(/,?\s*(?:và|,)\s*0 (?:module tự chọn|buổi Mentor định hướng)/g, '').replace(/([Tt]ặng) 0 (?:buổi Mentor định hướng|module tự chọn) và /g, '$1 ');
+    /* Quà tặng theo app có thể về 0: bỏ vế "và 0 module tự chọn" / "0 ngày Mentor định hướng và" cho câu còn tự nhiên (dòng chỉ còn "Tặng 0 ..." thì checks ẩn) */
+    const gift0 = (t) => t.replace(/,?\s*(?:và|,)\s*0 (?:module tự chọn|(?:buổi|ngày) Mentor định hướng)/g, '').replace(/([Tt]ặng) 0 (?:(?:buổi|ngày) Mentor định hướng|module tự chọn) và /g, '$1 ');
     /* Khóa ghi cố định thời lượng buổi (admin app › Khóa học, vd VSTEP 2 giờ theo chính sách khóa): câu "khoảng {mins} phút" thành "2 giờ", khớp app */
     const fill = (s) => gift0(String(s == null ? '' : s).replace(/(?:khoảng |chừng |~)?\{mins\} phút/gi, (m) => (VARS.minsLen ? (m[0] === 'K' || m[0] === 'C' ? VARS.minsLen[0].toUpperCase() + VARS.minsLen.slice(1) : VARS.minsLen) : m)).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m)));
     const T = (s) => esc(fill(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => /^(https?:|mailto:|tel:|#|\/|\.\.?\/|[\w-]+\/)/i.test(h) ? `<a href="${h}">${t}</a>` : t); /* chỉ nhận link http(s), mailto, tel, #, đường dẫn trong web: chặn javascript: */
@@ -543,7 +543,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         ${mm ? `<div class="lp-q"><span class="lp-l"><i class="lp-n">4</i><span${K('leadPop.q3')}>${T(Q.q3 || 'Thêm Mentor?')}</span>${TAM(mm)}</span>${seg('data-lp-mt', [['0', T(Q.mNo || 'Không cần'), '', true]].concat(D.mentor.rows.map((m) => [m.id, esc(String(m.name).replace(/^Mentor /, '')), '+' + vnd(m.price), false])), 'Thêm Mentor', ' lp-mts')}</div>` : ''}
         <p class="sh-note" data-lp-monote${K('leadPop.moNote')}>${T(Q.moNote || 'Chưa biết học mấy tháng thì chọn Chưa chắc ở câu 2 để hỏi qua Zalo.')}</p>
       </div>`; };
-      const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng {quaMentor} buổi Mentor định hướng và {quaModule} module tự chọn.') : '';
+      const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng {quaMentor} ngày Mentor định hướng và {quaModule} module tự chọn.') : '';
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}<span data-lp-swap data-tv="${P(T(Q.badgeTv || Q.badge))}">${T(Q.badge)}</span></div></div>
@@ -1209,7 +1209,7 @@ ${lanEnd(ex)}`; }
         ['Học thử miễn phí trước khi mua', `${VARS.trialSes} bài đầu`, `${VARS.trialSes} bài đầu`, `${VARS.trialSes} bài đầu`],
         ['Buổi Mentor định hướng', no, b0 && b0.giftMentor ? 'Tặng ' + b0.giftMentor + ' buổi' : no, bm && bm.giftMentor ? 'Tặng ' + bm.giftMentor + ' buổi' : no],
         ['Module học thêm', no, b0 && b0.giftModule ? 'Tặng ' + b0.giftModule + ' module' : no, bm && bm.giftModule ? 'Tặng ' + bm.giftModule + ' module' : no],
-        ['Mentor hỏi bài, chữa bài ngắn', 'Mua thêm trong app', 'Mua thêm trong app', bm ? `Không giới hạn ${bm.mentorMonths} tháng` : ''],
+        ['Mentor hỏi bài, chữa bài ngắn', 'Mua thêm trong app', 'Mua thêm trong app', bm ? `Có sẵn ${bm.mentorMonths} tháng` : ''],
         ['Tính ra mỗi tháng', `từ ${per(pH)}`, b0 ? per(b0) : '', bm ? per(bm) : '']
       ];
       const head = ['', `Khóa lẻ<small data-eb-price="${pL.price}" data-eb-kind="le">${vnd(pL.price)}</small>`, b0 ? `Trọn bộ<small data-eb-price="${b0.price}" data-eb-kind="full">${vnd(b0.price)}</small>` : '', bm ? `Trọn bộ + Mentor<small data-eb-price="${bm.price}" data-eb-kind="fullm">${vnd(bm.price)}</small>` : ''];
