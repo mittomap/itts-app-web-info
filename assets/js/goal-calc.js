@@ -1,9 +1,9 @@
 /* Phần tính của trang Chọn lộ trình theo mục tiêu: HÀM THUẦN, không đụng DOM, localStorage hay A.* khác.
    Web giới thiệu chép nguyên file này khi đồng bộ (sync-from-app.js) để ra đúng cùng kết quả với app. Đổi tên hàm / hình dạng kết quả thì báo repo web.
    A.goalCalc(ans, G, D):
-     ans = { exam, goal, now, weeks (0 = chưa có lịch), hpd (giờ tối đa mỗi ngày), pace: mid (Bình thường) | fast (Nhanh) | rush (Cấp tốc, lớp có giáo viên), focus: app|addon, picks: [mã addon] | null (null = theo gợi ý app), plan: mã gói | null }
+     ans = { exam, goal, now, weeks (0 = chưa có lịch), hpd (giờ tối đa mỗi ngày), pace: mid (Bình thường) | fast (Nhanh) | rush (Cấp tốc, lớp có giáo viên), focus: app|addon, picks: [mã addon] | null (null = theo gợi ý app), qty: { mã addon có per: số buổi }, plan: mã gói | null }
      G   = A.GOAL (src/js/data/goal.js)
-     D   = { EXAMS_ORDER (thứ tự kỳ thi, A.examList()), COURSES, PATHS, APP_PLANS (giá theo priceBy[kỳ thi]), MENTOR, MENTOR_MONTHLY, MENTOR_PRICE }
+     D   = { EXAMS_ORDER (thứ tự kỳ thi, A.examList()), COURSES, PATHS, APP_PLANS (giá theo priceBy[kỳ thi]), MENTOR, MENTOR_WEEKLY, MENTOR_MONTHLY, MENTOR_PRICE }
      Kết quả có speeds = [{ id, cid, sessions, cls, weeks }]: các tốc độ ĐÃ CÓ chương trình cho chặng này (anh duyệt 23/12/2026). Chỉ một tốc độ thì không hỏi; pace không có trong speeds thì tính theo mid.
      App không tự chuyển sang Nhanh khi trễ ngày thi: tốc độ này đòi đầu vào riêng (GOAL.paceNeed) nên chỉ gợi ý ở R.alt, học viên tự chọn.
    A.goalRun(ans) = A.goalCalc(ans, A.GOAL, dữ liệu đang chạy trên window.App). A.goalExams / A.goalLadder / A.goalGoals: danh sách lựa chọn cho câu hỏi. */
@@ -96,9 +96,9 @@
     };
     const pickPlan = (L, needW) => { const fit = L.filter((p) => p.cls || p.months * MW >= needW); const S = (fit.length ? fit : L).slice().sort((a, b) => a.price - b.price || (b.bundle ? 1 : 0) - (a.bundle ? 1 : 0)); return S[0] || null; };
 
-    const mentorP = (id) => ((D.MENTOR || []).concat(D.MENTOR_MONTHLY || []).find((m) => m.id === id) || {}).price;
+    const mentorP = (id) => ((D.MENTOR || []).concat(D.MENTOR_WEEKLY || [], D.MENTOR_MONTHLY || []).find((m) => m.id === id) || {}).price;
     const addonList = (B, planId) => {
-      const AD = (G.addons || []).filter((a) => a && a.on !== false && a.id && !(Array.isArray(a.notFor) && a.notFor.includes(exam))), ord = ((G.order || {})[B.cl ? 'class' : focus] || AD.map((a) => a.id)).slice();
+      const AD = (G.addons || []).filter((a) => a && a.on !== false && a.id && !(Array.isArray(a.notFor) && a.notFor.includes(exam)) && !((a.buy || {}).mentor && !a.per && !num(mentorP(a.buy.mentor), 0)) /* gói Mentor đã bị xóa khỏi bảng giá (hoặc web chưa hiện) thì không chào */), ord = ((G.order || {})[B.cl ? 'class' : focus] || AD.map((a) => a.id)).slice();
       AD.forEach((a) => { if (!ord.includes(a.id)) ord.push(a.id); });
       let L = ord.map((id) => AD.find((a) => a.id === id)).filter(Boolean);
       if (B.cl) L = L.filter((a) => !a.soon || a.id !== 'tutor');
@@ -107,11 +107,14 @@
       if (bp && bp.bundle) { L.sort((a, b) => (a.grp && a.grp === b.grp ? (b.bundlePlan ? 1 : 0) - (a.bundlePlan ? 1 : 0) : 0)); }
       return L;
     };
+    /* Gói mua lẻ theo buổi (a.per): số buổi học viên bấm − + (ans.qty), công dụng tính theo phần a.per buổi */
+    const qtyOf = (a) => (a.per ? clamp(Math.round(num((ans.qty || {})[a.id], 1)), 1, 20) : num((a.buy || {}).qty, 1)), partOf = (a) => (a.per ? Math.min(1, qtyOf(a) / Math.max(1, num(a.per, 1))) : 1);
+    const nameOf = (a) => String(a.name || '').replace(/\{n\}/g, qtyOf(a)), modeOf = (a) => { const m = (a.buy || {}).mentor; return !m ? '' : (D.MENTOR_MONTHLY || []).some((x) => x.id === m) ? 'month' : (D.MENTOR_WEEKLY || []).some((x) => x.id === m) ? 'week' : 'session'; };
     const addonPrice = (a, planId, planPrice) => {
       const bp = EPL.find((p) => p.id === planId), up = a.bundlePlan && bp && bp.bundle ? EPL.find((p) => p.id === a.bundlePlan) : null;
       if (up) return { price: Math.max(0, (+up.price || 0) - planPrice), up: up.id };
       const b = a.buy || {};
-      if (b.mentor) return { price: b.qty ? num(b.qty, 1) * num(D.MENTOR_PRICE, 0) : num(mentorP(b.mentor), 0) };
+      if (b.mentor) return { price: a.per || b.qty ? qtyOf(a) * num(D.MENTOR_PRICE, 0) : num(mentorP(b.mentor), 0) };
       if (b.grade) return { price: num(mentorP('combo'), 0) };
       return { price: Math.max(0, num(a.price, 0)), consult: !num(a.price, 0) };
     };
@@ -121,7 +124,7 @@
     /* Giờ, tuần, khả năng đạt cho một tập addon */
     const run = (B, picks, hp) => {
       const AD = (G.addons || []), on = picks.map((id) => AD.find((a) => a.id === id)).filter(Boolean);
-      const cut = on.reduce((m, a) => m * (1 - clamp(num(a.cut, 0), 0, 0.9)), 1);
+      const cut = on.reduce((m, a) => m * (1 - clamp(num(a.cut, 0) * partOf(a), 0, 0.9)), 1);
       const selfH = (B.appH + B.mockH) * cut, total = selfH + B.gvH, free = Math.max(1, WS - Math.min(BUF, Math.floor(WS / 4))); /* lịch ngắn thì chừa ít tuần ôn hơn */
       const self = B.cl ? num(B.cl.selfMin, 45) / 60 : 0;
       const recD = B.cl ? self : WS ? clamp(Math.ceil(selfH / (free * DAYS) * 4) / 4, 0.25, 24) : Math.min(hp, 1.5);
@@ -131,7 +134,7 @@
       const lv = Math.max(1, rk(goal) - rk(now));
       let p = O.base - O.jump * (lv - 1) + (cover < 1 ? -O.shortK * (1 - cover) : Math.min(O.extraMax, (cover - 1) * O.extraK)) + (B.cl ? O.classBonus : 0);
       if (B.cl && hp < self) p -= O.shortK * (1 - hp / self); /* lớp: không đủ giờ tự học ngoài lớp */
-      p += on.reduce((s, a) => s + num(a.gain, 0), 0);
+      p += on.reduce((s, a) => s + num(a.gain, 0) * partOf(a), 0);
       if (B.cl && W && weeks > W) p = Math.min(p, O.base - 30); /* lớp chạy theo lịch cố định: trễ lịch thì thêm gì cũng không kịp */
       return { selfH, total, recD, useD, weeks, cut, pct: Math.round(clamp(p, O.min, O.max)) };
     };
@@ -187,11 +190,12 @@
     const rows = L.map((a) => {
       const on = chosen.includes(a.id), b0 = on ? real.filter((x) => x !== a.id) : real.filter((x) => !a.grp || (L.find((y) => y.id === x) || {}).grp !== a.grp);
       const with1 = a.soon ? run(B, b0.concat(a.id), hpd) : run(B, b0.concat(a.id), hpd), r0 = run(B, b0, hpd), pr = addonPrice(a, plan && plan.id, planPrice);
-      return { id: a.id, name: a.name, desc: a.desc || '', why: a.why || '', grp: a.grp || '', grpName: a.grpName || '', opt: a.opt || '', on, soon: !!a.soon, gain: with1.pct - r0.pct, to: with1.pct, saveW: Math.max(0, r0.weeks - with1.weeks), price: pr.price, up: pr.up || '', consult: !!pr.consult };
+      return { id: a.id, name: nameOf(a), desc: a.desc || '', grp: a.grp || '', mode: modeOf(a), mid: (a.buy || {}).mentor || '', per: !!a.per, qty: qtyOf(a), on, soon: !!a.soon, gain: with1.pct - r0.pct, to: with1.pct, saveW: Math.max(0, r0.weeks - with1.weeks), price: pr.price, up: pr.up || '', consult: !!pr.consult };
     });
-    for (let i = rows.length - 1; i >= 0; i--) if (!rows[i].on && !rows[i].soon && rows[i].gain <= 0 && rows[i].saveW <= 0) rows.splice(i, 1); /* không chào mục không giúp gì */
+    const ich = (r) => r.on || r.soon || r.gain > 0 || r.saveW > 0, giu = rows.filter(ich); /* gói Mentor giữ hoặc bỏ cả nhóm, để thanh Theo buổi / Theo tháng không thiếu dòng */
+    for (let i = rows.length - 1; i >= 0; i--) if (!ich(rows[i]) && !(rows[i].grp && giu.some((r) => r.grp === rows[i].grp))) rows.splice(i, 1); /* không chào mục không giúp gì */
     const steps = [{ name: '', pct: base0.pct }];
-    { let acc = []; L.forEach((a) => { if (a.soon) return; if (a.grp && acc.some((id) => (L.find((x) => x.id === id) || {}).grp === a.grp)) return; acc = acc.concat(a.id); steps.push({ id: a.id, name: a.name, soon: !!a.soon, pct: run(B, acc, hpd).pct }); }); }
+    { let acc = []; L.forEach((a) => { if (a.soon) return; if (a.grp && acc.some((id) => (L.find((x) => x.id === id) || {}).grp === a.grp)) return; acc = acc.concat(a.id); steps.push({ id: a.id, name: nameOf(a), soon: !!a.soon, pct: run(B, acc, hpd).pct }); }); }
     const addCost = rows.filter((r) => r.on && !r.soon).reduce((s, r) => s + r.price, 0);
 
     /* Đơn hàng cho trang thanh toán (A.checkout) */
@@ -201,7 +205,7 @@
       if (plan.bundle) cart.items = [{ cid: first.id, plan: up ? up.up : plan.id }];
       else cart.items = B.cs.filter((c) => !c.owned).map((c) => ({ cid: c.id, plan: plan.id }));
     }
-    rows.filter((r) => r.on && !r.soon && !r.up).forEach((r) => { const a = L.find((x) => x.id === r.id), b = a.buy || {}; if (b.mentor) { cart.mentor = b.mentor; cart.qty = num(b.qty, 1); } if (b.grade) cart.grade = true; });
+    rows.filter((r) => r.on && !r.soon && !r.up).forEach((r) => { const a = L.find((x) => x.id === r.id), b = a.buy || {}; if (b.mentor) { cart.mentor = b.mentor; cart.qty = r.qty; } if (b.grade) cart.grade = true; });
 
     /* Kết luận */
     let kind = B.cl && hpd < num(B.cl.selfMin, 45) / 60 ? 'classLow' : !W ? 'free' : B.cl ? (P.weeks + BUF <= W ? 'classOk' : P.weeks <= W ? 'classTight' : 'classLate') : hopeless ? 'hopeless' : P.weeks > W ? 'late' : P.recD <= hpd && P.weeks + BUF <= W ? 'ok' : 'tight';
@@ -232,7 +236,7 @@
   };
 
   /* Lối tắt dùng dữ liệu đang chạy (app hoặc web) */
-  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.shownCourses ? A.shownCourses() : A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0 }) : c; }).map((c) => (c && !c.content && +c.sessions > 0 && A.sessionsOf && A.sessionsOf(c.id).length >= +c.sessions ? Object.assign({}, c, { ready: true }) : c)); })(), PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
+  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.shownCourses ? A.shownCourses() : A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0 }) : c; }).map((c) => (c && !c.content && +c.sessions > 0 && A.sessionsOf && A.sessionsOf(c.id).length >= +c.sessions ? Object.assign({}, c, { ready: true }) : c)); })(), PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_WEEKLY: A.MENTOR_WEEKLY, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
   A.goalRun = (ans) => A.goalCalc(ans, A.GOAL, A.goalData());
   /* Số tuần một chặng nếu học hpd giờ mỗi ngày: cùng công thức giờ của goalCalc (buổi × hoursPerSession, daysPerWeek). Thẻ chặng ở Học phí khách dùng hàm này
      để khớp số tuần với Tìm lộ trình (22/12/2026, điều phối: "16 tuần lệch 9 + 12 tuần trên thẻ chặng") */

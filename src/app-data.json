@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T02:58:37.032Z",
+ "syncedAt": "2026-12-23T03:16:29.738Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -2611,13 +2611,21 @@
    },
    "addons": [
     {
+     "id": "m1",
+     "on": true,
+     "name": "Mentor {n} buổi",
+     "buy": {
+      "mentor": "mt1"
+     },
+     "per": 5,
+     "gain": 3,
+     "cut": 0.03,
+     "grp": "mt"
+    },
+    {
      "id": "m5",
      "on": true,
      "name": "Mentor 5 buổi",
-     "grpName": "Mentor",
-     "opt": "5 buổi",
-     "why": "Hợp khi bạn tự học được, chỉ cần hỏi vài lần khi gặp chỗ khó",
-     "desc": "Gọi video để hỏi bài và chữa lỗi ngay khi bạn vướng",
      "buy": {
       "mentor": "mt5"
      },
@@ -2632,13 +2640,20 @@
      ]
     },
     {
+     "id": "mu1",
+     "on": true,
+     "name": "Mentor không giới hạn 1 tháng",
+     "buy": {
+      "mentor": "mu1"
+     },
+     "gain": 4,
+     "cut": 0.05,
+     "grp": "mt"
+    },
+    {
      "id": "mu3",
      "on": true,
      "name": "Mentor không giới hạn 3 tháng",
-     "grpName": "Mentor",
-     "opt": "3 tháng, hỏi không giới hạn",
-     "why": "Hợp khi bạn muốn hỏi bài và chữa bài gần như mỗi ngày",
-     "desc": "Mỗi ngày bạn đều được hỏi bài và nhờ chữa bài ngắn khi Mentor sẵn sàng",
      "buy": {
       "mentor": "mu3"
      },
@@ -2656,7 +2671,6 @@
      "id": "mock",
      "on": true,
      "name": "Chấm, chữa đề thi thử 1-1 (10 bài)",
-     "why": "Hợp khi bạn chưa rõ phần Viết, Nói đang ở mức nào",
      "desc": "Mentor chấm và chữa trọn đề Viết, Nói cùng bạn",
      "buy": {
       "grade": true
@@ -2709,6 +2723,7 @@
     "buyMo": "thời hạn học",
     "planTitle": "Bạn học mấy tháng?",
     "addTitle": "Bạn muốn thêm gì không?",
+    "addOn": "đang chọn",
     "tipBtn": "Xem mỗi gói làm được gì",
     "tipTitle": "Mentor giúp bạn được gì?",
     "tipNote": "Với gói Mentor, mỗi lượt gọi tối đa 5 phút, hỏi tiếp thì xếp hàng lại. Mentor nhận gọi từ 09:00 đến 12:00 và 15:00 đến 20:00 mỗi ngày. Lúc khác bạn nhắn câu hỏi kèm bài làm, Mentor trả lời khi vào ca.",
@@ -2920,25 +2935,41 @@
    ],
    "MENTOR": [
     {
-     "id": "mt1"
+     "id": "mt1",
+     "name": "Buổi lẻ",
+     "sub": "120.000đ/buổi. Mỗi buổi là một ngày gọi video với Mentor, vào phòng mấy lượt cũng được. Dùng trong 6 tháng.",
+     "best": false
     },
     {
      "id": "mt5",
-     "price": 540000
+     "name": "Combo 5 buổi",
+     "sub": "Giảm 10% · gốc 600.000đ · 5 ngày gọi video với Mentor · dùng trong 6 tháng",
+     "price": 540000,
+     "best": true
     },
     {
      "id": "combo",
-     "price": 2000000
+     "name": "Chấm, chữa đề thi thử 1-1 (10 bài)",
+     "sub": "Mentor chấm và chữa trọn đề Viết, Nói cùng bạn",
+     "price": 2000000,
+     "best": false
     }
    ],
+   "MENTOR_WEEKLY": [],
    "MENTOR_MONTHLY": [
     {
      "id": "mu1",
-     "price": 500000
+     "name": "Không giới hạn 1 tháng",
+     "sub": "Hỏi bài, chữa bài ngắn khi gọi video với Mentor trong giờ Mentor sẵn sàng, không giới hạn số lượt",
+     "price": 500000,
+     "best": false
     },
     {
      "id": "mu3",
-     "price": 1350000
+     "name": "3 tháng, hỏi không giới hạn",
+     "sub": "Trả một lần · hỏi bài, chữa bài ngắn khi gọi video, không giới hạn số lượt",
+     "price": 1350000,
+     "best": true
     }
    ]
   }
