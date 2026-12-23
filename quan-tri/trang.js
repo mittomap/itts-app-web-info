@@ -325,7 +325,7 @@
   /* Khả năng đạt (anh 23/12/2026): chỉ học app được bao nhiêu, thêm gói ở câu Bạn muốn thêm gì không thì lên bao nhiêu. App và web dùng chung.
      GOAL.odds: base = tỷ lệ khi chỉ học app, đủ thời gian, lên 1 mức; gain ở từng gói = số % cộng thêm. tam = số tạm: đang bán thật (real) mà còn tạm thì không hiện %, chỉ nói gói giúp thêm gì.
      Trả null (không hiện) hoặc { mode: 'pct' | 'help', tam, app, all, plus, names, helps, tx } */
-  A.goalOdds = (R, G, real) => { const O = (G || {}).odds || {}, X = (G || {}).text || {}; if (!R || !R.ok || R.done || O.on === false) return null;
+  A.goalOdds = (R, G, real) => { const O = (G || {}).odds || {}, X = (G || {}).text || {}; if (!R || !R.ok || R.done || R.cls /* lớp có giáo viên: không phải chỉ học app */ || O.on === false) return null;
     const f = (k, v) => String(X[k] || '').replace(/\{(\w+)\}/g, (m, x) => (v && v[x] != null ? v[x] : m)), cap = (n) => Math.min(95, Math.max(1, Math.round(n))), tam = O.tam !== false, on = R.addons.filter((a) => a.on && !a.soon), va = (L) => L.join(' và ');
     const AD = G.addons || [], tip = (a) => { const x = AD.find((y) => y.id === a.id) || {}, y = x.tips || x.help ? x : AD.find((z) => z.grp && z.grp === x.grp && (z.tips || z.help)) || {}; return x.help || y.help || (y.tips || [])[0] || a.desc || ''; };
     const src = on.length ? on : R.addons.filter((a) => !a.soon), helps = [...new Set(src.map(tip).filter(Boolean))], app = cap(R.pct0), all = Math.max(app, cap(R.pct)), mode = tam && real ? 'help' : 'pct'; if (mode === 'help' && !helps.length) return null;

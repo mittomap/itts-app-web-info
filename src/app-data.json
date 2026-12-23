@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T09:32:09.871Z",
+ "syncedAt": "2026-12-23T09:40:37.613Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -2392,7 +2392,7 @@
  "curricula": {
   "tx": {
    "curOnly": "Bạn chọn được tốc độ này khi trình độ hiện tại là {muc}.",
-   "curBtn": "Xem {n} buổi học",
+   "curBtn": "Xem {n} bài học",
    "curCmp": "So sánh chương trình từng tốc độ",
    "curT": "Chương trình {kythi} chặng {chang}",
    "curSum": "{buoi} buổi, khoảng {tuan} tuần",
@@ -4401,12 +4401,12 @@
     [
      "mid",
      "Bình thường",
-     "{buoi} buổi, khoảng {tong} giờ"
+     "{buoi} bài học, tối thiểu {tong} giờ"
     ],
     [
      "fast",
      "Nhanh",
-     "{buoi} buổi, khoảng {tong} giờ"
+     "{buoi} bài học, tối thiểu {tong} giờ"
     ],
     [
      "rush",
@@ -4550,6 +4550,7 @@
    ],
    "classPerWeek": 3,
    "classWaitWeeks": 1,
+   "askUpPct": 70,
    "advMaxH": 2,
    "advMinWeeks": 4,
    "advRushWeeks": 8,
@@ -4558,15 +4559,17 @@
     "TOEIC"
    ],
    "odds": {
-    "base": 80,
+    "on": true,
+    "tam": true,
+    "base": 75,
     "min": 25,
     "max": 95,
     "jump": 5,
     "shortK": 55,
     "extraK": 15,
-    "extraMax": 5,
+    "extraMax": 0,
     "classBonus": 5,
-    "noDate": 1.1
+    "noDate": 1
    },
    "addons": [
     {
@@ -4662,7 +4665,9 @@
    },
    "autoTo": 90,
    "text": {
-    "resBig": "{buoi} buổi, khoảng {tong} giờ",
+    "resBig": "{buoi} bài học{kem}, tối thiểu {tong} giờ",
+    "resKem": ", {de} đề thi thử",
+    "resBigCls": "{buoi} buổi với giáo viên, khoảng {tong} giờ",
     "resSub": "{kythi} từ {tu} lên {den}",
     "resSubNo": "{kythi} {den}",
     "resPace": ", tốc độ {ten}",
@@ -4732,11 +4737,12 @@
     "minBtn": "Chọn {toithieu} mỗi ngày",
     "whenBtn": "Chọn lại ngày thi",
     "classLowMin": "Trong các tuần có lớp, bạn cần khoảng {toithieu} mỗi ngày, gồm giờ trên lớp và tự học. Bạn đang có {co}.",
-    "doneT": "Bạn đã học hết các buổi của chặng này",
+    "doneT": "Bạn đã học hết các bài của chặng này",
     "doneS": "Bạn có thể làm lại các câu sai, hoặc chọn mức cao hơn ở câu 2.",
     "doneBtn2": "Vào Luyện tập",
-    "hoursLeft": "Chương trình cố định {buoi} buổi{kem}. Bạn đã học {hoc} buổi, còn khoảng {tong} giờ.",
-    "hoursApp": "Chương trình cố định {buoi} buổi{kem}. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.",
+    "hoursLeft": "Bạn đã học {hoc} bài, còn khoảng {tong} giờ. Học nhiều hơn mỗi ngày thì xong sớm hơn, nhưng bạn nên giữ nhịp của chương trình.",
+    "hoursApp": "Học nhiều hơn mỗi ngày thì xong sớm hơn, nhưng bạn nên giữ nhịp của chương trình.",
+    "hoursPer": "Chương trình khuyên học {nhip} mỗi ngày.",
     "hoursMock": " và {de} đề thi thử",
     "hoursCls": "Cả chương trình khoảng {tong} giờ, gồm giờ trên lớp, tự học và luyện đề. Lịch lớp cố định nên học thêm giờ cũng không xong sớm hơn.",
     "freeWhy": "Khi có ngày thi, bạn nhập vào để app xem có kịp không.",
@@ -4747,10 +4753,37 @@
     "classWk": "mỗi tuần {lop} buổi, tự học thêm {phut} phút mỗi ngày",
     "classLate": "Lớp và phần luyện đề cần khoảng {tuan} tuần nên không kịp ngày thi",
     "classLateWhy": "Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.",
-    "oddsNote": "Chỉ là ước tính, không phải cam kết điểm.",
+    "oddsT": "Khả năng đạt {muc}",
+    "oddsHelpT": "Thêm gói thì được gì",
+    "oddsTam": "Số tạm",
+    "oddsApp": "Chỉ học trên app",
+    "oddsCls": "Chỉ học ở lớp",
+    "oddsAdd": "Thêm {goi}",
+    "oddsHint": "Chọn gói ở phần Bạn muốn thêm gì không để xem tỷ lệ tăng bao nhiêu.",
+    "oddsNote": "Đây là ước tính, không phải cam kết.",
+    "perNeed": "Cần học khoảng {gio} mỗi ngày để kịp ngày thi",
+    "perOver": "Cần học khoảng {gio} mỗi ngày, rất khó theo kịp",
+    "perFree": "Học {co} mỗi ngày thì xong sau khoảng {tuan} tuần",
+    "perCls": "Cần khoảng {gio} mỗi ngày trong {tuan} tuần có lớp",
     "ifMore": "Nếu bạn học {can} mỗi ngày thì khả năng đạt khoảng {pct}%",
     "renewNote": "Chặng {chang} của bạn còn {ngay} ngày, chưa đủ để học hết, nên app tính thêm thời gian cho chặng này.",
-    "note": "Đây là số ước tính, mỗi buổi khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ."
+    "leftDu": "Bạn còn {con} ngày, đủ để học hết lộ trình {can} ngày này.",
+    "leftThieu": "Bạn còn {con} ngày, lộ trình này cần {can} ngày. Còn thiếu {thieu} ngày, bạn gia hạn thêm {thang} tháng là đủ.",
+    "leftTre": "Gói của bạn còn {con} ngày. Học như hiện tại thì xong sau ngày thi, bạn thêm giờ học hoặc dời ngày thi trước, app sẽ tính lại có cần gia hạn không.",
+    "leftHet": "Khóa học của bạn đã hết hạn. Lộ trình này cần {can} ngày, bạn gia hạn {thang} tháng là học tiếp được.",
+    "leftKhac": "{kythi} mua riêng, không nằm trong gói {goi} bạn đang có.",
+    "leftNhanh": "Chưa muốn gia hạn thì bạn học {gio} mỗi ngày là vẫn kịp trong {con} ngày.",
+    "leftAccept": "Nhận lộ trình này",
+    "leftAcceptLow": "Học luôn, chưa gia hạn",
+    "leftRenew": "Gia hạn {thang} tháng",
+    "leftBuy": "Mua khóa {kythi}",
+    "leftExtra": "Mua phần chọn thêm",
+    "leftNhanhBtn": "Chọn {gio}",
+    "leftDone": "Đã đổi mục tiêu sang {kythi} {muc}. Tiến độ cũ vẫn được giữ.",
+    "addSum": "Phần chọn thêm {gia}",
+    "addAll": "Tổng cộng",
+    "noteCls": "Đây là số ước tính, mỗi buổi học khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ.",
+    "note": "Đây là số ước tính, mỗi bài học khoảng {hb} giờ, mỗi đề thi thử khoảng {hd} giờ."
    },
    "test": {
     "on": true,
@@ -5699,6 +5732,7 @@
   "layers": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 12.5l9 5 9-5\"/><path d=\"M3 17l9 5 9-5\"/></svg>",
   "pen": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/></svg>",
   "mic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 10a7 7 0 0 0 14 0M12 17v5\"/></svg>",
+  "zalo": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3c5 0 9 3.6 9 8.2s-4 8.2-9 8.2c-1 0-2-.1-2.9-.4L4.5 21l1.1-3.6C4 15.9 3 13.7 3 11.2 3 6.6 7 3 12 3z\"/><path d=\"M9 8.5h6l-6 6h6\"/></svg>",
   "chat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>",
   "bulb": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"/></svg>",
   "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12l5 5L20 7\"/></svg>",
