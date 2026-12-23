@@ -13,19 +13,20 @@
   const box = (mood, t, sub, btns) => `<div class="card empty afi-box">${A.cam(mood, 88)}<h1>${t}</h1><p class="muted">${sub}</p>${btns || ''}</div>`;
   let view = null; const redraw = () => { const a = document.activeElement, id = a && a.id, s = id && a.selectionStart; root.innerHTML = view.html(); const b = id && document.getElementById(id); if (b && b !== document.activeElement) { b.focus({ preventScroll: true }); if (s != null && b.setSelectionRange && /^(text|tel|search|url)$/.test(b.type)) b.setSelectionRange(s, s); } };
 
-  /* Mã bấm là điền, để xem thử từng vai (hai trường có sẵn). Tắt ở Quản trị web; xóa trường nào thì nút của trường đó tự mất */
+  /* Mã bấm là điền, để xem thử từng vai (hai trường demo và ITTs). Tắt ở Quản trị web; xóa trường nào, đổi mã ITTs thì nút đó tự mất */
   const DM = F.data.demo || []; let dem = null;
   const askDemo = () => { if (dem || F.cfg().demo === false || !DM.length) return; dem = []; F.send('ping').then((r) => { if (r.ok) { dem = DM.filter((d) => (r.demo || []).includes(d.id)); redraw(); } }); };
   const demoRow = (kind) => { askDemo(); return dem && dem.length ? `<div class="lg-hint demo-fill"><span>${T('demoMem')}</span>${dem.map((d) => `<button type="button" class="demo-b" data-ttdemo="${kind}|${esc(d.id)}">${esc(d.name)}</button>`).join('')}</div>` : ''; };
-  const demoCode = (tok) => F.send('me', { tok }).then((r) => { if (!r.ok) return r; const now = Date.now(), N = r.grants.filter((g) => g.mine && g.st === 'new' && !g.held && (!g.until || g.until - now > 864e5)), g = N[Math.floor(Math.random() * N.length)]; if (g) return { ok: true, c: F.show(g.c) };
-    const c = r.clubs.find((x) => !x.shut && Object.values(x.left).some((n) => n > 0)), p = c && r.progs.find((x) => !x.shut && c.left[x.id] > 0); return p ? F.send('give', { tok, prog: p.id, clb: c.id, n: 1 }).then((q) => (q.ok ? { ok: true, c: F.show(q.grants.find((x) => q.added.includes(x.id)).c) } : q)) : { ok: false, error: F.tx('demoNone') }; });
+  /* that: đơn vị dùng thật (ITTs), chỉ điền mã do chính nút này lấy (ghi chú Xem thử), không đụng mã trưởng nhóm lấy sẵn để gửi. Trước khi mở bán lọc theo ghi chú này để thu hồi */
+  const demoCode = (tok, that) => F.send('me', { tok }).then((r) => { if (!r.ok) return r; const now = Date.now(), N = r.grants.filter((g) => g.mine && g.st === 'new' && !g.held && (!that || g.nt === 'Xem thử') && (!g.until || g.until - now > 864e5)), g = N[Math.floor(Math.random() * N.length)]; if (g) return { ok: true, c: F.show(g.c) };
+    const c = r.clubs.find((x) => !x.shut && Object.values(x.left).some((n) => n > 0)), p = c && r.progs.find((x) => !x.shut && c.left[x.id] > 0); return p ? F.send('give', Object.assign({ tok, prog: p.id, clb: c.id, n: 1 }, that ? { note: 'Xem thử' } : {})).then((q) => (q.ok ? { ok: true, c: F.show(q.grants.find((x) => q.added.includes(x.id)).c) } : q)) : { ok: false, error: F.tx('demoNone') }; });
 
   /* ---------- Người nhận mã ---------- */
   const VE = (c) => 'itts-tt-ve-' + c;
   function member(raw) {
     const code = F.codeOf(raw), S = { g: null, err: '', cid: '', phone: '', fe: '', ce: '', edit: false, going: false }; let typed = raw && code.length !== 8 ? raw : '', typedErr = typed ? F.tx('errLen') : '';
     const ve = () => store(VE(code)), choose = (g) => g.pick === 'one' && !g.got && F.chon(g);
-    const V = (g) => ({ clb: g.club || 'câu lạc bộ', ct: g.prog, khoa: choose(g) && !g.want ? F.orNames(g) : F.names(g.want ? [g.want] : g.got || g.cids, g.pct), thang: g.months, giam: g.pct, han: F.dmy(g.until), duoi: g.tail, sdt: g.ph || S.phone });
+    const V = (g) => ({ clb: g.club || 'người gửi mã', ct: g.prog, khoa: choose(g) && !g.want ? F.orNames(g) : F.names(g.want ? [g.want] : g.got || g.cids, g.pct), thang: g.months, giam: g.pct, han: F.dmy(g.until), duoi: g.tail, sdt: g.ph || S.phone });
     const load = () => F.send('look', { code, ve: ve() }).then((r) => { if (r.ok) { S.g = r.g; S.err = ''; if (r.g.ve) { S.phone = S.phone || r.g.ph; S.cid = S.cid || r.g.want; } } else { S.err = r.error; if (r.error === 'code') { typed = F.show(code); typedErr = F.tx('errCode'); } } redraw(); });
     if (code.length === 8) load();
     const steps = (g, n) => { const W = [F.tx('stCode'), F.tx(F.chon(g) && g.pick === 'one' ? 'stPick' : 'stPhone'), F.tx('stAcc')].concat(g.pct < 100 ? F.tx('stPay') : F.tx('stGo')); return F.steps(F.tx('stMem'), W.map((t, i) => ({ t, done: i < n }))); };
@@ -138,7 +139,7 @@
   root.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('afi-sb')) { e.preventDefault(); e.target.click(); } });
   root.addEventListener('click', (e) => { const b = e.target.closest('button,a'); if (!b) return; const D = b.dataset;
     if (D.ttgo != null) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); return go(D.ttgo); } if (D.tt === 'reload') return view.reload(); if (D.ttpg) { A.pagerGo(D.ttpg); return redraw(); }
-    if (D.ttdemo) { const [kind, id] = D.ttdemo.split('|'), d = DM.find((x) => x.id === id), fill = (sel, v) => { const i = root.querySelector(sel); if (i) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.form.querySelector('button[type=submit]').focus({ preventScroll: true }); } }; if (kind === 'tok') return fill('#tt-tok', d.tok); return void A.busyBtn(demoCode(d.tok).then((r) => { if (r.ok) fill('#tt-code', r.c); else A.toast(errTx(r), 'warn'); }), b); }
+    if (D.ttdemo) { const [kind, id] = D.ttdemo.split('|'), d = DM.find((x) => x.id === id), fill = (sel, v) => { const i = root.querySelector(sel); if (i) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.form.querySelector('button[type=submit]').focus({ preventScroll: true }); } }; if (kind === 'tok') return fill('#tt-tok', d.tok); return void A.busyBtn(demoCode(d.tok, d.that).then((r) => { if (r.ok) fill('#tt-code', r.c); else A.toast(errTx(r), 'warn'); }), b); }
     if (view.click) view.click(b); });
   window.addEventListener('popstate', route);
   window.addEventListener('pageshow', (e) => { if (e.persisted && view.back) view.back(); });
