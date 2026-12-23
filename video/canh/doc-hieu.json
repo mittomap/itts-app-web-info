@@ -34,6 +34,9 @@
       "sau": 1
     },
     {
+      "noi": "Chọn xong, app *báo đúng sai ngay*."
+    },
+    {
       "chi": "doc",
       "cuon": "[data-q='1:0'] >> xpath=ancestor::article[1]",
       "vi": 0.3
@@ -54,7 +57,7 @@
     },
     {
       "chi": "doc",
-      "cham": "[data-rlq='1'] button:has-text('Đoạn 2')",
+      "cham": "[data-rlq='1'] button:has-text('Xem trong bài'), [data-rlq='1'] [data-rlgo]",
       "sau": 0.6
     },
     {
