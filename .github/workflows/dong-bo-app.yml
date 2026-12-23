@@ -165,8 +165,14 @@ jobs:
         run: |
           # VERCEL_ORG_ID không bắt buộc: thiếu thì hỏi Vercel project này thuộc tài khoản / team nào
           if [ -z "$VERCEL_ORG_ID" ]; then
-            for q in "" $(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v2/teams | jq -r '.teams[].id' | sed 's/^/?teamId=/'); do
-              ORG=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID$q" | jq -r '.accountId // empty') && [ -n "$ORG" ] && break
+            # Vercel thỉnh thoảng trả 403 dù token còn đúng (23/12/2026): hỏi lại tối đa 5 lượt, cách nhau 20 giây, rồi mới báo lỗi
+            for lan in 1 2 3 4 5; do
+              for q in "" $(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" https://api.vercel.com/v2/teams | jq -r '.teams[].id' | sed 's/^/?teamId=/'); do
+                ma=$(curl -sS -o /tmp/du-an.json -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID$q" || true)
+                ORG=$(jq -r '.accountId // empty' /tmp/du-an.json 2>/dev/null || true); [ -n "$ORG" ] && break 2
+                echo "Lượt $lan: Vercel trả $ma $(jq -c '{ma: .error.code, tokenHong: .error.invalidToken}' /tmp/du-an.json 2>/dev/null)"
+              done
+              [ "$lan" = 5 ] || sleep 20
             done
             [ -n "$ORG" ] || { echo "::error::VERCEL_TOKEN không mở được project VERCEL_PROJECT_ID. Kiểm tra lại 2 secret (token phải thuộc team chứa project)."; exit 1; }
             echo "VERCEL_ORG_ID=$ORG" >> $GITHUB_ENV; export VERCEL_ORG_ID=$ORG
