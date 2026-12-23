@@ -77,23 +77,23 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-47b058c2.mp4",
-    "bia": "toeic-ngang-47b058c2.webp",
-    "biaNho": "toeic-ngang-47b058c2-nho.webp",
+    "tep": "toeic-ngang-103e62ea.mp4",
+    "bia": "toeic-ngang-103e62ea.webp",
+    "biaNho": "toeic-ngang-103e62ea-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2328,
+    "kb": 2336,
     "ngay": "2026-12-23"
    },
    "doc": {
-    "tep": "toeic-doc-8d7f7e81.mp4",
-    "bia": "toeic-doc-8d7f7e81.webp",
-    "biaNho": "toeic-doc-8d7f7e81-nho.webp",
+    "tep": "toeic-doc-c34b386f.mp4",
+    "bia": "toeic-doc-c34b386f.webp",
+    "biaNho": "toeic-doc-c34b386f-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3303,
+    "kb": 3296,
     "ngay": "2026-12-23"
    }
   },
@@ -113,13 +113,13 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-ae1cd61b.mp4",
-    "bia": "trang-chu-ngang-ae1cd61b.webp",
-    "biaNho": "trang-chu-ngang-ae1cd61b-nho.webp",
+    "tep": "trang-chu-ngang-6d40c028.mp4",
+    "bia": "trang-chu-ngang-6d40c028.webp",
+    "biaNho": "trang-chu-ngang-6d40c028-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 65.1,
-    "kb": 5100,
+    "kb": 5098,
     "ngay": "2026-12-23"
    },
    "doc": {
@@ -237,37 +237,34 @@
    "cau": [
     "Nhập mã, hoặc mở link câu lạc bộ gửi.",
     "Đây là voucher câu lạc bộ gửi bạn.",
-    "Chọn khóa rồi nhập số điện thoại.",
+    "Nhập số điện thoại để giữ voucher.",
     "App mở ra, bạn tạo tài khoản.",
     "Khóa đã mở, bạn chọn chặng rồi vào học.",
     "Nhập mã, tạo tài khoản, vào học"
    ],
    "ngang": {
-    "tep": "nhan-voucher-ngang-f0e636b8.mp4",
-    "bia": "nhan-voucher-ngang-f0e636b8.webp",
-    "biaNho": "nhan-voucher-ngang-f0e636b8-nho.webp",
+    "tep": "nhan-voucher-ngang-ffa81f19.mp4",
+    "bia": "nhan-voucher-ngang-ffa81f19.webp",
+    "biaNho": "nhan-voucher-ngang-ffa81f19-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 42.7,
-    "kb": 2339,
+    "dai": 41.9,
+    "kb": 2488,
     "ngay": "2026-12-23"
    },
    "doc": {
-    "tep": "nhan-voucher-doc-b488a082.mp4",
-    "bia": "nhan-voucher-doc-b488a082.webp",
-    "biaNho": "nhan-voucher-doc-b488a082-nho.webp",
+    "tep": "nhan-voucher-doc-ee2c8bc1.mp4",
+    "bia": "nhan-voucher-doc-ee2c8bc1.webp",
+    "biaNho": "nhan-voucher-doc-ee2c8bc1-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 45.7,
-    "kb": 2953,
+    "kb": 3045,
     "ngay": "2026-12-23"
    }
   }
  },
- "loi": [
-  "cảnh thanh-vien-nhan (ngang), bước 10 (cham: .afi-list .sh-opt): không thấy \".afi-list .sh-opt\"",
-  "cảnh thanh-vien-nhan (doc), bước 10 (cham: .afi-list .sh-opt): không thấy \".afi-list .sh-opt\""
- ],
+ "loi": [],
  "canh": {
   "doc-hieu": {
    "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
@@ -358,7 +355,7 @@
    "cau": [
     "Nhập mã, hoặc *mở link* câu lạc bộ gửi.",
     "Đây là *voucher* câu lạc bộ gửi bạn.",
-    "Chọn khóa rồi nhập *số điện thoại*.",
+    "Nhập *số điện thoại* để giữ voucher.",
     "App mở ra, bạn *tạo tài khoản*.",
     "Khóa đã mở, bạn *chọn chặng* rồi vào học."
    ]
