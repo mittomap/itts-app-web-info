@@ -6,8 +6,7 @@
     "App.findCourse('aptis-b1').owned=true;location.hash='#/khoa-hoc/aptis-b1/buoi-1'",
     "document.querySelector('[data-act=unlockall]').click()",
     "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'",
-    "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))",
-    "for(const [i,v] of [[1,2],[2,0]])document.querySelector(`[data-qi=\"${i}\"][data-qv=\"${v}\"]`).click()"
+    "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))"
   ],
   "mo": "main .card table, main table",
   "buoc": [

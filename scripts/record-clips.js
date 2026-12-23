@@ -60,26 +60,26 @@ async function mockRun(p, r) {
   await r.tap(opts.nth(1).locator('button.opt').nth(2)); await r.hold(1800);
 }
 
-/* Đoạn học một buổi: trang nhiều câu trắc nghiệm (Mini-test), bấm đúng 3 câu, sai 1 câu, các câu sau làm nhanh rồi Kiểm tra để thấy câu đúng, câu sai và giải thích */
-async function lessonRun(p, r, step) {
-  await r.hold(900);
+/* Đoạn học một bài: mỗi màn một câu (docs/10 mục 57 của repo app). Làm 3 câu: đúng, đúng, sai; câu nào cũng bấm Kiểm tra để thấy chấm và giải thích ngay */
+async function lessonRun(p, r) {
+  await r.hold(700);
   await r.tapText('button', 'Đã hiểu').catch(() => {});
-  await r.hold(400);
-  const eq = p.locator('.eq'), n = await eq.count(), ans = await p.evaluate(() => { const m = (App.loc || location).hash.match(/khoa-hoc\/([^/]+)\/buoi-(\d+)\/phan-(\d+)/), S = App.sessionsOf(m[1]).find((x) => String(x.no) === m[2]); return S.parts[m[3] - 1].pages[0].qs.map((q) => q.a); });
-  const opt = (i) => eq.nth(i).locator('.opt').nth(i === 3 ? (ans[i] ? 0 : 1) : ans[i]);
-  for (let i = 0; i < Math.min(n, 4); i++) { await opt(i).scrollIntoViewIfNeeded(); await r.tap(opt(i)); await r.hold(i < 2 ? 800 : 500); await r.scroll(step); }
-  for (let i = 4; i < n; i++) await opt(i).click();
-  await r.tap(p.locator('[data-act=check]').first()); await r.hold(700);
-  await eq.nth(2).scrollIntoViewIfNeeded(); await r.hold(1900);
+  const ans = await p.evaluate(() => { const m = (App.loc || location).hash.match(/khoa-hoc\/([^/]+)\/buoi-(\d+)\/phan-(\d+)/), S = App.sessionsOf(m[1]).find((x) => String(x.no) === m[2]); return S.parts[m[3] - 1].pages[0].qs.map((q) => q.a); });
+  for (let i = 0; i < 3; i++) {
+    const o = p.locator('.card.quiz .opt').nth(i === 2 ? (ans[i] ? 0 : 1) : ans[i]);
+    await r.hold(500); await r.tap(o); await r.hold(500);
+    await r.tap(p.locator('.card.quiz>.foot [data-act=check]')); await r.hold(i === 2 ? 2200 : 1200);
+    if (i < 2) await r.tap(p.locator('.card.quiz>.fb-bar [data-act=next]'));
+  }
 }
 
 /* Kịch bản từng clip. ctx: { mob, route }, steps(p, rec) chạy các bước, rec.hold(ms) giữ khung. */
 const CLIPS = {
-  'hoc-buoi-dien-thoai': { mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 230) },
-  'hoc-buoi-may-tinh': { mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 210) },
+  'hoc-buoi-dien-thoai': { mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
+  'hoc-buoi-may-tinh': { mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   /* Trang APTIS: cùng cảnh, buổi học của APTIS (vòng chấm 8: trang APTIS chiếu clip VSTEP) */
-  'hoc-buoi-aptis-dien-thoai': { mob: true, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 230) },
-  'hoc-buoi-aptis-may-tinh': { mob: false, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r, 210) },
+  'hoc-buoi-aptis-dien-thoai': { mob: true, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
+  'hoc-buoi-aptis-may-tinh': { mob: false, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   'doc-hieu-may-tinh': {
     mob: false, route: '#/luyen-tap/doc/de-4/khong-bam-gio',
     async steps(p, r) {
@@ -183,7 +183,7 @@ const CLIPS = {
       await r.hold(1200);
       await r.tapText('button', 'Còn sai').catch(() => {});
       await r.hold(900);
-      await r.tapText('button', /Làm lại (?:câu|bài|hoạt động) này/).catch(() => {}); /* thẻ một câu ghi "câu", bộ nhiều câu ghi "bài" */
+      await r.tapText('button', /Làm lại (?:câu|các câu) này/).catch(() => {}); /* thẻ một câu ghi "câu này", bài còn vài câu sai ghi "các câu này" */
       await r.hold(1800);
     }
   }
