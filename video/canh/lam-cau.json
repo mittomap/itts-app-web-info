@@ -7,8 +7,7 @@
     "document.querySelector('[data-act=restart]').click()",
     "document.querySelector('[data-dlg=\"1\"]').click()",
     "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))",
-    "document.querySelector('[data-rltab=\"q\"]')?.click()",
-    "for(const [i,v] of [[1,0],[2,2],[3,1]])document.querySelector(`[data-pick=\"${i}\"],[data-qi=\"${i}\"][data-qv=\"${v}\"]`).click()"
+    "document.querySelector('[data-rltab=\"q\"]')?.click()"
   ],
   "buoc": [
     {
