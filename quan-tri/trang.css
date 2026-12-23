@@ -6,7 +6,7 @@ body.qt{background:var(--bg)}
    Riêng admin có nhóm thu gọn (nhiều trang hơn app), dòng con thấp hơn một chút để menu không phải cuộn trên laptop. */
 .qt-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;scrollbar-width:thin;display:flex;flex-direction:column}
 .qt-brand{display:flex;align-items:center;justify-content:center;padding:4px 6px;margin:0 0 10px;text-decoration:none;color:var(--ink);border-radius:14px}
-.qt-brand img{display:block;width:100%;max-width:124px;height:auto}.qt-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
+.qt-brand img{display:block;width:100%;max-width:156px;height:auto}.qt-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
 .qt-g{margin-top:2px}.qt-g0{margin-bottom:6px}
 .qt-gh{display:flex;align-items:center;gap:12px;width:100%;min-height:38px;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);padding:0 14px;border-radius:12px;text-align:left}
 .qt-gh:hover{background:var(--soft)}.qt-gh svg{flex:none;color:currentColor}.qt-g.open>.qt-gh{font-weight:600;color:var(--ink)}.qt-gh span{flex:1}
@@ -998,7 +998,7 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .field input,.field select{height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:15px}
 .tag.up{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 12px}
 .dlg{border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6;background:var(--soft2)}
-.dlg b{color:var(--grnI)}
+.dlg:not([role=dialog]) b{color:var(--grnI)}
 .dlg{padding:10px 16px;gap:2px;font-size:15px;line-height:1.55}
 .exam .btn.b-r{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
 .exam .btn.b-r:hover{background:var(--ac);color:#fff}

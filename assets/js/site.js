@@ -785,10 +785,10 @@
       var g = D.gs[gi], m = +r.value, q = App.goalMonthPrice(D.G, m, g.ex, g.goal), pr = moPr(q), V = { thang: m, moithang: vnd(Math.round(pr / m / 1000) * 1000), pt: q.off, gia: vnd(pr) };
       r.style.setProperty('--p', (m - 1) / Math.max(1, r.max - 1) * 100 + '%'); r.setAttribute('aria-valuetext', tpl(D.tx.n, V) + ', ' + vnd(pr));
       o('n').textContent = tpl(D.tx.n, V); o('name').textContent = tpl(g.name, V);
-      o('price').innerHTML = (pr < q.was ? '<s>' + vnd(q.was) + '</s> ' : '') + vnd(pr); campLine(o('camp'), m, g.ex, function (n) { slideTo(r, n); }); o('han').textContent = g.soon ? '' : moHan(D.fit, m); moFitTx(o('fit'), D.fit, m, g.exs, g.goal, g.soon);
+      o('price').innerHTML = (pr < q.was ? '<s>' + vnd(q.was) + '</s> ' : '') + vnd(pr); campLine(o('camp'), m, g.ex, function (n) { slideTo(r, n); }); o('han').textContent = g.soon ? '' : moHan(D.fit, m); var has = moFitTx(o('fit'), D.fit, m, g.exs, g.goal, g.soon), ask = has && !g.soon && !!$('[data-mo-calc]', o('fit')); /* chưa có lộ trình để so: nút chính là Tư vấn lộ trình */
       var b = o('btn'); b.textContent = tpl(D.tx.btn, V); b.dataset.months = m; b.dataset.goal = g.goal || '';
       [b, o('ask'), o('soon')].forEach(function (x) { if (g.one) x.dataset.exam = g.one; else delete x.dataset.exam; });
-      b.hidden = o('ask').hidden = !!g.soon; o('soon').hidden = o('open').hidden = !g.soon;
+      o('calc').hidden = !ask; b.classList.toggle('b-f', !ask); b.classList.toggle('b-o', ask); b.hidden = o('ask').hidden = !!g.soon; o('soon').hidden = o('open').hidden = !g.soon;
     };
     box._zl = function () { if (!moved && r.value === planM) return tabbed ? [zx('zlWant', { dau: tb[gi].textContent.replace(/\s+/g, ' ').trim() })] : []; /* chưa kéo thanh: không ghi số tháng, giá mặc định thành lựa chọn của khách */ return [zx('zlGoi', { goi: lowF(tpl(D.gs[gi].name, { thang: +r.value })) + ', giá ' + vnd(moPr(App.goalMonthPrice(D.G, +r.value, D.gs[gi].ex, D.gs[gi].goal))) })]; };
     var tab = function (i) { gi = i; tb.forEach(function (x, k) { x.setAttribute('aria-checked', String(k === i)); x.tabIndex = k === i ? 0 : -1; }); draw(); };

@@ -73,7 +73,7 @@ const CARDS = [
   ['dem-ngay', '#/lo-trinh', '.pl-hero'],
   ['cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '.ws-card'],
   ['de-thi', '#/thi-thu', '.mock-card'],
-  ['so-tay', '#/so-tay', '.gb-intro'],
+  ['so-tay', '#/so-tay', '.gb', 640], /* số cuối: chỉ lấy chừng này px đầu của phần tử dài */
   ['phong-mentor', '#/hoi-mentor', 'mentor']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
@@ -227,11 +227,12 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
     const p = await ctx.newPage(), conv = await browser.newPage(), dir = path.join(ROOT, 'assets/img/app/the');
     fs.mkdirSync(dir, { recursive: true });
     await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(800); await vuaSuc(p, base);
-    for (const [name, route, sel] of CARDS) {
+    for (const [name, route, sel, cao] of CARDS) {
       try {
         let png;
         if (sel === 'mentor') png = await mentorShot(true, null, '.mq-rc');
         else { await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE + '.tabbar,.topbar{display:none!important}' }); await p.waitForTimeout(300);
+          if (cao) await p.locator(sel).first().evaluate((e, h) => { e.style.height = h + 'px'; e.style.overflow = 'hidden'; }, cao);
           png = await p.locator(sel).first().screenshot({ timeout: 6000 }); }
         for (const [w, suf] of [[820, ''], [480, '-480']]) {
           const b64 = await conv.evaluate(async ([src, w]) => { const im = new Image(); im.src = src; await im.decode(); const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, ['data:image/png;base64,' + png.toString('base64'), w]);
@@ -278,7 +279,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
           if (act === 'doc') {
             if (mob) await p.getByText('Câu hỏi').first().click();
             await p.getByText('It almost doubled.').click();
-            if (mob) { await p.waitForTimeout(400); await p.getByRole('button', { name: /Đoạn 2/ }).first().click(); }
+            if (mob) { await p.waitForTimeout(400); await p.getByText(/đọc đoạn 2/i).first().click(); }
           }
         } catch (e) { if (act === 'aptis' || act === 'vstep') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
         await p.waitForTimeout(700);
