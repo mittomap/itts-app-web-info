@@ -848,6 +848,11 @@ input[type=checkbox]+.sh-tx{}
 .pl-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}.pl-more summary::-webkit-details-marker{display:none}
 .pl-more summary svg{flex:none;color:var(--mute);transition:transform .2s}.pl-more[open]>summary svg{transform:rotate(180deg)}.pl-more>div{display:flex;flex-direction:column;gap:14px;padding:4px 0 6px}
 .pl-in .pl-more{border-top:1px solid var(--line)}.pl-more.pl-ad{padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.pl-ad>div>div{display:flex;flex-direction:column;gap:8px}
+/* Nút chữ i giải thích gói người kèm, nằm cạnh mũi tên thu gọn (ngoài summary để bấm không đóng mở khung) */
+.pl-adw{position:relative}.pl-ad>summary{padding-right:44px}.pl-ad>summary svg{margin-right:-44px}
+.pl-i{position:absolute;top:1px;right:34px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.pl-adw:has(>.pl-ad[hidden])>.pl-i{display:none}@media (hover:hover){.pl-i:hover{background:var(--soft);color:var(--ink)}}
+.dlg-tip{outline:none;gap:16px}.dlg-tip h2{padding-right:36px}.dlg-tip h3{margin:0 0 4px;font-size:16px;font-weight:600}.dlg-tip ul{margin:0;padding-left:18px;font-size:15px;line-height:1.55;color:var(--ink2)}.dlg-tip li+li{margin-top:4px}.dlg-tip p{margin:0;font-size:14px}
 .pl-now{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;min-height:44px}.pl-res:empty{display:none}.pl-res{font-size:14px;font-weight:600;color:var(--grnI)}
 button.pl-test{padding:0;border:0;background:none;color:var(--acI);font:inherit;font-size:14.5px;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}button.pl-test[hidden],.pl-back[hidden],[data-pl=test2][hidden]{display:none}
 .pl-num{grid-template-columns:1.35fr 1fr 1fr}
