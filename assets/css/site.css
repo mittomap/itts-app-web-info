@@ -1549,6 +1549,7 @@ main .card{box-shadow:none}
 .gd-steps li.has-cut{padding:0;overflow:hidden;gap:0!important;align-items:stretch!important}
 .gd-cut{height:270px;padding:28px 28px 0;overflow:hidden;background:var(--paper);display:flex;justify-content:center;align-items:flex-start}
 .t1 .gd-cut{background:color-mix(in srgb,var(--acT) 62%,#fff)}
+.gd-cut{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
 .gd-cut img{width:100%;max-width:330px;height:auto;border-radius:16px 16px 0 0;box-shadow:0 14px 32px -14px rgba(60,30,12,.32)}
 .gd-steps li.has-cut>div:last-child{padding:22px 24px 26px}
 .gd-steps li.has-cut h3{font-size:20px;margin:4px 0 8px;line-height:1.3}

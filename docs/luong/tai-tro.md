@@ -51,6 +51,9 @@ Mã đã giữ chỗ mà quá hạn mã thì hết hạn như mã thường, su�
 
 Một số điện thoại chỉ là của một trưởng nhóm. Hết phân công thì hết quyền xem và thu hồi mã của câu lạc bộ đó.
 
+## Popup chi tiết một mã
+Trang trưởng nhóm: mỗi dòng có nút Chi tiết (`see` trong `trang.js`): khóa, ngày kích hoạt, học đến, máy đang học, đợt, người cấp, ghi chú; số điện thoại và mã người khác cấp che như danh sách. Chuyển câu lạc bộ, Thu hồi mã nằm trong popup, không ở dòng. Quản trị web có popup riêng (thêm đổi máy, nhật ký); các dòng khóa, ngày tháng dùng chung `F.mocs`. Web chỉ biết suất tài trợ, không biết tiến độ học hay khóa tự mua thêm trong app.
+
 ## Hai trường demo
 Dữ liệu (23/12/2026): `G` là phần gốc, `G2` là phần thêm để trang trưởng nhóm có đủ tình huống: kích hoạt VSTEP, APTIS, chưa gửi, đang tạo tài khoản, chưa chọn khóa, sắp hết hạn mã, hết hạn mã, thu hồi, hết hạn học. Tên, số đều đặt ra, không có tài khoản trên app. Máy chủ đã có demo cũ thì `seedThem` thêm `G2` một lần (cài đặt `demo_ban` = 2; lần sau thêm nữa thì tăng số này), chỉ thêm, không đổi trạng thái mã đang có. Mã demo chưa ai đụng (`mau` còn khớp `dauMau`) mỗi ngày tự dời mốc thời gian theo ngày thật (`doiMau`, cài đặt `demo_ngay`), nên mở lúc nào cũng đủ tình huống. Nhãn trạng thái dùng chung trang trưởng nhóm và Quản trị web: `F.tt` trong `chung.js`. Trang trưởng nhóm ghi khóa và ngày học hết (`F.hocDen`: ngày mở khóa cộng số tháng), thanh suất tách đã / chưa kích hoạt.
 

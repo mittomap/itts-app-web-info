@@ -790,7 +790,7 @@ p.qt-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 /* Lời phản ánh ghim ở đầu trình soạn */
 .mq-all.msg{display:flex;flex-direction:column}.mq-all.msg>*{order:2}.mq-all.msg>.qt-ph{order:0}.mq-all.msg>.mq-askg{order:1}.mq-all.msg .mq-asks-h{display:none}.mq-all.msg .mq-askg{margin-top:14px}.mq-all.msg:not(.duty)>:not(.qt-ph):not(.mq-askg){display:none}
 .qt-pin{position:sticky;top:0;z-index:6;box-shadow:0 6px 16px -10px rgba(0,0,0,.35);display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--ambT)}
-.qt-pin>div:first-of-type{flex:1 1 280px;min-width:0}.qt-pin p{margin:2px 0 0;overflow-wrap:anywhere}.qt-pin-i{color:var(--amb);display:inline-flex;padding-top:2px}
+.qt-pin>div:first-of-type{flex:1 1 280px;min-width:0}.qt-pin p{margin:2px 0 0;overflow-wrap:anywhere}@media(max-width:700px){.qt-pin{padding:8px 12px;gap:8px}.qt-pin .qt-pin-t{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}}.qt-pin-i{color:var(--amb);display:inline-flex;padding-top:2px}
 /* Cổng Mentor: thanh phòng chỉ đứng yên trong khối buổi học, không đè lên phần Tin nhắn hỏi; nhảy tới tiêu đề thì chừa chỗ */
 .mq-asks-h{scroll-margin-top:24px}
 .mp-bye-l{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px;text-align:left}.mp-bye-l li{display:flex;gap:10px;align-items:flex-start}.mp-bye-l svg{color:var(--grn);flex:none;margin-top:2px}
@@ -1091,6 +1091,7 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .tt-ts svg{display:block}
 @keyframes tt-xoay{to{transform:rotate(1turn)}}
 @media (max-width:640px){.afi-tools .filters{flex-wrap:wrap;overflow:visible;gap:6px}.afi-tools .filters button{height:36px;padding:0 11px;gap:5px}.tt .afi-ra [data-ttcopy] svg{display:none}.tt .afi-ra .btn-sm{padding:0 12px}.tt .afi-ra .b-link{padding:0 6px}.tt .afi-ra [data-ttdoi]+[data-ttdrop]{margin-left:0}}
+.tt-see .dlg-acts{position:sticky;bottom:-24px;background:var(--card);padding:10px 0 24px;margin-bottom:-24px}
 /* Kiểu gốc của trang tài trợ cũ trong admin app, chuyển sang web 23/12/2026; phần dưới sửa đè lên */
 .qt-ra.afa-act{justify-content:flex-start;gap:8px;margin-top:14px}
 .afa-cs{border:0;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
