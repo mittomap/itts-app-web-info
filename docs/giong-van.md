@@ -72,9 +72,9 @@ Học viên lướt trên điện thoại, nhiều khối thu lại chỉ còn n
 | Mô tả thẻ, bước | 1 câu, khoảng 15 chữ |
 | Gạch đầu dòng | khoảng 10 chữ; danh sách 3 đến 4 mục |
 
-- **Mỗi cam kết nói một lần, ở chỗ người xem cần:** đổi khóa và không hoàn lại nằm trong dòng tin cậy ngay dưới bảng giá (không để chữ nhỏ cuối khối); "không mất phí, không ép mua" nằm cạnh form; "tháng Mentor tính từ lúc bấm Bắt đầu" ở thẻ giá.
+- **Mỗi cam kết nói một lần, ở chỗ người xem cần:** đổi mục tiêu trong gói và không hoàn lại nằm trong dòng tin cậy ngay dưới bảng giá (không để chữ nhỏ cuối khối); "không mất phí, không ép mua" nằm cạnh form; "tháng Mentor tính từ lúc bấm Bắt đầu" ở thẻ giá.
 - Không lặp ý giữa tiêu đề và đoạn dưới, giữa dòng phụ dưới giá và gạch đầu dòng, giữa câu bé nói và chữ quanh nó.
-- Không gọt: giá, thời hạn, đổi khóa 7 ngày / 3 buổi, học phí không hoàn lại, xác nhận gói rồi mới thanh toán, giờ Mentor, các câu "chỉ để tham khảo", chữ "tự chấm", đoạn pháp lý chân trang, câu nguồn gốc nội dung.
+- Không gọt: giá, thời hạn, gói gồm kỳ thi nào, học phí không hoàn lại, xác nhận gói rồi mới thanh toán, giờ Mentor, các câu "chỉ để tham khảo", chữ "tự chấm", đoạn pháp lý chân trang, câu nguồn gốc nội dung.
 - Liên hệ ưu tiên Zalo: nút liên hệ nổi để Nhắn Zalo đầu tiên; câu trả lời nhắc kênh liên hệ thì nói Zalo trước.
 
 ## Ví dụ đã sửa (17/12/2026)
