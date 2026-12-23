@@ -7,7 +7,7 @@
 
 1. Mỗi đêm 4:45 (giờ VN), GitHub (`.github/workflows/video.yml`) mở app bản mới nhất và **dò** từng cảnh: làm đúng các thao tác trong kịch bản, ghi lại chữ và hình ở mỗi bước.
 2. Cảnh nào khác lần trước thì **quay lại cảnh đó**; cảnh khác giữ nguyên. Video nào có cảnh đổi thì ghép lại.
-3. File video nằm ở GitHub Release tên `video` (kho file, không làm phình repo). Repo chỉ giữ `src/video.json`.
+3. File video nằm ở GitHub Release tên `video` (kho file, không làm phình repo). Repo chỉ giữ `src/video.json`. GitHub chỉ cho 1.000 file một kho: `tai.js` tự xóa bản không còn dùng (quá 7 ngày, hoặc cũ nhất trước khi kho quá 700 file), không đụng file web đang gọi.
 4. Có video mới thì tự gọi `dong-bo-app.yml` đăng web. `npm run build` tải video về `assets/video/gt/` rồi dựng trang.
 5. Không cần Claude, không tốn token. Repo công khai nên phút GitHub Actions miễn phí.
 

@@ -13,11 +13,15 @@ function len(song) {
   try { execFileSync('gh', ['release', 'view', TAG, '-R', REPO], { stdio: 'ignore' }); } catch (e) { gh(['release', 'create', TAG, '-R', REPO, '--title', 'Kho video giới thiệu', '--notes', 'Máy tự đưa lên (scripts/video/dung.js). Không sửa tay. Xem docs/video.md.', '--latest=false']); }
   const co = JSON.parse(gh(['release', 'view', TAG, '-R', REPO, '--json', 'assets'])).assets, ten = new Set(co.map((a) => a.name));
   const moi = song.filter((t) => !ten.has(t) && fs.existsSync(path.join(KHO, t)));
+  /* Dọn TRƯỚC khi đưa lên, vì GitHub chỉ cho 1.000 file một kho (23/12/2026 đầy kho, quay xong mà không lên được web).
+     File không còn dùng: quá 7 ngày thì xóa; kho sắp quá TRAN file thì xóa thêm từ cũ nhất. Không đụng file web đang chạy còn gọi (src/video.json bản đã lưu) và file mới dưới 3 giờ */
+  const TRAN = 700; let dangChay = ''; try { dangChay = execFileSync('git', ['show', 'HEAD:src/video.json'], { cwd: WEB, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch (e) { /* chưa có */ }
+  const tuoi = (a) => Date.now() - new Date(a.createdAt), cu = co.filter((a) => a.name !== 'dau-van.json' && !song.includes(a.name) && !dangChay.includes('"' + a.name + '"') && tuoi(a) > 3 * 36e5).sort((a, b) => tuoi(b) - tuoi(a));
+  const du = co.length + moi.length - TRAN, bo = cu.filter((a, i) => i < du || tuoi(a) > 7 * 864e5);
+  bo.forEach((a) => gh(['release', 'delete-asset', TAG, a.name, '-R', REPO, '-y']));
   if (moi.length) gh(['release', 'upload', TAG, '-R', REPO, ...moi.map((t) => path.join(KHO, t))]);
   gh(['release', 'upload', TAG, '-R', REPO, '--clobber', path.join(KHO, 'dau-van.json')]);
-  /* File không còn dùng: giữ thêm 7 ngày rồi xóa cho kho gọn */
-  const bo = co.filter((a) => a.name !== 'dau-van.json' && !song.includes(a.name) && Date.now() - new Date(a.createdAt) > 7 * 864e5);
-  bo.forEach((a) => gh(['release', 'delete-asset', TAG, a.name, '-R', REPO, '-y'])); console.log(`Kho video: thêm ${moi.length} file, xóa ${bo.length} file cũ`);
+  console.log(`Kho video: thêm ${moi.length} file, xóa ${bo.length} file cũ, còn ${co.length + moi.length - bo.length} file`);
 }
 module.exports = { tai, len, KHO };
 if (require.main === module) (async () => {
