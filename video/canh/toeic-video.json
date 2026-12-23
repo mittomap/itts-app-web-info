@@ -32,6 +32,9 @@
       "sau": 0.1
     },
     {
+      "noi": "Chọn sai, video *giảng lại đúng chỗ đó*."
+    },
+    {
       "nhin": ".tv-ask",
       "ngay": true,
       "phong": 1.45,
@@ -57,9 +60,6 @@
       "toiDa": 12
     },
     {
-      "noi": "Chọn sai, video *giảng lại đúng chỗ đó*."
-    },
-    {
       "nhin": ".tv-stage",
       "ngay": true
     },
@@ -80,7 +80,7 @@
       "toiDa": 60
     },
     {
-      "noi": "Trả lời đúng, video *giải thích rồi đi tiếp*."
+      "noi": "Học tiếp, tới câu sau *video lại dừng*."
     },
     {
       "nhin": ".tv-ask",
@@ -104,6 +104,9 @@
     },
     {
       "thay": "Đúng rồi"
+    },
+    {
+      "noi": "Trả lời đúng, video *giải thích rồi đi tiếp*."
     },
     {
       "cho": 1

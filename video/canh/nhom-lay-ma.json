@@ -83,6 +83,9 @@
       "bo": true
     },
     {
+      "noi": "Mã hiện ra, *mỗi người một mã*."
+    },
+    {
       "nhin": ".afi-res",
       "ngay": true
     },
@@ -151,7 +154,12 @@
       "thay": "kích hoạt"
     },
     {
-      "cho": 2
+      "nhin": "text=/^Đã kích hoạt$/",
+      "phong": 1.7,
+      "chi": "ngang"
+    },
+    {
+      "cho": 2.5
     }
   ],
   "an": ".xemvd",
