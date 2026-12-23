@@ -58,6 +58,8 @@
   })();
 
   /* Đóng menu điện thoại khi chọn mục */
+  addEventListener('pointerdown', function () { document.documentElement.classList.add('by-ptr'); }, true); /* khung quanh nút chỉ hiện khi đi bằng bàn phím (site.css) */
+  addEventListener('keydown', function (e) { if (/^(Tab|Arrow\w+|Enter|Escape|Home|End| )$/.test(e.key)) document.documentElement.classList.remove('by-ptr'); }, true);
   document.addEventListener('keydown', function (e) { var m = e.key === 'Escape' && $('.mnav[open]'); if (m) { m.open = false; $('summary', m).focus(); } });
   $$('.mnav a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
 
