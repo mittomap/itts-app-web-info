@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T02:44:41.841Z",
+ "syncedAt": "2026-12-23T02:47:52.457Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -2400,7 +2400,7 @@
     "now": "Hiện bạn đang ở trình độ nào?",
     "when": "Khi nào bạn thi?",
     "hpd": "Mỗi ngày bạn có thể dành bao nhiêu thời gian để học?",
-    "pace": "Bạn muốn học nhanh hay chậm?",
+    "pace": "Bạn muốn học theo tốc độ nào?",
     "focus": "Bạn muốn học theo cách nào?"
    },
    "hint": {
@@ -2449,21 +2449,25 @@
    "mSub": "Học được mọi chặng của lộ trình {kythi} trong {thang} tháng",
    "paceOptions": [
     [
+     "mid",
+     "Bình thường",
+     "{buoi} buổi, học đủ cả phần nền"
+    ],
+    [
      "fast",
      "Nhanh",
-     "Học thẳng vào dạng đề nếu bạn đã có nền"
+     "{buoi} buổi, học ít phần nền hơn"
     ],
     [
-     "mid",
-     "Vừa phải",
-     "Đều đặn theo lộ trình chuẩn"
-    ],
-    [
-     "slow",
-     "Chậm mà chắc",
-     "Ôn kỹ hơn và làm thêm đề thi thử"
+     "rush",
+     "Cấp tốc",
+     "{buoi} buổi trong {tuan} tuần rồi luyện đề, lớp trực tuyến có giáo viên, học phí riêng"
     ]
    ],
+   "paceNeed": {
+    "aptis-b1ft": "Core từ 35/50, ít nhất 2 kỹ năng B1 và không kỹ năng nào dưới A2",
+    "vstep-b2ct": "điểm VSTEP hoặc thi thử từ 5.0, không kỹ năng nào dưới 4.0"
+   },
    "focusOptions": [
     [
      "app",
@@ -2474,11 +2478,6 @@
      "addon",
      "Học trên app, có Mentor kèm",
      "Được hỏi bài và chữa bài 1-1"
-    ],
-    [
-     "class",
-     "Lớp có giáo viên",
-     "Học trực tuyến theo lịch cố định"
     ]
    ],
    "ladders": {
@@ -2580,8 +2579,6 @@
    "mocksB1": 3,
    "mocksB2": 4,
    "mocksOther": 3,
-   "slowMocks": 1,
-   "slowExtra": 0.15,
    "daysPerWeek": 6,
    "bufferWeeks": 2,
    "classes": [
@@ -2609,7 +2606,6 @@
     "shortK": 55,
     "extraK": 15,
     "extraMax": 5,
-    "slow": 3,
     "classBonus": 5,
     "noDate": 1.1
    },
@@ -2702,9 +2698,15 @@
     "optBtn": "Theo gợi ý tối ưu",
     "optOn": "Đang theo gợi ý tối ưu",
     "optUndo": "Hoàn tác",
-    "noFast": "Chưa có lộ trình học nhanh cho trình độ và cách học này",
-    "noClass": "Chưa mở lớp cho kỳ thi này",
-    "noClassHere": "Hiện chỉ có lớp cho {chang}. Chặng của bạn thì học trên app",
+    "paceNeedLine": "Cần {dauvao}",
+    "paceAskT": "Bạn đã có điểm thi thật hoặc thi thử đủ mức này chưa?",
+    "paceAsk": "App cần hỏi vì bài kiểm tra ngắn chưa đo được Nghe, Nói, Viết.",
+    "paceYes": "Mình đủ điểm",
+    "paceNo": "Chưa có điểm, học {thuong}",
+    "paceSug": "Tốc độ {ten} có {buoi} buổi, học xong trong khoảng {tuan} tuần.",
+    "paceSugNeed": "Tốc độ này cần {dauvao}.",
+    "paceSugBtn": "Xem tốc độ {ten}",
+    "paceName": "Tốc độ {ten}",
     "okEqWhy": "Nếu học đều {can} mỗi ngày, bạn sẽ xong lộ trình và còn khoảng {du} tuần để ôn trước ngày thi.",
     "tight": "Vừa kịp nếu bạn học {co} mỗi ngày",
     "tightWhy": "Với {co} mỗi ngày, bạn học xong sát ngày thi. Nếu tăng lên {can}, bạn sẽ có thêm thời gian để ôn.",
@@ -2714,14 +2716,17 @@
     "free": "Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày",
     "freeWhy": "Khi có ngày thi, bạn nhập vào để app xem có kịp không.",
     "hopeless": "Chưa đủ thời gian cho đợt thi này",
-    "hopelessWhy": "Dù dùng hết các cách rút ngắn, bạn vẫn chưa kịp học xong trước ngày thi. Nếu học {co} mỗi ngày, bạn nên chọn đợt thi khoảng tháng {thang}.",
+    "hopelessWhy": "Lộ trình cần khoảng {tuan} tuần, bạn còn {con} tuần tới ngày thi. Nếu học {co} mỗi ngày, bạn nên chọn đợt thi khoảng tháng {thang}.",
     "classOk": "Kịp thi nếu bạn học lớp {lop} buổi mỗi tuần",
     "classOkWhy": "Lớp kết thúc vào khoảng tuần {tuan}. Ngoài giờ học ở lớp, bạn tự học thêm {phut} phút mỗi ngày.",
     "classTight": "Vừa kịp nếu bạn học lớp {lop} buổi mỗi tuần",
-    "classTightWhy": "Lớp kết thúc vào khoảng tuần {tuan}, sát ngày thi nên gần như không còn thời gian ôn. Bạn nên đi học đủ mọi buổi và tự học thêm {phut} phút mỗi ngày.",
+    "classTightWhy": "Lớp xong vào khoảng tuần {tuan}, sau đó còn luyện đề nên khá sát ngày thi. Bạn nên đi học đủ mọi buổi và tự học thêm {phut} phút mỗi ngày.",
     "classLow": "Nếu học lớp, bạn cần tự học thêm {phut} phút mỗi ngày",
     "classLowWhy": "Ngoài giờ học ở lớp, bạn cần tự học khoảng {phut} phút mỗi ngày, trong khi bạn chỉ có {co}. Bạn có thể tăng thời gian học, hoặc chọn tự học trên app để chủ động hơn.",
-    "classLate": "Lớp kéo dài khoảng {tuan} tuần nên không kịp ngày thi",
+    "classFree": "Bạn chưa có ngày thi. Tư vấn viên sẽ báo lịch lớp gần nhất.",
+    "classFee": "Học phí lớp",
+    "classWk": "mỗi tuần {lop} buổi, tự học thêm {phut} phút mỗi ngày",
+    "classLate": "Lớp và phần luyện đề cần khoảng {tuan} tuần nên không kịp ngày thi",
     "classLateWhy": "Lớp học cố định {lop} buổi mỗi tuần. Bạn nên chọn đợt thi sau, hoặc hỏi tư vấn viên về lịch lớp gần nhất.",
     "oddsNote": "Chỉ là ước tính, không phải cam kết điểm.",
     "ifMore": "Nếu bạn học {can} mỗi ngày thì khoảng {pct}%",
@@ -3626,7 +3631,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "b4f96170e576341bbc57eddcbea01106746c2e88",
+ "appCommit": "b77bc67501890270e550dfa49f9af2392918b6ea",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
