@@ -17,6 +17,11 @@
       "cho": 1.5
     },
     {
+      "chi": "doc",
+      "cham": "[data-act=sangcau]",
+      "sau": 0.5
+    },
+    {
       "thay": "have breakfast"
     },
     {
