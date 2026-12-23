@@ -1051,14 +1051,14 @@
    "ciPlans": "Tư vấn lộ trình",
    "ciLevel": "{from} → {to}",
    "ciFrom": "Học phí từ {gia} một khóa, trả một lần",
-   "ciTest": "Chưa rõ trình độ? Nhắn trung tâm để làm bài kiểm tra đầu vào",
+   "ciTest": "Chưa rõ trình độ? Làm bài 10 câu ở Tư vấn lộ trình",
    "ciPay": "Bạn trả một lần, hết hạn không tự trừ tiền.",
    "ciMock": "Bài thi thử có đủ phần như đề thật, làm trên máy, có đáp án.",
    "soonTag": "Sắp mở",
    "partTag": "Có {so} buổi mẫu",
    "linkSoon": "Hỏi lịch mở qua Zalo",
    "ciTry": "Học thử Buổi 1",
-   "ciSoon": "Bài học đang mở dần, chưa có ngày mở đủ. Bạn chưa cần đăng ký, để lại lời nhắn là trung tâm báo khi có lịch.",
+   "ciSoon": "Bài học đang mở dần, chưa có ngày mở đủ. Bạn để lại lời nhắn, trung tâm báo khi có lịch. Mua trước thì hạn học chỉ tính từ ngày mở đủ bài.",
    "ciFromMo": "{gia} một tháng, học được mọi chặng"
   },
   "cau-truc-de": {

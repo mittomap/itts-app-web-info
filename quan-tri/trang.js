@@ -245,6 +245,8 @@
      Trả [{ id, weeks }] (id 'mock' = ôn đề); lớp có giáo viên trả [] */
   A.goalSplit = (R) => { if (!R || !R.ok || R.cls || !R.weeks) return []; const HB = R.hb || 2, L = R.courses.map((c) => ({ id: c.id, h: c.sessions * HB }));
     const sH = L.reduce((t, x) => t + x.h, 0) || 1, k = (R.appH || sH) / sH; L.forEach((x) => { x.h *= k; }); if (R.mockH > 0) L.push({ id: 'mock', h: R.mockH });
+    /* Một chặng cộng luyện đề, ở đúng số giờ học viên chọn: chia như trang chặng (A.goalLegWeeks, A.goalMockWeeks), không để tư vấn ghi 9 + 1 mà trang chặng ghi 8 + 2 (vòng chấm 6) */
+    if (L.length === 2 && L[1].id === 'mock' && R.weeks === R.ownW) { const w = Math.ceil(L[0].h / (Math.max(0.25, +R.hpd || 1) * (R.days || 6)) - 1e-9); if (w > 0 && w < R.weeks) return [{ id: L[0].id, weeks: w }, { id: 'mock', weeks: R.weeks - w }]; }
     const T = L.reduce((t, x) => t + x.h, 0) || 1, raw = L.map((x) => x.h / T * R.weeks), out = raw.map(Math.floor); let left = R.weeks - out.reduce((t, x) => t + x, 0);
     raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { out[i]++; left--; } });
     return L.map((x, i) => ({ id: x.id, weeks: out[i] })); };
