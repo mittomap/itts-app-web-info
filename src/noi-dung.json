@@ -97,7 +97,7 @@
   "eyebrow": "",
   "by": "Nội dung do đội ngũ IELTS The Tutors biên soạn, hệ thống 5 cơ sở tại TP.HCM",
   "h1": "Luyện thi *VSTEP, APTIS, TOEIC*",
-  "lead": "Lộ trình theo ngày thi của bạn, từ {giaThang} cho 1 tháng",
+  "lead": "Lộ trình theo ngày thi của bạn, VSTEP và APTIS từ {giaThang} một tháng",
   "btnZalo": "Tư vấn qua Zalo",
   "btnTry": "Làm thử vài câu",
   "checks": [],
@@ -133,7 +133,7 @@
     {
      "g": 1,
      "q": "Lộ trình VSTEP gồm những gì?",
-     "a": "Lộ trình có {courses} chặng nối nhau, gồm {courseNames}. Bạn chọn mục tiêu {goalNames} rồi bắt đầu từ chặng hợp trình độ. Cần chứng chỉ sớm thì chọn tốc độ học nhanh ở [Tư vấn lộ trình](#lap-lo-trinh)."
+     "a": "Lộ trình có {courses} chặng nối nhau, gồm {courseNames}. Bạn chọn mục tiêu {goalNames} rồi bắt đầu từ chặng hợp trình độ. Cần chứng chỉ sớm và đã đủ đầu vào thì bạn chọn tốc độ cấp tốc ở [Tư vấn lộ trình](#lap-lo-trinh), học lớp trực tuyến có giáo viên."
     },
     {
      "g": 2,
@@ -409,7 +409,7 @@
     {
      "g": 1,
      "q": "Tôi đã có nền khá, có cách nào lên B1 nhanh hơn không?",
-     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn trình độ hiện tại và tốc độ học nhanh. Nếu nền của bạn phù hợp, app sẽ gợi ý lộ trình rút gọn."
+     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 16 buổi thay vì 24. Tốc độ này cần điểm Core từ 35/50, ít nhất 2 kỹ năng B1 và không kỹ năng nào dưới A2."
     }
    ],
    "courses": [
@@ -1051,14 +1051,14 @@
    "ciPlans": "Tư vấn lộ trình",
    "ciLevel": "{from} → {to}",
    "ciFrom": "Học phí từ {gia} một khóa, trả một lần",
-   "ciTest": "Chưa rõ trình độ? Nhắn trung tâm để làm bài kiểm tra đầu vào",
+   "ciTest": "Chưa rõ trình độ? Làm bài 10 câu ở Tư vấn lộ trình",
    "ciPay": "Bạn trả một lần, hết hạn không tự trừ tiền.",
    "ciMock": "Bài thi thử có đủ phần như đề thật, làm trên máy, có đáp án.",
    "soonTag": "Sắp mở",
    "partTag": "Có {so} buổi mẫu",
    "linkSoon": "Hỏi lịch mở qua Zalo",
    "ciTry": "Học thử Buổi 1",
-   "ciSoon": "Bài học đang mở dần, chưa có ngày mở đủ. Bạn chưa cần đăng ký, để lại lời nhắn là trung tâm báo khi có lịch.",
+   "ciSoon": "Bài học đang mở dần, chưa có ngày mở đủ. Bạn để lại lời nhắn, trung tâm báo khi có lịch. Mua trước thì hạn học chỉ tính từ ngày mở đủ bài.",
    "ciFromMo": "{gia} một tháng, học được mọi chặng"
   },
   "cau-truc-de": {
@@ -1169,7 +1169,7 @@
    "whenDate": "Có ngày thi",
    "lbDate": "Ngày thi",
    "lbMin": "Mỗi ngày bạn học được bao lâu?",
-   "lbPace": "Tốc độ học",
+   "lbPace": "Bạn muốn học theo tốc độ nào?",
    "lbFocus": "Bạn muốn học theo cách nào?",
    "tagFree": "Chưa có lịch",
    "tagOk": "Kịp",
@@ -1200,7 +1200,7 @@
    "moBack": "Về {goi} tháng",
    "moOver": "Học {gio} mỗi ngày thì {thang} tháng chưa đủ hết lộ trình. Bạn nên tăng giờ học mỗi ngày.",
    "hopeMin": "ít nhất {gio}",
-   "moreQ": "Chỉnh tốc độ và cách học",
+   "moreQ": "Chỉnh cách học",
    "moreMo": "Đổi số tháng",
    "nWeeks": "tuần học hết lộ trình",
    "nSessions": "buổi học",
@@ -1212,12 +1212,10 @@
    "pkLe": "Khóa lẻ {thang} tháng",
    "pkLeN": "{n} khóa lẻ {thang} tháng",
    "pkHan": "hạn {thang} tháng",
-   "pkCls": "Lớp có giáo viên {khoa}",
+   "pkCls": "Lớp cấp tốc {khoa}",
    "pkClsSub": "{n} buổi học trực tuyến với giáo viên, mỗi tuần {tuan} buổi.",
    "consult": "Được tư vấn",
    "dateGone": "Ngày này đã qua, bạn chọn lại ngày thi sắp tới nhé",
-   "noFast": "Trình độ này chưa có lộ trình rút gọn, app tính theo tốc độ vừa phải.",
-   "noClass": "Trình độ và mục tiêu này chưa có lớp, app tính theo cách tự học.",
    "openNote": "Bài học {kythi} đang mở dần. Thời gian ở đây tính như khi đã mở đủ bài.",
    "pkExt": "bạn cần gia hạn thêm khoảng {thang} tháng vì lộ trình dài hơn thời hạn của gói",
    "whenRange": "Chọn khoảng",
@@ -1234,13 +1232,13 @@
    "tagGone": "Chọn lại ngày",
    "dateAsk": "Bạn chọn ngày thi đã đăng ký nhé.",
    "dateLeft": "Bạn còn khoảng {so} tuần tới ngày thi.",
-   "nHoursCls": "tự học mỗi ngày, ngoài giờ lớp",
    "moL": "Số tháng học",
    "moMk": "{so} tháng",
    "moSug": "App gợi ý {goi} tháng, vừa với lộ trình {tuan} tuần.",
    "moLess": "Ít hơn gợi ý {so} tháng, có thể bạn sẽ phải gia hạn.",
    "moStep": "chặng {chang}",
    "btnOpen": "Hỏi lịch mở qua Zalo",
+   "btnCls": "Hỏi lịch lớp qua Zalo",
    "adSomeL": "Không cần phần nào thì bỏ tích.",
    "pctLan": false,
    "btnAsk": "Tư vấn qua Zalo",
@@ -1934,7 +1932,7 @@
   "badgeTv": "Tư vấn miễn phí",
   "titleTv": "Cần tư vấn thêm?",
   "sub": "",
-  "btn": "Gửi số Zalo để được tư vấn",
+  "btn": "Gửi đăng ký",
   "titleFrom": "Chọn số tháng",
   "otherGoal": "Đổi kỳ thi hoặc mức cần đạt",
   "or": "Muốn hỏi nhanh?",
