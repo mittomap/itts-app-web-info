@@ -38,6 +38,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 
 ## Tư vấn lộ trình theo mục tiêu (22/12/2026)
 
+- Ô Bạn có muốn thêm người kèm (23/12/2026): hiện đủ gói Mentor như popup Gia hạn của app (thanh `data-pl="adm"` Theo buổi / Theo tháng, buổi lẻ có nút − +), dựng ở `R.addons.forEach` trong `site.js`; tên, dòng lợi ích, giá từ `goal.D.MENTOR`, `MENTOR_WEEKLY`, `MENTOR_MONTHLY`. Gói có giá tạm trong admin app (`tam`) bị `sync-from-app.js` bỏ ra, tắt Giá tạm thì nút Theo tuần tự hiện.
 - Nút chữ i cạnh Bạn có muốn thêm người kèm (23/12/2026): popup `data-adtip-pop` do `plannerBlock` dựng (`TIPS`, `TT`), mở đóng ở khối Nút chữ i trong `site.js`. Chữ lấy từ app (`addons[].tips`, `text.tip*`, `sync-from-app.js` điền sẵn số phút, hạn dùng, giờ Mentor), sửa ở admin app › Trang chọn lộ trình.
 - HTML `plannerBlock`, chữ `PL_TX`, dữ liệu `planData` trong `render.js`; hành vi ở khối `data-planner` trong `site.js`; công thức `assets/js/goal-calc.js` CHÉP NGUYÊN từ app khi đồng bộ (sai thì sửa ở app).
 - **Kiểm tra trình độ là popup ngay trên web** (anh chốt 22/12/2026, không mở app): `levelTest` trong `site.js`, khung `[data-pt]`, chữ `pt*`. Đề ở `assets/data/kiem-tra-trinh-do.json` (sinh từ admin app, chỉ tải khi mở bài), xếp bậc bằng `App.goalTestLevel` chung với app. Làm xong tự đóng, ô trình độ đổi và sáng một lần, các câu khác giữ nguyên. Bài dở và kết quả nhớ theo kỳ thi trong phiên (`sessionStorage`, khóa `itts-web-test`).
