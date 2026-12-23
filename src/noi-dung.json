@@ -660,7 +660,7 @@
     "alt": "Video TOEIC trong app đang dừng, câu hỏi trượt lên để học viên trả lời",
     "btn": "Xem buổi mẫu trong app",
     "hash": "khoa-hoc/toeic-450/buoi-1/phan-1",
-    "btnNote": "Khoảng 2 phút, không cần đăng ký"
+    "btnNote": "Khoảng 5 phút, không cần đăng ký"
    },
    "coursesH2": "Bạn đang mấy điểm, cần mấy điểm?",
    "coursesP": "Mức điểm ghi trên mỗi chặng chỉ để tham khảo.",
@@ -1231,6 +1231,8 @@
    "mkYear": "1 năm",
    "tagGone": "Chọn lại ngày",
    "dateAsk": "Bạn chọn ngày thi đã đăng ký nhé.",
+   "dateLeftD": "Bạn còn {so} ngày tới ngày thi.",
+   "pickOwn": "Gói bạn chọn",
    "dateLeft": "Bạn còn khoảng {so} tuần tới ngày thi.",
    "moL": "Số tháng học",
    "moMk": "{so} tháng",
