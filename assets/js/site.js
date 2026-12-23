@@ -212,7 +212,8 @@
       if (!i.value) { i.focus(); return; }
       { var m = $('button[data-k=whenMode][data-v=date]', pl), d = $('[data-k=date]', pl); if (m) m.click(); if (d) { d.value = i.value; d.dispatchEvent(new Event('change', { bubbles: true })); d.blur(); } }
       /* Điện thoại: khối dài hơn một màn, cuộn thẳng tới kết quả; máy tính thấy cả hai cột nên cuộn tới đầu khối */
-      ((innerWidth < 861 && $('.pl-out', pl)) || pl.closest('.sec') || pl).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+      var nw0 = $('select[data-k=now]', pl), hoi = nw0 && !nw0.value && nw0.closest('.field'); /* chưa chọn trình độ thì chưa có kết quả: đưa tới đúng câu hỏi đó */
+      if (hoi) hoi.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); else ((innerWidth < 861 && $('.pl-out', pl)) || pl.closest('.sec') || pl).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
     });
     i.addEventListener('input', function () { var er = $('.hd-err', f); if (er && i.value) er.hidden = true; });
   });
@@ -587,7 +588,7 @@
       /* Đầu ra không cao hơn trình độ hiện tại thì không chọn được */
       var rk = App.goalLadder(G, P.D, st.exam).map(function (x) { return x[0]; }), at = nw ? rk.indexOf(R.now) : -1;
       $$('button[data-k=goal]', box).forEach(function (b) { var i = rk.indexOf(b.dataset.v); b.disabled = i >= 0 && i <= at; });
-      date.hidden = st.whenMode !== 'date'; out('sl-when').hidden = st.whenMode !== 'range'; out('dh').hidden = date.hidden; out('dh').textContent = !date.value ? px('dateAsk') : W < 0 ? '' : px('dateLeft', { so: W });
+      date.hidden = st.whenMode !== 'date'; out('sl-when').hidden = st.whenMode !== 'range'; out('dh').hidden = date.hidden; out('dh').textContent = !date.value ? px('dateAsk') : W < 0 ? '' : W < 3 ? px('dateLeftD', { so: Math.max(0, Math.round((new Date(date.value + 'T00:00') - new Date().setHours(0, 0, 0, 0)) / 864e5)) }) : px('dateLeft', { so: W });
       spPaint(R, !!nw);
       /* App chỉ đổi đầu ra khi mức khách chọn không còn cao hơn trình độ; nói ngay dưới hàng đầu ra. Trình độ đổi lại thì về đúng mức khách chọn */
       var moved = nw && R.goal !== (st.pick || st.base); out('up').hidden = !moved; out('up').textContent = moved ? px('upGoal', { co: R.now, dau: R.goal }) : '';
@@ -645,6 +646,7 @@
       if (out('mobox')) { out('mobox').hidden = !mo; if (mo) { rg('months').value = Math.min(+rg('months').max, p.months - 1); paint('months'); var th = R.needMonths - p.months;
         var over = RW * 7 > App.moDays(+rg('months').max + 1); /* dài hơn cả số tháng nhiều nhất: không nói 12 tháng là đủ */
         var opS = R.courses.some(function (c) { return (P.soon || []).indexOf(c.id) >= 0; }), FAR = R.W && R.W * 7 - App.moDays(p.months) >= 7, late = !opS && /^(late|hopeless)$/.test(KD), thi = Math.max(1, Math.ceil(R.W / 4.35));
+        { var pl = $('.pl-pick-l', box); if (pl) { if (pl._t == null) pl._t = pl.textContent; pl.textContent = th ? px('pickOwn') : pl._t; } } /* tự kéo khác số tháng gợi ý thì không còn là gói gợi ý */
         out('mon').textContent = over ? px('moOver', { gio: hTx(HD), thang: +rg('months').max + 1 }) : late && R.hpd < 1 ? px('moHop', { gio: hTx(HD), goi: R.needMonths }) : late && (R.needMonths > thi || !th) ? px(R.needMonths > thi ? 'moLate' : 'moLateW', { goi: R.needMonths, thi: thi, tuan: RW, con: R.W }) : th > 0 ? px('moLess', { so: th }) : th < 0 ? px('moMore', { so: -th, goi: R.needMonths }) : px(R.needMonths > 1 ? (opS ? 'moOpenWhy' : FAR ? 'moFarWhy' : 'moSugWhy') : opS ? 'moSugOpen' : FAR ? 'moSugFar' : 'moSug', { goi: R.needMonths, tuan: RW, it: R.needMonths - 1 });
         if (KD === 'hopeless' && R.hpd < 1) { var m1 = GC(ANS(1), G, P.D).needMonths; if (m1 && m1 < R.needMonths) out('mon').textContent += ' ' + px('moHopUp', { gio: hTx(1), goi: m1 }); } /* form khuyên học 1 giờ mỗi ngày: nói luôn khi đó cần mấy tháng */
         var bk = out('moback'); bk.hidden = !th; bk.textContent = px('moBack', { goi: R.needMonths }); } }
@@ -655,7 +657,7 @@
       if (total && own < R.planPrice) $('.eb-tag', out('pk-price')).textContent = EB.label;
       var opn = !R.cls && R.courses.some(function (c) { return (P.soon || []).indexOf(c.id) >= 0; }), ask = out('ask'), ctx = out('asktx'); if (ctx.dataset.t == null) ctx.dataset.t = ctx.textContent; ctx.textContent = R.cls ? px('btnCls') : opn ? px('btnOpen') : ctx.dataset.t; var gap = nw && W > 0 && (KD === 'hopeless' || /^(short|none)$/.test((R.adv || {}).kind)); /* thi quá gấp: hỏi tư vấn trước, đăng ký lộ trình dài là nút phụ */ ask.className = 'btn ' + (opn || R.cls || !total || gap ? 'b-f' : 'b-o pl-ask'); out('cta').className = 'btn ' + (gap ? 'b-o' : 'b-f'); ask.dataset.pop = opn ? 'tv' : ''; ask.dataset.exam = R.exam; out('cta').hidden = opn || !!R.cls || !total; /* lớp: chốt lịch với tư vấn viên trước, như app */
       /* Còn chặng chưa mở đủ buổi: không nói Kịp, không hiện phần trăm, không hứa số đề */
-      box.classList.toggle('pl-soon', opn && W >= 0); if (opn && W >= 0 && nw) { tag.textContent = px('tagOpen'); tag.className = 'tag pl-t-mid'; out('vh').hidden = R.kind !== 'classLow'; out('vh').textContent = px('openSay', { can: hTx(HD) }); if (R.kind !== 'classLow') out('vt').textContent = ''; } out('open').hidden = !opn || !nw; if (opn) out('open').textContent = px('openNote', { kythi: R.exam });
+      box.classList.toggle('pl-soon', opn && W >= 0); if (opn && W >= 0 && nw && !/^(late|hopeless)$/.test(KD) /* thi gấp hơn lộ trình: vẫn phải nói chưa kịp */) { tag.textContent = px('tagOpen'); tag.className = 'tag pl-t-mid'; out('vh').hidden = R.kind !== 'classLow'; out('vh').textContent = px('openSay', { can: hTx(HD) }); if (R.kind !== 'classLow') out('vt').textContent = ''; } if (opn && nw && /^(late|hopeless)$/.test(KD)) { out('vh').hidden = true; out('vh').textContent = ''; } /* bài chưa mở đủ: không hứa học bao nhiêu giờ thì kịp */ out('open').hidden = !opn || !nw; if (opn) out('open').textContent = px('openNote', { kythi: R.exam });
       var cta = out('cta'); cta.dataset.exam = R.exam; cta.dataset.pop = 'lt'; delete cta.dataset.course;
       var txt = function (k) { var x = sel(k); return x.selectedIndex >= 0 ? x.options[x.selectedIndex].text : ''; };
       st.W = W;
