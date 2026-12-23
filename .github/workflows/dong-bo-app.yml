@@ -144,8 +144,12 @@ jobs:
           if git diff --cached --quiet; then echo "Không có gì thay đổi"; exit 0; fi
           if [ "${{ steps.noidung.outputs.changed }}" = "true" ]; then MSG="Nội dung web: bản xuất bản ${{ steps.noidung.outputs.id }} từ Quản trị web"; else MSG="Đồng bộ với app ($(date -u +%F))"; fi
           git commit -m "$MSG"
-          git pull --rebase origin main
-          git push
+          # Thread khác đẩy web trong lúc lượt này đang chụp ảnh thì trang sinh ra bị trùng chỗ: giữ bản vừa đồng bộ, rồi dựng lại từ nguồn đã gộp
+          TRUOC=$(git rev-parse origin/main); git pull --rebase -X theirs origin main
+          if [ "$(git rev-parse origin/main)" != "$TRUOC" ]; then
+            npm run build; git add -A; git diff --cached --quiet || git commit -m "$MSG, dựng lại sau khi gộp"
+          fi
+          git push || { git pull --rebase -X theirs origin main && git push; }
 
       - name: Gom file trang web
         if: steps.check.outputs.mode != 'skip'
