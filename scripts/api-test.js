@@ -177,7 +177,7 @@ async function call(method, path, body, token, headers = {}) {
     } }
 
   /* Đường dẫn bí mật của trang quản trị */
-  r = await call('GET', '/api/__trang?s=quan-tri&d=1'); assert.strictEqual(r.status, 200); assert.ok(/Quản trị website/.test(r.text)); assert.ok(/noindex/.test(r.headers.get('x-robots-tag'))); assert.ok(/frame-ancestors 'none'/.test(r.headers.get('content-security-policy'))); ok('chưa đặt đường dẫn: trang quản trị ở /quan-tri/, có noindex, CSP');
+  r = await call('GET', '/api/__trang?s=quan-tri&d=1'); assert.strictEqual(r.status, 200); assert.ok(/Quản trị web/.test(r.text)); assert.ok(/noindex/.test(r.headers.get('x-robots-tag'))); assert.ok(/frame-ancestors 'none'/.test(r.headers.get('content-security-policy'))); ok('chưa đặt đường dẫn: trang quản trị ở /quan-tri/, có noindex, CSP');
   { const app = new URL(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'noi-dung.json'), 'utf8')).settings.appUrl).origin;
     assert.ok(r.headers.get('content-security-policy').includes("script-src 'self' 'unsafe-inline' " + app)); ok('CSP trang quản trị lấy gốc Địa chỉ app học (' + app + ')'); }
   r = await call('GET', '/api/__trang?s=quan-tri'); assert.deepStrictEqual([r.status, r.headers.get('location')], [308, '/quan-tri/']); ok('thiếu / cuối thì chuyển sang có /');
