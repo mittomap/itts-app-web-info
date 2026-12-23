@@ -53,6 +53,7 @@ jobs:
       - id: x
         run: node scripts/bao-loi.js xep-hang
         env:
+          CHI_DUNG: ${{ inputs.chi_dung }}
           GH_TOKEN: ${{ github.token }}
 
   dong-bo:

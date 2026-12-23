@@ -46,7 +46,7 @@ Người chưa đặt trần ở đợt nào thì trần đợt đó là 0; tạ
 10. **Đã có mã thì không xóa** được đợt, câu lạc bộ, người; chỉ tắt.
 
 ## Thành viên
-Nhập mã trên web → chọn khóa → nhập số điện thoại → mã giữ cho số đó (chưa mở khóa) → sang app tạo tài khoản → khóa mở, lúc này mã mới tính là đã dùng. Thoát giữa chừng thì mở lại link, nhập đúng mã và số là làm tiếp. Mã đã giữ cho số khác thì báo rõ. Tạo tài khoản bằng số khác thì mã tự ghi theo số của tài khoản. Trưởng nhóm, quản trị gỡ được số gõ nhầm. Giữ chỗ 3 ngày mà chưa tạo tài khoản thì mã tự nhả ra cho người khác. Mở lại link trên máy đã nhận thì thấy "Bạn đã mở..." và nút Vào học.
+Nhập mã trên web → (chỉ hỏi khóa khi voucher có nhiều hơn một học phí, vd kèm TOEIC; VSTEP và APTIS chung một học phí nên không hỏi) → nhập số điện thoại → mã giữ cho số đó (chưa mở khóa) → sang app tạo tài khoản → khóa mở, lúc này mã mới tính là đã dùng. Thoát giữa chừng thì mở lại link, nhập đúng mã và số là làm tiếp. Mã đã giữ cho số khác thì báo rõ. Tạo tài khoản bằng số khác thì mã tự ghi theo số của tài khoản. Trưởng nhóm, quản trị gỡ được số gõ nhầm. Giữ chỗ 3 ngày mà chưa tạo tài khoản thì mã tự nhả ra cho người khác. Mở lại link trên máy đã nhận thì thấy "Bạn đã mở..." và nút Vào học.
 Mã đã giữ chỗ mà quá hạn mã thì hết hạn như mã thường, suất về lại.
 
 Một số điện thoại chỉ là của một trưởng nhóm. Hết phân công thì hết quyền xem và thu hồi mã của câu lạc bộ đó.

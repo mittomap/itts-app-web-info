@@ -79,12 +79,14 @@
       "cho": 0.1
     },
     {
-      "noi": "Chọn khóa rồi nhập *số điện thoại*."
+      "noi": "Nhập *số điện thoại* để giữ voucher."
     },
     {
-      "cham": ".afi-list .sh-opt",
-      "sau": 0.4,
+      "nhin": "#tt-ph",
       "ngay": true
+    },
+    {
+      "cho": 0.5
     },
     {
       "go": "#tt-ph",

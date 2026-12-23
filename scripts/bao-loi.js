@@ -36,7 +36,7 @@ async function chay() {
   };
   if (process.argv[2] === 'xep-hang') {
     let bo = false;
-    if (E.GITHUB_EVENT_NAME === 'push') { // bấm tay, theo lịch thì luôn chạy
+    if (E.GITHUB_EVENT_NAME === 'push' || E.CHI_DUNG === 'true') { // bấm tay để chụp lại ảnh, chạy theo lịch thì luôn chạy
       const tep = E.GITHUB_WORKFLOW_REF.split('@')[0].split('/').pop();
       try { bo = coLuotMoiHon((await api(`/actions/workflows/${tep}/runs?branch=main&per_page=50`)).workflow_runs, +E.GITHUB_RUN_NUMBER); }
       catch (e) { console.log('::warning::Không xem được hàng chờ, cứ chạy: ' + e.message); }
