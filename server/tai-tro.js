@@ -74,17 +74,23 @@ const memberOut = (D, g, dev, now, ve) => { const c = get(D.C, g.cl) || {}, p = 
    Chạy đúng như thật. Tên người, số điện thoại đều đặt ra. Mã trưởng nhóm đầu tiên của mỗi trường cố ý để lộ (nút bấm là điền),
    nên phải xóa hai trường này trước khi mở bán: Quản trị web › Tài trợ thành viên › Cài đặt.
    Văn Hiến: mỗi câu lạc bộ một người. Văn Lang: Linh phụ trách hai câu lạc bộ, câu lạc bộ Tiếng Anh có hai người.
-   C [mã, tên] · L [mã, tên, trần, [câu lạc bộ]] · G [câu lạc bộ, người cấp, tên người nhận, phát cách đây mấy ngày, V/A đã kích hoạt | new | off, ghi chú] */
+   C [mã, tên] · L [mã, tên, trần, [câu lạc bộ]] · G [câu lạc bộ, người cấp, tên người nhận, phát cách đây mấy ngày, V/A đã kích hoạt | new đã gửi | moi chưa gửi | giu đang tạo tài khoản | acc có tài khoản, chưa chọn khóa | off thu hồi, ghi chú].
+   G2: phần thêm 23/12/2026 cho trang trưởng nhóm có đủ mọi tình huống (hết hạn học, sắp hết hạn học, mã sắp hết hạn, mã hết hạn...) */
 const DOT = 'Suất học VSTEP, APTIS 2026';
 const DEMO = {
   'van-hien': { name: 'Đại học Văn Hiến', tok: 'TN-SMVH-2026-SAOM', ph: '09000001', C: [['vh-c-saomai', 'Câu lạc bộ tiếng Anh Sao Mai'], ['vh-c-dulich', 'Khoa Du lịch'], ['vh-c-hoisv', 'Hội Sinh viên']],
-    L: [['vh-saomai', 'Nguyễn Hoàng Nam', 30, [0]], ['vh-dulich', 'Trần Bảo Ngọc', 15, [1]], ['vh-hoisv', 'Lê Quốc Huy', 10, [2]]],
+    L: [['vh-saomai', 'Nguyễn Hoàng Nam', 50, [0]], ['vh-dulich', 'Trần Bảo Ngọc', 15, [1]], ['vh-hoisv', 'Lê Quốc Huy', 10, [2]]],
     G: [[0, 0, 'Phạm Gia Hân', 24, 'V', 'đợt 1'], [0, 0, 'Võ Minh Khôi', 24, 'V', 'đợt 1'], [0, 0, 'Đặng Thảo Vy', 24, 'A', 'đợt 1'], [0, 0, 'Hồ Ngọc Mai', 24, 'A', 'đợt 1'], [0, 0, '', 28, 'new', 'đợt 1'], [0, 0, '', 40, 'new', 'đợt 1'], [0, 0, '', 20, 'off', 'gửi nhầm'], [0, 0, 'Đỗ Quang Vinh', 6, 'V', 'đợt 2'], [0, 0, 'Lý Kim Ngân', 6, 'A', 'đợt 2'], [0, 0, '', 6, 'new', 'đợt 2'], [0, 0, '', 6, 'new', 'đợt 2'],
-      [1, 1, 'Mai Phương Anh', 12, 'V', 'năm nhất'], [1, 1, 'Cao Thành Đạt', 12, 'A', 'năm nhất'], [1, 1, '', 3, 'new', ''], [1, 1, '', 3, 'new', '']] },
+      [1, 1, 'Mai Phương Anh', 12, 'V', 'năm nhất'], [1, 1, 'Cao Thành Đạt', 12, 'A', 'năm nhất'], [1, 1, '', 3, 'new', ''], [1, 1, '', 3, 'new', '']],
+    G2: [[0, 0, 'Bùi Thanh Tâm', 196, 'V', 'đợt tháng 6'], [0, 0, 'Phan Nhật Linh', 190, 'A', 'đợt tháng 6'], [0, 0, 'Trương Gia Bảo', 172, 'V', 'đợt tháng 7'], [0, 0, 'Nguyễn Thu Hà', 60, 'A', 'đợt tháng 10'], [0, 0, 'Lê Anh Tuấn', 60, 'V', 'đợt tháng 10'], [0, 0, '', 45, 'new', 'đợt tháng 11'], [0, 0, '', 45, 'new', 'đợt tháng 11'], [0, 0, '', 28, 'new', 'đợt 1'], [0, 0, '', 28, 'new', 'đợt 1'], [0, 0, '', 5, 'off', 'đã nghỉ câu lạc bộ'],
+      [0, 0, 'Huỳnh Mỹ Linh', 3, 'V', 'đợt 3'], [0, 0, 'Đoàn Khánh An', 2, 'A', 'đợt 3'], [0, 0, '', 2, 'new', 'đợt 3'], [0, 0, '', 2, 'new', 'đợt 3'], [0, 0, 'Tạ Minh Nhật', 1, 'acc', 'đợt 3'], [0, 0, '', 1, 'giu', 'đợt 3'], [0, 0, '', 0, 'moi', 'đợt 3'], [0, 0, '', 0, 'moi', 'đợt 3'], [0, 0, '', 0, 'moi', 'đợt 3'],
+      [1, 1, '', 40, 'new', 'ngày hội'], [1, 1, 'Giang Bảo Châu', 7, 'V', 'năm hai'], [2, 2, 'Kiều Đức Long', 9, 'V', 'ban truyền thông'], [2, 2, '', 9, 'new', 'ban truyền thông'], [2, 2, '', 0, 'moi', '']] },
   'van-lang': { name: 'Đại học Văn Lang', tok: 'TN-VLUV-2026-CLBA', ph: '09000002', C: [['vl-c-anh', 'Câu lạc bộ Tiếng Anh'], ['vl-c-tn', 'Câu lạc bộ Tình nguyện'], ['vl-c-hoisv', 'Hội Sinh viên']],
-    L: [['vl-linh', 'Phan Khánh Linh', 30, [0, 1]], ['vl-minh', 'Dương Nhật Minh', 15, [0]], ['vl-thu', 'Đinh Anh Thư', 20, [2]]],
+    L: [['vl-linh', 'Phan Khánh Linh', 50, [0, 1]], ['vl-minh', 'Dương Nhật Minh', 15, [0]], ['vl-thu', 'Đinh Anh Thư', 20, [2]]],
     G: [[0, 0, 'Lâm Bảo Trân', 15, 'V', 'đợt 1'], [0, 0, 'Ngô Đức Thịnh', 15, 'A', 'đợt 1'], [0, 0, '', 15, 'new', 'đợt 1'], [0, 0, '', 4, 'new', 'đợt 2'], [0, 0, '', 9, 'off', 'gửi nhầm'], [0, 1, 'Tô Hà My', 13, 'V', 'năm nhất'], [0, 1, '', 5, 'new', 'năm nhất'], [0, 1, '', 5, 'new', 'năm nhất'],
-      [1, 0, 'Trịnh Gia Bảo', 8, 'A', 'mùa hè xanh'], [1, 0, '', 8, 'new', 'mùa hè xanh'], [1, 0, '', 8, 'new', 'mùa hè xanh'], [2, 2, 'Vũ Thiên Ân', 10, 'V', 'ngày hội'], [2, 2, 'Châu Mỹ Duyên', 10, 'A', 'ngày hội'], [2, 2, '', 10, 'new', 'ngày hội'], [2, 2, '', 2, 'new', '']] }
+      [1, 0, 'Trịnh Gia Bảo', 8, 'A', 'mùa hè xanh'], [1, 0, '', 8, 'new', 'mùa hè xanh'], [1, 0, '', 8, 'new', 'mùa hè xanh'], [2, 2, 'Vũ Thiên Ân', 10, 'V', 'ngày hội'], [2, 2, 'Châu Mỹ Duyên', 10, 'A', 'ngày hội'], [2, 2, '', 10, 'new', 'ngày hội'], [2, 2, '', 2, 'new', '']],
+    G2: [[0, 0, 'Đỗ Phương Uyên', 188, 'V', 'đợt tháng 6'], [0, 0, 'Hà Quốc Đạt', 45, 'A', 'đợt tháng 11'], [0, 0, '', 38, 'new', 'đợt tháng 11'], [0, 0, '', 28, 'new', 'đợt 1'], [0, 0, 'Lương Gia Huy', 4, 'V', 'đợt 2'], [0, 0, '', 1, 'giu', 'đợt 2'], [0, 0, '', 0, 'moi', 'đợt 3'], [0, 0, '', 0, 'moi', 'đợt 3'], [0, 1, '', 36, 'new', 'năm nhất'], [0, 1, 'Thái Ngọc Hân', 6, 'A', 'năm nhất'],
+      [1, 0, '', 35, 'new', 'mùa hè xanh'], [1, 0, 'Quách Minh Thư', 20, 'V', 'mùa hè xanh'], [1, 0, 'Ngụy Hoài Nam', 3, 'A', 'tiếp sức mùa thi'], [1, 0, 'Đinh Tường Vy', 1, 'acc', 'tiếp sức mùa thi'], [1, 0, '', 0, 'moi', 'tiếp sức mùa thi'], [2, 2, '', 37, 'new', 'ngày hội'], [2, 2, 'Tăng Hải Yến', 5, 'V', 'ngày hội']] }
 };
 const demoTok = (l) => Object.keys(DEMO).find((id) => l && l.tok === DEMO[id].tok);
 function seed(D, id, now) {
@@ -92,10 +98,29 @@ function seed(D, id, now) {
   add('T', { id, at: now, name: X.name, on: true });
   const P = { id, at: now, name: DOT, on: true, ts: [id], pct: 100, cids: exams(D).map((e) => 'lt-' + e), pick: exams(D).length > 1 ? 'one' : 'all', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' }; P.demo = 1; add('P', P);
   X.C.forEach((v) => add('C', { id: v[0], at: now, t: id, name: v[1], on: true, caps: {}, demo: 1 }));
-  X.L.forEach((v, i) => { const t = i ? newTok() : X.tok; add('L', { id: v[0], at: now, name: v[1], phone: '', on: true, com: '', vn: 0, vdue: '', caps: { [id]: v[2] }, tok: t, h: tokHash(t), tokAt: now, demo: id }); v[3].forEach((c) => add('A', { id: 'a-' + v[0] + c, l: v[0], c: X.C[c][0], from: now - 45 * DAY, to: 0 })); });
-  X.G.forEach((v, i) => { const c = newCode(), at = now - v[3] * DAY + i * 6e4;
-    const g = { id: 'g' + c.toLowerCase(), c, l: X.L[v[1]][0], cl: X.C[v[0]][0], p: id, n: v[2], ph: v[2] ? X.ph + (10 + i) : '', nt: v[5], rid: '', at, sent: at, demo: 1, snap: { pct: 100, cids: P.cids, pick: P.pick, months: 6, devs: 3, until: at + 30 * DAY } };
-    if (/^[VA]$/.test(v[4])) { g.actAt = at + 6e7; g.pick = [v[4] === 'V' ? 'lt-VSTEP' : 'lt-APTIS']; g.devs = [id + i]; } if (v[4] === 'off') { g.offAt = at + DAY; g.offBy = g.l; } add('G', g); });
+  X.L.forEach((v, i) => { const t = i ? newTok() : X.tok; add('L', { id: v[0], at: now, name: v[1], phone: '', on: true, com: '', vn: 0, vdue: '', caps: { [id]: v[2] }, tok: t, h: tokHash(t), tokAt: now, demo: id }); v[3].forEach((c) => add('A', { id: 'a-' + v[0] + c, l: v[0], c: X.C[c][0], from: now - 200 * DAY, to: 0 })); });
+  seedG(D, id, X.G.concat(X.G2), 0, now);
+}
+/* Mã demo chưa ai đụng tới thì mỗi ngày dời mốc theo ngày thật, để trang luôn có đủ tình huống (sắp hết hạn, đang tạo tài khoản...). Có người dùng, gửi, thu hồi thì dấu khác đi, không dời nữa */
+const dauMau = (g) => [g.l, g.cl, g.ph || '', g.n || '', g.actAt ? 1 : 0, g.sent ? 1 : 0, g.offAt ? 1 : 0, g.acc ? 1 : 0, g.want || '', (g.devs || []).join()].join('|');
+const ngayVN = (t) => Math.floor((t + 7 * 36e5) / DAY);
+function doiMau(D, n) {
+  if (n > 0) D.G.filter((g) => g.demo && g.mau && g.mau === dauMau(g)).forEach((g) => { ['at', 'sent', 'actAt', 'offAt', 'held'].forEach((k) => { if (g[k]) g[k] += n * DAY; }); g.snap.until += n * DAY; D.save('G', g); });
+}
+/* Văn Hiến chuyển từ Google Sheet sang có mã câu lạc bộ dạng c-<trưởng nhóm> */
+const clbDemo = (D, id, v) => { const X = DEMO[id], a = X.C[v[0]][0], b = 'c-' + X.L[v[1]][0]; return get(D.C, a) ? a : get(D.C, b) ? b : ''; };
+function seedG(D, id, L, i0, now) {
+  const X = DEMO[id], P = get(D.P, id); if (!P) return;
+  L.forEach((v, k) => { const i = i0 + k, c = newCode(), at = now - v[3] * DAY - (99 - i) * 6e4;
+    const g = { id: 'g' + c.toLowerCase(), c, l: X.L[v[1]][0], cl: clbDemo(D, id, v), p: id, n: v[2], ph: v[2] ? X.ph + (10 + i) : '', nt: v[5], rid: '', at, sent: v[4] === 'moi' ? 0 : at, demo: 1, snap: { pct: 100, cids: P.cids, pick: P.pick, months: 6, devs: 3, until: at + 30 * DAY } };
+    if (/^[VA]$/.test(v[4])) { g.actAt = at + 6e7; g.pick = [v[4] === 'V' ? 'lt-VSTEP' : 'lt-APTIS']; g.devs = [id + i]; } if (v[4] === 'off') { g.offAt = at + DAY; g.offBy = g.l; } if (/^(giu|acc)$/.test(v[4])) { g.ph = X.ph + (10 + i); g.held = now - 36e5; if (v[4] === 'acc') g.acc = 1; else g.want = P.cids[0]; } g.mau = dauMau(g); D.add('G', g); });
+}
+/* Trường demo tạo trước 23/12/2026: thêm phần G2, chạy một lần. Chỉ thêm khi câu lạc bộ, trưởng nhóm demo còn nguyên; mã đang có không đổi trạng thái */
+function seedThem(D, id, now) {
+  const X = DEMO[id]; if (!get(D.P, id)) return;
+  D.G.filter((g) => g.demo && g.p === id && g.sent === g.at && !g.mau && !g.held && !g.ph === !g.actAt && (!g.actAt || g.actAt === g.at + 6e7)).forEach((g) => { g.mau = dauMau(g); D.save('G', g); }); /* mã demo cũ còn nguyên cũng dời ngày theo */
+  seedG(D, id, X.G2.filter((v) => clbDemo(D, id, v) && get(D.L, X.L[v[1]][0])), X.G.length, now);
+  X.L.forEach((v) => { const l = get(D.L, v[0]); if (l && (l.caps[id] || 0) < v[2]) { l.caps[id] = v[2]; D.save('L', l); } D.A.filter((a) => [''].concat(v[3]).some((c) => a.id === 'a-' + v[0] + c) && !a.to && a.from > now - 200 * DAY).forEach((a) => { a.from = now - 200 * DAY; D.save('A', a); }); });
 }
 /* Xóa dữ liệu demo của một trường: CHỈ bản ghi mang dấu demo (đặt lúc tạo, và trên mọi mã do trưởng nhóm demo lấy). Câu lạc bộ, người, mã thật lỡ tạo trong trường này thì giữ nguyên, trường cũng ở lại.
    Mã đã kích hoạt ghi vào gone để app trên máy đã dùng thử đóng khóa */
@@ -266,7 +291,7 @@ function leaderView(D, l, now) {
     progs: ps.map((q) => { const on = onCids(D, q.cids), n = used(D, { p: q.id, l: l.id }, now), cap = l.caps[q.id];
       return { id: q.id, name: q.name, pct: q.pct, cids: on.length ? on : q.cids, pick: q.pick, months: q.months, codeDays: q.codeDays, from: q.from, to: q.to, note: q.note, cap, used: n, left: Math.max(0, cap - n), shut: shut(D, q, now) }; }),
     /* Mã người cùng phụ trách cấp: thấy trạng thái và 4 ký tự cuối, không thấy trọn mã (thấy là đem phát được, mà suất tính cho người kia) */
-    grants: D.G.filter((g) => cs.some((c) => c.id === g.cl)).slice(-1000).reverse().map((g) => { const o = grantOut(g, now), mine = own(g) === l.id; if (o.ph) o.ph = '•••' + o.ph.slice(-3); o.mine = mine ? 1 : 0; o.by = nm(mine ? g.l : own(g)); if (!mine) { o.c = '••••' + g.c.slice(-4); o.id = 'x' + sha(g.id).slice(0, 12); } /* id suy ra từ mã nên cũng phải che */ delete o.o; delete o.l; return o; }) };
+    grants: D.G.filter((g) => cs.some((c) => c.id === g.cl)).slice(-1000).sort((a, b) => b.at - a.at).map((g) => { const o = grantOut(g, now), mine = own(g) === l.id; if (o.ph) o.ph = '•••' + o.ph.slice(-3); o.mine = mine ? 1 : 0; o.by = nm(mine ? g.l : own(g)); if (!mine) { o.c = '••••' + g.c.slice(-4); o.id = 'x' + sha(g.id).slice(0, 12); } /* id suy ra từ mã nên cũng phải che */ delete o.o; delete o.l; return o; }) };
 }
 function leader(act, p, D, now, l) {
   if (!l.on) return err('locked'); const cs = clubsOf(D, l.id, now); if (!cs.length) return err('ended');
@@ -385,11 +410,11 @@ async function askSheet() {
   await db.q(`insert into web_tt_cai_dat (khoa, gia_tri) values ('cho_nhap', jsonb_build_array($1::text)) on conflict (khoa) do update set gia_tri = (select jsonb_agg(v) from (select v from jsonb_array_elements(web_tt_cai_dat.gia_tri || jsonb_build_array($1::text)) with ordinality t(v, i) order by i desc limit 5) z), luc = now()`, [n]);
   try { const r = await fetch(SHEET, { method: 'POST', body: new URLSearchParams({ action: 'mentor_afi_chuyen', n }), signal: AbortSignal.timeout(12000) }); const j = await r.json(); return !!j.ok; } catch (e) { return false; }
 }
-async function prepare(now) {
-  if (ready) return true; let s = await cfg(['nhap', ...SEEDS]);
-  if (!s.nhap && process.env.VERCEL_ENV === 'production') { importing = importing || askSheet().finally(() => { importing = null; }); await importing; s = await cfg(['nhap', ...SEEDS]); if (!s.nhap) return false; }
-  if (Object.keys(DEMO).some((id) => s['seed_' + id] === undefined)) await locked(async (c) => { const D = await open(c, 'he-thong', null); Object.keys(DEMO).forEach((id) => { if (D.S['seed_' + id] === undefined) { seed(D, id, now); D.set('seed_' + id, 1); D.log('demo-tao', { ct: { truong: id } }); } }); await D.flush(); });
-  ready = true; return true;
+async function prepare(now = Date.now()) {
+  const nay = ngayVN(now); if (ready === nay) return true; let s = await cfg(['nhap', 'demo_ban', 'demo_ngay', ...SEEDS]);
+  if (!s.nhap && process.env.VERCEL_ENV === 'production') { importing = importing || askSheet().finally(() => { importing = null; }); await importing; s = await cfg(['nhap', 'demo_ban', 'demo_ngay', ...SEEDS]); if (!s.nhap) return false; }
+  if (s.demo_ban !== 2 || (s.demo_ngay || 0) < nay || Object.keys(DEMO).some((id) => s['seed_' + id] === undefined)) await locked(async (c) => { const D = await open(c, 'he-thong', ''); if (D.S.demo_ngay) doiMau(D, nay - D.S.demo_ngay); Object.keys(DEMO).forEach((id) => { if (D.S['seed_' + id] === 1 && D.S.demo_ban !== 2) seedThem(D, id, now); if (D.S['seed_' + id] === undefined) { seed(D, id, now); D.set('seed_' + id, 1); D.log('demo-tao', { ct: { truong: id } }); } }); D.set('demo_ban', 2); if ((D.S.demo_ngay || 0) < nay) D.set('demo_ngay', nay); await D.flush(); });
+  ready = nay; return true;
 }
 /* Dữ liệu cũ mỗi trưởng nhóm là một câu lạc bộ: tách thành câu lạc bộ, người, phân công. Mã, link, mã trưởng nhóm giữ nguyên */
 async function nhap(p) {
