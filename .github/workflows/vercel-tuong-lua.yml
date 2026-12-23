@@ -16,10 +16,15 @@ on:
         options: [xem, tat-thu-thach]
 
 permissions:
+  statuses: write
+  actions: read
   contents: read
 
 jobs:
   tuong-lua:
+    continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -33,3 +38,22 @@ jobs:
           node-version: 24
       - name: Tường lửa
         run: node scripts/vercel-tuong-lua.js
+
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit, không gửi mail (scripts/bao-loi.js; đọc lỗi: node scripts/bao-loi.js xem)
+  bao:
+    name: Báo kết quả
+    continue-on-error: true
+    needs: [tuong-lua]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Tường lửa Vercel
+          LOI: ${{ !needs.tuong-lua.outputs.dat && 'không đọc hoặc không đổi được tường lửa' || '' }}

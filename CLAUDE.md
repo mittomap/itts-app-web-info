@@ -2,6 +2,8 @@
 
 > **LUÔN GIỮ (anh, 22/12/2026): đổi một nơi thì mọi nơi liên quan đổi theo trong cùng đợt** (app, admin, Cổng Mentor, web, Quản trị web, video, tour, Sổ tay, trợ lý bé, docs, sơ đồ tri thức, trang gom link, voucher và QR). Tra bảng "Đổi cái này, phải xem những nơi này" ở đầu [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md), chạy `node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat`. Còn sót thì chưa báo xong.
 
+> **GitHub không gửi mail cho anh (anh dặn 23/12/2026):** lượt chạy hỏng vẫn xanh, lỗi ghi ở commit. Đẩy xong, đợi lượt chạy xong rồi tự đọc: `node scripts/bao-loi.js xem`; có ✗ của mình thì sửa. Không hủy tay lượt chạy, không tạo issue, bình luận, không để workflow mới đỏ.
+
 > **Repo này = [web]**: web giới thiệu https://thetutors.edu.vn (trang chủ, `/vstep/`, `/aptis/`, `/toeic/`, `/landing/...`), **Quản trị web** (đường dẫn bí mật) và máy chủ `/api` + Postgres trên Vercel.
 > **KHÔNG phải** app học: app học viên, admin app (`admin.html`), Cổng Mentor nằm ở repo **mittomap/itts-appweb** ([app], có `CLAUDE.md` riêng).
 > "Web" anh nói mặc định là repo này. Admin app ≠ Quản trị web: giá, khóa, Early bird của app, liên hệ, bé, cấu trúc đề sửa ở **admin app** (web đọc bản app **đã build**); web chỉ đọc theo. Trùng tên giữa hai admin (Yêu cầu tư vấn, Tổng quan, Sửa trực tiếp, Early bird): docs/00 mục 5.

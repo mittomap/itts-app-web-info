@@ -330,7 +330,10 @@ async function buildState(v) {
     const r = await gh('/actions/workflows/dong-bo-app.yml/runs?per_page=5&created=>' + since);
     if (r.ok) {
       const run = ((await r.json()).workflow_runs || [])[0];
-      if (run) val = { state: run.status !== 'completed' ? 'running' : run.conclusion === 'success' ? 'done' : run.conclusion === 'cancelled' ? 'cancelled' : 'failed', since: run.run_started_at || run.created_at };
+      /* Lượt hỏng vẫn xanh để GitHub không gửi mail (scripts/bao-loi.js): kết quả thật nằm ở việc dong-bo */
+      let hong = false;
+      if (run && run.status === 'completed') { const jr = await gh('/actions/runs/' + run.id + '/jobs'); hong = jr.ok && ((await jr.json()).jobs || []).some((x) => x.name === 'dong-bo' && !['success', 'skipped'].includes(x.conclusion)); }
+      if (run) val = { state: run.status !== 'completed' ? 'running' : hong ? 'failed' : run.conclusion === 'success' ? 'done' : run.conclusion === 'cancelled' ? 'cancelled' : 'failed', since: run.run_started_at || run.created_at };
     }
   } catch (e) { /* GitHub không trả lời: admin hiện trạng thái theo build_at */ }
   ghRunCache = { at: Date.now(), key, val };

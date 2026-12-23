@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  statuses: write
   contents: read
   actions: write
 
@@ -20,6 +21,9 @@ concurrency:
 
 jobs:
   xem:
+    continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
     env:
       URL_DATABASE: ${{ secrets.URL_DATABASE }}
@@ -37,12 +41,13 @@ jobs:
         if: env.URL_DATABASE != ''
         id: xem
         run: |
+          set -o pipefail
           npm ci --no-audit --no-fund >/dev/null
           node -e "
             const db = require('./server/db');
             db.q('select id from web_content_versions where deployed_at is null order by id desc limit 1')
               .then((r) => { console.log('id=' + (r.rows[0] ? r.rows[0].id : '')); return db.close(); })
-              .catch((e) => { console.log('id='); console.error('::warning::' + e.message); });
+              .catch((e) => { console.log('id='); console.error('::warning::' + e.message); process.exitCode = 1; });
           " | tee -a $GITHUB_OUTPUT
 
       - name: Gọi dựng lại và đăng web
@@ -53,3 +58,22 @@ jobs:
           if [ "$BUSY" != "0" ]; then echo "Đang có lượt dựng web chạy, lượt đó (hoặc lượt sau) sẽ lấy bản ${{ steps.xem.outputs.id }}"; exit 0; fi
           gh workflow run dong-bo-app.yml --ref main
           echo "Đã gọi dựng web cho bản xuất bản ${{ steps.xem.outputs.id }}"
+
+      - id: dat
+        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+
+  # Ghi ✓ / ✗ vào commit, không gửi mail (scripts/bao-loi.js; đọc lỗi: node scripts/bao-loi.js xem)
+  bao:
+    name: Báo kết quả
+    continue-on-error: true
+    needs: [xem]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Canh bản xuất bản
+          LOI: ${{ !needs.xem.outputs.dat && 'không xem được có bản xuất bản mới hay không' || '' }}

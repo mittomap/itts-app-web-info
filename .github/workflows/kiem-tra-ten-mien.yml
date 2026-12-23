@@ -1,5 +1,5 @@
 # Kiểm tra tên miền thetutors.edu.vn mỗi 3 giờ (hoặc bấm "Run workflow"): bản ghi DNS của @ và www,
-# trang chủ trả 200, www chuyển hướng về tên miền không www. Trang chủ không mở được thì lượt chạy báo đỏ.
+# trang chủ trả 200, www chuyển hướng về tên miền không www. Trang chủ không mở được thì commit mang dấu ✗.
 # DNS còn bản ghi 127.0.0.1 hay www chưa chuyển hướng thì chỉ báo vàng (xem README, mục Tên miền riêng).
 name: Kiểm tra tên miền
 
@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   statuses: write
+  actions: read
 
 jobs:
   kiem-tra:
@@ -18,9 +19,10 @@ jobs:
     outputs:
       dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - name: DNS và trang thetutors.edu.vn
+        timeout-minutes: 6
         run: |
           D=thetutors.edu.vn
           echo "== DNS"
@@ -56,9 +58,10 @@ jobs:
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
-  # Ghi ✓ / ✗ vào commit; chỉ báo đỏ (một mail) ở lần hỏng đầu tiên (scripts/bao-loi.js)
+  # Ghi ✓ / ✗ vào commit, không gửi mail (scripts/bao-loi.js; đọc lỗi: node scripts/bao-loi.js xem)
   bao:
     name: Báo kết quả
+    continue-on-error: true
     needs: [kiem-tra]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest

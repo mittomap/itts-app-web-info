@@ -8,7 +8,7 @@
 # Workflow kiểm thử API trên Postgres tạm, tạo/cập nhật bảng trong database thật, chép URL_DATABASE sang biến môi trường của project Vercel.
 # Nội dung web: mỗi lượt lấy bản Quản trị web vừa xuất bản (database) về src/noi-dung.json, lưu vào main rồi mới dựng.
 # Workflow "Xuất bản từ Quản trị web" (xuat-ban.yml) gọi workflow này mỗi khi có bản mới.
-# Đẩy liền nhau: lượt chờ mà đã có bản mới hơn thì tự bỏ qua. Hỏng: commit mang dấu ✗, chỉ lần hỏng đầu gửi mail (scripts/bao-loi.js).
+# Đẩy liền nhau: lượt chờ mà đã có bản mới hơn thì tự bỏ qua. Hỏng: commit mang dấu ✗, lượt chạy vẫn xanh để GitHub không gửi mail (scripts/bao-loi.js).
 name: Đồng bộ với app
 
 on:
@@ -44,10 +44,11 @@ jobs:
   # Lượt đang chờ mà đã có lượt mới hơn thì bỏ qua (xong xanh). Không hủy lượt nào: GitHub gửi mail cho mỗi lượt bị hủy
   xep-hang:
     name: Có bản mới hơn đang chờ không
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      chay: ${{ steps.x.outputs.chay }}
+      bo: ${{ steps.x.outputs.bo }}
     steps:
       - uses: actions/checkout@v5
       - id: x
@@ -58,9 +59,8 @@ jobs:
 
   dong-bo:
     needs: xep-hang
-    if: needs.xep-hang.outputs.chay
-    # Quản trị web bấm Xuất bản (chi_dung) đọc kết quả lượt chạy để báo người bấm, nên lượt đó hỏng thì để đỏ thật
-    continue-on-error: ${{ !inputs.chi_dung }}
+    if: needs.xep-hang.outputs.bo != '1'
+    continue-on-error: true   # kết quả thật: outputs.dat. Quản trị web đọc kết quả của chính việc này (server/app.js, buildState)
     outputs:
       dat: ${{ steps.dat.outputs.dat }}
     runs-on: ubuntu-latest
@@ -156,6 +156,7 @@ jobs:
 
       # Mở từng trang web và khung xem trước của Quản trị web (Sửa trực tiếp) cho mọi trang; lỗi thì dừng, không đăng
       - name: Kiểm tra trang và Quản trị web
+        timeout-minutes: 60
         if: steps.check.outputs.mode != 'skip'
         run: node scripts/kiem-tra.js
 
@@ -285,11 +286,12 @@ jobs:
       - id: dat
         run: echo "dat=1" >> "$GITHUB_OUTPUT"
 
-  # Ghi ✓ / ✗ vào commit; chỉ báo đỏ (một mail) ở lần hỏng đầu tiên (scripts/bao-loi.js)
+  # Ghi ✓ / ✗ vào commit, không gửi mail (scripts/bao-loi.js; đọc lỗi: node scripts/bao-loi.js xem)
   bao:
     name: Báo kết quả
+    continue-on-error: true
     needs: [xep-hang, dong-bo]
-    if: ${{ !cancelled() && needs.xep-hang.outputs.chay && !inputs.chi_dung }}
+    if: ${{ !cancelled() && needs.xep-hang.outputs.bo != '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

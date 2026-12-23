@@ -118,12 +118,13 @@ async function gh(path) {
 async function actions() {
   if (!process.env.GITHUB_TOKEN) return warn('Máy chạy tự động (Actions)', 'không có GITHUB_TOKEN nên không xem được');
   try {
-    const since = new Date(Date.now() - 864e5).toISOString();
-    const runs = (await gh('/actions/runs?per_page=100&created=>' + since)).workflow_runs || [];
-    const red = runs.filter((r) => r.conclusion === 'failure' && r.name !== process.env.GITHUB_WORKFLOW);
-    const names = [...new Set(red.map((r) => r.name))];
-    if (!red.length) ok('Máy chạy tự động (Actions)', runs.length + ' lượt trong 24 giờ qua, không lượt nào đỏ');
-    else warn('Máy chạy tự động (Actions)', red.length + ' lượt đỏ trong 24 giờ qua: ' + names.join(', ') + '. Web đang chạy vẫn giữ nguyên bản cũ; xem tab Actions');
+    /* Lượt hỏng vẫn xanh (scripts/bao-loi.js), nên đọc dấu ✗ ở commit của mọi lượt chạy trong ngày, lấy cả lỗi đã tự hết trong 24 giờ qua */
+    const since = new Date(Date.now() - 864e5).toISOString(), ds = [];
+    const luot = []; for (let t = 1; t <= 4; t++) { const x = (await gh('/actions/runs?per_page=100&page=' + t + '&created=>' + since)).workflow_runs || []; luot.push(...x); if (x.length < 100) break; }
+    for (const sha of new Set(luot.map((x) => x.head_sha))) ds.push(...await gh('/commits/' + sha + '/statuses?per_page=100'));
+    const moi = require('./bao-loi').moiNhat(ds), hong = [...new Set(ds.filter((s) => s.state === 'failure' && s.created_at > since || moi[s.context] === s && s.state === 'failure').map((s) => s.context))].filter((t) => t !== 'Sức khỏe web');
+    if (!hong.length) ok('Máy chạy tự động (Actions)', Object.keys(moi).length + ' việc, không việc nào hỏng trong 24 giờ qua');
+    else warn('Máy chạy tự động (Actions)', 'hỏng trong 24 giờ qua: ' + hong.map((t) => t + (moi[t].state === 'failure' ? ' (đang hỏng)' : ' (đã đạt lại)')).join(', ') + '. Web đang chạy vẫn giữ nguyên bản cũ; xem dấu ✗ ở commit');
   } catch (e) { warn('Máy chạy tự động (Actions)', e.message); }
   try { /* Bản sao lưu gần nhất phải trong 30 giờ và đã thử khôi phục được */
     const runs = (await gh('/actions/workflows/sao-luu-db.yml/runs?per_page=10&status=completed')).workflow_runs || [];
@@ -133,7 +134,7 @@ async function actions() {
     if (!last) warn('Sao lưu database', 'chưa có lượt sao lưu nào');
     else {
       const h = Math.round((Date.now() - new Date(last.created_at)) / 36e5);
-      if (last.conclusion !== 'success') bad('Sao lưu database', 'lượt gần nhất (' + h + ' giờ trước) bị lỗi');
+      if ((await gh('/actions/runs/' + last.id + '/jobs')).jobs.some((x) => x.name === 'sao-luu' && x.conclusion !== 'success')) bad('Sao lưu database', 'lượt gần nhất (' + h + ' giờ trước) bị lỗi');
       else if (!files) warn('Sao lưu database', 'CHƯA CÓ BẢN SAO LƯU: thiếu secret BACKUP_PASSPHRASE (mật khẩu mã hóa) nên lượt sao lưu không lưu gì. Xem docs/bao-tri.md mục 6');
       else if (h > 30) warn('Sao lưu database', 'lượt thành công gần nhất cách đây ' + h + ' giờ');
       else ok('Sao lưu database', 'đã sao lưu và thử khôi phục được, ' + h + ' giờ trước');
