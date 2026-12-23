@@ -341,7 +341,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 </div>`;
     };
 
-    const stepsBlock = (ex) => `<ol class="steps">${(C.steps || []).map((x, i, A) => `<li class="card rv" style="--d:${i * 60}ms"><span class="n">Phần ${i + 1}</span><b${i === A.length - 1 && ex ? '' : K(`steps.${i}.b`)}>${i === A.length - 1 && ex ? ex : T(x.b)}</b><span${K(`steps.${i}.s`)}>${T(x.s)}</span></li>`).join('')}</ol>`;
+    const stepsBlock = (ex) => `<ol class="steps">${(C.steps || []).map((x, i, A) => `<li class="card rv" style="--d:${i * 60}ms"><span class="n">${i + 1}</span><b${i === A.length - 1 && ex ? '' : K(`steps.${i}.b`)}>${i === A.length - 1 && ex ? ex : T(x.b)}</b><span${K(`steps.${i}.s`)}>${T(x.s)}</span></li>`).join('')}</ol>`;
 
     /* Khối tính năng chi tiết: chữ, ảnh, chú thích nổi sửa trong quản trị; vị trí chú thích và câu bé nói theo mã khối */
     const DECOR = {
