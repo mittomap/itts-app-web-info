@@ -1352,8 +1352,8 @@ html:not(.js) .ci-go{display:none}
 .lp-pick{align-items:center;min-height:44px;margin:4px 0 12px;padding:8px 12px;border-radius:12px;background:var(--soft2);color:var(--ink);font-weight:600;font-size:14.5px}
 .ldf .lp-pick{margin:0 0 14px}
 .lp-pick-b{width:100%;border:0;font:inherit;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer;gap:10px}
-.lp-box{width:18px;height:18px;flex:none;border:2px solid var(--line2);border-radius:4px;background:#fff}
-@media (hover:hover){.lp-pick-b:hover .lp-box{border-color:var(--ac)}}
+.lp-pick-b svg{margin-left:auto;flex:none;color:var(--mute)}
+@media (hover:hover){.lp-pick-b:hover{background:var(--soft)}}
 /* Có clip thật trong từng bước (landing v2): điện thoại đủ lớn để đọc được chữ trong clip */
 .lan-tl-pic .phone{width:min(250px,64%)}
 @media (max-width:760px){.lan-tl-pic .phone{width:min(220px,64%)}}

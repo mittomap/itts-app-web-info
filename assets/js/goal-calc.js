@@ -76,9 +76,9 @@
 
     const build = (cs) => {
       const cl = cs.map((c) => clsOf(c.id)).find(Boolean);
-      let appH = 0, gvH = 0;
-      cs.forEach((c) => { const k = clsOf(c.id); if (k) { gvH += c.sessions * HB; appH += Math.ceil(c.sessions / PW) * DAYS * num(k.selfMin, 45) / 60; } else appH += (+c.sessions || 0) * HB; });
-      return { cs, cl, cc: cl ? findC(D, cl.cid) : null, appH, gvH, mockH: mocks * HD };
+      let appH = 0, gvH = 0, doneH = 0, doneN = 0; /* doneN của khóa: số buổi học viên đã học xong, chỉ tính giờ phần còn lại (vòng chấm 10, 23/12/2026) */
+      cs.forEach((c) => { const k = clsOf(c.id); if (k) { gvH += c.sessions * HB; appH += Math.ceil(c.sessions / PW) * DAYS * num(k.selfMin, 45) / 60; } else { const n = Math.min(+c.doneN || 0, +c.sessions || 0); doneN += n; doneH += n * HB; appH += ((+c.sessions || 0) - n) * HB; } });
+      return { cs, cl, cc: cl ? findC(D, cl.cid) : null, appH, gvH, doneH, doneN, mockH: mocks * HD };
     };
     const normal = build(route), SPD = { mid: normal, fast: fastC ? build([fastC]) : null, rush: rushC ? build([rushC]) : null }, pace = SPD[want] ? want : 'mid', B = SPD[pace];
 
@@ -154,7 +154,7 @@
     const adv = !W ? { pace: 'mid', kind: 'free' } : tooShort ? { pace: '', kind: 'short' } : own1 ? { pace: own1, kind: own1 === 'mid' ? 'ok' : 'faster' } : hard1 ? { pace: hard1, kind: 'more' } : { pace: '', kind: 'none' };
     adv.rush = !!adv.pace && adv.pace !== 'rush' && !!W && KS.includes('rush') && waitOk('rush') && !!minOf('rush'); adv.tight = adv.kind === 'ok' && wkAt('mid', hpd) > W - Math.min(BUF, Math.floor(W / 4));
     adv.h = adv.pace ? minOf(adv.pace) : 0; adv.midH = KS.includes('mid') ? minOf('mid') : 0; adv.maxH = ADM; adv.cap = STOPS[STOPS.length - 1] || CAP; adv.floorW = floorW;
-    const speeds = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length).map((k) => ({ id: k, total: Math.round(r0Of(k).total), fee: SPD[k].cl ? num(SPD[k].cl.fee, 0) : 0, cid: SPD[k].cs[0].id, sessions: SPD[k].cs.reduce((t, c) => t + (+c.sessions || 0), 0), cls: !!SPD[k].cl, why: (k !== 'mid' && SPD[k].cs[0].why) || (G.paceWhy || {})[k] || '', weeks: SPD[k].cl ? Math.ceil(SPD[k].cc.sessions / PW) : spdW(SPD[k]) }));
+    const speeds = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length).map((k) => ({ id: k, total: Math.round(r0Of(k).total + SPD[k].doneH), fee: SPD[k].cl ? num(SPD[k].cl.fee, 0) : 0, cid: SPD[k].cs[0].id, sessions: SPD[k].cs.reduce((t, c) => t + (+c.sessions || 0), 0), cls: !!SPD[k].cl, why: (k !== 'mid' && SPD[k].cs[0].why) || (G.paceWhy || {})[k] || '', weeks: SPD[k].cl ? Math.ceil(SPD[k].cc.sessions / PW) : spdW(SPD[k]) }));
 
     const base0 = run(B, [], hpd), need0 = W ? Math.max(base0.weeks, W) : base0.weeks + BUF; /* có ngày thi: tuần ôn đã nằm trong W */
     const PL = plansFor(B, need0), MO = PL.length && PL[0].mo;
@@ -226,7 +226,7 @@
 
     return {
       ok: true, WS, haveD, needW, needD: needDays, ownW: wkOwn, exam, goal, now, nowFrom: (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
-      courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
+      doneN: B.doneN, courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, doneN: Math.min(+c.doneN || 0, +c.sessions || 0), cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = spdW(alt); return !W || w <= W ? { pace: alt === normal ? 'mid' : alt === SPD.fast ? 'fast' : 'rush', sessions: alt.cs.reduce((t, c) => t + (+c.sessions || 0), 0), courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),
       adv, minH: !B.cs.length ? 0 : B.cl ? STOPS.find((x) => x >= needOf(pace) - 1e-9) || CAP : minOf(pace), speeds, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
@@ -262,12 +262,12 @@
     const lateNow = !!R.W && (R.cls ? R.weeks : R.ownW || R.weeks) > R.W, low = R.kind === 'classLow';
     return { rec: a.pace || '', recWhy, note, sug: a.pace && a.kind !== 'free' && a.pace !== R.pace && S.length > 1 ? J([f('advSug', { ten: nm(a.pace).toLowerCase() }), why(R.pace !== 'mid' || !(R.minH > R.hpd))]) : '',
       rush: a.rush && a.pace === R.pace && S.length > 1 && (a.kind !== 'ok' || a.tight) ? f('advRush', { ten: nm('rush').toLowerCase() }) : '',
-      hours: f(R.cls ? 'hoursCls' : 'hoursApp', { tong: at(R.pace).total || Math.round(R.total) }),
+      hours: !R.cls && R.doneN && X.hoursLeft ? f('hoursLeft', { hoc: R.doneN, tong: Math.round(R.total) }) : f(R.cls ? 'hoursCls' : 'hoursApp', { tong: at(R.pace).total || Math.round(R.total) }),
       late: low ? f('classLowMin', { toithieu: hm(R.minH) }) : !lateNow || R.cls ? '' : note || (R.minH ? J([f('lateGap'), f('lateMin', { toithieu: hm(R.minH) }), heavy(R.minH)]) : f('advNone')), minH: (low || (lateNow && !R.cls)) && R.minH ? R.minH : 0, lateWhy: lateNow && !R.cls && R.minH ? J([f('lateGap'), heavy(R.minH)]) : '' /* dưới tiêu đề đã nói số giờ ít nhất */, minBtn: f('minBtn', { toithieu: hm(R.minH) }) };
   };
 
   /* Lối tắt dùng dữ liệu đang chạy (app hoặc web) */
-  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.shownCourses ? A.shownCourses() : A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0 }) : c; }).map((c) => (c && !c.content && +c.sessions > 0 && A.sessionsOf && A.sessionsOf(c.id).length >= +c.sessions ? Object.assign({}, c, { ready: true }) : c)).map((c) => (c && c.altOf && A.curReady && !A.curReady(c) ? Object.assign({}, c, { cur: false }) : c)); })(), PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_WEEKLY: A.MENTOR_WEEKLY, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
+  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.shownCourses ? A.shownCourses() : A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0, doneN: A.courseDoneN ? A.courseDoneN(c) : 0 }) : c; }).map((c) => (c && !c.content && +c.sessions > 0 && A.sessionsOf && A.sessionsOf(c.id).length >= +c.sessions ? Object.assign({}, c, { ready: true }) : c)).map((c) => (c && c.altOf && A.curReady && !A.curReady(c) ? Object.assign({}, c, { cur: false }) : c)); })(), PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_WEEKLY: A.MENTOR_WEEKLY, MENTOR_MONTHLY: A.MENTOR_MONTHLY, MENTOR_PRICE: A.MENTOR_PRICE });
   A.goalRun = (ans) => A.goalCalc(ans, A.GOAL, A.goalData());
   /* Số tuần một chặng nếu học hpd giờ mỗi ngày: cùng công thức giờ của goalCalc (buổi × hoursPerSession, daysPerWeek). Thẻ chặng ở Học phí khách dùng hàm này
      để khớp số tuần với Tìm lộ trình (22/12/2026, điều phối: "16 tuần lệch 9 + 12 tuần trên thẻ chặng") */
@@ -278,7 +278,7 @@
     const G = A.GOAL || {}, R = A.goalRun({ exam: c.exam, goal: g, now: g === 'B1' ? 'A2' : 'B1', hpd: +hpd || 1.5, weeks: 0 }), one = R && R.ok && !R.cls && R.mockH > 0 && R.courses.length === 1; return one ? Math.max(0, Math.ceil(((+c.sessions || 0) * (Number(G.hoursPerSession) || 2) + R.mockH) / (Math.max(0.25, +hpd || 1.5) * Math.min(7, Math.max(1, Number(G.daysPerWeek) || 6)))) - A.goalLegWeeks(cid, hpd)) : 0; };
   /* Chia số tuần của một kết quả goalRun (R.weeks) cho từng chặng và phần ôn đề, tổng đúng bằng R.weeks (chia theo giờ, làm tròn theo phần dư lớn nhất).
      Trả [{ id, weeks }] (id 'mock' = ôn đề); lớp có giáo viên trả [] */
-  A.goalSplit = (R) => { if (!R || !R.ok || R.cls || !R.weeks) return []; const HB = R.hb || 2, L = R.courses.map((c) => ({ id: c.id, h: c.sessions * HB }));
+  A.goalSplit = (R) => { if (!R || !R.ok || R.cls || !R.weeks) return []; const HB = R.hb || 2, L = R.courses.map((c) => ({ id: c.id, h: (c.sessions - (c.doneN || 0)) * HB }));
     const sH = L.reduce((t, x) => t + x.h, 0) || 1, k = (R.appH || sH) / sH; L.forEach((x) => { x.h *= k; }); if (R.mockH > 0) L.push({ id: 'mock', h: R.mockH });
     /* Một chặng cộng luyện đề, ở đúng số giờ học viên chọn: chia như trang chặng (A.goalLegWeeks, A.goalMockWeeks), không để tư vấn ghi 9 + 1 mà trang chặng ghi 8 + 2 (vòng chấm 6) */
     if (L.length === 2 && L[1].id === 'mock' && R.weeks === R.ownW) { const w = Math.ceil(L[0].h / (Math.max(0.25, +R.hpd || 1) * (R.days || 6)) - 1e-9); if (w > 0 && w < R.weeks) return [{ id: L[0].id, weeks: w }, { id: 'mock', weeks: R.weeks - w }]; }

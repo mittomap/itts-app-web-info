@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-23T04:19:40.663Z",
+ "syncedAt": "2026-12-23T05:03:09.682Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -4735,6 +4735,7 @@
     "minBtn": "Chọn {toithieu} mỗi ngày",
     "whenBtn": "Chọn lại ngày thi",
     "classLowMin": "Trong các tuần có lớp, bạn cần khoảng {toithieu} mỗi ngày, gồm giờ trên lớp và tự học. Bạn đang có {co}.",
+    "hoursLeft": "Bạn đã học {hoc} buổi, còn khoảng {tong} giờ. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.",
     "hoursApp": "Chương trình này dài khoảng {tong} giờ. Mỗi ngày học nhiều hơn thì bạn xong sớm hơn.",
     "hoursCls": "Cả chương trình khoảng {tong} giờ, gồm giờ trên lớp, tự học và luyện đề. Lịch lớp cố định nên học thêm giờ cũng không xong sớm hơn.",
     "free": "Khoảng {tuan} tuần nếu bạn học {can} mỗi ngày",
