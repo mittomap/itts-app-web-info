@@ -14,6 +14,7 @@ const chay = async (br, w, trang, ex) => {
   const cur = () => p.evaluate(() => ({ n: document.querySelectorAll('.cur-st li').length, b1: (document.querySelector('.cur-st li b') || {}).textContent, s: (document.querySelector('.cur-sum') || {}).innerText }));
   const base = await p.getAttribute('[data-pl=path] [data-cur]', 'data-cur'); check(!nhieu || base === base0, t + 'chặng đầu đúng lộ trình', base);
   await p.click('[data-pl=path] [data-cur]'); await p.waitForSelector('.cur-st li'); await p.waitForTimeout(400); const M = await cur(); check(M.n === len(base) && M.b1 === C[base].gd[0][0][1], t + 'nút ở chặng mở đúng ' + len(base) + ' buổi', M); await shot('mo');
+  await p.waitForFunction(() => document.querySelector('.dlg-cur').getBoundingClientRect().bottom <= innerHeight + 1, null, { timeout: 5000 }).catch(() => {}); /* chờ hộp trượt lên xong, máy bận thì lâu hơn 0,4 giây */
   const v = await p.evaluate(() => { const d = document.querySelector('.dlg-cur').getBoundingClientRect(), s = document.querySelector('.cur-st').getBoundingClientRect(); return [d.bottom <= innerHeight + 1, s.height > 150, document.documentElement.scrollWidth <= innerWidth + 1]; }); check(v.every(Boolean), t + 'hộp nằm gọn trong màn', v);
   await p.goBack(); await p.waitForTimeout(250); check(await p.evaluate(() => document.querySelector('[data-cur-pop]').hidden && !!document.querySelector('[data-pl=path] [data-cur]')), t + 'Quay lại đóng hộp, kết quả còn nguyên');
   if (nhieu) { const [id, x] = nhieu;
