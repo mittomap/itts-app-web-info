@@ -75,7 +75,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Nút chính:** "Tư vấn lộ trình" (`home.btnPlan`; mọi nút tới form này, menu, link hỏi đáp cùng một tên) xuống form Tư vấn lộ trình; Zalo là nút phụ. `heroActs()`.
 - **Chọn kỳ thi** nằm ngay dưới màn đầu trang chủ. Bỏ hàng số liệu.
 - **Form Tư vấn lộ trình:** trình độ là hàng nút `.pl-lv` (ô `select` vẫn có, ẩn, giữ dữ liệu); chưa chọn thì cột kết quả là bé và câu mời (`.pl-be`).
-- **Landing:** bỏ thẻ cắt cận đè lên ảnh; v3 chỉ còn một nút đăng ký ở màn đầu.
+- **Landing:** bỏ thẻ cắt cận đè lên ảnh; v3 màn đầu có Tư vấn lộ trình là nút chính, Đăng ký là nút phụ.
 - Biến `{openSes}` dùng được trong dải số liệu: số buổi đang mở thật trên app.
 - Màn rộng từ 1500px: khung nội dung 1320px.
 - Soi bố cục: chạy `scripts/bo-cuc.js` của repo app với `WEB=http://localhost:8799/`, rồi đưa người chấm chỉ xem ảnh (docs/14 mục 4 của repo app).
@@ -99,7 +99,7 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 |---|---|
 | Công thức giá | `moQ(n, ex, goal)` trong `render.js` (lúc dựng) phải bằng `App.goalMonthPrice` trong `assets/js/goal-calc.js` (lúc chạy, chép từ app); `kiem-tra.js` đối chiếu giá trên trang |
 | Khối Học phí gọn (trang chủ, trang kỳ thi, landing kỳ thi): giá 1 tháng, 3 ý, nút Tư vấn lộ trình, nút Tự chọn số tháng mở popup | `moPlans` trong `render.js`, `.mo-simple` trong `site.css`; chữ `moUnit`, `moItems`, `moCalc`, `moSelf`, `trust`. Không ghi tiết kiệm %, giá chia theo tháng (anh chốt 22/12: không khuyến khích mua nhiều) |
-| Thanh trượt 1 đến 12 tháng, để sẵn 1 tháng (popup, đầu landing Học phí, kết quả Tư vấn lộ trình) | `moBuy`, `moRange` trong `render.js`, `[data-mo-buy]` trong `site.js`; bản gọn ở đầu landing Học phí; popup dùng `[data-lp-mor]`. Khối Tư vấn lộ trình tính xong thì phát sự kiện `itts-plan`, thanh trượt và popup lấy theo. Dưới thanh chỉ có tổng tiền, hạn học (`moHan`) và một câu so với số tháng khách cần, khi khách đã trả lời từ 3 câu (`moFitTx` trong `site.js`; thi quá gần thì dùng câu `moLate`; chữ `moFitOk`, `moFitLess`, `moFitMore`); chưa trả lời Tư vấn lộ trình thì là lời mời trả lời (`moFitAsk`). `kiem-tra.js` chặn câu giục mua nhiều quay lại trên mọi trang. |
+| Thanh trượt 1 đến 12 tháng, để sẵn 1 tháng (popup, đầu landing Học phí, kết quả Tư vấn lộ trình). Landing Học phí: khách chưa tính lộ trình thì nút chính là Tư vấn lộ trình (`data-mo="calc"`), Đăng ký {thang} tháng là nút phụ; tính xong thì đổi lại (23/12/2026) | `moBuy`, `moRange` trong `render.js`, `[data-mo-buy]` trong `site.js`; bản gọn ở đầu landing Học phí; popup dùng `[data-lp-mor]`. Khối Tư vấn lộ trình tính xong thì phát sự kiện `itts-plan`, thanh trượt và popup lấy theo. Dưới thanh chỉ có tổng tiền, hạn học (`moHan`) và một câu so với số tháng khách cần, khi khách đã trả lời từ 3 câu (`moFitTx` trong `site.js`; thi quá gần thì dùng câu `moLate`; chữ `moFitOk`, `moFitLess`, `moFitMore`); chưa trả lời Tư vấn lộ trình thì là lời mời trả lời (`moFitAsk`). `kiem-tra.js` chặn câu giục mua nhiều quay lại trên mọi trang. |
 | Dải giá, bảng giá đủ | `priceStrip`, `lanPhi`; chữ `stripMo`, `moCol*` |
 | Chặng thay tên khóa | `stageOf`, `cName`, `stageTx` |
 | Popup: đầu ra, số tháng, Mentor | `moQ2`, `moPane` trong `render.js`; `lpGoal`, `lpMo`, `buyKind` trong `site.js`; chữ `leadPop.mo*`. Mọi `data-pop` cũ (`le`, `full`, `fullm`, số) đều đổi về gói tháng |
