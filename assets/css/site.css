@@ -1940,11 +1940,11 @@ main .sec-h.c{text-align:left;margin-left:0}
 /* Chương trình học theo tốc độ (site.js data-cur, cùng bố cục với app: src/js/toc-do.js) */
 .b-link.cur-b{border:0;background:none;color:var(--acI);cursor:pointer;padding:0;min-height:32px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;text-align:left;text-decoration:underline;text-underline-offset:3px}.pl-speed>.cur-b{margin-top:8px}.pl-speed>.cur-b[hidden]{display:none}
 .dlg.dlg-cur{width:min(640px,100%);max-height:min(88dvh,820px);display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:24px;outline:none}.dlg-cur h2{padding-right:36px;font-size:20px}
-.cur{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1}.cur .sh-seg.sm{display:flex;flex-wrap:nowrap}.cur .sh-seg.sm button{flex:1;justify-content:center;min-height:44px;white-space:nowrap}
+.cur-box{display:flex;flex-direction:column;gap:14px;min-height:0;flex:1}.cur-box .sh-seg.sm{display:flex;flex-wrap:nowrap}.cur-box .sh-seg.sm button{flex:1;justify-content:center;min-height:44px;white-space:nowrap}
 .cur-sum{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--ink2)}.cur-sum b{font-size:20px;color:var(--ink)}.cur-sum p{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
 .cur-st{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:18px;overscroll-behavior:contain}.cur-st h3{font-size:14px;margin:0 0 6px}.cur-st ol{list-style:none;margin:0;padding:0}
 .cur-st li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.cur-st li:first-child{border-top:0}.cur-st .n{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft)}.cur-st li.test .n{background:var(--acT);color:var(--acI)}
-.cur-st b{font-size:15px;font-weight:600;color:var(--ink)}.cur-st small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}.cur>.btn{flex:none}
+.cur-st b{font-size:15px;font-weight:600;color:var(--ink)}.cur-st small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.45}.cur-box>.btn{flex:none}
 @media (max-width:640px){.dlg.dlg-cur{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}}
 .cur-only{margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px;flex:none}
 
