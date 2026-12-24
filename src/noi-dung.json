@@ -1399,7 +1399,7 @@
    "icon": "flameO",
    "tone": "a",
    "h": "Tự học một mình dễ bỏ dở",
-   "p": "Bé đồng hành nhắc bạn học. Có chuỗi ngày học, XP và danh hiệu.",
+   "p": "Bé đồng hành nhắc bạn học. Có chuỗi ngày học và danh hiệu.",
    "link": "#be-dong-hanh"
   },
   {
@@ -1465,7 +1465,6 @@
    "img": "dien-thoai/buoi-hoc",
    "alt": "Học một bài trên điện thoại: làm bài ôn đầu bài học",
    "chips": [
-    "**+5 XP** xem hết thẻ",
     "Flashcard · Đúng / Sai · Nối cặp · Đọc to…"
    ]
   },
@@ -1535,15 +1534,15 @@
    "id": "hoc-nhu-choi",
    "on": true,
    "eyebrow": "",
-   "h3": "Có XP, chuỗi ngày học và danh hiệu",
-   "p": "Đúng thì được XP, đúng liên tiếp thì lên combo, học đều thì giữ được chuỗi.",
+   "h3": "Có chuỗi ngày học và danh hiệu",
+   "p": "Đúng liên tiếp thì lên combo, học đều thì giữ được chuỗi.",
    "items": [
-    "Tự đặt mục tiêu XP mỗi ngày",
+    "Lỡ một ngày thì có lượt giữ chuỗi",
     "{titles} danh hiệu để sưu tầm, có ảnh để khoe",
     "Xem tiến độ từng chặng, từng kỹ năng"
    ],
    "img": "dien-thoai/danh-hieu",
-   "alt": "Màn hoàn thành phần học với danh hiệu mới, điểm XP và combo",
+   "alt": "Màn hoàn thành phần học với danh hiệu mới và số lần đúng liền",
    "chips": [
     "**12** ngày liên tiếp",
     "Danh hiệu mới!"
@@ -2191,7 +2190,7 @@
     {
      "t": "Bước 2",
      "h": "Học từng phần ngắn",
-     "p": "Từ vựng, ngữ pháp, kỹ năng xen kẽ, có XP và combo như chơi game.",
+     "p": "Từ vựng, ngữ pháp, kỹ năng xen kẽ, đúng liên tiếp thì lên combo.",
      "img": "dien-thoai/buoi-hoc"
     },
     {

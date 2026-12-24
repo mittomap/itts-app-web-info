@@ -9,7 +9,7 @@
 module.exports = function () {
   const INL = /^(B|STRONG|I|EM|SPAN|A|SMALL|U|MARK|S|SUB|SUP|LABEL|TIME|ABBR|FONT|SVG)$/i, O = [];
   const BO = 'script,style,noscript,svg,textarea,select,pre,code,.vh,[contenteditable],[aria-hidden=true],.passage,.transcript,.sn-read,[lang=en]';
-  const NUM = /^[(~≈+−-]?\d[\d.,:]*([–-]\d[\d.,]*)?$/, DV = /^(phút|giờ|ngày|tuần|tháng|năm|buổi|bài|câu|phần|lượt|điểm|đề|chặng|lần|người|đ|đồng|k|triệu|XP|giây)([/).,;:!?]|$)/, LV = /^(A1|A2|B1|B2|C1|C2)([).,;:!?]|$)/, TRUOC = /^\(?(đạt|lên|từ|đến|bậc|mức|VSTEP|APTIS|TOEIC|IELTS)$/i, TEN = /^(bài|buổi|phần|chặng|bước|mục|đề|câu|tuần|ngày|tháng|part|task|unit)$/i, DAU = /^[→·+=×–\/]$/;
+  const NUM = /^[(~≈+−-]?\d[\d.,:]*([–-]\d[\d.,]*)?$/, DV = /^(phút|giờ|ngày|tuần|tháng|năm|buổi|bài|câu|phần|lượt|điểm|đề|chặng|lần|người|đ|đồng|k|triệu|giây)([/).,;:!?]|$)/, LV = /^(A1|A2|B1|B2|C1|C2)([).,;:!?]|$)/, TRUOC = /^\(?(đạt|lên|từ|đến|bậc|mức|VSTEP|APTIS|TOEIC|IELTS)$/i, TEN = /^(bài|buổi|phần|chặng|bước|mục|đề|câu|tuần|ngày|tháng|part|task|unit)$/i, DAU = /^[→·+=×–\/]$/;
   const khoi = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let t;
   while ((t = w.nextNode())) { let e = t.parentElement; if (!t.nodeValue.trim() || !e || e.closest(BO)) continue; while (e.parentElement && /^inline$/.test(getComputedStyle(e).display)) e = e.parentElement; khoi.add(e); }
   const tenCua = (e) => { let s = '', k = e; for (let i = 0; i < 3 && k && k !== document.body; i++, k = k.parentElement) { const c = String(k.className.baseVal || k.className || '').trim().split(/\s+/).slice(0, 2).join('.'); s = k.tagName.toLowerCase() + (c ? '.' + c : '') + (s ? ' > ' + s : ''); } return s; };

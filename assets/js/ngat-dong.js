@@ -9,7 +9,7 @@
   const BO = 'head,script,style,noscript,textarea,select,pre,code,svg,[contenteditable]:not([contenteditable=false]),.passage,.transcript,.sn-read,#adm-drawer,.le-pop,[data-keep],.mq-zreal,[id^=zmmtg],[id^=zoom]' /* khung Zoom tự vẽ, không đụng */;
   const INLINE = /^(B|STRONG|I|EM|SPAN|A|SMALL|U|MARK|S|SUB|SUP|TIME|ABBR)$/;
   const SO = /^[(“"~≈+−-]*\d[\d.,:]*([–-]\d[\d.,]*)?%?\+?$/, SO_SAU = /^\d[\d.,:\/]*([–-]\d[\d.,]*)?%?\+?[)”".,;:!?]*$/, BAC = /^[ABC][12]\+?[)”".,;:!?]*$/;
-  const DON_VI = /^(phút|giờ|ngày|tuần|tháng|năm|buổi|bài|câu|phần|lượt|điểm|từ|đề|khóa|chặng|lần|người|đ|đồng|k|triệu|nghìn|tỷ|XP|giây|trang|mục|bước|tim|kỳ|gói|chữ|suất|mã|cơ|MB|KB|GB)(?=$|[\/)”".,;:!?])/;
+  const DON_VI = /^(phút|giờ|ngày|tuần|tháng|năm|buổi|bài|câu|phần|lượt|điểm|từ|đề|khóa|chặng|lần|người|đ|đồng|k|triệu|nghìn|tỷ|giây|trang|mục|bước|tim|kỳ|gói|chữ|suất|mã|cơ|MB|KB|GB)(?=$|[\/)”".,;:!?])/;
   const DAN = /^[(“"]*(đạt|lên|từ|đến|tới|bậc|mức|chặng|bài|buổi|phần|tháng|ngày|câu|đề|tuần|bước|mục|part|task|unit|trang|module|vstep|aptis|toeic|ielts)$/i;
   const NOI = /^(→|–|-|=|×|\+|\/)$/, SAU = /^(·|\||&)$/, HET = /[.,;:!?…]$/;
   const TEN = /^[(“"]*(bài|buổi|phần|chặng|bước|mục|đề|câu|tuần|ngày|tháng|part|task|unit)$/i; /* Bài 1 chặng B1: số 1 là của Bài, không phải "1 chặng" */

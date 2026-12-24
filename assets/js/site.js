@@ -282,12 +282,10 @@
   });
 
   /* ---------- Học thử: một phần học mini như trong app ----------
-     Nối cặp, sắp xếp câu, chọn đáp án, đúng sai, lật thẻ (đã nhớ = đúng). Đúng: +XP, liền 3 câu lên combo (+XP thưởng). Sai: bé giải thích.
-     Điểm XP mỗi câu, thưởng combo lấy đúng quy tắc của app (admin app › Cài đặt › Quy tắc học & điểm XP). */
+     Nối cặp, sắp xếp câu, chọn đáp án, đúng sai, lật thẻ (đã nhớ = đúng). Đúng liền 3 câu lên combo. Sai: bé giải thích. */
   $$('[data-game]').forEach(function (box) {
     var sets = $$('.gm-set', box), qs = [], fb = $('.gm-fb', box), end = $('.gm-end', box), out = $('.gm-out', box), bar = $('.gm-bar', box);
-    var xpR = +box.dataset.xpR || 10, xpC = +box.dataset.xpC || 5;
-    var xpEl = $('[data-xp]', box), comboEl = $('.gm-combo', box), again = $('[data-again]', box);
+    var sttEl = $('[data-stt]', box), tongEl = $('[data-tong]', box), comboEl = $('.gm-combo', box), again = $('[data-again]', box);
     /* Mỗi lượt làm một bộ câu; làm lại là sang bộ kế tiếp. Mỗi máy làm tối đa data-max lượt (đếm khi trả lời câu đầu của bộ). */
     var MAX = +box.dataset.max || 5, LIM = !box.hasAttribute('data-nolimit'), KEY = 'itts-web-game' + (document.body.dataset.exam ? '-' + document.body.dataset.exam : '');
     var mem = { plays: 0, next: 0 };
@@ -313,17 +311,17 @@
       qs = $$('.gm-q', sets[cur]);
       qs.forEach(function (q) { if (q._reset) q._reset(); $$('.opt', q).forEach(function (x) { x.disabled = false; x.classList.remove('good', 'bad'); }); $$('.gm-para .hl', q).forEach(function (x) { x.classList.remove('hl'); }); var c = $('.gm-card', q); if (c) { c.classList.remove('on'); c.setAttribute('aria-label', 'Lật thẻ'); } });
       bar.setAttribute('aria-valuemax', qs.length);
-      st = { i: 0, xp: 0, streak: 0, best: 0, right: 0 }; started = false;
-      xpEl.textContent = '0'; comboEl.hidden = true;
+      st = { i: 0, streak: 0, best: 0, right: 0 }; started = false;
+      comboEl.hidden = true;
     };
     var progress = function () { var n = Math.min(st.i, qs.length); bar.firstElementChild.style.width = (n / qs.length * 100) + '%'; bar.setAttribute('aria-valuenow', n); };
     var show = function (i) {
       qs.forEach(function (q, k) { q.hidden = k !== i; });
-      tryMark(qs[i]);
+      tryMark(qs[i]); sttEl.textContent = Math.min(i + 1, qs.length); tongEl.textContent = qs.length;
       fb.hidden = true; fb.className = 'gm-fb'; out.hidden = true; end.hidden = i < qs.length; $('.gm-body', box).hidden = i >= qs.length; $('.gm-top', box).hidden = i >= qs.length;
       progress();
       if (i >= qs.length) {
-        $('[data-end=xp]', end).textContent = st.xp; $('[data-end=combo]', end).textContent = st.best; $('[data-end=right]', end).textContent = st.right + '/' + qs.length;
+        $('[data-end=combo]', end).textContent = st.best; $('[data-end=right]', end).textContent = st.right + '/' + qs.length;
         var svg = $('svg.mascot', end); if (svg) swapArt(svg, st.right >= qs.length - 1 ? 'win' : 'ok');
         comboEl.hidden = true;
         var L = left(), sp = $('span', again);
@@ -347,7 +345,6 @@
       if (!started) { started = true; mem.plays++; mem.next = cur + 1; save(); var pb = $('[data-pick="' + cur + '"]', box); if (pb) pb.classList.add('done'); track('try', 'Bắt đầu học thử, lượt ' + mem.plays); }
       if (ok) {
         st.right++; st.streak++; st.best = Math.max(st.best, st.streak);
-        st.xp += xpR + (st.streak >= 3 ? xpC : 0); xpEl.textContent = st.xp; pop(xpEl.parentNode);
         if (st.streak >= 3) { $('[data-combo]', comboEl).textContent = st.streak; comboEl.hidden = false; pop(comboEl); }
       } else {
         st.streak = 0; comboEl.hidden = true;
