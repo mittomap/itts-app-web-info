@@ -134,7 +134,7 @@ p{margin:0}
 .er-kv div{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .er-kv span{color:var(--mute);font-size:12px}
 @media (max-width:640px){.er-wsteps li span{font-size:11px}
-.er-wsteps li{min-width:62px}}
+.er-wsteps li{min-width:0}}
 .exp-note .exp-ic{display:grid;place-items:center;flex:none}
 .exp-note.warn .exp-ic{color:var(--amb)}
 .co-spin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:coSpin .8s linear infinite}
