@@ -43,7 +43,7 @@ async function roadmapRun(p, r, step, tap = true) {
   await r.scroll(step); await r.hold(900);
   await r.scroll(step); await r.hold(700);
   if (!tap) { await r.scroll(-2 * step); await r.hold(1500); return; } /* máy tính: cuối trang lộ trình còn nhiều khoảng trống, không cuộn tới phần cài đặt */
-  const t = p.locator('button', { hasText: /^2 giờ$/ }).first();
+  const t = p.locator('button', { hasText: /^2\s+giờ$/ }).first();
   await t.scrollIntoViewIfNeeded(); await r.hold(300);
   await r.tap(t); await r.hold(900);
   await p.evaluate(() => window.scrollTo(0, 0)); await r.hold(1800);
@@ -133,7 +133,7 @@ const CLIPS = {
       await r.tap(p.getByText('Câu hỏi').first()); await r.hold(700);
       await r.tap(p.getByText('It almost doubled.')); await r.hold(400);
       await r.tap(p.locator('article').filter({ hasText: 'It almost doubled.' }).getByRole('button', { name: 'Kiểm tra' })); await r.hold(1500);
-      await r.tap(p.locator('button:visible').filter({ hasText: /Xem trong bài/ }).first()); await r.hold(1800);
+      await r.tap(p.locator('button:visible').filter({ hasText: /Xem\s+trong\s+bài/ }).first()); await r.hold(1800);
     }
   },
   /* Thi thử trên máy tính: khối Thi thử trang kỳ thi (ảnh may-tinh/thi-thu-vstep, thi-thu-aptis) */
