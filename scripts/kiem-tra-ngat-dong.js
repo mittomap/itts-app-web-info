@@ -1,4 +1,4 @@
-/* Chữ xuống dòng cho đúng (anh 24/12/2026: "khả năng đạt / B1" rớt một chữ; "thừa chỗ nhưng vẫn bị cắt dòng"; docs/10 mục 60 của repo app).
+/* Chữ xuống dòng cho đúng (anh 24/12/2026: "khả năng đạt / B1" rớt một chữ; "thừa chỗ nhưng vẫn bị cắt dòng"; docs/10 mục 61 của repo app).
    Mở mọi trang ở máy tính, máy tính bảng, điện thoại, mở hết khối gập rồi đo chỗ xuống dòng thật (scripts/ngat-dong-do.js, chép từ app):
    chữ rớt lẻ, cụm bị tách (30 / phút, VSTEP / B1), xuống dòng khi còn chỗ, chữ tràn khung. Chữ tự dính là việc của assets/js/ngat-dong.js.
    Chạy riêng:  node scripts/kiem-tra-ngat-dong.js [địa chỉ]   (kiem-tra.js tự gọi, ~25 giây) */

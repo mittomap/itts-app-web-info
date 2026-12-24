@@ -1,9 +1,10 @@
-/* Máy đo chỗ xuống dòng (docs/10 mục 60), chạy TRONG TRANG, dùng chung cho app (ngat-dong-test.js) và web (kiem-tra-ngat-dong.js ở repo web, chép bằng sync-from-app.js).
+/* Máy đo chỗ xuống dòng (docs/10 mục 61), chạy TRONG TRANG, dùng chung cho app (ngat-dong-test.js) và web (kiem-tra-ngat-dong.js ở repo web, chép bằng sync-from-app.js).
    Trả về [{ loai, ten, chu, rong }]:
    · "rớt lẻ"      dòng cuối chỉ còn một chữ ngắn
    · "gãy cụm"     số rời đơn vị, chữ rời trình độ, hai đầu mũi tên, dấu nối đứng đầu dòng (30 / phút, VSTEP / B1, A2 / → B1)
    · "xuống sớm"   bỏ giới hạn bề rộng của chính khung chữ thì vừa một dòng trong chỗ đang có
    · "còn chỗ"     chữ đầu dòng dưới vẫn vừa ở cuối dòng trên (chia đều dòng quá tay)
+   · "thêm dòng"   dính cụm làm khối cao thêm một dòng so với để chữ tự chảy
    · "tràn"        chữ dài hơn khung nên thò ra ngoài */
 module.exports = function () {
   const INL = /^(B|STRONG|I|EM|SPAN|A|SMALL|U|MARK|S|SUB|SUP|LABEL|TIME|ABBR|FONT|SVG)$/i, O = [];
@@ -19,15 +20,20 @@ module.exports = function () {
     L.push({ s: m[0], y: a.top, y2: z.bottom, h: a.height, l: a.left, r: z.right, node: c, het: m.index + m[0].length === c.nodeValue.length, nb: c.nodeValue[m.index + m[0].length] === '\u00a0' || (m.index + m[0].length < c.nodeValue.trimEnd().length && /nowrap/.test(getComputedStyle(n).whiteSpace)) }); } } } }; di(e); return L; };
   const moi = (a, b) => b.y - a.y > Math.min(a.h, b.h) * 0.6 && b.l < a.r; /* b nằm dòng dưới a */
   const dong = (L) => { let n = 1; for (let i = 1; i < L.length; i++) if (L[i] && L[i - 1] && moi(L[i - 1], L[i])) n++; return n; };
+  const caoChu = (e) => { R.selectNodeContents(e); return R.getBoundingClientRect().height; };
+  const chuCua = (e) => { const N = [], v = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let x; while ((x = v.nextNode())) N.push([x, x.nodeValue]); return N; };
+  /* Nối hai chữ đang bị tách mà khối cao thêm một dòng thì tách là đúng */
+  const tonDong = (e, p, q) => { if (p.node !== q.node) return false; const h = caoChu(e), a = p.node.nodeValue; const j = a.indexOf(p.s + ' ' + q.s); if (j < 0) return false; p.node.nodeValue = a.slice(0, j + p.s.length) + '\u00a0' + a.slice(j + p.s.length + 1); const h2 = caoChu(e); p.node.nodeValue = a; return h2 > h + 8; };
   for (const e of khoi) {
     const b = e.getBoundingClientRect(), cs = getComputedStyle(e); if (b.width < 24 || b.height < 8 || cs.visibility === 'hidden' || +cs.opacity === 0 || /flex|grid/.test(cs.display) && e.children.length > 6) continue;
     if (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
     const all = docChu(e), doan = [[]]; all.forEach((x) => { if (x) doan[doan.length - 1].push(x); else doan.push([]); });
+    if (all.length > 2 && b.height > 30 && cs.display !== 'table-cell' /* cột bảng tự chia bề rộng theo chữ, bỏ dính là cả cột đổi theo nên đo không đúng */) { const N = chuCua(e).filter((x) => x[1].includes('\u00a0')); if (N.length) { const h = caoChu(e); N.forEach(([x, v]) => { x.nodeValue = v.replace(/\u00a0/g, ' '); }); const h2 = caoChu(e); N.forEach(([x, v]) => { x.nodeValue = v; }); if (h2 < h - 8) O.push({ loai: 'thêm dòng', ten: tenCua(e), chu: e.textContent.trim().slice(0, 110), rong: Math.round(b.width), cho: Math.round(h) + ' → ' + Math.round(h2) + 'px' }); } }
     for (const L of doan) {
       if (L.length < 2) continue; const chu = L.map((x) => x.s).join(' ').slice(0, 110), them = (loai, o) => O.push(Object.assign({ loai, ten: tenCua(e), chu, rong: Math.round(b.width) }, o)); const n = dong(L);
       if (n < 2) continue; const z = L[L.length - 1], y = L[L.length - 2];
       if (L.length > 2 && moi(y, z) && z.s.length <= 7 && !/[-–—]$/.test(y.s)) them('rớt lẻ', { cho: y.s + ' / ' + z.s });
-      for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i]; if (!moi(p, q)) continue; if ((NUM.test(p.s) && DV.test(q.s) && !(i > 1 && TEN.test(L[i - 2].s))) || (TRUOC.test(p.s) && LV.test(q.s)) || DAU.test(q.s) || p.s === '→') them('gãy cụm', { cho: p.s + ' / ' + q.s }); }
+      for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i]; if (!moi(p, q)) continue; if ((NUM.test(p.s) && DV.test(q.s) && !(i > 1 && TEN.test(L[i - 2].s))) || (TRUOC.test(p.s) && LV.test(q.s)) || DAU.test(q.s) || p.s === '→') if (!tonDong(e, p, q)) them('gãy cụm', { cho: p.s + ' / ' + q.s }); }
       if (!/center/.test(cs.textAlign) && !/flex|grid/.test(cs.display) && ![...e.children].some((c) => getComputedStyle(c).float !== 'none')) { const phai = b.right - (parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth)) * (b.width / (e.offsetWidth || b.width));
         for (let i = 1; i < L.length; i++) { if (!moi(L[i - 1], L[i])) continue; let k = i; while (k < L.length - 1 && L[k].nb && !moi(L[k], L[k + 1])) k++; const can = L[k].r - L[i].l + L[i].h * 0.35; if (!L[i - 1].nb && L[k].y2 - L[k].y < L[k].h * 1.6 && phai - L[i - 1].r > can + 6) { them('còn chỗ', { cho: L[i - 1].s + ' / ' + L[i].s + ' dư ' + Math.round(phai - L[i - 1].r - can) + 'px' }); break; } } }
       if (doan.length === 1 && n <= 3 && !/flex|grid/.test(cs.display)) {
