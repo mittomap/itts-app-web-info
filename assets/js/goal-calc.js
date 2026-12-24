@@ -14,6 +14,12 @@
      (Tư vấn, Học phí, Lộ trình đều đổi tuần ra tháng theo 4,35 tuần). Một hàm cho mọi nơi: số tháng gợi ý, câu vừa / thiếu, ngày hết hạn hiện trước khi mua, hạn thật khi mua (checkout.js, account.js) */
   A.moAdd = (d, m) => { const x = new Date(d), day = x.getDate(), c = new Date(x); c.setDate(1); c.setMonth(c.getMonth() + m); c.setDate(Math.min(day, new Date(c.getFullYear(), c.getMonth() + 1, 0).getDate()));
     const f = new Date(+x + Math.ceil(m * 365.25 / 12) * 864e5); return m > 0 && f > c ? f : c; };
+  /* Lộ trình sát mốc tháng (anh đồng ý 24/12/2026: 9 tuần thì gợi ý 2 tháng, không đẩy lên 3). Đếm theo đúng thứ trong tuần kể từ hôm nay (wd: các thứ học, 0 = Chủ nhật).
+     moHoc: số ngày học trong d ngày tới. moNeedDays: nat = số ngày ít nhất chứa đủ n ngày học (tuần cuối xong là xong); min = như trên nhưng được bớt vài ngày nghỉ, cứ 3 tuần học 1 ngày, nhiều nhất cut (GOAL.moRestCut) */
+  A.moHoc = (d, wd) => { const t = new Date().getDay(); let k = Math.floor(d / 7) * wd.length; for (let i = 0; i < d % 7; i++) if (wd.includes((t + i) % 7)) k++; return k; };
+  A.moNeedDays = (n, wd, cut) => { const bot = Math.min(Math.max(0, cut), Math.floor(n / (wd.length * 3) + 0.05)), tim = (k, d) => { while (A.moHoc(d, wd) < k) d++; return d; }; return { nat: tim(n, n), min: tim(n - bot, n) }; };
+  /* days ngày hạn đủ mà ít hơn số tuần đang ghi: 'early' = tuần cuối xong sớm, 'rest' = bớt bot ngày nghỉ; '' = không có gì phải nói. N: { nw số tuần, nc số ngày học, nm = R.needMin, wd } */
+  A.moTight = (days, N) => { if (!N || !N.nm || !N.nc || days >= N.nw * 7 || days < N.nm) return { k: '', bot: 0 }; const bot = Math.max(0, N.nc - A.moHoc(days, N.wd)); return { k: bot ? 'rest' : 'early', bot }; };
   A.moDays = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); return Math.round((A.moAdd(a, m) - a) / 864e5); };
   A.moEnd = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); return A.moAdd(a, m); };
   const MW = 52.18 / 12; /* tuần mỗi tháng: 13 tuần = 3 tháng, 26 tuần = 6 tháng */
@@ -213,7 +219,9 @@
     /* Số tuần gói tháng cần phủ = đúng số tuần lộ trình hiện cho học viên (không cộng tuần dự phòng: khách kỹ tính đọc ra hai số tuần, Fable soát 22/12/2026).
        Số tháng gợi ý = số tháng lịch nhỏ nhất (A.moDays) cộng hạn còn lại đủ số ngày đó; A.moFit dùng đúng quy tắc này nên số gợi ý luôn là số "vừa" */
     const needW = wkOwn, eD = Math.round(num(ans.examDays, 0)), needDays = Math.max(needW * 7, eD > 0 && W && wkOwn >= W ? eD : 0); /* học tới sát ngày thi tự đặt: gói phải còn hạn tới đúng ngày thi (vòng chấm 2: ngày thi rơi sau ngày hết hạn 1 ngày) */
-    let needM = 0; if (MO) { needM = PL.length; for (let m = 1; m <= PL.length; m++) if (A.moDays(m) + haveD >= needDays) { needM = m; break; } } /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
+    /* needMin: số ngày ít nhất gói phải phủ (A.moNeedDays). Ngày thi còn sau ngày học xong thì không rút: học viên cần thời gian ôn, và gói không nên hết ngay trước ngày thi (Fable soát 24/12/2026). Còn lại thì vẫn phải còn hạn tới ngày thi */
+    const nDay = Math.ceil((base0.total || 0) / Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 3))) - 1e-9), wdN = (MI && MI.wd) || A.goalWd(DAYS), ND = nDay > 0 && !(W && W > wkOwn) ? A.moNeedDays(nDay, wdN, num(G.moRestCut, 3)) : null, toExam = W ? (eD > 0 ? eD : W * 7) : 0, needMin = ND ? Math.min(needDays, Math.max(toExam, W ? ND.nat /* có ngày thi thì không bớt ngày nghỉ: màn đó đang nói chuyện kịp hay trễ */ : ND.min)) : needDays;
+    let needM = 0; if (MO) { needM = PL.length; for (let m = 1; m <= PL.length; m++) if (A.moDays(m) + haveD >= needMin) { needM = m; break; } } /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
     /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
     const autoN = num((G.auto || {})[B.cl ? 'class' : focus], 0), autoTo = num(G.autoTo, 90);
     const autoOf = (L) => { const auto = [];
@@ -231,7 +239,7 @@
     const sug = MO ? PL[sugM - 1] : (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
       .sort((a, b) => a.t - b.t || (b.p.bundle ? 1 : 0) - (a.p.bundle ? 1 : 0)).map((x) => x.p)[0] || pickPlan(PL, need0);
     const plan = PL.find((p) => p.id === ans.plan) || sug;
-    if (MO && W && plan && plan.months) WS = Math.min(W, Math.floor(Math.max(plan.months, needM) * MW + haveD / 7));
+    if (MO && W && plan && plan.months) WS = Math.min(W, Math.max(A.moDays(needM) + haveD >= needMin ? wkOwn : 0, Math.floor(Math.max(plan.months, needM) * MW + haveD / 7))); /* gói gợi ý luôn phủ hết lộ trình, kể cả khi ngắn hơn số tuần vài ngày */
     const L = addonList(B, plan && plan.id);
     const auto = autoOf(L);
     const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
@@ -271,7 +279,7 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, WS, haveD, needW, needD: needDays, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, haveD, needW, needD: needDays, needMin, needDay: ND ? nDay : 0, wd: wdN, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
       doneN: B.doneN, courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, hb: sesH(c, HB), perDay: +c.perDay || 0, doneN: Math.min(+c.doneN || 0, +c.sessions || 0), cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = spdW(alt); return !W || w <= W ? { pace: alt === normal ? 'mid' : alt === SPD.fast ? 'fast' : 'rush', sessions: alt.cs.reduce((t, c) => t + (+c.sessions || 0), 0), courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),
@@ -287,7 +295,7 @@
   A.goalCalc = (ans, G, D) => {
     G = G || {}; D = D || {};
     const R1 = calc(ans, G, D); if (!R1.ok) return R1;
-    const needD = R1.needD || (R1.W || R1.weeks) * 7, renew = R1.courses.filter((c) => c.owned).map((c) => findC(D, c.id)).filter((c) => c && c.left != null && +c.left < needD);
+    const needD = R1.needMin || R1.needD || (R1.W || R1.weeks) * 7, renew = R1.courses.filter((c) => c.owned).map((c) => findC(D, c.id)).filter((c) => c && c.left != null && +c.left < needD);
     if (!renew.length) return R1;
     const ids = renew.map((c) => c.id), D2 = Object.assign({}, D, { COURSES: (D.COURSES || []).map((c) => (c && ids.includes(c.id) ? Object.assign({}, c, { owned: false }) : c)) });
     return Object.assign(calc(ans, G, D2), { renew: renew.map((c) => ({ id: c.id, left: +c.left })) });

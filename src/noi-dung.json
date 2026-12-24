@@ -1235,6 +1235,8 @@
    "moSugFar": "App gợi ý {goi} tháng, vừa với lộ trình {tuan} tuần. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
    "moHop": "Học {gio} mỗi ngày thì cần {goi} tháng, sẽ qua ngày thi này. Học nhiều hơn mỗi ngày thì cần ít tháng hơn.",
    "moLateW": "Lộ trình cần {tuan} tuần, bạn còn {con} tuần tới ngày thi. App gợi ý {goi} tháng.",
+   "moEarly": "App gợi ý {goi} tháng, vừa đủ cho lộ trình {tuan} tuần vì tuần cuối bạn học xong sớm.",
+   "moRest": "App gợi ý {goi} tháng, vừa đủ cho lộ trình {tuan} tuần nếu bạn bớt {bot} ngày nghỉ.",
    "moSugWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng.",
    "moFarWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
    "moOpenWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng. Thời hạn chỉ tính từ ngày các bài học mở đủ."
