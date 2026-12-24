@@ -425,16 +425,13 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
   .demo-tabs .ico{width:36px;height:36px}
 }
 
-/* Học thử: một phần học mini như trong app (thanh tiến độ, tim, XP, combo, thẻ lật, đáp án, dải phản hồi xanh/đỏ) */
+/* Học thử: một phần học mini như trong app (thanh tiến độ, XP, combo, thẻ lật, đáp án, dải phản hồi xanh/đỏ) */
 .gm{flex-direction:column}
 .gm-box{position:relative;z-index:1;width:min(640px,100%);padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px;text-align:left;min-height:440px}
 .gm-top{display:flex;align-items:center;gap:12px}
 .gm-top[hidden],.gm-body[hidden]{display:none}
 .gm-bar{flex:1;height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
 .gm-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--grn);transition:width .4s}
-.gm-heart{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--red);font-size:15px}
-.gm-heart svg{fill:currentColor}
-.gm-heart.pop{animation:shake .35s}
 .gm-combo{position:absolute;top:-14px;right:20px;display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--amb);color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 3px 10px rgba(178,106,0,.3)}
 .gm-combo[hidden]{display:none}.gm-combo.pop{animation:pop .5s}
 .gm-q{display:flex;flex-direction:column;align-items:flex-start;gap:12px}

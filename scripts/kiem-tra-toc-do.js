@@ -1,6 +1,6 @@
 /* CHƯƠNG TRÌNH THEO TỐC ĐỘ trên web (23/12/2026): nút Xem N bài học, So sánh ở Chọn lộ trình mở đúng danh sách buổi của từng tốc độ, chọn được tốc độ ngay trong hộp, Quay lại đóng hộp.
    Chạy: node scripts/build.js; python3 -m http.server 8799 & node scripts/kiem-tra-toc-do.js   (~10 giây; ảnh: ANH=/thu/muc) */
-const { chromium } = require('playwright'), path = require('path');
+const { chromium } = require('./chu-thuong.js'), path = require('path');
 const O = process.env.BASE || 'http://localhost:8799/', ANH = process.env.ANH, C = (require(path.join(__dirname, '../src/app-data.json')).curricula || {}).c || {};
 let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI  ' + t + (x !== undefined ? ' · ' + JSON.stringify(x).slice(0, 300) : '')); } else console.log('ok   ' + t); };
 const len = (id) => C[id].gd.reduce((n, g) => n + g.length, 0);

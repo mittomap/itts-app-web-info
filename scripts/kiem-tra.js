@@ -11,7 +11,7 @@
    chưa có bản nháp), không đụng database thật, không thêm cửa sau nào vào code chạy thật.
    Chạy: node scripts/kiem-tra.js   (cần Playwright có Chromium). Lỗi thì thoát mã 1. */
 const http = require('http'), fs = require('fs'), path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.svg': 'image/svg+xml' };
 const FAKE_API = (u) => /\/api\/me/.test(u) ? { user: { id: 'u1', username: 'admin', name: 'Kiểm tra', role: 'admin', mustChange: false } }

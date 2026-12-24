@@ -35,7 +35,7 @@ async function run(log = console.log) {
     for (const m of gom.matchAll(/A\+'(#?\/?[\w\/-]*)'/g)) if (m[1] && !/^huong-dan/.test(m[1])) them(m[1].replace(/^(?!#)\/?/, '#/'), 'trang gom link');
     const TY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
     const s = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(APP, u === '/' ? 'index.html' : u); if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': TY[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
-    await new Promise((r) => s.listen(0, r)); const B = `http://127.0.0.1:${s.address().port}/`, b = await require('playwright').chromium.launch();
+    await new Promise((r) => s.listen(0, r)); const B = `http://127.0.0.1:${s.address().port}/`, b = await require('./chu-thuong.js').chromium.launch();
     try { const chet = [];
       for (const vai of ['khách', 'học viên']) { const p = await (await b.newContext({ viewport: { width: 1280, height: 850 } })).newPage(); await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
         await p.addInitScript((k) => { localStorage.setItem('itts-tour-off', '1'); if (k) sessionStorage.setItem('itts-login', ''); }, vai === 'khách');

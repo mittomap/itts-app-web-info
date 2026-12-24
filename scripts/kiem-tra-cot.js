@@ -87,4 +87,4 @@ async function run(browser, base, log = console.log) {
   return { fail };
 }
 module.exports = { run, do_ };
-if (require.main === module) (async () => { const b = await require('playwright').chromium.launch(); const r = await run(b, (process.argv[2] || 'http://localhost:8899').replace(/\/$/, '')); await b.close(); process.exit(r.fail ? 1 : 0); })();
+if (require.main === module) (async () => { const b = await require('./chu-thuong.js').chromium.launch(); const r = await run(b, (process.argv[2] || 'http://localhost:8899').replace(/\/$/, '')); await b.close(); process.exit(r.fail ? 1 : 0); })();

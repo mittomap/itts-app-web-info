@@ -52,4 +52,4 @@ const quet = (page) => page.evaluate(async () => {
   return { n, bad: Object.entries(bad).map(([k, L]) => `${k} (${L.length} ca), ví dụ ${L[0]}`) };
 });
 module.exports = { quet };
-if (require.main === module) (async () => { const { chromium } = require('playwright'), b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', (e) => console.log('LỖI', e.message)); await p.goto((process.argv[2] || 'http://127.0.0.1:8799/')); await p.waitForTimeout(500); const r = await quet(p); console.log(r.n + ' tổ hợp'); r.bad.forEach((x) => console.log('FAIL ' + x)); await b.close(); process.exit(r.bad.length ? 1 : 0); })();
+if (require.main === module) (async () => { const { chromium } = require('./chu-thuong.js'), b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', (e) => console.log('LỖI', e.message)); await p.goto((process.argv[2] || 'http://127.0.0.1:8799/')); await p.waitForTimeout(500); const r = await quet(p); console.log(r.n + ' tổ hợp'); r.bad.forEach((x) => console.log('FAIL ' + x)); await b.close(); process.exit(r.bad.length ? 1 : 0); })();

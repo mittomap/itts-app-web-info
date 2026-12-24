@@ -287,7 +287,7 @@
 </div>`;
     };
 
-    /* Học thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có tim, XP, combo,
+    /* Học thử ngay trên web: một phần học mini giống hệt nhịp app (lật thẻ, chọn đáp án, đúng sai), có XP, combo,
        bé phản ứng theo từng câu, xong phần thì ăn mừng và mời học tiếp. Câu hỏi sửa trong quản trị › Học thử. */
     const gameBlock = (dau) => { /* dau = đặt ở màn đầu: câu chọn đáp án đứng trước để nhìn là biết bấm */
       /* Trang kỳ thi có bộ câu riêng (exams.<ex>.game) thì dùng bộ đó, không lặp lại câu của trang chủ */
@@ -297,7 +297,7 @@
       const NUMS = [...new Set(L.map((x) => +x.set || 1))].sort((a, b) => a - b), SETS = NUMS.map((n) => { const Q = L.filter((x) => (+x.set || 1) === n), f = dau ? Q.find((x) => x.t === 'pick') : null; return f ? [f].concat(Q.filter((x) => x !== f)) : Q; });
       const setName = (n) => (G.setNames || [])[n - 1] || 'Bộ ' + n;
       const maxP = Math.max(1, +G.maxPlays || 5), fill = (t) => T(String(t || '').replace(/\{max\}/g, maxP));
-      const xpR = (D.xp || {}).right || 10, xpC = (D.xp || {}).combo || 5, hearts = (D.xp || {}).hearts || 5;
+      const xpR = (D.xp || {}).right || 10, xpC = (D.xp || {}).combo || 5;
       const AB = 'ABCD';
       const item = (x, i) => { /* i = thứ tự trong bộ */
         const k = `${GP}.items.${(G.items || []).indexOf(x)}`;
@@ -333,15 +333,15 @@
       };
       const side = `<aside class="gm-side"><div class="co co-say gm-co">${art(DEF, 'hi')}<span><b data-bdname>${esc(BUD[DEF].name)}:</b> ${dau ? `<span${K('game.heroSay')}>${T(U('game.heroSay', 'Bạn chọn thử một đáp án nhé'))}</span>` : `<span data-line="hi:0">${esc(line('hi', 0))}</span>`}</span></div>
 ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel')}>${T(G.pickLabel || 'Chọn bộ câu')}</span><div class="sh-seg gm-sets" role="radiogroup" aria-label="Bộ câu">${NUMS.map((n, i) => `<button type="button" role="radio" aria-checked="${i ? 'false' : 'true'}" data-pick="${i}"><span>${esc(setName(n))}<small>${SETS[i].length} câu</small></span></button>`).join('')}</div></div>` : ''}</aside>`;
-      return `<div class="gm stage rv${SETS.length > 1 ? ' has-side' : ''}" data-game data-max="${maxP}"${env.edit ? ' data-nolimit' : ''} data-xp-r="${xpR}" data-xp-c="${xpC}" data-hearts="${hearts}">
+      return `<div class="gm stage rv${SETS.length > 1 ? ' has-side' : ''}" data-game data-max="${maxP}"${env.edit ? ' data-nolimit' : ''} data-xp-r="${xpR}" data-xp-c="${xpC}">
   ${side}
   <div class="gm-box card">
-    <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${SETS[0].length}" aria-valuenow="0"><i></i></div><span class="gm-heart" aria-label="Số tim">${ic('heart', 16)}<b data-hearts>${hearts}</b></span><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
+    <div class="gm-top"><div class="gm-bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="${SETS[0].length}" aria-valuenow="0"><i></i></div><span class="chip-xp" aria-live="polite">${ic('bolt', 16)}<b data-xp>0</b> XP</span></div>
     <p class="gm-hint">${ic('tap', 18)}${UT('game.hint', 'Bạn làm thử ngay, không cần đăng ký')}</p>
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
     <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>
     <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next>${UT('game.nextBtn', 'Tiếp tục')} ${ic('next', 16)}</button></div>
-    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b>${UT('game.statCombo', 'combo dài nhất')}</div><div><b data-end="hearts">${hearts}</b>${UT('game.statHearts', 'tim còn lại')}</div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}">${ic('zalo', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('zalo', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink()}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Làm bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Làm bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
+    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="xp">0</b><span>XP</span></div><div><b data-end="combo">0</b>${UT('game.statCombo', 'combo dài nhất')}</div><div><b data-end="right">0</b>${UT('game.statRight', 'câu đúng')}</div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}">${ic('zalo', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('zalo', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink()}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Làm bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Làm bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
     <div class="gm-out" hidden>${art(DEF, 'think')}<h3${K('game.outTitle')}>${fill(G.outTitle)}</h3><p class="muted"${K('game.outText')}>${fill(G.outText)}</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}">${ic('zalo', 18)}<span>${T(G.btnLead)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('zalo', 18)}${UT('game.btnZalo', 'Nhắn Zalo')}</a></div></div>
   </div>
 </div>`;

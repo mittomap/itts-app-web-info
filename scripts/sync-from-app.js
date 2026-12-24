@@ -118,7 +118,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       appVersion: A.VERSION || '',
       courses, practice: count(A.PRACTICE), mocks,
       formats: Object.fromEntries([...new Set(A.COURSES.map((c) => c.exam))].map((e) => [e, fmt(A[e + '_FORMAT'])])),
-      xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ'), hearts: A.rule ? A.rule('hearts') : 5 } : { right: 10, combo: 5, practiceQ: 5, hearts: 5 },
+      xp: A.xpRule ? { right: A.xpRule('right'), combo: A.xpRule('combo'), practiceQ: A.xpRule('practiceQ') } : { right: 10, combo: 5, practiceQ: 5 },
       /* Early bird (admin app › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
       early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: A.ebNum ? (A.ebNum(A.EARLY.price) ?? '') : +A.EARLY.price || 0, priceFull: A.ebNum ? (A.ebNum(A.EARLY.priceFull) ?? '') : A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, /* ô trống = giữ giá thường, không thành 0đ */ moPct: A.EARLY.moPct == null ? '' : A.EARLY.moPct, textMo: A.EARLY.textMo || '', btnMo: A.EARLY.btnMo || '', /* gói tháng: giảm thêm theo % (có thể lẻ, 7,5), chữ riêng */ label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
       vstepLevels: (A.VSTEP_LEVELS || []).map((x) => ({ band: x.band, level: x.level, note: x.note })),
@@ -186,7 +186,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
   }
   if (data.goal && !ONLY_CARDS) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
   /* Xuống dòng cho đúng chỗ: cùng một file với app, cùng máy đo (docs/luong/dong-bo-app.md) */
-  if (!ONLY_CARDS) [['src/js/ngat-dong.js', 'assets/js/ngat-dong.js'], ['scripts/ngat-dong-do.js', 'scripts/ngat-dong-do.js']].forEach(([a, b]) => { if (fs.existsSync(path.join(APP, a))) fs.copyFileSync(path.join(APP, a), path.join(ROOT, b)); });
+  if (!ONLY_CARDS) [['src/js/ngat-dong.js', 'assets/js/ngat-dong.js'], ['scripts/ngat-dong-do.js', 'scripts/ngat-dong-do.js'], ['scripts/chu-thuong.js', 'scripts/chu-thuong.js']].forEach(([a, b]) => { if (fs.existsSync(path.join(APP, a))) fs.copyFileSync(path.join(APP, a), path.join(ROOT, b)); });
   if (!ONLY_CARDS) fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
   if (!ONLY_CARDS) require('./tai-tro-css.js')(APP); /* kiểu dáng trang tài trợ thành viên lấy từ app */

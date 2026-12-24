@@ -2,7 +2,7 @@
    Chạy: node scripts/kiem-tra-ban.js (tự mở máy chủ tĩnh cổng 8798). kiem-tra.js tự gọi. Giá mong đợi tính từ src/app-data.json, không viết cứng. */
 const http = require('http'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), PORT = 8798;
 const run = async (log = console.log) => {
-  const { chromium } = require('playwright'), D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), C = (D.ban.camps || [])[0], G = D.goal.G; let fail = 0;
+  const { chromium } = require('./chu-thuong.js'), D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), C = (D.ban.camps || [])[0], G = D.goal.G; let fail = 0;
   const ok = (v, t) => { log((v ? 'ok   ' : 'LỖI  ') + t); if (!v) fail++; }, w = { App: {} }; new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/goal-calc.js'), 'utf8'))(w);
   const vnd = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ', gia = (n, ex, at) => { w.App.GOAL = G; w.App.CAMPS = D.ban.camps; return w.App.goalMonthPrice(G, n, ex, null, at).price; };
   const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };

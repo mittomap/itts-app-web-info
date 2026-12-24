@@ -7,7 +7,7 @@
    Không đăng nhập thật, không gửi form. Ảnh chụp lưu vào _kiem-tra/ (workflow đưa lên mục Artifacts của lượt chạy).
    Chạy: node scripts/kiem-tra-web-that.js [tên miền]. Lỗi thì thoát mã 1. */
 const fs = require('fs');
-const { chromium } = require('playwright');
+const { chromium } = require('./chu-thuong.js');
 const DOMAIN = process.argv[2] || 'thetutors.edu.vn';
 const ORIGIN = (/^localhost/.test(DOMAIN) ? 'http://' : 'https://') + DOMAIN; /* localhost:8787 để thử trên máy dev */
 async function adminPath() {
