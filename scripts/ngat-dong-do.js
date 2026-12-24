@@ -1,7 +1,7 @@
 /* Máy đo chỗ xuống dòng (docs/10 mục 62), chạy TRONG TRANG, dùng chung cho app (ngat-dong-test.js) và web (kiem-tra-ngat-dong.js ở repo web, chép bằng sync-from-app.js).
    Trả về [{ loai, ten, chu, rong }]:
    · "rớt lẻ"      dòng cuối chỉ còn một chữ ngắn
-   · "gãy cụm"     số rời đơn vị, chữ rời trình độ, hai đầu mũi tên, dấu nối đứng đầu dòng (30 / phút, VSTEP / B1, A2 / → B1)
+   · "gãy cụm"     số rời đơn vị, chữ rời trình độ, hai đầu mũi tên, dấu nối đứng đầu dòng (30 / phút, VSTEP / B1, A2 / → B1), từ ghép ở câu ngắn (học / viên)
    · "xuống sớm"   bỏ giới hạn bề rộng của chính khung chữ thì vừa một dòng trong chỗ đang có
    · "còn chỗ"     chữ đầu dòng dưới vẫn vừa ở cuối dòng trên (chia đều dòng quá tay)
    · "thêm dòng"   dính cụm làm khối cao thêm một dòng so với để chữ tự chảy
@@ -37,8 +37,8 @@ module.exports = function () {
     for (const L of doan) {
       if (L.length < 2) continue; const chu = L.map((x) => x.s).join(' ').slice(0, 110), them = (loai, o) => O.push(Object.assign({ loai, ten: tenCua(e), chu, rong: Math.round(b.width) }, o)); const n = dong(L);
       if (n < 2) continue; const z = L[L.length - 1], y = L[L.length - 2];
-      if (L.length > 2 && moi(y, z) && z.s.length <= 7 && !/[-–—]$/.test(y.s)) them('rớt lẻ', { cho: y.s + ' / ' + z.s });
-      for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i]; if (!moi(p, q)) continue; if ((NUM.test(p.s) && DV.test(q.s) && !(i > 1 && TEN.test(L[i - 2].s))) || (TRUOC.test(p.s) && LV.test(q.s)) || DAU.test(q.s) || p.s === '→') if (!tonDong(e, p, q)) them('gãy cụm', { cho: p.s + ' / ' + q.s }); }
+      if (L.length > 2 && moi(y, z) && z.s.length <= 7 && !/[-–—]$/.test(y.s) && !(L.length === 3 && window.NGAT_GHEP && window.NGAT_GHEP(L[0].s, y.s)) /* Câu mẫu / Writing: tách vậy là đúng nghĩa */) them('rớt lẻ', { cho: y.s + ' / ' + z.s });
+      for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i]; if (!moi(p, q)) continue; if ((NUM.test(p.s) && DV.test(q.s) && !(i > 1 && TEN.test(L[i - 2].s))) || (TRUOC.test(p.s) && LV.test(q.s)) || DAU.test(q.s) || p.s === '→' || (e.textContent.trim().length <= 120 && window.NGAT_GHEP && window.NGAT_GHEP(p.s, q.s))) if (!tonDong(e, p, q)) them('gãy cụm', { cho: p.s + ' / ' + q.s }); }
       if (!/center/.test(cs.textAlign) && !/flex|grid/.test(cs.display) && ![...e.children].some((c) => getComputedStyle(c).float !== 'none')) { const phai = b.right - (parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth)) * (b.width / (e.offsetWidth || b.width));
         for (let i = 1; i < L.length; i++) { if (!moi(L[i - 1], L[i])) continue; let k = i; while (k < L.length - 1 && L[k].nb && !moi(L[k], L[k + 1])) k++; const can = L[k].r - L[i].l + L[i].h * 0.35; if (!L[i - 1].nb && L[k].y2 - L[k].y < L[k].h * 1.6 && phai - L[i - 1].r > can + 6) { them('còn chỗ', { cho: L[i - 1].s + ' / ' + L[i].s + ' dư ' + Math.round(phai - L[i - 1].r - can) + 'px' }); break; } } }
       if (doan.length === 1 && n <= 3 && !/flex|grid/.test(cs.display)) {

@@ -2,6 +2,7 @@
    Một chỗ lo cho mọi chữ, kể cả chữ sửa trong admin: chữ vừa hiện ra thì dấu cách ở những chỗ không nên ngắt được đổi thành dấu cách dính (U+00A0):
    1. số với đơn vị (30 phút), chữ dẫn với trình độ, số (VSTEP B1, đạt B1, Bài 3); 2. mũi tên, gạch nối, dấu chấm giữa không đứng đầu dòng (A2 → B1);
    3. hai chữ cuối đoạn đi cùng nhau để không rớt lẻ. Mỗi cụm dính dài nhất MAX ký tự để khung hẹp không tràn.
+   4. câu ngắn (tiêu đề, nút, dòng phụ) thì từ ghép đi cùng nhau: học viên, khóa học (danh sách GHEP).
    Chỉ đổi cách xuống dòng, chữ giữ nguyên. Mã nào so chữ đọc từ trang (textContent) thì gọi A.ngat.bo(chữ) trước khi so.
    Dùng chung: app, admin, Cổng Mentor nạp file này; web giới thiệu chép nguyên file (scripts/sync-from-app.js của repo web). Kiểm: scripts/ngat-dong-test.js. */
 (function () {
@@ -13,6 +14,12 @@
   const DAN = /^[(“"]*(đạt|lên|từ|đến|tới|bậc|mức|chặng|bài|buổi|phần|tháng|ngày|câu|đề|tuần|bước|mục|part|task|unit|trang|module|vstep|aptis|toeic|ielts)$/i;
   const NOI = /^(→|–|-|=|×|\+|\/)$/, SAU = /^(·|\||&)$/, HET = /[.,;:!?…]$/;
   const TEN = /^[(“"]*(bài|buổi|phần|chặng|bước|mục|đề|câu|tuần|ngày|tháng|part|task|unit)$/i; /* Bài 1 chặng B1: số 1 là của Bài, không phải "1 chặng" */
+  /* Từ ghép hay gặp ở tiêu đề, nút: "học / viên" đọc bị khựng. Thiếu từ nào thì thêm vào đây (chữ thường, cách nhau bằng dấu phẩy) */
+  const GHEP = new Set(('học viên,giáo viên,thành viên,tư vấn,khóa học,bài học,buổi học,học phí,học thử,thi thử,làm thử,nghe thử,bài tập,bài giảng,bài mẫu,bài viết,bài nói,bài đọc,bài nghe,bài thi,đề thi,kỳ thi,ngày thi,phần thi,lịch thi,điểm thi,luyện thi,luyện tập,luyện đề,ôn tập,' +
+    'lộ trình,trình độ,chương trình,mục tiêu,đầu vào,đầu ra,nền tảng,tốc độ,tiến độ,độ khó,kỹ năng,từ vựng,ngữ pháp,phát âm,ghi âm,hội thoại,đoạn văn,chủ đề,câu hỏi,câu sai,câu mẫu,trả lời,trắc nghiệm,đáp án,giải thích,kết quả,cấu trúc,quy đổi,sổ tay,danh hiệu,tương tác,thảo luận,' +
+    'tài khoản,mật khẩu,họ tên,đăng ký,đăng nhập,thông tin,thông báo,liên hệ,hỗ trợ,dữ liệu,cài đặt,tin nhắn,thanh toán,giỏ hàng,đơn hàng,chuyển khoản,ưu đãi,miễn phí,gia hạn,hoàn tiền,giảm giá,hóa đơn,điện thoại,máy tính,hồ sơ,hướng dẫn,tài liệu,nội dung,hình ảnh,' +
+    'thời gian,thời hạn,hôm nay,ngày mai,bắt đầu,hoàn thành,kiểm tra,lựa chọn,hệ thống,trung tâm,cơ sở,đội ngũ,biên soạn,giảng dạy,kinh nghiệm,chứng chỉ,đại học,sư phạm,tốt nghiệp,tuyển dụng,phát triển,cơ quan,tiếng anh,tiếng việt,người việt,việt nam,ý kiến,tối đa,tối thiểu,tự động,chính thức,hạn chế,xử lý,kết hợp,sắp xếp,công cụ,giáo dục,câu lạc,lạc bộ,bạn bè,đồng hành,trải nghiệm,quản trị,giao diện,ngân hàng').split(','));
+  window.NGAT_GHEP = (a, b) => GHEP.has((a.replace(/^[(“"]+/, '') + ' ' + b.replace(/[)”".,;:!?…]+$/, '')).toLowerCase()); /* bài đo dùng chung danh sách này */
   /* Hai chữ liền nhau có được tách ra hai dòng không. truoc: chữ đứng trước a */
   const dinh = (a, b, truoc) => {
     if (NOI.test(a) || NOI.test(b) || SAU.test(b)) return true;
@@ -33,6 +40,7 @@
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i + 1][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (SAU.test(W[i + 1][2])) thu(i, 20);
+    if (s.length <= 120) for (let i = 0; i < n - 1; i++) if (window.NGAT_GHEP(W[i][2], W[i + 1][2])) thu(i); /* đoạn văn dài thì ngắt giữa từ ghép là bình thường */
     }
     if (cuoi && n > (cuoi === 2 ? 1 : 2) && W[n - 1][1] - W[n - 1][0] <= 8) thu(n - 2, 20);
     return O;
@@ -53,13 +61,16 @@
   /* Khung quá hẹp (cột nhỏ trên điện thoại): cụm dính dài hơn khung thì trả lại dấu cách thường, thà xuống dòng còn hơn tràn chữ */
   const HEP = new WeakMap(); let CHO = [], raf = 0;
   const khungCua = (n) => { let e = n.isConnected ? n.parentElement : null; while (e && !e.clientWidth && e !== document.body) e = e.parentElement; return e; };
+  const AN = new Set(); /* chữ đang nằm trong khối ẩn: lúc hiện ra mới đo được */
+  const hienRa = () => { if (!AN.size) return; AN.forEach((n) => { const e = n.parentElement; if (!n.isConnected || !e) AN.delete(n); else if (e.getClientRects().length) { AN.delete(n); CHO.push(n); } }); if (CHO.length && !raf) raf = requestAnimationFrame(vua); };
   const vua = () => {
     raf = 0; const L = CHO; CHO = [];
+    L.forEach((n) => { if (n.isConnected && n.parentElement && !n.parentElement.getClientRects().length) AN.add(n); });
     L.map((n) => { const e = khungCua(n); return e && e.clientWidth && e.clientWidth < 420 && e.scrollWidth > e.clientWidth + 1 ? [n, e, e.scrollWidth] : null; })
       .forEach((x) => { if (!x || getComputedStyle(x[1]).whiteSpace === 'nowrap') return; const [n, e, w] = x, s = n.nodeValue, t = s.replace(/\u00a0/g, ' '); HEP.set(n, t); n.nodeValue = t; if (e.scrollWidth >= w) { HEP.delete(n); n.nodeValue = s; } });
     /* Dính mà tốn thêm một dòng ("Học Bài 4, phần 3 / đến 11: The / waiting game") thì thôi: thà tách cụm giữa câu còn hơn thừa chỗ. Đo cả loạt một lượt cho nhẹ */
     const R = document.createRange(), cao = (e) => { R.selectNodeContents(e); return R.getBoundingClientRect().height; }, K = new Map();
-    L.forEach((n) => { if (!n.isConnected || !n.nodeValue.includes(NB)) return; const e = khungCua(n); if (e && e.clientWidth && e !== document.body && !/^T[DH]$/.test(e.tagName) /* cột bảng tự chia bề rộng theo chữ, cứ giữ cụm */) { if (!K.has(e)) K.set(e, { e, h: 0, N: [] }); K.get(e).N.push([n, n.nodeValue]); } });
+    L.forEach((n) => { if (!n.isConnected || !n.nodeValue.includes(NB)) return; const e = khungCua(n); if (e && e.clientWidth && e !== document.body && !(/^T[DH]$/.test(e.tagName) && getComputedStyle(e).display === 'table-cell') /* cột bảng tự chia bề rộng theo chữ, cứ giữ cụm */) { if (!K.has(e)) K.set(e, { e, h: 0, N: [] }); K.get(e).N.push([n, n.nodeValue]); } });
     const D = [...K.values()].filter((k) => (k.h = cao(k.e)) > 30); if (!D.length) return;
     const dat = (k, f) => k.N.forEach(([n, v]) => { n.nodeValue = f(v); }), tron = (v) => v.replace(/\u00a0/g, ' ');
     D.forEach((k) => dat(k, tron)); D.forEach((k) => { k.t = cao(k.e); });
@@ -80,6 +91,9 @@
   /* Chạy ngay sau khi trang đổi, trước khi trình duyệt vẽ nên mắt không thấy chữ nhảy */
   new MutationObserver((M) => { for (const m of M) { if (m.type === 'characterData') { if (m.target.isConnected) sua(m.target); } else for (const n of m.addedNodes) if (n.isConnected) quet(n); } })
     .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  /* Khối ẩn hiện ra sau khi bấm (mục gập, thẻ) hay khi trang đổi */
+  let xem = 0; const henXem = () => { if (!xem) xem = setTimeout(() => { xem = 0; hienRa(); }, 200); };
+  document.addEventListener('click', () => requestAnimationFrame(hienRa), true); /* bấm mở: tính ngay trước khi vẽ */ new MutationObserver(henXem).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
   /* Khối đang gập mở ra: lúc này mới đo được khung có hẹp không */
   document.addEventListener('toggle', (e) => { const el = e.target; if (!el.open || !el.querySelectorAll) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) if (t.nodeValue.includes(NB)) CHO.push(t); if (!raf) raf = requestAnimationFrame(vua); }, true);
   /* Bề rộng đổi thì tính lại từ đầu: xoay máy, kéo cửa sổ, phông chữ tải xong (lúc mới mở đang đo bằng phông tạm) */
