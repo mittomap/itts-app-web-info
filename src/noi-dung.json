@@ -1265,7 +1265,7 @@
    ],
    "fullmItems": [
     "Mọi quyền lợi của gói Trọn bộ",
-    "Hỏi bài và chữa bài ngắn với Mentor không giới hạn lượt, trong giờ gặp Mentor",
+    "Hỏi bài và chữa bài ngắn với Mentor không giới hạn lượt, khi có phòng đang mở",
     "{thangMentor} tháng Mentor tính từ lúc bạn bấm Bắt đầu Mentor"
    ],
    "leBtn": "Chọn Khóa lẻ",
@@ -2034,7 +2034,7 @@
    "Mỗi lượt tối đa {mentorTurn} phút, tới lượt app báo bạn",
    "Mentor gửi lại lời dặn và tài liệu để bạn xem",
    "Chữa câu viết, đoạn văn, câu trả lời Nói",
-   "Ngoài giờ thì nhắn câu hỏi, Mentor trả lời vào giờ gặp kế tiếp",
+   "Chưa có phòng nào mở thì nhắn câu hỏi, Mentor trả lời trong app",
    "Hỏi thử miễn phí {freeAsks} câu"
   ],
   "img": "dien-thoai/hoi-mentor",
