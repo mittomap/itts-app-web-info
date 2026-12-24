@@ -1,6 +1,5 @@
 {
  "anh": {
-<<<<<<< HEAD
   "trang-chu": 1798083841,
   "buoi-hoc": 1798083841,
   "danh-hieu": 1798083841,
@@ -24,31 +23,6 @@
   "de-thi": 1798083841,
   "so-tay": 1798083841,
   "phong-mentor": 1798083841
-=======
-  "trang-chu": 1798083434,
-  "buoi-hoc": 1798083434,
-  "danh-hieu": 1798083434,
-  "doc-hieu": 1798083434,
-  "lo-trinh": 1798083434,
-  "so-cau-sai": 1798083434,
-  "thi-thu-vstep": 1798083434,
-  "thi-thu-aptis": 1798083434,
-  "luyen-tap-vstep": 1798083434,
-  "luyen-tap-aptis": 1798083434,
-  "toeic-video": 1798083434,
-  "toeic-khoa": 1798083434,
-  "so-tay": 1798083434,
-  "hoi-mentor": 1798083434
- },
- "the": {
-  "trang-chu": 1798083434,
-  "viec-hom-nay": 1798083434,
-  "dem-ngay": 1798083434,
-  "cau-sai": 1798083434,
-  "de-thi": 1798083434,
-  "so-tay": 1798083434,
-  "phong-mentor": 1798083434
->>>>>>> origin/main
  },
  "clip": {
   "hoc-buoi-dien-thoai": 1798083841,

@@ -17,6 +17,8 @@ const ROOT = path.resolve(__dirname, '..');
 function run(log) {
   let fail = 0, warn = 0;
   const check = (ok, msg) => { log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
+  /* Gộp main sót dấu xung đột trong file dữ liệu (24/12/2026: src/anh-chup.json hỏng mà không bài nào báo) */
+  { const hong = fs.readdirSync(path.join(ROOT, 'src')).filter((f) => f.endsWith('.json')).filter((f) => { try { JSON.parse(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')); return false; } catch (e) { return true; } }); check(!hong.length, 'mọi file src/*.json đọc được' + (hong.length ? ': hỏng ' + hong.join(', ') : '')); }
   const note = (msg) => { log('CẢNH BÁO ' + msg); warn++; };
   const host = (fs.existsSync(path.join(ROOT, 'CNAME')) ? fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim() : '') || 'thetutors.edu.vn';
   const ORIGIN = 'https://' + host;
