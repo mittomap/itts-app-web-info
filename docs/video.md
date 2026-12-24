@@ -51,7 +51,7 @@ Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-
 | `nhay` | Nhảy mấy giờ sau: hình mờ đi rồi hiện lại. `lam2`: lệnh máy chủ giả chạy trong lúc đó; `taiLai`: tải lại trang để thấy kết quả; `toi`: chỗ hiện ra |
 | `doi`, `cho` | Đợi tới khi thấy; chờ số giây. Thêm `"bo": true` thì đoạn chờ không vào video |
 | `may` | Việc của phía bên kia (Mentor gọi vào phòng, trả lời): lệnh gửi máy chủ giả, người xem chỉ thấy kết quả |
-| `thay` | Màn phải có chữ này (một chữ hoặc danh sách) thì mới quay tiếp, không có thì cảnh hỏng và web giữ video cũ. **Bắt buộc đặt sau câu phụ đề nói tới nội dung bài học**, vì OLMS đổi bài mà nút vẫn bấm được (22/12/2026 video APTIS từng nói "giải thích vì sao" trong khi màn là bài nghe không có giải thích) |
+| `thay` | Màn phải có chữ này (một chữ hoặc danh sách) thì mới quay tiếp, không có thì cảnh hỏng và web giữ video cũ. **Bắt buộc đặt sau câu phụ đề nói tới nội dung bài học**, vì OLMS đổi bài mà nút vẫn bấm được (22/12/2026 video APTIS từng nói "giải thích vì sao" trong khi màn là bài nghe không có giải thích) App và web chèn dấu cách dính để chữ khỏi gãy dòng: máy quay tự coi như dấu cách thường, ở `thay` và ở bộ chọn `text=/.../` |
 | `lam` | Bấm nhanh vài chỗ mà không quay (cắt bớt đoạn lặp lại) |
 
 Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, xem file trong `video/_kho/`. Xem nhanh từng bước mà chưa quay: `XEM=1` cho ảnh dò to hơn. Không cần `--len` (chỉ GitHub đưa file lên kho).
