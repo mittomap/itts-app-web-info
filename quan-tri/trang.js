@@ -67,7 +67,7 @@
     X.forEach((k) => { k.N.forEach(([n, v]) => HEP.set(n, tron(v))); dat(k, (v) => doi(tron(v), true, true)); }); /* vẫn giữ hai chữ cuối nếu không tốn dòng */
     X.map((k) => cao(k.e) > k.t + 8).forEach((du, i) => { if (du) dat(X[i], tron); });
     /* rồi dính lại từng cụm một, cụm nào không tốn dòng thì giữ */
-    X.forEach((k) => { let dem = 0; k.N.forEach(([n, v]) => { for (let i = v.indexOf(NB); i >= 0 && dem < 16; i = v.indexOf(NB, i + 1)) { const c = n.nodeValue; if (c[i] !== ' ') continue; dem++; n.nodeValue = c.slice(0, i) + NB + c.slice(i + 1); if (cao(k.e) > k.t + 8) n.nodeValue = c; } }); });
+    X.forEach((k) => { let dem = 0; k.N.forEach(([n, v]) => { for (let i = v.indexOf(NB); i >= 0 && dem < 60; i = v.indexOf(NB, i + 1)) { const c = n.nodeValue; if (c[i] !== ' ') continue; dem++; n.nodeValue = c.slice(0, i) + NB + c.slice(i + 1); if (cao(k.e) > k.t + 8) n.nodeValue = c; } }); });
   };
   const sua = (n) => {
     const s = n.nodeValue, p = n.parentElement; if (!p || s.length < 2 || s.length > 12000 || !/\S[ ]\S|\S $|^ \S/.test(s) || p.closest(BO) || HEP.get(n) === A.ngat.bo(s)) return;
