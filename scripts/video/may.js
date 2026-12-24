@@ -121,7 +121,7 @@ async function chayCanh(browser, o) {
       for (let n = 0; n < 120 && (await anhThieu()).length; n++) await new Promise((x) => setTimeout(x, 250));
       { const x = await anhThieu(); if (x.length) throw new Error('ảnh trong màn không tải được: ' + x[0]); }
       /* ---- Công cụ cho các bước ---- */
-      const tim = async (sel, buoc) => { const l = F().locator(sel).filter({ visible: true }).first(); if (!(await l.count())) throw new Error(`không thấy "${sel}"`); return l; };
+      const tim = async (sel, buoc) => { const l = F().locator(/^text=\//.test(sel) ? sel.replace(/ /g, '\\s') : sel) /* dấu cách dính */.filter({ visible: true }).first(); if (!(await l.count())) throw new Error(`không thấy "${sel}"`); return l; };
       const khungCua = (l) => l.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
       const cuonToi = async (l, vi, dai) => {
         const c = await l.evaluateHandle((e, vi) => { let b = e.parentElement; while (b && !(b.scrollHeight > b.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(b).overflowY))) b = b.parentElement; const g = !b || b === document.body || b === document.documentElement ? document.scrollingElement : b;
@@ -173,7 +173,7 @@ async function chayCanh(browser, o) {
         /* Việc phía bên kia (Mentor gọi vào phòng, trả lời...), người xem chỉ thấy kết quả trong app */
         may: async (b) => { for (const l of [].concat(b.may)) await (l.web ? may3 : may2).lenh(l); },
         /* Màn phải đúng điều phụ đề đang nói: thiếu chữ này thì dừng, không quay nhầm (app đổi nội dung mà nút vẫn bấm được) */
-        thay: async (b) => { const c = await F().evaluate(() => document.body.innerText); const x = [].concat(b.thay).find((k) => !new RegExp(k, 'i').test(c)); if (x) throw new Error(`màn không có chữ "${x}", phụ đề sẽ nói sai`); },
+        thay: async (b) => { const c = await F().evaluate(() => document.body.innerText.replace(/\u00a0/g, ' ')) /* app chèn dấu cách dính để chữ khỏi gãy dòng */; const x = [].concat(b.thay).find((k) => !new RegExp(k, 'i').test(c)); if (x) throw new Error(`màn không có chữ "${x}", phụ đề sẽ nói sai`); },
         js: async (b) => { await F().evaluate((x) => { (0, eval)(x); }, the(b.js)); await cho(b.sau || .1, true); }
       };
       const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'thay', 'cho'];
