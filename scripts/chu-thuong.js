@@ -7,7 +7,9 @@ const doc = () => { [[Node.prototype, 'textContent'], [HTMLElement.prototype, 'i
 /* p.innerText(), locator.textContent()... đọc ở thế giới riêng của Playwright, không qua hàm trên: đổi lại ở phía Node */
 const sach = (v) => (typeof v === 'string' ? v.replace(/\u00a0/g, ' ') : Array.isArray(v) ? v.map(sach) : v);
 const vaLop = (o) => { const P = Object.getPrototypeOf(o); ['innerText', 'textContent', 'allInnerTexts', 'allTextContents'].forEach((k) => { const f = P[k]; if (typeof f !== 'function' || f._thuong) return; P[k] = async function (...a) { return sach(await f.apply(this, a)); }; P[k]._thuong = 1; }); };
-const vaTrang = (p) => { vaLop(p); vaLop(p.mainFrame()); vaLop(p.locator('body')); return p; };
+/* p.$(), p.$$(), waitForSelector() trả về ElementHandle: vá lớp đó ở lần đầu gặp */
+const vaTay = (o) => { const P = Object.getPrototypeOf(o); ['$', '$$', 'waitForSelector'].forEach((k) => { const f = P[k]; if (typeof f !== 'function' || f._thuong) return; P[k] = async function (...a) { const r = await f.apply(this, a); [].concat(r || []).slice(0, 1).forEach((h) => { vaLop(h); vaTay(h); }); return r; }; P[k]._thuong = 1; }); };
+const vaTrang = (p) => { vaTay(p); vaTay(p.mainFrame()); vaLop(p); vaLop(p.mainFrame()); vaLop(p.locator('body')); return p; };
 const boc = (T) => new Proxy(T, { get: (t, k) => { const v = t[k]; if (k === 'launch') return async (...a) => trinhDuyet(await t.launch(...a)); if (k === 'launchPersistentContext') return async (...a) => { const c = await t.launchPersistentContext(...a); await c.addInitScript(doc); return c; }; return typeof v === 'function' ? v.bind(t) : v; } });
 const trinhDuyet = (b) => { const nc = b.newContext.bind(b); b.newContext = async (...a) => { const c = await nc(...a); await c.addInitScript(doc); c.on('page', vaTrang); return c; };
   const np = b.newPage.bind(b); b.newPage = async (...a) => { const p = await np(...a); await p.addInitScript(doc); return vaTrang(p); }; return b; };
