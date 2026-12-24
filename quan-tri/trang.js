@@ -1,4 +1,4 @@
-/* Xuống dòng cho đúng chỗ (docs/10 mục 60). Anh 24/12/2026: vòng tròn "81% khả năng đạt / B1" rớt một chữ B1 xuống dòng làm lệch câu.
+/* Xuống dòng cho đúng chỗ (docs/10 mục 61). Anh 24/12/2026: vòng tròn "81% khả năng đạt / B1" rớt một chữ B1 xuống dòng làm lệch câu.
    Một chỗ lo cho mọi chữ, kể cả chữ sửa trong admin: chữ vừa hiện ra thì dấu cách ở những chỗ không nên ngắt được đổi thành dấu cách dính (U+00A0):
    1. số với đơn vị (30 phút), chữ dẫn với trình độ, số (VSTEP B1, đạt B1, Bài 3); 2. mũi tên, gạch nối, dấu chấm giữa không đứng đầu dòng (A2 → B1);
    3. hai chữ cuối đoạn đi cùng nhau để không rớt lẻ. Mỗi cụm dính dài nhất MAX ký tự để khung hẹp không tràn.
@@ -21,21 +21,23 @@
       || (/^\d{3,4}$/.test(a) && /^\d{3,4}[)”".,;:!?]*$/.test(b)); /* số điện thoại, số tài khoản: 0907 345 178 */
   };
   /* s: chữ của một đoạn. Trả về vị trí các dấu cách cần dính. cuoi: giữ hai chữ cuối đi cùng nhau (2: đoạn nối tiếp câu ở thẻ bên cạnh, chỉ có hai chữ cũng giữ) */
-  const viTri = (s, cuoi) => {
+  const viTri = (s, cuoi, chiCuoi) => {
     const W = [], rx = /[^\s\u00a0]+/g, O = []; let m; while ((m = rx.exec(s))) W.push([m.index, m.index + m[0].length, m[0]]);
     if (W.length < 2) return O;
     const n = W.length, G = new Array(n - 1).fill(false), lien = (i) => W[i + 1][0] - W[i][1] === 1;
     const nhom = (i) => { let a = i, b = i + 1; while (a > 0 && G[a - 1]) a--; while (b < n - 1 && G[b]) b++; return W[b][1] - W[a][0]; }; /* độ dài cụm nếu dính ở chỗ i */
     const thu = (i, dai) => { if (!G[i] && lien(i) && !/[-–—]$/.test(W[i][2]) /* sau gạch nối trình duyệt vẫn ngắt trước dấu cách dính, đổi chỉ làm dòng sau thụt vào */ && nhom(i) <= (dai || MAX)) { G[i] = true; O.push(W[i][1]); } };
+    if (!chiCuoi) {
     /* Số với đơn vị, chữ dẫn với số trước; dấu nối sau (dấu nối đứng trước chữ thì không được đầu dòng) */
     for (let i = 0; i < n - 1; i++) if (!NOI.test(W[i][2]) && !NOI.test(W[i + 1][2]) && !SAU.test(W[i + 1][2]) && dinh(W[i][2], W[i + 1][2], i && W[i - 1][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i + 1][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (SAU.test(W[i + 1][2])) thu(i, 20);
+    }
     if (cuoi && n > (cuoi === 2 ? 1 : 2) && W[n - 1][1] - W[n - 1][0] <= 8) thu(n - 2, 20);
     return O;
   };
-  const doi = (s, cuoi) => { const P = viTri(s, cuoi); if (!P.length) return s; const c = s.split(''); P.forEach((i) => { if (c[i] === ' ') c[i] = NB; }); return c.join(''); };
+  const doi = (s, cuoi, chiCuoi) => { const P = viTri(s, cuoi, chiCuoi); if (!P.length) return s; const c = s.split(''); P.forEach((i) => { if (c[i] === ' ') c[i] = NB; }); return c.join(''); };
   const noi = (el) => getComputedStyle(el).display === 'inline';
   /* Dấu cách nằm giữa hai thẻ (đạt <b>B1</b>): dính khi thẻ kế bên nằm cùng dòng chữ */
   const quaThe = (n) => {
@@ -50,13 +52,25 @@
   };
   /* Khung quá hẹp (cột nhỏ trên điện thoại): cụm dính dài hơn khung thì trả lại dấu cách thường, thà xuống dòng còn hơn tràn chữ */
   const HEP = new WeakMap(); let CHO = [], raf = 0;
+  const khungCua = (n) => { let e = n.isConnected ? n.parentElement : null; while (e && !e.clientWidth && e !== document.body) e = e.parentElement; return e; };
   const vua = () => {
     raf = 0; const L = CHO; CHO = [];
-    L.map((n) => { let e = n.isConnected ? n.parentElement : null; while (e && !e.clientWidth && e !== document.body) e = e.parentElement; return e && e.clientWidth && e.clientWidth < 420 && e.scrollWidth > e.clientWidth + 1 ? [n, e, e.scrollWidth] : null; })
+    L.map((n) => { const e = khungCua(n); return e && e.clientWidth && e.clientWidth < 420 && e.scrollWidth > e.clientWidth + 1 ? [n, e, e.scrollWidth] : null; })
       .forEach((x) => { if (!x || getComputedStyle(x[1]).whiteSpace === 'nowrap') return; const [n, e, w] = x, s = n.nodeValue, t = s.replace(/\u00a0/g, ' '); HEP.set(n, t); n.nodeValue = t; if (e.scrollWidth >= w) { HEP.delete(n); n.nodeValue = s; } });
+    /* Dính mà tốn thêm một dòng ("Học Bài 4, phần 3 / đến 11: The / waiting game") thì thôi: thà tách cụm giữa câu còn hơn thừa chỗ. Đo cả loạt một lượt cho nhẹ */
+    const R = document.createRange(), cao = (e) => { R.selectNodeContents(e); return R.getBoundingClientRect().height; }, K = new Map();
+    L.forEach((n) => { if (!n.isConnected || !n.nodeValue.includes(NB)) return; const e = khungCua(n); if (e && e.clientWidth && e !== document.body) { if (!K.has(e)) K.set(e, { e, h: 0, N: [] }); K.get(e).N.push([n, n.nodeValue]); } });
+    const D = [...K.values()].filter((k) => (k.h = cao(k.e)) > 30); if (!D.length) return;
+    const dat = (k, f) => k.N.forEach(([n, v]) => { n.nodeValue = f(v); }), tron = (v) => v.replace(/\u00a0/g, ' ');
+    D.forEach((k) => dat(k, tron)); D.forEach((k) => { k.t = cao(k.e); });
+    const X = D.filter((k) => { if (k.t < k.h - 8) return true; dat(k, (v) => v); return false; });
+    X.forEach((k) => { k.N.forEach(([n, v]) => HEP.set(n, tron(v))); dat(k, (v) => doi(tron(v), true, true)); }); /* vẫn giữ hai chữ cuối nếu không tốn dòng */
+    X.map((k) => cao(k.e) > k.t + 8).forEach((du, i) => { if (du) dat(X[i], tron); });
+    /* rồi dính lại từng cụm một, cụm nào không tốn dòng thì giữ */
+    X.forEach((k) => { let dem = 0; k.N.forEach(([n, v]) => { for (let i = v.indexOf(NB); i >= 0 && dem < 16; i = v.indexOf(NB, i + 1)) { const c = n.nodeValue; if (c[i] !== ' ') continue; dem++; n.nodeValue = c.slice(0, i) + NB + c.slice(i + 1); if (cao(k.e) > k.t + 8) n.nodeValue = c; } }); });
   };
   const sua = (n) => {
-    const s = n.nodeValue, p = n.parentElement; if (!p || s.length < 2 || s.length > 3000 || !/\S[ ]\S|\S $|^ \S/.test(s) || p.closest(BO) || HEP.get(n) === A.ngat.bo(s)) return;
+    const s = n.nodeValue, p = n.parentElement; if (!p || s.length < 2 || s.length > 12000 || !/\S[ ]\S|\S $|^ \S/.test(s) || p.closest(BO) || HEP.get(n) === A.ngat.bo(s)) return;
     const v = doi(s, (INLINE.test(p.tagName) && p.previousSibling && p.previousSibling.nodeType === 3) || (n.previousSibling && INLINE.test(n.previousSibling.nodeName)) ? 2 : true); if (v !== s) n.nodeValue = v;
     if (n.nextSibling || n.previousSibling) quaThe(n);
     if (n.nodeValue !== s) { CHO.push(n); if (!raf) raf = requestAnimationFrame(vua); }
@@ -68,8 +82,10 @@
     .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   /* Khối đang gập mở ra: lúc này mới đo được khung có hẹp không */
   document.addEventListener('toggle', (e) => { const el = e.target; if (!el.open || !el.querySelectorAll) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) if (t.nodeValue.includes(NB)) CHO.push(t); if (!raf) raf = requestAnimationFrame(vua); }, true);
-  /* Xoay máy, kéo cửa sổ: khung rộng ra thì dính lại */
-  let hen = 0, rong = innerWidth; addEventListener('resize', () => { if (innerWidth === rong) return; rong = innerWidth; clearTimeout(hen); hen = setTimeout(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), L = []; let t; while ((t = w.nextNode())) if (HEP.has(t) || t.nodeValue.includes(NB)) { HEP.delete(t); L.push(t); } L.forEach((n) => { sua(n); if (n.nodeValue.includes(NB)) CHO.push(n); }); vua(); }, 200); });
+  /* Bề rộng đổi thì tính lại từ đầu: xoay máy, kéo cửa sổ, phông chữ tải xong (lúc mới mở đang đo bằng phông tạm) */
+  const lai = () => { if (!document.body) return; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), L = []; let t; while ((t = w.nextNode())) if (HEP.has(t) || t.nodeValue.includes(NB)) { HEP.delete(t); L.push(t); } L.forEach((n) => { sua(n); if (n.nodeValue.includes(NB)) CHO.push(n); }); vua(); };
+  let hen = 0, rong = innerWidth; addEventListener('resize', () => { if (innerWidth === rong) return; rong = innerWidth; clearTimeout(hen); hen = setTimeout(lai, 200); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { clearTimeout(hen); hen = setTimeout(lai, 0); });
   if (document.body) quet(document.body);
 })();
 
@@ -89,6 +105,12 @@
      (Tư vấn, Học phí, Lộ trình đều đổi tuần ra tháng theo 4,35 tuần). Một hàm cho mọi nơi: số tháng gợi ý, câu vừa / thiếu, ngày hết hạn hiện trước khi mua, hạn thật khi mua (checkout.js, account.js) */
   A.moAdd = (d, m) => { const x = new Date(d), day = x.getDate(), c = new Date(x); c.setDate(1); c.setMonth(c.getMonth() + m); c.setDate(Math.min(day, new Date(c.getFullYear(), c.getMonth() + 1, 0).getDate()));
     const f = new Date(+x + Math.ceil(m * 365.25 / 12) * 864e5); return m > 0 && f > c ? f : c; };
+  /* Lộ trình sát mốc tháng (anh đồng ý 24/12/2026: 9 tuần thì gợi ý 2 tháng, không đẩy lên 3). Đếm theo đúng thứ trong tuần kể từ hôm nay (wd: các thứ học, 0 = Chủ nhật).
+     moHoc: số ngày học trong d ngày tới. moNeedDays: nat = số ngày ít nhất chứa đủ n ngày học (tuần cuối xong là xong); min = như trên nhưng được bớt vài ngày nghỉ, cứ 3 tuần học 1 ngày, nhiều nhất cut (GOAL.moRestCut) */
+  A.moHoc = (d, wd) => { const t = new Date().getDay(); let k = Math.floor(d / 7) * wd.length; for (let i = 0; i < d % 7; i++) if (wd.includes((t + i) % 7)) k++; return k; };
+  A.moNeedDays = (n, wd, cut) => { const bot = Math.min(Math.max(0, cut), Math.floor(n / (wd.length * 3) + 0.05)), tim = (k, d) => { while (A.moHoc(d, wd) < k) d++; return d; }; return { nat: tim(n, n), min: tim(n - bot, n) }; };
+  /* days ngày hạn đủ mà ít hơn số tuần đang ghi: 'early' = tuần cuối xong sớm, 'rest' = bớt bot ngày nghỉ; '' = không có gì phải nói. N: { nw số tuần, nc số ngày học, nm = R.needMin, wd } */
+  A.moTight = (days, N) => { if (!N || !N.nm || !N.nc || days >= N.nw * 7 || days < N.nm) return { k: '', bot: 0 }; const bot = Math.max(0, N.nc - A.moHoc(days, N.wd)); return { k: bot ? 'rest' : 'early', bot }; };
   A.moDays = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); return Math.round((A.moAdd(a, m) - a) / 864e5); };
   A.moEnd = (m, from) => { const a = from ? new Date(from) : new Date(); a.setHours(0, 0, 0, 0); return A.moAdd(a, m); };
   const MW = 52.18 / 12; /* tuần mỗi tháng: 13 tuần = 3 tháng, 26 tuần = 6 tháng */
@@ -288,7 +310,9 @@
     /* Số tuần gói tháng cần phủ = đúng số tuần lộ trình hiện cho học viên (không cộng tuần dự phòng: khách kỹ tính đọc ra hai số tuần, Fable soát 22/12/2026).
        Số tháng gợi ý = số tháng lịch nhỏ nhất (A.moDays) cộng hạn còn lại đủ số ngày đó; A.moFit dùng đúng quy tắc này nên số gợi ý luôn là số "vừa" */
     const needW = wkOwn, eD = Math.round(num(ans.examDays, 0)), needDays = Math.max(needW * 7, eD > 0 && W && wkOwn >= W ? eD : 0); /* học tới sát ngày thi tự đặt: gói phải còn hạn tới đúng ngày thi (vòng chấm 2: ngày thi rơi sau ngày hết hạn 1 ngày) */
-    let needM = 0; if (MO) { needM = PL.length; for (let m = 1; m <= PL.length; m++) if (A.moDays(m) + haveD >= needDays) { needM = m; break; } } /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
+    /* needMin: số ngày ít nhất gói phải phủ (A.moNeedDays). Ngày thi còn sau ngày học xong thì không rút: học viên cần thời gian ôn, và gói không nên hết ngay trước ngày thi (Fable soát 24/12/2026). Còn lại thì vẫn phải còn hạn tới ngày thi */
+    const nDay = Math.ceil((base0.total || 0) / Math.max(0.25, Math.min(hpd, num(G.mHpdCap, 3))) - 1e-9), wdN = (MI && MI.wd) || A.goalWd(DAYS), ND = nDay > 0 && !(W && W > wkOwn) ? A.moNeedDays(nDay, wdN, num(G.moRestCut, 3)) : null, toExam = W ? (eD > 0 ? eD : W * 7) : 0, needMin = ND ? Math.min(needDays, Math.max(toExam, W ? ND.nat /* có ngày thi thì không bớt ngày nghỉ: màn đó đang nói chuyện kịp hay trễ */ : ND.min)) : needDays;
+    let needM = 0; if (MO) { needM = PL.length; for (let m = 1; m <= PL.length; m++) if (A.moDays(m) + haveD >= needMin) { needM = m; break; } } /* có ngày thi và kịp ở số giờ học viên có: không quá ngày thi; trễ: đủ tuần thật ở số giờ học viên có */ /* bán theo tháng: số tháng gợi ý = đủ tuần cần học (cả tuần ôn) */
     /* Gợi ý của app: tích sẵn theo cách học (auto), dừng khi tới autoTo; không tự thêm thứ chưa có, không thêm mục không làm tăng khả năng đạt */
     const autoN = num((G.auto || {})[B.cl ? 'class' : focus], 0), autoTo = num(G.autoTo, 90);
     const autoOf = (L) => { const auto = [];
@@ -306,7 +330,7 @@
     const sug = MO ? PL[sugM - 1] : (fitPL.length ? fitPL : PL).map((p) => { const pk = Array.isArray(ans.picks) ? ans.picks : autoOf(addonList(B, p.id)); return { p, t: costOf(p, pk) }; })
       .sort((a, b) => a.t - b.t || (b.p.bundle ? 1 : 0) - (a.p.bundle ? 1 : 0)).map((x) => x.p)[0] || pickPlan(PL, need0);
     const plan = PL.find((p) => p.id === ans.plan) || sug;
-    if (MO && W && plan && plan.months) WS = Math.min(W, Math.floor(Math.max(plan.months, needM) * MW + haveD / 7));
+    if (MO && W && plan && plan.months) WS = Math.min(W, Math.max(A.moDays(needM) + haveD >= needMin ? wkOwn : 0, Math.floor(Math.max(plan.months, needM) * MW + haveD / 7))); /* gói gợi ý luôn phủ hết lộ trình, kể cả khi ngắn hơn số tuần vài ngày */
     const L = addonList(B, plan && plan.id);
     const auto = autoOf(L);
     const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
@@ -346,7 +370,7 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, WS, haveD, needW, needD: needDays, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, haveD, needW, needD: needDays, needMin, needDay: ND ? nDay : 0, wd: wdN, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
       doneN: B.doneN, courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, hb: sesH(c, HB), perDay: +c.perDay || 0, doneN: Math.min(+c.doneN || 0, +c.sessions || 0), cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = spdW(alt); return !W || w <= W ? { pace: alt === normal ? 'mid' : alt === SPD.fast ? 'fast' : 'rush', sessions: alt.cs.reduce((t, c) => t + (+c.sessions || 0), 0), courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),
@@ -362,7 +386,7 @@
   A.goalCalc = (ans, G, D) => {
     G = G || {}; D = D || {};
     const R1 = calc(ans, G, D); if (!R1.ok) return R1;
-    const needD = R1.needD || (R1.W || R1.weeks) * 7, renew = R1.courses.filter((c) => c.owned).map((c) => findC(D, c.id)).filter((c) => c && c.left != null && +c.left < needD);
+    const needD = R1.needMin || R1.needD || (R1.W || R1.weeks) * 7, renew = R1.courses.filter((c) => c.owned).map((c) => findC(D, c.id)).filter((c) => c && c.left != null && +c.left < needD);
     if (!renew.length) return R1;
     const ids = renew.map((c) => c.id), D2 = Object.assign({}, D, { COURSES: (D.COURSES || []).map((c) => (c && ids.includes(c.id) ? Object.assign({}, c, { owned: false }) : c)) });
     return Object.assign(calc(ans, G, D2), { renew: renew.map((c) => ({ id: c.id, left: +c.left })) });
