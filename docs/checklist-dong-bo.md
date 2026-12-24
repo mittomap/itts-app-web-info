@@ -19,7 +19,7 @@ Mọi nơi liên quan đổi **trong cùng một đợt làm**. Còn sót thì c
 | **Liên hệ** (hotline, Zalo, email, cơ sở) | admin app là gốc; web chân trang, nút gọi, landing, chính sách bảo mật; trợ lý bé, Sổ tay, email; fanpage | liên hệ web khác app; `kiem-tra-seo.js`; `kiem-tra-fanpage.js` | ảnh, video có chữ số điện thoại |
 | **Tính năng thêm, bỏ** | docs 02, 03, 04, sơ đồ tri thức, `docs/luong/`, tour, Sổ tay, trợ lý bé, web, danh sách trước khi mở bán, bộ nhớ dự án | sơ đồ tri thức nhắc file không còn | docs có tả đúng cách chạy hiện nay không |
 
-Trang gom link: `/mnt/project-files/trang-link/index.html`, sửa xong đăng lại đúng artifact cũ. Video giới thiệu tự quay lại 4:45 mỗi sáng, web tự lấy số và ảnh từ app lúc 8:00, 13:00, 20:00; cần có ngay thì chạy tay.
+Trang gom link: `/mnt/project-files/trang-link/index.html`, sửa xong đăng lại đúng artifact cũ. Trang hướng dẫn test app cho đội ngũ: sửa `/mnt/project-files/huong-dan-test/nguon/trang.html`, chụp lại bằng `nguon/chup/chup.js` rồi `nguon/chup/nen.py`, chạy `nguon/dung.py`, đăng lại đúng artifact cũ; đổi nút, đổi luồng, đổi tài khoản thử thì sửa trang này. Video giới thiệu tự quay lại 4:45 mỗi sáng, web tự lấy số và ảnh từ app lúc 8:00, 13:00, 20:00; cần có ngay thì chạy tay.
 <!-- /bang-doi-theo -->
 
 > Lập 17/12/2026 theo yêu cầu của anh: "đừng chờ anh nhắc mấy cái hiển nhiên cần làm để mọi thứ đồng bộ". Rút từ các lần anh phải nhắc (commit, README, docs/, project chat). Ví dụ gốc: sửa nội dung landing mà không kiểm lại tiêu đề, mô tả, ảnh chia sẻ.

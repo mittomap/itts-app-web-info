@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-24T05:42:40.948Z",
+ "syncedAt": "2026-12-24T06:16:03.557Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -5784,7 +5784,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "973b3ffb5d5e45b3149408b898ff1e8d4d645862",
+ "appCommit": "6b1cdd3b819d8cd26a583e033d9b212e284109e1",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

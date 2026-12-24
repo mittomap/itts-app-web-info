@@ -102,7 +102,7 @@ Nguyên tắc: khối tương tác phải có ít nhất 2 tín hiệu (chữ m�
 
 - Workflow `dong-bo-app.yml` (8:00, 13:00, 20:00 mỗi ngày, hoặc bấm tay) thấy `main` app có commit mới thì chạy `sync-from-app.js` (dữ liệu + ảnh) **và** `record-clips.js` (quay lại mọi clip trong `CLIPS`), commit vào `main` rồi đăng. Popup Chi tiết khóa theo `courses[].info` mới cùng lượt đó.
 - Thêm clip mới: thêm kịch bản vào `CLIPS` trong `scripts/record-clips.js`, chạy `node scripts/record-clips.js ../itts-appweb <tên>` (cần ffmpeg), thêm vào `CLIP_OF` trong `render.js` nếu thay cho một ảnh chụp.
-- App đổi giao diện làm kịch bản quay hỏng (không thấy nút "Bắt đầu thi", lớp `.opts`, `.opt`, nút `[data-ex=APTIS]`...): workflow báo cảnh báo và giữ clip cũ. Thread sửa app có đổi những chỗ này thì sửa luôn kịch bản trong `record-clips.js` (đã ghi trong `docs/checklist-dong-bo.md`).
+- App đổi giao diện làm kịch bản quay hỏng (không thấy nút "Bắt đầu thi", lớp `.opts`, `.opt`, nút `[data-ex=APTIS]`...): workflow báo cảnh báo và giữ clip cũ. Thread sửa app có đổi những chỗ này thì sửa luôn kịch bản trong `record-clips.js` (đã ghi trong `docs/checklist-dong-bo.md`). App nối vài chữ bằng dấu cách dính (U+00A0): tìm nút bằng biểu thức chính quy thì viết `\s+` thay dấu cách (`/Xem\s+trong\s+bài/`), viết dấu cách thường là không thấy nút.
 - Video giới thiệu dài khoảng một phút, có phụ đề, cũng tự cập nhật nhưng là bộ dựng khác: `docs/video.md`. Clip ở đây là clip minh họa vài giây cạnh từng tính năng.
 
 ## Luôn nền sáng (anh 22/12/2026: "mặc định nền sáng toàn bộ, ko có dùng nền tối")

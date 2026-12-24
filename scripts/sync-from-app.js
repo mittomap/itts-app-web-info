@@ -280,7 +280,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
           if (act === 'doc') {
             if (mob) await p.getByText('Câu hỏi').first().click();
             await p.getByText('It almost doubled.').click();
-            if (mob) { await p.waitForTimeout(400); await p.getByText(/đọc đoạn 2/i).first().click(); }
+            if (mob) { await p.waitForTimeout(400); await p.getByText(/đọc\s+đoạn\s+2/i).first().click(); }
           }
         } catch (e) { if (act === 'aptis' || act === 'vstep') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
         await p.waitForTimeout(700);
