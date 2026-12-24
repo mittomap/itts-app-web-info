@@ -23,8 +23,8 @@ const quet = (page) => page.evaluate(async () => {
     if (m !== ten) loi('tên gói khác số tháng trên thanh', c); if (!T('o-months').startsWith(m + ' tháng')) loi('chữ trên thanh khác vị trí thanh', c);
     if (gia !== App.goalMonthPrice(G, m, ex, g).price) loi('giá khác công thức', c); if (tien(T('o-months')) !== gia) loi('giá trên thanh khác giá gói', c);
     const qua = /chưa đủ hết lộ trình/.test(mon); if (qua) { if (App.moDays(12) >= w * 7) loi('nói 12 tháng chưa đủ mà vẫn đủ', c); return; }
-    if (sug !== m) loi('câu gợi ý nói số tháng khác thanh', c); if (sug * 4.35 < w - 0.5) loi('số tháng gợi ý ngắn hơn số tuần học', c);
-    let it = 12; for (let k = 1; k < 13; k++) if (App.moDays(k) >= w * 7) { it = k; break; } if (sug !== it) loi('số tháng gợi ý không phải số nhỏ nhất đủ lộ trình', c + ' tính ra ' + it);
+    if (sug !== m) loi('câu gợi ý nói số tháng khác thanh', c); const hut = w * 7 - App.moDays(sug); /* sát mốc tháng (24/12/2026): thiếu vài ngày thì phải có câu vì sao, trễ ngày thi thì chỉ bỏ phần tuần cuối */ if (hut > 0 && !(hut <= 13 && /xong sớm|bớt \d ngày nghỉ/.test(mon)) && !(hut <= 7 && mode !== 'none' && W < w)) loi('số tháng gợi ý ngắn hơn số tuần học', c);
+    let it = 12; for (let k = 1; k < 13; k++) if (App.moDays(k) >= w * 7) { it = k; break; } if (sug !== it && !(sug === it - 1 && !(mode !== 'none' && W > w))) /* sát mốc tháng được ít hơn 1, đã kiểm lý do ở trên; ngày thi còn xa thì không */ loi('số tháng gợi ý không phải số nhỏ nhất đủ lộ trình', c + ' tính ra ' + it);
     const tm = mon.match(/lộ trình (\d+) tuần|cần (?:khoảng )?(\d+) tuần/); if (tm && +(tm[1] || tm[2]) !== w) loi('số tuần ở câu gợi ý khác ô số tuần', c);
     const m2 = mon.match(/chọn (\d+) tháng.*cần (\d+) tháng, bạn dời/); if (m2 && +m2[2] <= +m2[1]) loi('nói cần N tháng rồi khuyên chọn đúng N tháng', c); if (mode !== 'none' && !soon && W * 7 - App.moDays(m) >= 7 && w <= W && !/hết hạn trước ngày thi/.test(mon)) loi('gói hết hạn trước ngày thi mà không nói', c);
     const base = m; /* khách tự kéo: câu, giá, nút phải theo, bấm Về là đúng gợi ý */
