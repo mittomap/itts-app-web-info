@@ -196,6 +196,8 @@ srv.listen(0, async () => {
     check(!bad.length && !css.length, 'máy ở chế độ tối: mọi trang vẫn nền sáng' + (bad.concat(css).length ? ': ' + bad.concat(css).join(' | ') : '')); await p.close(); }
   /* Khối nhiều cột không để một bên trống (scripts/kiem-tra-cot.js) */
   fail += (await require('./kiem-tra-cot.js').run(b, B.replace(/\/$/, ''))).fail;
+  /* Chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn (scripts/kiem-tra-ngat-dong.js) */
+  fail += (await require('./kiem-tra-ngat-dong.js').run(b, B.replace(/\/$/, ''))).fail;
   /* Cách bán: gói chung kỳ thi, chiến dịch ưu đãi theo ngày, Mentor, học 1-1 (scripts/kiem-tra-ban.js) */
   fail += (await require('./kiem-tra-ban.js').run(console.log)).fail;
   /* Chương trình từng tốc độ ở Chọn lộ trình (scripts/kiem-tra-toc-do.js) */

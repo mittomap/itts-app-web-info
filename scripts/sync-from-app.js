@@ -185,6 +185,8 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
     console.log('@@SO ' + JSON.stringify(khac)); await browser.close(); server.close(); return;
   }
   if (data.goal && !ONLY_CARDS) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
+  /* Xuống dòng cho đúng chỗ: cùng một file với app, cùng máy đo (docs/luong/dong-bo-app.md) */
+  if (!ONLY_CARDS) [['src/js/ngat-dong.js', 'assets/js/ngat-dong.js'], ['scripts/ngat-dong-do.js', 'scripts/ngat-dong-do.js']].forEach(([a, b]) => { if (fs.existsSync(path.join(APP, a))) fs.copyFileSync(path.join(APP, a), path.join(ROOT, b)); });
   if (!ONLY_CARDS) fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
   if (!ONLY_CARDS) require('./tai-tro-css.js')(APP); /* kiểu dáng trang tài trợ thành viên lấy từ app */

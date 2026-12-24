@@ -45,7 +45,7 @@ ${CSS.map((f) => `<link rel="stylesheet" href="${as('assets/tai-tro/' + f)}">`).
 <main id="tt"></main>
 <noscript><p style="padding:24px">Trang này cần bật JavaScript.</p></noscript>
 <script>window.TT_DATA=${JSON.stringify(X).replace(/</g, '\\u003c')}</script>
-${['assets/js/goal-calc.js'].concat(JS.map((f) => 'assets/tai-tro/' + f)).map((f) => `<script src="${as(f)}"></script>`).join('\n')}
+${['assets/js/ngat-dong.js', 'assets/js/goal-calc.js'].concat(JS.map((f) => 'assets/tai-tro/' + f)).map((f) => `<script src="${as(f)}"></script>`).join('\n')}
 </body>
 </html>
 `);

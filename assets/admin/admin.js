@@ -798,8 +798,8 @@
   /* ---------- Vẽ và xem trước ---------- */
   const root = document.getElementById('admin');
   /* Lỗi JS bất ngờ lúc đang mở trang thì không để màn trắng hay màn chờ kẹt: báo lỗi kèm nút Thử lại */
-  window.addEventListener('error', (e) => { if (/Đang mở trang quản trị|Máy chủ đang khởi động/.test(root.textContent)) retryView('Trang gặp lỗi khi mở (' + (e.message || 'không rõ') + '). Bấm Thử lại; vẫn lỗi thì chụp màn này gửi kỹ thuật.'); });
-  window.addEventListener('unhandledrejection', (e) => { if (!root.innerHTML.trim() || /Đang mở trang quản trị|Máy chủ đang khởi động/.test(root.textContent)) retryView('Trang gặp lỗi khi mở (' + ((e.reason && e.reason.message) || 'không rõ') + '). Bấm Thử lại.'); });
+  window.addEventListener('error', (e) => { if (/Đang mở trang quản\strị|Máy chủ đang khởi\sđộng/.test(root.textContent)) retryView('Trang gặp lỗi khi mở (' + (e.message || 'không rõ') + '). Bấm Thử lại; vẫn lỗi thì chụp màn này gửi kỹ thuật.'); });
+  window.addEventListener('unhandledrejection', (e) => { if (!root.innerHTML.trim() || /Đang mở trang quản\strị|Máy chủ đang khởi\sđộng/.test(root.textContent)) retryView('Trang gặp lỗi khi mở (' + ((e.reason && e.reason.message) || 'không rõ') + '). Bấm Thử lại.'); });
   let pvTimer = null, lastHtml = '';
   function draw(keepFocus) {
     const a = document.activeElement, fp = a && a.dataset && a.dataset.p, pos = a && a.selectionStart;

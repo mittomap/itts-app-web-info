@@ -820,6 +820,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className+=' js'</script>
+<script src="${pre}assets/js/ngat-dong.js?v=${vq('assets/js/ngat-dong.js')}"></script>
 <script>/* Cỡ hiển thị như app (admin app › Cài đặt › Cỡ hiển thị): thu cả trang bằng zoom trên màn từ 1024px, điện thoại giữ cỡ gốc. Trình duyệt đã tự thu nhỏ (outerWidth/innerWidth < 1) thì bớt phần thu của trang để cỡ thật không nhỏ hơn cài đặt; xem nguyên tắc hiển thị ở docs/10 của repo app */window.ITTS_ZOOM=function(v){var d=document.documentElement,m=window.matchMedia&&matchMedia('(min-width:1024px)');if(v!=null)window.ITTS_Z=Math.max(70,Math.min(110,+v||100));var u=(window.ITTS_Z||100)/100,o=window.outerWidth,i=window.innerWidth,r=o&&i?o/i:1,bz=r<0.97&&r>0.2?r:1,z=m&&m.matches?(u<1?Math.round(Math.min(1,u/bz)*100)/100:u):1;d.style.zoom=z===1?'':String(z);if(m&&!window.ITTS_ZL){window.ITTS_ZL=1;(m.addEventListener?m.addEventListener('change',function(){window.ITTS_ZOOM()}):m.addListener(function(){window.ITTS_ZOOM()}));var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){window.ITTS_ZOOM()},150)})}};window.ITTS_ZOOM(${+(D.uiZoom || 100)})</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${P(title)}</title>

@@ -222,6 +222,7 @@ main{display:block}
 .course .badge{width:56px;height:56px;border-radius:14px;border:2px solid var(--grnI);color:var(--grnI);display:grid;place-items:center;text-align:center;line-height:1;font-weight:700;font-size:20px;flex:none;background:var(--grnT)}
 .course .badge small{display:block;font-size:12px;letter-spacing:.3px;font-weight:700;margin-bottom:3px}
 .course h3{font-size:19px}
+@media (min-width:1000px){.g4>.course .lv{flex-direction:column;align-items:flex-start;gap:10px}} /* bốn thẻ một hàng: số chặng nằm trên, tên "TOEIC 250 → 450" vừa một dòng */
 .course p{font-size:14.5px;color:var(--mute);line-height:1.5}
 .course .meta{display:flex;flex-wrap:wrap;gap:6px}
 .course .lk{margin-top:auto;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
@@ -939,7 +940,6 @@ body.cta-near .eb-bar{transform:translate(-50%,140%);opacity:0;pointer-events:no
 .lp2 .lp-seg{overflow:visible}
 
 /* Tiêu đề 2 dòng ngắt cân, thường rơi đúng dấu phẩy, dấu hỏi giữa hai vế có vần */
-h1,h2{text-wrap:balance}
 html,body{overflow-x:clip}
 /* Popup đăng ký: dòng tổng + nút gửi ghim ở đáy khung, lúc nào cũng thấy giá và nút */
 .lp2 .lp-foot{position:sticky;bottom:-24px;z-index:3;margin:0 -24px -24px;padding:10px 24px 16px;background:var(--card);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 20px -14px rgba(18,21,28,.25)}
@@ -1355,7 +1355,6 @@ html:not(.js) .ci-go{display:none}
 /* Có clip thật trong từng bước (landing v2): điện thoại đủ lớn để đọc được chữ trong clip */
 .lan-tl-pic .phone{width:min(250px,64%)}
 @media (max-width:760px){.lan-tl-pic .phone{width:min(220px,64%)}}
-.co>span:last-child{text-wrap:balance} /* nhãn nổi xuống dòng thì chia đều, không để một chữ lẻ ở dòng sau */
 /* Dự kiến thi khi nào (popup, Chưa chắc): thanh chọn đều cột như Bạn thi gì?, 5 lựa chọn 1 hàng; chữ dài thì xuống dòng trong ô */
 .lp-when-seg button{line-height:1.25}
 /* Thanh chọn nhỏ của Lập lộ trình (Trình độ hiện tại, Mục tiêu, Kỳ thi) trên điện thoại: đều cột trên 1 hàng như Bạn thi gì?, không rớt nút xuống hàng 2 */
@@ -1491,8 +1490,8 @@ body.pop-on .ck{visibility:hidden}
 .hero-band+.wrap+.sec{padding-top:clamp(56px,6vw,88px)}
 .foot{margin-top:0}
 .sec-h{max-width:820px;margin-bottom:clamp(24px,3vw,40px)}
-.sec-h h2,.end h2{font-size:clamp(27px,3.5vw,42px);line-height:1.16;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-.sec-h p{font-size:clamp(16px,1.4vw,18px);text-wrap:pretty}
+.sec-h h2,.end h2{font-size:clamp(27px,3.5vw,42px);line-height:1.16;letter-spacing:-.02em;margin:0 0 12px}
+.sec-h p{font-size:clamp(16px,1.4vw,18px)}
 .sec-h>.eyebrow:not(:empty)+h2,.end .eyebrow:not(:empty)+h2{margin-top:8px}
 .eyebrow,.eyebrow:empty+*{letter-spacing:normal}
 .eyebrow{padding:0;background:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--acI)}
@@ -1505,7 +1504,7 @@ body.pop-on .ck{visibility:hidden}
 .hero-band{background:color-mix(in srgb,var(--acT) 62%,#fff);border-bottom:0;padding:0}
 .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);padding:0}
 .hero-txt{padding:clamp(28px,5vw,72px) 0}
-.hero h1{font-size:clamp(33px,4.7vw,60px);line-height:1.08;margin:10px 0 18px;text-wrap:balance}
+.hero h1{font-size:clamp(33px,4.7vw,60px);line-height:1.08;margin:10px 0 18px}
 .hero .lead{font-size:clamp(16.5px,1.6vw,20px);line-height:1.55;color:var(--ink2);max-width:540px}
 .hero .acts{margin-top:28px}
 .hero .acts .btn{height:52px;padding:0 26px;font-size:16px}
@@ -1867,7 +1866,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 .pl-be{display:none}
 .pl-wait>.pl-be{display:block}.pl-be .mascot{width:150px;height:150px}
 .pl-out.pl-wait{align-items:center;text-align:center}
-.pl-wait .pl-vh{font-size:clamp(22px,2vw,28px);max-width:16em;margin:0 auto}
+.pl-wait .pl-vh{font-size:clamp(22px,2vw,28px);max-width:22em;margin:0 auto}
 @media (max-width:860px){.pl-be .mascot{width:96px;height:96px}}
 @media (max-width:900px){.hero .by{display:none}}
 .lan-v3ok{margin-top:20px}.lan-v3ok .mo-simple{background:none;border:0;box-shadow:none;padding:0;margin:0;max-width:none}.lan-v3ok ul{margin:0;display:grid;gap:12px;font-size:18px;text-align:left;justify-content:start}
