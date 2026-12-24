@@ -59,7 +59,7 @@
       .forEach((x) => { if (!x || getComputedStyle(x[1]).whiteSpace === 'nowrap') return; const [n, e, w] = x, s = n.nodeValue, t = s.replace(/\u00a0/g, ' '); HEP.set(n, t); n.nodeValue = t; if (e.scrollWidth >= w) { HEP.delete(n); n.nodeValue = s; } });
     /* Dính mà tốn thêm một dòng ("Học Bài 4, phần 3 / đến 11: The / waiting game") thì thôi: thà tách cụm giữa câu còn hơn thừa chỗ. Đo cả loạt một lượt cho nhẹ */
     const R = document.createRange(), cao = (e) => { R.selectNodeContents(e); return R.getBoundingClientRect().height; }, K = new Map();
-    L.forEach((n) => { if (!n.isConnected || !n.nodeValue.includes(NB)) return; const e = khungCua(n); if (e && e.clientWidth && e !== document.body) { if (!K.has(e)) K.set(e, { e, h: 0, N: [] }); K.get(e).N.push([n, n.nodeValue]); } });
+    L.forEach((n) => { if (!n.isConnected || !n.nodeValue.includes(NB)) return; const e = khungCua(n); if (e && e.clientWidth && e !== document.body && !/^T[DH]$/.test(e.tagName) /* cột bảng tự chia bề rộng theo chữ, cứ giữ cụm */) { if (!K.has(e)) K.set(e, { e, h: 0, N: [] }); K.get(e).N.push([n, n.nodeValue]); } });
     const D = [...K.values()].filter((k) => (k.h = cao(k.e)) > 30); if (!D.length) return;
     const dat = (k, f) => k.N.forEach(([n, v]) => { n.nodeValue = f(v); }), tron = (v) => v.replace(/\u00a0/g, ' ');
     D.forEach((k) => dat(k, tron)); D.forEach((k) => { k.t = cao(k.e); });
@@ -67,7 +67,7 @@
     X.forEach((k) => { k.N.forEach(([n, v]) => HEP.set(n, tron(v))); dat(k, (v) => doi(tron(v), true, true)); }); /* vẫn giữ hai chữ cuối nếu không tốn dòng */
     X.map((k) => cao(k.e) > k.t + 8).forEach((du, i) => { if (du) dat(X[i], tron); });
     /* rồi dính lại từng cụm một, cụm nào không tốn dòng thì giữ */
-    X.forEach((k) => { let dem = 0; k.N.forEach(([n, v]) => { for (let i = v.indexOf(NB); i >= 0 && dem < 16; i = v.indexOf(NB, i + 1)) { const c = n.nodeValue; if (c[i] !== ' ') continue; dem++; n.nodeValue = c.slice(0, i) + NB + c.slice(i + 1); if (cao(k.e) > k.t + 8) n.nodeValue = c; } }); });
+    X.forEach((k) => { let dem = 0; k.N.forEach(([n, v]) => { for (let i = v.indexOf(NB); i >= 0 && dem < 60; i = v.indexOf(NB, i + 1)) { const c = n.nodeValue; if (c[i] !== ' ') continue; dem++; n.nodeValue = c.slice(0, i) + NB + c.slice(i + 1); if (cao(k.e) > k.t + 8) n.nodeValue = c; } }); });
   };
   const sua = (n) => {
     const s = n.nodeValue, p = n.parentElement; if (!p || s.length < 2 || s.length > 12000 || !/\S[ ]\S|\S $|^ \S/.test(s) || p.closest(BO) || HEP.get(n) === A.ngat.bo(s)) return;
