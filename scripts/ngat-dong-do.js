@@ -23,7 +23,12 @@ module.exports = function () {
   const caoChu = (e) => { R.selectNodeContents(e); return R.getBoundingClientRect().height; };
   const chuCua = (e) => { const N = [], v = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let x; while ((x = v.nextNode())) N.push([x, x.nodeValue]); return N; };
   /* Nối hai chữ đang bị tách mà khối cao thêm một dòng thì tách là đúng */
-  const tonDong = (e, p, q) => { if (p.node !== q.node) return false; const h = caoChu(e), a = p.node.nodeValue; const j = a.indexOf(p.s + ' ' + q.s); if (j < 0) return false; p.node.nodeValue = a.slice(0, j + p.s.length) + '\u00a0' + a.slice(j + p.s.length + 1); const h2 = caoChu(e); p.node.nodeValue = a; return h2 > h + 8; };
+  const tonDong = (e, p, q) => {
+    let n = p.node, a = n.nodeValue, i = -1;
+    if (p.node === q.node) i = a.indexOf(p.s + ' ' + q.s) < 0 ? -1 : a.indexOf(p.s + ' ' + q.s) + p.s.length;
+    else if (/\s$/.test(a)) i = a.length - 1; /* dấu cách nằm cuối thẻ trước, hay đầu thẻ sau (178</a> ·) */
+    else { n = q.node; a = n.nodeValue; if (/^\s/.test(a)) i = 0; }
+    if (i < 0) return false; const h = caoChu(e); n.nodeValue = a.slice(0, i) + '\u00a0' + a.slice(i + 1); const h2 = caoChu(e); n.nodeValue = a; return h2 > h + 8; };
   for (const e of khoi) {
     const b = e.getBoundingClientRect(), cs = getComputedStyle(e); if (b.width < 24 || b.height < 8 || cs.visibility === 'hidden' || +cs.opacity === 0 || /flex|grid/.test(cs.display) && e.children.length > 6) continue;
     if (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
