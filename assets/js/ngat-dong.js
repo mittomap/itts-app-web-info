@@ -1,4 +1,4 @@
-/* Xuống dòng cho đúng chỗ (docs/10 mục 61). Anh 24/12/2026: vòng tròn "81% khả năng đạt / B1" rớt một chữ B1 xuống dòng làm lệch câu.
+/* Xuống dòng cho đúng chỗ (docs/10 mục 62). Anh 24/12/2026: vòng tròn "81% khả năng đạt / B1" rớt một chữ B1 xuống dòng làm lệch câu.
    Một chỗ lo cho mọi chữ, kể cả chữ sửa trong admin: chữ vừa hiện ra thì dấu cách ở những chỗ không nên ngắt được đổi thành dấu cách dính (U+00A0):
    1. số với đơn vị (30 phút), chữ dẫn với trình độ, số (VSTEP B1, đạt B1, Bài 3); 2. mũi tên, gạch nối, dấu chấm giữa không đứng đầu dòng (A2 → B1);
    3. hai chữ cuối đoạn đi cùng nhau để không rớt lẻ. Mỗi cụm dính dài nhất MAX ký tự để khung hẹp không tràn.

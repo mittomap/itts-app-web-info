@@ -1,4 +1,4 @@
-/* Máy đo chỗ xuống dòng (docs/10 mục 61), chạy TRONG TRANG, dùng chung cho app (ngat-dong-test.js) và web (kiem-tra-ngat-dong.js ở repo web, chép bằng sync-from-app.js).
+/* Máy đo chỗ xuống dòng (docs/10 mục 62), chạy TRONG TRANG, dùng chung cho app (ngat-dong-test.js) và web (kiem-tra-ngat-dong.js ở repo web, chép bằng sync-from-app.js).
    Trả về [{ loai, ten, chu, rong }]:
    · "rớt lẻ"      dòng cuối chỉ còn một chữ ngắn
    · "gãy cụm"     số rời đơn vị, chữ rời trình độ, hai đầu mũi tên, dấu nối đứng đầu dòng (30 / phút, VSTEP / B1, A2 / → B1)
