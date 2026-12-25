@@ -139,7 +139,7 @@
       "ngay": true
     },
     {
-      "thay": "chặng nào"
+      "thay": "từ đâu"
     },
     {
       "cho": 0.3
@@ -153,6 +153,10 @@
     },
     {
       "cham": "[data-ststage$='vstep-b1'], [data-ststage] >> nth=1",
+      "sau": 1
+    },
+    {
+      "cham": "[data-stgo]",
       "sau": 1
     },
     {
