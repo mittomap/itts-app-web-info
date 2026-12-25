@@ -77,23 +77,23 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-f809c5bf.mp4",
-    "bia": "toeic-ngang-f809c5bf.webp",
-    "biaNho": "toeic-ngang-f809c5bf-nho.webp",
+    "tep": "toeic-ngang-d0f7a7b4.mp4",
+    "bia": "toeic-ngang-d0f7a7b4.webp",
+    "biaNho": "toeic-ngang-d0f7a7b4-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2337,
+    "kb": 2339,
     "ngay": "2026-12-25"
    },
    "doc": {
-    "tep": "toeic-doc-acc71e5e.mp4",
-    "bia": "toeic-doc-acc71e5e.webp",
-    "biaNho": "toeic-doc-acc71e5e-nho.webp",
+    "tep": "toeic-doc-38e23259.mp4",
+    "bia": "toeic-doc-38e23259.webp",
+    "biaNho": "toeic-doc-38e23259-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3268,
+    "kb": 3260,
     "ngay": "2026-12-25"
    }
   },
@@ -113,13 +113,13 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-52461b66.mp4",
-    "bia": "trang-chu-ngang-52461b66.webp",
-    "biaNho": "trang-chu-ngang-52461b66-nho.webp",
+    "tep": "trang-chu-ngang-45b1e410.mp4",
+    "bia": "trang-chu-ngang-45b1e410.webp",
+    "biaNho": "trang-chu-ngang-45b1e410-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 4848,
+    "kb": 4846,
     "ngay": "2026-12-25"
    },
    "doc": {
@@ -221,9 +221,9 @@
     "ngay": "2026-12-24"
    },
    "doc": {
-    "tep": "cap-ma-doc-0366efc2.mp4",
-    "bia": "cap-ma-doc-0366efc2.webp",
-    "biaNho": "cap-ma-doc-0366efc2-nho.webp",
+    "tep": "cap-ma-doc-0f2ac07c.mp4",
+    "bia": "cap-ma-doc-0f2ac07c.webp",
+    "biaNho": "cap-ma-doc-0f2ac07c-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 37.3,
@@ -243,31 +243,28 @@
     "Nhập mã, tạo tài khoản, vào học"
    ],
    "ngang": {
-    "tep": "nhan-voucher-ngang-3d832e85.mp4",
-    "bia": "nhan-voucher-ngang-3d832e85.webp",
-    "biaNho": "nhan-voucher-ngang-3d832e85-nho.webp",
+    "tep": "nhan-voucher-ngang-69adadfd.mp4",
+    "bia": "nhan-voucher-ngang-69adadfd.webp",
+    "biaNho": "nhan-voucher-ngang-69adadfd-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 42.8,
-    "kb": 2493,
-    "ngay": "2026-12-24"
+    "dai": 46.9,
+    "kb": 2749,
+    "ngay": "2026-12-25"
    },
    "doc": {
-    "tep": "nhan-voucher-doc-11a765ee.mp4",
-    "bia": "nhan-voucher-doc-11a765ee.webp",
-    "biaNho": "nhan-voucher-doc-11a765ee-nho.webp",
+    "tep": "nhan-voucher-doc-67a9c82a.mp4",
+    "bia": "nhan-voucher-doc-67a9c82a.webp",
+    "biaNho": "nhan-voucher-doc-67a9c82a-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 45.8,
-    "kb": 3030,
-    "ngay": "2026-12-24"
+    "dai": 49.8,
+    "kb": 3356,
+    "ngay": "2026-12-25"
    }
   }
  },
- "loi": [
-  "cảnh thanh-vien-nhan (ngang), bước 25 (thay: chặng nào): màn không có chữ \"chặng nào\", phụ đề sẽ nói sai",
-  "cảnh thanh-vien-nhan (doc), bước 23 (thay: chặng nào): màn không có chữ \"chặng nào\", phụ đề sẽ nói sai"
- ],
+ "loi": [],
  "canh": {
   "doc-hieu": {
    "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
