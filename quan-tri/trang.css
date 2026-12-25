@@ -808,6 +808,9 @@ p.qt-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 
 .oda-cap{display:grid;gap:12px;margin-top:12px}.oda-cap .qt-f{margin:0}.oda-cap .qt-f>span{font-size:13px;font-weight:600;color:var(--mute)}.oda-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 
+/* Kho bài tập: điện thoại bớt cột Phần để thấy cột Sửa lần cuối */
+@media (max-width:640px){.kho-an{display:none}}
+
 /* Trang quản trị website giới thiệu (/quan-tri/).
    Thành phần ad-* lấy nguyên từ admin app (assets/admin/admin.css, chép từ repo ITTs-Appweb khi đồng bộ).
    File này chỉ có bộ màu chung (giống app), phần nền cơ bản và các phần riêng của web: khung xem trước, chọn bé, chọn ảnh (tiền tố wa-). */
