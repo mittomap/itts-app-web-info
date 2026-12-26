@@ -45,24 +45,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "buoi-hoc-ngang-81ef5342.mp4",
-    "bia": "buoi-hoc-ngang-81ef5342.webp",
-    "biaNho": "buoi-hoc-ngang-81ef5342-nho.webp",
+    "tep": "buoi-hoc-ngang-1c62bd63.mp4",
+    "bia": "buoi-hoc-ngang-1c62bd63.webp",
+    "biaNho": "buoi-hoc-ngang-1c62bd63-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 44.4,
-    "kb": 3105,
-    "ngay": "2026-12-25"
+    "kb": 3104,
+    "ngay": "2026-12-26"
    },
    "doc": {
-    "tep": "buoi-hoc-doc-e4597b9b.mp4",
-    "bia": "buoi-hoc-doc-e4597b9b.webp",
-    "biaNho": "buoi-hoc-doc-e4597b9b-nho.webp",
+    "tep": "buoi-hoc-doc-720ab68a.mp4",
+    "bia": "buoi-hoc-doc-720ab68a.webp",
+    "biaNho": "buoi-hoc-doc-720ab68a-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 46.4,
-    "kb": 2943,
-    "ngay": "2026-12-24"
+    "kb": 2947,
+    "ngay": "2026-12-26"
    }
   },
   "toeic": {
@@ -77,24 +77,24 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-d0f7a7b4.mp4",
-    "bia": "toeic-ngang-d0f7a7b4.webp",
-    "biaNho": "toeic-ngang-d0f7a7b4-nho.webp",
+    "tep": "toeic-ngang-3831b723.mp4",
+    "bia": "toeic-ngang-3831b723.webp",
+    "biaNho": "toeic-ngang-3831b723-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2339,
-    "ngay": "2026-12-25"
+    "kb": 2330,
+    "ngay": "2026-12-26"
    },
    "doc": {
-    "tep": "toeic-doc-38e23259.mp4",
-    "bia": "toeic-doc-38e23259.webp",
-    "biaNho": "toeic-doc-38e23259-nho.webp",
+    "tep": "toeic-doc-edb468bf.mp4",
+    "bia": "toeic-doc-edb468bf.webp",
+    "biaNho": "toeic-doc-edb468bf-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3260,
-    "ngay": "2026-12-25"
+    "kb": 3269,
+    "ngay": "2026-12-26"
    }
   },
   "trang-chu": {
@@ -113,24 +113,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-45b1e410.mp4",
-    "bia": "trang-chu-ngang-45b1e410.webp",
-    "biaNho": "trang-chu-ngang-45b1e410-nho.webp",
+    "tep": "trang-chu-ngang-c76c99b1.mp4",
+    "bia": "trang-chu-ngang-c76c99b1.webp",
+    "biaNho": "trang-chu-ngang-c76c99b1-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 4846,
-    "ngay": "2026-12-25"
+    "kb": 4853,
+    "ngay": "2026-12-26"
    },
    "doc": {
-    "tep": "trang-chu-doc-9066315f.mp4",
-    "bia": "trang-chu-doc-9066315f.webp",
-    "biaNho": "trang-chu-doc-9066315f-nho.webp",
+    "tep": "trang-chu-doc-0c571c9f.mp4",
+    "bia": "trang-chu-doc-0c571c9f.webp",
+    "biaNho": "trang-chu-doc-0c571c9f-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 68.3,
-    "kb": 4929,
-    "ngay": "2026-12-25"
+    "kb": 4903,
+    "ngay": "2026-12-26"
    }
   },
   "vstep": {
@@ -211,14 +211,14 @@
     "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "cap-ma-ngang-808fb8e6.mp4",
-    "bia": "cap-ma-ngang-808fb8e6.webp",
-    "biaNho": "cap-ma-ngang-808fb8e6-nho.webp",
+    "tep": "cap-ma-ngang-70cd4a6a.mp4",
+    "bia": "cap-ma-ngang-70cd4a6a.webp",
+    "biaNho": "cap-ma-ngang-70cd4a6a-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 37.8,
     "kb": 2122,
-    "ngay": "2026-12-24"
+    "ngay": "2026-12-26"
    },
    "doc": {
     "tep": "cap-ma-doc-0f2ac07c.mp4",
@@ -264,7 +264,10 @@
    }
   }
  },
- "loi": [],
+ "loi": [
+  "cảnh lam-cau-aptis (ngang), bước 3 (thay: have breakfast): màn không có chữ \"have breakfast\", phụ đề sẽ nói sai",
+  "cảnh lam-cau-aptis (doc), bước 4 (thay: have breakfast): màn không có chữ \"have breakfast\", phụ đề sẽ nói sai"
+ ],
  "canh": {
   "doc-hieu": {
    "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
