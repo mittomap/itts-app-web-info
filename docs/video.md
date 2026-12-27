@@ -52,7 +52,10 @@ Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-
 | `doi`, `cho` | Đợi tới khi thấy; chờ số giây. Thêm `"bo": true` thì đoạn chờ không vào video |
 | `may` | Việc của phía bên kia (Mentor gọi vào phòng, trả lời): lệnh gửi máy chủ giả, người xem chỉ thấy kết quả |
 | `thay` | Màn phải có chữ này (một chữ hoặc danh sách) thì mới quay tiếp, không có thì cảnh hỏng và web giữ video cũ. **Bắt buộc đặt sau câu phụ đề nói tới nội dung bài học**, vì OLMS đổi bài mà nút vẫn bấm được (22/12/2026 video APTIS từng nói "giải thích vì sao" trong khi màn là bài nghe không có giải thích) App và web chèn dấu cách dính để chữ khỏi gãy dòng: máy quay tự coi như dấu cách thường, ở `thay` và ở bộ chọn `text=/.../` |
+| `chon` | `"sai"` hoặc `"dung"`: chọn đáp án sai / đúng của câu trắc nghiệm đang hiện trong bài học. Đáp án lấy từ dữ liệu app nên bài đổi câu khác vẫn chọn trúng. Dạng đúng / sai, chọn nhiều ý thì vẫn dùng `cham` |
 | `lam` | Bấm nhanh vài chỗ mà không quay (cắt bớt đoạn lặp lại) |
+
+**Không dựa vào chữ của bài học** (câu hỏi, đáp án, ví dụ) ở `cham`, `doi`, `thay`: bài từ OLMS tự đổi mỗi sáng, cảnh hỏng thì web giữ mãi video cũ (25/12/2026 cảnh `lam-cau-aptis` kẹt vì tìm "have breakfast"). Dùng `chon`, thuộc tính `data-...`, hoặc chữ của app như "Đáp án đúng", "Kiểm tra". Cảnh hỏng ghi ở `loi` trong `src/video.json`.
 
 Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, xem file trong `video/_kho/`. Xem nhanh từng bước mà chưa quay: `XEM=1` cho ảnh dò to hơn. Không cần `--len` (chỉ GitHub đưa file lên kho).
 

@@ -32,7 +32,7 @@
       "ngay": true
     },
     {
-      "cham": "[data-qi='0'][data-qv='0']",
+      "chon": "sai",
       "sau": 0.3
     },
     {
@@ -44,6 +44,12 @@
     },
     {
       "noi": "Chọn sai, app chỉ câu đúng và *giải thích vì sao*."
+    },
+    {
+      "nhin": ".fb-bar",
+      "ngay": true,
+      "phong": 1.5,
+      "chi": "ngang"
     },
     {
       "thay": "Đáp án đúng"

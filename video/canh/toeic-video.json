@@ -24,7 +24,7 @@
       "noi": "Bạn *chọn đáp án* ngay trong video."
     },
     {
-      "cham": ".tv-ask .opt >> nth=0",
+      "chon": "sai",
       "sau": 0.3
     },
     {
@@ -75,7 +75,7 @@
       "vi": 0.2
     },
     {
-      "doi": "text=/She gave a clearly/",
+      "doi": ".tv-ask:not([hidden]) .opt:not([disabled])",
       "bo": true,
       "toiDa": 60
     },

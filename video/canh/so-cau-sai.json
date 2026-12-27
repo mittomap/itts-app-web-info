@@ -28,7 +28,7 @@
       "ngay": true
     },
     {
-      "cham": "button:has-text('baggage reclaim')",
+      "chon": "dung",
       "sau": 0.3
     },
     {

@@ -156,8 +156,24 @@ async function chayCanh(browser, o) {
           /* veDau: bấm xong app sang màn khác thì cắt thẳng về đầu trang, như một cú cắt cảnh */
           if (b.veDau) { await F().evaluate(() => scrollTo(0, 0)); await S(() => { SK.tw = SK.tw.filter((w) => 0); SK.tro.an = 1; SK.tro.song = null; SK.tro.o = 0; SK.dat(SK.ke(0, 0, SK.macDinh, true)); SK.ve(); });
             if (typeof b.veDau === 'string') { const l2 = await tim(b.veDau); await dungMay(l2, kho === 'ngang' ? b.phong : 0, b.vi); } }
-          else if (!ke || (!ke.cham && !ke.go)) { await cho(.35); await S(() => SK.hienTro(0)); }
+          else if (!ke || (!ke.cham && !ke.go && !ke.chon)) { await cho(.35); await S(() => SK.hienTro(0)); }
           await cho(b.sau == null ? .75 : b.sau); },
+        /* Chọn đáp án đúng / sai của câu trắc nghiệm đang hiện trong bài học: đáp án lấy từ dữ liệu app, OLMS đổi câu khác thì vẫn chọn trúng */
+        chon: async (b) => {
+          const loi = await F().evaluate((dung) => {
+            document.querySelectorAll('[data-quay-chon]').forEach((e) => e.removeAttribute('data-quay-chon'));
+            const A = App, m = String(A.loc.hash).match(/khoa-hoc\/([^/]+)\/buoi-(\d+)/); if (!m) return 'không ở trong bài học';
+            const bai = A.sessionsOf(m[1]).find((x) => +x.no === +m[2]) || {}, chu = (t) => { const d = document.createElement('div'); d.innerHTML = String(t); return d.textContent.replace(/[*_]/g, '').replace(/\s+/g, ' ').trim(); };
+            const cau = [], di = (o) => { if (!o || typeof o !== 'object') return; if (Array.isArray(o.opts) && typeof o.a === 'number') cau.push(o); Object.values(o).forEach(di); }; di(bai);
+            const nhom = new Map(); document.querySelectorAll('main .opt').forEach((e) => { if (e.checkVisibility()) nhom.set(e.parentElement, (nhom.get(e.parentElement) || []).concat(e)); });
+            const man = chu(document.querySelector('main').innerText);
+            for (const os of nhom.values()) { const t = os.map((e) => chu((e.querySelector('.key') ? e.lastElementChild : e).textContent)).join('|');
+              const q = cau.filter((c) => c.opts.map(chu).join('|') === t).sort((x, y) => man.includes(chu(y.p || y.q || '~')) - man.includes(chu(x.p || x.q || '~')))[0];
+              if (q) { os[dung ? q.a : q.a === 0 ? 1 : 0].setAttribute('data-quay-chon', ''); return ''; } }
+            return 'không có câu trắc nghiệm nào khớp dữ liệu bài học';
+          }, b.chon === 'dung');
+          if (loi) throw new Error(loi); await buocs.cham(Object.assign({}, b, { cham: '[data-quay-chon]' }));
+        },
         go: async (b) => { const l = await tim(b.go); await tuTu(l); await S(() => SK.bam()); await l.evaluate((e) => e.focus()); await cho(.3); let i = 0; for (const c of the(b.chu)) { await l.evaluate((e, c) => { const P = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement; Object.getOwnPropertyDescriptor(P.prototype, 'value').set.call(e, e.value + c); e.dispatchEvent(new InputEvent('input', { bubbles: true, data: c })); }, c); await cho([.07, .1, .05, .13, .08][i++ % 5] + (c === ' ' ? .06 : 0)); } saoThaoTac = t; await cho(.4); },
         cuon: async (b) => { const l = await tim(b.cuon); if (!b.ngay) await docTruoc(); await S(() => SK.hienTro(0)); await cuonToi(l, b.vi == null ? .18 : b.vi); saoThaoTac = t; await cho(.3); },
         nhin: async (b) => { const l = await tim(b.nhin); if (!b.ngay) await docTruoc(); await S(() => SK.hienTro(0)); const r0 = await khungCua(l); if (r0.y < 0 || r0.y + Math.min(r0.h, K.cao * .7) > K.cao - (kho === 'doc' ? 80 : 0)) await cuonToi(l, .16); await may(await khungCua(l), b.phong); saoThaoTac = t; },
@@ -176,7 +192,7 @@ async function chayCanh(browser, o) {
         thay: async (b) => { const c = await F().evaluate(() => document.body.innerText.replace(/\u00a0/g, ' ')) /* app chèn dấu cách dính để chữ khỏi gãy dòng */; const x = [].concat(b.thay).find((k) => !new RegExp(k, 'i').test(c)); if (x) throw new Error(`màn không có chữ "${x}", phụ đề sẽ nói sai`); },
         js: async (b) => { await F().evaluate((x) => { (0, eval)(x); }, the(b.js)); await cho(b.sau || .1, true); }
       };
-      const VIEC = ['noi', 'cham', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'thay', 'cho'];
+      const VIEC = ['noi', 'cham', 'chon', 'go', 'cuon', 'nhin', 'tro', 'nhay', 'toan', 'doi', 'lam', 'may', 'js', 'thay', 'cho'];
       const B = canh.buoc.filter((b) => !b.chi || b.chi === kho);
       if (canh.mo) await dungMay(await tim(canh.mo), kho === 'ngang' ? canh.moPhong : 0, canh.moVi);
       if (dau) { /* khung đầu video: cửa sổ và phụ đề hiện sẵn, trùng ảnh bìa */ const n = B[0]; if (n && n.noi) await S((h) => { SK.phude(h, true); SK.dong(1); }, chuHtml(n.noi)); }
