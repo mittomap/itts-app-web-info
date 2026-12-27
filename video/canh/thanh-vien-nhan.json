@@ -114,7 +114,7 @@
       "chu": "Nguyễn Minh Anh"
     },
     {
-      "js": "document.querySelector('#lg-pw').value='12345'"
+      "js": "document.querySelectorAll('#lg-pw,#lg-pw2').forEach((i)=>{i.value='12345'})"
     },
     {
       "cho": 0.9
