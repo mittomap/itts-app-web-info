@@ -13,23 +13,23 @@
     "Làm thử câu APTIS ngay trên web"
    ],
    "ngang": {
-    "tep": "aptis-ngang-d33644f8.mp4",
-    "bia": "aptis-ngang-d33644f8.webp",
-    "biaNho": "aptis-ngang-d33644f8-nho.webp",
+    "tep": "aptis-ngang-b1cfaba0.mp4",
+    "bia": "aptis-ngang-b1cfaba0.webp",
+    "biaNho": "aptis-ngang-b1cfaba0-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 40.5,
-    "kb": 3323,
+    "dai": 41,
+    "kb": 3403,
     "ngay": "2026-12-27"
    },
    "doc": {
-    "tep": "aptis-doc-a259830b.mp4",
-    "bia": "aptis-doc-a259830b.webp",
-    "biaNho": "aptis-doc-a259830b-nho.webp",
+    "tep": "aptis-doc-7923f2e9.mp4",
+    "bia": "aptis-doc-7923f2e9.webp",
+    "biaNho": "aptis-doc-7923f2e9-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 44.3,
-    "kb": 3002,
+    "dai": 44.2,
+    "kb": 2962,
     "ngay": "2026-12-27"
    }
   },
@@ -77,23 +77,23 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-22a3d9c5.mp4",
-    "bia": "toeic-ngang-22a3d9c5.webp",
-    "biaNho": "toeic-ngang-22a3d9c5-nho.webp",
+    "tep": "toeic-ngang-aa583a8e.mp4",
+    "bia": "toeic-ngang-aa583a8e.webp",
+    "biaNho": "toeic-ngang-aa583a8e-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2338,
+    "kb": 2334,
     "ngay": "2026-12-27"
    },
    "doc": {
-    "tep": "toeic-doc-e877a6e4.mp4",
-    "bia": "toeic-doc-e877a6e4.webp",
-    "biaNho": "toeic-doc-e877a6e4-nho.webp",
+    "tep": "toeic-doc-43d26603.mp4",
+    "bia": "toeic-doc-43d26603.webp",
+    "biaNho": "toeic-doc-43d26603-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3246,
+    "kb": 3275,
     "ngay": "2026-12-27"
    }
   },
@@ -113,13 +113,13 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-27a60e65.mp4",
-    "bia": "trang-chu-ngang-27a60e65.webp",
-    "biaNho": "trang-chu-ngang-27a60e65-nho.webp",
+    "tep": "trang-chu-ngang-030a2743.mp4",
+    "bia": "trang-chu-ngang-030a2743.webp",
+    "biaNho": "trang-chu-ngang-030a2743-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 5130,
+    "kb": 5140,
     "ngay": "2026-12-27"
    },
    "doc": {
@@ -303,7 +303,7 @@
    ]
   },
   "lo-trinh": {
-   "ten": "Lộ trình đến ngày thi",
+   "ten": "Lộ trình đến ngày thi APTIS",
    "cau": [
     "Đặt ngày thi, app *chia việc* đến hôm đó.",
     "Mở app là biết *hôm nay làm gì*."
