@@ -55,6 +55,8 @@ Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-
 | `chon` | `"sai"` hoặc `"dung"`: chọn đáp án sai / đúng của câu trắc nghiệm đang hiện trong bài học. Đáp án lấy từ dữ liệu app nên bài đổi câu khác vẫn chọn trúng. Dạng đúng / sai, chọn nhiều ý thì vẫn dùng `cham` |
 | `lam` | Bấm nhanh vài chỗ mà không quay (cắt bớt đoạn lặp lại) |
 
+**Phim của kỳ thi nào thì màn phải là kỳ thi đó:** tài khoản mẫu có đủ ba kỳ thi và mặc định ở VSTEP, nên cảnh chung (lộ trình, trang chủ) dùng trong phim APTIS, TOEIC phải đặt `App.setFocus('APTIS')` ở `chuanBi` (27/12/2026 phim APTIS từng ghi "ngày thi VSTEP").
+
 **Không dựa vào chữ của bài học** (câu hỏi, đáp án, ví dụ) ở `cham`, `doi`, `thay`: bài từ OLMS tự đổi mỗi sáng, cảnh hỏng thì web giữ mãi video cũ (25/12/2026 cảnh `lam-cau-aptis` kẹt vì tìm "have breakfast"). Dùng `chon`, thuộc tính `data-...`, hoặc chữ của app như "Đáp án đúng", "Kiểm tra". Cảnh hỏng ghi ở `loi` trong `src/video.json`.
 
 Thử tại máy: `node scripts/video/dung.js ../itts-appweb --chi trang-chu`, xem file trong `video/_kho/`. Xem nhanh từng bước mà chưa quay: `XEM=1` cho ảnh dò to hơn. Không cần `--len` (chỉ GitHub đưa file lên kho).

@@ -1,8 +1,11 @@
 {
-  "ten": "Lộ trình đến ngày thi",
+  "ten": "Lộ trình đến ngày thi APTIS",
   "vai": "hoc-vien",
   "duong": "#/lo-trinh",
-  "chuanBi": "lo-trinh-vua-suc",
+  "chuanBi": [
+    "App.setFocus('APTIS')",
+    "lo-trinh-vua-suc"
+  ],
   "buoc": [
     {
       "noi": "Đặt ngày thi, app *chia việc* đến hôm đó."
