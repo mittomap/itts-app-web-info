@@ -77,24 +77,24 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-3831b723.mp4",
-    "bia": "toeic-ngang-3831b723.webp",
-    "biaNho": "toeic-ngang-3831b723-nho.webp",
+    "tep": "toeic-ngang-223b9545.mp4",
+    "bia": "toeic-ngang-223b9545.webp",
+    "biaNho": "toeic-ngang-223b9545-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2330,
-    "ngay": "2026-12-26"
+    "kb": 2337,
+    "ngay": "2026-12-27"
    },
    "doc": {
-    "tep": "toeic-doc-edb468bf.mp4",
-    "bia": "toeic-doc-edb468bf.webp",
-    "biaNho": "toeic-doc-edb468bf-nho.webp",
+    "tep": "toeic-doc-1d8cb204.mp4",
+    "bia": "toeic-doc-1d8cb204.webp",
+    "biaNho": "toeic-doc-1d8cb204-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3269,
-    "ngay": "2026-12-26"
+    "kb": 3270,
+    "ngay": "2026-12-27"
    }
   },
   "trang-chu": {
@@ -123,14 +123,14 @@
     "ngay": "2026-12-26"
    },
    "doc": {
-    "tep": "trang-chu-doc-0c571c9f.mp4",
-    "bia": "trang-chu-doc-0c571c9f.webp",
-    "biaNho": "trang-chu-doc-0c571c9f-nho.webp",
+    "tep": "trang-chu-doc-79935789.mp4",
+    "bia": "trang-chu-doc-79935789.webp",
+    "biaNho": "trang-chu-doc-79935789-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 68.3,
-    "kb": 4903,
-    "ngay": "2026-12-26"
+    "kb": 4934,
+    "ngay": "2026-12-27"
    }
   },
   "vstep": {
@@ -211,14 +211,14 @@
     "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "cap-ma-ngang-70cd4a6a.mp4",
-    "bia": "cap-ma-ngang-70cd4a6a.webp",
-    "biaNho": "cap-ma-ngang-70cd4a6a-nho.webp",
+    "tep": "cap-ma-ngang-33c1aa81.mp4",
+    "bia": "cap-ma-ngang-33c1aa81.webp",
+    "biaNho": "cap-ma-ngang-33c1aa81-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 37.8,
-    "kb": 2122,
-    "ngay": "2026-12-26"
+    "kb": 2110,
+    "ngay": "2026-12-27"
    },
    "doc": {
     "tep": "cap-ma-doc-0f2ac07c.mp4",
