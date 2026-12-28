@@ -40,7 +40,7 @@
   const gio = (t) => { const d = new Date(t), z = (n) => String(n).padStart(2, '0'); return `${z(d.getHours())}:${z(d.getMinutes())} ngày ${d.getDate()}/${d.getMonth() + 1}`; };
   const the = (n, c, t) => { const x = document.createElement(n); if (c) x.className = c; if (t) x.textContent = t; return x; };
   const O = {};
-  const dem = () => { const c = Object.values(O).filter((o) => o.nut.length), n = c.filter((o) => o.nay && o.nay.chon && o.nay.ban === o.ban).length; $('dem').textContent = `Đã cho ý kiến ${n}/${c.length} mục`; $('dem-dau').textContent = `Đã cho ý kiến ${n}/${c.length} mục.`; };
+  const dem = () => { const c = Object.values(O).filter((o) => o.nut.length), n = c.filter((o) => o.nay && o.nay.chon && o.nay.ban === o.ban).length; $('dem').textContent = `Đã cho ý kiến ${n}/${c.length} mục`; $('dem-dau').textContent = n === c.length ? `Đã đủ ${n} mục, bạn đóng trang được rồi.` : `Đã cho ý kiến ${n}/${c.length} mục.`; };
   document.querySelectorAll('.duyet').forEach((h) => {
     const muc = h.dataset.muc, o = O[muc] = { nay: null, cu: [], ban: h.dataset.ban, nut: [] }, hang = the('div', 'nut'), chu = the('textarea'), luu = the('button', 'luu', 'Lưu ghi chú'), bo = the('button', 'bo', 'Bỏ chọn'), tt = the('p', 'tt'), ls = the('div', 'ls');
     (KIEU[h.dataset.kieu] || ['ok', 'sua']).forEach((c) => { const b = the('button', c === 'sua' || c === 'khac' ? 'n-sua' : 'n-ok', NHAN[c]); b.type = 'button'; b.dataset.c = c; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { const n = o.nay; if (n && n.chon === c && n.ban === o.ban && chu.value.trim() === n.ghi) return; gui(c); }; hang.append(b); o.nut.push(b); });
