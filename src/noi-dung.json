@@ -699,7 +699,7 @@
     {
      "g": 1,
      "q": "Tôi học được ngay cả lộ trình TOEIC chưa?",
-     "a": "Được. Mua một gói TOEIC là bạn học được cả bốn chặng tới 750, thời hạn tính từ ngày mua."
+     "a": "Được. Với gói tháng TOEIC, bạn học được cả bốn chặng tới 750, thời hạn tính từ ngày mua."
     },
     {
      "g": 1,
@@ -1171,7 +1171,7 @@
    "p": "Trả lời vài câu để biết cần học mấy tháng, hết bao nhiêu.",
    "h2Exam": "Bạn cần {ex} mức nào, bao giờ thi?",
    "note": "Thời gian học chỉ là ước tính.",
-   "btn": "Đăng ký lộ trình này",
+   "btn": "Mua {thang} tháng",
    "pickLabel": "Học phí lộ trình này",
    "adH": "Thêm để học hiệu quả hơn",
    "sayStart": "Bạn trả lời xong, gói gợi ý hiện ở đây.",
