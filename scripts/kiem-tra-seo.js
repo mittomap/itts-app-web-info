@@ -77,7 +77,7 @@ function run(log) {
     const nums = new Set([...h.matchAll(/href="tel:([^"]+)"/g), ...h.matchAll(/zalo\.me\/(\d+)/g), ...h.matchAll(/"telephone":\s*"([^"]+)"/g)].map((x) => digits(x[1])));
     const body = h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
     for (const x of body.matchAll(/(?<![\d.,])(0\d{2,3}[ .]?\d{3}[ .]?\d{3,4})(?![\d.,])/g)) nums.add(digits(x[1]));
-    const badN = [...nums].filter((n) => n.length >= 9 && !PHONES.has(n));
+    const badN = [...nums].filter((n) => n.length >= 9 && !PHONES.has(n) && n !== '0316357711'); /* mã số doanh nghiệp */
     const mails = new Set([...h.matchAll(/mailto:([^"?]+)/g)].map((x) => x[1].toLowerCase())), badM = [...mails].filter((x) => EMAIL && x !== EMAIL);
     check(!badN.length && !badM.length, `liên hệ ${pg}: số điện thoại, Zalo, email khớp admin app (${[...nums].length} số, ${mails.size} email${badN.length ? '; số lạ ' + badN.join(', ') : ''}${badM.length ? '; email lạ ' + badM.join(', ') : ''})`);
     /* Đo lường (docs/do-luong.md): mọi nút liên hệ, mở app phải đếm được: có data-track (sự kiện contact, select_content) hoặc data-pop (mở popup, đếm generate_lead).

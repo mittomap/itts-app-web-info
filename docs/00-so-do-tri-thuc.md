@@ -2,7 +2,7 @@
 
 > Phạm vi: **[web]** = web giới thiệu thetutors.edu.vn + Quản trị web + máy chủ `/api`. Repo `mittomap/itts-app-web-info` (công khai).
 > App học, admin app (`admin.html`), Cổng Mentor nằm ở repo khác: `mittomap/itts-appweb` (có `docs/00-so-do-tri-thuc.md` riêng).
-> Từ 22/12/2026 sơ đồ chia theo luồng: file này chỉ để **chọn luồng**, chi tiết ở `docs/luong/`. Đổi cấu trúc thì sửa file luồng đó (và file này nếu đổi luồng, file dùng chung) cùng lần đẩy.
+> Từ 22/12/2026 sơ đồ chia theo luồng: file này chỉ để **chọn luồng**, chi tiết ở `docs/luong/`. Lần đẩy nào cũng chạy `node scripts/so-do-test.js --doi` rồi đọc lại dòng nó chỉ ra; dòng nào còn tả kiểu cũ thì sửa cùng lần đẩy.
 
 ## 1. Cách đọc (tiết kiệm token)
 
@@ -10,12 +10,14 @@
 2. Sửa file có tên ở mục 3 thì đọc luật ở đó trước.
 3. README, `render.js`, `site.js`, `admin.js`, `noi-dung.json` rất dài: `grep -n` tên hàm, tên mục rồi đọc đoạn quanh đó.
 4. Không tìm thấy trong file luồng thì `grep`, rồi ghi thêm vào file luồng.
+5. Sửa xong muốn biết còn chỗ nào phải theo: bảng đầu `docs/checklist-dong-bo.md` (`--doi` in sẵn các hàng đụng tới).
 
 ## 2. Chọn luồng
 
 | Việc nói tới | Mở |
 |---|---|
-| Nội dung trang chủ, trang kỳ thi (thêm **TOEIC**), học phí, cách bán, lập lộ trình, popup đăng ký, học thử, hỏi đáp, landing | `docs/luong/trang-ban-hang.md` |
+| Nội dung trang chủ, trang kỳ thi (VSTEP, APTIS, TOEIC), học phí, cách bán, **form Tư vấn lộ trình, lời khuyên chọn gói**, App kèm Mentor, popup đăng ký, học thử, hỏi đáp, landing | `docs/luong/trang-ban-hang.md` |
+| Trang nội bộ chỉ người có link xem: `/ban-duyet/` (bản chờ giám đốc duyệt), `/ban-gia/` (bảng giá cho nhóm bán hàng) | `docs/luong/trang-ban-hang.md` mục Trang bản duyệt |
 | Lấy khóa, giá, ảnh, clip từ app; build, đăng Vercel, workflow, tên miền | `docs/luong/dong-bo-app.md` |
 | **Video giới thiệu** (tự quay lại khi app đổi): thêm video, sửa cảnh, câu phụ đề, đặt ở trang nào | `docs/video.md` |
 | Quản trị web, đăng nhập, xuất bản, `/api`, database, Yêu cầu tư vấn, ảnh tải lên, bảo mật | `docs/luong/quan-tri-may-chu.md` |
@@ -32,6 +34,7 @@ Kéo `main` ngay trước khi sửa và trước khi đẩy; commit nhỏ; khôn
 
 | File chung | Luật |
 |---|---|
+| `assets/js/goal-calc.js`, `assets/js/ngat-dong.js` | CHÉP NGUYÊN từ app khi đồng bộ: sai thì sửa ở app |
 | `src/noi-dung.json` | Quản trị web cũng ghi vào `main`: kéo trước, chỉ sửa đúng khóa cần, không ghi lại cả file bằng công cụ đổi định dạng |
 | `scripts/render.js`, `assets/js/site.js`, `assets/css/site.css` | Khối mới là hàm riêng, chữ lấy từ `noi-dung.json`; chỉ thêm một chỗ gọi trong `home` / `examPage` |
 | `assets/admin/admin.js` | Thêm ô cạnh ô cùng khối, không đổi `id` mục cũ |
@@ -41,7 +44,7 @@ Kéo `main` ngay trước khi sửa và trước khi đẩy; commit nhỏ; khôn
 ## 4. Kiến trúc trong 6 dòng
 
 - Trang công khai là HTML tĩnh dựng sẵn: `scripts/build.js` gọi hàm thuần `render(C, D, env)` trong `scripts/render.js` với `C` = `src/noi-dung.json` (chữ của web) và `D` = `src/app-data.json` (dữ liệu lấy từ app).
-- Tương tác phía người xem (học thử, lập lộ trình, popup đăng ký, Early bird, hỏi đáp...): một file `assets/js/site.js`. Kiểu: `assets/css/site.css`.
+- Tương tác phía người xem (học thử, tư vấn lộ trình, popup đăng ký, Early bird, hỏi đáp...): một file `assets/js/site.js`. Kiểu: `assets/css/site.css`.
 - Máy chủ: `api/index.js` (hàm Vercel) → `server/app.js` (mọi route `/api/*` và trang quản trị ở đường dẫn bí mật), `server/db.js`, bảng ở `server/migrations/*.sql` (chỉ bảng `web_*`, database dùng chung với dev).
 - Quản trị web: mã nguồn `assets/admin/admin.js` + `web-admin.css` + `admin.css` (chép từ app) + `canh-gac.js`; `build.js` gói thành `quan-tri/` (`trang.js`, `trang.css`, `render.js`, `du-lieu.js`, `index.html`). Xem trước = chạy `render.js` ngay trong trình duyệt.
 - Đăng: `vercel.json` (`npm run build && node scripts/dong-goi.js public`); `dong-goi.js` chỉ chép trang công khai, thu gọn, bỏ chú thích; trang quản trị do máy chủ trả.

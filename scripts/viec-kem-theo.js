@@ -20,4 +20,5 @@ for (const f of files) for (const [re, msg] of RULES) if (re.test(f)) { if (!hit
 console.log(`${files.length} file nguồn đổi so với ${base.slice(0, 8)}.\nLuôn làm: kéo main, build.js, kiem-tra.js (gồm kiem-tra-seo.js), commit cả file sinh ra, đẩy main, README / docs (liệt kê file docs đã sửa).`);
 if (files.some((f) => /^(scripts\/[^/]+\.js|assets\/admin\/[^/]+|\.github\/workflows\/[^/]+)$/.test(f) && !/docs\//.test(f)) && !files.some((f) => /^(docs\/(00|luong\/)|CLAUDE\.md)/.test(f))) console.log('! Có file script / workflow / admin đổi: nếu là file mới hoặc đổi vai trò thì sửa file luồng trong docs/luong/ (docs/00, CLAUDE.md nếu đổi luồng, file chung).');
 for (const [msg, fs] of hit) console.log('- ' + msg + '\n    (' + fs.slice(0, 4).join(', ') + (fs.length > 4 ? ', …' : '') + ')');
+require('./so-do-test.js').doi(process.argv[2]);
 console.log('Liên hệ / giá / thương hiệu / bài fanpage: node scripts/kiem-tra-fanpage.js. Bảng đầy đủ: docs/checklist-dong-bo.md');

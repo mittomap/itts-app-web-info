@@ -19,6 +19,8 @@
 | **[afi]** Tài trợ thành viên (trang nhận voucher, trang trưởng nhóm, mục Quản trị) | `docs/luong/tai-tro.md` |
 | SEO, chia sẻ link, đo lường, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
 
+**Bản đồ tri thức đi cùng mọi lần đẩy (anh, 28/12/2026):** không chỉ khi đổi cấu trúc. Trước khi đẩy chạy `node scripts/so-do-test.js --doi`: đọc lại dòng nó chỉ ra trong `docs/00`, `docs/luong/` và bảng "Đổi cái này", dòng nào còn tả kiểu cũ thì sửa trong lần đẩy đó. Báo cáo nào cũng có dòng **"Bản đồ tri thức"**: đã sửa gì, hoặc vì sao không cần. File, trang mới chưa ai nhắc thì commit mang dấu ✗.
+
 **Nhiều thread cùng lúc:** mỗi thread giữ một luồng; sửa file chung (`noi-dung.json`, `render.js`, `site.js`, `admin.js`) thì theo luật ở docs/00 mục 3.
 
 **Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng luồng, đúng file, không đọc hết các luồng, không dò cả repo. Không đọc trọn file dài (README, `render.js`, `site.js`, `assets/admin/admin.js`, `noi-dung.json`): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in diff của trang sinh ra (`index.html`, `vstep/`, `landing/`, `quan-tri/`). Kiểm tra lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
@@ -30,6 +32,7 @@ node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu
 node scripts/build.js                                         # dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
 node scripts/video/dung.js ../itts-appweb                      # quay lại cảnh video giới thiệu nào đã đổi (docs/video.md; mỗi đêm video.yml tự chạy)
 node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (đối chiếu đo lường + SEO/og/sitemap/liên hệ qua kiem-tra-seo.js + mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
+node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
 node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat         # TRƯỚC KHI BÁO XONG: giá, số buổi, liên hệ khác app; link chết giữa app và web; tên gọi cũ; ảnh, clip cũ hơn màn hình (~15 giây); kiem-tra.js tự gọi (không --chat)
 node scripts/kiem-tra-ngat-dong.js                           # khi thêm khối, đổi cột, cỡ chữ: chữ rớt lẻ, gãy cụm, xuống dòng sớm, tràn (~30 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 node scripts/kiem-tra-ban.js                                  # khi đụng giá tháng, gói chung kỳ thi, chiến dịch ưu đãi, Mentor, học 1-1; kiem-tra.js tự gọi (~30 giây)
@@ -49,7 +52,7 @@ File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `apt
 
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song, và bot `itts-dong-bo` / Quản trị web cũng ghi vào `main`).
 2. `build.js` → `kiem-tra.js` → commit cả file sinh ra → `git push origin HEAD:main`. Không mở PR. Workflow `dong-bo-app.yml` tự dựng lại, kiểm tra, đăng Vercel + GitHub Pages. Không `vercel --prod` tay.
-3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **đổi cấu trúc (file, thư mục, khối, mục Quản trị web, workflow) thì sửa file luồng trong docs/luong/ (và docs/00, file này nếu đổi luồng, file chung)**. Báo cáo liệt kê file docs đã sửa.
+3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **bản đồ tri thức theo `so-do-test.js --doi` (và docs/00, file này nếu đổi luồng, file chung)**. Báo cáo liệt kê file docs đã sửa.
 4. Nội dung chữ do Quản trị web xuất bản nằm ở `src/noi-dung.json` (workflow ghi vào). Sửa tay file này được, nhưng kéo main trước để không đè bản anh vừa xuất bản.
 
 ## QUAN TRỌNG: đo lường (GTM, GA4) phải theo kịp web
@@ -63,7 +66,8 @@ Thêm, sửa, bỏ nút liên hệ, form, landing, học thử hay sự kiện (
 ## Mời người duyệt: chuẩn mà ít tốn token (anh dặn 22/12/2026)
 
 1. **Mô hình:** audit, tư vấn, kiểm tra chéo dùng Fable (`Agent`, `model: "fable"`), phần làm giữ mô hình của thread. **Sửa rất nhỏ** (một chữ, một màu, một khoảng cách; không đụng giá, con số, công thức, luồng dùng, lời hứa với học viên) thì không mời ai, không cần ảnh trước / sau: tự kiểm, báo một dòng (anh đồng ý 22/12/2026). Phân vân thì mời Fable.
-2. **Đúng lúc:** luồng mới, công thức, cách bán thì hỏi Fable phương án một lượt ngắn (dưới 15 dòng) trước khi làm. Còn lại gom xong cả màn hay cả luồng, tự xem ảnh, test qua, rồi mời duyệt một lượt. Một người đóng được nhiều vai (UX, sale, học viên); chỉ thêm người khi cần chuyên môn khác hẳn.
+2. **Soi đúng người trước, mời chuyên gia sau** (docs/14 mục 9 repo app, anh dặn 28/12/2026): đổi con số, lời khuyên, luồng thì kể từng tình trạng người dùng thành ca mẫu có đáp án viết trước, máy chạy hết, chụp màn từng ca (đã chọn xong, nội dung dài nhất, cả điện thoại), rồi mới đưa đúng các ảnh đó cho người duyệt. Không ai viết "đạt" trống không: ghi ca đã soi, ca chưa soi. Anh bắt lỗi nào thì thành ca mẫu.
+   **Đúng lúc:** luồng mới, công thức, cách bán thì hỏi Fable phương án một lượt ngắn (dưới 15 dòng) trước khi làm. Còn lại gom xong cả màn hay cả luồng, tự xem ảnh, test qua, rồi mời duyệt một lượt. Một người đóng được nhiều vai (UX, sale, học viên); chỉ thêm người khi cần chuyên môn khác hẳn.
 3. **Đưa đủ, không thừa:** yêu cầu gốc của anh, đường dẫn ảnh màn đã đổi (máy tính + điện thoại; không có giao diện thì ca vào / ra mong đợi), lệnh `git diff <mốc> -- <file nguồn>` để người duyệt tự chạy (không dán diff, bỏ file sinh ra), số mục nguyên tắc liên quan của docs/10 repo app. Không đưa kết luận của mình. Dặn: không sửa file, không đọc cả repo, không chạy lại bộ test; riêng giá, công thức, quyền thì tự thử 2 đến 3 ca, có ca biên.
 4. **Trả về ngắn:** tối đa 10 lỗi, nặng trước, mỗi lỗi có chỗ sai, bằng chứng, cách sửa; dòng cuối ghi phần chưa kiểm được. Lỗi nặng (sai tiền, quyền, mất dữ liệu, học viên kẹt, hứa điều app không có) thì báo hết. Chỉ mời lượt sau khi có lỗi nặng, và chỉ kiểm phần vừa sửa; qua 2 lượt vẫn còn thì đổi cách làm, không lặp tiếp.
 5. **Lỗi có thể lặp lại** thì viết thành bài kiểm tự động (`kiem-tra.js`, `kiem-tra-seo.js`), lần sau không nhờ người dò tay.
