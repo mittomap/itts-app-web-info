@@ -78,8 +78,8 @@ const CLIPS = {
   'hoc-buoi-dien-thoai': { mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   'hoc-buoi-may-tinh': { mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   /* Trang APTIS: cùng cảnh, buổi học của APTIS (vòng chấm 8: trang APTIS chiếu clip VSTEP) */
-  'hoc-buoi-aptis-dien-thoai': { mob: true, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
-  'hoc-buoi-aptis-may-tinh': { mob: false, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
+  'hoc-buoi-aptis-dien-thoai': { mob: true, route: '#/khoa-hoc/aptis-b1ft/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
+  'hoc-buoi-aptis-may-tinh': { mob: false, route: '#/khoa-hoc/aptis-b1ft/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   'doc-hieu-may-tinh': {
     mob: false, route: '#/luyen-tap/doc/vstep-bai-doc-01-1/khong-bam-gio',
     async steps(p, r) {
@@ -106,7 +106,7 @@ const CLIPS = {
     mob: true, route: '#/thi-thu',
     async steps(p, r) {
       /* Tài khoản mẫu chỉ có VSTEP: cho có thêm khóa APTIS B1 rồi chọn APTIS (cùng cách sync-from-app.js chụp ảnh thi-thu-aptis) */
-      await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
+      await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1ft'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
       await p.waitForTimeout(700);
       await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 });
       await p.waitForTimeout(500);
@@ -144,7 +144,7 @@ const CLIPS = {
   'thi-thu-aptis-may-tinh': {
     mob: false, route: '#/thi-thu',
     async steps(p, r) {
-      await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
+      await p.evaluate(() => { const A = window.App, c = A.findCourse && A.findCourse('aptis-b1ft'); if (c) c.owned = true; if (A.rerenderView) A.rerenderView(); });
       await p.waitForTimeout(700);
       await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 });
       await p.waitForTimeout(500);

@@ -3,9 +3,9 @@
   "vai": "hoc-vien",
   "duong": "#/khoa-hoc",
   "chuanBi": [
-    "App.findCourse('aptis-b1').owned=true;location.hash='#/khoa-hoc/aptis-b1/buoi-1'",
-    "document.querySelector('[data-act=unlockall]').click()",
-    "location.hash='#/khoa-hoc/aptis-b1/buoi-1/phan-4'",
+    "App.findCourse('aptis-b1ft').owned=true;location.hash='#/khoa-hoc/aptis-b1ft/buoi-1'",
+    "App.store.get().unlockAll=true;App.store.save()",
+    "location.hash='#/khoa-hoc/aptis-b1ft/buoi-1/phan-4'",
     "(document.querySelector('.l-grip')||document.body).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))"
   ],
   "mo": "main .card table, main table",
