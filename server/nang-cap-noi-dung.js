@@ -29,4 +29,12 @@ function googleOn(data, ref) {
   if (!st || typeof st !== 'object' || 'googleOn' in st) return data;
   return Object.assign({}, data, { settings: Object.assign({}, st, { googleOn: ((ref || repo()).settings || {}).googleOn === true }) });
 }
-module.exports = { upgrade: (data, ref) => googleOn(faqTopics(data, ref), ref) };
+/* Trang chính sách (28/12/2026): bản nháp, bản xuất bản lưu trước đó chưa có policies thì lấy của repo, để xuất bản lại không làm mất 7 trang */
+function chinhSach(data, ref) {
+  if (!data || typeof data !== 'object' || !data.settings || data.policies) return data;
+  const r = ref && ref.policies ? ref : repo(); if (!r.policies) return data;
+  const out = Object.assign({}, data, { policies: r.policies, footer: Object.assign({ biz: (r.footer || {}).biz }, data.footer) }); delete out.privacy;
+  if (out.leadForm && r.leadForm && !/\{dieukhoan\}/.test(out.leadForm.agree || '')) out.leadForm = Object.assign({}, out.leadForm, { agree: r.leadForm.agree });
+  return out;
+}
+module.exports = { upgrade: (data, ref) => chinhSach(googleOn(faqTopics(data, ref), ref), ref) };

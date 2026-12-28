@@ -291,7 +291,7 @@ html:not(.js) .faq-tabs{display:none}
 /* Chân trang */
 .foot{position:relative;overflow:hidden;margin-top:clamp(48px,7vw,88px);background:linear-gradient(180deg,color-mix(in srgb,var(--acT) 70%,var(--card)),color-mix(in srgb,var(--acT) 35%,var(--card)));border-top:1px solid color-mix(in srgb,var(--ac) 18%,var(--line));padding:clamp(40px,5vw,56px) 0 calc(32px + env(safe-area-inset-bottom));font-size:14.5px;transition:background .3s,border-color .3s}
 .foot>.wrap{position:relative}
-.foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+.foot .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr) minmax(0,1.2fr) minmax(0,.9fr);gap:32px}
 .foot h2{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 .foot ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .foot a{color:var(--ink2);text-decoration:none}
@@ -339,6 +339,19 @@ body:not(.fab-show) .fab{opacity:0;transform:translateY(12px);pointer-events:non
 .doc p,.doc li{color:var(--ink2)}
 .doc p+p{margin-top:10px}
 .doc ul{padding-left:22px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pol{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start;margin-top:12px}
+.pol .doc{margin:0;max-width:none}
+.pol-nav{display:flex;flex-direction:column;gap:2px;position:sticky;top:96px}
+.pol-nav a{padding:9px 14px;border-radius:12px;font-size:15px;color:var(--ink2);text-decoration:none}
+.pol-nav a[aria-current]{background:#fff;color:var(--ink);font-weight:600}
+.doc h3{font-size:17px;margin:20px 0 6px}
+.doc ol{padding-left:22px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pol-tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+.pol-tb th,.pol-tb td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);color:var(--ink2);overflow-wrap:anywhere}
+.pol-tb tbody th{width:32%;font-weight:600;color:var(--ink)}
+.pol-tb thead th{font-size:14px;color:var(--mute);font-weight:500}
+@media (max-width:900px){.pol{grid-template-columns:minmax(0,1fr);gap:12px}.pol-nav{display:none}}
+@media (max-width:600px){.pol-tb tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.pol-tb thead{display:none}.pol-tb th,.pol-tb td{display:block;width:auto!important;border:0;padding:2px 0}}
 .crumb{font-size:14px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
 .crumb a{color:var(--mute)}
 
@@ -1923,7 +1936,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 .dlg-zl .acts{display:grid;gap:12px}.dlg-zl .acts .btn{width:100%}
 
 /* Chân trang điện thoại: hai cột link */
-@media (max-width:760px){.foot .cols{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:24px 14px}.foot .cols>:first-child{grid-column:1/-1}.foot ul{gap:0;font-size:14px}}
+@media (max-width:760px){.foot .cols{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:24px 14px}.foot .cols>:first-child{grid-column:1/-1}.foot .cols>.f-cs{grid-column:1/-1}.f-cs ul{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);column-gap:14px}.foot ul{gap:0;font-size:14px}}
 
 /* Dãy mức điểm trên thẻ kỳ thi: một hàng, không treo mũi tên xuống dòng */
 .exam .chain{flex-wrap:nowrap;gap:4px}.exam .chain .ch-i{gap:4px}.exam .chain .tag{padding:4px 8px;font-size:12.5px}.exam .chain svg{width:12px;height:12px}

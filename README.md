@@ -8,7 +8,7 @@ Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** 
 - Trang đích VSTEP: `/vstep/`
 - Trang đích APTIS: `/aptis/`
 - Trang đích TOEIC: `/toeic/` (22/12/2026: giá riêng, khối Video tương tác, khóa đang mở dần; cách dựng: `docs/luong/trang-ban-hang.md` › Nhiều kỳ thi)
-- Chính sách bảo mật: `/chinh-sach-bao-mat/`
+- 7 trang chính sách (thông tin doanh nghiệp, điều khoản, bảo mật, giá và thanh toán, cung cấp dịch vụ, đổi gói và hoàn tiền, khiếu nại): `docs/chinh-sach.md`
 - Landing chạy quảng cáo: `/landing/<đường dẫn>/` (đang có v1 … v5; noindex; thêm, sửa, ẩn ở Quản trị web › Landing quảng cáo; xem `docs/landing-quang-cao.md`)
 
 Địa chỉ chính: https://thetutors.edu.vn/ (bản dự phòng: https://mittomap.github.io/itts-app-web-info/)
@@ -143,7 +143,7 @@ Mọi chữ, ảnh, bé mặc định, bật tắt khối, hỏi đáp, cảm nh
 
 Cấu trúc: `scripts/render.js` là hàm thuần `render(C, D, env)` trả về toàn bộ trang, chạy được cả trong Node (`scripts/build.js` ghi file) lẫn trình duyệt (khung xem trước admin). `env.edit` gắn `data-ck` vào chữ để bấm là nhảy tới ô sửa. Chữ trong nội dung dùng được `**đậm**`, `*nghiêng*`, `[chữ](link)` và các biến tự điền số thật của app: `{brand} {courses} {sessions} {practice} {mocks} {mins} {perMonth} {ex} {exOr} {hotline} {zalo} {titles} {branches} {courseNames} {privacy} {discount}`.
 
-Không sửa tay `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
+Không sửa tay `index.html`, `vstep/`, `aptis/`, `toeic/`, 7 thư mục chính sách, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `src/app-data.json`: chúng được tạo lại mỗi lần build hoặc đồng bộ.
 
 ## Máy chủ API (`/api`, từ 16/12/2026)
 

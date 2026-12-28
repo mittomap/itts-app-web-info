@@ -43,9 +43,10 @@ function xem() {
       let run = null, jobs = [];
       for (const x of runs) { jobs = gh(`repos/${r}/actions/runs/${x.id}/jobs?per_page=50`).jobs; if (!boQua(jobs)) { run = x; break; } }
       if (!run) { console.log(`  - ${w.name}: chưa có lượt nào`); continue; }
-      const st = gh(`repos/${r}/commits/${run.head_sha}/statuses?per_page=100`).find((s) => s.target_url.endsWith('/' + run.id));
+      /* Một lượt có thể ghi nhiều dấu (vd "Kiểm tra app" và "Bản đồ tri thức"): lấy dấu mới nhất của từng tên */
+      const st = Object.values(moiNhat(gh(`repos/${r}/commits/${run.head_sha}/statuses?per_page=100`).filter((s) => s.target_url.endsWith('/' + run.id)))).filter((s) => s.state === 'failure');
       const viec = jobs.filter((x) => !['success', 'skipped'].includes(x.conclusion)).map((x) => x.name);
-      const loi = st && st.state === 'failure' ? st.description : viec.length ? 'Hỏng: ' + viec.join(', ') : ''; if (loi) hong++;
+      const loi = st.length ? st.map((s) => s.context + ': ' + s.description).join('\n      ') : viec.length ? 'Hỏng: ' + viec.join(', ') : ''; if (loi) hong++;
       console.log(`  ${loi ? '✗' : '✓'} ${w.name} @${run.head_sha.slice(0, 7)} ${run.updated_at}${loi ? ': ' + loi + '\n      ' + run.html_url : ''}`);
     }
   }

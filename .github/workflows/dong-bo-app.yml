@@ -57,6 +57,32 @@ jobs:
           CHI_DUNG: ${{ inputs.chi_dung }}
           GH_TOKEN: ${{ github.token }}
 
+  # Bản đồ tri thức (docs/00, docs/luong) và bảng "đổi cái này thì xem những nơi này" có theo kịp code không.
+  # Thiếu thì commit mang dấu ✗ riêng, không chặn đưa bản mới lên mạng (lượt chạy vẫn xanh để không gửi mail)
+  so-do:
+    name: Bản đồ tri thức
+    needs: xep-hang
+    if: needs.xep-hang.outputs.bo != '1'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - id: k
+        run: |
+          L=
+          if ! node scripts/so-do-test.js > /tmp/so-do.txt 2>&1; then
+            N=$(grep -c '^       ' /tmp/so-do.txt || true)
+            if grep -q '^FAIL' /tmp/so-do.txt; then L="$N chỗ, chạy node scripts/so-do-test.js: $(grep -m2 '^       ' /tmp/so-do.txt | tr -s ' ' | tr '\n' ';')"; else L="so-do-test.js bị lỗi: $(grep -m1 Error /tmp/so-do.txt)"; fi
+          fi
+          cat /tmp/so-do.txt
+          printf 'loi=%s\n' "$L" >> "$GITHUB_OUTPUT"
+      - run: node scripts/bao-loi.js ket-qua
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEN: Bản đồ tri thức
+          LOI: ${{ steps.k.outputs.loi }}
+
   dong-bo:
     needs: xep-hang
     if: needs.xep-hang.outputs.bo != '1'
@@ -235,7 +261,7 @@ jobs:
           sleep 15
           LANDS=$(ls -d landing/*/ 2>/dev/null | tr '\n' ' ')  # landing đang bật, lấy từ bản vừa dựng (Quản trị web › Landing quảng cáo)
           EXS=$(ls -d vstep/ aptis/ toeic/ 2>/dev/null | tr '\n' ' ')  # kỳ thi đang hiện (admin app ẩn kỳ thi nào thì không có trang đó)
-          for p in "" $EXS chinh-sach-bao-mat/ $LANDS sitemap.xml robots.txt; do
+          for p in "" $EXS $(node -p "require('./scripts/chinh-sach-ds.js').slugs().map(x=>x+'/').join(' ')") $LANDS sitemap.xml robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/$p")
             echo "$code https://$DOMAIN/$p"
             [ "$code" = "200" ] || { echo "::error::https://$DOMAIN/$p trả về $code"; exit 1; }

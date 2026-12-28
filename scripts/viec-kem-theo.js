@@ -3,7 +3,7 @@
    Chỉ là lời nhắc: vẫn đọc bảng trong docs/checklist-dong-bo.md. */
 const { execSync } = require('child_process');
 const base = process.argv[2] || (() => { try { return execSync('git merge-base HEAD origin/main', { encoding: 'utf8' }).trim(); } catch (e) { return 'HEAD~1'; } })();
-const GEN = /^(index\.html|404\.html|sitemap\.xml|robots\.txt|vstep\/|aptis\/|toeic\/|chinh-sach-bao-mat\/|landing\/|quan-tri\/|src\/app-data\.json|src\/sitemap-ngay\.json|assets\/img\/(app|og-|up)\/?|assets\/video\/|assets\/admin\/admin\.css)/;
+const GEN = /^(index\.html|404\.html|sitemap\.xml|robots\.txt|vstep\/|aptis\/|toeic\/|(chinh-sach|dieu-khoan|thong-tin-doanh-nghiep)[\w-]*\/|landing\/|quan-tri\/|src\/app-data\.json|src\/sitemap-ngay\.json|assets\/img\/(app|og-|up)\/?|assets\/video\/|assets\/admin\/admin\.css)/;
 const files = execSync(`git diff --name-only ${base}`, { encoding: 'utf8' }).split('\n').concat(execSync('git ls-files -o --exclude-standard', { encoding: 'utf8' }).split('\n')).filter(Boolean).filter((f) => !GEN.test(f));
 const RULES = [
   [/^src\/noi-dung\.json$|^scripts\/render\.js$/, 'Nội dung / bố cục trang: SEO + khung chia sẻ (seoTitle, seoDesc, shareTitle ≤ 60, shareDesc ≤ 110, ogH/ogSub/ogShot), ảnh og dựng lại, sau khi đăng: Facebook Sharing Debugger (Scrape Again) + xem trước Zalo; giọng văn docs/giong-van.md; ô sửa trong Quản trị web'],
@@ -20,4 +20,5 @@ for (const f of files) for (const [re, msg] of RULES) if (re.test(f)) { if (!hit
 console.log(`${files.length} file nguồn đổi so với ${base.slice(0, 8)}.\nLuôn làm: kéo main, build.js, kiem-tra.js (gồm kiem-tra-seo.js), commit cả file sinh ra, đẩy main, README / docs (liệt kê file docs đã sửa).`);
 if (files.some((f) => /^(scripts\/[^/]+\.js|assets\/admin\/[^/]+|\.github\/workflows\/[^/]+)$/.test(f) && !/docs\//.test(f)) && !files.some((f) => /^(docs\/(00|luong\/)|CLAUDE\.md)/.test(f))) console.log('! Có file script / workflow / admin đổi: nếu là file mới hoặc đổi vai trò thì sửa file luồng trong docs/luong/ (docs/00, CLAUDE.md nếu đổi luồng, file chung).');
 for (const [msg, fs] of hit) console.log('- ' + msg + '\n    (' + fs.slice(0, 4).join(', ') + (fs.length > 4 ? ', …' : '') + ')');
+require('./so-do-test.js').doi(process.argv[2]);
 console.log('Liên hệ / giá / thương hiệu / bài fanpage: node scripts/kiem-tra-fanpage.js. Bảng đầy đủ: docs/checklist-dong-bo.md');

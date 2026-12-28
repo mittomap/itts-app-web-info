@@ -13,7 +13,7 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 
 | Trang trong Quản trị web | Ô mới | Khóa trong noi-dung.json |
 |---|---|---|
-| Trang › Chính sách bảo mật (trang mới) | Ngày cập nhật, tiêu đề, lời mở đầu, tiêu đề và nội dung mục 1–5, các quyền, **mục thêm**, chữ trước email, dòng cuối, SEO, chữ liên kết ở chân trang. Danh sách những gì web thu thập ở mục 1 vẫn tự viết theo cài đặt để luôn đúng sự thật | `privacy.*` (`{company}` = tên công ty trong app) |
+| Chính sách | Tên cột ở chân trang, ngày hiệu lực, 7 trang: tên ngắn, tiêu đề, SEO, nội dung. Cách viết (đề mục, bảng, biến số tiền) và bảng nối với app: [chinh-sach.md](chinh-sach.md) | `policies.*` |
 | Trang › Trang không tìm thấy (trang mới) | Nhãn, tiêu đề, lời dẫn, nút, tiêu đề tab, mô tả của trang 404 | `notFound.*` |
 | Khối giá & đăng ký › Popup & form đăng ký | Thẻ **Nhãn ô và form** (họ tên, số điện thoại, gợi ý số, kỳ thi, chưa biết, bậc, chưa rõ, dự kiến thi, ghi chú, không bắt buộc) và thẻ **Thông báo khi gửi** (3 báo lỗi, gửi trùng, đang gửi, gửi không được, gửi xong, chép sang Zalo, nút mở lại Zalo) | `leadForm.*` |
 | Khối giá & đăng ký › Tư vấn lộ trình | Thẻ **Câu hỏi**, **Kết quả**, **Cách tăng khả năng đạt và gói**. Lựa chọn, số %, câu kết luận sửa ở admin app › Bán hàng › Trang chọn lộ trình | `sections.lap-lo-trinh.*` |

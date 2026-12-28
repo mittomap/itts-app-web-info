@@ -77,7 +77,7 @@ function run(log) {
     const nums = new Set([...h.matchAll(/href="tel:([^"]+)"/g), ...h.matchAll(/zalo\.me\/(\d+)/g), ...h.matchAll(/"telephone":\s*"([^"]+)"/g)].map((x) => digits(x[1])));
     const body = h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
     for (const x of body.matchAll(/(?<![\d.,])(0\d{2,3}[ .]?\d{3}[ .]?\d{3,4})(?![\d.,])/g)) nums.add(digits(x[1]));
-    const badN = [...nums].filter((n) => n.length >= 9 && !PHONES.has(n));
+    const badN = [...nums].filter((n) => n.length >= 9 && !PHONES.has(n) && n !== '0316357711'); /* mã số doanh nghiệp */
     const mails = new Set([...h.matchAll(/mailto:([^"?]+)/g)].map((x) => x[1].toLowerCase())), badM = [...mails].filter((x) => EMAIL && x !== EMAIL);
     check(!badN.length && !badM.length, `liên hệ ${pg}: số điện thoại, Zalo, email khớp admin app (${[...nums].length} số, ${mails.size} email${badN.length ? '; số lạ ' + badN.join(', ') : ''}${badM.length ? '; email lạ ' + badM.join(', ') : ''})`);
     /* Đo lường (docs/do-luong.md): mọi nút liên hệ, mở app phải đếm được: có data-track (sự kiện contact, select_content) hoặc data-pop (mở popup, đếm generate_lead).
@@ -100,7 +100,7 @@ function run(log) {
   /* Sitemap: đúng các trang cho lập chỉ mục (trừ SITEMAP_SKIP trong render.js), mỗi dòng có file thật */
   const sm = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
-  const skip = (/SITEMAP_SKIP\s*=\s*\[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, 'scripts/render.js'), 'utf8')) || ['', ''])[1].match(/'[^']*'|"[^"]*"/g) || [];
+  const skip = require('./chinh-sach-ds.js').slugs().map((x) => `'${x}/'`); /* trang chính sách: Google đọc được, không đẩy lên sitemap */
   const skipped = skip.map((s) => s.slice(1, -1).replace(/^\//, '').replace(/index\.html$/, ''));
   const want = indexable.filter((u) => !skipped.includes(u.slice(ORIGIN.length + 1)));
   const lost = want.filter((u) => !locs.includes(u)), extra = locs.filter((u) => !want.includes(u));

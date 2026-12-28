@@ -25,7 +25,7 @@ async function run(log = console.log) {
 
   /* 2. Link từ web sang app */
   const ND = json('src/noi-dung.json', {}), appUrl = String((ND.settings || {}).appUrl || '').replace(/\/?$/, '/');
-  const TRANG = ['index.html', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'thanh-vien-dac-biet', 'landing'].flatMap((d) => { const f = path.join(ROOT, d); return /\.html$/.test(d) ? [f] : di(f).filter((x) => /\.html$/.test(x)); }).filter((f) => fs.existsSync(f));
+  const TRANG = ['index.html', 'vstep', 'aptis', 'toeic', ...require('./chinh-sach-ds.js').slugs(), 'thanh-vien-dac-biet', 'landing'].flatMap((d) => { const f = path.join(ROOT, d); return /\.html$/.test(d) ? [f] : di(f).filter((x) => /\.html$/.test(x)); }).filter((f) => fs.existsSync(f));
   const gomLink = '/mnt/project-files/trang-link/index.html', gom = fs.existsSync(gomLink) ? fs.readFileSync(gomLink, 'utf8') : '';
   { const D = new Map(), them = (h, noi) => { const x = h.replace(/&amp;/g, '&').replace(/[?&].*$/, ''); if (/^#\/[\w\/-]+$/.test(x) && !/^#\/(admin|mentor|huong-dan)(\/|$)/.test(x)) D.set(x, (D.get(x) || new Set()).add(noi)); };
     const sangApp = new RegExp(appUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:index\\.html)?((?:#\\/)?[\\w\\/-]*)', 'g');
@@ -64,6 +64,8 @@ async function run(log = console.log) {
   /* 6. Sơ đồ tri thức: file nhắc tới phải còn */
   { const goc = [...['', 'scripts', 'scripts/video', 'src', 'server', 'docs', 'docs/luong', 'assets', 'assets/js', 'assets/css', 'assets/admin', 'assets/tai-tro', 'video', 'video/canh', '.github/workflows'].map((d) => path.join(ROOT, d)), ...['', 'src', 'src/js', 'src/js/views', 'src/js/data', 'src/admin', 'src/css', 'scripts', 'scripts/apps-script', 'docs', 'docs/luong', '.github/workflows'].map((d) => path.join(APP, d))];
     cuaWeb('sơ đồ tri thức: mọi file được nhắc tới đều còn', C.docsLech(ROOT, ['CLAUDE.md', 'docs/00-so-do-tri-thuc.md', 'docs/checklist-dong-bo.md', ...fs.readdirSync(path.join(ROOT, 'docs/luong')).map((f) => 'docs/luong/' + f)], goc)); }
+  /* Trên GitHub việc "Bản đồ tri thức" của dong-bo-app.yml báo ✗ riêng, ở đây chỉ in để không chặn đăng web */
+  { const S = require('./so-do-test.js'), k = S.kiem(); (process.env.GITHUB_ACTIONS || TU_APP ? xem : check)('bản đồ tri thức theo kịp code: file, trang nào cũng có người nhắc và thuộc một hàng của bảng (so-do-test.js)', [...k.mat, ...k.thieu, ...S.bang()]); }
   { const lay = (f) => (fs.readFileSync(f, 'utf8').match(/<!-- bang-doi-theo[\s\S]*?\/bang-doi-theo -->/) || [''])[0], w = lay(path.join(ROOT, 'docs/checklist-dong-bo.md')), a = lay(path.join(APP, 'docs/checklist-dong-bo.md'));
     xem('bảng "đổi cái này thì xem những nơi này" ở hai repo giống nhau', w && w === a ? [] : ['docs/checklist-dong-bo.md của hai repo lệch nhau: chép bản mới sang bên kia']); }
   return { fail };

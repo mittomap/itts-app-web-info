@@ -32,7 +32,7 @@ const MUC = [
   [/(^|\.)(btn|btn2|cta|go|link|moCalc|moSelf|stripBtn|lastBtn|helpBtn)$/, 7, 'nút'],
   [/faq\.\d+\.a$/, 75, 'câu trả lời Hỏi đáp']
 ];
-const BO_QUA = /^(privacy|team|game|exams\.\w+\.(game|courses|faq))\b(?!.*faq)|^exams\.\w+\.format/; /* chính sách, hồ sơ giáo viên, câu hỏi thử, mô tả chặng */
+const BO_QUA = /^(policies|team|game|exams\.\w+\.(game|courses|faq))\b(?!.*faq)|^exams\.\w+\.format/; /* chính sách, hồ sơ giáo viên, câu hỏi thử, mô tả chặng */
 const dem = (t) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*“”"·,.:;?!()]/g, ' ').split(/\s+/).filter(Boolean).length;
 const dai = (p, t) => { if (BO_QUA.test(p)) return null; const m = MUC.find(([re]) => re.test(p)); return m && dem(t) > m[1] ? `${m[2]} ${dem(t)} từ, nhiều nhất ${m[1]}` : null; };
 const soat = (t) => CAM.filter(([re]) => re.test(t.trim())).map(([, sua]) => sua);
