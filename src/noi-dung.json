@@ -1206,8 +1206,6 @@
    "moOver": "Học {gio} mỗi ngày thì {thang} tháng chưa đủ hết lộ trình. Bạn nên tăng giờ học mỗi ngày.",
    "nSessions": "bài học",
    "nMocks": "Luyện {n} đề",
-   "adNone": "Không chọn cũng được.",
-   "adSome": "Không cần phần nào thì bỏ tích.",
    "adGain": "+{pct}%",
    "pkLe": "Khóa lẻ {thang} tháng",
    "pkLeN": "{n} khóa lẻ {thang} tháng",
@@ -1225,6 +1223,7 @@
    "tagGone": "Chọn lại ngày",
    "dateAsk": "Bạn chọn ngày thi đã đăng ký nhé.",
    "dateLeftD": "Bạn còn {so} ngày tới ngày thi.",
+   "moRec": "App gợi ý {goi} tháng",
    "pickOwn": "Gói bạn chọn",
    "dateLeft": "Bạn còn khoảng {so} tới ngày thi.",
    "moL": "Đăng ký mấy tháng?",
@@ -1234,10 +1233,7 @@
    "btnCls": "Hỏi lịch lớp qua Zalo",
    "btnAsk": "Tư vấn qua Zalo",
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
-   "moToExam": "Gói {goi} tháng dùng được tới ngày thi.",
-   "moLate": "Tới ngày thi bạn chưa kịp học hết lộ trình. App gợi ý gói {goi} tháng.",
-   "moSugWhy": "Học hết lộ trình cần khoảng {tuan} nên app gợi ý gói {goi} tháng.",
-   "moOpenWhy": "Học hết lộ trình cần khoảng {tuan} nên app gợi ý gói {goi} tháng. Thời hạn chỉ tính từ ngày các bài học mở đủ."
+   "moLate": "Tới ngày thi bạn chưa kịp học hết lộ trình. App gợi ý gói {goi} tháng."
   },
   "hoc-phi": {
    "on": true,

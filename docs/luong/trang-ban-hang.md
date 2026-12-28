@@ -101,7 +101,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 ## Cùng kiểu với app, gọn trang kỳ thi (23/12/2026)
 
 - **Nút theo app**: bo góc 12px, cạnh đáy đậm, nhấn thì lún (cụm "Cùng kiểu với app" cuối `site.css`). App đổi `.btn`, `.b-r` thì sửa cụm này.
-- **Kết quả tư vấn**: `.pl-big` là thời gian học theo tháng (điểm nhìn chính, kèm "nếu học N giờ mỗi ngày"), một câu khuyên, từng chặng kèm số bài, giá, một nút chính. Chưa có lịch thì ẩn câu khuyên vì trùng số to. Câu gợi ý từ 2 tháng nói vì sao (`moSugWhy`, `moFarWhy`, `moOpenWhy`).
+- **Kết quả tư vấn**: `.pl-big` là thời gian học theo tháng (điểm nhìn chính, kèm "nếu học N giờ mỗi ngày"), một câu khuyên, từng chặng kèm số bài, giá, một nút chính. Chưa có lịch thì ẩn câu khuyên vì trùng số to. Dưới thanh số tháng chỉ ghi "Học tới ngày nào" (chữ `gxMoEnd` của app), vì khối lời khuyên ở đầu kết quả đã nói số tháng vừa, thiếu hay dư. Mentor theo buổi chọn bằng thanh trượt có mốc ★ (`mentorSl` trong `site.js`), giống `ThanhKeo` ở app.
 - **Trình độ bằng hoặc cao hơn đầu ra** thì ẩn nút (`lvPaint`), ô chọn gốc vẫn đủ.
 - **Thẻ chặng**: ô trái là số thứ tự chặng (`goalTag`), không lặp đầu ra.
 - **Trang kỳ thi**: đội ngũ chỉ ảnh, tên, điểm (`teamSec(true)`), các cơ sở xem ở trang chủ (`doi-ngu.moreEx`).

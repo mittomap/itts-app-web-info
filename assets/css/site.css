@@ -840,8 +840,8 @@ input[type=checkbox]+.sh-tx{}
 .pl-opt input{width:18px;height:18px;flex:none;accent-color:var(--acI)}.pl-opt>span{display:flex;flex-direction:column;flex:1;min-width:0;font-size:14.5px}.pl-opt small{font-size:12.5px;color:var(--mute)}
 .pl-opt[hidden]{display:none}.pl-opt>.pl-oprice{flex:none;text-align:right;white-space:nowrap}.pl-oprice b{color:var(--acI)}.pl-opt .pl-gain{color:var(--grnI)}
 .pl-ad .pl-adm{display:flex;flex-direction:row;gap:4px;width:max-content;max-width:100%;margin-bottom:0}.pl-adm button{padding:8px 14px;white-space:nowrap}.pl-adm button small{display:inline-flex;order:-1;color:var(--grnI)!important}.pl-adm button small[hidden]{display:none}
-.qty{display:inline-flex;align-items:center;gap:6px;flex:none}.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);background:var(--card);font:inherit;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer}.qty b{min-width:18px;text-align:center}.pl-opt>.qty{flex:none;flex-direction:row}
-@media (max-width:560px){.pl-opt.has-q{flex-wrap:wrap}.pl-opt.has-q .pl-otx{flex:1 1 200px}.pl-opt.has-q .qty{margin-left:30px}.pl-opt.has-q .pl-oprice{margin-left:auto}}
+.pl-recl{margin-left:10px;font-size:13.5px;font-weight:400;color:var(--grnI);white-space:nowrap}.pl-recl::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:currentColor}
+.pl-msl{padding:6px 14px 10px}.pl-msl .pl-ticks{margin-bottom:4px}.pl-msl .pl-sao[hidden]{display:none}
 .pl-wait>:not(.pl-top){display:none}.pl-wait{justify-content:center}.pl-up{margin-top:-6px}
 @media (max-width:520px){.pl-in .row2 .field{grid-column:1/-1}.pl-in select{padding-left:12px;padding-right:4px}}
 @media (min-width:861px){.pl-in .sh-seg.sm button{min-height:40px}}
@@ -854,7 +854,7 @@ input[type=checkbox]+.sh-tx{}
 .pl-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
 .planner input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
 .pl-ticks{position:relative;height:18px;margin:0 13px;font-size:12px;color:var(--mute)}
-.pl-ticks i,.pl-sao i,.pl-s1{font-style:normal;color:#b45309}.pl-sao{margin:0;font-size:12px;color:var(--mute)}.pl-otx small.pl-sao{display:block;margin:2px 0 0}.pl-s1{margin-left:-4px;font-size:13px}
+.pl-ticks i,.pl-sao i{font-style:normal;color:#b45309}.pl-sao{margin:0;font-size:12px;color:var(--mute)}
 .pl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pl-ticks span.l{transform:translateX(-13px)}.pl-ticks span.r{transform:translateX(calc(-100% + 13px))}
 .pl-rec{margin:8px 0 0;font-size:14px}.pl-rec:empty,.pl-tong:empty{display:none}.pl-tong{font-size:14px;margin:8px 0 0}.pl-speed[hidden],.pl-pick-l[hidden],.pl-spa[hidden],.pl-more[hidden]{display:none}.pl-spn,.pl-spa p{margin:8px 0 0;font-size:14px}.pl-spa{margin-top:10px;padding:14px;border-radius:14px;background:var(--soft)}.pl-spa p{margin:0;color:var(--ink)}.pl-spa>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pl-spa .btn{flex:1 1 auto}
 .pl-hint,.pl-open{font-size:13.5px;margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
@@ -2008,7 +2008,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 @media (max-width:389px){.pl-paces button,.pl-pcot{grid-template-columns:18px minmax(0,1fr) 64px 70px;column-gap:6px;padding-left:10px;padding-right:10px}.pl-pso{font-size:13.5px;letter-spacing:-.01em}.pl-paces button b{font-size:15px}}
 .pl-mo h4{margin:0 0 6px;font-size:16px;font-weight:600}.pl-out>.pl-mo{margin-top:0;padding-top:0;border-top:0}.pl-xem{border-top:1px solid var(--line)}
 .pl-fix[hidden]{display:none}.pl-paces .pl-need{color:var(--ink)}.pl-adw .lbl{font-weight:600}.pl-in .pl-adw .pl-adm{margin-bottom:4px}.pl-opt .sh-best{white-space:nowrap}.pl-out .pl-adw{padding-top:0;border-top:0}
-@media (max-width:560px){.pl-opt{flex-wrap:wrap}.pl-opt .pl-otx{flex:1 1 200px}.pl-opt:not(.has-q)>.pl-oprice{flex:1 0 100%}}
+@media (max-width:560px){.pl-opt{flex-wrap:wrap}.pl-opt .pl-otx{flex:1 1 200px}.pl-opt>.pl-oprice{flex:1 0 100%}}
 .pl-ph b{white-space:nowrap}.pl-paces .pl-ph{flex-wrap:wrap}.pl-adw .pl-adm{margin-bottom:8px!important}
 @media (max-width:420px){.pl-when .sh-seg button{padding-left:4px;padding-right:4px;white-space:nowrap}}@media (max-width:375px){.pl-when .sh-seg button{font-size:13px;padding-left:2px;padding-right:2px}}
 /* Khả năng đạt ở kết quả tư vấn (App.goalOdds), số giờ cần mỗi ngày trên thẻ tốc độ */

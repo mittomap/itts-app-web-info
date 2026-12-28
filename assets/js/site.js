@@ -596,6 +596,22 @@
       var le0 = P.D.APP_PLANS.filter(function (y) { return !y.bundle && !y.mentorMonths; })[0];
       v = EB.price == null ? null : EB.price - (((ebRaw || {}).add || {}).le || 0) + Math.max(0, pBy(le0, R.exam) - le0.price); return v != null && v < p.unit ? v * p.n : p.price;
     };
+    /* Số buổi, tháng Mentor: thanh trượt có mốc ★ dưới thẻ, như ThanhKeo ở app (chữ mốc: App.vachMoc). Kéo thì đổi chữ ngay; thả tay thì chọn luôn gói đó và tính lại */
+    var mentorSl = function (a, U, R, bo) {
+      var SL = App.starList(U), mx = App.unitMax(U), MC = [], i, giu = false, d = document.createElement('div'), pc = function (n) { return (mx > 1 ? (n - 1) / (mx - 1) * 100 : 0) + '%'; };
+      if (a.mode === 'month' && R.mentorMax > 0) mx = Math.min(mx, R.mentorMax);
+      for (i = 1; i <= mx; i++) MC.push(i);
+      d.className = 'pl-sl pl-msl'; d.innerHTML = '<output class="pl-slv" aria-live="off"></output><input type="range" class="pl-range" min="1" step="1" autocomplete="off"><div class="pl-ticks" aria-hidden="true"></div><p class="pl-sao"><i aria-hidden="true">★</i> <span></span></p>';
+      var r = $('input', d), cu = Math.min(a.qty, mx), ve = function () { var t = r.value + ' ' + U.dv + ' · ' + vnd(App.unitPrice(U, +r.value)); $('output', d).textContent = t; r.setAttribute('aria-valuetext', t); r.style.setProperty('--p', pc(+r.value)); };
+      r.max = mx; r.value = cu; r.dataset.foc = a.id + ':n'; r.setAttribute('aria-label', tpl(CTX.mtQty || '', { dv: U.dv })); ve();
+      $('.pl-sao span', d).textContent = CTX.moStar || ''; $('.pl-sao', d).hidden = !(SL.length && CTX.moStar);
+      App.vachMoc(MC, U.dv, SL, SL.length ? [] : mx > 6 ? [Math.round(mx / 2)] : MC.slice(1, -1)).forEach(function (v) { var x = document.createElement('span'), sao = v[1].indexOf('★') >= 0, st1; x.className = v[0] === 1 ? 'l' : v[0] === mx ? 'r' : ''; x.style.left = pc(v[0]); x.textContent = v[1].replace('★', ''); if (sao) { st1 = document.createElement('i'); st1.textContent = '★'; x.appendChild(st1); } $('.pl-ticks', d).appendChild(x); });
+      /* vuốt trang trên điện thoại chạm vào thanh thì giữ số cũ */
+      r.addEventListener('pointerdown', function () { giu = false; }); r.addEventListener('pointercancel', function () { giu = true; r.value = cu; ve(); });
+      r.addEventListener('input', function () { if (giu) r.value = cu; ve(); });
+      r.addEventListener('change', function () { if (giu) { giu = false; r.value = cu; return ve(); } st.qty = st.qty || {}; st.qty[a.id] = +r.value; st.adm = a.mode; st.picks = bo().concat(a.id); calc(); });
+      out('ads').appendChild(d);
+    };
     /* Tốc độ học: chỉ hiện tốc độ đã có chương trình cho chặng này (R.speeds của app). Khóa có đầu vào riêng (G.paceNeed) thì hỏi khách đã có điểm chưa rồi mới tính. Lựa chọn chỉ đúng cho đúng kỳ thi, mức, trình độ lúc chọn */
     var sig = function () { return [st.exam, st.goal, sel('now').value].join('|'); };
     var spTx = function (R, id) { var o = (G.paceOptions || []).filter(function (x) { return x[0] === id; })[0] || [id, id, ''], s = (R.speeds || []).filter(function (x) { return x.id === id; })[0] || {}, need = (G.paceNeed || {})[s.cid] || '';
@@ -663,27 +679,27 @@
       /* Cách tăng khả năng đạt: tích thêm thì % và tổng tiền đổi theo */
       var ads = out('ads'), foc = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.plad || document.activeElement.dataset.foc : ''; ads.innerHTML = '';
       out('adbox').hidden = wait || !(R.addons.length || R.lop); /* hiện thẳng, không gập (anh 23/12/2026: đây là phần mua thêm quan trọng) */
-      /* Mentor hiện từng cách mua như popup Mua thêm của app: thanh Theo buổi / Theo tháng, tên, dòng lợi ích, giá, nút − + đổi số buổi; theo tháng thì bằng đúng số tháng của gói app (App kèm Mentor). Đổi thanh chỉ là xem, gói đang chọn ở bên kia ghi ngay trên thanh */
+      /* Mentor hiện từng cách mua như popup Mua thêm của app: thanh Theo buổi / Theo tháng, tên, dòng lợi ích, giá, thanh trượt số buổi; theo tháng thì bằng đúng số tháng của gói app (App kèm Mentor). Đổi thanh chỉ là xem, gói đang chọn ở bên kia ghi ngay trên thanh */
       var MT = R.addons.filter(function (a) { return a.mode; }), mOn = MT.filter(function (a) { return a.on; })[0], md = st.adm || (mOn ? mOn.mode : 'day'), adm = out('adm'), MU = P.D.MENTOR_UNITS || {}; if (!MU[md]) md = Object.keys(MU)[0];
       if (adm) { adm.hidden = !MT.length; $$('[data-adm]', adm).forEach(function (b) { var v = b.dataset.adm, s = $('small', b); b.setAttribute('aria-checked', String(v === md)); s.hidden = !(mOn && mOn.mode === v && v !== md); b.onclick = function () { st.adm = v; calc(); }; }); }
       var thu = function (a) { return G.addons.map(function (x) { return x.id; }).indexOf(a.id); }; /* thứ tự theo admin app, không nhảy theo cách học */
       R.addons.slice().sort(function (x, y) { return thu(x) - thu(y); }).forEach(function (a) {
-        if (a.gain <= 0 && !a.on && !a.mode) return; /* không giúp gì thêm thì không chào */
-        var U = a.mode && MU[a.mode], KM = a.mode === 'month' && App.comboMarks(G, R.exam).length > 0, l = document.createElement('label'); l.className = 'pl-opt' + (a.on ? ' on' : '') + (U && !KM ? ' has-q' : ''); l.hidden = !!(a.mode && a.mode !== md);
-        l.innerHTML = '<input type="checkbox"' + (a.on ? ' checked' : '') + '><span class="pl-otx"><b></b><small></small></span>' + (U && !KM ? '<span class="qty"><button type="button" data-q="-1" aria-label="Bớt 1 ' + U.dv + '">−</button><b></b><button type="button" data-q="1" aria-label="Thêm 1 ' + U.dv + '">+</button></span>' : '') + '<span class="pl-oprice"><b></b><small class="pl-gain"></small></span>';
+        if (a.soon) return; /* như app: chỉ chào thứ đang bán */
+        var U = a.mode && MU[a.mode], KM = a.mode === 'month' && App.comboMarks(G, R.exam).length > 0, l = document.createElement('label'); l.className = 'pl-opt' + (a.on ? ' on' : ''); l.hidden = !!(a.mode && a.mode !== md);
+        l.innerHTML = '<input type="checkbox"' + (a.on ? ' checked' : '') + '><span class="pl-otx"><b></b><small></small></span>' + '<span class="pl-oprice"><b></b><small class="pl-gain"></small></span>';
         var inp = $('input', l), tx = $('.pl-otx', l), pr = $('.pl-oprice', l); inp.dataset.plad = a.id;
-        $('b', tx).textContent = a.name; $('small', tx).textContent = KM ? CTX.mtKemSub || U.sub : U ? U.sub : a.desc;
+        $('b', tx).textContent = a.name; $('small', tx).textContent = KM ? (CTX.mtKemSub || U.sub) + (R.plan && R.plan.months && App.comboUp(G, R.exam, R.plan.months) !== R.plan.months ? ' ' + tpl(CTX.mtKemDoi || '', { thang: App.comboUp(G, R.exam, R.plan.months) }) : '') : U ? U.sub : a.desc;
         if (U && U.tam) { var bm = document.createElement('i'); bm.className = 'tag tam'; bm.textContent = CTX.giaTam || 'Giá tạm'; $('b', tx).appendChild(document.createTextNode(' ')); $('b', tx).appendChild(bm); }
         $('b', pr).textContent = a.consult ? px('consult') : vnd(a.price); if (KM && a.was > a.price) { var wa = document.createElement('s'); wa.textContent = vnd(a.was); pr.insertBefore(wa, pr.firstChild); } $('small', pr).hidden = true;
         var gp = function (id) { return (G.addons.filter(function (x) { return x.id === id; })[0] || {}).grp; }, bo = function () { return R.picks.filter(function (id) { return id !== a.id && !(gp(a.id) && gp(id) === gp(a.id)); }); };
         inp.addEventListener('change', function () { st.picks = inp.checked ? bo().concat(a.id) : R.picks.filter(function (id) { return id !== a.id; }); calc(); });
-        if (U && !KM) { var SL = App.starList(U); if (SL.length && CTX.moStar) { var sp = document.createElement('small'), si = document.createElement('i'); sp.className = 'pl-sao'; si.textContent = '★'; si.setAttribute('aria-hidden', 'true'); sp.appendChild(si); sp.appendChild(document.createTextNode(' ' + CTX.moStar + ': ' + SL.join(', ') + ' ' + U.dv)); tx.appendChild(sp); if (SL.indexOf(a.qty) >= 0) { var s1 = si.cloneNode(true); s1.className = 'pl-s1'; $('.qty', l).insertBefore(s1, $$('.qty button', l)[1]); } } /* mốc giảm sâu như app (MENTOR_UNITS.stars) */ $('.qty b', l).textContent = a.qty; $$('.qty button', l).forEach(function (b) { b.dataset.foc = a.id + b.dataset.q; b.addEventListener('click', function (e) { e.preventDefault(); st.qty = st.qty || {}; st.qty[a.id] = Math.max(1, Math.min(App.unitMax(U), a.qty + +b.dataset.q)); st.picks = bo().concat(a.id); calc(); }); }); } /* bấm − + là chọn luôn gói đó */
-        ads.appendChild(l); if (foc) $$('[data-plad],[data-foc]', l).forEach(function (x) { if ((x.dataset.plad || x.dataset.foc) === foc) x.focus({ preventScroll: true }); });
+        ads.appendChild(l);
+        if (U && !KM && !l.hidden) mentorSl(a, U, R, bo);
+        if (foc) $$('.pl-opt:last-of-type [data-plad],.pl-opt:last-of-type [data-foc],[data-foc]', ads).forEach(function (x) { if ((x.dataset.plad || x.dataset.foc) === foc) x.focus({ preventScroll: true }); });
       });
       /* Lớp Cấp tốc có giáo viên của chặng này: học theo lịch lớp, thay cho tự học trên app (như MucThemNua ở app) */
       if (R.lop) { var LP = R.lop, ll = document.createElement('label'), nd = (G.paceNeed || {})[LP.cid]; ll.className = 'pl-opt' + (R.pace === 'lop' ? ' on' : ''); ll.innerHTML = '<input type="checkbox" data-foc="lop"' + (R.pace === 'lop' ? ' checked' : '') + '><span class="pl-otx"><b></b><small></small></span><span class="pl-oprice"><b></b></span>'; $('.pl-otx b', ll).textContent = X.lopT || ''; $('.pl-otx small', ll).textContent = tpl(X.lopS || '', { buoi: LP.sessions, tuan: App.lauTx(LP.weeks), phut: LP.selfMin }) + (nd ? ' ' + tpl(X.paceNeedLine || '', { dauvao: nd }) + '.' : ''); $('.pl-oprice b', ll).textContent = LP.fee ? vnd(LP.fee) : px('consult');
         $('input', ll).addEventListener('change', function (e) { if (e.target.checked) spSet('lop'); else { spSet(''); st.paceFor = ''; } calc(); }); ads.appendChild(ll); if (foc === 'lop') $('input', ll).focus({ preventScroll: true }); }
-      out('adn').textContent = px(R.picks.length ? 'adSome' : 'adNone');
       /* Gói gợi ý và tổng tiền */
       var p = R.plan, mo = !!(p && p.mo), chang = R.courses.map(function (c, i) { return stgR(R, c, i); }).join(', '), up = R.addons.filter(function (a) { return a.on && a.up; })[0], own = eb(R), total = own + R.totalPrice - R.planPrice, name, why;
       if (R.cls) { name = px('pkCls', { khoa: (P.dau || {})[R.cls.cid] || nm(R.cls.cid) }); why = px('pkClsSub', { n: ses, tuan: R.perWeek }); }
@@ -691,11 +707,11 @@
       else if (p.bundle) { name = P.full[R.exam][up ? up.up : p.id] || ''; why = px('pkHan', { thang: p.months }); }
       else { name = px(p.n > 1 ? 'pkLeN' : 'pkLe', { n: p.n, thang: p.months }); why = R.courses.map(function (c) { return nm(c.id); }).join(', '); }
       /* Bán theo tháng: thanh chọn số tháng, mốc đầu là số tháng app gợi ý; kéo thì giá đổi theo */
-      if (out('mobox')) { out('mobox').hidden = !mo; if (mo) { rg('months').value = Math.min(+rg('months').max, p.months - 1); kemL = R.kemMarks; kemM = p.months; paint('months'); campLine(out('camp'), p.months, R.exam, function (n) { slideTo(rg('months'), n - 1); }, R.needMonths); var sg = R.sugMonths || R.needMonths, len = sg > R.needMonths; /* mốc dài hơn mà không đắt hơn: dòng campLine đã nói lý do */
-        var over = (R.needMin || RW * 7) > App.moDays(+rg('months').max + 1) && !R.W /* dài hơn cả số tháng nhiều nhất: không nói 12 tháng là đủ */, opS = R.courses.some(function (c) { return (P.soon || []).indexOf(c.id) >= 0; });
+      if (out('mobox')) { out('mobox').hidden = !mo; if (mo) { rg('months').value = Math.min(+rg('months').max, p.months - 1); kemL = R.kemMarks; kemM = p.months; paint('months'); (function () { var n = R.sugMonths || R.needMonths, x = document.createElement('small'); if (!n || RW * 7 > 0 && (R.needMin || 0) > App.moDays(+rg('months').max + 1)) return; x.className = 'pl-recl'; x.textContent = px('moRec', { goi: n }); out('o-months').appendChild(x); })(); /* nhãn App gợi ý cạnh số tháng, như ThanhKeo ở app */ campLine(out('camp'), p.months, R.exam, function (n) { slideTo(rg('months'), n - 1); }, R.needMonths); var sg = R.sugMonths || R.needMonths, len = sg > R.needMonths; /* mốc dài hơn mà không đắt hơn: dòng campLine đã nói lý do */
+        var over = (R.needMin || RW * 7) > App.moDays(+rg('months').max + 1) && !R.W /* dài hơn cả số tháng nhiều nhất: không nói 12 tháng là đủ */;
         { var pl = $('.pl-pick-l', box); if (pl) { if (pl._t == null) pl._t = pl.textContent; pl.textContent = p.months !== sg ? px('pickOwn') : pl._t; } } /* tự kéo khác số tháng gợi ý thì không còn là gói gợi ý */
-        /* Đúng số tháng gợi ý: nói vì sao. Khác: khối lời khuyên ở đầu kết quả đã nói thiếu hay dư, ở đây chỉ có nút Về {goi} tháng */
-        out('mon').textContent = over ? px('moOver', { gio: hTx(HD), thang: +rg('months').max + 1 }) : p.months !== sg ? '' : R.kem ? tpl(CTX.mtKemMoc || '', { ds: (R.kemMarks || []).join(', ') }) : len ? '' : px(R.W && !R.xa ? 'moToExam' : opS ? 'moOpenWhy' : 'moSugWhy', { goi: sg, tuan: App.lauR(R) });
+        /* Khối lời khuyên ở đầu kết quả đã nói số tháng này vừa, thiếu hay dư: ở đây chỉ ghi học được tới ngày nào, như app */
+        out('mon').textContent = over ? px('moOver', { gio: hTx(HD), thang: +rg('months').max + 1 }) : [App.moHet(R, p.months, CTX.gxMoEnd || '', CTX.gxMoEndT || ''), R.kem ? tpl(CTX.mtKemMoc || '', { ds: (R.kemMarks || []).join(', ') }) : ''].filter(Boolean).join(' ');
         var bk = out('moback'); bk.hidden = p.months === sg || (len && p.months < sg); /* dòng chiến dịch đã có nút Chọn {moc} tháng */ bk.textContent = px('moBack', { goi: sg }); } }
       if (R.planShort && !mo) why += ' · ' + px('pkExt', { thang: R.planShort });
       var extra = R.addons.filter(function (a) { return a.on && !a.up; }).map(function (a) { return a.name; });
