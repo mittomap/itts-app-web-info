@@ -110,7 +110,7 @@ const CLIPS = {
       await p.waitForTimeout(700);
       await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 });
       await p.waitForTimeout(500);
-      if (await p.locator('[data-ex=APTIS][aria-pressed=true]').count() === 0) throw new Error('APTIS: app chưa chuyển sang APTIS');
+      if (await p.locator('[data-ex=APTIS]:is([aria-pressed=true],[aria-current=page])').count() === 0) throw new Error('APTIS: app chưa chuyển sang APTIS');
       await p.locator('a', { hasText: 'Vào thi' }).first().click(); await p.waitForTimeout(1200);
       await mockRun(p, r);
     }
@@ -148,7 +148,7 @@ const CLIPS = {
       await p.waitForTimeout(700);
       await p.locator('[data-ex=APTIS]').first().click({ timeout: 5000 });
       await p.waitForTimeout(500);
-      if (await p.locator('[data-ex=APTIS][aria-pressed=true]').count() === 0) throw new Error('APTIS: app chưa chuyển sang APTIS');
+      if (await p.locator('[data-ex=APTIS]:is([aria-pressed=true],[aria-current=page])').count() === 0) throw new Error('APTIS: app chưa chuyển sang APTIS');
       await p.locator('a', { hasText: 'Vào thi' }).first().click(); await p.waitForTimeout(1200);
       await mockRun(p, r);
     }

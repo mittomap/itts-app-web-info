@@ -260,7 +260,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
         await p.addStyleTag({ content: HIDE });
         try {
           /* Từ 16/12/2026 app chỉ hiện kỳ thi học viên đã mua (A.myExams); tài khoản mẫu chỉ có VSTEP nên phải cho học viên mẫu có thêm khóa APTIS B1,
-             lúc đó Thi thử có hàng chọn kỳ thi, Luyện tập có tab kho đề (đều mang data-ex; tab đang mở là aria-current=page). Không bấm được thì DỪNG (ảnh APTIS sẽ trùng ảnh VSTEP) */
+             lúc đó Thi thử, Luyện tập có tab theo kỳ thi (mang data-ex; tab đang mở là aria-current=page). Không bấm được thì DỪNG (ảnh APTIS sẽ trùng ảnh VSTEP) */
           /* App nhớ kỳ thi xem lần trước (ảnh thi-thu-aptis vừa chọn APTIS): bấm lại VSTEP, không thì ảnh VSTEP ra màn APTIS */
           if (act === 'vstep') { const b = p.locator('[data-ex=VSTEP]').first(); if (await b.count()) { await b.click({ timeout: 5000 }); await p.waitForTimeout(500); if (await p.locator('[data-ex=VSTEP]:is([aria-pressed=true],[aria-current=page])').count() === 0) throw new Error('VSTEP: đã bấm nhưng app chưa chuyển sang VSTEP ở ' + route); } }
           if (act === 'aptis') {
