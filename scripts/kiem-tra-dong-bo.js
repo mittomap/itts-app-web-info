@@ -25,7 +25,7 @@ async function run(log = console.log) {
 
   /* 2. Link từ web sang app */
   const ND = json('src/noi-dung.json', {}), appUrl = String((ND.settings || {}).appUrl || '').replace(/\/?$/, '/');
-  const TRANG = ['index.html', 'vstep', 'aptis', 'toeic', 'chinh-sach-bao-mat', 'thanh-vien-dac-biet', 'landing'].flatMap((d) => { const f = path.join(ROOT, d); return /\.html$/.test(d) ? [f] : di(f).filter((x) => /\.html$/.test(x)); }).filter((f) => fs.existsSync(f));
+  const TRANG = ['index.html', 'vstep', 'aptis', 'toeic', ...require('./chinh-sach-ds.js').slugs(), 'thanh-vien-dac-biet', 'landing'].flatMap((d) => { const f = path.join(ROOT, d); return /\.html$/.test(d) ? [f] : di(f).filter((x) => /\.html$/.test(x)); }).filter((f) => fs.existsSync(f));
   const gomLink = '/mnt/project-files/trang-link/index.html', gom = fs.existsSync(gomLink) ? fs.readFileSync(gomLink, 'utf8') : '';
   { const D = new Map(), them = (h, noi) => { const x = h.replace(/&amp;/g, '&').replace(/[?&].*$/, ''); if (/^#\/[\w\/-]+$/.test(x) && !/^#\/(admin|mentor|huong-dan)(\/|$)/.test(x)) D.set(x, (D.get(x) || new Set()).add(noi)); };
     const sangApp = new RegExp(appUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:index\\.html)?((?:#\\/)?[\\w\\/-]*)', 'g');

@@ -17,7 +17,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const FAKE_API = (u) => /\/api\/me/.test(u) ? { user: { id: 'u1', username: 'admin', name: 'Kiểm tra', role: 'admin', mustChange: false } }
   : /\/api\/content/.test(u) ? { draft: null, published: null, live: null, versions: [] }
   : /\/api\/leads/.test(u) ? { leads: [] } : /\/api\/users/.test(u) ? { users: [] } : { ok: true };
-const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'toeic/index.html', 'chinh-sach-bao-mat/index.html'].filter((p) => !/^(vstep|aptis|toeic)\//.test(p) || require('fs').existsSync(require('path').join(__dirname, '..', p))); /* kỳ thi đang ẩn thì không có trang */
+const PAGES = ['index.html', 'vstep/index.html', 'aptis/index.html', 'toeic/index.html', ...require('./chinh-sach-ds.js').slugs().map((x) => x + '/index.html')].filter((p) => !/^(vstep|aptis|toeic)\//.test(p) || require('fs').existsSync(require('path').join(__dirname, '..', p))); /* kỳ thi đang ẩn thì không có trang */
 /* Landing quảng cáo (Quản trị web › Landing quảng cáo): lấy đúng các landing vừa dựng trong thư mục landing/.
    Kiểm không lỗi JS, có form gửi /api/leads, noindex, không bánh răng, không tràn ngang; rồi kiểm khung xem trước trong Quản trị web. */
 const LDIR = path.join(ROOT, 'landing');
@@ -45,6 +45,8 @@ srv.listen(0, async () => {
   check(dl.status === 0, 'đo lường (GTM, GA4) khớp với nút, form của web');
   /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
+  /* 7 trang chính sách khớp app (docs/chinh-sach.md) */
+  fail += require('./kiem-tra-chinh-sach.js').run(console.log, require('path').join(__dirname, '../../itts-appweb')).fail;
   /* Câu chữ nghe tự nhiên: chặn các câu cũ đã loại (docs/giong-van.md) */
   fail += require('./kiem-tra-cau-chu.js').run(console.log).fail;
   /* Đổi một nơi thì mọi nơi đổi theo: link web sang app, tên gọi cũ, giá và số buổi, ảnh cũ (cần repo app đặt cạnh hoặc _app) */

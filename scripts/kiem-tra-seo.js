@@ -100,7 +100,7 @@ function run(log) {
   /* Sitemap: đúng các trang cho lập chỉ mục (trừ SITEMAP_SKIP trong render.js), mỗi dòng có file thật */
   const sm = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
-  const skip = (/SITEMAP_SKIP\s*=\s*\[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, 'scripts/render.js'), 'utf8')) || ['', ''])[1].match(/'[^']*'|"[^"]*"/g) || [];
+  const skip = require('./chinh-sach-ds.js').slugs().map((x) => `'${x}/'`); /* trang chính sách: Google đọc được, không đẩy lên sitemap */
   const skipped = skip.map((s) => s.slice(1, -1).replace(/^\//, '').replace(/index\.html$/, ''));
   const want = indexable.filter((u) => !skipped.includes(u.slice(ORIGIN.length + 1)));
   const lost = want.filter((u) => !locs.includes(u)), extra = locs.filter((u) => !want.includes(u));

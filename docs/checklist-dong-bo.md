@@ -81,7 +81,8 @@ Thói quen ngoài lần đẩy: dùng Chrome của anh (khi được phép) thì
 | **Tài trợ thành viên** (`server/tai-tro.js`, `assets/tai-tro/`, `assets/admin/tai-tro.*`) | Đổi dạng trả lời của `/api/tai-tro` thì sửa `src/js/afi.js` và máy chủ giả `scripts/web-tai-tro-gia.js` của repo app; đổi chữ thì cả `src/tai-tro-chu.js` lẫn `taiTro.text`; đổi thứ lưu về học viên thì sửa `privacy` | `node scripts/tai-tro-test.js`; đi thử từ web sang app (`docs/luong/tai-tro.md`) |
 | **Máy chủ `server/`, bảng database** | Bảng mới tiền tố `web_`, thêm vào `LEAK` trong `dong-goi.js`, README "Máy chủ API"; `docs/bao-mat.md` nếu đụng đăng nhập | `TEST_DATABASE_URL=... node scripts/api-test.js` |
 | **Địa chỉ app** | Chỉ ô `settings.appUrl`; CSP `vercel.json` do `build.js` ghi; `docs/bao-tri.md` mục 7 | `kiem-tra.js` (CSP có gốc app, mọi link mở app trỏ đúng) |
-| **Mã đo lường, xác minh Google / Bing** | Chính sách bảo mật mục 1 tự ghi công cụ đang dùng (kiểm lại); không xóa mã xác minh đang dùng | xem `/chinh-sach-bao-mat/` |
+| **Giá, hoàn tiền, thời hạn, số thiết bị, tài khoản nhận tiền, máy chủ, dữ liệu thu thập** | 7 trang chính sách, hợp đồng trong app, tờ khai Sở Công Thương: tra bảng nối ở [chinh-sach.md](chinh-sach.md) | `node scripts/kiem-tra-chinh-sach.js` |
+| **Mã đo lường, xác minh Google / Bing** | Chính sách bảo mật ghi công cụ đo lường đang dùng (kiểm lại); không xóa mã xác minh đang dùng | xem `/chinh-sach-bao-mat/` |
 | **Workflow, phút GitHub Actions** | `docs/bao-tri.md` mục 8 (giữ miễn phí); không in bí mật ra nhật ký (repo công khai) | |
 | **Anh báo lỗi / góp ý ở một chỗ** | Tìm nguyên nhân gốc, rà web, Quản trị web, landing, app, fanpage cùng loại; thiết kế thì đúc vào docs/10 repo app | báo cáo ghi đã rà những đâu |
 
@@ -110,6 +111,6 @@ Lệnh: `node scripts/kiem-tra-fanpage.js` (chỉ đọc; cần quyền đọc G
 
 ## Chính sách bảo mật theo dữ liệu app gửi (22/12/2026)
 
-App thêm chỗ gửi dữ liệu của học viên lên máy chủ (nộp bài, đơn chuyển khoản, mã tài trợ, Hỏi Mentor...) thì cùng lần đó sửa `privacy` trong `src/noi-dung.json`: mục 3 (gửi gì, lúc nào, ai xem), mục 6 (bên lưu), mục 7 (lưu bao lâu). Đối chiếu với mã máy chủ trong `scripts/apps-script/` của app, không viết theo trí nhớ.
+App thêm chỗ gửi dữ liệu của học viên lên máy chủ (nộp bài, đơn chuyển khoản, mã tài trợ, Hỏi Mentor...) thì cùng lần đó sửa Chính sách bảo mật (Quản trị web › Chính sách, hoặc `policies` trong `src/noi-dung.json`): dữ liệu thu, bên nhận, thời hạn lưu; tra [chinh-sach.md](chinh-sach.md). Đối chiếu với mã máy chủ trong `scripts/apps-script/` của app, không viết theo trí nhớ.
 
 Tự chạy `sync-from-app.js` bằng tay thì chạy luôn `node scripts/record-clips.js ../itts-appweb`: đẩy lên kèm dữ liệu app mới nhất thì workflow coi là đã đồng bộ và KHÔNG quay lại clip.

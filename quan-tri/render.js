@@ -152,7 +152,7 @@
     const setVars = (ex) => {
       HASTRY = false;
       const s = ex ? ST[ex] : ALL;
-      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, openSes: openSes(ex ? [ex] : null), practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth: perMonthOf(ex || ''), hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || EXTX('hay'), exList: EXS.join(', '), exAnd: EXTX('và'), titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? sellOf(ex).map((c) => (MO ? stageOf(c) : c.name)).join(', ') : '', goalNames: ex ? goalsOf(ex).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/' }; { const L = ex ? byExam(ex) : D.courses, v = L.length && L.every((c) => +c.minsText && c.minsText === L[0].minsText) ? +L[0].minsText : 0; VARS.minsLen = v && v % 60 === 0 ? v / 60 + ' giờ' : ''; }
+      VARS = { brand: CT.brand || 'The Tutors', courses: s.courses, sessions: s.sessions, openSes: openSes(ex ? [ex] : null), practice: s.practice, mocks: s.mocks, mins: ex ? mR(byExam(ex)) : minsTx, perMonth: perMonthOf(ex || ''), hotline: hotlineText, zalo: zaloText, ex: ex || '', exOr: ex || EXTX('hay'), exList: EXS.join(', '), exAnd: EXTX('và'), titles: (D.titles || []).length, branches: (CT.branches || []).length, courseNames: ex ? sellOf(ex).map((c) => (MO ? stageOf(c) : c.name)).join(', ') : '', goalNames: ex ? goalsOf(ex).join(', ') : '', privacy: PRE + 'chinh-sach-bao-mat/', dieukhoan: PRE + 'dieu-khoan-su-dung/', hoantien: PRE + 'chinh-sach-hoan-tien/' }; { const L = ex ? byExam(ex) : D.courses, v = L.length && L.every((c) => +c.minsText && c.minsText === L[0].minsText) ? +L[0].minsText : 0; VARS.minsLen = v && v % 60 === 0 ? v / 60 + ' giờ' : ''; }
       { const bn = (D.buddies || []).map((b) => b.name); VARS.buddyCount = ['', 'một', 'hai', 'ba', 'bốn', 'năm'][bn.length] || bn.length; VARS.buddyNames = bn.length > 1 ? bn.slice(0, -1).join(', ') + ' và ' + bn[bn.length - 1] : bn[0] || ''; }
       /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00" (+ phòng có giờ riêng, vd. "Phòng đặc biệt mở thêm 12:00–15:00, 20:00–22:00"), {mentorTurn} = số phút mỗi lượt */
       { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.trialSes = D.trialSes == null ? 1 : D.trialSes; { const GT = D.guestTry || {}; VARS.luyenThu = GT.practice == null ? 1 : GT.practice; VARS.thiThuThu = GT.mocks == null ? 1 : GT.mocks; } VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
@@ -875,16 +875,17 @@ ${body}
 </main>
 <footer class="foot${lean ? ' lan-foot' : ''}">
   <div class="wrap">
-    ${lean ? `<div class="lan-fl"><img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy"><p><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> <a href="tel:${hotline}" data-track="call">${telLabel}</a> <a href="${pre}"${K('ui.toWeb')}>${T(U('ui.toWeb', 'Trang web The Tutors'))}</a> <a href="${pre}chinh-sach-bao-mat/">Chính sách bảo mật</a></p></div>` : `<div class="cols">
+    ${lean ? `<div class="lan-fl"><img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy"><p><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> <a href="tel:${hotline}" data-track="call">${telLabel}</a> <a href="${pre}"${K('ui.toWeb')}>${T(U('ui.toWeb', 'Trang web The Tutors'))}</a> ${POLICIES().map((x) => `<a href="${pre}${x.slug}/">${T(x.name)}</a>`).join(' ')}</p></div>` : `<div class="cols">
       <div>
         <img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
       <div><h2${K('footer.colCourses')}>${T(U('footer.colCourses', 'Khóa học'))}</h2><ul>${EXS.map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()] || 'Luyện thi ' + x)} ${esc(MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${PRE_LAUNCH ? '' : `<li><a href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')}</a></li>`}</ul></div>
-      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></li>`).join('')}<li><a href="${pre}chinh-sach-bao-mat/">${UT('privacy.link', 'Chính sách bảo mật')}</a></li></ul></div>
+      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></li>`).join('')}</ul></div>
+      <div class="f-cs"><h2${K('policies.nav')}>${T(U('policies.nav', 'Chính sách'))}</h2><ul>${POLICIES().map((x) => `<li><a href="${pre}${x.slug}/">${T(x.name)}</a></li>`).join('')}</ul></div>
     </div>`}
     <div class="legal">
-      <p>© ${new Date().getFullYear()} ${esc(CT.company)}.</p>
+      <p>© ${new Date().getFullYear()} ${esc(CT.company)}.${U('footer.biz', '') ? ` <span${K('footer.biz')}>${T(F.biz)}</span>` : ''}</p>
       <p${K('footer.legal')}>${T(F.legal)}</p>${hasTrack() && !env.edit ? `<p><button type="button" class="ck-open" data-ck-open${K('cookie.open')}>${T(U('cookie.open', 'Cài đặt cookie'))}</button></p>` : ''}
     </div>
   </div>
@@ -1082,42 +1083,42 @@ ${on('dang-ky') ? endBlock(ex, '') : ''}`;
         body, ld: [courseLd(ex)].concat(phimLd(ex, ex.toLowerCase()), faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
     }
 
-    /* ---------- Chính sách bảo mật: tự viết theo cài đặt (form, mã đo lường) để luôn đúng sự thật ---------- */
-    function privacy() {
-      PRE = '../'; PG = 'home'; setVars('');
-      const lf = C.leadForm || {};
-      /* Chữ cố định của chính sách sửa ở Quản trị web › Trang › Chính sách bảo mật ({company} = tên công ty trong app). Mục 1 vẫn tự viết theo cài đặt (form, mã đo lường) để luôn đúng sự thật */
-      const PV = (k, d) => T(String(U('privacy.' + k, d)).replace(/\{company\}/g, CT.company || ''));
-      const PK = (k) => K('privacy.' + k);
-      const tools = [gtmId() && 'Google Tag Manager', A.ga4 && 'Google Analytics', A.googleAds && 'Google Ads', A.metaPixel && 'Meta Pixel (Facebook)', A.tiktokPixel && 'TikTok Pixel'].filter(Boolean);
-      const body = `<div class="wrap"><nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${P(String(U('privacy.h1', 'Chính sách bảo mật')).replace(/\{company\}/g, CT.company || ''))}</span></nav>
+    /* ---------- Các trang chính sách (28/12/2026): chữ ở policies.list, sửa ở Quản trị web › Trang › Chính sách. Đối chiếu từng ý với app, web: docs/chinh-sach.md ----------
+       body là chữ thường: "## " tiêu đề, "### " tiêu đề nhỏ, "- " gạch đầu dòng, "1. " đánh số, "| a | b |" bảng (dòng "|---|" sau dòng đầu = hàng tên cột, " // " = xuống dòng trong ô) */
+    const POLICIES = () => (U('policies.list', []) || []).map((x, i) => Object.assign({ i }, x)).filter((x) => /^[a-z0-9-]+$/.test(x.slug || ''));
+    const NGAY = () => String(U('policies.date', '')).trim();
+    function policyVars() {
+      const g = (x) => ((D.ban && D.ban.tutor && D.ban.tutor.rows) || []).find((r) => r.exam === 'VSTEP' && r.goal === x) || {}, b1 = g('B1'), pay = D.pay || {}, p1 = +b1.p1 || 0, p10 = +b1.p10 || 0;
+      Object.assign(VARS, { company: CT.company || '', email: CT.email || '', hotline: CT.hotline || '', hotlineSo: hotline, zalo: CT.zalo || '', ngay: NGAY(), nganHang: pay.bankName || '', soTaiKhoan: pay.accountNo || '', gia1: vnd(p1), gia10: vnd(p10), giaDaHoc: vnd(p1 * 3), giaHoan: vnd(p10 - p1 * 3), gia1B2: vnd(+g('B2').p1 || 0) });
+    }
+    const policyBody = (t) => {
+      const out = [], L = String(t || '').split('\n').map((x) => x.trim()), cell = (x) => x.split(' // ').map(T).join('<br>');
+      for (let i = 0; i < L.length; i++) {
+        const l = L[i], gom = (re) => { const r = []; while (i < L.length && re.test(L[i])) r.push(L[i++]); i--; return r; };
+        if (!l) continue;
+        if (l.startsWith('### ')) out.push(`<h3>${T(l.slice(4))}</h3>`);
+        else if (l.startsWith('## ')) out.push(`<h2>${T(l.slice(3))}</h2>`);
+        else if (l.startsWith('- ')) out.push(`<ul>${gom(/^- /).map((x) => `<li>${T(x.slice(2))}</li>`).join('')}</ul>`);
+        else if (/^\d+\. /.test(l)) out.push(`<ol>${gom(/^\d+\. /).map((x) => `<li>${T(x.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`);
+        else if (l[0] === '|') {
+          const r = gom(/^\|/), h = /^\|\s*-{3}/.test(r[1] || ''), o = (x) => x.replace(/^\||\|$/g, '').split(' | ').map((y) => y.trim());
+          out.push(`<table class="pol-tb">${h ? `<thead><tr>${o(r[0]).map((x) => `<th scope="col">${T(x)}</th>`).join('')}</tr></thead>` : ''}<tbody>${r.slice(h ? 2 : 0).map((x) => { const c = o(x); return `<tr><th scope="row">${cell(c[0])}</th>${c.slice(1).map((y) => `<td>${cell(y)}</td>`).join('')}</tr>`; }).join('')}</tbody></table>`);
+        } else out.push(`<p>${T(l)}</p>`);
+      }
+      return out.join('\n');
+    };
+    function policyPage(X) {
+      PRE = '../'; PG = 'home'; setVars(''); policyVars();
+      const k = 'policies.list.' + X.i;
+      const body = `<div class="wrap"><nav class="crumb" aria-label="Đường dẫn"><a href="../">Trang chủ</a><span aria-hidden="true">›</span><span aria-current="page">${P(X.name)}</span></nav>
+<div class="pol">
+<nav class="pol-nav" aria-label="${P(U('policies.nav', 'Chính sách'))}">${POLICIES().map((y) => `<a href="../${y.slug}/"${y.slug === X.slug ? ' aria-current="page"' : ''}>${T(y.name)}</a>`).join('')}</nav>
 <article class="doc card">
-<div class="eyebrow"${PK('updated')}>${PV('updated', 'Cập nhật ngày {ngay}').replace(/\{ngay\}/g, today.split('-').reverse().join('/'))}</div>
-<h1${PK('h1')}>${PV('h1', 'Chính sách bảo mật')}</h1>
-<p${PK('intro')}>${PV('intro', 'Trang này nói rõ website giới thiệu app ITTs và app học ITTs thu thập thông tin gì, dùng vào việc gì và bạn có quyền gì. Đơn vị chịu trách nhiệm: {company} (sau đây gọi là “trung tâm”).')}</p>
-<h2${PK('s1h')}>${PV('s1h', '1. Website này thu thập gì')}</h2>
-<p${PK('s1')}>${PV('s1', 'Website không có tài khoản. Thông tin cá nhân chỉ được nhập khi bạn tự điền form Đăng ký tư vấn.')}</p>
-<ul>
-<li>Form Đăng ký tư vấn (ở cuối trang và trong cửa sổ đăng ký) gồm họ tên, số điện thoại, ${MO ? 'kỳ thi, đầu ra, số tháng bạn chọn (giá, ưu đãi đang áp dụng)' : 'kỳ thi, khóa hoặc gói bạn chọn (thời hạn, giá, ưu đãi đang áp dụng)'}, mã giới thiệu nếu bạn nhập, việc bạn đã có gói học hay đang là học viên The Tutors (nếu bạn đánh dấu), bậc cần đạt, thời gian dự kiến thi và ghi chú. ${S.domain ? `Khi bấm Gửi, thông tin này cùng trang và nút bạn bấm, nguồn quảng cáo (nếu có), địa chỉ IP và thời điểm gửi được lưu vào máy chủ của website (đặt tại Vercel, cơ sở dữ liệu PostgreSQL)${/script\.google\.com/.test(lf.endpoint || '') ? ' và một bản sao trong bảng tính Google Sheets của trung tâm' : ''}. Chỉ nhân viên tư vấn và người quản trị có tài khoản mới xem được, để liên hệ lại với bạn.` : lf.endpoint ? `Khi bấm Gửi, thông tin này cùng trang và nút bạn bấm, nguồn quảng cáo (nếu có) và thời điểm gửi được chuyển tới ${/script\.google\.com/.test(lf.endpoint) ? 'bảng tính Google Sheets của trung tâm' : 'dịch vụ nhận form mà trung tâm dùng'} để tư vấn viên liên hệ lại.` : 'Hiện form không gửi dữ liệu lên máy chủ nào: khi bấm Gửi, trang chép nội dung vào bộ nhớ tạm của máy bạn và mở Zalo của trung tâm để bạn tự dán và gửi.'}</li>
-<li>Công cụ Lập lộ trình thử, Quy đổi điểm và bài Làm thử chạy ngay trên trình duyệt của bạn, không gửi gì đi.</li>
-${S.rememberBuddy === false ? '' : '<li>Lựa chọn bạn đồng hành bạn bấm trên trang được lưu trong trình duyệt của bạn (localStorage) để lần sau trang hiện đúng bạn đồng hành đó. Thông tin này không gửi đi đâu.</li>'}
-${tools.length ? `<li>Trang có dùng công cụ đo lường quảng cáo: ${tools.join(', ')}. Các công cụ này có thể đặt cookie và ghi nhận lượt xem trang, lượt bấm nút liên hệ, nguồn quảng cáo đưa bạn tới. Trung tâm chỉ dùng số liệu tổng hợp để biết quảng cáo nào hiệu quả, không dùng để nhận diện từng người.</li>` : '<li>Hiện website không gắn công cụ đo lường hay quảng cáo nào và không đặt cookie. Nếu sau này có gắn, mục này sẽ ghi rõ tên công cụ.</li>'}
-<li>Phông chữ, hình ảnh và mã của trang${tools.length ? ' (trừ các công cụ đo lường nêu trên)' : ''} đều tải từ chính máy chủ của website, riêng tệp giá ưu đãi tải từ máy chủ của app học (GitHub Pages); như mọi trang web, máy chủ lưu trữ có thể ghi nhận địa chỉ IP kỹ thuật khi trình duyệt tải trang.</li>
-</ul>
-<h2${PK('s2h')}>${PV('s2h', '2. Khi bạn liên hệ trung tâm')}</h2>
-<p${PK('s2')}>${PV('s2', 'Khi bạn gửi form đăng ký, gọi hotline, nhắn Zalo hoặc gửi email, trung tâm nhận được những gì bạn chủ động cung cấp (tên, số điện thoại, nhu cầu học). Thông tin này chỉ dùng để tư vấn khóa học, hướng dẫn đăng ký và hỗ trợ trong quá trình học; không bán hay chia sẻ cho bên khác vì mục đích quảng cáo.')}</p>
-<h2${PK('s3h')}>${PV('s3h', '3. Dữ liệu trong app học')}</h2>
-<p${PK('s3')}>${PV('s3', 'Ở bản hiện tại, tiến độ học, câu sai, bài làm dở, ghi âm luyện nói và các lựa chọn của bạn được lưu trên trình duyệt của chính máy bạn đang học, không gửi lên máy chủ. Xóa dữ liệu trình duyệt hoặc đổi máy thì dữ liệu này không còn. Khi app có tài khoản và đồng bộ dữ liệu, chính sách này sẽ được cập nhật trước khi áp dụng.')}</p>
-<h2${PK('s4h')}>${PV('s4h', '4. Quyền của bạn')}</h2>
-<ul>
-${((U('privacy.s4', []) || []).length ? U('privacy.s4', []) : ['Yêu cầu trung tâm cho biết, sửa hoặc xóa thông tin bạn đã cung cấp khi liên hệ.', 'Rút lại đồng ý nhận tư vấn bất cứ lúc nào bằng cách nhắn hoặc gọi số bên dưới.', 'Tự xóa dữ liệu app và lựa chọn trên website bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.']).map((t, i) => `<li${PK('s4.' + i)}>${T(String(t).replace(/\{company\}/g, CT.company || ''))}</li>`).join('')}
-</ul>
-${(U('privacy.extra', null) || []).map((x, i) => !x || !(x.h || x.p) ? '' : `<h2${PK('extra.' + i + '.h')}>${T(x.h || '')}</h2><p${PK('extra.' + i + '.p')}>${T(String(x.p || '').replace(/\{company\}/g, CT.company || ''))}</p>`).join('\n')}
-<h2${PK('s5h')}>${PV('s5h', '5. Liên hệ về dữ liệu cá nhân')}</h2>
-<p>${esc(CT.company)}<br><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a> · <a href="tel:${hotline}" data-track="call">${telLabel}</a> · ${PV('mailLabel', 'Email:')} <a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></p>
-<p class="muted" style="font-size:14px;margin-top:24px"${PK('foot')}>${PV('foot', 'Trung tâm xử lý dữ liệu cá nhân theo quy định hiện hành của Việt Nam về bảo vệ dữ liệu cá nhân. Khi chính sách thay đổi, ngày cập nhật ở đầu trang sẽ đổi theo.')}</p>
-</article></div>`;
-      return layout({ slug: 'chinh-sach-bao-mat/', navKey: 'privacy', title: String(U('privacy.seoTitle', 'Chính sách bảo mật | The Tutors')).replace(/\{company\}/g, CT.company || ''), desc: String(U('privacy.seoDesc', 'Website và app ITTs thu thập thông tin gì, dùng vào việc gì, lưu ở đâu và quyền của bạn với dữ liệu cá nhân.')).replace(/\{company\}/g, CT.company || ''), body, ld: [crumbLd([['Trang chủ', site], [fill(String(U('privacy.h1', 'Chính sách bảo mật')).replace(/\{company\}/g, CT.company || '')), site + 'chinh-sach-bao-mat/']])] });
+<div class="eyebrow"${K('policies.updated')}>${T(U('policies.updated', 'Có hiệu lực từ {ngay}'))}</div>
+<h1${K(k + '.h1')}>${T(X.h1 || X.name)}</h1>
+<div${K(k + '.body')}>${policyBody(X.body)}</div>
+</article></div></div>`;
+      return layout({ slug: X.slug + '/', navKey: 'policy', title: P(X.seoTitle || X.name), desc: P(X.seoDesc || ''), body, ld: [crumbLd([['Trang chủ', site], [fill(X.name), site + X.slug + '/']])] });
     }
 
     function notFound() {
@@ -1277,7 +1278,7 @@ ${lanEnd(ex)}`;
       VARS.fastTrackP = ft && full ? `Khóa ${ft.name} rút gọn còn ${ft.sessions} bài (khóa ${full.name} đầy đủ ${full.sessions} bài), hợp với người đã có nền khá và cần thi sớm.` : 'Bạn bắt đầu từ chặng hợp với trình độ, tư vấn viên sẽ giúp bạn chọn.';
       return layout({ slug: `landing/${slug}/`, navKey: 'landing-' + slug, lean: true, exam: ex, ogOwn: lv('ogImage'), ogImg: HV['assets/img/' + ogLan(slug) + '.jpg'] ? ogLan(slug) : ex ? 'og-' + ex.toLowerCase() : 'og-trang-chu', og: ogSpec(ogLan(slug), Object.fromEntries(OG_KEYS.map((k) => [k, lv(k)])), Object.assign({ ogH: lv('h1') }, OG_SHOT[LS](ex ? ex.toLowerCase() : ''))), title: fill(lv('seoTitle')), desc: fill(lv('seoDesc')), body: lanVideo(LAN_FN[LS](ex), slug, ex) }).replace(LS === 'nhanh' ? /(<a class="btn b-f cta") href="[^"]*" target="_blank" rel="noopener" data-pop / : /$^/, '$1 href="#dang-ky-nhanh" '); /* mẫu Đăng ký nhanh: nút đầu trang cuộn tới form đầu trang, không mở popup khác */
     };
-    const pages = { 'index.html': home(), ...Object.fromEntries(EXS.map((e) => [e.toLowerCase() + '/index.html', examPage(e)])), 'chinh-sach-bao-mat/index.html': privacy(), '404.html': notFound() };
+    const pages = { 'index.html': home(), ...Object.fromEntries(EXS.map((e) => [e.toLowerCase() + '/index.html', examPage(e)])), ...Object.fromEntries(POLICIES().map((x) => [x.slug + '/index.html', policyPage(x)])), '404.html': notFound() };
     /* Landing đang tắt vẫn dựng trong khung xem trước của Quản trị web (env.edit) để sửa trước khi bật */
     LANS().forEach(([X, i, slug]) => { if (X.on !== false || env.edit) pages[`landing/${slug}/index.html`] = landing(X, i, slug); });
     /* Sitemap tự lập mỗi lần dựng (17/12/2026): mọi trang .../index.html cho Google lập chỉ mục (không có noindex) đều vào sitemap, trang mới thêm cũng tự vào.
@@ -1285,13 +1286,15 @@ ${lanEnd(ex)}`;
        Ngày sửa (lastmod) do build.js ghi theo lúc nội dung trang thật sự đổi (src/sitemap-ngay.json), không phải ngày dựng. */
     /* settings.googleOn (Quản trị web › Liên kết và form › Hiện trên Google, anh chốt chặn tới lúc mở bán 23/12/2026): khác true thì mọi trang noindex, thiếu khóa cũng là chặn.
        Lúc chặn, sitemap và robots.txt VẪN để như thường: Google phải vào đọc được trang thì mới thấy noindex mà gỡ khỏi kết quả tìm kiếm. */
-    const SITEMAP_SKIP = ['chinh-sach-bao-mat/'];
+    const SITEMAP_SKIP = POLICIES().map((x) => x.slug + '/');
     const smUrls = Object.keys(pages).filter((f) => /(^|\/)index\.html$/.test(f) && !/^landing\//.test(f)).map((f) => f.replace(/index\.html$/, '')).filter((u) => !SITEMAP_SKIP.includes(u)).sort((a, b) => a.split('/').length - b.split('/').length || a.localeCompare(b));
     const smDate = env.sitemapDates || {};
     pages['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${smUrls.map((u) => `  <url><loc>${site}${u}</loc>${smDate[u] ? `<lastmod>${smDate[u]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
     /* Không ghi đường dẫn trang quản trị vào robots.txt (ghi vào là chỉ chỗ cho người dò). Trang quản trị tự chặn lập chỉ mục bằng noindex. */
     pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}sitemap.xml\n`;
-    return { pages, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
+    setVars(''); policyVars(); PRE = site;
+    const policies = { date: NGAY(), pages: POLICIES().map((x) => ({ slug: x.slug, name: x.name, h1: x.h1, html: policyBody(x.body).replace(/href="\.\.\//g, 'href="' + site) })) };
+    return { pages, policies, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
   render.LAN_STYLE = LAN_STYLE; render.LAN_STYLE_D = LAN_STYLE_D; render.LAN_DEF = LAN_DEF;

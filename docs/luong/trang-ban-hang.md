@@ -162,6 +162,7 @@ Thêm kỳ thi thứ 4: app có khóa trên `main` đã build; thêm `exams.<K�
 | Kiểu dáng | README "Thiết kế" + `docs/10-nguyen-tac-hien-thi.md` của repo app |
 | Landing quảng cáo | `docs/landing-quang-cao.md` |
 | Hiệu ứng tương tác (hover, nhấn, đang gửi, popup), popup Chi tiết khóa, clip minh họa quay từ app (dùng ở đâu, tự quay lại khi app đổi) | `docs/hieu-ung.md` |
+| **7 trang chính sách**, cột Chính sách ở chân trang, chữ của hợp đồng trong app; đổi điều gì phải xem chỗ nào | `docs/chinh-sach.md` |
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
 
 Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: `luong/seo-do-luong-fanpage.md`.

@@ -235,7 +235,7 @@ jobs:
           sleep 15
           LANDS=$(ls -d landing/*/ 2>/dev/null | tr '\n' ' ')  # landing đang bật, lấy từ bản vừa dựng (Quản trị web › Landing quảng cáo)
           EXS=$(ls -d vstep/ aptis/ toeic/ 2>/dev/null | tr '\n' ' ')  # kỳ thi đang hiện (admin app ẩn kỳ thi nào thì không có trang đó)
-          for p in "" $EXS chinh-sach-bao-mat/ $LANDS sitemap.xml robots.txt; do
+          for p in "" $EXS $(node -p "require('./scripts/chinh-sach-ds.js').slugs().map(x=>x+'/').join(' ')") $LANDS sitemap.xml robots.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/$p")
             echo "$code https://$DOMAIN/$p"
             [ "$code" = "200" ] || { echo "::error::https://$DOMAIN/$p trả về $code"; exit 1; }

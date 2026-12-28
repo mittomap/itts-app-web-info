@@ -151,10 +151,10 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       mentor: { rows: A.mentorModes().map((m) => A.mentorPk(A.mentorIdOf(m[0], 1))).filter(Boolean).map((m) => ({ id: m.id, unit: m.unit, months: m.months, name: m.name, sub: m.sub, price: m.price, tam: m.tam })) },
       /* Cách bán (app: src/js/data/ban.js): chiến dịch ưu đãi (site.js tự bật tắt theo ngày, giờ Việt Nam), học 1-1, chữ dùng chung với app */
       ban: { camps: (A.CAMPS || []).filter((c) => c && c.on !== false), tx: Object.fromEntries(Object.entries(A.UI_TEXT || {}).filter(([k]) => /^(camp[A-Z]|giaTam$|packNote|packOther|whyPromoCamp|moBetter$|moSame$|moNeedLow$|mtKem)/.test(k))),
-        tutor: A.tutorRows && A.tutorRows().length ? { tam: !!A.TUTOR.tam, title: A.TUTOR.title, sub: A.tutorTx(A.TUTOR.sub), btn: A.TUTOR.btn, rows: A.tutorRows().filter((g) => !OFF.includes(g.exam)).map((g) => ({ exam: g.exam, goal: g.goal || '', first: +g.first || 0 /* lời khuyên ở form tư vấn đọc giá buổi đầu */, muc: A.tutorMuc(g), ask: A.tutorTx(A.TUTOR.ask, g) })) } : null },
+        tutor: A.tutorRows && A.tutorRows().length ? { tam: !!A.TUTOR.tam, title: A.TUTOR.title, sub: A.tutorTx(A.TUTOR.sub), btn: A.TUTOR.btn, rows: A.tutorRows().filter((g) => !OFF.includes(g.exam)).map((g) => ({ exam: g.exam, goal: g.goal || '', first: +g.first || 0, p1: +g.p1 || 0, p10: +g.p10 || 0 /* trang chính sách hoàn tiền tính ví dụ theo giá này */ /* lời khuyên ở form tư vấn đọc giá buổi đầu */, muc: A.tutorMuc(g), ask: A.tutorTx(A.TUTOR.ask, g) })) } : null },
       /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
       uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
-      contact: A.CONTACT, buddies,
+      contact: A.CONTACT, pay: { bankName: (A.PAYMENT || {}).bankName || '', accountNo: (A.PAYMENT || {}).accountNo || '' } /* trang Giá và thanh toán */, buddies,
       /* Module mua thêm, bỏ module đang tạm khóa (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
       modules: Object.values(A.MODULES || {}).filter((m) => !m.tam).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
       moduleDiscount: '10%', 

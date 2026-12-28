@@ -28,7 +28,7 @@ function video() {
 }
 
 async function pages() {
-  for (const [p, must] of [['', 'VSTEP'], ['vstep/', 'VSTEP'], ['aptis/', 'APTIS'], ['toeic/', 'TOEIC'], ['chinh-sach-bao-mat/', ''], ['sitemap.xml', 'urlset'], ['robots.txt', 'Sitemap']]) {
+  for (const [p, must] of [['', 'VSTEP'], ['vstep/', 'VSTEP'], ['aptis/', 'APTIS'], ['toeic/', 'TOEIC'], ...require('./chinh-sach-ds.js').slugs().map((x) => [x + '/', '']), ['sitemap.xml', 'urlset'], ['robots.txt', 'Sitemap']]) {
     try {
       const r = await get(B + '/' + p); const t = await r.text();
       if (r.status !== 200) bad('Trang /' + p, 'trả về mã ' + r.status);
