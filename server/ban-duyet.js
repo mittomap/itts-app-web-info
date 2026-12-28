@@ -12,6 +12,11 @@ module.exports = async (body, fail) => {
   if (body.viec === 'luu') {
     const muc = String(body.muc || ''), v = String(body.v || '');
     if (!/^[a-z0-9-]{1,60}$/.test(muc) || !/^[A-Za-z0-9+/]{30,16000}={0,2}$/.test(v)) fail(400, 'data', 'Ghi chú quá dài hoặc không đúng dạng');
+    /* thay = lần lưu mới nhất người gửi đang thấy: có người vừa lưu sau đó thì báo lại, không lặng lẽ đè lên */
+    if (body.thay !== undefined) {
+      const c = await db.q('select coalesce(max(id), 0) as id from web_ban_duyet where kho = $1 and muc = $2', [h, muc]);
+      if (Number(c.rows[0].id) > (Number(body.thay) || 0)) fail(409, 'co_moi', 'Có người vừa cho ý kiến mục này');
+    }
     const r = await db.q('insert into web_ban_duyet (kho, muc, v) select $1, $2, $3 where (select count(*) from web_ban_duyet where kho = $1) < $4 returning id, luc', [h, muc, v, TOI_DA]);
     if (!r.rows.length) fail(429, 'full', 'Đã quá số lần lưu cho phép');
     return { ok: true, id: Number(r.rows[0].id), luc: r.rows[0].luc };

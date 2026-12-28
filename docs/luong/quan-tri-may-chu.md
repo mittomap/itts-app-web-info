@@ -9,7 +9,7 @@ Trang quản trị của web (đường dẫn bí mật), `/api`, database, đă
 | Đường dẫn | Lo việc gì |
 |---|---|
 | `assets/admin/` | Mã nguồn Quản trị web (`admin.js` là CỦA WEB, khác `src/admin/admin.js` của app; chỉ `admin.css` là chép từ app) |
-| `server/` | `app.js` (API + `ADMIN_FILES` trang quản trị), `db.js`, `migrate.js`, `migrations/` (001 quản trị web, 002 báo email, 003 bảo mật, 004 ảnh tải lên, 005 xuất bản theo ngày) |
+| `server/` | `app.js` (API + `ADMIN_FILES` trang quản trị), `db.js`, `migrate.js`, `migrations/` (001 quản trị web, 002 báo email, 003 bảo mật, 004 ảnh tải lên, 005 xuất bản theo ngày, 007 ý kiến trang bản duyệt) |
 | `scripts/api-test.js`, `scripts/api-dev.js` | Kiểm thử API trên Postgres trống; chạy API + web trên máy dev |
 | `scripts/google-apps-script.gs` | Mã nhận form chép sang Google Sheet (bản chép phụ). Workflow `apps-script.yml` của **repo app** đẩy file này lên Apps Script (mỗi sáng 8:15 giờ VN hoặc bấm tay ở repo app; đẩy repo web không tự kích hoạt) |
 | `scripts/kiem-tra-web-that.js` | Sau khi đăng: mở Quản trị web trên tên miền thật, có lượt giả lập chặn quảng cáo |
