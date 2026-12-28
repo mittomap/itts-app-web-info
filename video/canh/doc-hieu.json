@@ -1,7 +1,7 @@
 {
   "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
   "vai": "hoc-vien",
-  "duong": "#/luyen-tap/doc/de-4/khong-bam-gio",
+  "duong": "#/luyen-tap/doc/vstep-bai-doc-01-1/khong-bam-gio",
   "buoc": [
     {
       "noi": "Đọc đoạn văn rồi trả lời *từng câu*."
@@ -26,11 +26,11 @@
       "sau": 0.5
     },
     {
-      "cham": "[data-q='0:3']",
+      "cham": "[data-q='0:2']",
       "sau": 0.2
     },
     {
-      "cham": "article:has([data-q='0:3']) button:has-text('Kiểm tra')",
+      "cham": "article:has([data-q='0:2']) button:has-text('Kiểm tra')",
       "sau": 1
     },
     {
@@ -38,15 +38,15 @@
     },
     {
       "chi": "doc",
-      "cuon": "[data-q='1:0'] >> xpath=ancestor::article[1]",
+      "cuon": "[data-q='3:0'] >> xpath=ancestor::article[1]",
       "vi": 0.3
     },
     {
-      "cham": "[data-q='1:1']",
+      "cham": "[data-q='3:0']",
       "sau": 0.2
     },
     {
-      "cham": "article:has([data-q='1:1']) button:has-text('Kiểm tra')",
+      "cham": "article:has([data-q='3:0']) button:has-text('Kiểm tra')",
       "sau": 0.6
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "chi": "doc",
-      "cham": "[data-rlq='1'] button:has-text('Xem trong bài'), [data-rlq='1'] [data-rlgo]",
+      "cham": "[data-rlq='3'] button:has-text('Xem trong bài'), [data-rlq='3'] [data-rlgo]",
       "sau": 0.6
     },
     {
