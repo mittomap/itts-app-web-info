@@ -155,8 +155,8 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
       uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
       contact: A.CONTACT, buddies,
-      /* Module mua thêm (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
-      modules: Object.values(A.MODULES || {}).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
+      /* Module mua thêm, bỏ module đang tạm khóa (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
+      modules: Object.values(A.MODULES || {}).filter((m) => !m.tam).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
       moduleDiscount: '10%', 
       templates: ((A.qt && A.qt.LIST) || []).map((t) => ({ code: t.code, name: t.name, phase: t.phase, desc: t.desc })),
       titles: (A.COURSE_TITLES || []).filter((t) => t.on !== false).map((t) => ({ id: t.id, title: t.title, desc: t.desc, pic: t.pic, color: t.color, exam: t.exam })),
