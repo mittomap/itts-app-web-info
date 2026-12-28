@@ -20,6 +20,7 @@
 | **Video giới thiệu** (tự quay lại khi app đổi): thêm video, sửa cảnh, câu phụ đề, đặt ở trang nào | `docs/video.md` |
 | Quản trị web, đăng nhập, xuất bản, `/api`, database, Yêu cầu tư vấn, ảnh tải lên, bảo mật | `docs/luong/quan-tri-may-chu.md` |
 | **[afi]** Tài trợ thành viên: trường, câu lạc bộ, trưởng nhóm, đợt, mã, voucher, trang `/thanh-vien-dac-biet/` | `docs/luong/tai-tro.md` |
+| **7 trang chính sách** (điều khoản, bảo mật, hoàn tiền...), hợp đồng trong app; ý nào nằm ở đâu | `docs/chinh-sach.md` |
 | SEO, ảnh chia sẻ link, GTM, GA4, Search Console, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
 | **Trước khi báo xong mọi việc** | `docs/checklist-dong-bo.md` |
 
