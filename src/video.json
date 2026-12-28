@@ -77,24 +77,24 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-32cb6b2a.mp4",
-    "bia": "toeic-ngang-32cb6b2a.webp",
-    "biaNho": "toeic-ngang-32cb6b2a-nho.webp",
+    "tep": "toeic-ngang-a6e7a096.mp4",
+    "bia": "toeic-ngang-a6e7a096.webp",
+    "biaNho": "toeic-ngang-a6e7a096-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2331,
-    "ngay": "2026-12-27"
+    "kb": 2342,
+    "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "toeic-doc-43875cfa.mp4",
-    "bia": "toeic-doc-43875cfa.webp",
-    "biaNho": "toeic-doc-43875cfa-nho.webp",
+    "tep": "toeic-doc-81ea5abd.mp4",
+    "bia": "toeic-doc-81ea5abd.webp",
+    "biaNho": "toeic-doc-81ea5abd-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3262,
-    "ngay": "2026-12-27"
+    "kb": 3279,
+    "ngay": "2026-12-28"
    }
   },
   "trang-chu": {
@@ -113,24 +113,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-30de9d43.mp4",
-    "bia": "trang-chu-ngang-30de9d43.webp",
-    "biaNho": "trang-chu-ngang-30de9d43-nho.webp",
+    "tep": "trang-chu-ngang-7aac5734.mp4",
+    "bia": "trang-chu-ngang-7aac5734.webp",
+    "biaNho": "trang-chu-ngang-7aac5734-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 5129,
-    "ngay": "2026-12-27"
+    "kb": 5125,
+    "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "trang-chu-doc-7fee09b4.mp4",
-    "bia": "trang-chu-doc-7fee09b4.webp",
-    "biaNho": "trang-chu-doc-7fee09b4-nho.webp",
+    "tep": "trang-chu-doc-421578b9.mp4",
+    "bia": "trang-chu-doc-421578b9.webp",
+    "biaNho": "trang-chu-doc-421578b9-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 68.3,
-    "kb": 4954,
-    "ngay": "2026-12-27"
+    "kb": 4952,
+    "ngay": "2026-12-28"
    }
   },
   "vstep": {
