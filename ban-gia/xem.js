@@ -5,16 +5,21 @@
   if (!m) { bao.textContent = 'Link chưa đủ nên chưa mở được. Bạn nhờ người gửi chép lại cả link, gồm phần sau dấu #.'; return; }
   const by = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)), b64 = (u) => { let s = ''; u.forEach((x) => { s += String.fromCharCode(x); }); return btoa(s); };
   let D, khoa;
+  const ma = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', E.encode('ban-gia:ghi:' + m[1]))));
+  const goi = async (o) => { const r = await fetch('/api/ban-duyet', { method: 'POST', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json', 'X-ITTs': '1' }, body: JSON.stringify(Object.assign({ ma }, o)) }); if (!r.ok) throw Object.assign(new Error('may-chu'), { ma: r.status }); return r.json(); };
+  const kin = async (muc, x) => { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: E.encode(muc) }, khoa, E.encode(JSON.stringify({ x })))), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); return b64(u); };
+  const mo = async (r) => { try { const u = by(r.v); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12), additionalData: E.encode(r.muc) }, khoa, u.slice(12)))).x; } catch (e) { return undefined; } };
   try {
     const r = await fetch('/ban-gia/noi-dung.txt', { cache: 'no-cache' }); if (!r.ok) throw new Error('mang');
     const d = by((await r.text()).trim());
     khoa = await crypto.subtle.importKey('raw', by(m[1].replace(/-/g, '+').replace(/_/g, '/') + '=='), 'AES-GCM', false, ['encrypt', 'decrypt']);
     D = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, khoa, d.slice(12))));
+    /* Bản gốc mới nhất cất ở máy chủ (mục goc, dung.js gửi thẳng) nên đổi chữ, giá gốc là lên ngay, không chờ đăng web. noi-dung.txt chỉ là bản dự phòng */
+    try {
+      const g = typeof DecompressionStream === 'function' && (await goi({ viec: 'doc' })).ds.filter((x) => x.muc === 'goc').pop();
+      if (g) { const u = by(g.v), z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12), additionalData: E.encode('goc') }, khoa, u.slice(12)), n = JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); if (n.ban > (D.ban || 0)) D = n; }
+    } catch (e) {}
   } catch (e) { bao.textContent = e.name === 'OperationError' ? 'Link không đúng hoặc đã hết hiệu lực. Bạn nhờ người gửi gửi lại link.' : 'Chưa tải được bảng giá. Bạn kiểm tra mạng rồi mở lại link.'; return; }
-  const ma = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', E.encode('ban-gia:ghi:' + m[1]))));
-  const goi = async (o) => { const r = await fetch('/api/ban-duyet', { method: 'POST', signal: AbortSignal.timeout(15000), headers: { 'Content-Type': 'application/json', 'X-ITTs': '1' }, body: JSON.stringify(Object.assign({ ma }, o)) }); if (!r.ok) throw Object.assign(new Error('may-chu'), { ma: r.status }); return r.json(); };
-  const kin = async (muc, x) => { const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: E.encode(muc) }, khoa, E.encode(JSON.stringify({ x })))), u = new Uint8Array(12 + c.length); u.set(iv); u.set(c, 12); return b64(u); };
-  const mo = async (r) => { try { const u = by(r.v); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12), additionalData: E.encode(r.muc) }, khoa, u.slice(12)))).x; } catch (e) { return undefined; } };
 
   /* ---------- Dựng bảng. O[mã ô] = số hoặc chữ gốc, tên ô, phần tử ---------- */
   let lat; const O = {}, S = {}, CHO = new Map(), the = (n, c, t) => { const x = document.createElement(n); if (c) x.className = c; if (t != null) x.textContent = t; return x; };
