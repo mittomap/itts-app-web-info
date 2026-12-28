@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-28T09:03:45.943Z",
+ "syncedAt": "2026-12-28T10:23:33.076Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -834,7 +834,7 @@
   {
    "id": "full",
    "name": "Trọn bộ {kythi}",
-   "sub": "Cả {n} khóa {kythi}, dùng chung một thời hạn · tặng 1 ngày Mentor định hướng và 1 module tự chọn",
+   "sub": "Cả {n} khóa {kythi}, dùng chung một thời hạn · tặng 1 buổi Mentor định hướng và 1 module tự chọn",
    "price": 1290000,
    "priceBy": {
     "TOEIC": 1990000
@@ -5076,15 +5076,75 @@
    "whenDate": "Chọn ngày",
    "whenNone": "Chưa có lịch",
    "mOn": true,
+   "mTable": {
+    "VSTEP": [
+     149000,
+     289000,
+     399000,
+     532000,
+     665000,
+     599000,
+     699000,
+     799000,
+     799000,
+     888000,
+     977000,
+     999000
+    ],
+    "TOEIC": [
+     179000,
+     349000,
+     479000,
+     639000,
+     799000,
+     719000,
+     839000,
+     959000,
+     959000,
+     1069000,
+     1179000,
+     1199000
+    ]
+   },
+   "mCombo": {
+    "VSTEP": [
+     590000,
+     0,
+     1490000,
+     0,
+     0,
+     2490000,
+     0,
+     0,
+     3390000,
+     0,
+     0,
+     4290000
+    ],
+    "TOEIC": [
+     619000,
+     0,
+     1560000,
+     0,
+     0,
+     2590000,
+     0,
+     0,
+     3530000,
+     0,
+     0,
+     4460000
+    ]
+   },
    "mPrice": {
-    "VSTEP": 199000,
-    "APTIS": 199000,
-    "TOEIC": 229000
+    "VSTEP": 149000,
+    "APTIS": 149000,
+    "TOEIC": 179000
    },
    "mStep": 4,
    "mMaxOff": 45,
    "mMax": 12,
-   "mMarks": "1, 3, 6, 12",
+   "mMarks": "1, 3, 6, 9, 12",
    "mStart": 1,
    "mPacks": "VSTEP, APTIS",
    "mName": "Gói {goi} {thang} tháng",
@@ -5123,7 +5183,7 @@
     [
      "addon",
      "Học trên app, có Mentor kèm",
-     "Được hỏi bài và chữa bài 1-1"
+     "Vướng bài thì vào phòng hỏi, cùng thời hạn với app"
     ]
    ],
    "ladders": {
@@ -5245,6 +5305,8 @@
    "advMaxH": 2,
    "advMinWeeks": 4,
    "advRushWeeks": 8,
+   "advReview": 8,
+   "advLongWeeks": 26,
    "moRestCut": 3,
    "mHpdCap": 3,
    "noMock": [
@@ -5267,34 +5329,22 @@
     {
      "id": "mday",
      "on": true,
-     "name": "Mentor {n} ngày",
+     "name": "Mentor {n} buổi",
      "buy": {
       "unit": "day",
       "qty": 1
      },
      "per": 5,
      "gain": 3,
-     "cut": 0.03,
+     "cut": 0,
      "grp": "mt",
-     "tipT": "Mentor theo ngày",
+     "tipT": "Mentor theo buổi",
      "tips": [
       "Gọi video với Mentor ngay trong app để hỏi chỗ chưa hiểu và chữa bài ngắn.",
-      "Trong ngày đã chọn, bạn gọi mấy lượt cũng được. Dùng trong 6 tháng kể từ ngày mua.",
+      "Mỗi buổi là một ngày vào phòng, hôm đó bạn gọi mấy lượt cũng được.",
+      "Dùng trong 6 tháng kể từ ngày mua, khi gói app còn hạn.",
       "Hợp khi bạn tự học được, chỉ cần hỏi vài lần."
      ]
-    },
-    {
-     "id": "mweek",
-     "on": true,
-     "name": "Mentor {n} tuần",
-     "buy": {
-      "unit": "week",
-      "qty": 1
-     },
-     "per": 2,
-     "gain": 3,
-     "cut": 0.03,
-     "grp": "mt"
     },
     {
      "id": "mmonth",
@@ -5306,11 +5356,12 @@
      },
      "per": 3,
      "gain": 6,
-     "cut": 0.08,
+     "cut": 0,
      "grp": "mt",
-     "tipT": "Mentor theo tuần, theo tháng",
+     "tipT": "Mentor theo tháng",
      "tips": [
-      "Gọi video hỏi bài, chữa bài ngắn ngày nào cũng được, không giới hạn số lượt. Thời hạn tính từ ngày mua.",
+      "Gọi video hỏi bài, chữa bài ngắn ngày nào cũng được, không giới hạn số lượt.",
+      "Mua cùng gói app thì hai gói cùng thời hạn. Mua thêm sau thì không dài hơn gói app đang có.",
       "Hợp khi bạn muốn hỏi gần như mỗi ngày."
      ]
     },
@@ -5323,7 +5374,7 @@
       "grade": true
      },
      "gain": 8,
-     "cut": 0.04,
+     "cut": 0,
      "notFor": [
       "TOEIC"
      ],
@@ -5357,6 +5408,71 @@
    },
    "autoTo": 90,
    "text": {
+    "knOn": "Bạn đang theo gợi ý của app",
+    "knOff": "Với lựa chọn của bạn",
+    "knOptLate": "Muốn học hết trước ngày thi",
+    "knOptT": "Bạn có thể đổi",
+    "knLate": "Tới ngày thi bạn học được khoảng {k}% chương trình",
+    "knLateGoi": "Gói {thang} tháng còn hết trước ngày thi khoảng {truoc}.",
+    "knBetter": "Gói {thang} tháng đủ học hết lộ trình",
+    "knBetterS": "Gói {dai} tháng dùng lâu hơn mà giá thấp hơn {gia}.",
+    "knRend": "gói hết trước ngày thi khoảng {truoc}",
+    "knLateS": "Học {co} mỗi ngày thì cần khoảng {tuan} tuần, mà còn {con} tuần là thi.",
+    "knShort": "Hết gói {thang} tháng bạn học được khoảng {k}% chương trình",
+    "knShortS": "Học {co} mỗi ngày thì cần khoảng {tuan} tuần. Hết gói bạn vẫn gia hạn được.",
+    "knEnd": "Gói {thang} tháng hết trước ngày thi khoảng {truoc}",
+    "knEndS": "Bạn kịp học hết bài, nhưng không còn đề trên app để ôn tới lúc thi.",
+    "knLong": "Xong sau khoảng {tuan} tuần, khá dài",
+    "knLongS": "Học càng lâu thì càng dễ quên bài cũ, dễ bỏ giữa chừng.",
+    "knOver": "Cần khoảng {tuan} tuần mới học hết",
+    "knOverS": "Hết gói {thang} tháng bạn mới học được khoảng {k}% chương trình.",
+    "knDu": "Gói {thang} tháng dư khoảng {du}",
+    "knDuS": "Bạn học xong sau khoảng {tuan} tuần. Muốn học thong thả thì bạn cứ giữ.",
+    "knDuExam": "Gói ngắn hơn cũng dùng được tới ngày thi.",
+    "knTight": "Vừa kịp ngày thi, còn khoảng {du} tuần để ôn",
+    "knTight0": "Vừa kịp ngày thi, gần như không còn thời gian ôn",
+    "knTightS": "Nghỉ vài ngày là trễ, nên bạn học thật đều nhé.",
+    "knEarly": "Kịp ngày thi, học xong sớm khoảng {du} tuần",
+    "knEarlyS": "Gói {thang} tháng hết trước ngày thi khoảng {truoc}. Gần thi bạn mua thêm 1 tháng để ôn là được.",
+    "knEarlyB": "Chưa vội thì bạn bắt đầu từ tháng {batdau} vẫn kịp.",
+    "knOk": "Kịp ngày thi, còn khoảng {du} tuần để ôn",
+    "knOkS": "Gói {thang} tháng đủ dùng tới ngày thi.",
+    "knFree": "Học {co} mỗi ngày thì xong sau khoảng {tuan} tuần",
+    "knFreeM": "Gói {thang} tháng là đủ.",
+    "knFreeS": "Có ngày thi thì bạn nhập vào để app xem có kịp không.",
+    "knOpen": "Cần khoảng {tuan} tuần khi bài đã mở đủ",
+    "knCls": "Lớp có giáo viên, học xong sau khoảng {tuan} tuần",
+    "knClsLate": "Lớp này không kịp ngày thi của bạn",
+    "knClsLow": "Bạn cần thêm giờ học cho lớp này",
+    "knHpd": "Học {gio} mỗi ngày",
+    "knPace": "Đổi sang tốc độ {ten}",
+    "knBoth": "Tốc độ {ten}, học {gio} mỗi ngày",
+    "knMove": "Dời ngày thi sang khoảng tháng {thang}",
+    "knPlan": "Chọn gói {thang} tháng",
+    "knRok": "Kịp, còn khoảng {du} tuần ôn",
+    "knRtight": "Vừa kịp ngày thi",
+    "knRfree": "Xong sau khoảng {tuan} tuần",
+    "knRopen": "Cần khoảng {tuan} tuần",
+    "knRlate": "Học được khoảng {k}%",
+    "knRexam": "dùng được tới ngày thi",
+    "knRhpd": "học {gio} mỗi ngày",
+    "knRpace": "tốc độ {ten}",
+    "knHeavy": "khá nặng",
+    "knMo": "gói {thang} tháng",
+    "knMore": "thêm {gia}",
+    "knLess": "bớt {gia}",
+    "knSame": "không thêm tiền",
+    "knDone": "Đã đổi.",
+    "knUndo": "Hoàn tác",
+    "knTut": "Không dời được ngày thi thì bạn nên học 1-1 buổi đầu tiên ({gia}) để giáo viên chỉ phần cần ôn trước.",
+    "knTutMt": "Mentor không thay được giờ học. Không dời được ngày thi thì bạn học 1-1 buổi đầu tiên ({gia}) để giáo viên chỉ phần cần ôn trước.",
+    "knTutBtn": "Hỏi học 1-1",
+    "knMtNo": "Mentor giúp gỡ chỗ khó, không thay được giờ học.",
+    "knMtTight": "Thời gian sát, vướng bài nào thì hỏi Mentor cho đỡ kẹt lâu.",
+    "knMtLong": "Lộ trình dài, vướng bài nào thì hỏi Mentor. Vài buổi dùng dần là đủ.",
+    "knMtBtn": "Thêm {n} buổi Mentor, {gia}",
+    "knKem": "Nếu mỗi tháng bạn chỉ hỏi vài buổi thì app {thang} tháng và {n} buổi Mentor là {gia}.",
+    "knKemBtn": "Chọn cách này",
     "resBig": "{buoi} bài học{kem}, tối thiểu {tong} giờ",
     "resKem": ", {de} đề thi thử",
     "resBigCls": "{buoi} buổi với giáo viên, khoảng {tong} giờ",
@@ -5469,6 +5585,7 @@
     "leftDuSat": "Bạn còn {con} ngày, vừa đủ để học hết lộ trình {tuan} tuần này.",
     "leftDuBot": "Bạn còn {con} ngày, vừa đủ cho lộ trình {tuan} tuần này nếu bạn bớt {bot} ngày nghỉ.",
     "leftThieu": "Bạn còn {con} ngày, lộ trình này cần {can} ngày. Còn thiếu {thieu} ngày, bạn gia hạn thêm {thang} tháng là đủ.",
+    "leftThieuThi": "Bạn còn {con} ngày, đủ để học hết bài nhưng hết hạn trước ngày thi {thieu} ngày. Gia hạn thêm {thang} tháng thì bạn có đề để ôn tới lúc thi.",
     "leftMini": "còn thiếu {thieu} ngày",
     "leftMiniDu": "gói của bạn đủ",
     "leftTreHan": "Gói của bạn còn {con} ngày, hết trước ngày thi nên bạn cần gia hạn để học tới lúc thi.",
@@ -5703,35 +5820,48 @@
    "MENTOR_UNITS": {
     "day": {
      "on": true,
-     "tam": true,
+     "tam": false,
+     "table": [
+      120000,
+      230000,
+      320000,
+      425000,
+      530000,
+      570000,
+      665000,
+      760000,
+      790000
+     ],
      "price": 120000,
      "step": 2,
      "maxOff": 20,
-     "max": 10,
-     "name": "Mentor {n} ngày",
-     "sub": "Ngày nào cần thì dùng, trong ngày gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
-     "lab": "Theo ngày",
-     "dv": "ngày"
-    },
-    "week": {
-     "on": true,
-     "tam": true,
-     "price": 240000,
-     "step": 12,
-     "maxOff": 24,
-     "max": 3,
-     "name": "Mentor {n} tuần",
-     "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
-     "lab": "Theo tuần",
-     "dv": "tuần"
+     "max": 9,
+     "name": "Mentor {n} buổi",
+     "sub": "Mỗi buổi là một ngày vào phòng, gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
+     "lab": "Theo buổi",
+     "dv": "buổi"
     },
     "month": {
      "on": true,
-     "tam": true,
-     "price": 590000,
-     "step": 5,
-     "maxOff": 25,
-     "max": 6,
+     "tam": false,
+     "table": [
+      490000,
+      950000,
+      1260000,
+      1680000,
+      2100000,
+      2250000,
+      2625000,
+      3000000,
+      3150000,
+      3500000,
+      3850000,
+      3990000
+     ],
+     "price": 490000,
+     "step": 3,
+     "maxOff": 33,
+     "max": 12,
      "name": "Mentor {n} tháng",
      "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
      "lab": "Theo tháng",
@@ -5789,19 +5919,10 @@
     "id": "md:1",
     "unit": "day",
     "months": 0,
-    "name": "Mentor 1 ngày",
-    "sub": "Ngày nào cần thì dùng, trong ngày gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
+    "name": "Mentor 1 buổi",
+    "sub": "Mỗi buổi là một ngày vào phòng, gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
     "price": 120000,
-    "tam": true
-   },
-   {
-    "id": "mw:1",
-    "unit": "week",
-    "months": 0,
-    "name": "Mentor 1 tuần",
-    "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
-    "price": 240000,
-    "tam": true
+    "tam": false
    },
    {
     "id": "mm:1",
@@ -5809,8 +5930,8 @@
     "months": 1,
     "name": "Mentor 1 tháng",
     "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
-    "price": 590000,
-    "tam": true
+    "price": 490000,
+    "tam": false
    }
   ]
  },
@@ -5821,6 +5942,12 @@
    "packNote1": "Học được mọi đầu ra {goi}.",
    "packOther": "{kythi} mua riêng.",
    "giaTam": "Giá tạm",
+   "mtKemSub": "Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.",
+   "mtKemDoi": "Gói app đổi sang {thang} tháng.",
+   "mtKemMoc": "App kèm Mentor có các mốc {ds} tháng.",
+   "moBetter": "{moc} tháng là {gia}, thấp hơn {thang} tháng {hon}.",
+   "moSame": "{moc} tháng cũng giá {gia}.",
+   "moNeedLow": "Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng không đắt hơn nên app gợi ý {moc} tháng.",
    "campEnd": "đến hết {ngay}",
    "campOr": "hoặc",
    "campBetter": "{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.",
@@ -5832,43 +5959,130 @@
    "whyPromoCamp": "Mã {ma} không dùng chung với giá ưu đãi"
   },
   "tutor": {
-   "tam": true,
+   "tam": false,
    "title": "Học 1-1 với giáo viên",
-   "sub": "Lớp trực tuyến chỉ có bạn và giáo viên.",
+   "sub": "Một giáo viên, một học viên, mỗi buổi 90 phút. Bạn nên học buổi đầu tiên rồi mới chọn gói.",
    "btn": "Hỏi tư vấn viên",
-   "gifts": [
-    "Có cam kết đầu ra. Tư vấn viên gửi bạn điều kiện trước khi đăng ký.",
-    "Hỏi Mentor 8 ngày ngoài giờ học 1-1",
-    "Tặng 2 năm dùng app"
-   ],
    "rows": [
     {
      "exam": "VSTEP",
      "goal": "B1",
-     "sub": "10 buổi, mỗi buổi 90 phút",
-     "price": 4000000,
+     "first": 350000,
+     "muc": [
+      [
+       "Buổi đầu tiên",
+       350000
+      ],
+      [
+       "1 buổi",
+       450000
+      ],
+      [
+       "5 buổi",
+       2150000
+      ],
+      [
+       "10 buổi",
+       4050000
+      ]
+     ],
      "ask": "mình muốn hỏi về học 1-1 VSTEP B1"
     },
     {
      "exam": "VSTEP",
      "goal": "B2",
-     "sub": "12 buổi, mỗi buổi 90 phút",
-     "price": 5500000,
+     "first": 350000,
+     "muc": [
+      [
+       "Buổi đầu tiên",
+       350000
+      ],
+      [
+       "1 buổi",
+       500000
+      ],
+      [
+       "5 buổi",
+       2400000
+      ],
+      [
+       "10 buổi",
+       4500000
+      ]
+     ],
      "ask": "mình muốn hỏi về học 1-1 VSTEP B2"
     },
     {
      "exam": "APTIS",
      "goal": "B1",
-     "sub": "10 buổi, mỗi buổi 90 phút",
-     "price": 4000000,
+     "first": 350000,
+     "muc": [
+      [
+       "Buổi đầu tiên",
+       350000
+      ],
+      [
+       "1 buổi",
+       450000
+      ],
+      [
+       "5 buổi",
+       2150000
+      ],
+      [
+       "10 buổi",
+       4050000
+      ]
+     ],
      "ask": "mình muốn hỏi về học 1-1 APTIS B1"
     },
     {
      "exam": "APTIS",
      "goal": "B2",
-     "sub": "12 buổi, mỗi buổi 90 phút",
-     "price": 5500000,
+     "first": 350000,
+     "muc": [
+      [
+       "Buổi đầu tiên",
+       350000
+      ],
+      [
+       "1 buổi",
+       500000
+      ],
+      [
+       "5 buổi",
+       2400000
+      ],
+      [
+       "10 buổi",
+       4500000
+      ]
+     ],
      "ask": "mình muốn hỏi về học 1-1 APTIS B2"
+    },
+    {
+     "exam": "TOEIC",
+     "goal": "",
+     "first": 350000,
+     "muc": [
+      [
+       "Buổi đầu tiên",
+       350000
+      ],
+      [
+       "1 buổi",
+       450000
+      ],
+      [
+       "5 buổi",
+       2150000
+      ],
+      [
+       "10 buổi",
+       4050000
+      ]
+     ],
+     "ask": "mình muốn hỏi về học 1-1 TOEIC"
     }
    ]
   }
@@ -6466,7 +6680,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "bdbc892a28f64fe91fa51ec63cc15a2a94baac00",
+ "appCommit": "ed5ddcbc3c9df4ca5bbd62461a1b27b19c1916b8",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

@@ -943,7 +943,7 @@
     {
      "n": "Mentor: dòng dưới giá",
      "k": "mentorCard.offerSub",
-     "v": "Trong thời gian đã mua, bạn gọi hỏi bài mấy lượt cũng được."
+     "v": "Mentor theo buổi được mua thêm khi bạn có gói app."
     },
     {
      "n": "Học thử: lời kết",
@@ -1201,9 +1201,6 @@
    "ptLeave": "Dừng bài",
    "ptRes": "Kết quả: {muc}, đúng {dung}/{n} câu",
    "ptErr": "Bài kiểm tra chưa tải được. Bạn thử lại, hoặc tự chọn trình độ nhé.",
-   "moMore": "App gợi ý {goi} tháng là đủ. Bạn đang chọn nhiều hơn {so} tháng.",
-   "moDu": "Bạn dư khoảng {du} để ôn lại.",
-   "moVua": "{thang} tháng đủ để học hết lộ trình.",
    "moBack": "Về {goi} tháng",
    "moOver": "Học {gio} mỗi ngày thì {thang} tháng chưa đủ hết lộ trình. Bạn nên tăng giờ học mỗi ngày.",
    "moreQ": "Chỉnh cách học",
@@ -1233,25 +1230,15 @@
    "dateLeft": "Bạn còn khoảng {so} tuần tới ngày thi.",
    "moL": "Số tháng học",
    "moMk": "{so} tháng",
-   "moSug": "App gợi ý {goi} tháng, vừa với lộ trình {tuan} tuần.",
-   "moLess": "Thiếu {so} tháng so với lộ trình, có thể bạn sẽ phải gia hạn.",
    "moStep": "chặng {chang}",
    "btnOpen": "Hỏi lịch mở qua Zalo",
    "btnCls": "Hỏi lịch lớp qua Zalo",
    "btnAsk": "Tư vấn qua Zalo",
    "btnTry": "Học thử Bài 1",
-   "moHopUp": "Học {gio} mỗi ngày thì cần khoảng {goi} tháng.",
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
-   "moLate": "Vẫn thi đợt này thì bạn chọn {thi} tháng và học chắc từng phần. Muốn học hết lộ trình thì cần {goi} tháng, bạn dời ngày thi nhé.",
-   "moSugOpen": "App gợi ý {goi} tháng, tính từ ngày mở đủ bài.",
-   "moSugFar": "App gợi ý {goi} tháng, vừa với lộ trình {tuan} tuần. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
-   "moHop": "Học {gio} mỗi ngày thì cần {goi} tháng, sẽ qua ngày thi này. Học nhiều hơn mỗi ngày thì cần ít tháng hơn.",
-   "moLateW": "Lộ trình cần {tuan} tuần, bạn còn {con} tuần tới ngày thi. App gợi ý {goi} tháng.",
-   "moEarly": "App gợi ý {goi} tháng, vừa đủ cho lộ trình {tuan} tuần vì tuần cuối bạn học xong sớm.",
-   "moOpenEnd": "Thời hạn chỉ tính từ ngày các bài học mở đủ.",
-   "moRest": "App gợi ý {goi} tháng, vừa đủ cho lộ trình {tuan} tuần nếu bạn bớt {bot} ngày nghỉ.",
+   "moToExam": "Gói {goi} tháng dùng được tới ngày thi.",
+   "moLate": "Tới ngày thi bạn chưa kịp học hết lộ trình. App gợi ý gói {goi} tháng.",
    "moSugWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng.",
-   "moFarWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng. Gói hết hạn trước ngày thi, muốn ôn thêm thì bạn gia hạn sau.",
    "moOpenWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng. Thời hạn chỉ tính từ ngày các bài học mở đủ."
   },
   "hoc-phi": {
@@ -1638,7 +1625,7 @@
   {
    "g": 3,
    "q": "Tổng cộng hết bao nhiêu, có phát sinh gì không?",
-   "a": "{giaThang} một tháng, học được mọi đầu ra {goiThi}. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Bạn có thể thêm Mentor để gọi video hỏi bài (một ngày {mentorNgay}, một tuần {mentorTuan}, một tháng {mentorMonth}) và bộ bài luyện thêm như từ vựng, nghe chép ({module} mỗi bộ). Hai phần này không bắt buộc. Lệ phí thi do nơi tổ chức thi thu riêng."
+   "a": "{giaThang} một tháng, học được mọi đầu ra {goiThi}. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Muốn hỏi bài qua video thì bạn chọn gói App kèm Mentor, {giaKem} cho 1 tháng. Đang có gói app thì mua thêm Mentor theo buổi được, {mentorNgay} một buổi. Bộ bài luyện thêm như từ vựng, nghe chép là {module} mỗi bộ. Các phần thêm này không bắt buộc. Lệ phí thi do nơi tổ chức thi thu riêng."
   },
   {
    "g": 3,
@@ -2052,7 +2039,8 @@
   "alt": "Trang Hỏi Mentor trong app: phòng Mentor đang mở, thời gian chờ để gọi video",
   "chip1": "Hỏi bài",
   "chip2": "Chữa bài ngắn",
-  "offerSub": "Trong thời gian đã mua, bạn gọi hỏi bài, chữa bài ngắn mấy lượt cũng được."
+  "kemName": "App kèm Mentor {thang} tháng",
+  "offerSub": "Mentor theo buổi được mua thêm khi bạn có gói app."
  },
  "contactFab": {
   "on": true,

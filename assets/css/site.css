@@ -842,7 +842,7 @@ input[type=checkbox]+.sh-tx{}
 .planner input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
 .pl-ticks{position:relative;height:18px;margin:0 13px;font-size:12px;color:var(--mute)}
 .pl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pl-ticks span.l{transform:translateX(-13px)}.pl-ticks span.r{transform:translateX(calc(-100% + 13px))}
-.pl-minb{margin:10px 0 0}.pl-minb[hidden]{display:none}.pl-rec{margin:8px 0 0;font-size:14px}.pl-rec:empty,.pl-tong:empty{display:none}.pl-tong{font-size:14px;margin:8px 0 0}.pl-speed[hidden],.pl-pick-l[hidden],.pl-try[hidden],.pl-spa[hidden],.pl-more[hidden]{display:none}.pl-spn,.pl-spa p{margin:8px 0 0;font-size:14px}.pl-spa{margin-top:10px;padding:14px;border-radius:14px;background:var(--soft)}.pl-spa p{margin:0;color:var(--ink)}.pl-spa>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pl-spa .btn{flex:1 1 auto}
+.pl-rec{margin:8px 0 0;font-size:14px}.pl-rec:empty,.pl-tong:empty{display:none}.pl-tong{font-size:14px;margin:8px 0 0}.pl-speed[hidden],.pl-pick-l[hidden],.pl-try[hidden],.pl-spa[hidden],.pl-more[hidden]{display:none}.pl-spn,.pl-spa p{margin:8px 0 0;font-size:14px}.pl-spa{margin-top:10px;padding:14px;border-radius:14px;background:var(--soft)}.pl-spa p{margin:0;color:var(--ink)}.pl-spa>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pl-spa .btn{flex:1 1 auto}
 .pl-hint,.pl-open{font-size:13.5px;margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
 /* Phần chỉnh thêm thu lại (tốc độ, cách học, người kèm, đổi số tháng): khách chỉ thấy câu cần trả lời */
 .pl-more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14.5px;font-weight:600;color:var(--ink2);cursor:pointer}.pl-more summary::-webkit-details-marker{display:none}
@@ -1953,10 +1953,21 @@ main .sec-h.c{text-align:left;margin-left:0}
 .mo-camp:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--ink)}.mo-camp .b-link{min-height:32px;padding:4px 0}
 .mo-campbar{margin:0;padding:10px 16px;border-radius:12px;background:var(--acT);font-size:15px;line-height:1.5;text-align:center}.lsec .mo-campbar,.lan-cmp-wrap+.tu11{margin-bottom:16px}
 .mo-goi{margin:0;font-size:14px;text-align:center}.mo-buy .mo-goi{text-align:left}
-.tu11{max-width:640px;margin:20px auto 0;padding:26px 28px;display:grid;gap:18px;text-align:left}.tu11 h3{margin:0 0 4px}.tu11-h>p{margin:0 0 12px}
-.tu11 ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}.tu11 li{display:flex;gap:8px;font-size:15px}.tu11 li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--grnI)}
-.tu11-i{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}.tu11-i>span{display:flex;flex-direction:column;min-width:0}.tu11-i small{font-size:13px;color:var(--mute)}.tu11-p{white-space:nowrap}
-@media (max-width:640px){.tu11{padding:20px 18px}.tu11-i{grid-template-columns:1fr auto}.tu11-i .btn{grid-column:1/-1;width:100%;min-height:44px}}
+.tu11{margin:20px auto 0;padding:26px 28px;display:grid;gap:18px;text-align:left}.tu11 h3{margin:0 0 4px}.tu11-h>p{margin:0}
+.tu11-r{display:grid;gap:8px}.tu11-i{display:flex;align-items:center;gap:12px 16px;padding:14px 16px;border-radius:14px;background:var(--soft)}.tu11-n{flex:0 0 100px}
+.tu11-m{flex:1;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tu11-m dt{font-size:13.5px;color:var(--mute)}.tu11-m dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums}.tu11-i .btn{flex:none}
+@media (max-width:900px){.tu11-i{flex-wrap:wrap}.tu11-n,.tu11-m{flex:1 0 100%}}
+@media (max-width:640px){.tu11{padding:20px 18px}.tu11-m{grid-template-columns:repeat(2,minmax(0,1fr))}.tu11-i .btn{width:100%;min-height:44px}}
+/* Lời khuyên chọn gói ở form Tư vấn, cùng khối .gl-kn của app */
+.gl-kn{padding:18px;border-radius:16px;background:var(--soft);outline:0;scroll-margin-top:84px}.gl-kn[hidden]{display:none}.gl-kn.grn{background:var(--grnT)}.gl-kn.amb,.gl-kn.red{background:var(--ambT)}
+.gl-kn-h{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink2)}.gl-kn-h::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}.gl-kn.grn .gl-kn-h::before{background:var(--grnI);opacity:1}
+.pl-out:not(.pl-wait) .gl-kn .pl-vh{font-size:clamp(21px,2vw,27px);line-height:1.25}.gl-kn-s{margin:8px 0 0;font-size:15.5px;line-height:1.5}.gl-kn h4{margin:16px 0 8px;font-size:15.5px}
+.gl-kn-u{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:14.5px}.gl-kn-u .b-link{min-height:36px}.gl-kn-o{display:grid;gap:8px}
+.gl-kn-o button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.gl-kn-o button:active{transform:scale(.99)}.gl-kn-o button::after{content:"";flex:none;width:8px;height:8px;margin-right:3px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.gl-kn-o span{flex:1;min-width:0}.gl-kn-o b{display:block;font-size:15.5px;line-height:1.35}.gl-kn-o small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--ink2)}.gl-kn-o i{flex:none;font-style:normal;font-size:14px;font-weight:600;white-space:nowrap}
+@media (hover:hover){.gl-kn-o button:hover{box-shadow:0 1px 6px rgba(0,0,0,.1)}}
+@media (max-width:480px){.gl-kn{padding:14px}.gl-kn-o button{flex-wrap:wrap;position:relative;padding-right:34px;gap:2px 8px}.gl-kn-o span{flex:1 0 100%}.gl-kn-o button::after{position:absolute;right:14px;top:50%;margin-top:-5px}}
+.gl-kn-n{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}.gl-kn-n p{margin:0}.gl-kn-n .btn{margin-top:10px;background:var(--card)}
 .mt-rows{flex-direction:column;align-items:stretch;gap:0}.mt-rows>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0}.mt-rows>div+div{border-top:1px solid var(--line)}.mt-rows>small{padding-top:8px}
 .tone-dark .mt-rows>div+div{border-color:rgba(255,255,255,.14)}
 /* Tư vấn lộ trình (anh chọn 23/12/2026): nút mốc thay thanh kéo; kết quả nêu số buổi trước, rồi 3 thẻ tốc độ, như app (.gl-moc, .gl-paces) */
