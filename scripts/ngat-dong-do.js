@@ -7,7 +7,9 @@
    · "thêm dòng"   dính cụm làm khối cao thêm một dòng so với để chữ tự chảy
    · "gãy chữ"     một chữ ngắn bị cắt đôi sang hai dòng vì khung quá hẹp (Đọ / c)
    · "bóp nhãn"    nhãn (.tag) bị hàng chật ép hẹp hơn chữ bên trong
-   · "tràn"        chữ dài hơn khung nên thò ra ngoài */
+   · "tràn"        chữ dài hơn khung nên thò ra ngoài
+   · "lòi thẻ"     ô con có nền, viền riêng (thẻ, nút, nhãn, ảnh) thò ra khỏi mép thẻ cha (anh 28/12/2026: ô Luyện đề lòi khỏi thẻ lộ trình ở Trang chủ khách);
+                   khung cố ý trượt ngang, khung cắt mép, thứ đặt tự do (absolute, fixed) thì không tính */
 module.exports = function () {
   const INL = /^(B|STRONG|I|EM|SPAN|A|SMALL|U|MARK|S|SUB|SUP|LABEL|TIME|ABBR|FONT|SVG)$/i, O = [];
   const BO = 'script,style,noscript,svg,textarea,select,pre,code,.vh,[contenteditable],[aria-hidden=true],.passage,.transcript,.sn-read,[lang=en]';
@@ -53,6 +55,15 @@ module.exports = function () {
     for (const x of all) if (x && !x.ghep && x.y2 - x.y > x.h * 1.6 && x.s.length <= 14 && !/[-–\/@._]/.test(x.s)) { O.push({ loai: 'gãy chữ', ten: tenCua(e), chu: x.s, rong: Math.round(b.width), cho: Math.round(b.width) + 'px' }); break; }
     if (e.matches('.tag')) { const x = all.filter(Boolean).pop(); if (x && x.r > b.right - parseFloat(cs.paddingRight) * 0.4) O.push({ loai: 'bóp nhãn', ten: tenCua(e), chu: x.s, rong: Math.round(b.width), cho: Math.round(b.width) + 'px' }); }
     for (const x of all) if (x && (x.r > b.right + 3 || x.l < b.left - 3) && cs.whiteSpace !== 'nowrap' && cs.display !== 'inline' && b.width > 30) { O.push({ loai: 'tràn', ten: tenCua(e), chu: x.s, rong: Math.round(b.width), cho: Math.round(x.r - b.right) + 'px' }); break; }
+  }
+  const mau = (c) => c && c !== 'transparent' && !/,\s*0\)$/.test(c), coVo = (cs) => mau(cs.backgroundColor) || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none' || (parseFloat(cs.borderLeftWidth) > 0 && parseFloat(cs.borderRightWidth) > 0 && mau(cs.borderRightColor)), daLoi = new Set();
+  for (const e of document.body.querySelectorAll('*')) {
+    if (e.closest('svg,[aria-hidden=true],.vh') && !e.matches('svg')) continue; const b = e.getBoundingClientRect(); if (b.width < 12 || b.height < 10) continue;
+    const cs = getComputedStyle(e); if (/absolute|fixed/.test(cs.position) || cs.transform !== 'none' || !(coVo(cs) || /^(IMG|VIDEO|CANVAS|INPUT|BUTTON|SELECT|TABLE)$/.test(e.tagName))) continue;
+    if (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    let k = e.parentElement, tha = 0; while (k && k !== document.body) { const c = getComputedStyle(k); if (c.overflowX !== 'visible' || /absolute|fixed/.test(c.position) || c.transform !== 'none' || daLoi.has(k)) { tha = 1; break; } if (coVo(c) && c.display !== 'inline') break; k = k.parentElement; }
+    if (tha || !k || k === document.body) continue; const m = k.getBoundingClientRect(), du = Math.max(b.right - m.right, m.left - b.left); if (du <= 2) continue;
+    daLoi.add(e); O.push({ loai: 'lòi thẻ', ten: tenCua(e), chu: (e.innerText || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 60) + ' [thẻ cha: ' + tenCua(k) + ']', rong: Math.round(b.width), cho: Math.round(du) + 'px' });
   }
   if (document.documentElement.scrollWidth > innerWidth + 2 && getComputedStyle(document.body).overflowX === 'visible') O.push({ loai: 'tràn', ten: 'trang', chu: 'cả trang trượt ngang', rong: innerWidth, cho: document.documentElement.scrollWidth - innerWidth + 'px' });
   return O;

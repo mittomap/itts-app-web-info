@@ -410,7 +410,7 @@
     {
      "g": 1,
      "q": "Tôi đã có nền khá, có cách nào lên B1 nhanh hơn không?",
-     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 24 bài, vừa ôn kiến thức vừa luyện từng phần của đề thi. Muốn học chắc từ gốc thì có tốc độ bình thường 36 bài, đang mở dần."
+     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 24 bài, vừa ôn kiến thức vừa luyện từng phần của đề thi. Muốn học chắc từ gốc thì có tốc độ bình thường 36 bài."
     }
    ],
    "courses": [
@@ -633,7 +633,7 @@
     },
     {
      "n": "{openSes}",
-     "t": "bài học mẫu xem được ngay, lộ trình {sessions} bài đang mở dần"
+     "t": "bài học mẫu xem được ngay, lộ trình {sessions} bài"
     },
     {
      "n": "45 phút",
@@ -699,12 +699,12 @@
     {
      "g": 1,
      "q": "Tôi học được ngay cả lộ trình TOEIC chưa?",
-     "a": "Chưa, bài học đang mở dần. Mỗi chặng có ghi số bài mẫu; nhãn Sắp mở nghĩa là chưa có bài nào. Mua sớm thì thời hạn vẫn chỉ tính từ ngày mở đủ bài. Bạn nên xem bài học mẫu và hỏi lịch mở bài trước khi trả tiền."
+     "a": "Được. Mua một gói TOEIC là bạn học được cả bốn chặng tới 750, thời hạn tính từ ngày mua."
     },
     {
      "g": 1,
      "q": "Học xong một chặng mất bao lâu?",
-     "a": "Nếu học 4 bài một tuần, bạn cần khoảng 1 tháng cho chặng 20 bài và khoảng 1,5 tháng cho chặng 24 bài, chưa tính giờ tự luyện. Thời gian này áp dụng khi bài đã mở đủ."
+     "a": "Nếu học 4 bài một tuần, bạn cần khoảng 1 tháng cho chặng 20 bài và khoảng 1,5 tháng cho chặng 24 bài, chưa tính giờ tự luyện."
     },
     {
      "g": 2,
@@ -734,7 +734,7 @@
     {
      "g": 3,
      "q": "Cần học TOEIC mấy tháng?",
-     "a": "Bạn trả lời vài câu ở [Tư vấn lộ trình](#lap-lo-trinh), app tính số tháng theo điểm đang có, điểm cần đạt và giờ học mỗi ngày. Bài học đang mở dần nên bạn hỏi lịch mở bài trước khi mua."
+     "a": "Bạn trả lời vài câu ở [Tư vấn lộ trình](#lap-lo-trinh), app tính số tháng theo điểm đang có, điểm cần đạt và giờ học mỗi ngày."
     }
    ],
    "courses": [
@@ -912,7 +912,7 @@
      }
     ]
    },
-   "byOpen": true,
+   "byOpen": false,
    "imgLaptopAlt": "Bài học video TOEIC trong app, video đang dừng để hỏi",
    "over": [
     {
@@ -968,12 +968,12 @@
     {
      "n": "Học phí: ý thứ nhất trong phần gồm những gì",
      "k": "sections.hoc-phi.moItems.0",
-     "v": "Khi mở đủ bài, học được cả 4 chặng tới 750"
+     "v": "Học được cả 4 chặng tới 750"
     },
     {
      "n": "Học phí: ý thứ hai trong phần gồm những gì",
      "k": "sections.hoc-phi.moItems.1",
-     "v": "Video tương tác, bài luyện, bài kiểm tra (đang mở dần)"
+     "v": "Video tương tác, bài luyện, bài kiểm tra"
     }
    ],
    "offText": [
@@ -1173,7 +1173,7 @@
    "note": "Thời gian học chỉ là ước tính.",
    "btn": "Đăng ký lộ trình này",
    "pickLabel": "Học phí lộ trình này",
-   "adH": "Bạn muốn thêm gì không?",
+   "adH": "Thêm để học hiệu quả hơn",
    "sayStart": "Bạn trả lời xong, gói gợi ý hiện ở đây.",
    "lbEx": "Bạn thi gì?",
    "lbGoal": "Bạn cần đạt mức nào?",
@@ -1203,8 +1203,6 @@
    "ptErr": "Bài kiểm tra chưa tải được. Bạn thử lại, hoặc tự chọn trình độ nhé.",
    "moBack": "Về {goi} tháng",
    "moOver": "Học {gio} mỗi ngày thì {thang} tháng chưa đủ hết lộ trình. Bạn nên tăng giờ học mỗi ngày.",
-   "moreQ": "Chỉnh cách học",
-   "moreMo": "Đổi số tháng",
    "nSessions": "bài học",
    "nMocks": "Luyện {n} đề",
    "adNone": "Không chọn cũng được.",
@@ -1228,13 +1226,12 @@
    "dateLeftD": "Bạn còn {so} ngày tới ngày thi.",
    "pickOwn": "Gói bạn chọn",
    "dateLeft": "Bạn còn khoảng {so} tới ngày thi.",
-   "moL": "Số tháng học",
+   "moL": "Đăng ký mấy tháng?",
    "moMk": "{so} tháng",
    "moStep": "chặng {chang}",
    "btnOpen": "Hỏi lịch mở qua Zalo",
    "btnCls": "Hỏi lịch lớp qua Zalo",
    "btnAsk": "Tư vấn qua Zalo",
-   "btnTry": "Học thử Bài 1",
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
    "moToExam": "Gói {goi} tháng dùng được tới ngày thi.",
    "moLate": "Tới ngày thi bạn chưa kịp học hết lộ trình. App gợi ý gói {goi} tháng.",
@@ -1577,7 +1574,7 @@
   {
    "g": 1,
    "q": "Tôi có được học thử trước khi đóng tiền không?",
-   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. TOEIC đang mở dần, hiện có bài học mẫu ở cả bốn chặng. Đề luyện, đề thi thử TOEIC đang được cập nhật nên chưa mở. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
+   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, TOEIC, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
    "skip": "TOEIC"
   },
   {
