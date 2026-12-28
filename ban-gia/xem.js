@@ -90,9 +90,9 @@
   let luot = 0, het = false; const DA = new Map(), MOI = {}; /* MOI[ô] = bản mới nhất trên máy chủ */
   const doc = async () => {
     const lan = ++luot, r = await goi({ viec: 'doc' }), L = [], M = {};
-    for (const x of r.ds) { if (!O[x.muc]) continue; if (!DA.has(x.id)) DA.set(x.id, await mo(x)); const y = DA.get(x.id); if (typeof y !== (O[x.muc].chu ? 'string' : 'number')) continue; if (y !== (x.muc in M ? M[x.muc] : O[x.muc].goc)) L.push({ k: x.muc, cu: x.muc in M ? M[x.muc] : O[x.muc].goc, moi: y, luc: x.luc }); M[x.muc] = y; MOI[x.muc] = { id: x.id, x: y }; }
+    for (const x of r.ds) { if (!O[x.muc]) continue; SO[x.muc] = Math.max(SO[x.muc] || 0, x.id); if (x.luc < D.tu) continue; /* D.tu: bỏ các lần thử trước khi giao trang */ if (!DA.has(x.id)) DA.set(x.id, await mo(x)); const y = DA.get(x.id); if (typeof y !== (O[x.muc].chu ? 'string' : 'number')) continue; if (y !== (x.muc in M ? M[x.muc] : O[x.muc].goc)) L.push({ k: x.muc, cu: x.muc in M ? M[x.muc] : O[x.muc].goc, moi: y, luc: x.luc }); M[x.muc] = y; MOI[x.muc] = { id: x.id, x: y }; }
     if (lan !== luot) return;
-    Object.keys(O).forEach((k) => { if (CHO.has(k) || document.activeElement === O[k].el) return; if (k in M) { S[k] = M[k]; SO[k] = MOI[k].id; } ve(k); });
+    Object.keys(O).forEach((k) => { if (CHO.has(k) || document.activeElement === O[k].el) return; if (k in M) { S[k] = M[k]; SO[k] = Math.max(SO[k] || 0, MOI[k].id); } ve(k); });
     lich.parentNode.hidden = !L.length;
     nua.hidden = het || L.length <= 12; ul.replaceChildren(...L.slice(het ? 0 : -12).reverse().map((x) => { const o = O[x.k], li = the('li', '', o.chu ? `${o.ten}: ${x.moi ? '“' + (x.moi.length > 140 ? x.moi.slice(0, 140) + '…' : x.moi) + '”' : 'xóa mô tả'}` : `${o.ten}: ${f(x.cu)} thành ${f(x.moi)}`); li.append(the('small', '', gio(x.luc))); if (x.cu !== v(x.k)) { const n = the('button', '', o.chu ? 'Lấy lại chữ cũ' : 'Lấy lại ' + f(x.cu)); n.type = 'button'; n.onclick = () => dat(x.k, x.cu); li.prepend(n); } return li; }));
   };
