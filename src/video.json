@@ -4,7 +4,7 @@
    "ten": "Luyện APTIS trên app",
    "o": "Trang APTIS, landing APTIS",
    "cau": [
-    "Đề thi thử APTIS có đủ 5 phần thi.",
+    "Đề thi thử APTIS có đủ Đọc, Nghe, Viết, Nói.",
     "Vào thi là đồng hồ chạy.",
     "Mỗi bài có phần ngữ pháp kèm câu làm ngay.",
     "Chọn sai, app giải thích vì sao.",
@@ -13,24 +13,24 @@
     "Làm thử câu APTIS ngay trên web"
    ],
    "ngang": {
-    "tep": "aptis-ngang-b1cfaba0.mp4",
-    "bia": "aptis-ngang-b1cfaba0.webp",
-    "biaNho": "aptis-ngang-b1cfaba0-nho.webp",
+    "tep": "aptis-ngang-666369bc.mp4",
+    "bia": "aptis-ngang-666369bc.webp",
+    "biaNho": "aptis-ngang-666369bc-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 41,
-    "kb": 3403,
-    "ngay": "2026-12-27"
+    "dai": 41.3,
+    "kb": 3496,
+    "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "aptis-doc-7923f2e9.mp4",
-    "bia": "aptis-doc-7923f2e9.webp",
-    "biaNho": "aptis-doc-7923f2e9-nho.webp",
+    "tep": "aptis-doc-301880c1.mp4",
+    "bia": "aptis-doc-301880c1.webp",
+    "biaNho": "aptis-doc-301880c1-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 44.2,
-    "kb": 2962,
-    "ngay": "2026-12-27"
+    "dai": 44.9,
+    "kb": 3193,
+    "ngay": "2026-12-28"
    }
   },
   "buoi-hoc": {
@@ -45,24 +45,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "buoi-hoc-ngang-c06b78bc.mp4",
-    "bia": "buoi-hoc-ngang-c06b78bc.webp",
-    "biaNho": "buoi-hoc-ngang-c06b78bc-nho.webp",
+    "tep": "buoi-hoc-ngang-2a57885a.mp4",
+    "bia": "buoi-hoc-ngang-2a57885a.webp",
+    "biaNho": "buoi-hoc-ngang-2a57885a-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 44.4,
-    "kb": 3379,
-    "ngay": "2026-12-27"
+    "kb": 3380,
+    "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "buoi-hoc-doc-d4a71e83.mp4",
-    "bia": "buoi-hoc-doc-d4a71e83.webp",
-    "biaNho": "buoi-hoc-doc-d4a71e83-nho.webp",
+    "tep": "buoi-hoc-doc-bc3f713d.mp4",
+    "bia": "buoi-hoc-doc-bc3f713d.webp",
+    "biaNho": "buoi-hoc-doc-bc3f713d-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 46.4,
-    "kb": 2951,
-    "ngay": "2026-12-27"
+    "kb": 2954,
+    "ngay": "2026-12-28"
    }
   },
   "toeic": {
@@ -77,23 +77,23 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-a6e7a096.mp4",
-    "bia": "toeic-ngang-a6e7a096.webp",
-    "biaNho": "toeic-ngang-a6e7a096-nho.webp",
+    "tep": "toeic-ngang-a214e56c.mp4",
+    "bia": "toeic-ngang-a214e56c.webp",
+    "biaNho": "toeic-ngang-a214e56c-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2342,
+    "kb": 2321,
     "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "toeic-doc-81ea5abd.mp4",
-    "bia": "toeic-doc-81ea5abd.webp",
-    "biaNho": "toeic-doc-81ea5abd-nho.webp",
+    "tep": "toeic-doc-32d43dd8.mp4",
+    "bia": "toeic-doc-32d43dd8.webp",
+    "biaNho": "toeic-doc-32d43dd8-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3279,
+    "kb": 3269,
     "ngay": "2026-12-28"
    }
   },
@@ -113,23 +113,23 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-7aac5734.mp4",
-    "bia": "trang-chu-ngang-7aac5734.webp",
-    "biaNho": "trang-chu-ngang-7aac5734-nho.webp",
+    "tep": "trang-chu-ngang-e4adbb03.mp4",
+    "bia": "trang-chu-ngang-e4adbb03.webp",
+    "biaNho": "trang-chu-ngang-e4adbb03-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 5125,
+    "kb": 5159,
     "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "trang-chu-doc-421578b9.mp4",
-    "bia": "trang-chu-doc-421578b9.webp",
-    "biaNho": "trang-chu-doc-421578b9-nho.webp",
+    "tep": "trang-chu-doc-e9498f3c.mp4",
+    "bia": "trang-chu-doc-e9498f3c.webp",
+    "biaNho": "trang-chu-doc-e9498f3c-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 68.3,
-    "kb": 4952,
+    "kb": 4970,
     "ngay": "2026-12-28"
    }
   },
@@ -146,24 +146,24 @@
     "Làm thử câu VSTEP ngay trên web"
    ],
    "ngang": {
-    "tep": "vstep-ngang-a1ca0746.mp4",
-    "bia": "vstep-ngang-a1ca0746.webp",
-    "biaNho": "vstep-ngang-a1ca0746-nho.webp",
+    "tep": "vstep-ngang-7230ec7d.mp4",
+    "bia": "vstep-ngang-7230ec7d.webp",
+    "biaNho": "vstep-ngang-7230ec7d-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 45.9,
-    "kb": 4170,
-    "ngay": "2026-12-27"
+    "dai": 46.3,
+    "kb": 4671,
+    "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "vstep-doc-ddb7a675.mp4",
-    "bia": "vstep-doc-ddb7a675.webp",
-    "biaNho": "vstep-doc-ddb7a675-nho.webp",
+    "tep": "vstep-doc-8285d1b8.mp4",
+    "bia": "vstep-doc-8285d1b8.webp",
+    "biaNho": "vstep-doc-8285d1b8-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 50.7,
-    "kb": 3335,
-    "ngay": "2026-12-27"
+    "dai": 51.4,
+    "kb": 3698,
+    "ngay": "2026-12-28"
    }
   },
   "hoi-mentor": {
@@ -179,14 +179,14 @@
     "Câu nào khó, bạn hỏi Mentor"
    ],
    "ngang": {
-    "tep": "hoi-mentor-ngang-4df8b5e8.mp4",
-    "bia": "hoi-mentor-ngang-4df8b5e8.webp",
-    "biaNho": "hoi-mentor-ngang-4df8b5e8-nho.webp",
+    "tep": "hoi-mentor-ngang-ba75ac7b.mp4",
+    "bia": "hoi-mentor-ngang-ba75ac7b.webp",
+    "biaNho": "hoi-mentor-ngang-ba75ac7b-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 51.5,
-    "kb": 3390,
-    "ngay": "2026-12-27"
+    "kb": 3389,
+    "ngay": "2026-12-28"
    },
    "doc": {
     "tep": "hoi-mentor-doc-3b00fd45.mp4",
@@ -211,14 +211,14 @@
     "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "cap-ma-ngang-384aa5ca.mp4",
-    "bia": "cap-ma-ngang-384aa5ca.webp",
-    "biaNho": "cap-ma-ngang-384aa5ca-nho.webp",
+    "tep": "cap-ma-ngang-28331203.mp4",
+    "bia": "cap-ma-ngang-28331203.webp",
+    "biaNho": "cap-ma-ngang-28331203-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 37.8,
-    "kb": 2110,
-    "ngay": "2026-12-27"
+    "kb": 2123,
+    "ngay": "2026-12-28"
    },
    "doc": {
     "tep": "cap-ma-doc-0890d81f.mp4",
@@ -243,28 +243,31 @@
     "Nhập mã, tạo tài khoản, vào học"
    ],
    "ngang": {
-    "tep": "nhan-voucher-ngang-eef6b763.mp4",
-    "bia": "nhan-voucher-ngang-eef6b763.webp",
-    "biaNho": "nhan-voucher-ngang-eef6b763-nho.webp",
+    "tep": "nhan-voucher-ngang-adb7ccb2.mp4",
+    "bia": "nhan-voucher-ngang-adb7ccb2.webp",
+    "biaNho": "nhan-voucher-ngang-adb7ccb2-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 47.5,
-    "kb": 2731,
-    "ngay": "2026-12-27"
+    "kb": 2690,
+    "ngay": "2026-12-28"
    },
    "doc": {
-    "tep": "nhan-voucher-doc-f0efae1b.mp4",
-    "bia": "nhan-voucher-doc-f0efae1b.webp",
-    "biaNho": "nhan-voucher-doc-f0efae1b-nho.webp",
+    "tep": "nhan-voucher-doc-50ff1532.mp4",
+    "bia": "nhan-voucher-doc-50ff1532.webp",
+    "biaNho": "nhan-voucher-doc-50ff1532-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 50.6,
-    "kb": 3341,
-    "ngay": "2026-12-27"
+    "kb": 3344,
+    "ngay": "2026-12-28"
    }
   }
  },
- "loi": [],
+ "loi": [
+  "cảnh lam-cau-aptis (ngang): frame.evaluate: TypeError: Cannot read properties of null (reading 'click')",
+  "cảnh lam-cau-aptis (doc): frame.evaluate: TypeError: Cannot read properties of null (reading 'click')"
+ ],
  "canh": {
   "doc-hieu": {
    "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
@@ -363,7 +366,7 @@
   "thi-thu-aptis": {
    "ten": "Thi thử APTIS có đồng hồ",
    "cau": [
-    "Đề thi thử APTIS có đủ *5 phần thi*.",
+    "Đề thi thử APTIS có đủ *Đọc, Nghe, Viết, Nói*.",
     "Vào thi là *đồng hồ chạy*."
    ]
   },
