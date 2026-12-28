@@ -4,7 +4,7 @@ body.qt{background:var(--bg)}
 #admin>.mp-login{grid-column:1/-1}
 /* Sidebar cùng kiểu app học viên (.side, .nav-a trong app.css): cùng bề rộng, logo, cỡ dòng, bo góc, màu mục đang chọn và khi rê chuột.
    Riêng admin có nhóm thu gọn (nhiều trang hơn app), dòng con thấp hơn một chút để menu không phải cuộn trên laptop. */
-.qt-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;scrollbar-width:thin;display:flex;flex-direction:column}
+.qt-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;display:flex;flex-direction:column}
 .qt-brand{display:flex;align-items:center;justify-content:center;padding:4px 6px;margin:0 0 10px;text-decoration:none;color:var(--ink);border-radius:14px}
 .qt-brand img{display:block;width:100%;max-width:156px;height:auto}.qt-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
 .qt-g{margin-top:2px}.qt-g0{margin-bottom:6px}
@@ -203,11 +203,6 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
   .gb-wide #admin:has(.gb) .qt-side{display:none}
   .gb-wide .qt-content:has(.gb){max-width:1640px;padding-left:56px}
 }
-/* Thanh cuộn menu trái cùng chuẩn app (.l-panel) */
-.qt-side{scrollbar-width:auto;scrollbar-color:auto}
-@supports not selector(::-webkit-scrollbar){.qt-side{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
-.qt-side::-webkit-scrollbar{width:4px}.qt-side::-webkit-scrollbar-track{background:transparent}
-.qt-side::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}.qt-side::-webkit-scrollbar-thumb:hover{background:var(--red)}
 /* Hàng chờ Mentor */
 .qt-h2{font-size:18px;margin:22px 0 10px}
 .mq-adrooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
@@ -680,7 +675,7 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 .qt-ul.in{padding:4px 20px 12px}.qt-ul.in li{align-items:center}.qt-ul.in li>span:first-child{flex:1}
 /* Hôm nay (16/12/2026, anh góp ý): thẻ Hôm nay luôn ở đầu cột phải, hồ sơ ngay dưới nên bấm không làm danh sách nhảy; danh sách dài thì cuộn trong thẻ.
    Dòng bấm được có mũi tên bên phải; lần đầu có dòng gợi ý với mũi tên nhích ngang nhẹ như mũi tên ở mỗi dòng, bấm một lượt là tắt */
-.mqs-today{max-height:min(46vh,380px);overflow:auto;scrollbar-width:thin}
+.mqs-today{max-height:min(46vh,380px);overflow:auto}
 .mqs-trow{align-items:center}.mqs-trow .mp-av{align-self:flex-start}
 .mqs-tgo{margin-left:auto;flex:none;color:var(--mute);opacity:.55;transition:opacity .15s,transform .15s}
 .mqs-trow:hover .mqs-tgo,.mqs-trow.on .mqs-tgo{opacity:1;color:var(--ink2)}.mqs-trow:hover .mqs-tgo{transform:translateX(2px)}
@@ -1005,6 +1000,7 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .dlg{border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.6;background:var(--soft2)}
 .dlg:not([role=dialog]) b{color:var(--grnI)}
 .dlg{padding:10px 16px;gap:2px;font-size:15px;line-height:1.55}
+.dlg::-webkit-scrollbar-track{margin:10px 0}
 .exam .btn.b-r{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
 .exam .btn.b-r:hover{background:var(--ac);color:#fff}
 .btn.b-r{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
@@ -1017,8 +1013,7 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .dlg-x:hover{background:var(--soft)}
 .dlg-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%;margin-top:4px}
 .dlg-acts .btn{flex:1 1 150px}
-.dlg{max-height:calc(calc(100dvh * var(--vf, 1)) - 32px);overscroll-behavior:contain;scrollbar-width:none}
-.dlg::-webkit-scrollbar{display:none}
+.dlg{max-height:calc(calc(100dvh * var(--vf, 1)) - 32px);overscroll-behavior:contain}
 .exp-note .btn{flex:none}
 @media (max-width:560px){.exp-note{flex-wrap:wrap}
 .exp-note .btn{width:100%}}
@@ -1057,10 +1052,6 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .one-card .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
 .btn[data-act="hint"]>svg,.btn[data-hint]>svg{color:var(--amb)}
 .dlg[data-con]::after{margin:-76px -24px 0;bottom:-24px}
-.dlg-back .dlg{scrollbar-width:auto;scrollbar-color:auto}
-.dlg-back .dlg::-webkit-scrollbar{width:6px}
-.dlg-back .dlg::-webkit-scrollbar-track{background:transparent;margin:10px 0}
-.dlg-back .dlg::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}
 .dlg.dlg-vd{width:min(860px,calc(100vw - 32px));max-width:none}
 .dlg.dlg-vd.doc{width:min(420px,calc(100vw - 24px))}
 .dlg-vd video{display:block;width:100%;height:auto;max-height:max(240px,calc(100vh - 210px));max-height:max(240px,calc(100dvh - 210px));cursor:pointer;object-fit:contain;border-radius:12px;background:#F5EFE6}

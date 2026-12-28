@@ -1625,7 +1625,7 @@
   {
    "g": 3,
    "q": "Tổng cộng hết bao nhiêu, có phát sinh gì không?",
-   "a": "{giaThang} một tháng, học được mọi đầu ra {goiThi}. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Muốn hỏi bài qua video thì bạn chọn gói App kèm Mentor, {giaKem} cho 1 tháng. Đang có gói app thì mua thêm Mentor theo buổi được, {mentorNgay} một buổi. Bộ bài luyện thêm như từ vựng, nghe chép là {module} mỗi bộ. Các phần thêm này không bắt buộc. Lệ phí thi do nơi tổ chức thi thu riêng."
+   "a": "{giaThang} một tháng, học được mọi đầu ra {goiThi}. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Muốn hỏi bài qua video thì có gói App kèm Mentor, {giaKem} một tháng. Có gói app rồi thì mua thêm Mentor, {mentorNgay} một buổi. Bộ bài luyện thêm như từ vựng, nghe chép là {module} mỗi bộ. Lệ phí thi do nơi tổ chức thi thu riêng."
   },
   {
    "g": 3,
