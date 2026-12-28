@@ -47,7 +47,7 @@
     const P = PHAN(), p = P.filter(xong).length, V = Object.values(O).filter((o) => o.viec), c = V.length + 1, n = V.filter(xong).length + (P.length && p === P.length ? 1 : 0);
     $('dem').textContent = `Đã xong ${n}/${c} việc`; $('dem-dau').textContent = n === c ? 'Đã xong hết, bạn đóng trang được rồi.' : `Đã xong ${n}/${c} việc.`;
     const s = P.filter((o) => xong(o) && o.nay.chon === 'sua').length; const thieu = Object.values(O).some((o) => o.nay && o.nay.ban === o.ban && ['sua', 'khac'].includes(o.nay.chon) && !o.nay.ghi) ? ' Có mục chưa ghi cần sửa gì.' : ''; $('dem-dau').textContent += thieu;
-    const con = P.filter((o) => !(o.nay && o.nay.ban === o.ban && o.nay.chon)).length; $('duyet-het').hidden = !con; $('duyet-het').textContent = con === P.length ? `Đồng ý cả ${con} phần` : `Đồng ý ${con} phần còn lại`; if (!dangHet) { $('tt-het').className = 'tt'; $('tt-het').textContent = p ? `Đã duyệt ${p}/${P.length} phần${s ? `, ${s} phần cần sửa` : ''}.` : ''; if (!dangHet && doiHoan()) $('tt-het').textContent += ' Trang hoàn tiền đội viết lại theo việc 1 rồi gửi sau.'; }
+    const con = P.filter((o) => !(o.nay && o.nay.ban === o.ban && o.nay.chon)).length; $('duyet-het').hidden = !con; $('duyet-het').textContent = con === P.length ? `Đồng ý cả ${con} phần` : `Đồng ý ${con} phần này`; if (!dangHet) { $('tt-het').className = 'tt'; $('tt-het').textContent = p ? `Đã duyệt ${p}/${P.length} phần${s ? `, ${s} phần cần sửa` : ''}.` : ''; if (!dangHet && doiHoan()) $('tt-het').textContent += ' Trang hoàn tiền đội viết lại theo việc 1 rồi gửi sau.'; }
   };
   let dangHet = false; const CHUA = 'Chưa lưu. Bạn bấm Lưu nhé.';
   $('duyet-het').onclick = async (e) => {
