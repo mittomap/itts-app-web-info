@@ -17,10 +17,10 @@
   const mo = async (r) => { try { const u = by(r.v); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12), additionalData: E.encode(r.muc) }, khoa, u.slice(12)))).x; } catch (e) { return undefined; } };
 
   /* ---------- Dựng bảng. O[mã ô] = số hoặc chữ gốc, tên ô, phần tử ---------- */
-  const O = {}, S = {}, CHO = new Map(), the = (n, c, t) => { const x = document.createElement(n); if (c) x.className = c; if (t != null) x.textContent = t; return x; };
+  let lat; const O = {}, S = {}, CHO = new Map(), the = (n, c, t) => { const x = document.createElement(n); if (c) x.className = c; if (t != null) x.textContent = t; return x; };
   const f = (x) => (x ? x.toLocaleString('vi-VN') + 'đ' : '–'), v = (k) => (k in S ? S[k] : O[k].goc);
   const soO = (k, goc, ten, n) => { const td = the('td'), i = the('input', 'o'); i.inputMode = 'numeric'; i.autocomplete = 'off'; i.id = 'o-' + k; i.setAttribute('aria-label', ten); td.append(i); const s = n > 1 ? the('small') : null; if (s) td.append(s); O[k] = { goc: goc * 1000, ten, el: i, nho: s, n }; return td; };
-  const chuO = (k, goc, ten) => { const a = the('textarea', 'o'); a.id = 'o-' + k; a.rows = 1; a.maxLength = 2500; a.placeholder = 'Bấm vào đây để ghi mô tả'; a.setAttribute('aria-label', ten); O[k] = { goc, ten, el: a, chu: true }; return a; };
+  const chuO = (k, goc, ten) => { const a = the('textarea', 'o'); a.id = 'o-' + k; a.rows = 1; a.maxLength = 5000; a.placeholder = 'Bấm vào đây để ghi mô tả'; a.setAttribute('aria-label', ten); O[k] = { goc, ten, el: a, chu: true }; return a; };
   const khoi = (ten) => { const s = the('section'), i = the('div', 'in'); s.append(i); if (ten) i.append(the('h2', '', ten)); $('trang').append(s); return i; };
   const bang = (dau, cot, hang, rong) => { const c = the('div', 'cuon'), t = the('table', rong ? 'rong' : ''), h = the('tr'), b = the('tbody'), th = the('thead'); [dau, ...cot].forEach((x) => h.append(the('th', '', x))); th.append(h); t.append(th, b); hang.forEach((r) => b.append(r)); if (rong) c.prepend(the('p', 'keo', 'Kéo ngang để xem ' + cot[cot.length - 1] + '.')); c.append(t); return c; };
   $('dau').replaceChildren(the('p', 'nhap', D.nhap), the('h1', '', D.ten), the('p', '', D.mo));
@@ -33,6 +33,8 @@
     const i = khoi(b.ten); i.append(chuO('tx-' + b.id, b.mo, 'Cách sử dụng ' + b.ten), bang(b.dau, b.cot, b.hang.map((h, j) => { const r = the('tr'); r.append(the('td', '', h[0]), ...h.slice(1).map((x, y) => soO(`${b.id}-${y}-${j}`, x, `${b.ten} ${h[0].toLowerCase()}, ${b.cot[y]}`))); return r; }), b.cot.length > 3));
     if (bi === D.khac.length - 1) i.append(the('p', 'ghi', D.cuoi));
   });
+  /* Điều khoản: tab thứ hai, mỗi mục một ô sửa thẳng, dưới là góp ý (nếu có) */
+  { const cu = [...$('trang').children]; D.dk.forEach((c) => { const i = khoi(c.ten); i.append(chuO(c.id, c.t, 'Điều khoản, ' + c.ten)); if (c.gop) { const g = the('p', 'gop'); g.append(the('b', '', 'Góp ý: '), c.gop); i.append(g); } }); const dk = [...$('trang').children].slice(cu.length); lat = (n) => { cu.forEach((x) => { x.hidden = !!n; }); dk.forEach((x) => { x.hidden = !n; }); [...$('tab').children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === n))); $('chep').setAttribute('aria-label', n ? 'Chép điều khoản' : 'Chép bảng giá'); if (n) Object.values(O).forEach((o) => o.chu && cao(o.el)); }; [...$('tab').children].forEach((b, j) => { b.onclick = () => { lat(j); scrollTo(0, Math.min(scrollY, $('thanh').offsetTop)); }; }); }
   const lich = khoi('Các lần sửa gần đây'), ul = the('ul'); const nua = the('button', 'nua', 'Xem tất cả lần sửa'); nua.type = 'button'; nua.onclick = () => { het = true; doc().catch(() => {}); }; lich.append(ul, nua); lich.parentNode.hidden = true;
   $('thanh').hidden = false;
 
@@ -88,13 +90,13 @@
   let luot = 0, het = false; const DA = new Map(), MOI = {}; /* MOI[ô] = bản mới nhất trên máy chủ */
   const doc = async () => {
     const lan = ++luot, r = await goi({ viec: 'doc' }), L = [], M = {};
-    for (const x of r.ds) { if (!O[x.muc]) continue; if (!DA.has(x.id)) DA.set(x.id, await mo(x)); const y = DA.get(x.id); if (typeof y !== (O[x.muc].chu ? 'string' : 'number')) continue; L.push({ k: x.muc, cu: x.muc in M ? M[x.muc] : O[x.muc].goc, moi: y, luc: x.luc }); M[x.muc] = y; MOI[x.muc] = { id: x.id, x: y }; }
+    for (const x of r.ds) { if (!O[x.muc]) continue; if (!DA.has(x.id)) DA.set(x.id, await mo(x)); const y = DA.get(x.id); if (typeof y !== (O[x.muc].chu ? 'string' : 'number')) continue; if (y !== (x.muc in M ? M[x.muc] : O[x.muc].goc)) L.push({ k: x.muc, cu: x.muc in M ? M[x.muc] : O[x.muc].goc, moi: y, luc: x.luc }); M[x.muc] = y; MOI[x.muc] = { id: x.id, x: y }; }
     if (lan !== luot) return;
     Object.keys(O).forEach((k) => { if (CHO.has(k) || document.activeElement === O[k].el) return; if (k in M) { S[k] = M[k]; SO[k] = MOI[k].id; } ve(k); });
     lich.parentNode.hidden = !L.length;
     nua.hidden = het || L.length <= 12; ul.replaceChildren(...L.slice(het ? 0 : -12).reverse().map((x) => { const o = O[x.k], li = the('li', '', o.chu ? `${o.ten}: ${x.moi ? '“' + (x.moi.length > 140 ? x.moi.slice(0, 140) + '…' : x.moi) + '”' : 'xóa mô tả'}` : `${o.ten}: ${f(x.cu)} thành ${f(x.moi)}`); li.append(the('small', '', gio(x.luc))); if (x.cu !== v(x.k)) { const n = the('button', '', o.chu ? 'Lấy lại chữ cũ' : 'Lấy lại ' + f(x.cu)); n.type = 'button'; n.onclick = () => dat(x.k, x.cu); li.prepend(n); } return li; }));
   };
-  Object.keys(O).forEach(ve); noi(SAN); document.fonts.ready.then(() => Object.values(O).forEach((o) => o.chu && cao(o.el)));
+  Object.keys(O).forEach(ve); noi(SAN); lat(0); document.fonts.ready.then(() => Object.values(O).forEach((o) => o.chu && cao(o.el)));
   await doc().catch(() => noi('Chưa đọc được các chỗ đã sửa. Bạn tải lại trang.', true));
   try { for (const [k, c] of JSON.parse(localStorage.getItem(KHO) || '[]')) if (O[k] && typeof c.x === (O[k].chu ? 'string' : 'number')) { CHO.set(k, c); S[k] = c.x; ve(k); } } catch (e) {}
   if (CHO.size) gui();
@@ -103,6 +105,7 @@
   addEventListener('resize', () => Object.values(O).forEach((o) => o.chu && cao(o.el)));
 
   $('chep').onclick = async () => {
+    if ($('tab').children[1].getAttribute('aria-pressed') === 'true') { try { await navigator.clipboard.writeText([D.nhap, ...D.dk.map((c) => c.ten.toUpperCase() + '\n' + v(c.id))].join('\n\n')); noi('Đã chép điều khoản. Đây là bản nháp, chỉ gửi nội bộ.'); } catch (e) { noi('Máy này không cho chép tự động.', true); } return; }
     const T = [D.ten.toUpperCase(), D.nhap], th = (x) => { if (x) T.push(x); };
     D.cap.forEach((c) => { T.push('', c.ten + (c.dx ? ' (giá đề xuất)' : '')); th(v('tx-' + c.id)); c.t.forEach((n) => { const L = Object.keys(D.cot).filter((q) => v(`${c.id}-${q}-${n}`)).map((q) => D.cot[q] + ' ' + f(v(`${c.id}-${q}-${n}`))); if (L.length) T.push(`${n} tháng: ${L.join(', ')}`); }); });
     T.push('', D.dung.ten); D.dung.o.forEach(([k, t]) => th(v(k) && `${t}: ${v(k)}`));
