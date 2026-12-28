@@ -49,7 +49,11 @@ async function call(method, path, body, token, headers = {}) {
     for (const x of [{ muc: 'A B', v: V }, { muc: 'viec-1', v: 'chữ thường' }, { muc: 'viec-1', v: 'A'.repeat(17000) }]) assert.strictEqual((await bd(Object.assign({ viec: 'luu', ma }, x))).status, 400);
     await bd({ viec: 'luu', ma, muc: 'viec-1', v: V }); await bd({ viec: 'luu', ma, muc: 'viec-1', v: V }); r = await bd({ viec: 'doc', ma });
     const cuoi = r.body.ds[1].id, truoc = r.body.ds[0].id, x9 = await bd({ viec: 'luu', ma, muc: 'viec-1', v: V, thay: truoc }); assert.deepStrictEqual([x9.status, x9.body.error], [409, 'co_moi']); assert.strictEqual((await bd({ viec: 'luu', ma, muc: 'viec-2', v: V, thay: 0 })).status, 200); assert.strictEqual((await bd({ viec: 'luu', ma, muc: 'viec-1', v: V, thay: cuoi })).status, 200);
-    assert.deepStrictEqual([r.status, r.body.ds.length, r.body.ds[0].muc, r.body.ds[0].v], [200, 2, 'viec-1', V]); J.h = cu; ok('trang bản duyệt: chỉ người có link lưu, đọc được ý kiến; giữ đủ các lần lưu; không đè ý kiến người khác vừa ghi'); }
+    assert.deepStrictEqual([r.status, r.body.ds.length, r.body.ds[0].muc, r.body.ds[0].v], [200, 2, 'viec-1', V]); J.h = cu;
+    /* Bảng giá cho sale (/ban-gia/) dùng chung máy chủ nhưng khóa và kho riêng: khóa trang này không đọc được trang kia */
+    const G = require('../server/ban-gia.json'), cuG = G.h, maG = 'ma-gia-' + cr.randomBytes(8).toString('hex'); G.h = cr.createHash('sha256').update(maG).digest('hex'); J.h = cr.createHash('sha256').update(ma).digest('hex'); delete require.cache[require.resolve('../server/ban-duyet')];
+    assert.strictEqual((await bd({ viec: 'luu', ma: maG, muc: 'c1-app-1', v: V })).status, 200); r = await bd({ viec: 'doc', ma: maG }); assert.deepStrictEqual(r.body.ds.map((x) => x.muc), ['c1-app-1']); assert.ok(!(await bd({ viec: 'doc', ma })).body.ds.some((x) => x.muc === 'c1-app-1')); G.h = cuG; J.h = cu; ok('bảng giá cho sale: kho riêng, không lẫn với bản duyệt');
+    ok('trang bản duyệt: chỉ người có link lưu, đọc được ý kiến; giữ đủ các lần lưu; không đè ý kiến người khác vừa ghi'); }
 
   /* Tài khoản admin đầu tiên: admin/admin, bắt đổi mật khẩu */
   r = await call('POST', '/api/auth/login', { login: 'admin', password: 'sai' }); assert.strictEqual(r.body.error, 'wrong_password'); ok('sai mật khẩu');

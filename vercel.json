@@ -181,7 +181,7 @@
       ]
     },
     {
-      "source": "/ban-duyet/(.*)",
+      "source": "/(ban-duyet|ban-gia)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

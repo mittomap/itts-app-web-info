@@ -26,15 +26,15 @@ function run(log) {
   const digits = (s) => String(s || '').replace(/\D/g, '').replace(/^84/, '0');
   const PHONES = new Set([ct.hotline, ct.zalo].map(digits).filter(Boolean)), EMAIL = String(ct.email || '').toLowerCase();
   /* Trang: mọi */ /* bỏ thư mục bắt đầu bằng . hoặc _ (vd _app: bản app CI tải về để đồng bộ, không phải trang web) */ /* …/index.html ngoài thư mục máy, cộng 404.html */
-  const SKIP_DIR = new Set(['node_modules', 'assets', 'quan-tri', 'src', 'scripts', 'server', 'api', 'docs', 'public', '_kiem-tra', 'ban-duyet', '.git', '.github']);
+  const SKIP_DIR = new Set(['node_modules', 'assets', 'quan-tri', 'src', 'scripts', 'server', 'api', 'docs', 'public', '_kiem-tra', 'ban-duyet', 'ban-gia', '.git', '.github']);
   const pages = [];
   const walk = (rel) => { for (const e of fs.readdirSync(path.join(ROOT, rel), { withFileTypes: true })) {
     if (e.isDirectory()) { if (!SKIP_DIR.has(e.name) && !/^[._]/.test(e.name)) walk(rel ? rel + '/' + e.name : e.name); }
     else if (e.name === 'index.html') pages.push(rel ? rel + '/index.html' : 'index.html'); } };
   walk(''); if (fs.existsSync(path.join(ROOT, '404.html'))) pages.push('404.html');
   /* Trang bản duyệt chỉ người có link xem: noindex, không nằm trong sitemap, robots, không trang nào dẫn tới, nội dung phải là bản mã hóa (repo công khai) */
-  { const f = (n) => fs.readFileSync(path.join(ROOT, n), 'utf8'), h = f('ban-duyet/index.html'), nd = f('ban-duyet/noi-dung.txt'), ro = pages.concat('sitemap.xml', 'robots.txt').filter((p) => f(p).includes('ban-duyet'));
-    check(/content="noindex,nofollow/.test(h) && !/googletagmanager/.test(h) && /^[A-Za-z0-9+/]+=*$/.test(nd) && !/the tutors|công ty/i.test(Buffer.from(nd, 'base64').toString('utf8')) && !ro.length, 'trang bản duyệt: noindex, nội dung đã mã hóa, không trang nào dẫn tới' + (ro.length ? '; có ở ' + ro.join(', ') : '')); }
+  for (const T of ['ban-duyet', 'ban-gia']) { const f = (n) => fs.readFileSync(path.join(ROOT, n), 'utf8'), h = f(T + '/index.html'), nd = f(T + '/noi-dung.txt'), ro = pages.concat('sitemap.xml', 'robots.txt').filter((p) => f(p).includes(T + '/'));
+    check(/content="noindex,nofollow/.test(h) && !/googletagmanager/.test(h) && /^[A-Za-z0-9+/]+=*$/.test(nd) && !/the tutors|công ty/i.test(Buffer.from(nd, 'base64').toString('utf8')) && !ro.length, 'trang nội bộ ' + T + ': noindex, nội dung đã mã hóa, không trang nào dẫn tới' + (ro.length ? '; có ở ' + ro.join(', ') : '')); }
   const attr = (h, re) => { const m = re.exec(h); return m ? m[1].replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'") : ''; };
   const meta = (h, k) => attr(h, new RegExp('<meta (?:property|name)="' + k.replace(/[:.]/g, '\\$&') + '" content="([^"]*)"'));
   const jpgSize = (buf) => { for (let i = 2; i < buf.length - 9;) { if (buf[i] !== 0xFF) return null; const m = buf[i + 1], len = buf.readUInt16BE(i + 2);

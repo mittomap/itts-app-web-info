@@ -35,13 +35,13 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 | Việc | Ở đâu |
 |---|---|
 | Kỳ thi nào chung một học phí (hiện VSTEP và APTIS; TOEIC mua riêng) | Chỗ khai duy nhất: `mPacks` ở admin app. `packOf`, `packTx`, `packOut`, `moGroups`, `moNm`, `goiLine` trong `render.js`; biến chữ `{goiThi}` `{goiChung}` `{goiRieng}` |
-| Chiến dịch ưu đãi | HTML dựng sẵn và JSON-LD luôn ghi giá thường. `site.js` nhận `camps` trong `#eb-data` (và `CAMPS` trong `content-data.js` đang chạy của app), tự bật tắt theo ngày Việt Nam: `campBars` (dải ở Học phí), `campLine` (dòng dưới thanh số tháng), `moPr` (giá). Không cộng dồn Early bird, mã giới thiệu (trừ mã 100% hoặc chiến dịch bật `promo`) |
+| Chiến dịch ưu đãi (đang không có chiến dịch nào, anh hủy chiến dịch đầu năm 2027 ngày 28/12/2026) | HTML dựng sẵn và JSON-LD luôn ghi giá thường. `site.js` nhận `camps` trong `#eb-data` (và `CAMPS` trong `content-data.js` đang chạy của app), tự bật tắt theo ngày Việt Nam: `campBars` (dải ở Học phí), `campLine` (dòng dưới thanh số tháng), `moPr` (giá). Không cộng dồn Early bird, mã giới thiệu (trừ mã 100% hoặc chiến dịch bật `promo`) |
 | Gợi ý mốc ưu đãi | Form Tư vấn lộ trình đặt sẵn `R.sugMonths` (mốc dài hơn mà rẻ hơn số tháng cần `R.needMonths`), lý do do `campLine(..., need)` viết từ `campNeed` của app; chữ `moDu`, `moVua` ở `noi-dung.json` |
 | Lộ trình sát mốc tháng | 9 tuần thì gợi ý 2 tháng (24/12/2026): `App.moTight`, `R.needMin` trong goal-calc.js của app; một câu `moEarly` / `moRest`; ngày thi còn sau ngày học xong thì không rút tháng. App: docs/02 mục "Lộ trình nằm sát mốc tháng" |
 | Mentor một ngày, tuần, tháng | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói) |
 | Học 1-1 | `tutorBlock` ngay dưới Học phí và ở landing Học phí; nút mở khung nhắn tư vấn viên với câu `ask` của app. Chưa có giá cho kỳ thi nào thì khối tự ẩn |
 | Trang tài trợ | `pack`, `gom`, `chon` trong `assets/tai-tro/chung.js`: hai kỳ thi cùng gói là một suất |
-| Bài kiểm | `scripts/kiem-tra-ban.js` (chỉnh đồng hồ trước, trong, sau chiến dịch), `kiem-tra.js` tự gọi |
+| Bài kiểm | `scripts/kiem-tra-ban.js` (chỉnh đồng hồ trước, trong, sau chiến dịch; app chưa có chiến dịch thì bài tự chèn chiến dịch mẫu), `kiem-tra.js` tự gọi |
 
 ## Đăng ký từ thẻ chặng, kỳ thi đang mở dần (vòng chấm 3, 23/12/2026)
 
@@ -191,3 +191,10 @@ Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: 
 - Chỗ duyệt, ghi chú: mỗi thẻ `.duyet` (data-muc) lưu qua `POST /api/ban-duyet` (`server/ban-duyet.js`, bảng `web_ban_duyet`, migration 007). Ý kiến mã hóa ở trình duyệt; máy chủ chỉ nhận mã suy ra từ khóa của link và so với dấu băm trong `server/ban-duyet.json` (do `dung.js` ghi). Lưu là thêm dòng, giữ đủ các lần trước; gửi kèm `thay` (lần mới nhất đang thấy), có người vừa ghi thì máy chủ trả 409, trang hiện ý của họ để xem lại. `data-ban` là dấu nội dung: chữ của mục đổi sau khi duyệt thì trang nhắc xem lại. Đọc ý kiến: script "doc-y-kien" cạnh `dung.js`. Bài kiểm ở `api-test.js`. Trang đếm theo việc trong `.viec` (nút "Đồng ý cả n phần" lưu cho 7 chính sách và tờ khai một lượt).
 - noindex (thẻ meta và header trong `vercel.json`), không gắn đo lường, không trang nào, sitemap hay robots nhắc tới; `kiem-tra-seo.js` kiểm các điều này. Bản dự phòng GitHub Pages không đăng (`dong-goi.js`).
 - Xong việc thì xóa thư mục `ban-duyet/`, dòng chép ở `dong-goi.js`, hai mục trong `vercel.json`, bài kiểm trong `kiem-tra-seo.js`, `api-test.js`, đường dẫn trong `server/app.js`.
+
+## Trang bảng giá cho sale `/ban-gia/` (28/12/2026)
+
+- Bảng giá nháp ba cấp để sale xem và sửa bằng một link, không cần tài khoản: bấm vào số hay ô mô tả là sửa, rời ô là lưu, có Hoàn tác và danh sách các lần sửa. Đây là bản bàn giá nội bộ, **không** phải giá đang bán: app và web vẫn lấy giá từ admin app.
+- Cùng cách làm với `/ban-duyet/`: `ban-gia/noi-dung.txt` là giá gốc đã mã hóa, khóa nằm sau dấu `#` của link, `xem.js` dựng bảng. Chỗ sửa mã hóa ở trình duyệt rồi lưu qua `POST /api/ban-duyet` vào bảng `web_ban_duyet` với kho riêng (dấu băm ở `server/ban-gia.json`); mỗi lần sửa là một dòng, giữ đủ lịch sử.
+- Giá gốc, khóa, script dựng (`dung`) và script đọc giá sale đã sửa (`doc-gia`) nằm trong kho file dự án, thư mục `bao-gia/nguon/`. Không ghi khóa, link đầy đủ hay con số vào repo. Trước khi đưa giá lên app: chạy `doc-gia` để lấy số mới nhất.
+- Kiểm: `kiem-tra-seo.js` (noindex, đã mã hóa, không trang nào dẫn tới), `api-test.js` (kho riêng). Xong việc thì xóa thư mục `ban-gia/`, `server/ban-gia.json` và các chỗ có `ban-gia` trong `dong-goi.js`, `vercel.json`, `kiem-tra-seo.js`, `api-test.js`, `server/ban-duyet.js`.

@@ -2,13 +2,13 @@
    Nội dung ý kiến mã hóa ở trình duyệt, máy chủ chỉ cất. */
 const C = require('crypto');
 const db = require('./db');
-const KHO = require('./ban-duyet.json').h;
+const KHO = [require('./ban-duyet.json').h, require('./ban-gia.json').h]; /* mỗi trang một khóa, một kho riêng: /ban-duyet/ và /ban-gia/ */
 const TOI_DA = 3000; /* tổng số lần lưu, chặn gửi dồn làm đầy database */
 
 module.exports = async (body, fail) => {
   const ma = String(body.ma || '');
   const h = C.createHash('sha256').update(ma).digest('hex');
-  if (ma.length > 100 || !C.timingSafeEqual(Buffer.from(h), Buffer.from(KHO))) fail(403, 'link', 'Link không đúng hoặc đã hết hiệu lực');
+  if (ma.length > 100 || !KHO.some((k) => C.timingSafeEqual(Buffer.from(h), Buffer.from(k)))) fail(403, 'link', 'Link không đúng hoặc đã hết hiệu lực');
   if (body.viec === 'luu') {
     const muc = String(body.muc || ''), v = String(body.v || '');
     if (!/^[a-z0-9-]{1,60}$/.test(muc) || !/^[A-Za-z0-9+/]{30,16000}={0,2}$/.test(v)) fail(400, 'data', 'Ghi chú quá dài hoặc không đúng dạng');
