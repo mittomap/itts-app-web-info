@@ -576,6 +576,7 @@ async function route(req, res) {
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
   if (p === '/api/leads/notify' && m === 'GET') return notifyTo(query);
   if (p === '/api/tai-tro' && m === 'POST') return taiTro.congKhai(body, ipOf(req)); /* tài trợ thành viên: web, app cùng gọi; quyền nằm ở mã trưởng nhóm, mã thành viên */
+  if (p === '/api/ban-duyet' && m === 'POST') return require('./ban-duyet')(body, fail); /* ý kiến duyệt, chỉ người có link (docs/luong/trang-ban-hang.md) */
   if (p === '/api/auth/login' && m === 'POST') return login(req, res, body);
   if (p === '/api/auth/logout' && m === 'POST') {
     const tok = cookieOf(req);

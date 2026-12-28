@@ -41,6 +41,15 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('OPTIONS', '/api/users', undefined, null, { Origin: 'https://ke-xau.example', 'Access-Control-Request-Method': 'PUT' }); assert.strictEqual(r.headers.get('access-control-allow-origin'), null); ok('CORS đóng với API quản trị');
   r = await call('GET', '/api/leads'); assert.strictEqual(r.status, 401); ok('chưa đăng nhập thì không xem được đăng ký');
 
+  /* Ý kiến duyệt ở /ban-duyet/: sai mã thì chặn, lưu nhiều lần giữ đủ lịch sử, không nhận dữ liệu lạ */
+  { const cr = require('crypto'), J = require('../server/ban-duyet.json'), cu = J.h, V = Buffer.alloc(40, 7).toString('base64'), bd = (b, h) => call('POST', '/api/ban-duyet', b, null, h);
+    const ma = 'ma-thu-' + cr.randomBytes(8).toString('hex'); delete require.cache[require.resolve('../server/ban-duyet')]; J.h = cr.createHash('sha256').update(ma).digest('hex');
+    assert.strictEqual((await bd({ viec: 'doc', ma: 'sai' })).status, 403); assert.strictEqual((await bd({ viec: 'doc' })).status, 403); assert.strictEqual((await bd({ viec: 'luu', ma: 'sai', muc: 'viec-1', v: V })).status, 403);
+    assert.strictEqual((await bd({ viec: 'luu', ma, muc: 'viec-1', v: V }, { 'X-ITTs': '' })).body.error, 'csrf');
+    for (const x of [{ muc: 'A B', v: V }, { muc: 'viec-1', v: 'chữ thường' }, { muc: 'viec-1', v: 'A'.repeat(17000) }]) assert.strictEqual((await bd(Object.assign({ viec: 'luu', ma }, x))).status, 400);
+    await bd({ viec: 'luu', ma, muc: 'viec-1', v: V }); await bd({ viec: 'luu', ma, muc: 'viec-1', v: V }); r = await bd({ viec: 'doc', ma });
+    assert.deepStrictEqual([r.status, r.body.ds.length, r.body.ds[0].muc, r.body.ds[0].v], [200, 2, 'viec-1', V]); J.h = cu; ok('trang bản duyệt: chỉ người có link lưu, đọc được ý kiến; giữ đủ các lần lưu'); }
+
   /* Tài khoản admin đầu tiên: admin/admin, bắt đổi mật khẩu */
   r = await call('POST', '/api/auth/login', { login: 'admin', password: 'sai' }); assert.strictEqual(r.body.error, 'wrong_password'); ok('sai mật khẩu');
   r = await call('POST', '/api/auth/login', { login: 'Admin', password: 'admin' }, null, { 'X-ITTs': '' }); assert.strictEqual(r.body.error, 'csrf'); ok('đăng nhập thiếu tiêu đề chống CSRF: chặn');
