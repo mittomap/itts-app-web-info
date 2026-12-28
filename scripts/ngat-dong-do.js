@@ -5,6 +5,8 @@
    · "xuống sớm"   bỏ giới hạn bề rộng của chính khung chữ thì vừa một dòng trong chỗ đang có
    · "còn chỗ"     chữ đầu dòng dưới vẫn vừa ở cuối dòng trên (chia đều dòng quá tay)
    · "thêm dòng"   dính cụm làm khối cao thêm một dòng so với để chữ tự chảy
+   · "gãy chữ"     một chữ ngắn bị cắt đôi sang hai dòng vì khung quá hẹp (Đọ / c)
+   · "bóp nhãn"    nhãn (.tag) bị hàng chật ép hẹp hơn chữ bên trong
    · "tràn"        chữ dài hơn khung nên thò ra ngoài */
 module.exports = function () {
   const INL = /^(B|STRONG|I|EM|SPAN|A|SMALL|U|MARK|S|SUB|SUP|LABEL|TIME|ABBR|FONT|SVG)$/i, O = [];
@@ -16,7 +18,7 @@ module.exports = function () {
   const R = document.createRange();
   /* Các chữ trực tiếp của khung (bỏ phần nằm trong khung con không phải inline), kèm chỗ đứng */
   const docChu = (e) => { const L = []; const di = (n) => { for (const c of n.childNodes) { if (c.nodeType === 1) { if (c.tagName === 'BR') { L.push(null); continue; } if (c.closest(BO)) continue; const d = getComputedStyle(c).display; if (d === 'inline') di(c); else L.push(null); } else if (c.nodeType === 3) { const rx = /[^\s\u00a0]+/g; let m; while ((m = rx.exec(c.nodeValue))) { R.setStart(c, m.index); R.setEnd(c, m.index + m[0].length); const r = R.getClientRects(), a = r[0], z = r[r.length - 1]; if (!a || a.width < 1) continue;
-    const p = L[L.length - 1]; if (p && p.node !== c && p.het && m.index === 0) { p.s += m[0]; p.r = z.right; p.y2 = z.bottom; p.het = m[0].length === c.nodeValue.length; p.node = c; p.nb = c.nodeValue[m[0].length] === '\u00a0'; continue; } /* chữ dính liền qua hai thẻ */
+    const p = L[L.length - 1]; if (p && p.node !== c && p.het && m.index === 0) { p.s += m[0]; p.r = z.right; p.y2 = z.bottom; p.ghep = 1; p.het = m[0].length === c.nodeValue.length; p.node = c; p.nb = c.nodeValue[m[0].length] === '\u00a0'; continue; } /* chữ dính liền qua hai thẻ */
     L.push({ s: m[0], y: a.top, y2: z.bottom, h: a.height, l: a.left, r: z.right, node: c, het: m.index + m[0].length === c.nodeValue.length, nb: c.nodeValue[m.index + m[0].length] === '\u00a0' || (m.index + m[0].length < c.nodeValue.trimEnd().length && /nowrap/.test(getComputedStyle(n).whiteSpace)) }); } } } }; di(e); return L; };
   const moi = (a, b) => b.y - a.y > Math.min(a.h, b.h) * 0.6 && b.l < a.r; /* b nằm dòng dưới a */
   const dong = (L) => { let n = 1; for (let i = 1; i < L.length; i++) if (L[i] && L[i - 1] && moi(L[i - 1], L[i])) n++; return n; };
@@ -48,6 +50,8 @@ module.exports = function () {
         if (cu == null) e.removeAttribute('style'); else e.setAttribute('style', cu);
       }
     }
+    for (const x of all) if (x && !x.ghep && x.y2 - x.y > x.h * 1.6 && x.s.length <= 14 && !/[-–\/@._]/.test(x.s)) { O.push({ loai: 'gãy chữ', ten: tenCua(e), chu: x.s, rong: Math.round(b.width), cho: Math.round(b.width) + 'px' }); break; }
+    if (e.matches('.tag')) { const x = all.filter(Boolean).pop(); if (x && x.r > b.right - parseFloat(cs.paddingRight) * 0.4) O.push({ loai: 'bóp nhãn', ten: tenCua(e), chu: x.s, rong: Math.round(b.width), cho: Math.round(b.width) + 'px' }); }
     for (const x of all) if (x && (x.r > b.right + 3 || x.l < b.left - 3) && cs.whiteSpace !== 'nowrap' && cs.display !== 'inline' && b.width > 30) { O.push({ loai: 'tràn', ten: tenCua(e), chu: x.s, rong: Math.round(b.width), cho: Math.round(x.r - b.right) + 'px' }); break; }
   }
   if (document.documentElement.scrollWidth > innerWidth + 2 && getComputedStyle(document.body).overflowX === 'visible') O.push({ loai: 'tràn', ten: 'trang', chu: 'cả trang trượt ngang', rong: innerWidth, cho: document.documentElement.scrollWidth - innerWidth + 'px' });
