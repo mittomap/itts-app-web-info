@@ -22,7 +22,7 @@ const chay = async (br, w, trang, ex) => {
   if (nhieu) { const [id, x] = nhieu;
     await p.click('[data-pl=curcmp]'); await p.click(`[data-cur-go="${id}"]`); const F = await cur(); check(F.n === len(id) && F.b1 !== M.b1 && (x.lop ? /Lớp/.test(F.s) : !/Lớp/.test(F.s)), t + 'đổi tốc độ trong hộp: đúng ' + len(id) + ' buổi của tốc độ đó', F); await shot('nhanh');
     await p.click('[data-cur-pick]'); await p.waitForTimeout(500); if (await p.isVisible('[data-pace-ok="1"]')) { await shot('hoi'); await p.click('[data-pace-ok="1"]'); }
-    check(new RegExp(' ' + len(id) + ' bài học').test(await p.innerText('[data-pl=path]')), t + 'chọn trong hộp: lộ trình đổi theo'); await shot('kq'); }
+    /* chương trình lớp có giáo viên không thay số bài tự học: chỉ cần tốc độ đổi theo (28/12/2026) */ check(x.lop ? await p.locator(`[data-planner] [data-k=pace][data-v=${x.sp}][aria-checked=true]`).count() === 1 : new RegExp(' ' + len(id) + ' bài học').test(await p.innerText('[data-pl=path]')), t + 'chọn trong hộp: lộ trình đổi theo'); await shot('kq'); }
   check(!er.length, t + 'không lỗi mã', er); await c.close();
 };
 (async () => {
