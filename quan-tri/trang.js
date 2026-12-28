@@ -38,9 +38,9 @@
     /* Số với đơn vị, chữ dẫn với số trước; dấu nối sau (dấu nối đứng trước chữ thì không được đầu dòng) */
     for (let i = 0; i < n - 1; i++) if (!NOI.test(W[i][2]) && !NOI.test(W[i + 1][2]) && !SAU.test(W[i + 1][2]) && dinh(W[i][2], W[i + 1][2], i && W[i - 1][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i + 1][2])) thu(i);
+    if (s.length <= 120) for (let i = 0; i < n - 1; i++) if (window.NGAT_GHEP(W[i][2], W[i + 1][2])) thu(i); /* đoạn văn dài thì ngắt giữa từ ghép là bình thường. Trước dấu nối: "+ 2 câu hỏi" thì câu hỏi quan trọng hơn dấu + */
     for (let i = 0; i < n - 1; i++) if (NOI.test(W[i][2])) thu(i);
     for (let i = 0; i < n - 1; i++) if (SAU.test(W[i + 1][2])) thu(i, 20);
-    if (s.length <= 120) for (let i = 0; i < n - 1; i++) if (window.NGAT_GHEP(W[i][2], W[i + 1][2])) thu(i); /* đoạn văn dài thì ngắt giữa từ ghép là bình thường */
     }
     if (cuoi && n > (cuoi === 2 ? 1 : 2) && W[n - 1][1] - W[n - 1][0] <= 8) thu(n - 2, 20);
     return O;
