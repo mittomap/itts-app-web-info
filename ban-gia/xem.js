@@ -21,20 +21,22 @@
   const f = (x) => (x ? x.toLocaleString('vi-VN') + 'đ' : '–'), v = (k) => (k in S ? S[k] : O[k].goc);
   const soO = (k, goc, ten, n) => { const td = the('td'), i = the('input', 'o'); i.inputMode = 'numeric'; i.autocomplete = 'off'; i.id = 'o-' + k; i.setAttribute('aria-label', ten); td.append(i); const s = n > 1 ? the('small') : null; if (s) td.append(s); O[k] = { goc: goc * 1000, ten, el: i, nho: s, n }; return td; };
   const chuO = (k, goc, ten) => { const a = the('textarea', 'o'); a.id = 'o-' + k; a.rows = 1; a.maxLength = 5000; a.placeholder = 'Bấm vào đây để ghi mô tả'; a.setAttribute('aria-label', ten); O[k] = { goc, ten, el: a, chu: true }; return a; };
+  /* ★ = mốc giảm sâu, theo bảng của sale */
+  const moc = (t, sao) => { const td = the('td', '', t); if (sao) { const x = the('span', 'ngoi', ' ★'); x.setAttribute('aria-label', 'mốc giảm sâu'); td.append(x); } return td; };
   const khoi = (ten) => { const s = the('section'), i = the('div', 'in'); s.append(i); if (ten) i.append(the('h2', '', ten)); $('trang').append(s); return i; };
   const bang = (dau, cot, hang, rong) => { const c = the('div', 'cuon'), t = the('table', rong ? 'rong' : ''), h = the('tr'), b = the('tbody'), th = the('thead'); [dau, ...cot].forEach((x) => h.append(the('th', '', x))); th.append(h); t.append(th, b); hang.forEach((r) => b.append(r)); if (rong) c.prepend(the('p', 'keo', 'Kéo ngang để xem ' + cot[cot.length - 1] + '.')); c.append(t); return c; };
-  $('dau').replaceChildren(the('p', 'nhap', D.nhap), the('h1', '', D.ten), the('p', '', D.mo));
+  $('dau').replaceChildren(the('p', 'nhap', D.nhap), the('h1', '', D.ten), the('p', '', D.mo), the('p', '', '★ là mốc giảm sâu.'));
   D.cap.forEach((c) => {
     const i = khoi(c.ten); if (c.dx) i.append(the('span', 'dx', 'Giá đề xuất, chờ duyệt'));
-    i.append(chuO('tx-' + c.id, c.mo, 'Mô tả ' + c.gon), bang('Thời hạn', Object.values(D.cot), c.t.map((n, j) => { const r = the('tr', n > 2 && n % 3 === 0 ? 'sao' : ''); r.append(the('td', '', n + ' tháng'), ...Object.keys(D.cot).map((q) => soO(`${c.id}-${q}-${n}`, c[q][j], `${D.cot[q]} ${n} tháng, ${c.gon}`, n))); return r; })));
+    i.append(chuO('tx-' + c.id, c.mo, 'Mô tả ' + c.gon), bang('Thời hạn', Object.values(D.cot), c.t.map((n, j) => { const r = the('tr', n > 2 && n % 3 === 0 ? 'sao' : ''); r.append(moc(n + ' tháng', n > 2 && n % 3 === 0), ...Object.keys(D.cot).map((q) => soO(`${c.id}-${q}-${n}`, c[q][j], `${D.cot[q]} ${n} tháng, ${c.gon}`, n))); return r; })));
   });
   { const i = khoi(D.dung.ten), g = the('div', 'ba'); D.dung.o.forEach(([k, t, x]) => { const d = the('div'); d.append(the('h3', '', t), chuO(k, x, 'Cách sử dụng ' + t)); g.append(d); }); i.append(g); }
   D.khac.forEach((b, bi) => {
-    const i = khoi(b.ten); i.append(chuO('tx-' + b.id, b.mo, 'Cách sử dụng ' + b.ten), bang(b.dau, b.cot, b.hang.map((h, j) => { const r = the('tr'); r.append(the('td', '', h[0]), ...h.slice(1).map((x, y) => soO(`${b.id}-${y}-${j}`, x, `${b.ten} ${h[0].toLowerCase()}, ${b.cot[y]}`))); return r; }), b.cot.length > 3));
+    const i = khoi(b.ten); i.append(chuO('tx-' + b.id, b.mo, 'Cách sử dụng ' + b.ten), bang(b.dau, b.cot, b.hang.map((h, j) => { const sao = b.id === 'mb' && j % 3 === 2, r = the('tr', sao ? 'sao' : ''); r.append(moc(h[0], sao), ...h.slice(1).map((x, y) => soO(`${b.id}-${y}-${j}`, x, `${b.ten} ${h[0].toLowerCase()}, ${b.cot[y]}`))); return r; }), b.cot.length > 3));
     if (bi === D.khac.length - 1) i.append(the('p', 'ghi', D.cuoi));
   });
   /* Điều khoản: tab thứ hai, mỗi mục một ô sửa thẳng, dưới là góp ý (nếu có) */
-  { const cu = [...$('trang').children]; D.dk.forEach((c) => { const i = khoi(c.ten); i.append(chuO(c.id, c.t, 'Điều khoản, ' + c.ten)); if (c.gop) { const g = the('p', 'gop'); g.append(the('b', '', 'Góp ý: '), c.gop); i.append(g); } }); const dk = [...$('trang').children].slice(cu.length); lat = (n) => { cu.forEach((x) => { x.hidden = !!n; }); dk.forEach((x) => { x.hidden = !n; }); [...$('tab').children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === n))); $('chep').setAttribute('aria-label', n ? 'Chép điều khoản' : 'Chép bảng giá'); if (n) Object.values(O).forEach((o) => o.chu && cao(o.el)); }; [...$('tab').children].forEach((b, j) => { b.onclick = () => { lat(j); scrollTo(0, Math.min(scrollY, $('thanh').offsetTop)); }; }); }
+  { const cu = [...$('trang').children]; D.dk.forEach((c) => { const i = khoi(c.ten); const h = the('div', c.gop ? 'hai' : ''); h.append(chuO(c.id, c.t, 'Điều khoản, ' + c.ten)); if (c.gop) { const g = the('div', 'gop'), u = the('ul'); g.append(the('b', '', 'Góp ý'), u); c.gop.forEach((x) => u.append(the('li', '', x))); h.append(g); } i.append(h); }); const dk = [...$('trang').children].slice(cu.length); lat = (n) => { cu.forEach((x) => { x.hidden = !!n; }); dk.forEach((x) => { x.hidden = !n; }); [...$('tab').children].forEach((b, j) => b.setAttribute('aria-pressed', String(j === n))); $('chep').setAttribute('aria-label', n ? 'Chép điều khoản' : 'Chép bảng giá'); if (n) Object.values(O).forEach((o) => o.chu && cao(o.el)); }; [...$('tab').children].forEach((b, j) => { b.onclick = () => { lat(j); scrollTo(0, Math.min(scrollY, $('thanh').offsetTop)); }; }); }
   const lich = khoi('Các lần sửa gần đây'), ul = the('ul'); const nua = the('button', 'nua', 'Xem tất cả lần sửa'); nua.type = 'button'; nua.onclick = () => { het = true; doc().catch(() => {}); }; lich.append(ul, nua); lich.parentNode.hidden = true;
   $('thanh').hidden = false;
 
@@ -106,10 +108,10 @@
 
   $('chep').onclick = async () => {
     if ($('tab').children[1].getAttribute('aria-pressed') === 'true') { try { await navigator.clipboard.writeText([D.nhap, ...D.dk.map((c) => c.ten.toUpperCase() + '\n' + v(c.id))].join('\n\n')); noi('Đã chép điều khoản. Đây là bản nháp, chỉ gửi nội bộ.'); } catch (e) { noi('Máy này không cho chép tự động.', true); } return; }
-    const T = [D.ten.toUpperCase(), D.nhap], th = (x) => { if (x) T.push(x); };
-    D.cap.forEach((c) => { T.push('', c.ten + (c.dx ? ' (giá đề xuất)' : '')); th(v('tx-' + c.id)); c.t.forEach((n) => { const L = Object.keys(D.cot).filter((q) => v(`${c.id}-${q}-${n}`)).map((q) => D.cot[q] + ' ' + f(v(`${c.id}-${q}-${n}`))); if (L.length) T.push(`${n} tháng: ${L.join(', ')}`); }); });
+    const T = [D.ten.toUpperCase(), D.nhap, '★ là mốc giảm sâu.'], th = (x) => { if (x) T.push(x); };
+    D.cap.forEach((c) => { T.push('', c.ten + (c.dx ? ' (giá đề xuất)' : '')); th(v('tx-' + c.id)); c.t.forEach((n) => { const L = Object.keys(D.cot).filter((q) => v(`${c.id}-${q}-${n}`)).map((q) => D.cot[q] + ' ' + f(v(`${c.id}-${q}-${n}`))); if (L.length) T.push(`${n} tháng${n > 2 && n % 3 === 0 ? ' ★' : ''}: ${L.join(', ')}`); }); });
     T.push('', D.dung.ten); D.dung.o.forEach(([k, t]) => th(v(k) && `${t}: ${v(k)}`));
-    D.khac.forEach((b) => { T.push('', b.ten); th(v('tx-' + b.id)); b.hang.forEach((h, j) => { const L = b.cot.map((c, y) => [c, v(`${b.id}-${y}-${j}`)]).filter((x) => x[1]).map((x) => x[0] + ' ' + f(x[1])); if (L.length) T.push(`${h[0]}: ${L.join(', ')}`); }); });
+    D.khac.forEach((b) => { T.push('', b.ten); th(v('tx-' + b.id)); b.hang.forEach((h, j) => { const L = b.cot.map((c, y) => [c, v(`${b.id}-${y}-${j}`)]).filter((x) => x[1]).map((x) => x[0] + ' ' + f(x[1])); if (L.length) T.push(`${h[0]}${b.id === 'mb' && j % 3 === 2 ? ' ★' : ''}: ${L.join(', ')}`); }); });
     try { await navigator.clipboard.writeText(T.join('\n')); noi('Đã chép cả bảng. Đây là bản nháp, chỉ gửi nội bộ.'); } catch (e) { noi('Máy này không cho chép tự động.', true); }
   };
 })();
