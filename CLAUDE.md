@@ -19,6 +19,8 @@
 | **[afi]** Tài trợ thành viên (trang nhận voucher, trang trưởng nhóm, mục Quản trị) | `docs/luong/tai-tro.md` |
 | SEO, chia sẻ link, đo lường, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
 
+**Bản đồ tri thức đi cùng mọi lần đẩy (anh, 28/12/2026):** không chỉ khi đổi cấu trúc. Trước khi đẩy chạy `node scripts/so-do-test.js --doi`: đọc lại dòng nó chỉ ra trong `docs/00`, `docs/luong/` và bảng "Đổi cái này", dòng nào còn tả kiểu cũ thì sửa trong lần đẩy đó. Báo cáo nào cũng có dòng **"Bản đồ tri thức"**: đã sửa gì, hoặc vì sao không cần. File, trang mới chưa ai nhắc thì commit mang dấu ✗.
+
 **Nhiều thread cùng lúc:** mỗi thread giữ một luồng; sửa file chung (`noi-dung.json`, `render.js`, `site.js`, `admin.js`) thì theo luật ở docs/00 mục 3.
 
 **Tiết kiệm token (anh dặn, bắt buộc):** đi từ sơ đồ tới đúng luồng, đúng file, không đọc hết các luồng, không dò cả repo. Không đọc trọn file dài (README, `render.js`, `site.js`, `assets/admin/admin.js`, `noi-dung.json`): `grep -n` tên trong sơ đồ rồi đọc đoạn quanh đó. Lệnh in nhiều thì cắt bằng `| head`, `| tail`, `| cut -c1-200`; không in diff của trang sinh ra (`index.html`, `vstep/`, `landing/`, `quan-tri/`). Kiểm tra lỗi thì chạy lại phần lỗi. Sơ đồ sai hay thiếu chỗ mình vừa phải tự dò thì sửa sơ đồ luôn trong lần đẩy đó.
@@ -30,6 +32,7 @@ node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu
 node scripts/build.js                                         # dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
 node scripts/video/dung.js ../itts-appweb                      # quay lại cảnh video giới thiệu nào đã đổi (docs/video.md; mỗi đêm video.yml tự chạy)
 node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (đối chiếu đo lường + SEO/og/sitemap/liên hệ qua kiem-tra-seo.js + mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
+node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
 node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat         # TRƯỚC KHI BÁO XONG: giá, số buổi, liên hệ khác app; link chết giữa app và web; tên gọi cũ; ảnh, clip cũ hơn màn hình (~15 giây); kiem-tra.js tự gọi (không --chat)
 node scripts/kiem-tra-ngat-dong.js                           # khi thêm khối, đổi cột, cỡ chữ: chữ rớt lẻ, gãy cụm, xuống dòng sớm, tràn (~30 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 node scripts/kiem-tra-ban.js                                  # khi đụng giá tháng, gói chung kỳ thi, chiến dịch ưu đãi, Mentor, học 1-1; kiem-tra.js tự gọi (~30 giây)
@@ -48,7 +51,7 @@ File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `apt
 
 1. `git fetch origin main && git merge origin/main` ngay trước khi đẩy (nhiều thread song song, và bot `itts-dong-bo` / Quản trị web cũng ghi vào `main`).
 2. `build.js` → `kiem-tra.js` → commit cả file sinh ra → `git push origin HEAD:main`. Không mở PR. Workflow `dong-bo-app.yml` tự dựng lại, kiểm tra, đăng Vercel + GitHub Pages. Không `vercel --prod` tay.
-3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **đổi cấu trúc (file, thư mục, khối, mục Quản trị web, workflow) thì sửa file luồng trong docs/luong/ (và docs/00, file này nếu đổi luồng, file chung)**. Báo cáo liệt kê file docs đã sửa.
+3. Cùng lần đẩy cập nhật README (mục tương ứng) / `docs/`; **bản đồ tri thức theo `so-do-test.js --doi` (và docs/00, file này nếu đổi luồng, file chung)**. Báo cáo liệt kê file docs đã sửa.
 4. Nội dung chữ do Quản trị web xuất bản nằm ở `src/noi-dung.json` (workflow ghi vào). Sửa tay file này được, nhưng kéo main trước để không đè bản anh vừa xuất bản.
 
 ## QUAN TRỌNG: đo lường (GTM, GA4) phải theo kịp web

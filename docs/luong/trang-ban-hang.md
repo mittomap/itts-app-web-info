@@ -164,7 +164,7 @@ Thêm kỳ thi thứ 4: app có khóa trên `main` đã build; thêm `exams.<K�
 | Hiệu ứng tương tác (hover, nhấn, đang gửi, popup), popup Chi tiết khóa, clip minh họa quay từ app (dùng ở đâu, tự quay lại khi app đổi) | `docs/hieu-ung.md` |
 | Chữ giao diện (nhãn ô, thông báo, chính sách, 404...): ô nào ở đâu, cách thêm chữ mới bằng `U`/`UT` | `docs/chu-giao-dien.md` |
 
-Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: `luong/seo-do-luong-fanpage.md`.
+Kiểm: `build.js` → `kiem-tra.js` (tự gọi `kiem-tra-cau-chu.js`: chặn câu chữ đã loại, câu quá dài). Nút, form mới phải có đo lường: `luong/seo-do-luong-fanpage.md`.
 
 ## Khối hai cột không để trống một bên (22/12/2026)
 
