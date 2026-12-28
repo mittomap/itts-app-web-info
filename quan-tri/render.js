@@ -31,7 +31,7 @@
       checks: [],
       plansEyebrow: '', plansH2: 'Gói học có gì?', plansP: '', cmpEyebrow: '', cmpH2: 'Bảng học phí', plannerEyebrow: '', plannerH2: 'Bạn cần học mấy tháng?', plannerP: 'Trả lời vài câu, app tính số tháng và học phí.',
       faqH2: 'Hỏi đáp về học phí', faqPick: [8, 7, 4, 9, 10], endH2: 'Hỏi tư vấn viên', endP: 'Để lại số Zalo, tư vấn viên tính số tháng giúp bạn.' },
-    'ky-thi': { name: 'Một kỳ thi', exam: 'VSTEP', shareTitle: 'Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app', shareDesc: 'App có {practice} đề luyện đúng dạng {ex} và đề thi thử bấm giờ.', ogTag: 'Luyện thi {ex}', ogH: 'Cần *{ex} B1, B2* để tốt nghiệp, học cao học?', ogSub: 'Từ nền A1 tới B1, B2 · {practice} đề luyện · Thi thử bấm giờ', seoTitle: 'Luyện thi {ex} B1, B2 trên điện thoại | The Tutors', seoDesc: 'Lộ trình {ex} từ nền A1 tới B1, B2, gồm {sessions} bài học, {practice} đề luyện đúng dạng đề và đề thi thử bấm giờ. Tư vấn miễn phí.',
+    'ky-thi': { name: 'Một kỳ thi', exam: 'VSTEP', shareTitle: 'Cần {ex} B1, B2 để tốt nghiệp, học cao học? Luyện trên app', shareDesc: 'App có {practice} bài luyện đúng dạng {ex} và đề thi thử bấm giờ.', ogTag: 'Luyện thi {ex}', ogH: 'Cần *{ex} B1, B2* để tốt nghiệp, học cao học?', ogSub: 'Từ nền A1 tới B1, B2 · {practice} bài luyện · Thi thử bấm giờ', seoTitle: 'Luyện thi {ex} B1, B2 trên điện thoại | The Tutors', seoDesc: 'Lộ trình {ex} từ nền A1 tới B1, B2, gồm {sessions} bài học, {practice} bài luyện đúng dạng đề và đề thi thử bấm giờ. Tư vấn miễn phí.',
       eyebrow: '', h1: 'Cần *{ex} B1, B2* để tốt nghiệp?', lead: 'Thi thử bấm giờ để biết mình gần bậc nào', btn: 'Nhận tư vấn lộ trình', btn2: 'Xem lộ trình {ex}',
       checks: [], imgLaptop: '', imgPhone: '',
       coursesEyebrow: '', coursesH2: 'Bạn đang ở bậc nào?', coursesP: 'Bạn bắt đầu từ chặng hợp trình độ.',
@@ -259,7 +259,7 @@
     const statsBar = (s, ex) => (XC().stats || []).length ? `<div class="stats card rv" role="list">${XC().stats.map((x, i) => `<div class="stat" role="listitem"><b${K(`exams.${ex}.stats.${i}.n`)}>${T(x.n)}</b><span${K(`exams.${ex}.stats.${i}.t`)}>${T(x.t)}</span></div>`).join('')}</div>` : `<div class="stats card rv" role="list">
   <div class="stat" role="listitem">${numB(s.courses)}<span${K('counts.labels.courses')}>${T(String(U('counts.labels.courses', 'khóa {ex}')).replace(/\{ex\}/g, ex || EXTX('và', s === LANST ? BASE : undefined)))}</span></div>
   <div class="stat" role="listitem">${numB(openSes(ex ? [ex] : s === LANST ? BASE : null))}${UT('counts.labels.sessions', 'bài học đã mở trên app')}</div>
-  <div class="stat" role="listitem">${numB(s.practice)}${UT('counts.labels.practice', 'đề luyện')}</div>
+  <div class="stat" role="listitem">${numB(s.practice)}${UT('counts.labels.practice', 'bài luyện')}</div>
   <div class="stat" role="listitem">${numB(s.mocks)}${UT('counts.labels.mocks', 'đề thi thử có bấm giờ')}</div>
 </div>`;
 
@@ -998,7 +998,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
       PRE = ''; PG = 'home'; setVars('');
       const H = C.home || {};
       const exCard = (e) => { const L = byExam(e), X = (C.exams || {})[e] || {}; return `<a class="exam card rv" href="${e.toLowerCase()}/${on('khoa-hoc') ? '#khoa-hoc' : ''}">
-    <div class="exam-top"><span class="ico ${{ APTIS: 'b', TOEIC: 'p' }[e] || ''}">${ic(EX_ICON[e] || 'cap', 22)}</span><span class="tag">${openSes([e]) < ST[e].sessions ? `${openSes([e])} bài đã mở` : `${ST[e].sessions} bài`}${ST[e].practice ? ` · ${ST[e].practice} đề luyện` : ''}</span></div>
+    <div class="exam-top"><span class="ico ${{ APTIS: 'b', TOEIC: 'p' }[e] || ''}">${ic(EX_ICON[e] || 'cap', 22)}</span><span class="tag">${openSes([e]) < ST[e].sessions ? `${openSes([e])} bài đã mở` : `${ST[e].sessions} bài`}${ST[e].practice ? ` · ${ST[e].practice} bài luyện` : ''}</span></div>
     <h3${K(`exams.${e}.name`)}>${T(X.name)}</h3>
     <p class="muted"${K(`exams.${e}.card`)}>${T(X.card)}</p>
     <div class="chain">${(MO ? [((sellOf(e)[0] || {}).info || {}).from].filter(Boolean).concat(sellOf(e).map((c) => c.target)) : L.map((c) => c.name.replace(e + ' ', ''))).map((t, i) => `<span class="ch-i">${i ? ic('next') : ''}<span class="tag${(MO ? String(t) === goalsOf(e)[0] : i === 1) ? ' ac' : ''}">${esc(t)}</span></span>`).join('')}</div>

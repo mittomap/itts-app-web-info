@@ -78,6 +78,16 @@ p{margin:0}
 .filters button small{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:700;color:var(--mute);margin-left:2px}
 .filters button[aria-pressed="true"] small{background:rgba(255,255,255,.7);color:inherit}
 .price b{color:var(--ink)}
+*{scrollbar-width:auto;scrollbar-color:auto}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--red)}
+html::-webkit-scrollbar{width:8px}
+html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:padding-box}
+.dlg::-webkit-scrollbar-track{margin:10px 0}
 .sec-h{font-size:18px;margin:4px 0 -4px}
 .exam .btn.b-r{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
 .exam .btn.b-r:hover{background:var(--ac);color:#fff}
@@ -100,8 +110,7 @@ p{margin:0}
 .sh-tx small{font-size:13px;color:var(--mute)}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--acI);outline-offset:2px}
-.dlg{max-height:calc(calc(100dvh * var(--vf, 1)) - 32px);overscroll-behavior:contain;scrollbar-width:none}
-.dlg::-webkit-scrollbar{display:none}
+.dlg{max-height:calc(calc(100dvh * var(--vf, 1)) - 32px);overscroll-behavior:contain}
 .nt{width:min(440px,100%);height:100%;background:var(--card);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(15,23,42,.18);animation:ntIn .2s ease-out}
 .exp-note{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45}
 .exp-note span{font-size:20px}
@@ -200,11 +209,6 @@ p{margin:0}
 :root{--gxP:#F7F4F1;--gxN:#211B18;--gxNt:#D8CFC8}
 @media (max-width:759px){:root{--tabh:calc(68px + env(safe-area-inset-bottom))}}
 .dlg[data-con]::after{margin:-76px -24px 0;bottom:-24px}
-.dlg-back .dlg{scrollbar-width:auto;scrollbar-color:auto}
-@supports not selector(::-webkit-scrollbar){.dlg-back .dlg{scrollbar-width:thin;scrollbar-color:rgba(225,29,42,.55) transparent}}
-.dlg-back .dlg::-webkit-scrollbar{width:6px}
-.dlg-back .dlg::-webkit-scrollbar-track{background:transparent;margin:10px 0}
-.dlg-back .dlg::-webkit-scrollbar-thumb{background:rgba(225,29,42,.55);border-radius:4px}
 .xemvd{align-self:flex-start;justify-self:start;margin-top:8px}
 .xemvd[hidden]{display:none}
 .one-card .xemvd{margin-top:0}

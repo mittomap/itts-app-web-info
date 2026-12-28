@@ -98,7 +98,8 @@
   document.addEventListener('toggle', (e) => { const el = e.target; if (!el.open || !el.querySelectorAll) return; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) if (t.nodeValue.includes(NB)) CHO.push(t); if (!raf) raf = requestAnimationFrame(vua); }, true);
   /* Bề rộng đổi thì tính lại từ đầu: xoay máy, kéo cửa sổ, phông chữ tải xong (lúc mới mở đang đo bằng phông tạm) */
   const lai = () => { if (!document.body) return; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), L = []; let t; while ((t = w.nextNode())) if (HEP.has(t) || t.nodeValue.includes(NB)) { HEP.delete(t); L.push(t); } L.forEach((n) => { sua(n); if (n.nodeValue.includes(NB)) CHO.push(n); }); vua(); };
-  let hen = 0, rong = innerWidth; addEventListener('resize', () => { if (innerWidth === rong) return; rong = innerWidth; clearTimeout(hen); hen = setTimeout(lai, 200); });
+  const co = () => innerWidth + '/' + document.documentElement.style.zoom; /* app phóng theo cửa sổ thì chỉ đổi chiều cao, bề rộng trang cũng đổi */
+  let hen = 0, rong = co(); addEventListener('resize', () => { if (co() === rong) return; rong = co(); clearTimeout(hen); hen = setTimeout(lai, 200); });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { clearTimeout(hen); hen = setTimeout(lai, 0); });
   if (document.body) quet(document.body);
 })();
