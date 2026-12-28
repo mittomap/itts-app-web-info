@@ -81,25 +81,25 @@ const CLIPS = {
   'hoc-buoi-aptis-dien-thoai': { mob: true, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   'hoc-buoi-aptis-may-tinh': { mob: false, route: '#/khoa-hoc/aptis-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   'doc-hieu-may-tinh': {
-    mob: false, route: '#/luyen-tap/doc/de-4/khong-bam-gio',
+    mob: false, route: '#/luyen-tap/doc/vstep-bai-doc-01-1/khong-bam-gio',
     async steps(p, r) {
       await r.hold(800);
-      await r.tap(p.getByText('Street food sellers moving to delivery apps'));
-      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'Street food sellers moving' }).getByRole('button', { name: 'Kiểm tra' }));
+      await r.tap(p.getByText('A place where people learn to repair their bikes'));
+      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'A place where people learn' }).getByRole('button', { name: 'Kiểm tra' }));
       await r.hold(1500);
-      await r.tap(p.getByText('It almost doubled.'));
-      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'It almost doubled.' }).getByRole('button', { name: 'Kiểm tra' }));
+      await r.tap(p.getByText('Local companies gave it to the workshop.'));
+      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'Local companies gave it to the workshop.' }).getByRole('button', { name: 'Kiểm tra' }));
       await r.hold(1600);
       await r.scroll(420);
-      await r.tap(p.getByText('Up to 25%'));
-      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'Up to 25%' }).getByRole('button', { name: 'Kiểm tra' }));
+      await r.tap(p.getByText('They let visitors do the repairs themselves.'));
+      await r.hold(400); await r.tap(p.locator('article').filter({ hasText: 'They let visitors do the repairs themselves.' }).getByRole('button', { name: 'Kiểm tra' }));
       await r.hold(1800);
     }
   },
   /* Thi thử bấm giờ (17/12/2026): mở đề, bấm Bắt đầu thi, đồng hồ đếm ngược chạy, chọn đáp án. Landing Đăng ký nhanh (ý "Thi thử bấm giờ"),
      bước "Thi thử" của landing Một buổi học dùng clip này thay ảnh thi-thu-vstep / thi-thu-aptis */
   'thi-thu-vstep-dien-thoai': {
-    mob: true, route: '#/thi-thu/de-1',
+    mob: true, route: '#/thi-thu/mock-olms-v01',
     async steps(p, r) { await mockRun(p, r); }
   },
   'thi-thu-aptis-dien-thoai': {
@@ -127,18 +127,18 @@ const CLIPS = {
   },
   /* Đọc hiểu trên điện thoại: mở tab Câu hỏi, chọn đáp án, xem đoạn chứa đáp án (bước Làm đề landing Một buổi học, ảnh dien-thoai/doc-hieu) */
   'doc-hieu-dien-thoai': {
-    mob: true, route: '#/luyen-tap/doc/de-4/khong-bam-gio',
+    mob: true, route: '#/luyen-tap/doc/vstep-bai-doc-01-1/khong-bam-gio',
     async steps(p, r) {
       await r.hold(900);
       await r.tap(p.getByText('Câu hỏi').first()); await r.hold(700);
-      await r.tap(p.getByText('It almost doubled.')); await r.hold(400);
-      await r.tap(p.locator('article').filter({ hasText: 'It almost doubled.' }).getByRole('button', { name: 'Kiểm tra' })); await r.hold(1500);
+      await r.tap(p.getByText('Local companies gave it to the workshop.')); await r.hold(400);
+      await r.tap(p.locator('article').filter({ hasText: 'Local companies gave it to the workshop.' }).getByRole('button', { name: 'Kiểm tra' })); await r.hold(1500);
       await r.tap(p.locator('button:visible').filter({ hasText: /Xem\s+trong\s+bài/ }).first()); await r.hold(1800);
     }
   },
   /* Thi thử trên máy tính: khối Thi thử trang kỳ thi (ảnh may-tinh/thi-thu-vstep, thi-thu-aptis) */
   'thi-thu-vstep-may-tinh': {
-    mob: false, route: '#/thi-thu/de-1',
+    mob: false, route: '#/thi-thu/mock-olms-v01',
     async steps(p, r) { await mockRun(p, r); }
   },
   'thi-thu-aptis-may-tinh': {

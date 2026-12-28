@@ -678,7 +678,6 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 .qtr-mod-c{display:flex;flex-direction:column;gap:12px}.qtr-mod-c:hover{border-color:var(--red)}.qtr-mod-c>.qtr-link{flex:1}
 .qtr-mod-acts{display:flex;gap:8px;flex-wrap:wrap}
 .qtr-ul.in{padding:4px 20px 12px}.qtr-ul.in li{align-items:center}.qtr-ul.in li>span:first-child{flex:1}
-.qtr-tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
 /* Hôm nay (16/12/2026, anh góp ý): thẻ Hôm nay luôn ở đầu cột phải, hồ sơ ngay dưới nên bấm không làm danh sách nhảy; danh sách dài thì cuộn trong thẻ.
    Dòng bấm được có mũi tên bên phải; lần đầu có dòng gợi ý với mũi tên nhích ngang nhẹ như mũi tên ở mỗi dòng, bấm một lượt là tắt */
 .mqs-today{max-height:min(46vh,380px);overflow:auto;scrollbar-width:thin}

@@ -381,12 +381,12 @@
   },
   "APTIS": {
    "seoTitle": "Luyện thi APTIS online B1, B2: Core và 4 kỹ năng | The Tutors",
-   "seoDesc": "Luyện thi APTIS B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} bài học, {practice} đề luyện Core và 4 kỹ năng, thi thử đủ 5 phần.",
+   "seoDesc": "Luyện thi APTIS B1, B2 trên app ITTs của The Tutors: lộ trình từ nền A1, {sessions} bài học Core và 4 kỹ năng, {practice} đề luyện, đề thi thử bấm giờ.",
    "shareTitle": "Luyện APTIS Core và 4 kỹ năng trên app, học đều theo lộ trình",
-   "shareDesc": "Lộ trình từ nền A1 tới B1, B2, có {practice} đề luyện Core và 4 kỹ năng, đề thi thử bấm giờ đủ 5 phần.",
+   "shareDesc": "Lộ trình từ nền A1 tới B1, B2, bài học đủ Core và 4 kỹ năng, có {practice} đề luyện và đề thi thử bấm giờ.",
    "ogTag": "Luyện thi APTIS",
    "ogH": "Luyện *APTIS* Core và 4 kỹ năng trên điện thoại",
-   "ogSub": "Từ nền A1 tới B1, B2 · {practice} đề luyện · Thi thử đủ 5 phần",
+   "ogSub": "Từ nền A1 tới B1, B2 · {practice} đề luyện · Thi thử đủ 4 kỹ năng",
    "ogShot": "luyen-tap-aptis",
    "ogShot2": "thi-thu-aptis",
    "name": "Luyện thi APTIS",
@@ -405,7 +405,7 @@
     {
      "g": 2,
      "q": "Phần Core trong APTIS là gì và app luyện phần này thế nào?",
-     "a": "Core là phần ngữ pháp và từ vựng (50 câu, 25 phút), điểm được tính cùng các kỹ năng khác. App có đề luyện Core riêng và có phần Core trong mọi đề thi thử APTIS."
+     "a": "Core là phần ngữ pháp và từ vựng (50 câu, 25 phút), điểm được tính cùng các kỹ năng khác. Trên app, bạn học và làm bài phần này trong các bài học APTIS. Đề luyện và đề thi thử hiện có Đọc, Nghe, Viết, Nói, chưa có Core."
     },
     {
      "g": 1,
@@ -441,7 +441,7 @@
     {
      "id": "aptis-b2",
      "out": "",
-     "desc": "Bạn học ngữ pháp nâng cao, đọc và nghe bài dài, viết email trang trọng và làm đề thi thử đủ 5 phần.",
+     "desc": "Bạn học ngữ pháp nâng cao, đọc và nghe bài dài, viết email trang trọng và làm đề thi thử đủ 4 kỹ năng.",
      "main": false
     },
     {
@@ -724,7 +724,7 @@
     {
      "g": 2,
      "q": "Trong app có đề thi thử TOEIC chưa?",
-     "a": "Có 1 đề đủ 7 phần, 200 câu, làm trong 120 phút. Phần Nghe mỗi đoạn phát một lần như phòng thi. Làm xong bạn biết điểm ước lượng trên thang 990. Đề do trung tâm tự soạn, không phải đề của ETS. App chưa có phần đăng ký thi TOEIC."
+     "a": "Chưa. Đề thi thử TOEIC đang được cập nhật nên tạm khóa. Hiện bạn học được bài mẫu ở cả bốn chặng. App chưa có phần đăng ký thi TOEIC."
     },
     {
      "g": 2,
@@ -1077,7 +1077,7 @@
   "cau-truc-de": {
    "on": true,
    "eyebrow": "",
-   "p": "App có {practice} đề luyện và {mocks} đề thi thử theo cấu trúc này.",
+   "p": "App có {practice} đề luyện và {mocks} đề thi thử.",
    "mobile": "fold",
    "colSkill": "Kỹ năng",
    "colTime": "Thời gian",
@@ -1527,8 +1527,8 @@
    "eyebrow": "",
    "h3": "Thi thử VSTEP đủ 4 kỹ năng, có bấm giờ",
    "p": "Bài Nghe chỉ phát một lần, nộp rồi thì không sửa được. App quy đổi điểm Nghe, Đọc; Viết, Nói bạn tự chấm theo tiêu chí.",
-   "h3Aptis": "Thi thử APTIS đủ 5 phần như thi thật",
-   "pAptis": "Làm lần lượt Core, Đọc, Nghe, Viết, Nói, phần nào cũng bấm giờ. Nộp xong có câu trả lời mẫu.",
+   "h3Aptis": "Thi thử APTIS đủ 4 kỹ năng, có bấm giờ",
+   "pAptis": "Làm lần lượt Đọc, Nghe, Viết, Nói, phần nào cũng bấm giờ. Nộp xong có câu trả lời mẫu.",
    "items": [
     "Bấm Bắt đầu thì đồng hồ mới chạy",
     "Lỡ tải lại trang vẫn còn bài và giờ",
@@ -1590,7 +1590,7 @@
   {
    "g": 1,
    "q": "Tôi có được học thử trước khi đóng tiền không?",
-   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. TOEIC đang mở dần, hiện có bài học mẫu ở cả bốn chặng, 1 đề luyện Tổng hợp và 1 đề thi thử đủ 200 câu. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
+   "a": "Có. Chưa cần tài khoản, bạn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, {luyenThu} đề luyện và {thiThuThu} đề thi thử mỗi kỳ thi. TOEIC đang mở dần, hiện có bài học mẫu ở cả bốn chặng. Đề luyện, đề thi thử TOEIC đang được cập nhật nên chưa mở. Tạo tài khoản miễn phí thì lưu được tiến độ và hỏi thử Mentor {freeAsks} câu.",
    "skip": "TOEIC"
   },
   {
@@ -1602,7 +1602,7 @@
   {
    "g": 2,
    "q": "Phần Viết và Nói được chấm thế nào?",
-   "a": "Nghe, Đọc và phần Core của APTIS được chấm ngay. Viết, Nói thì bạn tự chấm theo tiêu chí và bài mẫu, hoặc hỏi Mentor (gọi video trong giờ {mentorHours}, hỏi thử được {freeAsks} câu). Muốn Mentor chấm cả đề Viết, Nói thì mua thêm gói Chấm, chữa đề thi thử 1-1 trong app.",
+   "a": "Nghe, Đọc được chấm ngay. Viết, Nói thì bạn tự chấm theo tiêu chí và bài mẫu, hoặc hỏi Mentor (gọi video trong giờ {mentorHours}, hỏi thử được {freeAsks} câu). Muốn Mentor chấm cả đề Viết, Nói thì mua thêm gói Chấm, chữa đề thi thử 1-1 trong app.",
    "skip": "TOEIC"
   },
   {

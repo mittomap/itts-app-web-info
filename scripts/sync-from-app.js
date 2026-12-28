@@ -50,7 +50,7 @@ const SHOTS = [
   ['trang-chu', '#/'],
   ['buoi-hoc', '#/khoa-hoc/vstep-b1/buoi-5/phan-1'],
   ['danh-hieu', '#/khoa-hoc/vstep-b1/buoi-4/phan-1'],
-  ['doc-hieu', '#/luyen-tap/doc/de-4/khong-bam-gio', 'doc'],
+  ['doc-hieu', '#/luyen-tap/doc/vstep-bai-doc-01-1/khong-bam-gio', 'doc'],
   ['lo-trinh', '#/lo-trinh'],
   ['so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai'],
   ['thi-thu-vstep', '#/thi-thu', 'vstep'],
@@ -103,8 +103,8 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       return { from: I.from || '', to: I.to || '', who: I.who || '', can: L(I.can), focus: L(I.focus), checks: (Array.isArray(I.checks) ? I.checks : []).filter((x) => Array.isArray(x) && x[1]).map((x) => [String(x[0] || ''), String(x[1])]), next: I.next || '' }; };
     const courses = A.COURSES.filter((c) => c && !c.draft).map((c) => ({ id: c.id, exam: c.exam, name: c.title || (c.exam + ' ' + c.target), target: c.target, altOf: c.altOf || '', open: A.courseHasLessons && A.courseHasLessons(c) ? A.sessionsOf(c.id).length : 0, video: c.format === 'video', /* soon: app gắn Sắp mở (chưa có bài); video: học bằng video tương tác */ /* khóa đi nhanh thay cho khóa altOf: Lập lộ trình không cộng nó vào lộ trình chính */ sessions: syl(c.id) || c.sessions, mins: A.sesMins ? A.sesMins(c) : A.lessonMins ? A.lessonMins(c.id) : 45, /* khóa có ghi cố định thời lượng buổi (admin app › Khóa học, vd 2 giờ theo chính sách sale) thì web ghi đúng số, không "~" */ minsText: +c.mins ? String(+c.mins) : '', perWeek: +c.perWeek || 0, info: info(c.id) }));
     const count = (list) => list.reduce((m, t) => { const e = A.examOf(t); m[e] = (m[e] || 0) + 1; return m; }, {});
-    const mockExam = (m) => (m.exam || 'VSTEP');
-    const mocks = (A.MOCKS || []).reduce((m, t) => { const e = mockExam(t); m[e] = (m[e] || 0) + 1; return m; }, {});
+    const mockExam = (m) => (m.exam || 'VSTEP'), tam = new Set(String(A.rule ? A.rule('deTam') || '' : '').toUpperCase().split(/[\s,;]+/).filter(Boolean)); /* kỳ thi app đang tạm khóa đề (admin app › Quy tắc học): web không đếm, không mời làm */
+    const mocks = (A.MOCKS || []).filter((t) => !tam.has(mockExam(t))).reduce((m, t) => { const e = mockExam(t); m[e] = (m[e] || 0) + 1; return m; }, {});
     const buddies = ['cam', 'dao', 'dau'].map((id) => {
       const B = A.BUDDIES[id]; const art = {};
       ['hi', 'ok', 'win', 'think', 'combo', 'sad'].forEach((m) => { art[m] = A.buddyArt(m, 56, id); });
@@ -116,7 +116,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       syncedAt: new Date().toISOString(),
       examsOff: OFF,
       appVersion: A.VERSION || '',
-      courses, practice: count(A.PRACTICE), mocks,
+      courses, practice: count(A.PRACTICE.filter((t) => !tam.has(A.examOf(t)))), mocks,
       formats: Object.fromEntries([...new Set(A.COURSES.map((c) => c.exam))].map((e) => [e, fmt(A[e + '_FORMAT'])])),
       /* Early bird (admin app › Bán hàng › Early bird): web hiện dải đếm ngược và giá ưu đãi trong đúng khung giờ này */
       early: A.EARLY ? { on: A.EARLY.on !== false, start: A.EARLY.start || '', hours: +A.EARLY.hours || 0, price: A.ebNum ? (A.ebNum(A.EARLY.price) ?? '') : +A.EARLY.price || 0, priceFull: A.ebNum ? (A.ebNum(A.EARLY.priceFull) ?? '') : A.EARLY.priceFull === '' || A.EARLY.priceFull == null ? '' : +A.EARLY.priceFull, /* ô trống = giữ giá thường, không thành 0đ */ moPct: A.EARLY.moPct == null ? '' : A.EARLY.moPct, textMo: A.EARLY.textMo || '', btnMo: A.EARLY.btnMo || '', /* gói tháng: giảm thêm theo % (có thể lẻ, 7,5), chữ riêng */ label: A.EARLY.label || '', title: A.EARLY.title || '', text: A.EARLY.text || '', btn: A.EARLY.btn || '' } : null,
@@ -161,7 +161,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       templates: ((A.qt && A.qt.LIST) || []).map((t) => ({ code: t.code, name: t.name, phase: t.phase, desc: t.desc })),
       titles: (A.COURSE_TITLES || []).filter((t) => t.on !== false).map((t) => ({ id: t.id, title: t.title, desc: t.desc, pic: t.pic, color: t.color, exam: t.exam })),
       /* Câu làm thử trên web: lấy nguyên bài đọc 'reading-4' của app (đổi mã ở đây nếu muốn bài khác) */
-      demo: (() => { const t = (A.PRACTICE || []).find((x) => x.id === 'reading-4') || (A.PRACTICE || []).find((x) => x.skill === 'reading' && x.passage); if (!t) return null;
+      demo: (() => { const t = (A.PRACTICE || []).find((x) => x.id === 'vstep-bai-doc-01-1') || (A.PRACTICE || []).find((x) => x.skill === 'reading' && x.passage); if (!t) return null;
         const paras = t.passage.text;
         return { id: t.id, title: t.passage.title, paras, qs: t.qs.slice(0, 3).map((q) => { let para = null; try { para = A.rl.paras(paras, { para: q.para, q: q.p, ex: q.ex }); } catch (e) { /* tự nhận không được */ } const ty = (A.QTYPES || {})[q.t] || {}; return { p: q.p, opts: q.opts, a: q.a, ex: q.ex, type: ty.name || '', tip: ty.tip || '', para }; }) }; })(), brandAccent: A.accentSet('#E11D2A'), icons
     };
@@ -279,7 +279,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
           }
           if (act === 'doc') {
             if (mob) await p.getByText('Câu hỏi').first().click();
-            await p.getByText('It almost doubled.').click();
+            await p.getByText('Local companies gave it to the workshop.').click();
             if (mob) { await p.waitForTimeout(400); await p.getByText(/đọc\s+đoạn\s+2/i).first().click(); }
           }
         } catch (e) { if (act === 'aptis' || act === 'vstep') throw e; if (act === 'tvideo') { console.warn('  App đổi bài video TOEIC, GIỮ ảnh cũ của', name, '(' + mode + '). Sửa đường dẫn trong SHOTS:', e.message.split('\n')[0]); continue; } /* bài mẫu TOEIC còn đổi: không để một ảnh chặn cả lần đồng bộ */ console.warn('  Không làm được thao tác', act, 'ở', name, '- chụp như đang thấy'); }
