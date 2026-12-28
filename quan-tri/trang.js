@@ -215,11 +215,14 @@
 
     /* Lộ trình thường: các khóa trong PATHS có target cao hơn trình độ hiện tại, không vượt đầu ra */
     const route = pathOf(D, exam).filter((c) => !c.altOf && rk(c.target) > rk(now) && rk(c.target) <= rk(goal));
-    /* Nhanh, Cấp tốc: khóa có altOf = khóa duy nhất của lộ trình, dành cho người đứng ngay dưới bậc đó */
-    const fasts = route.length === 1 && rk(now) === rk(route[0].target) - 1 ? (D.COURSES || []).filter((c) => c && c.exam === exam && c.altOf === route[0].id && c.cur !== false) : []; /* cur false: tốc độ chưa đủ chương trình (A.curReady) thì chưa cho chọn */
-    const spOf = (c) => (['fast', 'rush'].includes(c.speed) ? c.speed : clsOf(c.id) ? 'rush' : 'fast'), fastC = fasts.find((c) => spOf(c) === 'fast'), rushC = fasts.find((c) => spOf(c) === 'rush');
+    /* Nhanh, Cấp tốc: khóa có altOf, dành cho người đứng ngay dưới bậc đầu của lộ trình. Lớp Cấp tốc chỉ khi lộ trình có một chặng; Nhanh thì mọi chặng còn phải học đều phải có bản Nhanh (28/12/2026, APTIS đủ 3 chặng Nhanh) */
+    const spOf = (c) => (['fast', 'rush'].includes(c.speed) ? c.speed : clsOf(c.id) ? 'rush' : 'fast'), near0 = !!route.length && rk(now) === rk(route[0].target) - 1;
+    const banCua = (c, sp) => (near0 ? (D.COURSES || []).find((x) => x && x.exam === exam && x.altOf === c.id && x.cur !== false && spOf(x) === sp) : null); /* cur false: tốc độ chưa đủ chương trình (A.curReady) thì chưa cho chọn */
+    const rushC = route.length === 1 ? banCua(route[0], 'rush') : null;
     /* Chặng đã học xong hết buổi thì thôi không tính, không đếm, không bán lại (người duyệt 23/12/2026); xong cả lộ trình thì giữ chặng cuối để còn chỗ luyện đề */
     const leftOf = (c) => (+c.sessions > 0 ? Math.max(0, 1 - (+c.doneN || 0) / +c.sessions) : 1), live = route.filter((c) => leftOf(c) > 0), RT = live.length ? live : route.slice(-1), gone = route.length - RT.length;
+    const fastR = route.map((c) => banCua(c, 'fast')), fastL = fastR.every(Boolean) ? fastR.filter((c) => leftOf(c) > 0) : [], fastCs = fastL.length ? fastL : fastR.every(Boolean) ? fastR.slice(-1) : [];
+    const chuaMo = (B) => !!B && !B.cl && B.cs.some((c) => c.soon); /* còn bài chưa mở (goalData): không gợi ý trước tốc độ đã mở đủ bài */
     const mocks = (Array.isArray(G.noMock) && G.noMock.includes(exam)) ? 0 : (goal === 'B1' ? num(G.mocksB1, 3) : goal === 'B2' ? num(G.mocksB2, 4) : num(G.mocksOther, 3));
 
     const build = (cs) => {
@@ -230,7 +233,9 @@
       const same = MI && !cl && MI.sesH != null && String(MI.goal) === goal && cs.every((c) => MI.legs.includes(c.id)) && MI.legs.every((id) => cs.some((c) => c.id === id) || !leftOf(findC(D, id) || {}));
       return { cs, cl, cc: cl ? findC(D, cl.cid) : null, appH: same ? MI.sesH : cl ? appH : appH * RATE, gvH, doneH, allH, doneN, same: !!same, mockH: same && MI.mockH != null ? MI.mockH : mocks * HD };
     };
-    const normal = build(RT), SPD = { mid: normal, fast: fastC ? build([fastC]) : null, rush: rushC ? build([rushC]) : null }, pace = SPD[want] ? want : 'mid', B = SPD[pace];
+    /* Bình thường chưa mở bài nào ở chặng phải học đầu tiên mà Nhanh đã có: chưa cho chọn Bình thường, vì nhận lộ trình xong sẽ không có bài để học */
+    const midRong = !!fastCs.length && !!(RT[0] || {}).rong && !fastCs[0].rong;
+    const normal = midRong ? null : build(RT), SPD = { mid: normal, fast: fastCs.length ? build(fastCs) : null, rush: rushC ? build([rushC]) : null }, pace = SPD[want] ? want : normal ? 'mid' : 'fast', B = SPD[pace];
 
     /* Gói: Khóa lẻ (giá × số khóa) hoặc Trọn bộ; lớp có giáo viên thì học phí lớp */
     const plansFor = (B, needW) => {
@@ -292,7 +297,7 @@
 
     /* Gợi ý kèm (R.alt): đang Bình thường thì mời Nhanh, hoặc Cấp tốc khi Bình thường trễ ngày thi; đang Nhanh, Cấp tốc thì mời Bình thường */
     const spdW = (X) => { const r = run(X, [], hpd); return X.cl ? r.weeks : wks(r.total, hpd); }; /* số tuần ở đúng số giờ học viên có */
-    const alt = pace !== 'mid' ? normal : SPD.fast || (W && spdW(normal) > W ? SPD.rush : null);
+    const alt = pace !== 'mid' ? normal : SPD.fast || (W && normal && spdW(normal) > W ? SPD.rush : null);
     /* Khuyến nghị (anh 23/12/2026; hội đồng học thuật, tư vấn, UX góp ý). Hai chuyện tách hẳn: TỐC ĐỘ = loại chương trình, tổng số giờ cố định; NGÀY XONG = tổng giờ chia giờ học mỗi ngày.
        Đổi giờ học không bao giờ tự đổi tốc độ. Thứ tự: chưa có ngày thi → Bình thường; gần ngày thi mà lớp Cấp tốc còn kịp → Cấp tốc (near1); tốc độ đầu tiên (Bình thường, Nhanh, Cấp tốc) học hết kịp ở đúng số giờ đang có; không có thì tốc độ
        cần ít giờ nhất mỗi ngày (bằng nhau thì Bình thường trước), luôn kèm cách tự học Bình thường; quá advMaxH giờ mỗi ngày thì nói rõ là nặng; còn ít tuần hơn advMinWeeks mỗi chặng, hoặc hết trần mHpdCap vẫn trễ thì không gợi ý tốc độ nào, khuyên dời ngày thi */
@@ -300,15 +305,15 @@
     const RUN0 = {}, r0Of = (k) => RUN0[k] || (RUN0[k] = run(SPD[k], [], hpd)), wkAt = (k, x) => (SPD[k].cl ? r0Of(k).weeks : wks(r0Of(k).total, Math.min(x, CAP)));
     const needOf = (k) => (SPD[k].cl ? (SPD[k].gvH + SPD[k].appH) / (Math.ceil(SPD[k].cc.sessions / PW) * DAYS) : 0); /* lớp: giờ mỗi ngày trong các tuần có lớp (giờ trên lớp + tự học), không chia đều sang tuần luyện đề */
     const fitAt = (k, x) => (!W || wkAt(k, x) <= W) && x >= needOf(k) - 1e-9, waitOk = (k) => !W || !SPD[k].cl || r0Of(k).weeks + Math.max(0, num(G.classWaitWeeks, 1)) <= W /* lớp: chừa tuần chờ khai giảng mới gợi ý */, minOf = (k) => (tooShort ? 0 : STOPS.find((x) => fitAt(k, x)) || 0);
-    const KS = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length), own1 = KS.find((k) => fitAt(k, hpd) && waitOk(k)), hard1 = KS.filter((k) => minOf(k) && waitOk(k)).sort((a, b) => minOf(a) - minOf(b))[0];
+    const doDang = ((SPD.mid || {}).doneN || 0) > 0 /* đang học dở chương trình Bình thường thì học tiếp, không mời đổi; xét chương trình chứ không xét tốc độ đang bấm, để lời khuyên không đổi theo nút */, cho = !doDang && (midRong || chuaMo(SPD.mid)) && !!SPD.fast && !chuaMo(SPD.fast), KS = (cho ? ['fast', 'mid', 'rush'] : ['mid', 'fast', 'rush']).filter((k) => SPD[k] && SPD[k].cs.length), own1 = KS.find((k) => fitAt(k, hpd) && waitOk(k)), hard1 = KS.filter((k) => minOf(k) && waitOk(k)).sort((a, b) => minOf(a) - minOf(b))[0];
     /* Gần ngày thi (anh chọn 23/12/2026): còn không quá advRushWeeks tuần mà lớp Cấp tốc vẫn xong kịp thì gợi ý Cấp tốc, dù tự học cũng kịp. Đã có hoặc đang học dở chương trình Bình thường thì học tiếp, không mời mua thêm lớp */
     const near1 = !!W && !tooShort && W <= num(G.advRushWeeks, 8) && KS.includes('rush') && waitOk('rush') && !!minOf('rush') && !((SPD.mid || {}).doneH > 0) && !((SPD.mid || {}).cs || []).some((c) => c.owned);
-    const adv = !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0) ? { pace: '', kind: 'done' } : !W ? { pace: 'mid', kind: 'free' } : tooShort ? { pace: '', kind: 'short' } : near1 ? { pace: 'rush', kind: 'near' } : own1 ? { pace: own1, kind: own1 === 'mid' ? 'ok' : 'faster' } : hard1 ? { pace: hard1, kind: 'more' } : { pace: '', kind: 'none' };
+    const adv = !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0) ? { pace: '', kind: 'done' } : !W ? { pace: cho || !SPD.mid ? 'fast' : 'mid', kind: cho ? 'open' : 'free' } : tooShort ? { pace: '', kind: 'short' } : near1 ? { pace: 'rush', kind: 'near' } : own1 ? { pace: own1, kind: cho && own1 === 'fast' ? 'open' : own1 === 'mid' ? 'ok' : 'faster' } : hard1 ? { pace: hard1, kind: 'more' } : { pace: '', kind: 'none' };
     adv.rush = !!adv.pace && adv.pace !== 'rush' && !!W && KS.includes('rush') && waitOk('rush') && !!minOf('rush'); adv.tight = adv.kind === 'ok' && wkAt('mid', hpd) > W - Math.min(BUF, Math.floor(W / 4));
-    adv.h = adv.pace ? minOf(adv.pace) : 0; adv.midH = KS.includes('mid') ? minOf('mid') : 0; adv.midOk = KS.includes('mid') && fitAt('mid', hpd); adv.maxH = ADM; adv.cap = STOPS[STOPS.length - 1] || CAP; adv.floorW = floorW;
+    adv.h = adv.pace ? minOf(adv.pace) : 0; adv.midH = KS.includes('mid') && !cho ? minOf('mid') : 0; adv.midOk = KS.includes('mid') && fitAt('mid', hpd); adv.maxH = ADM; adv.cap = STOPS[STOPS.length - 1] || CAP; adv.floorW = floorW;
     /* Kịp ngày thi hay không, từng tốc độ ở đúng số giờ đang chọn. MỘT cách tính cho thẻ tốc độ, nhãn ở kết quả, app, khách, web: free (chưa có ngày thi), ok, tight (chừa chưa đủ tuần ôn), late, low (lớp cần nhiều giờ hơn) */
     const fitOf = (k) => { const f = A.goalFit(wkAt(k, hpd), W, BUF); return f !== 'late' && SPD[k].cl && hpd < needOf(k) - 1e-9 ? 'low' : f; };
-    const speeds = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length).map((k) => ({ id: k, total: Math.round(SPD[k].allH), fee: SPD[k].cl ? num(SPD[k].cl.fee, 0) : 0, cid: SPD[k].cs[0].id, sessions: SPD[k].cs.reduce((t, c) => t + (+c.sessions || 0), 0), cls: !!SPD[k].cl, why: (k !== 'mid' && SPD[k].cs[0].why) || (G.paceWhy || {})[k] || '', weeks: SPD[k].cl ? Math.ceil(SPD[k].cc.sessions / PW) : spdW(SPD[k]), fit: fitOf(k), minH: SPD[k].cl ? STOPS.find((x) => x >= needOf(k) - 1e-9) || 0 : minOf(k),
+    const speeds = ['mid', 'fast', 'rush'].filter((k) => SPD[k] && SPD[k].cs.length).map((k) => ({ id: k, total: Math.round(SPD[k].allH), fee: SPD[k].cl ? num(SPD[k].cl.fee, 0) : 0, cid: SPD[k].cs[0].id, cids: SPD[k].cs.map((c) => c.id), sessions: SPD[k].cs.reduce((t, c) => t + (+c.sessions || 0), 0), cls: !!SPD[k].cl, why: (k !== 'mid' && SPD[k].cs[0].why) || (G.paceWhy || {})[k] || '', weeks: SPD[k].cl ? Math.ceil(SPD[k].cc.sessions / PW) : spdW(SPD[k]), fit: fitOf(k), minH: SPD[k].cl ? STOPS.find((x) => x >= needOf(k) - 1e-9) || 0 : minOf(k),
       needH: SPD[k].cl ? STOPS.find((x) => x >= needOf(k) - 1e-9) || Math.ceil(needOf(k) * 4) / 4 : W ? minOf(k) || (eDay > 0 && eDay < 7 ? 0 : Math.ceil(r0Of(k).total / Math.max(1, NS) * 4) / 4) : 0 /* số giờ cần mỗi ngày ở tốc độ này (anh 23/12/2026): cùng số với nút chọn giờ; quá mọi nút thì ghi số thật */ }));
 
     const base0 = run(B, [], hpd), need0 = W ? Math.max(base0.weeks, W) : base0.weeks + BUF; /* có ngày thi: tuần ôn đã nằm trong W */
@@ -384,11 +389,11 @@
     let fitW = 0; if (kind === 'hopeless') fitW = Math.ceil(base0.selfH / (Math.max(hpd, 1) * DAYS)) + BUF;
 
     return {
-      ok: true, WS, haveD, needW, needD: needDays, needMin, needDay: ND ? nDay : 0, wd: wdN, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hd: HD, perWeek: PW,
+      ok: true, WS, haveD, needW, needD: needDays, needMin, needDay: ND ? nDay : 0, wd: wdN, ownW: wkOwn, exam, goal, now, done: !B.cl && B.doneN > 0 && !(B.appH + B.mockH > 0), nowFrom: gone ? '' : (LD.find((x) => x[0] === now) || [])[2] || '', pace, focus, hpd, W, days: DAYS, buffer: BUF, hb: HB, hbs: [...new Set(B.cs.filter((c) => !clsOf(c.id)).map((c) => Math.round(sesH(c, HB) * 10) / 10))].sort((a, b) => a - b) /* số giờ mỗi bài của các chặng trong lộ trình, vd [2, 3] */, hd: HD, perWeek: PW,
       doneN: B.doneN, courses: B.cs.map((c) => ({ id: c.id, sessions: +c.sessions || 0, hb: sesH(c, HB), perDay: +c.perDay || 0, doneN: Math.min(+c.doneN || 0, +c.sessions || 0), cls: !!clsOf(c.id), content: !!c.content || !!c.owned || !!c.ready, owned: !!c.owned })),
       cls: B.cl ? { cid: B.cl.cid, selfMin: num(B.cl.selfMin, 45), fee: num(B.cl.fee, 0) } : null,
       alt: alt && (() => { const w = spdW(alt); return !W || w <= W ? { pace: alt === normal ? 'mid' : alt === SPD.fast ? 'fast' : 'rush', sessions: alt.cs.reduce((t, c) => t + (+c.sessions || 0), 0), courses: alt.cs.map((c) => c.id), cls: !!alt.cl, weeks: w, fast: alt !== normal, owned: alt.cs.every((c) => c.owned) } : null; })(),
-      adv, minH: !B.cs.length ? 0 : B.cl ? STOPS.find((x) => x >= needOf(pace) - 1e-9) || CAP : minOf(pace), speeds, paceLegs: B.cs.length > 1 && speeds.length < 2 && (D.COURSES || []).some((c) => c && c.exam === exam && c.altOf && c.cur !== false && B.cs.some((x) => x.id === c.altOf)) /* đi liền nhiều chặng thì chỉ có Bình thường, dù từng chặng có tốc độ khác */, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
+      adv, minH: !B.cs.length ? 0 : B.cl ? STOPS.find((x) => x >= needOf(pace) - 1e-9) || CAP : minOf(pace), speeds, midSoon: midRong, paceLegs: B.cs.length > 1 && speeds.length < 2 && (D.COURSES || []).some((c) => c && c.exam === exam && c.altOf && c.cur !== false && B.cs.some((x) => x.id === c.altOf)) /* đi liền nhiều chặng mà không phải chặng nào cũng có bản Nhanh thì chỉ có Bình thường */, mocks, mockH: B.mockH * P.cut, appH: B.appH * P.cut, gvH: B.gvH,
       total: P.total, weeks: P.weeks, recD: P.recD, useD: P.useD, pct: P.pct, pctSoon: Ps ? Ps.pct : null, pct0: base0.pct, ifMore, hopeless, fitW, rate: B.cl ? 1 : RATE, same: B.same, lesH: B.appH, studyN: NS,
       plans: PL, plan, suggestedPlan: sug && sug.id, planPrice, addons: rows, steps, picks: chosen, auto, own: own || !!(ans.plan && sug && ans.plan !== sug.id),
       totalPrice: planPrice + addCost, soonOn, cart, kind, tag, byMonth: !!MO, needMonths: needM, sugMonths: sugM,
@@ -419,7 +424,7 @@
        Tự học Bình thường mà vẫn kịp thì phải nói, không để khách hiểu là bắt buộc mua lớp */
     const nearMore = a.kind === 'near' ? J([at(a.pace).fee ? f('advFee', { hocphi: at(a.pace).fee.toLocaleString('vi-VN') + 'đ' } /* web không có A.money */) : '', need(a.pace) ? f('advIn', { dauvao: need(a.pace) }) : '']) : '';
     const near = (full) => J([f('advNear'), f('advHrs'), full ? nearMore : '', a.midOk ? f('advKip') : !a.midH || (full === 1 && R.pace === 'mid') /* dòng chưa kịp ở trên đã nói số giờ tự học */ ? '' : f(need(a.pace) ? 'advNeedElse' : 'advOr', { toithieu: hm(a.midH) })]);
-    const why = (or, full) => (!a.pace ? '' : a.kind === 'near' ? near(full) : J([a.kind === 'free' ? f('advFree') : a.kind === 'ok' ? f(a.tight ? 'advTight' : 'advOk') : a.kind === 'faster' ? f('advFaster') : f('advMore'), a.kind === 'more' ? heavy(a.h) : '',
+    const why = (or, full) => (!a.pace ? '' : a.kind === 'near' ? near(full) : J([a.kind === 'free' ? f('advFree') : a.kind === 'open' ? f('advOpen') : a.kind === 'ok' ? f(a.tight ? 'advTight' : 'advOk') : a.kind === 'faster' ? f('advFaster') : f('advMore'), a.kind === 'more' ? heavy(a.h) : '',
       a.pace !== 'mid' && need(a.pace) ? f('advNeed') + (a.midH ? ' ' + f('advNeedElse', { toithieu: hm(a.midH) }) : '') : or && a.pace !== 'mid' && a.midH ? f('advOr', { toithieu: hm(a.midH) }) : '', at(a.pace).cls ? f('advCls') : a.rush && R.pace !== 'rush' && (a.kind !== 'ok' || a.tight) ? f('advRush', { ten: nm('rush').toLowerCase() }) : ''])), recWhy = why(1);
     const note = R.same && R.lesH < 0.01 && (a.kind === 'short' || a.kind === 'none') && X.advMock ? f('advMock') : a.kind === 'short' ? f('advShort') : a.kind === 'none' ? f('advNone') : '';
     const lateNow = !!R.W && (R.cls ? R.weeks : R.ownW || R.weeks) > R.W, low = R.kind === 'classLow';
@@ -438,14 +443,16 @@
   /* Phần đầu kết quả tư vấn, app, màn khách và web dùng chung (anh chọn 23/12/2026): số buổi và số giờ CỐ ĐỊNH của chương trình trước, rồi mới tới ngày xong theo giờ học mỗi ngày.
      Trả { big, sub, say, line, tag, tone (grn, amb, red) }; pace(id) = nhãn trên thẻ tốc độ */
   /* soon: chặng chưa mở đủ buổi (A.goalSoon ở app, P.soon ở web) thì không nói Kịp, không hứa số tuần ôn */
-  A.goalSoon = (R) => !R.cls && R.courses.some((c) => A.sessionsOf(c.id).length < c.sessions);
-  A.goalHead = (R, G, soon) => {
+  /* Trả hàm hỏi theo mã khóa: mỗi tốc độ mở bài một kiểu (APTIS Nhanh đủ bài, Bình thường đang mở dần), nhãn trên từng thẻ tốc độ phải theo đúng tốc độ đó */
+  A.goalSoon = () => (ids) => ids.some((id) => A.sessionsOf(id).length < +(A.findCourse(id) || {}).sessions);
+  A.goalHead = (R, G, soon0) => {
+    const soonOf = typeof soon0 === 'function' ? soon0 : () => !!soon0, soon = soonOf(R.courses.map((c) => c.id));
     const X = (G || {}).text || {}, hm = A.goalHm, S = R.speeds || [], me = S.find((s) => s.id === R.pace) || {}, SAY = A.goalSay(R, G), W = R.cls ? R.weeks : R.ownW || R.weeks, du = R.W - W, fit = me.fit || 'free', opn = !!soon && !R.cls && fit !== 'late';
     const V = { buoi: R.courses.reduce((t, c) => t + c.sessions, 0), tong: me.total || Math.round(R.total), kythi: R.exam, den: R.goal, tu: R.nowFrom || (/^([ABC]\d|\d{3})$/.test(R.now) ? R.now : ''), ten: String((((G || {}).paceOptions || []).find((o) => o[0] === R.pace) || [0, ''])[1]).toLowerCase(), co: hm(R.hpd), tuan: W, con: R.W, du, lop: R.perWeek, phut: R.cls ? R.cls.selfMin : 0 };
     const f = (k, v) => String(X[k] || '').replace(/\{(\w+)\}/g, (m, x) => { const o = Object.assign({}, V, v); return o[x] != null ? o[x] : m; }), TG = { free: ['fitFree', 'grn'], ok: ['fitOk', 'grn'], tight: ['fitTight', 'amb'], late: ['fitLate', 'red'], low: ['fitLow', 'amb'] };
     const line = R.cls ? { free: f('classFree'), ok: f('classOkWhy'), tight: f('classTightWhy'), late: f('classLate') + '. ' + f('classLateWhy'), low: SAY.late }[fit] : fit === 'free' ? f('freeWhy') : fit === 'late' ? SAY.late : f(du >= 1 ? 'resDu' : 'resDu0');
     return { big: f(R.cls && X.resBigCls ? 'resBigCls' : 'resBig', { kem: R.mocks > 0 && !R.cls ? f('resKem', { de: R.mocks }) : '' }), sub: f(V.tu ? 'resSub' : 'resSubNo') + (S.length > 1 || R.paceLegs ? f('resPace') : ''), say: fit === 'late' ? '' : R.cls ? f('resSayCls', { tuan: me.weeks }) : f(R.doneN ? 'resSayLeft' : 'resSay'), line: opn ? '' : line, fit, tag: f(opn ? 'fitOpen' : TG[fit][0]), tone: opn ? 'amb' : TG[fit][1], open: soon && !R.cls ? f('openNote') : '',
-      pace: (id) => { const s = S.find((x) => x.id === id); return !s ? [f(R.paceLegs ? 'fitLegs' : 'fitNo'), 'gray'] : opn ? [f('fitOpen'), 'amb'] : s.fit === 'free' ? ['', ''] : [f(TG[s.fit][0]), TG[s.fit][1]]; },
+      pace: (id) => { const s = S.find((x) => x.id === id); return !s ? [f(id === 'mid' && R.midSoon ? 'fitSoon' : R.paceLegs ? 'fitLegs' : 'fitNo'), 'gray'] : !s.cls && s.fit !== 'late' && soonOf(s.cids || [s.cid]) ? [f('fitOpen'), 'amb'] : s.fit === 'free' ? ['', ''] : [f(TG[s.fit][0]), TG[s.fit][1]]; },
       /* Dòng "cần học mấy giờ mỗi ngày" trên từng thẻ tốc độ; chưa có ngày thi thì nói xong sau mấy tuần */
       per: (id) => { const s = S.find((x) => x.id === id); if (!s) return ''; if (s.cls) return s.needH ? f('perCls', { gio: hm(s.needH), tuan: s.weeks }) : ''; return !R.W ? f('perFree', { tuan: s.weeks }) : s.needH ? f(s.minH ? 'perNeed' : 'perOver', { gio: hm(s.needH) }) : ''; } };
   };
@@ -461,7 +468,7 @@
     return { mode, tam: tam && !(own != null && !on.length), own: own != null, app, all, plus: all - app, names: on.map((a) => a.name), helps, tx: { t: f(mode === 'pct' ? 'oddsT' : 'oddsHelpT', { muc: R.goal }), tam: f('oddsTam'), app: f(R.cls ? 'oddsCls' : 'oddsApp'), add: f('oddsAdd', { goi: va(on.map((a) => a.name)) }), hint: src.length ? f('oddsHint') : '', note: own != null ? f('oddsMine') : f('oddsNote') } }; };
 
   /* Lối tắt dùng dữ liệu đang chạy (app hoặc web) */
-  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.shownCourses ? A.shownCourses() : A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0, doneN: A.courseDoneN ? A.courseDoneN(c) : 0 }) : c; }).map((c) => (c && !c.content && +c.sessions > 0 && A.sessionsOf && A.sessionsOf(c.id).length >= +c.sessions ? Object.assign({}, c, { ready: true }) : c)).map((c) => (c && c.altOf && A.curReady && !A.curReady(c) ? Object.assign({}, c, { cur: false }) : c)); })(), PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_UNITS: A.MENTOR_UNITS });
+  A.goalData = () => ({ EXAMS_ORDER: A.examList ? A.examList() : null, COURSES: (() => { const it = A.account ? A.account().items : []; return (A.shownCourses ? A.shownCourses() : A.COURSES || []).map((c) => { const x = c.owned && it.find((i) => i.cid === c.id); return x ? Object.assign({}, c, { left: +x.left || 0, owned: x.left > 0, doneN: A.courseDoneN ? A.courseDoneN(c) : 0 }) : c; }).map((c) => (c && !c.content && +c.sessions > 0 && A.sessionsOf && A.sessionsOf(c.id).length >= +c.sessions ? Object.assign({}, c, { ready: true }) : c)).map((c) => (c && c.altOf && A.curReady && !A.curReady(c) ? Object.assign({}, c, { cur: false }) : c)).map((c) => (c && +c.sessions > 0 && A.sessionsOf && A.sessionsOf(c.id).length < +c.sessions ? Object.assign({}, c, { soon: true, rong: !A.sessionsOf(c.id).length }) : c)); })(), PATHS: A.examList ? Object.fromEntries(A.examList().map((e) => [e, A.PATHS[e]])) : A.PATHS, APP_PLANS: A.APP_PLANS, MENTOR: A.MENTOR, MENTOR_UNITS: A.MENTOR_UNITS });
   A.goalRun = (ans) => A.goalCalc(A.goalMine && ans && ans.mine === undefined ? Object.assign({}, ans, { mine: A.goalMine(ans) }) : ans, A.GOAL, A.goalData());
   /* Số tuần một chặng nếu học hpd giờ mỗi ngày: cùng công thức giờ của goalCalc (buổi × hoursPerSession, daysPerWeek). Thẻ chặng ở Học phí khách dùng hàm này
      để khớp số tuần với Tìm lộ trình (22/12/2026, điều phối: "16 tuần lệch 9 + 12 tuần trên thẻ chặng") */

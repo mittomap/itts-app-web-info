@@ -410,7 +410,7 @@
     {
      "g": 1,
      "q": "Tôi đã có nền khá, có cách nào lên B1 nhanh hơn không?",
-     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 16 bài thay vì 24, học thẳng từng phần của đề thi. Tốc độ này cần điểm Core từ 35/50, ít nhất 2 kỹ năng B1 và không kỹ năng nào dưới A2."
+     "a": "Có. Ở [Tư vấn lộ trình](#lap-lo-trinh), bạn chọn B1, nền A2 rồi chọn tốc độ nhanh: 24 bài, vừa ôn kiến thức vừa luyện từng phần của đề thi. Muốn học chắc từ gốc thì có tốc độ bình thường 36 bài, đang mở dần."
     }
    ],
    "courses": [
@@ -418,6 +418,12 @@
      "id": "aptis-a2",
      "out": "Nền tảng A2",
      "desc": "Bạn học kiến thức nền A2 và làm quen 5 phần thi APTIS là Core, Đọc, Nghe, Nói, Viết.",
+     "main": false
+    },
+    {
+     "id": "aptis-a2ft",
+     "out": "A2 rút gọn",
+     "desc": "Chương trình 24 bài cho bạn đã từng học tiếng Anh và muốn ôn lại nền A2 trong thời gian ngắn hơn.",
      "main": false
     },
     {
@@ -429,13 +435,19 @@
     {
      "id": "aptis-b1ft",
      "out": "B1 rút gọn",
-     "desc": "Lộ trình rút gọn cho bạn đã có nền khá. Mỗi bài luyện 2 kỹ năng và học thẳng vào dạng đề.",
+     "desc": "Chương trình 24 bài cho bạn đã có nền A2. Bạn luyện Core và đủ 4 kỹ năng, có đề thi thử giữa chặng và cuối chặng.",
      "main": false
     },
     {
      "id": "aptis-b2",
      "out": "",
      "desc": "Bạn học ngữ pháp nâng cao, đọc và nghe bài dài, viết email trang trọng và làm đề thi thử đủ 5 phần.",
+     "main": false
+    },
+    {
+     "id": "aptis-b2ft",
+     "out": "B2 rút gọn",
+     "desc": "Chương trình 24 bài cho bạn đã đạt B1. Bạn luyện dạng đề B2 đủ 5 phần thi và có đề thi thử.",
      "main": false
     }
    ],
