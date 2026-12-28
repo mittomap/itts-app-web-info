@@ -39,11 +39,11 @@
   const NHAN = { ok: 'Đồng ý', sua: 'Cần sửa', a: 'Chọn A', b: 'Chọn B', khac: 'Ý khác' }, KIEU = { ab: ['a', 'b', 'khac'], ghi: [] };
   const gio = (t) => { const d = new Date(t), z = (n) => String(n).padStart(2, '0'); return `${z(d.getHours())}:${z(d.getMinutes())} ngày ${d.getDate()}/${d.getMonth() + 1}`; };
   const the = (n, c, t) => { const x = document.createElement(n); if (c) x.className = c; if (t) x.textContent = t; return x; };
-  const O = {}, ten = $('ten'), tenAi = () => ten.value.trim().slice(0, 60); ten.value = kho.get('ten'); ten.onchange = () => kho.set('ten', ten.value.trim());
+  const O = {};
   const dem = () => { const c = Object.values(O).filter((o) => o.nut.length), n = c.filter((o) => o.nay && o.nay.chon && o.nay.ban === o.ban).length; $('dem').textContent = `Đã cho ý kiến ${n}/${c.length} mục`; $('dem-dau').textContent = `Đã cho ý kiến ${n}/${c.length} mục.`; };
   document.querySelectorAll('.duyet').forEach((h) => {
     const muc = h.dataset.muc, o = O[muc] = { nay: null, cu: [], ban: h.dataset.ban, nut: [] }, hang = the('div', 'nut'), chu = the('textarea'), luu = the('button', 'luu', 'Lưu ghi chú'), bo = the('button', 'bo', 'Bỏ chọn'), tt = the('p', 'tt'), ls = the('div', 'ls');
-    (KIEU[h.dataset.kieu] || ['ok', 'sua']).forEach((c) => { const b = the('button', c === 'sua' || c === 'khac' ? 'n-sua' : 'n-ok', NHAN[c]); b.type = 'button'; b.dataset.c = c; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { const n = o.nay; if (n && n.chon === c && n.ban === o.ban && n.ten === tenAi() && chu.value.trim() === n.ghi) return; gui(c); }; hang.append(b); o.nut.push(b); });
+    (KIEU[h.dataset.kieu] || ['ok', 'sua']).forEach((c) => { const b = the('button', c === 'sua' || c === 'khac' ? 'n-sua' : 'n-ok', NHAN[c]); b.type = 'button'; b.dataset.c = c; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { const n = o.nay; if (n && n.chon === c && n.ban === o.ban && chu.value.trim() === n.ghi) return; gui(c); }; hang.append(b); o.nut.push(b); });
     chu.rows = 1; chu.maxLength = 3000; chu.placeholder = 'Ghi chú, chỗ cần sửa'; chu.setAttribute('aria-label', 'Ghi chú: ' + h.dataset.ten); luu.type = 'button'; luu.hidden = true; tt.setAttribute('role', 'status');
     bo.type = 'button'; bo.onclick = () => gui(''); hang.append(bo);
     if (o.nut.length) h.append(hang); h.append(chu, luu, tt, ls);
@@ -53,9 +53,9 @@
       o.nut.forEach((b) => b.setAttribute('aria-pressed', String(!!n && !cu && n.chon === b.dataset.c)));
       bo.hidden = !n || !n.chon || !!cu;
       const nhap = kho.get('nhap-' + muc); if (document.activeElement !== chu) chu.value = nhap || (n ? n.ghi : ''); luu.hidden = chu.value.trim() === (n ? n.ghi : ''); if (chu.offsetWidth) dai();
-      tt.className = 'tt'; tt.textContent = !n ? '' : cu ? `Đã bấm ${NHAN[n.chon]} cho bản trước, nay nội dung có đổi. Bạn xem rồi bấm lại.` : n.ban !== o.ban && n.ghi ? `Ghi chú này viết cho bản trước, lúc ${gio(n.luc)}${n.ten ? ', ' + n.ten : ''}` : `${n.chon || n.ghi ? 'Đã lưu' : 'Đã bỏ chọn'} lúc ${gio(n.luc)}${n.ten ? ', ' + n.ten : ''}`;
+      tt.className = 'tt'; tt.textContent = !n ? '' : cu ? `Đã bấm ${NHAN[n.chon]} cho bản trước, nay nội dung có đổi. Bạn xem rồi bấm lại.` : n.ban !== o.ban && n.ghi ? `Ghi chú này viết cho bản trước, lúc ${gio(n.luc)}` : `${n.chon || n.ghi ? 'Đã lưu' : 'Đã bỏ chọn'} lúc ${gio(n.luc)}`;
       if (nhap && !luu.hidden) tt.textContent = 'Ghi chú chưa lưu.';
-      ls.replaceChildren(); if (o.cu.length) { const d = the('details'), s = the('summary', '', `Các lần trước (${o.cu.length})`); d.append(s); o.cu.slice().reverse().forEach((x) => d.append(the('p', '', `${gio(x.luc)}${x.ten ? ', ' + x.ten : ''}: ${[NHAN[x.chon], x.ghi].filter(Boolean).join('. ') || 'bỏ chọn'}`))); ls.append(d); }
+      ls.replaceChildren(); if (o.cu.length) { const d = the('details'), s = the('summary', '', `Các lần trước (${o.cu.length})`); d.append(s); o.cu.slice().reverse().forEach((x) => d.append(the('p', '', `${gio(x.luc)}: ${[NHAN[x.chon], x.ghi].filter(Boolean).join('. ') || 'bỏ chọn'}`))); ls.append(d); }
       const cs = h.closest('.cs'), nh = cs && cs.querySelector('.tr'); if (nh) { nh.textContent = !n || !n.chon ? (n && n.ghi ? 'Có ghi chú' : '') : cu ? 'Xem lại' : NHAN[n.chon]; nh.className = 'tr ' + (n && !cu && n.chon === 'ok' ? 'xong' : 'can'); }
       dem();
     };
@@ -63,10 +63,10 @@
     luu.onclick = () => (o.nay && o.nay.chon ? gui(o.nay.chon, o.nay.ban) : gui(''));
     const gui = async (chon, ban) => {
       if (o.ban2) return; o.ban2 = true; h.classList.add('dang'); tt.className = 'tt'; tt.textContent = 'Đang lưu…';
-      const g = { chon, ghi: chu.value.trim(), ten: tenAi(), ban: ban || o.ban };
+      const g = { chon, ghi: chu.value.trim(), ban: ban || o.ban };
       try { const r = await goi({ viec: 'luu', muc, v: await kin(muc, g), thay: o.nay ? o.nay.id : 0 }); if (o.nay) o.cu.push(o.nay); o.nay = Object.assign(g, { luc: r.luc, id: r.id }); kho.set('nhap-' + muc, ''); o.ve(); if ((chon === 'sua' || chon === 'khac') && !g.ghi) { tt.textContent = 'Đã lưu. Bạn ghi thêm cần sửa gì ở ô trên.'; chu.focus(); } }
-      catch (e) { luu.hidden = chu.value.trim() === (o.nay ? o.nay.ghi : ''); if (!luu.hidden) kho.set('nhap-' + muc, chu.value); tt.className = 'tt loi'; tt.textContent = e.ma === 409 ? 'Chưa lưu: có người vừa cho ý kiến mục này.' : e.ma ? 'Chưa lưu được. Bạn báo người gửi link giúp.' : 'Chưa lưu được. Bạn kiểm tra mạng rồi bấm lại.';
-        if (e.ma === 409) { o.ban2 = false; await doc().catch(() => {}); const n = o.nay; if (n) { tt.className = 'tt loi'; tt.textContent = `Chưa lưu. ${n.ten || 'Người khác'} vừa cho ý kiến lúc ${gio(n.luc)}: ${[NHAN[n.chon], n.ghi].filter(Boolean).join('. ') || 'bỏ chọn'}. Bạn xem rồi bấm lại.`; } } }
+      catch (e) { luu.hidden = chu.value.trim() === (o.nay ? o.nay.ghi : ''); if (!luu.hidden) kho.set('nhap-' + muc, chu.value); tt.className = 'tt loi'; tt.textContent = e.ma === 409 ? 'Chưa lưu: mục này vừa có ý kiến lưu từ máy khác.' : e.ma ? 'Chưa lưu được. Bạn báo người gửi link giúp.' : 'Chưa lưu được. Bạn kiểm tra mạng rồi bấm lại.';
+        if (e.ma === 409) { o.ban2 = false; await doc().catch(() => {}); const n = o.nay; if (n) { tt.className = 'tt loi'; tt.textContent = `Chưa lưu. Mục này vừa có ý kiến lưu từ máy khác lúc ${gio(n.luc)}: ${[NHAN[n.chon], n.ghi].filter(Boolean).join('. ') || 'bỏ chọn'}. Bạn xem rồi bấm lại.`; } } }
       o.ban2 = false; h.classList.remove('dang');
     };
   });
