@@ -2,11 +2,13 @@
    Chạy: node scripts/kiem-tra-ban.js (tự mở máy chủ tĩnh cổng 8798). kiem-tra.js tự gọi. Giá mong đợi tính từ src/app-data.json, không viết cứng. */
 const http = require('http'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..'), PORT = 8798;
 const run = async (log = console.log) => {
-  const { chromium } = require('./chu-thuong.js'), D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), C = (D.ban.camps || [])[0], G = D.goal.G; let fail = 0;
+  const { chromium } = require('./chu-thuong.js'), D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), G = D.goal.G; let fail = 0;
+  /* App chưa đặt chiến dịch nào (anh hủy chiến dịch đầu năm 28/12/2026) thì kiểm công cụ bằng mẫu này, máy chủ kiểm chèn vào trang */
+  const TRONG = !(D.ban.camps || []).length, MAU = [{ id: 'mau', on: true, name: 'Ưu đãi đầu năm', from: '2027-01-01', to: '2027-06-30', marks: '3, 6, 12', pct: 50, exams: '', renew: true, promo: false, text: 'Mua {moc} tháng, mỗi tháng {gia}.' }]; if (TRONG) D.ban.camps = MAU; const C = D.ban.camps[0]; let chen = true;
   const ok = (v, t) => { log((v ? 'ok   ' : 'LỖI  ') + t); if (!v) fail++; }, w = { App: {} }; new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/goal-calc.js'), 'utf8'))(w);
   const vnd = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ', gia = (n, ex, at) => { w.App.GOAL = G; w.App.CAMPS = D.ban.camps; return w.App.goalMonthPrice(G, n, ex, null, at).price; };
   const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
-  const sv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : b); }); }).listen(PORT);
+  const sv = http.createServer((q, r) => { let f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); r.end(e ? '' : TRONG && chen && f.endsWith('.html') ? String(b).replace('"camps":[]', () => '"camps":' + JSON.stringify(MAU)) : b); }); }).listen(PORT);
   const b = await chromium.launch(), U = 'http://127.0.0.1:' + PORT + '/';
   const open = async (url, iso, vp) => { const p = await b.newPage({ viewport: vp || { width: 1366, height: 900 } }); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message)); await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort()); if (iso) await p.clock.setFixedTime(new Date(iso)); await p.goto(U + url, { waitUntil: 'load' }); return p; };
   try {
@@ -14,6 +16,7 @@ const run = async (log = console.log) => {
     const K = w.App.goalPack(G, 'APTIS'); ok(K.every((e) => [1, 3, 6, 12].every((n) => gia(n, e, 0) === gia(n, K[0], 0))), 'các kỳ thi chung gói (' + K.join(', ') + ') cùng học phí');
     for (const [ex, pg] of [['VSTEP', 'vstep/'], ['APTIS', 'aptis/'], ['TOEIC', 'toeic/']]) { const h = fs.readFileSync(path.join(ROOT, pg, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, ''), L = w.App.goalPack(G, ex);
       ok(L.length > 1 ? h.includes('mọi đầu ra ' + L.join(' và ')) : !h.includes('mọi đầu ra VSTEP'), pg + ' nói đúng gói gồm kỳ thi nào'); ok(!/7 ngày, khi chưa học|đổi khóa trong 7 ngày/.test(h), pg + ' không còn hứa đổi trong 7 ngày'); }
+    if (TRONG) { chen = false; const p = await open('landing/v3/', '2027-02-10T03:00:00Z'); ok(await p.evaluate(() => document.querySelector('[data-camp-bar]').hidden && !document.querySelector('td[data-mo-n="3"] s')), 'app không có chiến dịch: web 10/2/2027 vẫn giá thường, không dải báo'); await p.close(); chen = true; }
     /* 2. Chiến dịch: trước, trong, sau */
     if (C) { const [y, m, d] = C.from.split('-').map(Number), t0 = Date.UTC(y, m - 1, d) - 7 * 36e5, [y2, m2, d2] = C.to.split('-').map(Number), t1 = Date.UTC(y2, m2 - 1, d2 + 1) - 7 * 36e5, M = w.App.campMarks(C), n0 = M[0];
       for (const [ten, at, on] of [['trước 30 phút', t0 - 18e5, false], ['ngay khi mở', t0 + 6e4, true], ['phút cuối', t1 - 6e4, true], ['vừa hết', t1 + 6e4, false]]) {
