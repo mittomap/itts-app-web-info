@@ -704,7 +704,7 @@
     {
      "g": 1,
      "q": "Học xong một chặng mất bao lâu?",
-     "a": "Nếu học 4 bài một tuần, bạn cần khoảng 5 tuần cho chặng 20 bài và khoảng 6 tuần cho chặng 24 bài, chưa tính giờ tự luyện. Thời gian này áp dụng khi bài đã mở đủ."
+     "a": "Nếu học 4 bài một tuần, bạn cần khoảng 1 tháng cho chặng 20 bài và khoảng 1,5 tháng cho chặng 24 bài, chưa tính giờ tự luyện. Thời gian này áp dụng khi bài đã mở đủ."
     },
     {
      "g": 2,
@@ -1170,7 +1170,7 @@
    "h2": "Bạn cần mức nào, bao giờ thi?",
    "p": "Trả lời vài câu để biết cần học mấy tháng, hết bao nhiêu.",
    "h2Exam": "Bạn cần {ex} mức nào, bao giờ thi?",
-   "note": "Giờ học và số tuần chỉ là ước tính.",
+   "note": "Thời gian học chỉ là ước tính.",
    "btn": "Đăng ký lộ trình này",
    "pickLabel": "Học phí lộ trình này",
    "adH": "Bạn muốn thêm gì không?",
@@ -1186,7 +1186,7 @@
    "min": "{so} phút",
    "nowPick": "Chọn trình độ",
    "askNow": "Chọn trình độ để xem lộ trình của bạn",
-   "askNowP": "App tính ngay số tuần, số tháng cần học và học phí.",
+   "askNowP": "App tính ngay thời gian cần học và học phí.",
    "ptGoT": "Chưa chắc trình độ?",
    "ptGo": "Làm bài {n} câu, khoảng {phut} phút",
    "ptOn": "Làm tiếp bài kiểm tra, câu {so}/{n}",
@@ -1227,7 +1227,7 @@
    "dateAsk": "Bạn chọn ngày thi đã đăng ký nhé.",
    "dateLeftD": "Bạn còn {so} ngày tới ngày thi.",
    "pickOwn": "Gói bạn chọn",
-   "dateLeft": "Bạn còn khoảng {so} tuần tới ngày thi.",
+   "dateLeft": "Bạn còn khoảng {so} tới ngày thi.",
    "moL": "Số tháng học",
    "moMk": "{so} tháng",
    "moStep": "chặng {chang}",
@@ -1238,8 +1238,8 @@
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
    "moToExam": "Gói {goi} tháng dùng được tới ngày thi.",
    "moLate": "Tới ngày thi bạn chưa kịp học hết lộ trình. App gợi ý gói {goi} tháng.",
-   "moSugWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng.",
-   "moOpenWhy": "Học hết lộ trình cần khoảng {tuan} tuần nên app gợi ý gói {goi} tháng. Thời hạn chỉ tính từ ngày các bài học mở đủ."
+   "moSugWhy": "Học hết lộ trình cần khoảng {tuan} nên app gợi ý gói {goi} tháng.",
+   "moOpenWhy": "Học hết lộ trình cần khoảng {tuan} nên app gợi ý gói {goi} tháng. Thời hạn chỉ tính từ ngày các bài học mở đủ."
   },
   "hoc-phi": {
    "on": true,
@@ -1983,7 +1983,7 @@
   "zlHpd": "học được khoảng {gio}",
   "zlPace": "mình muốn học với tốc độ {nhip}",
   "zlFocus": "mình muốn {cach}",
-  "zlLegs": "web gợi ý mình học {chang}, khoảng {tuan} tuần",
+  "zlLegs": "web gợi ý mình học {chang}, khoảng {tuan}",
   "zlSug": "web gợi ý tạm {goi}",
   "zlGoi": "mình đang xem {goi}",
   "zlFrom": "muốn bắt đầu từ chặng {chang}",

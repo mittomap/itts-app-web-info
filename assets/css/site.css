@@ -841,6 +841,7 @@ input[type=checkbox]+.sh-tx{}
 .pl-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
 .planner input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
 .pl-ticks{position:relative;height:18px;margin:0 13px;font-size:12px;color:var(--mute)}
+.pl-ticks i,.pl-sao i,.pl-s1{font-style:normal;color:#b45309}.pl-sao{margin:0;font-size:12px;color:var(--mute)}.pl-otx small.pl-sao{display:block;margin:2px 0 0}.pl-s1{margin-left:-4px;font-size:13px}
 .pl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pl-ticks span.l{transform:translateX(-13px)}.pl-ticks span.r{transform:translateX(calc(-100% + 13px))}
 .pl-rec{margin:8px 0 0;font-size:14px}.pl-rec:empty,.pl-tong:empty{display:none}.pl-tong{font-size:14px;margin:8px 0 0}.pl-speed[hidden],.pl-pick-l[hidden],.pl-try[hidden],.pl-spa[hidden],.pl-more[hidden]{display:none}.pl-spn,.pl-spa p{margin:8px 0 0;font-size:14px}.pl-spa{margin-top:10px;padding:14px;border-radius:14px;background:var(--soft)}.pl-spa p{margin:0;color:var(--ink)}.pl-spa>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pl-spa .btn{flex:1 1 auto}
 .pl-hint,.pl-open{font-size:13.5px;margin:0;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--ink2)}
@@ -1993,8 +1994,8 @@ main .sec-h.c{text-align:left;margin-left:0}
 .pl-ph{flex-wrap:nowrap}.pl-ph b{flex:1;min-width:0}.pl-ph .tag{flex:none;margin-left:0}
 .pl-fix[hidden]{display:none}.pl-paces .pl-need{color:var(--ink)}.pl-adw .lbl{font-weight:600}.pl-in .pl-adw .pl-adm{margin-bottom:4px}.pl-opt .sh-best{white-space:nowrap}.pl-out .pl-adw{padding-top:0;border-top:0}
 @media (max-width:560px){.pl-opt{flex-wrap:wrap}.pl-opt .pl-otx{flex:1 1 200px}.pl-opt:not(.has-q)>.pl-oprice{flex:1 0 100%}}
-.pl-ph b{white-space:nowrap}.pl-paces .pl-ph{flex-wrap:wrap}.pl-adw .pl-adm{margin-bottom:8px!important}
-@media (max-width:420px){.pl-when .sh-seg button{padding-left:4px;padding-right:4px;white-space:nowrap}}
+.pl-ph b{white-space:nowrap}.pl-paces .pl-ph{flex-wrap:wrap}.pl-paces .pl-ph b{flex:1 0 auto}.pl-adw .pl-adm{margin-bottom:8px!important}
+@media (max-width:420px){.pl-when .sh-seg button{padding-left:4px;padding-right:4px;white-space:nowrap}}@media (max-width:375px){.pl-when .sh-seg button{font-size:13px;padding-left:2px;padding-right:2px}}
 /* Khả năng đạt ở kết quả tư vấn (App.goalOdds), số giờ cần mỗi ngày trên thẻ tốc độ */
 .pl-odds{padding:14px 16px;border-radius:14px;background:var(--soft)}.pl-odds[hidden]{display:none}.pl-odds h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pl-odds h4 .tag{font-style:normal}.pl-odds p{margin:10px 0 0;font-size:13px}
 .pl-or{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:14px;--pc:var(--ink2)}.pl-or>b{font-size:17px}.pl-or.on{--pc:var(--grnI)}.pl-or.on>b{font-size:22px;color:var(--grnI)}.pl-or .pl-bar{grid-column:1/-1;background:var(--line)}

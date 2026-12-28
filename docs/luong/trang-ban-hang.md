@@ -40,6 +40,7 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 | Lộ trình sát mốc tháng | 9 tuần thì gợi ý 2 tháng (24/12/2026): `App.moTight`, `R.needMin` trong goal-calc.js của app; một câu `moEarly` / `moRest`; ngày thi còn sau ngày học xong thì không rút tháng. App: docs/02 mục "Lộ trình nằm sát mốc tháng" |
 | Bảng giá 28/12/2026 (từng số tháng một giá, không còn công thức giảm %) | Bảng ở admin app, công thức `App.goalMonthPrice` trong goal-calc.js; web đọc theo, không viết giá ở web. 5 tháng đắt hơn 6 là cố ý |
 | Mentor theo buổi, theo tháng, gói App kèm Mentor | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói). KHÔNG bán riêng Mentor: chưa có gói app thì chỉ có App kèm Mentor 1, 3, 6, 9, 12 tháng. Đang kèm thì thanh số tháng chỉ dừng ở các mốc đó (`mocKem` trong `site.js`), giá hiện là giá gói kèm (`kemL`); chữ `mentorCard.kemName` |
+| Dấu ★ mốc giảm sâu, thời gian ghi theo tháng, tốc độ chọn sẵn | ★ đọc `GOAL.mStars`, `MENTOR_UNITS.*.stars` của app (`moTicks`, `saoTx` ở render.js; dòng `.pl-sao` ở ô Mentor); thời gian: `App.lauTx`, `App.lauR`; tốc độ chưa bấm là `pace: 'auto'`. Quy tắc: app docs/02 mục "Bảng giá 28/12/2026" |
 | Lời khuyên chọn gói dưới thanh số tháng | `App.goalAdvise` (goal-calc.js chép từ app), vẽ ở `site.js`; phải giống app từng chữ: `scripts/goi-y-goi-test.js` của repo app so hai bên. Quy tắc: app docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói" |
 | Học 1-1 | `tutorBlock` ngay dưới Học phí và ở landing Học phí; nút mở khung nhắn tư vấn viên với câu `ask` của app. Chưa có giá cho kỳ thi nào thì khối tự ẩn |
 | Trang tài trợ | `pack`, `gom`, `chon` trong `assets/tai-tro/chung.js`: hai kỳ thi cùng gói là một suất |
@@ -100,7 +101,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 ## Cùng kiểu với app, gọn trang kỳ thi (23/12/2026)
 
 - **Nút theo app**: bo góc 12px, cạnh đáy đậm, nhấn thì lún (cụm "Cùng kiểu với app" cuối `site.css`). App đổi `.btn`, `.b-r` thì sửa cụm này.
-- **Kết quả tư vấn**: `.pl-big` là số tuần (điểm nhìn chính, kèm "nếu học N giờ mỗi ngày"), một câu khuyên, từng chặng kèm số bài, giá, một nút chính. Chưa có lịch thì ẩn câu khuyên vì trùng số to. Câu gợi ý từ 2 tháng nói vì sao (`moSugWhy`, `moFarWhy`, `moOpenWhy`).
+- **Kết quả tư vấn**: `.pl-big` là thời gian học theo tháng (điểm nhìn chính, kèm "nếu học N giờ mỗi ngày"), một câu khuyên, từng chặng kèm số bài, giá, một nút chính. Chưa có lịch thì ẩn câu khuyên vì trùng số to. Câu gợi ý từ 2 tháng nói vì sao (`moSugWhy`, `moFarWhy`, `moOpenWhy`).
 - **Trình độ bằng hoặc cao hơn đầu ra** thì ẩn nút (`lvPaint`), ô chọn gốc vẫn đủ.
 - **Thẻ chặng**: ô trái là số thứ tự chặng (`goalTag`), không lặp đầu ra.
 - **Trang kỳ thi**: đội ngũ chỉ ảnh, tên, điểm (`teamSec(true)`), các cơ sở xem ở trang chủ (`doi-ngu.moreEx`).
