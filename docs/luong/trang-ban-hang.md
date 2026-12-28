@@ -182,3 +182,11 @@ Kiểm: `build.js` → `kiem-tra.js`. Nút, form mới phải có đo lường: 
 - **Dây điện** trước mặt tiền 18 Thống Nhất, 85 Trần Minh Quyền, 379 Nguyễn Trọng Tuyển đã xóa khỏi ảnh (`co-so-2`, `co-so-4`, `co-so-5`). Vài dòng chữ nhỏ trên biển bị dây che nên gõ lại đúng nội dung biển. Thay ảnh mới thì nhớ xóa dây.
 - **Áo đồng phục của cô Huyền và cô Nguyên là ảnh ghép** theo yêu cầu của anh (mặt, tóc giữ từ ảnh gốc; logo lấy từ `assets/img/logo-white.png`), vì trang trung tâm chưa có ảnh hai cô mặc đồng phục. Có ảnh chụp thật thì thay ngay.
 - Tiêu đề khối là "Đội ngũ tạo ra app", không có đoạn dẫn (anh chốt 22/12/2026). Đừng thêm lại đoạn giải thích, cũng đừng viết ở chỗ khác rằng các thầy cô này dạy trực tiếp trên app.
+
+## Trang bản duyệt `/ban-duyet/` (28/12/2026)
+
+- Trang nội bộ cho người có link đọc (hiện là bản chính sách, tờ khai chờ duyệt). Repo công khai nên nội dung nằm ở `ban-duyet/noi-dung.txt` dạng mã hóa AES-GCM; khóa nằm sau dấu `#` của link, trình duyệt không gửi phần này lên máy chủ. `xem.js` mở khóa, `xem.css` là kiểu.
+- Không ghi khóa, link đầy đủ hay nội dung chưa mã hóa vào repo, docs, commit. Nguồn và script dựng (`dung.js`) nằm trong kho file dự án, thư mục `thong-bao-bo-cong-thuong/trang-giam-doc/`.
+- Đổi nội dung: sửa nguồn, chạy `dung.js`, đẩy; khóa giữ nguyên nên link cũ vẫn mở được. Muốn link cũ hết dùng cho bản mới: xóa file khóa rồi dựng lại, gửi link mới. Bản mã hóa cũ vẫn còn trong lịch sử git, ai giữ link cũ kèm file cũ vẫn đọc được.
+- noindex (thẻ meta và header trong `vercel.json`), không gắn đo lường, không trang nào, sitemap hay robots nhắc tới; `kiem-tra-seo.js` kiểm các điều này. Bản dự phòng GitHub Pages không đăng (`dong-goi.js`).
+- Xong việc thì xóa thư mục `ban-duyet/`, dòng chép ở `dong-goi.js`, hai mục trong `vercel.json`, bài kiểm trong `kiem-tra-seo.js`.
