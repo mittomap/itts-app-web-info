@@ -4,7 +4,7 @@
    "ten": "Luyện APTIS trên app",
    "o": "Trang APTIS, landing APTIS",
    "cau": [
-    "Đề thi thử APTIS có đủ Đọc, Nghe, Viết, Nói.",
+    "Đề thi thử APTIS có đủ Core và 4 kỹ năng.",
     "Vào thi là đồng hồ chạy.",
     "Mỗi bài có phần ngữ pháp kèm câu làm ngay.",
     "Chọn sai, app giải thích vì sao.",
@@ -13,24 +13,24 @@
     "Làm thử câu APTIS ngay trên web"
    ],
    "ngang": {
-    "tep": "aptis-ngang-dad7adf3.mp4",
-    "bia": "aptis-ngang-dad7adf3.webp",
-    "biaNho": "aptis-ngang-dad7adf3-nho.webp",
+    "tep": "aptis-ngang-17aaafec.mp4",
+    "bia": "aptis-ngang-17aaafec.webp",
+    "biaNho": "aptis-ngang-17aaafec-nho.webp",
     "w": 1600,
     "h": 900,
-    "dai": 41.3,
-    "kb": 3490,
-    "ngay": "2026-12-28"
+    "dai": 41.7,
+    "kb": 3567,
+    "ngay": "2026-12-29"
    },
    "doc": {
-    "tep": "aptis-doc-0087e4fd.mp4",
-    "bia": "aptis-doc-0087e4fd.webp",
-    "biaNho": "aptis-doc-0087e4fd-nho.webp",
+    "tep": "aptis-doc-c5fb71c7.mp4",
+    "bia": "aptis-doc-c5fb71c7.webp",
+    "biaNho": "aptis-doc-c5fb71c7-nho.webp",
     "w": 1080,
     "h": 1440,
-    "dai": 44.9,
-    "kb": 3193,
-    "ngay": "2026-12-28"
+    "dai": 45,
+    "kb": 3028,
+    "ngay": "2026-12-29"
    }
   },
   "buoi-hoc": {
@@ -77,23 +77,23 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-fd52947d.mp4",
-    "bia": "toeic-ngang-fd52947d.webp",
-    "biaNho": "toeic-ngang-fd52947d-nho.webp",
+    "tep": "toeic-ngang-d6c8a44a.mp4",
+    "bia": "toeic-ngang-d6c8a44a.webp",
+    "biaNho": "toeic-ngang-d6c8a44a-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2325,
+    "kb": 2328,
     "ngay": "2026-12-29"
    },
    "doc": {
-    "tep": "toeic-doc-da69c9e7.mp4",
-    "bia": "toeic-doc-da69c9e7.webp",
-    "biaNho": "toeic-doc-da69c9e7-nho.webp",
+    "tep": "toeic-doc-1e16bc5d.mp4",
+    "bia": "toeic-doc-1e16bc5d.webp",
+    "biaNho": "toeic-doc-1e16bc5d-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3276,
+    "kb": 3287,
     "ngay": "2026-12-29"
    }
   },
@@ -113,23 +113,23 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-7a079fb9.mp4",
-    "bia": "trang-chu-ngang-7a079fb9.webp",
-    "biaNho": "trang-chu-ngang-7a079fb9-nho.webp",
+    "tep": "trang-chu-ngang-1c111403.mp4",
+    "bia": "trang-chu-ngang-1c111403.webp",
+    "biaNho": "trang-chu-ngang-1c111403-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 5139,
+    "kb": 5144,
     "ngay": "2026-12-29"
    },
    "doc": {
-    "tep": "trang-chu-doc-47081670.mp4",
-    "bia": "trang-chu-doc-47081670.webp",
-    "biaNho": "trang-chu-doc-47081670-nho.webp",
+    "tep": "trang-chu-doc-3739ff90.mp4",
+    "bia": "trang-chu-doc-3739ff90.webp",
+    "biaNho": "trang-chu-doc-3739ff90-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 68.3,
-    "kb": 4959,
+    "kb": 4958,
     "ngay": "2026-12-29"
    }
   },
@@ -211,14 +211,14 @@
     "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "cap-ma-ngang-60d5e5fa.mp4",
-    "bia": "cap-ma-ngang-60d5e5fa.webp",
-    "biaNho": "cap-ma-ngang-60d5e5fa-nho.webp",
+    "tep": "cap-ma-ngang-2b60c6dc.mp4",
+    "bia": "cap-ma-ngang-2b60c6dc.webp",
+    "biaNho": "cap-ma-ngang-2b60c6dc-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 37.8,
-    "kb": 2122,
-    "ngay": "2026-12-28"
+    "kb": 2070,
+    "ngay": "2026-12-29"
    },
    "doc": {
     "tep": "cap-ma-doc-0890d81f.mp4",
@@ -363,7 +363,7 @@
   "thi-thu-aptis": {
    "ten": "Thi thử APTIS có đồng hồ",
    "cau": [
-    "Đề thi thử APTIS có đủ *Đọc, Nghe, Viết, Nói*.",
+    "Đề thi thử APTIS có đủ *Core và 4 kỹ năng*.",
     "Vào thi là *đồng hồ chạy*."
    ]
   },
