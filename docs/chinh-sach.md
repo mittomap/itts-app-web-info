@@ -1,6 +1,6 @@
 # 7 trang chính sách: nối từng ý với app, web, máy chủ
 
-Đăng và có hiệu lực 28/12/2026. Một nguồn chữ: `policies` trong `src/noi-dung.json`, sửa ở **Quản trị web › Chính sách**. Từ đó sinh ra 7 trang, cột Chính sách ở chân trang, và `assets/data/chinh-sach.json` cho hợp đồng trong app (`src/js/hop-dong.js` của repo app). Không chép chữ chính sách sang chỗ khác.
+Đăng 28/12/2026; bản đang áp dụng có hiệu lực 29/12/2026 (gói Học 1 kèm 1, Mentor theo ngày). Một nguồn chữ: `policies` trong `src/noi-dung.json`, sửa ở **Quản trị web › Chính sách**. Từ đó sinh ra 7 trang, cột Chính sách ở chân trang, và `assets/data/chinh-sach.json` cho hợp đồng trong app (`src/js/hop-dong.js` của repo app). Không chép chữ chính sách sang chỗ khác.
 
 ## Đổi chính sách thì làm gì
 
@@ -9,7 +9,7 @@
 3. `node scripts/kiem-tra-chinh-sach.js ../itts-appweb` và, ở repo app, `node scripts/chinh-sach-test.js`.
 4. Tờ khai Sở Công Thương ghi cùng thông tin: sửa theo, kiểm bằng `kiem.js` (bộ nhớ dự án `thong-bao-bct`).
 
-Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu dòng, `1. ` đánh số, `| a | b |` là bảng, ` // ` xuống dòng trong ô, `[chữ](../duong-dan/)` là link. Mỗi thông tin một dòng. Số tiền, tài khoản, liên hệ dùng biến, web tự điền từ app: `{gia1}` `{gia10}` `{giaDaHoc}` `{giaHoan}` `{gia1B2}` `{nganHang}` `{soTaiKhoan}` `{email}` `{hotline}` `{hotlineSo}` `{zalo}`.
+Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu dòng, `1. ` đánh số, `| a | b |` là bảng, ` // ` xuống dòng trong ô, `[chữ](../duong-dan/)` là link. Mỗi thông tin một dòng. Số tiền, tài khoản, liên hệ dùng biến, web tự điền từ app: `{gia1}` `{gia1B2}` `{gia1M}` `{gia15}` `{giaDaHoc5}` `{giaHoan15}` `{giaBuoi15}` `{giaBuoi15M}` `{giaDoi}` `{nganHang}` `{soTaiKhoan}` `{email}` `{hotline}` `{hotlineSo}` `{zalo}`.
 
 ## Bảng nối
 
@@ -18,7 +18,9 @@ Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu d�
 | Ý trong chính sách | Trang, mục | Chỗ thật | Kiểm |
 |---|---|---|---|
 | Giá gói app, Mentor | Giá và thanh toán 1 | Không ghi số, dẫn tới Học phí; giá sửa ở admin app › Bán hàng | giá: `kiem-tra-ban.js` |
-| Giá 1-1, ví dụ hoàn 1-1 | Đổi gói, hoàn tiền 1 | Biến lấy từ `A.TUTOR` của app | `kiem-tra-chinh-sach.js` |
+| Giá 1 kèm 1, ví dụ hoàn, ví dụ đổi người dạy | Đổi gói, hoàn tiền 1 | Biến lấy từ `A.TUTOR.gia` của app (gói 1 buổi, gói 15 buổi) | `kiem-tra-chinh-sach.js` |
+| Buổi 1 kèm 1 dài 60 phút, dùng trong 6 tháng, dời lịch báo trước 24 giờ | Cung cấp dịch vụ 2 | `app: A.TUTOR.mins`; lịch, số buổi đã học: tư vấn viên ghi ở Google Sheet của trung tâm | làm tay |
+| Khám trình độ, Thi Nói như thật, Vá 3 lỗi mua một lần | Cung cấp dịch vụ 2 | `app: A.TUTOR.thu` ô Mỗi người mua một lần; tư vấn viên tra Sheet trước khi nhận tiền | làm tay |
 | Tài khoản nhận tiền | Giá và thanh toán 2 | `app: A.PAYMENT` (admin app › Bán hàng › Thanh toán) | `kiem-tra-chinh-sach.js` |
 | QR hiện sau khi gửi đơn, mở gói khi nhận đủ tiền | Điều khoản 2, Giá và thanh toán 2 | `app: views/checkout.js`, `order.gs`, `don.ts` | `app: order-test.js` |
 | Đánh dấu đồng ý trước khi gửi đơn | Điều khoản 2 | `app: UI_TEXT.coAgree`, `ThanhToan.tsx` `DongY`; máy chủ ghi giờ: `order.gs` `dongY`, `orders.terms_agreed_at`; admin app › Đơn chuyển khoản | `app: chinh-sach-test.js` |
