@@ -1977,7 +1977,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 .k1-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}.k1-m{display:flex;flex-direction:column;gap:8px}
 .k1-thu{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 16px;border-radius:14px;background:var(--soft)}.k1-thu p{margin:3px 0 0;font-size:14.5px;color:var(--mute)}.k1-thu-r{display:flex;align-items:center;gap:14px;flex:none}.k1-thu-r>b{white-space:nowrap}
 @media (max-width:900px){.k1{padding:20px 18px}.k1-t{grid-template-columns:1fr}}
-@media (max-width:560px){.k1-g button{padding:10px 12px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}.k1-k{padding:16px}}
+@media (max-width:560px){.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}.k1-k{padding:16px}}
 /* Lời khuyên chọn gói ở form Tư vấn, cùng khối .gl-kn của app */
 .gl-kn{padding:18px;border-radius:16px;background:var(--soft);outline:0;scroll-margin-top:84px}.gl-kn[hidden]{display:none}.gl-kn.grn{background:var(--grnT)}.gl-kn.amb,.gl-kn.red{background:var(--ambT)}
 .gl-kn-h{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink2)}.gl-kn-h::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}.gl-kn.grn .gl-kn-h::before{background:var(--grnI);opacity:1}
