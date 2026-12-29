@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-29T11:43:23.626Z",
+ "syncedAt": "2026-12-29T12:48:07.774Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -448,8 +448,8 @@
    "open": 24,
    "video": false,
    "sessions": 24,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 240,
+   "minsText": "240",
    "perWeek": 0,
    "info": {
     "from": "A1",
@@ -478,6 +478,48 @@
      ]
     ],
     "next": "Lên chặng B1 khi Core từ 30/50, Nói và Viết Part 1–2 đủ ý, đúng giờ."
+   }
+  },
+  {
+   "id": "aptis-a2ct",
+   "exam": "APTIS",
+   "name": "APTIS A2 Cấp tốc",
+   "target": "A2",
+   "altOf": "aptis-a2",
+   "open": 12,
+   "video": false,
+   "sessions": 12,
+   "mins": 300,
+   "minsText": "300",
+   "perWeek": 0,
+   "info": {
+    "from": "A1",
+    "to": "A2",
+    "who": "Đã học tiếng Anh, Core từ 20/50, cần ôn nền A2 thật nhanh để lên chặng B1.",
+    "can": [
+     "Dùng đúng ngữ pháp A1–A2 và từ thông dụng",
+     "Làm Core 50 câu trong 25 phút",
+     "Làm quen Đọc Part 1–4, Nghe Part 1–4",
+     "Nói Part 1–3 đủ ý, đúng giờ",
+     "Viết Part 1–3 và email thân mật khoảng 50 từ"
+    ],
+    "focus": [
+     "Ngữ pháp, từ vựng A1–A2 gộp trong 12 bài",
+     "Đủ 5 phần thi Aptis: Core, Đọc, Nghe, Nói, Viết",
+     "Lỗi hay mắc sau mỗi nhóm bài",
+     "Nói, Viết: ghi âm, viết rồi tự chấm theo bài mẫu"
+    ],
+    "checks": [
+     [
+      "Bài 7",
+      "Kiểm tra giữa chặng"
+     ],
+     [
+      "Bài 12",
+      "Mini Test đủ 5 phần"
+     ]
+    ],
+    "next": "Lên chặng B1 khi Core từ 30/50. Muốn học B1 cấp tốc thì cần Core từ 35/50."
    }
   },
   {
@@ -535,8 +577,8 @@
    "open": 24,
    "video": false,
    "sessions": 24,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 240,
+   "minsText": "240",
    "perWeek": 0,
    "info": {
     "from": "A2",
@@ -573,12 +615,57 @@
    }
   },
   {
+   "id": "aptis-b1ct",
+   "exam": "APTIS",
+   "name": "APTIS B1 Cấp tốc",
+   "target": "B1",
+   "altOf": "aptis-b1",
+   "open": 12,
+   "video": false,
+   "sessions": 12,
+   "mins": 300,
+   "minsText": "300",
+   "perWeek": 0,
+   "info": {
+    "from": "A2",
+    "to": "B1",
+    "who": "Đã có nền khá: Core từ 35/50, ít nhất 2 kỹ năng đạt B1, không kỹ năng nào dưới A2.",
+    "can": [
+     "Đạt B1 ở cả 4 kỹ năng, Core từ 35/50",
+     "Đọc Part 1–2 và Nghe câu 1–13 làm chắc, đúng giờ",
+     "Nói đủ giờ cả 4 phần, có lý do, ví dụ",
+     "Viết đủ 4 phần trong 50 phút, phân biệt email thân mật và trang trọng"
+    ],
+    "focus": [
+     "Vào thẳng từng Part của 5 phần thi trong 12 bài",
+     "Mỗi dạng: cách làm, bài mẫu, rồi đề mới bấm giờ",
+     "Hai lần thi thử đủ 5 phần, có bài chữa riêng",
+     "Phần phải chắc để đạt B1 ở từng kỹ năng"
+    ],
+    "checks": [
+     [
+      "Bài 8",
+      "Mock giữa chặng đủ 5 phần"
+     ],
+     [
+      "Bài 11",
+      "Mock cuối chặng đủ 5 phần"
+     ],
+     [
+      "Bài 12",
+      "Thi thử lần cuối phần chắc B1"
+     ]
+    ],
+    "next": "Đăng ký thi B1 khi Mock cuối chặng đạt B1 cả 4 kỹ năng."
+   }
+  },
+  {
    "id": "aptis-b2",
    "exam": "APTIS",
    "name": "APTIS B2",
    "target": "B2",
    "altOf": "",
-   "open": 0,
+   "open": 36,
    "video": false,
    "sessions": 36,
    "mins": 180,
@@ -626,8 +713,8 @@
    "open": 24,
    "video": false,
    "sessions": 24,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 240,
+   "minsText": "240",
    "perWeek": 0,
    "info": {
     "from": "B1",
@@ -656,6 +743,47 @@
      ]
     ],
     "next": "Đăng ký thi B2 khi Mock cuối khóa đạt B2 cả 4 kỹ năng, Core từ 40/50."
+   }
+  },
+  {
+   "id": "aptis-b2ct",
+   "exam": "APTIS",
+   "name": "APTIS B2 Cấp tốc",
+   "target": "B2",
+   "altOf": "aptis-b2",
+   "open": 12,
+   "video": false,
+   "sessions": 12,
+   "mins": 300,
+   "minsText": "300",
+   "perWeek": 0,
+   "info": {
+    "from": "B1",
+    "to": "B2",
+    "who": "Đã đạt B1, Core từ 40/50, ít nhất 2 kỹ năng đạt B2, cần B2 sớm.",
+    "can": [
+     "Đạt B2 ở cả 4 kỹ năng, Core từ 40/50",
+     "Nhận ra ý được diễn đạt lại và ý chính của bài đọc dài",
+     "Nghe ra thái độ, ý ngầm của người nói",
+     "Viết email trang trọng 120–150 từ, nói liền 2 phút có dàn ý"
+    ],
+    "focus": [
+     "Từng Part của 5 phần thi ở mức B2 trong 12 bài",
+     "Chuyên đề riêng cho Viết Part 4 và Nói Part 4",
+     "Hai lần Mock đủ 5 phần, chữa từng câu sai",
+     "Kế hoạch ôn 14 ngày trước khi thi"
+    ],
+    "checks": [
+     [
+      "Bài 8",
+      "Mock giữa chặng đủ 5 phần"
+     ],
+     [
+      "Bài 11",
+      "Mock cuối chặng đủ 5 phần"
+     ]
+    ],
+    "next": "Đăng ký thi B2 khi Mock cuối chặng đạt B2 cả 4 kỹ năng, Core từ 40/50."
    }
   },
   {
@@ -4309,7 +4437,7 @@
     "exam": "APTIS",
     "chang": "A1 → A2",
     "lop": 0,
-    "gio": 0,
+    "gio": 4,
     "phut": 0,
     "gd": [
      [
@@ -4458,6 +4586,94 @@
        "Real-life English - Tổng kết Giai đoạn 1",
        "Xử lý các tình huống giao tiếp hằng ngày, dùng đúng các thì đã học ở GĐ1, tự đánh giá mình theo tiêu chí chuyển giai đoạn và lập kế hoạch cho GĐ2.",
        "review"
+      ]
+     ]
+    ]
+   },
+   "aptis-a2ct": {
+    "base": "aptis-a2",
+    "sp": "rush",
+    "why": "Sắp thi, tập trung luyện đề và mẹo làm bài",
+    "exam": "APTIS",
+    "chang": "A1 → A2",
+    "lop": 0,
+    "gio": 5,
+    "phut": 0,
+    "gd": [
+     [
+      [
+       1,
+       "Hello, everybody · A world of sport · Open your books",
+       "Tự giới thiệu, đánh vần tên, nghe đúng các số dễ nhầm và trả lời Nói Part 1, Viết Part 1.",
+       "learn"
+      ],
+      [
+       2,
+       "Your desk and you · Made in the USA · Don’t worry. Be happy! · Great Britain?",
+       "Gọi tên và tả đồ vật, kể việc thường làm bằng hiện tại đơn, viết 20–30 từ cho Viết Part 2.",
+       "learn"
+      ],
+      [
+       3,
+       "Goodbye to the office? · Are you a ‘dog person’? · Who’s that in the photo?",
+       "Hỏi về công việc, thói quen, nói về gia đình và làm Đọc Part 1 theo 3 bước.",
+       "learn"
+      ],
+      [
+       4,
+       "Eat, sleep, repeat · Blue Zones · Sing me a song",
+       "Nói giờ, ngày, thói quen, việc làm được và làm Nghe Part 1 theo 3 bước.",
+       "learn"
+      ],
+      [
+       5,
+       "What a noise! · A city for all seasons · A traditional story",
+       "Nói việc đang xảy ra, tả tranh 45 giây và xếp câu ở Đọc Part 2.",
+       "learn"
+      ],
+      [
+       6,
+       "I don’t like Mondays · Making music · This is me · Small mistake, big problem",
+       "Kể việc đã qua với was, were, đuôi -ed, làm Đọc Part 3 và viết câu trả lời Viết Part 3.",
+       "learn"
+      ],
+      [
+       7,
+       "Kiểm tra giữa chặng và chữa bài",
+       "Làm Core 50 câu, Đọc, Nghe, Nói, Viết Part 1–2 bấm giờ, tự chấm rồi ôn đúng phần yếu.",
+       "test"
+      ]
+     ],
+     [
+      [
+       8,
+       "Happy New Year · A murder in the family · A house with a history · Do you believe in ghosts?",
+       "Kể chuyện với động từ bất quy tắc, tả nhà và phòng, nghe ra ý ngầm và so sánh hai bức tranh.",
+       "learn"
+      ],
+      [
+       9,
+       "What’s for dinner? · White gold · Quizzes and quizzers · Top of the list",
+       "Dùng how much, how many, so sánh hơn và nhất, làm Nghe Part 2, Đọc Part 4, Viết Part 3.",
+       "learn"
+      ],
+      [
+       10,
+       "In the footsteps of Marco Polo · The cards don’t lie · Culture shock · It’s on my list",
+       "Nói kế hoạch với be going to, làm Đọc Part 3 đủ 7 câu và viết email thân mật khoảng 50 từ.",
+       "learn"
+      ],
+      [
+       11,
+       "Download the app · It’s a classic! · Let’s go out for dinner! · National treasures",
+       "Dùng đúng mạo từ, kể trải nghiệm với Have you ever, xếp Đọc Part 2 và nói Part 4.",
+       "learn"
+      ],
+      [
+       12,
+       "Mini Test đủ 5 phần · Chữa bài và tổng kết",
+       "Làm Mini Test đủ 5 phần đúng giờ, tự chấm và biết mình đủ điều kiện lên chặng B1 chưa.",
+       "test"
       ]
      ]
     ]
@@ -4703,7 +4919,7 @@
     "exam": "APTIS",
     "chang": "A2 → B1",
     "lop": 0,
-    "gio": 0,
+    "gio": 4,
     "phut": 0,
     "gd": [
      [
@@ -4853,6 +5069,92 @@
        24,
        "Ready for the test - Tổng kết khoá",
        "Áp dụng chiến lược cho từng phần thi Aptis, nắm quy trình ngày thi và tự lập kế hoạch ôn 2 tuần trước khi thi.",
+       "review"
+      ]
+     ]
+    ]
+   },
+   "aptis-b1ct": {
+    "base": "aptis-b1",
+    "sp": "rush",
+    "why": "Sắp thi, tập trung luyện đề và mẹo làm bài",
+    "exam": "APTIS",
+    "chang": "A2 → B1",
+    "lop": 0,
+    "gio": 5,
+    "phut": 0,
+    "gd": [
+     [
+      [
+       1,
+       "Tổng quan đề · Core · Viết Part 1–2",
+       "Biết cách chấm và thời gian 5 phần thi, chọn 2 kỹ năng ưu tiên, viết Part 1–2 đủ ý, đủ từ.",
+       "learn"
+      ],
+      [
+       2,
+       "Nghe Part 1 · Nói Part 1",
+       "Nghe đúng số, giờ, giá khi người nói đổi ý và trả lời Nói Part 1 có lý do, ví dụ.",
+       "learn"
+      ],
+      [
+       3,
+       "Đọc Part 1–2 · Viết Part 3",
+       "Chọn từ theo ngữ cảnh, xếp câu nhờ từ chỉ lại và viết 3 câu trả lời nhóm chat 30–40 từ.",
+       "learn"
+      ],
+      [
+       4,
+       "Nghe Part 2 · Nói Part 2",
+       "Ghép 4 người nói với ý được diễn đạt lại và tả ảnh 45 giây theo 4 bước.",
+       "learn"
+      ],
+      [
+       5,
+       "Đọc Part 3 · Nói Part 3",
+       "Tìm ai nói gì qua câu bằng chứng và so sánh hai ảnh bằng both, whereas, must, might.",
+       "learn"
+      ],
+      [
+       6,
+       "Chuyên đề Viết Part 4",
+       "Viết email thân mật 40–50 từ và email trang trọng 120–150 từ có đề xuất cụ thể.",
+       "learn"
+      ],
+      [
+       7,
+       "Đọc Part 4 · Nghe Part 3",
+       "Chọn tiêu đề theo ý chính của đoạn và nhận ra ai đồng ý, ai phản đối khi nghe.",
+       "learn"
+      ],
+      [
+       8,
+       "Nghe Part 4 · Nói Part 4 · Thi thử giữa chặng",
+       "Nghe ra thái độ, nói liền 2 phút cho 3 câu hỏi, rồi thi thử đủ 5 phần.",
+       "test"
+      ],
+      [
+       9,
+       "Chữa đề giữa chặng: Đọc, Nghe, Core",
+       "Phân loại câu sai theo 5 loại lỗi và làm lại Đọc, Nghe Part 3–4, Core Grammar với đề mới.",
+       "review"
+      ],
+      [
+       10,
+       "Chữa đề giữa chặng: Nói, Viết",
+       "Sửa Nói Part 1–4 theo bảng kiểm, sửa 6 lỗi hay gặp khi viết email và viết lại Part 4.",
+       "review"
+      ],
+      [
+       11,
+       "Bản đồ B1 · Thi thử cuối chặng",
+       "Nắm phần phải chắc để đạt B1 rồi thi thử cuối chặng đủ 5 phần.",
+       "test"
+      ],
+      [
+       12,
+       "Chữa đề cuối chặng · Chắc B1 từng kỹ năng",
+       "So kết quả với bản đồ B1, sửa phần còn hụt và thi thử lần cuối trước ngày thi.",
        "review"
       ]
      ]
@@ -5099,7 +5401,7 @@
     "exam": "APTIS",
     "chang": "B1 → B2",
     "lop": 0,
-    "gio": 0,
+    "gio": 4,
     "phut": 0,
     "gd": [
      [
@@ -5248,6 +5550,92 @@
        "Chữa Mock cuối khoá, xét đăng ký thi",
        "Tự chữa lỗi hay gặp trong Mock cuối khóa, đọc kết quả từng kỹ năng theo CEFR và quyết định đăng ký thi Aptis B2 hay luyện thêm.",
        "test"
+      ]
+     ]
+    ]
+   },
+   "aptis-b2ct": {
+    "base": "aptis-b2",
+    "sp": "rush",
+    "why": "Sắp thi, tập trung luyện đề và mẹo làm bài",
+    "exam": "APTIS",
+    "chang": "B1 → B2",
+    "lop": 0,
+    "gio": 5,
+    "phut": 0,
+    "gd": [
+     [
+      [
+       1,
+       "Đọc kết quả đầu vào, Viết Part 1–2",
+       "Đọc kết quả đầu vào, chọn 2 kỹ năng ưu tiên và viết Part 1–2 ở mức B2.",
+       "learn"
+      ],
+      [
+       2,
+       "Nghe Part 1–2, Nói Part 1",
+       "Nghe Part 1–2 bấm giờ và trả lời Nói Part 1 có lý do, ví dụ.",
+       "learn"
+      ],
+      [
+       3,
+       "Đọc Part 1–2, Viết Part 3",
+       "Điền từ, xếp câu ở Đọc Part 1–2 và viết Part 3 với hai đề.",
+       "learn"
+      ],
+      [
+       4,
+       "Nói Part 2–3",
+       "Tả, so sánh và suy đoán về ảnh với must, might, can’t ở Nói Part 2–3.",
+       "learn"
+      ],
+      [
+       5,
+       "Đọc Part 3, Nghe Part 3",
+       "Tìm ai nghĩ gì ở Đọc Part 3 và phân biệt ý của nam, nữ, cả hai ở Nghe Part 3.",
+       "learn"
+      ],
+      [
+       6,
+       "Chuyên đề Viết Part 4",
+       "Viết email thân mật và trang trọng cho hai đề, dùng câu bị động và từ nối trang trọng.",
+       "learn"
+      ],
+      [
+       7,
+       "Chuyên đề Nói Part 4",
+       "Lập dàn ý trong 1 phút và nói liền 2 phút với ba đề Nói Part 4.",
+       "learn"
+      ],
+      [
+       8,
+       "Đọc Part 4, Nghe Part 4, Mock giữa chặng",
+       "Chọn tiêu đề ở Đọc Part 4, nghe ra ý người nói ở Nghe Part 4, rồi làm Mock đủ 5 phần.",
+       "test"
+      ],
+      [
+       9,
+       "Chữa Mock giữa chặng: Core, Đọc, Nghe",
+       "Giải thích từng câu sai và làm lại Core, Đọc Part 3–4, Nghe Part 3–4 bấm giờ.",
+       "review"
+      ],
+      [
+       10,
+       "Chữa Mock giữa chặng: Nói, Viết",
+       "Tự chấm Nói, Viết theo thang điểm rồi làm lại lần 2.",
+       "review"
+      ],
+      [
+       11,
+       "Mock cuối chặng đủ 5 phần",
+       "Làm đề mới đủ 5 phần đúng thời gian thi, đoán điểm rồi xem điểm.",
+       "test"
+      ],
+      [
+       12,
+       "Chữa Mock cuối chặng, sẵn sàng đi thi",
+       "Tự chấm Nói, Viết, dọn các lỗi còn lặp lại và lập kế hoạch ôn 14 ngày trước khi thi.",
+       "review"
       ]
      ]
     ]
@@ -6532,7 +6920,17 @@
      "exam": "APTIS",
      "target": "A2",
      "altOf": "aptis-a2",
-     "sessions": 24
+     "sessions": 24,
+     "hours": 96
+    },
+    {
+     "id": "aptis-a2ct",
+     "exam": "APTIS",
+     "target": "A2",
+     "altOf": "aptis-a2",
+     "speed": "rush",
+     "sessions": 12,
+     "hours": 60
     },
     {
      "id": "aptis-b1",
@@ -6547,7 +6945,17 @@
      "exam": "APTIS",
      "target": "B1",
      "altOf": "aptis-b1",
-     "sessions": 24
+     "sessions": 24,
+     "hours": 96
+    },
+    {
+     "id": "aptis-b1ct",
+     "exam": "APTIS",
+     "target": "B1",
+     "altOf": "aptis-b1",
+     "speed": "rush",
+     "sessions": 12,
+     "hours": 60
     },
     {
      "id": "aptis-b2",
@@ -6555,16 +6963,24 @@
      "target": "B2",
      "altOf": "",
      "sessions": 36,
-     "hours": 108,
-     "soon": true,
-     "rong": true
+     "hours": 108
     },
     {
      "id": "aptis-b2ft",
      "exam": "APTIS",
      "target": "B2",
      "altOf": "aptis-b2",
-     "sessions": 24
+     "sessions": 24,
+     "hours": 96
+    },
+    {
+     "id": "aptis-b2ct",
+     "exam": "APTIS",
+     "target": "B2",
+     "altOf": "aptis-b2",
+     "speed": "rush",
+     "sessions": 12,
+     "hours": 60
     },
     {
      "id": "toeic-450",
@@ -7643,7 +8059,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "89e971cb9c69f87cdc07fb9f69e3d29ef41015fc",
+ "appCommit": "f0c64cba195acb6a4c84e0e3ea65fdf46a147851",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
