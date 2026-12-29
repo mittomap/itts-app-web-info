@@ -15,6 +15,7 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 
 const APP = path.resolve(process.argv[2] || '../ITTs-Appweb');
+require('./app-html.js')(APP);
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets/video');
 const ONLY = process.argv[3];
