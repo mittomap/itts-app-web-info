@@ -48,11 +48,11 @@ const server = http.createServer((req, res) => {
 /* Ảnh cần chụp: [tên file, đường dẫn trong app, thao tác thêm] */
 const SHOTS = [
   ['trang-chu', '#/'],
-  ['buoi-hoc', '#/khoa-hoc/vstep-b1/buoi-5/phan-1'],
-  ['danh-hieu', '#/khoa-hoc/vstep-b1/buoi-4/phan-1'],
+  ['buoi-hoc', '#/khoa-hoc/vstep-b1ft/buoi-5/phan-1'],
+  ['danh-hieu', '#/khoa-hoc/vstep-b1ft/buoi-4/phan-1'],
   ['doc-hieu', '#/luyen-tap/doc/vstep-bai-doc-01-1/khong-bam-gio', 'doc'],
   ['lo-trinh', '#/lo-trinh'],
-  ['so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai'],
+  ['so-cau-sai', '#/khoa-hoc/vstep-b1ft/so-cau-sai'],
   ['thi-thu-vstep', '#/thi-thu', 'vstep'],
   ['thi-thu-aptis', '#/thi-thu', 'aptis'],
   ['luyen-tap-vstep', '#/luyen-tap', 'vstep'],
@@ -71,7 +71,7 @@ const CARDS = [
   ['trang-chu', '#/', '.hz'],
   ['viec-hom-nay', '#/lo-trinh', 'section.card:has(> .pl-list), section.card:has(.pl-list)'],
   ['dem-ngay', '#/lo-trinh', '.pl-hero'],
-  ['cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '.ws-card'],
+  ['cau-sai', '#/khoa-hoc/vstep-b1ft/so-cau-sai', '.ws-card'],
   ['de-thi', '#/thi-thu', '.mock-card'],
   ['so-tay', '#/so-tay', '.gb', 640], /* số cuối: chỉ lấy chừng này px đầu của phần tử dài */
   ['phong-mentor', '#/hoi-mentor', 'mentor']

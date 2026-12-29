@@ -151,15 +151,33 @@
      "main": false
     },
     {
+     "id": "vstep-a2ft",
+     "out": "A2 rút gọn",
+     "desc": "Chương trình 24 bài cho bạn đã từng học tiếng Anh và muốn ôn lại nền A2 trong thời gian ngắn hơn.",
+     "main": false
+    },
+    {
      "id": "vstep-b1",
      "out": "",
      "desc": "Luyện đủ 4 kỹ năng đúng dạng đề, có đề thi thử làm trên máy và bài mẫu để tự chấm Viết, Nói.",
      "main": true
     },
     {
+     "id": "vstep-b1ft",
+     "out": "B1 rút gọn",
+     "desc": "Chương trình 27 bài cho bạn đã có nền A2. Bạn luyện đủ 4 kỹ năng đúng dạng đề VSTEP, có đề thi thử làm trên máy.",
+     "main": false
+    },
+    {
      "id": "vstep-b2",
      "out": "",
      "desc": "Bạn luyện đọc bài dài, nghe bài giảng, viết luận và nói lập luận về các chủ đề xã hội.",
+     "main": false
+    },
+    {
+     "id": "vstep-b2ft",
+     "out": "B2 rút gọn",
+     "desc": "Chương trình 30 bài cho bạn đã đạt B1. Bạn luyện các dạng bài khó và 4 dạng bài luận, có đề thi thử giữa chặng và cuối chặng.",
      "main": false
     },
     {

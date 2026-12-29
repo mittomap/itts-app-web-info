@@ -1,7 +1,7 @@
 {
   "ten": "Làm một câu trong bài học, bé giải thích ngay",
   "vai": "hoc-vien",
-  "duong": "#/khoa-hoc/vstep-b1/buoi-1/phan-3",
+  "duong": "#/khoa-hoc/vstep-b1ft/buoi-1/phan-3",
   "an": ".toasts",
   "chuanBi": [
     "document.querySelector('[data-act=restart]').click()",
