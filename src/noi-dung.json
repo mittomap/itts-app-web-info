@@ -406,7 +406,7 @@
     {
      "g": 2,
      "q": "Phần Core trong APTIS là gì và app luyện phần này thế nào?",
-     "a": "Core là phần ngữ pháp và từ vựng (50 câu, 25 phút), điểm được tính cùng các kỹ năng khác. Trên app, bạn học và làm bài phần này trong các bài học APTIS. Đề luyện và đề thi thử hiện có Đọc, Nghe, Viết, Nói, chưa có Core."
+     "a": "Core là phần ngữ pháp và từ vựng (50 câu, 25 phút), điểm được tính cùng các kỹ năng khác. Trên app, bạn học phần này trong các bài học APTIS, luyện riêng ngữ pháp và từ vựng ở mục Luyện tập, và làm đủ 50 câu trong mỗi đề thi thử."
     },
     {
      "g": 1,
@@ -1509,7 +1509,7 @@
    "h3": "Thi thử VSTEP đủ 4 kỹ năng, có bấm giờ",
    "p": "Bài Nghe chỉ phát một lần, nộp rồi thì không sửa được. App quy đổi điểm Nghe, Đọc; Viết, Nói bạn tự chấm theo tiêu chí.",
    "h3Aptis": "Thi thử APTIS đủ 4 kỹ năng, có bấm giờ",
-   "pAptis": "Làm lần lượt Đọc, Nghe, Viết, Nói, phần nào cũng bấm giờ. Nộp xong có câu trả lời mẫu.",
+   "pAptis": "Làm lần lượt Core, Đọc, Nghe, Viết, Nói, phần nào cũng bấm giờ. Nộp xong có câu trả lời mẫu.",
    "items": [
     "Bấm Bắt đầu thì đồng hồ mới chạy",
     "Lỡ tải lại trang vẫn còn bài và giờ",
