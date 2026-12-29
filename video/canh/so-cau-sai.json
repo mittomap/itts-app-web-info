@@ -1,7 +1,7 @@
 {
   "ten": "Sổ câu sai, làm lại câu đã sai",
   "vai": "hoc-vien",
-  "duong": "#/khoa-hoc/vstep-b1/so-cau-sai",
+  "duong": "#/khoa-hoc/vstep-b1ft/so-cau-sai",
   "an": ".toasts,.wb-chip",
   "mo": "main .ws-list, main section:has([data-mk^=redo]), main .card:has([data-mk^=redo])",
   "buoc": [

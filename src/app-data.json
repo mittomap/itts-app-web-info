@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-29T11:11:46.886Z",
+ "syncedAt": "2026-12-29T11:43:23.626Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -9,6 +9,55 @@
    "name": "Pre-VSTEP",
    "target": "A2",
    "altOf": "",
+   "open": 0,
+   "video": false,
+   "sessions": 36,
+   "mins": 180,
+   "minsText": "180",
+   "perWeek": 3,
+   "info": {
+    "from": "A1",
+    "to": "A2",
+    "who": "Bạn mới bắt đầu, đã lâu không học tiếng Anh hoặc đang ở mức A1, và bài kiểm tra đầu vào chưa đủ điểm vào chặng B1.",
+    "can": [
+     "Dùng đúng ngữ pháp A1–A2 và khoảng 1.000 từ thông dụng",
+     "Phát âm rõ các âm, trọng âm cơ bản",
+     "Nghe và điền đúng số, giờ, giá, địa điểm",
+     "Đọc hiểu biển báo, thông báo, đoạn văn ngắn và trả lời ngắn",
+     "Viết câu từ cụm từ cho sẵn, tin nhắn, ghi chú, thư hoặc bưu thiếp",
+     "Nói đủ 4 phần VSTEP.2: chào hỏi, tương tác, mô tả, thảo luận",
+     "Làm quen Nói Part 2 và Viết Task 1 của VSTEP bậc 3"
+    ],
+    "focus": [
+     "Ngữ pháp và từ vựng nền A1–A2 theo chủ đề đời sống",
+     "Phát âm: âm cuối, trọng âm từ cơ bản",
+     "Mỗi bài 1 phần làm quen dạng câu hỏi VSTEP",
+     "Nói có đồng hồ đếm ngược từ bài đầu tiên",
+     "Mini-test từ vựng, ngữ pháp tích lũy mỗi bài"
+    ],
+    "checks": [
+     [
+      "Bài 17",
+      "Kiểm tra giữa chặng (VSTEP.2 rút gọn)"
+     ],
+     [
+      "Bài 34",
+      "Thi thử lần 1"
+     ],
+     [
+      "Bài 36",
+      "Mini Test cuối chặng, xét lên chặng B1"
+     ]
+    ],
+    "next": "Lên khóa VSTEP B1 khi Mini Test VSTEP.2 đạt từ 6.5/10 và có đủ 4 kỹ năng. Nếu chưa đạt, bạn học bổ trợ 2 tuần rồi kiểm tra lại."
+   }
+  },
+  {
+   "id": "vstep-a2ft",
+   "exam": "VSTEP",
+   "name": "VSTEP A2 Nhanh",
+   "target": "A2",
+   "altOf": "vstep-a2",
    "open": 24,
    "video": false,
    "sessions": 24,
@@ -58,6 +107,55 @@
    "name": "VSTEP B1",
    "target": "B1",
    "altOf": "",
+   "open": 0,
+   "video": false,
+   "sessions": 36,
+   "mins": 180,
+   "minsText": "180",
+   "perWeek": 3,
+   "info": {
+    "from": "A2",
+    "to": "B1",
+    "who": "Đạt Pre-VSTEP (Mini Test VSTEP.2 từ 6.5/10), hoặc kiểm tra đầu vào đạt từ 6.5/10 (đề VSTEP.2) hay từ 3.0/10 (đề VSTEP bậc 3–5 rút gọn).",
+    "can": [
+     "Nghe hiểu thông báo, hội thoại, bài nói ngắn về chủ đề quen thuộc",
+     "Đọc 4 bài trong 60 phút, làm đúng câu hỏi chi tiết, ý chính, quy chiếu, tổng hợp",
+     "Viết thư 120 từ đúng văn phong và bài luận 250 từ có bố cục rõ trong 60 phút",
+     "Nói đủ 3 phần tự nhiên, có lý do và ví dụ, không phụ thuộc câu mẫu"
+    ],
+    "focus": [
+     "Mỗi bài: nền ngôn ngữ B1 rồi chuyển ngay sang dạng bài VSTEP cùng chủ đề",
+     "4 kỹ năng xoay vòng từ bài đầu tiên",
+     "Bài 24–31 tập trung luận 250 từ, Nói Part 3 và viết đủ 2 bài trong 60 phút",
+     "Bài 32–36: 3 lần thi thử trọn đề trên máy, tự chấm Viết, Nói theo bài mẫu"
+    ],
+    "checks": [
+     [
+      "Bài 17",
+      "Mini Mock giữa chặng"
+     ],
+     [
+      "Bài 32",
+      "Full Mock 1 trên máy"
+     ],
+     [
+      "Bài 34",
+      "Full Mock 2"
+     ],
+     [
+      "Bài 36",
+      "Full Mock 3 cuối chặng"
+     ]
+    ],
+    "next": "Đăng ký thi B1 khi Mock cuối khóa từ 4.5/10, không kỹ năng nào dưới 3.5. Lên khóa B2 khi Mock cuối khóa từ 5.0/10. Nếu chưa đạt, bạn ôn thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
+   }
+  },
+  {
+   "id": "vstep-b1ft",
+   "exam": "VSTEP",
+   "name": "VSTEP B1 Nhanh",
+   "target": "B1",
+   "altOf": "vstep-b1",
    "open": 27,
    "video": false,
    "sessions": 27,
@@ -107,11 +205,11 @@
    "name": "VSTEP B2",
    "target": "B2",
    "altOf": "",
-   "open": 36,
+   "open": 0,
    "video": false,
    "sessions": 36,
-   "mins": 120,
-   "minsText": "120",
+   "mins": 180,
+   "minsText": "180",
    "perWeek": 3,
    "info": {
     "from": "B1",
@@ -132,6 +230,56 @@
     ],
     "checks": [
      [
+      "Bài 13",
+      "Mini Test Nghe + Đọc"
+     ],
+     [
+      "Bài 18",
+      "Full Mock 1"
+     ],
+     [
+      "Bài 33",
+      "Full Mock 2"
+     ],
+     [
+      "Bài 36",
+      "Full Mock 3 cuối chặng"
+     ]
+    ],
+    "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
+   }
+  },
+  {
+   "id": "vstep-b2ft",
+   "exam": "VSTEP",
+   "name": "VSTEP B2 Nhanh",
+   "target": "B2",
+   "altOf": "vstep-b2",
+   "open": 30,
+   "video": false,
+   "sessions": 30,
+   "mins": 120,
+   "minsText": "120",
+   "perWeek": 3,
+   "info": {
+    "from": "B1",
+    "to": "B2",
+    "who": "Đã đạt B1 (Mock hoặc điểm thi từ 5.0/10).",
+    "can": [
+     "Đọc bài học thuật 400–500 từ, nhận ra paraphrase, suy luận, thái độ tác giả",
+     "Nghe bài giảng và hội thoại dài, ghi chú ý chính",
+     "Viết thư trang trọng và bài luận 250+ từ mạch lạc, ít lỗi",
+     "Nói trôi chảy, lập luận và phản biện chủ đề trừu tượng"
+    ],
+    "focus": [
+     "Dạng bài khó của từng kỹ năng: Đọc bài 3–4, Nghe Part 2–3",
+     "Ngữ pháp B2 cho bài viết: điều kiện hỗn hợp, đảo ngữ, bị động, mệnh đề quan hệ",
+     "Luận 4 dạng: opinion, discussion, advantages–disadvantages, problem–solution",
+     "Nói Part 3 lập luận chủ đề xã hội",
+     "2 lần thi thử đủ 4 kỹ năng, xem lại đề sau mỗi lần"
+    ],
+    "checks": [
+     [
       "Bài 12",
       "Mini Test Nghe + Đọc"
      ],
@@ -141,11 +289,7 @@
      ],
      [
       "Bài 30",
-      "Mock 2, xem lại đề"
-     ],
-     [
-      "Bài 35",
-      "Mock 3 cuối khóa, xem lại đề"
+      "Mock 2 cuối chặng, xem lại đề"
      ]
     ],
     "next": "Đăng ký thi B2 khi Mock cuối khóa từ 6.5/10, không kỹ năng nào dưới 5.5. Nếu chưa đạt, bạn luyện thêm kỹ năng còn yếu rồi thi Mock lại sau 2 tuần."
@@ -861,8 +1005,11 @@
  "paths": {
   "VSTEP": [
    "vstep-a2",
+   "vstep-a2ft",
    "vstep-b1",
-   "vstep-b2"
+   "vstep-b1ft",
+   "vstep-b2",
+   "vstep-b2ft"
   ],
   "APTIS": [
    "aptis-a2",
@@ -2502,6 +2649,238 @@
     "exam": "VSTEP",
     "chang": "A1 → A2",
     "lop": 0,
+    "gio": 3,
+    "phut": 0,
+    "gd": [
+     [
+      [
+       1,
+       "Làm quen, thông tin bản thân",
+       "Be (+), đại từ chủ ngữ, số 0–20, ngày trong tuần. Biết đề VSTEP.2 gồm gì; Nói P1: chào hỏi, đánh vần tên.",
+       "learn"
+      ],
+      [
+       2,
+       "Quốc gia, con số",
+       "Be (−) và (?), quốc gia, số 21–100, phân biệt -teen và -ty. Nghe P3, P5: điền số, tuổi, số điện thoại.",
+       "learn"
+      ],
+      [
+       3,
+       "Điền biểu mẫu · Nhận phòng khách sạn",
+       "Tính từ sở hữu, bảng chữ cái. Viết P1: viết câu từ cụm từ cho sẵn.",
+       "learn"
+      ],
+      [
+       4,
+       "Đồ vật quanh ta, tính từ",
+       "Số ít, số nhiều, in / on / under, tính từ, màu sắc. Đọc P2: nối biển báo với nghĩa.",
+       "learn"
+      ],
+      [
+       5,
+       "Cảm xúc, tin nhắn",
+       "Câu mệnh lệnh, let’s, từ chỉ cảm xúc. Viết P2: tin nhắn 20–30 từ, mỗi yêu cầu một câu.",
+       "learn"
+      ],
+      [
+       6,
+       "Thói quen",
+       "Hiện tại đơn (+, −), đuôi -s ngôi ba, cụm động từ thường ngày. Nói P2: trả lời kèm lý do.",
+       "learn"
+      ],
+      [
+       7,
+       "Công việc",
+       "Hiện tại đơn (?), do / does, nghề nghiệp. Nghe P1–P2: đọc câu hỏi trước khi nghe.",
+       "learn"
+      ],
+      [
+       8,
+       "Đặt câu hỏi · Gọi đồ uống, hỏi giờ",
+       "Trật tự từ trong câu hỏi, từ để hỏi. Nói P2: hỏi lại giám khảo 1–2 câu.",
+       "learn"
+      ],
+      [
+       9,
+       "Gia đình, một ngày của tôi",
+       "Sở hữu ’s, gia đình, giới từ thời gian. Nói P3: tả người thân theo 4 ý.",
+       "learn"
+      ],
+      [
+       10,
+       "Mức độ thường xuyên, sống khỏe",
+       "Trạng từ tần suất, các tháng. Đọc P4: tìm câu chứa đáp án rồi mới chọn.",
+       "learn"
+      ],
+      [
+       11,
+       "Khả năng",
+       "Can / can’t, xin phép, nhờ giúp. Nghe P3, P5: đoán loại từ cần điền.",
+       "learn"
+      ],
+      [
+       12,
+       "Việc đang diễn ra",
+       "Hiện tại tiếp diễn, âm /ŋ/. Nghe P4: loại đáp án nhiễu.",
+       "learn"
+      ],
+      [
+       13,
+       "Thời tiết, thành phố · Mua quần áo",
+       "Hiện tại đơn hay tiếp diễn, thời tiết, mùa, quần áo. Đọc P1: xét ngữ pháp trước, nghĩa sau.",
+       "learn"
+      ],
+      [
+       14,
+       "Truyện kể, điều mình thích",
+       "Đại từ tân ngữ, like + V-ing, ngày tháng. Đọc: it, they, him chỉ ai.",
+       "learn"
+      ],
+      [
+       15,
+       "Âm nhạc, email thân mật",
+       "Be hay do, âm nhạc. Viết P3: mở thư, trả lời 3 ý, kết thư.",
+       "learn"
+      ],
+      [
+       16,
+       "Ôn tập nửa đầu chặng",
+       "Ôn thì hiện tại, câu hỏi, số nhiều, đại từ, giới từ và 200 từ đã học. Quen với làm bài bấm giờ.",
+       "review"
+      ],
+      [
+       17,
+       "Kiểm tra giữa chặng",
+       "Làm đề rút gọn 4 kỹ năng, tự đánh giá để biết phần nào cần học lại.",
+       "test"
+      ],
+      [
+       18,
+       "Chữa bài, luyện kỹ năng yếu",
+       "Sửa 5 lỗi hay gặp nhất, học 20 động từ bất quy tắc đầu tiên, luyện kỹ năng yếu nhất.",
+       "review"
+      ]
+     ],
+     [
+      [
+       19,
+       "Tiểu sử",
+       "Was / were, cấu tạo từ. Nói P3: tả ảnh cũ, nói rõ ai, ở đâu, khi nào.",
+       "learn"
+      ],
+      [
+       20,
+       "Lần gần nhất",
+       "Quá khứ đơn có quy tắc, 3 cách đọc -ed. Viết P1 ở thì quá khứ.",
+       "learn"
+      ],
+      [
+       21,
+       "Kỷ niệm đáng nhớ · Hỏi đường",
+       "Quá khứ đơn bất quy tắc, go / have / get. Đọc P4: nhận ra đáp án diễn đạt bằng từ khác.",
+       "learn"
+      ],
+      [
+       22,
+       "Vụ án bí ẩn",
+       "Ôn quá khứ đơn có và bất quy tắc. Nghe đủ 5 phần bấm giờ.",
+       "learn"
+      ],
+      [
+       23,
+       "Nhà cửa, chuyện ma",
+       "There is / are, there was / were, some / any. Nói P3: tả nơi ở theo 4 ý.",
+       "learn"
+      ],
+      [
+       24,
+       "Đồ ăn, số lượng",
+       "Danh từ đếm được, không đếm được, how much / how many. Nghe ra giá tiền, số lượng khi mua bán.",
+       "learn"
+      ],
+      [
+       25,
+       "So sánh hơn · Gọi món",
+       "So sánh hơn, số lớn. Nói P4: nêu ý kiến và một lý do có so sánh.",
+       "learn"
+      ],
+      [
+       26,
+       "So sánh nhất, thành phố của tôi",
+       "So sánh nhất, địa điểm, công trình. Viết đoạn có câu chủ đề, 2 ý và ví dụ.",
+       "learn"
+      ],
+      [
+       27,
+       "Kế hoạch du lịch, email trang trọng",
+       "Be going to nói kế hoạch. Phân biệt thư trang trọng với thư thân mật.",
+       "learn"
+      ],
+      [
+       28,
+       "Dự đoán",
+       "Be going to nói dự đoán. Đọc: câu hỏi suy luận, tìm bằng chứng trước khi chọn.",
+       "learn"
+      ],
+      [
+       29,
+       "Sốc văn hóa, ước mơ",
+       "Trạng từ cách thức, động từ + to V. Nói P4: thêm lý do thứ hai và ví dụ.",
+       "learn"
+      ],
+      [
+       30,
+       "Điện thoại, ứng dụng · Phương tiện công cộng",
+       "The hay không có the. Nghe đủ 5 phần bấm giờ, Nói đủ 4 phần.",
+       "learn"
+      ],
+      [
+       31,
+       "Phim, sách, trải nghiệm",
+       "Hiện tại hoàn thành, quá khứ phân từ. Nghe bài nói một người, ghi từ khóa.",
+       "learn"
+      ],
+      [
+       32,
+       "Kể kỹ hơn về trải nghiệm",
+       "Hiện tại hoàn thành hay quá khứ đơn. Đọc trọn đề bấm giờ.",
+       "learn"
+      ],
+      [
+       33,
+       "Ôn cách đặt câu hỏi, viết tiểu sử",
+       "Ôn mọi dạng câu hỏi. Đọc bài khoảng 250 từ có 5 dạng câu hỏi bậc 3.",
+       "learn"
+      ],
+      [
+       34,
+       "Thi thử lần 1",
+       "Làm liền đủ 4 kỹ năng trong 110 phút, xếp lỗi theo dạng câu.",
+       "test"
+      ],
+      [
+       35,
+       "Chữa bài, luyện dạng yếu",
+       "Sửa 3 điểm ngữ pháp sai nhiều nhất, ôn sổ lỗi cả chặng, luyện 2 dạng câu yếu nhất.",
+       "review"
+      ],
+      [
+       36,
+       "Mini Test cuối chặng",
+       "Làm liền đủ 4 kỹ năng trong 110 phút, xét lên chặng B1.",
+       "test"
+      ]
+     ]
+    ]
+   },
+   "vstep-a2ft": {
+    "base": "vstep-a2",
+    "sp": "fast",
+    "why": "Vừa ôn kiến thức, vừa luyện đề",
+    "exam": "VSTEP",
+    "chang": "A1 → A2",
+    "lop": 0,
     "gio": 0,
     "phut": 0,
     "gd": [
@@ -2659,6 +3038,238 @@
     "base": "vstep-b1",
     "sp": "mid",
     "why": "Học chắc từ gốc, đủ lý thuyết và luyện tập",
+    "exam": "VSTEP",
+    "chang": "A2 → B1",
+    "lop": 0,
+    "gio": 3,
+    "phut": 0,
+    "gd": [
+     [
+      [
+       1,
+       "Giới thiệu bản thân, tổng quan đề",
+       "Trật tự từ trong câu hỏi, hiện tại đơn, tả ngoại hình, tính cách. Biết cấu trúc đề; Nói P1: trả lời có lý do, ví dụ.",
+       "learn"
+      ],
+      [
+       2,
+       "Tả tranh, viết câu đúng",
+       "Hiện tại đơn và tiếp diễn, quần áo, giới từ. Viết: các mẫu câu cơ bản.",
+       "learn"
+      ],
+      [
+       3,
+       "Kỳ nghỉ",
+       "Quá khứ đơn có và bất quy tắc, kỳ nghỉ. Nói P1: chủ đề du lịch.",
+       "learn"
+      ],
+      [
+       4,
+       "Tả ảnh, viết đoạn",
+       "Quá khứ tiếp diễn, at / in / on. Viết đoạn có câu chủ đề, 2–3 câu ý, câu kết.",
+       "learn"
+      ],
+      [
+       5,
+       "Kể chuyện theo trình tự",
+       "Từ nối trình tự, cụm động từ. Nghe P1: gạch từ khóa, nhận ra bẫy số và giờ.",
+       "learn"
+      ],
+      [
+       6,
+       "Kế hoạch, giao thông",
+       "Be going to, sân bay. Nói P2: chọn 1 phương án, nêu 2 lý do, nói vì sao bỏ 2 phương án kia.",
+       "learn"
+      ],
+      [
+       7,
+       "Hẹn gặp, thư thân mật",
+       "Hiện tại tiếp diễn cho lịch hẹn, động từ + giới từ. Viết Task 1: thư thân mật 120 từ.",
+       "learn"
+      ],
+      [
+       8,
+       "Giải thích từ, câu hỏi từ vựng",
+       "Mệnh đề quan hệ xác định, diễn đạt lại. Đọc: câu hỏi từ vựng, quy chiếu.",
+       "learn"
+      ],
+      [
+       9,
+       "Việc nhà, gia đình",
+       "Hiện tại hoàn thành với yet / just / already, make hay do. Nói P1, P2: chọn chỗ ở.",
+       "learn"
+      ],
+      [
+       10,
+       "Mua sắm, ý chính",
+       "Hiện tại hoàn thành hay quá khứ đơn, mua sắm. Đọc: câu hỏi ý chính.",
+       "learn"
+      ],
+      [
+       11,
+       "Cuối tuần, sở thích",
+       "Something / anything / nothing, tính từ -ed / -ing. Nói P1–P2: nối ý cho liền mạch.",
+       "learn"
+      ],
+      [
+       12,
+       "So sánh, thông tin chi tiết",
+       "So sánh hơn, as…as, các loại số. Đọc: câu hỏi chi tiết, đọc quét.",
+       "learn"
+      ],
+      [
+       13,
+       "Thành phố, quê hương",
+       "So sánh nhất + ever, tả thành phố. Nói P2: dùng so sánh để bác bỏ 2 phương án.",
+       "learn"
+      ],
+      [
+       14,
+       "Sức khỏe, thư trang trọng",
+       "Lượng từ, too, (not) enough, sức khỏe. Viết Task 1: thư trang trọng.",
+       "learn"
+      ],
+      [
+       15,
+       "Dự đoán, lời hứa, thư theo mục đích",
+       "Will / won’t / shall. Viết Task 1: thư cảm ơn, thư hỏi thông tin.",
+       "learn"
+      ],
+      [
+       16,
+       "Ôn các thì, nghe hội thoại",
+       "Ôn các thì hiện tại, quá khứ, tương lai. Nghe P2: ai nói gì, chỗ người nói đổi ý.",
+       "learn"
+      ],
+      [
+       17,
+       "Mini Mock giữa chặng",
+       "Làm liền 80 phút 4 kỹ năng rút gọn, tự đánh giá theo tiêu chí VSTEP.",
+       "test"
+      ],
+      [
+       18,
+       "Chữa Mini Mock, luyện kỹ năng yếu",
+       "Sửa 5 lỗi ngữ pháp hay gặp nhất, luyện kỹ năng yếu nhất.",
+       "review"
+      ]
+     ],
+     [
+      [
+       19,
+       "Mẹo sống, ngày vui, lễ hội",
+       "To V, V-ing. Nói P3: chọn 2–3 ý trong sơ đồ, mỗi ý có giải thích, ví dụ.",
+       "learn"
+      ],
+      [
+       20,
+       "Quy định, công việc, thư xin việc",
+       "Have to / must. Viết Task 1: thư xin việc, nêu kinh nghiệm và lý do.",
+       "learn"
+      ],
+      [
+       21,
+       "Lời khuyên, câu hỏi tổng hợp",
+       "Should, get. Đọc: suy luận, mục đích, thái độ.",
+       "learn"
+      ],
+      [
+       22,
+       "Câu điều kiện 1, thư phàn nàn",
+       "Câu điều kiện loại 1, động từ dễ nhầm. Viết Task 1: thư phàn nàn, thư xin lỗi.",
+       "learn"
+      ],
+      [
+       23,
+       "Truyện ngắn, đọc bấm giờ",
+       "Đại từ sở hữu, trạng từ cách thức. Đọc bấm giờ, mỗi bài 15 phút.",
+       "learn"
+      ],
+      [
+       24,
+       "Giả định, mở bài và kết bài",
+       "Câu điều kiện loại 2, động vật, côn trùng. Viết Task 2: bố cục 4 đoạn, mở bài, kết bài.",
+       "learn"
+      ],
+      [
+       25,
+       "Mạng xã hội, phát triển chủ đề",
+       "Hiện tại hoàn thành với for / since. Nói P3: nói liền 2–3 phút, trả lời câu hỏi thêm.",
+       "learn"
+      ],
+      [
+       26,
+       "Tiểu sử, bài nói dài",
+       "Hiện tại hoàn thành hay quá khứ đơn, tiểu sử. Nghe P3: ghi ý theo đoạn, bắt từ chuyển ý.",
+       "learn"
+      ],
+      [
+       27,
+       "Thể thao, giấc ngủ, luận nêu quan điểm",
+       "Diễn tả chuyển động, trật tự cụm động từ. Viết Task 2: luận nêu quan điểm, 2 lý do kèm ví dụ.",
+       "learn"
+      ],
+      [
+       28,
+       "Phát minh, luận lợi và hại",
+       "Câu bị động. Viết Task 2: luận lợi ích và bất lợi.",
+       "learn"
+      ],
+      [
+       29,
+       "Trường học ngày xưa, Nói đủ 3 phần",
+       "Used to, môn học. Nói liền P1–P3 trong 12 phút.",
+       "learn"
+      ],
+      [
+       30,
+       "Quyết định, giống và khác, hai dạng luận",
+       "Might, cấu tạo danh từ, so / neither. Viết Task 2: vấn đề và giải pháp, nguyên nhân và kết quả.",
+       "learn"
+      ],
+      [
+       31,
+       "Kể lại tin tức, viết đủ 2 bài",
+       "Quá khứ hoàn thành, câu tường thuật. Viết đủ 2 bài trong 60 phút.",
+       "learn"
+      ],
+      [
+       32,
+       "Full Mock 1",
+       "Làm liền đủ 4 kỹ năng trong 172 phút, đúng giờ thi.",
+       "test"
+      ],
+      [
+       33,
+       "Chữa Mock 1, luyện dạng yếu",
+       "Chữa Nghe, Đọc theo dạng câu, sửa 3 điểm ngữ pháp sai nhiều nhất, viết lại bài luận.",
+       "review"
+      ],
+      [
+       34,
+       "Full Mock 2",
+       "Làm liền đủ 4 kỹ năng trong 172 phút, sửa ít nhất 2 lỗi đã ghi sau Mock 1.",
+       "test"
+      ],
+      [
+       35,
+       "Chữa Mock 2, ôn trọng điểm",
+       "So từng kỹ năng với Mock 1, ôn các thì, câu điều kiện, bị động, mệnh đề quan hệ.",
+       "review"
+      ],
+      [
+       36,
+       "Full Mock 3",
+       "Làm liền đủ 4 kỹ năng trong 172 phút, xem đã sẵn sàng đăng ký thi chưa.",
+       "test"
+      ]
+     ]
+    ]
+   },
+   "vstep-b1ft": {
+    "base": "vstep-b1",
+    "sp": "fast",
+    "why": "Vừa ôn kiến thức, vừa luyện đề",
     "exam": "VSTEP",
     "chang": "A2 → B1",
     "lop": 0,
@@ -2928,6 +3539,240 @@
     "exam": "VSTEP",
     "chang": "B1 → B2",
     "lop": 0,
+    "gio": 3,
+    "phut": 0,
+    "gd": [
+     [
+      [
+       1,
+       "Bài thi ở mức B2, các thì hiện tại",
+       "4 thì hiện tại, động từ trạng thái. Biết cấu trúc đề, so bài luận B1 với bài B2.",
+       "learn"
+      ],
+      [
+       2,
+       "Du lịch, giao thông, Nghe P1",
+       "Từ dễ nhầm, cụm động từ về du lịch. Nghe P1: nhận ra câu diễn đạt lại.",
+       "learn"
+      ],
+      [
+       3,
+       "Các thì quá khứ, câu hỏi chi tiết",
+       "4 thì quá khứ, would, used to, be / get used to. Đọc: câu hỏi chi tiết.",
+       "learn"
+      ],
+      [
+       4,
+       "Sở thích, thể thao, Nói P2",
+       "Từ dễ nhầm, cụm động từ về thể thao. Nói P2: chọn và bác bỏ, dùng câu nhượng bộ.",
+       "learn"
+      ],
+      [
+       5,
+       "Tương lai, câu phức và đoạn văn",
+       "Các cách nói tương lai, giới từ. Viết đoạn 120–150 từ có câu chủ đề, giải thích, ví dụ.",
+       "learn"
+      ],
+      [
+       6,
+       "Khoa học, công nghệ, Nghe P2",
+       "Từ dễ nhầm, cấu tạo từ về khoa học. Nghe P2: ý định, chỗ người nói đổi ý.",
+       "learn"
+      ],
+      [
+       7,
+       "Mạo từ, lượng từ, thư trang trọng",
+       "Mạo từ, danh từ đếm được, lượng từ. Viết Task 1: chọn giọng thư theo người nhận.",
+       "learn"
+      ],
+      [
+       8,
+       "Truyền thông, từ vựng và quy chiếu",
+       "Từ dễ nhầm, cấu trúc về truyền thông. Đọc: đoán nghĩa từ, quy chiếu.",
+       "learn"
+      ],
+      [
+       9,
+       "Câu điều kiện, thư hỏi thông tin, thư xin việc",
+       "Điều kiện loại 0–3, hỗn hợp, unless, in case, provided. Viết Task 1: thư hỏi thông tin, thư xin việc.",
+       "learn"
+      ],
+      [
+       10,
+       "Con người, xã hội, Nói P3",
+       "Từ dễ nhầm, cấu trúc về xã hội. Nói P3: phát triển sơ đồ 3 ý, trả lời câu hỏi thêm.",
+       "learn"
+      ],
+      [
+       11,
+       "So sánh, mở bài và kết bài",
+       "So sánh, so, such, enough, too. Viết Task 2: bố cục, mở bài có luận điểm, kết bài.",
+       "learn"
+      ],
+      [
+       12,
+       "Luật pháp, Nghe P3",
+       "Từ dễ nhầm, cấu trúc về luật pháp. Nghe P3: ghi chú bài giảng, bắt từ chuyển ý.",
+       "learn"
+      ],
+      [
+       13,
+       "Mini Test Nghe và Đọc",
+       "Làm liền 60 phút, chữa rồi luyện lại dạng sai nhiều nhất.",
+       "test"
+      ]
+     ],
+     [
+      [
+       14,
+       "Động từ khuyết thiếu, thư phàn nàn và xin lỗi",
+       "Khả năng, bắt buộc, suy đoán, should have, must have. Viết Task 1: thư phàn nàn, thư xin lỗi.",
+       "learn"
+      ],
+      [
+       15,
+       "Sức khỏe, rào đón và suy đoán khi nói",
+       "Từ dễ nhầm, cụm từ về sức khỏe. Nói P2–P3: dùng cụm rào đón.",
+       "learn"
+      ],
+      [
+       16,
+       "Câu bị động, luận nêu ý kiến",
+       "Bị động, thể truyền khiến. Viết Task 2: luận nêu ý kiến 250–280 từ.",
+       "learn"
+      ],
+      [
+       17,
+       "Ăn uống, câu hỏi ý chính",
+       "Từ dễ nhầm, cụm từ về ăn uống. Đọc: câu hỏi ý chính, tiêu đề.",
+       "learn"
+      ],
+      [
+       18,
+       "Full Mock 1",
+       "Làm liền đủ 4 kỹ năng trong 172 phút, đúng giờ thi.",
+       "test"
+      ],
+      [
+       19,
+       "Chữa Mock 1, luyện dạng yếu",
+       "Chữa Nghe, Đọc theo dạng câu, viết lại bài luận, chọn 2 tiêu chí cần cải thiện trước.",
+       "review"
+      ]
+     ],
+     [
+      [
+       20,
+       "V-ing hay to V, luận lợi và hại",
+       "V-ing, to V, prefer, would rather. Viết Task 2: luận lợi và hại, có kết luận rõ.",
+       "learn"
+      ],
+      [
+       21,
+       "Giáo dục, bẫy trong Nghe P2",
+       "Từ dễ nhầm, cụm từ về giáo dục. Nghe P2: tránh đáp án trùng từ.",
+       "learn"
+      ],
+      [
+       22,
+       "Câu hỏi gián tiếp, luận thảo luận hai quan điểm",
+       "Câu hỏi, câu hỏi đuôi, câu hỏi gián tiếp. Viết Task 2: thảo luận 2 quan điểm.",
+       "learn"
+      ],
+      [
+       23,
+       "Thời tiết, môi trường, câu hỏi chèn câu",
+       "Từ dễ nhầm, cấu trúc về môi trường. Đọc: chèn câu vào văn bản.",
+       "learn"
+      ],
+      [
+       24,
+       "Câu tường thuật, luận vấn đề và giải pháp",
+       "Câu tường thuật, động từ tường thuật. Viết Task 2: mỗi giải pháp khớp một nguyên nhân.",
+       "learn"
+      ],
+      [
+       25,
+       "Tiền bạc, công việc, Nói đủ 3 phần",
+       "Từ dễ nhầm, cụm động từ về tiền bạc. Nói liền P1–P3 trong 12 phút.",
+       "learn"
+      ],
+      [
+       26,
+       "Mệnh đề quan hệ, luận vấn đề và giải pháp (2)",
+       "Mệnh đề quan hệ, phân từ, mệnh đề that. Viết Task 2: gộp câu đơn thành câu phức.",
+       "learn"
+      ],
+      [
+       27,
+       "Giải trí, Nghe P3 nâng cao",
+       "Từ dễ nhầm, cụm từ về giải trí. Nghe P3: 3 bài nói liên tiếp, phân biệt ý chính với ví dụ.",
+       "learn"
+      ],
+      [
+       28,
+       "Wish, nhượng bộ, câu hỏi tổng hợp",
+       "Giả định, câu ước, mệnh đề tương phản. Đọc: suy luận, mục đích, thái độ.",
+       "learn"
+      ],
+      [
+       29,
+       "Thời trang, viết mạch lạc",
+       "Từ dễ nhầm, cụm từ về thời trang. Viết: từ nối, từ quy chiếu, diễn đạt lại đề.",
+       "learn"
+      ],
+      [
+       30,
+       "Đảo ngữ, viết đủ 2 bài trong 60 phút",
+       "Đảo ngữ, sở hữu cách. Viết Task 1 trong 20 phút, Task 2 trong 40 phút.",
+       "learn"
+      ],
+      [
+       31,
+       "Công việc, Nghe đủ 3 phần",
+       "Từ dễ nhầm, cụm từ về công việc. Nghe đủ 35 câu trong 40 phút.",
+       "learn"
+      ],
+      [
+       32,
+       "Đọc 4 bài trong 60 phút",
+       "Chia thời gian cho từng bài, biết khi nào bỏ qua và quay lại.",
+       "review"
+      ],
+      [
+       33,
+       "Full Mock 2",
+       "Làm liền đủ 4 kỹ năng trong 172 phút, cải thiện 2 tiêu chí đã chọn sau Mock 1.",
+       "test"
+      ],
+      [
+       34,
+       "Chữa Mock 2, luyện dạng yếu",
+       "So từng kỹ năng với Mock 1, sửa 3 điểm ngữ pháp còn sai, luyện dạng yếu nhất.",
+       "review"
+      ],
+      [
+       35,
+       "Ôn trọng điểm, chiến thuật ngày thi",
+       "Ôn sổ lỗi, cụm từ cho các dạng luận và thư. Làm quen thi trên máy.",
+       "review"
+      ],
+      [
+       36,
+       "Full Mock 3",
+       "Làm liền đủ 4 kỹ năng trong 172 phút, xem đã sẵn sàng đăng ký thi chưa.",
+       "test"
+      ]
+     ]
+    ]
+   },
+   "vstep-b2ft": {
+    "base": "vstep-b2",
+    "sp": "fast",
+    "why": "Vừa ôn kiến thức, vừa luyện đề",
+    "exam": "VSTEP",
+    "chang": "B1 → B2",
+    "lop": 0,
     "gio": 0,
     "phut": 0,
     "gd": [
@@ -3114,44 +3959,6 @@
        30,
        "Mock 2 - VSTEP B2 đủ 4 kỹ năng",
        "Làm đủ 4 kỹ năng đúng thời gian thi.",
-       "test"
-      ],
-      [
-       31,
-       "Mock 2 feedback",
-       "So sánh điểm Mock 1 và Mock 2, chốt kỹ năng cần vá trong 2 tuần cuối.",
-       "test"
-      ],
-      [
-       32,
-       "Writing clinic",
-       "Thay từ chung chung bằng collocation, từ học thuật; loại lỗi lặp lại trong bài viết.",
-       "review"
-      ],
-      [
-       33,
-       "Listening and speaking clinic",
-       "Cải thiện kỹ năng thấp nhất theo kết quả Mock 2.",
-       "review"
-      ]
-     ],
-     [
-      [
-       34,
-       "Exam strategy review",
-       "Chốt chiến lược, phân bổ thời gian cho ngày thi.",
-       "learn"
-      ],
-      [
-       35,
-       "Mock Test 3",
-       "Làm đủ 4 kỹ năng đúng thời gian thi thật.",
-       "test"
-      ],
-      [
-       36,
-       "Mock 3 feedback and next steps",
-       "Hiểu điểm từng kỹ năng, quyết định thi ngay hay luyện bổ trợ kỹ năng yếu, thi Mock lại sau 2 tuần.",
        "test"
       ]
      ]
@@ -5621,8 +6428,11 @@
    "PATHS": {
     "VSTEP": [
      "vstep-a2",
+     "vstep-a2ft",
      "vstep-b1",
-     "vstep-b2"
+     "vstep-b1ft",
+     "vstep-b2",
+     "vstep-b2ft"
     ],
     "APTIS": [
      "aptis-a2",
@@ -5645,6 +6455,16 @@
      "exam": "VSTEP",
      "target": "A2",
      "altOf": "",
+     "sessions": 36,
+     "hours": 108,
+     "soon": true,
+     "rong": true
+    },
+    {
+     "id": "vstep-a2ft",
+     "exam": "VSTEP",
+     "target": "A2",
+     "altOf": "vstep-a2",
      "sessions": 24
     },
     {
@@ -5652,6 +6472,16 @@
      "exam": "VSTEP",
      "target": "B1",
      "altOf": "",
+     "sessions": 36,
+     "hours": 108,
+     "soon": true,
+     "rong": true
+    },
+    {
+     "id": "vstep-b1ft",
+     "exam": "VSTEP",
+     "target": "B1",
+     "altOf": "vstep-b1",
      "sessions": 27
     },
     {
@@ -5659,7 +6489,17 @@
      "exam": "VSTEP",
      "target": "B2",
      "altOf": "",
-     "sessions": 36
+     "sessions": 36,
+     "hours": 108,
+     "soon": true,
+     "rong": true
+    },
+    {
+     "id": "vstep-b2ft",
+     "exam": "VSTEP",
+     "target": "B2",
+     "altOf": "vstep-b2",
+     "sessions": 30
     },
     {
      "id": "vstep-b1ct",
@@ -6803,7 +7643,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "e9ee443e4c1cd12dbb8f0119649fe338c71770af",
+ "appCommit": "89e971cb9c69f87cdc07fb9f69e3d29ef41015fc",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",

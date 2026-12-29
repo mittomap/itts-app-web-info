@@ -1,7 +1,7 @@
 {
   "ten": "Học từ vựng: lật thẻ có tranh, ví dụ",
   "vai": "hoc-vien",
-  "duong": "#/khoa-hoc/vstep-b1/buoi-4/phan-2",
+  "duong": "#/khoa-hoc/vstep-b1ft/buoi-4/phan-2",
   "an": ".toasts",
   "chuanBi": [
     "document.querySelector('[data-act=restart]').click()",

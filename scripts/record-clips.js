@@ -76,8 +76,8 @@ async function lessonRun(p, r) {
 
 /* Kịch bản từng clip. ctx: { mob, route }, steps(p, rec) chạy các bước, rec.hold(ms) giữ khung. */
 const CLIPS = {
-  'hoc-buoi-dien-thoai': { mob: true, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
-  'hoc-buoi-may-tinh': { mob: false, route: '#/khoa-hoc/vstep-b1/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
+  'hoc-buoi-dien-thoai': { mob: true, route: '#/khoa-hoc/vstep-b1ft/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
+  'hoc-buoi-may-tinh': { mob: false, route: '#/khoa-hoc/vstep-b1ft/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   /* Trang APTIS: cùng cảnh, buổi học của APTIS (vòng chấm 8: trang APTIS chiếu clip VSTEP) */
   'hoc-buoi-aptis-dien-thoai': { mob: true, route: '#/khoa-hoc/aptis-b1ft/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
   'hoc-buoi-aptis-may-tinh': { mob: false, route: '#/khoa-hoc/aptis-b1ft/buoi-5/phan-1', steps: (p, r) => lessonRun(p, r) },
@@ -175,7 +175,7 @@ const CLIPS = {
     }
   },
   'so-cau-sai-dien-thoai': {
-    mob: true, route: '#/khoa-hoc/vstep-b1/so-cau-sai',
+    mob: true, route: '#/khoa-hoc/vstep-b1ft/so-cau-sai',
     async steps(p, r) {
       await r.hold(900);
       await r.scroll(330);
