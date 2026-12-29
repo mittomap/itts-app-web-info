@@ -167,7 +167,7 @@ async function chayCanh(browser, o) {
             const cau = [], di = (o) => { if (!o || typeof o !== 'object') return; if (Array.isArray(o.opts) && typeof o.a === 'number') cau.push(o); Object.values(o).forEach(di); }; di(bai);
             const nhom = new Map(); document.querySelectorAll('main .opt').forEach((e) => { if (e.checkVisibility()) nhom.set(e.parentElement, (nhom.get(e.parentElement) || []).concat(e)); });
             const man = chu(document.querySelector('main').innerText);
-            for (const os of nhom.values()) { const t = os.map((e) => chu((e.querySelector('.key') ? e.lastElementChild : e).textContent)).join('|');
+            for (const os of nhom.values()) { const t = os.map((e) => chu(((e.querySelector('.key') || {}).nextElementSibling || e).textContent)).join('|');
               const q = cau.filter((c) => c.opts.map(chu).join('|') === t).sort((x, y) => man.includes(chu(y.p || y.q || '~')) - man.includes(chu(x.p || x.q || '~')))[0];
               if (q) { os[dung ? q.a : q.a === 0 ? 1 : 0].setAttribute('data-quay-chon', ''); return ''; } }
             return 'không có câu trắc nghiệm nào khớp dữ liệu bài học';

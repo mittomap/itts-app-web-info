@@ -13,23 +13,23 @@
     "Làm thử câu APTIS ngay trên web"
    ],
    "ngang": {
-    "tep": "aptis-ngang-a36a7eda.mp4",
-    "bia": "aptis-ngang-a36a7eda.webp",
-    "biaNho": "aptis-ngang-a36a7eda-nho.webp",
+    "tep": "aptis-ngang-ee6a1d30.mp4",
+    "bia": "aptis-ngang-ee6a1d30.webp",
+    "biaNho": "aptis-ngang-ee6a1d30-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 41.8,
-    "kb": 3474,
+    "kb": 3512,
     "ngay": "2026-12-29"
    },
    "doc": {
-    "tep": "aptis-doc-f06cc1d0.mp4",
-    "bia": "aptis-doc-f06cc1d0.webp",
-    "biaNho": "aptis-doc-f06cc1d0-nho.webp",
+    "tep": "aptis-doc-d1d0bbf9.mp4",
+    "bia": "aptis-doc-d1d0bbf9.webp",
+    "biaNho": "aptis-doc-d1d0bbf9-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 45,
-    "kb": 2994,
+    "kb": 2971,
     "ngay": "2026-12-29"
    }
   },
@@ -265,8 +265,9 @@
   }
  },
  "loi": [
-  "cảnh lam-cau-aptis (ngang), bước 3 (chon: sai): không có câu trắc nghiệm nào khớp dữ liệu bài học",
-  "cảnh lam-cau-aptis (doc), bước 4 (chon: sai): không có câu trắc nghiệm nào khớp dữ liệu bài học"
+  "cảnh thẻ kết aptis (doc): browserContext.close: Target page, context or browser has been closed",
+  "cảnh lo-trinh (doc): browserContext.close: Target page, context or browser has been closed",
+  "cảnh lam-cau-aptis (doc): page.screenshot: Target page, context or browser has been closed"
  ],
  "canh": {
   "doc-hieu": {
