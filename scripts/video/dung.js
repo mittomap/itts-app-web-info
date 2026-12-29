@@ -10,6 +10,7 @@ const M = require('./may'), L = require('./luat'), T = require('./tai');
 const K = require('./kich-ban')();
 const co = (n) => process.argv.includes(n), gt = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : ''; };
 const APP = path.resolve(process.argv[2] || '../itts-appweb'), KHO = T.KHO, LOI = path.join(KHO, 'loi');
+require('../app-html.js')(APP);
 const DS = path.join(M.WEB, 'src/video.json'), DV = path.join(KHO, 'dau-van.json');
 const doc = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const ff = (a, vao) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...a], { input: vao, maxBuffer: 1e8 });

@@ -28,6 +28,7 @@ const ONLY_DATA = SO || ONLY_CARDS || process.argv.includes('--chi-du-lieu');
 /* Ghi lại ảnh, clip chụp từ bản app lúc nào (giờ commit của app), để kiem-tra-dong-bo.js biết ảnh nào cũ hơn màn hình */
 const ghiChup = (o) => { const f = path.join(ROOT, 'src/anh-chup.json'); let c = {}; try { c = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { /* chưa có */ }
   const t = +execFileSync('git', ['-C', APP, 'log', '-1', '--format=%ct']).toString().trim(); Object.keys(o).forEach((k) => { c[k] = Object.assign({}, c[k], Object.fromEntries(o[k].map((n) => [n, t]))); }); fs.writeFileSync(f, JSON.stringify(c, null, 1) + '\n'); };
+require('./app-html.js')(APP);
 if (!fs.existsSync(path.join(APP, 'index.html'))) { console.error('Không thấy app ở', APP); process.exit(1); }
 
 let chromium;

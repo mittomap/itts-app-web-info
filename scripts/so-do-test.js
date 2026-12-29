@@ -74,7 +74,7 @@ function kiem() {
   const mat = [];
   LUONG.forEach((f) => { const s = doc(f).replace(/~~.*?~~/g, ''); s.split('\n').forEach((l, i) => {
     if (/đã (xóa|bỏ|gỡ|đổi)|không còn|trước đây|thay (bằng|bộ cũ)|SINH RA|sinh ra|\/mnt\/project-files|thì xóa|kho file dự án/i.test(l) || (!coKia() && (APP ? /\bweb\b/i : /\bapp\b/i).test(l))) return;
-    for (const m of l.matchAll(/`((?:[\w.-]+\/)*[\w-]+\.(?:js|ts|tsx|mjs|cjs|md|css|html|yml|sh|py|gs|json|sql))`/g)) if (!ten.has(path.basename(m[1])) && !/^(00N|NNN)_/.test(path.basename(m[1]))) mat.push(`${f}:${i + 1} ${m[1]}`); }); });
+    for (const m of l.matchAll(/`((?:[\w.-]+\/)*[\w-]+\.(?:js|ts|tsx|mjs|cjs|md|css|html|yml|sh|py|gs|json|sql))`/g)) if (!ten.has(path.basename(m[1])) && !(/^(index|admin|mentor|404|dev)\.html$/.test(m[1])) /* trang bản tĩnh do scripts/khung.js dựng, không nằm trong git; repo web cũng nhắc tên */ && !/^(00N|NNN)_/.test(path.basename(m[1]))) mat.push(`${f}:${i + 1} ${m[1]}`); }); });
   /* Hàm A.ten viết trong bản đồ phải còn trong mã app; bảng trong docs/00 phải đủ ô */
   if (APP) { const ma = files.filter((f) => /^(src|next\/(man|lib|khach)|scripts\/apps-script)\//.test(f) && /\.(js|ts|tsx|gs)$/.test(f) && !/data\/(sessions-|mock-|guidebook-shots|chu-cu)|man-qt/.test(f)).map(doc).join('\n'), con = new Set(ma.match(/[A-Za-z_$][\w$]*/g));
     LUONG.forEach((f) => doc(f).split('\n').forEach((l, i) => { if (/đã (xóa|bỏ|gỡ)|không còn|trước đây/i.test(l)) return; for (const m of l.matchAll(/`A\.([A-Za-z]\w{2,})/g)) if (!con.has(m[1])) mat.push(`${f}:${i + 1} A.${m[1]} (không còn trong mã)`); })); }
@@ -110,13 +110,16 @@ function doi(moc) {
   trung.forEach(([t, f]) => { const h = B.find((x) => x.ten === t); console.log(`  ${t} (${f.slice(0, 3).map((x) => path.basename(x)).join(', ')}${f.length > 3 ? '…' : ''})\n    xem: ${(h ? h.cot[1] : '').replace(/[*`]/g, '')}\n    tự rà: ${(h ? h.cot[3] : '').replace(/[*`]/g, '')}`); });
   if (nguon.length) console.log('  Báo cáo bắt buộc có dòng "Bản đồ tri thức: <đã sửa file nào>" hoặc "không cần sửa vì <lý do cụ thể>".');
 }
+/* Trang của app là next/app, main không giữ trang html (anh, 29/12/2026) */
+const trangHtml = () => git('ls-files', '*.html').filter((f) => !/^(docs|scripts)\//.test(f) && fs.existsSync(path.join(ROOT, f)));
 module.exports = { kiem, bang, doi };
 
 if (require.main === module) {
-  const k = kiem(), bg = bang(), in_ = (l) => l.map((x) => '\n       ' + x).join('');
+  const k = kiem(), bg = bang(), ht = fs.existsSync(path.join(ROOT, 'scripts/khung.js')) ? trangHtml() : [], in_ = (l) => l.map((x) => '\n       ' + x).join('');
   console.log((k.mat.length ? 'FAIL ' : 'ok   ') + 'bản đồ tri thức: mọi file được nhắc tới còn thật' + in_(k.mat));
   console.log((k.thieu.length ? 'FAIL ' : 'ok   ') + 'bản đồ tri thức: mọi file nguồn, trang đều có người nhắc (thiếu thì viết một dòng vào file luồng hợp nhất trong docs/luong/)' + in_(k.thieu));
   console.log((bg.length ? 'FAIL ' : 'ok   ') + 'bảng "đổi cái này thì xem những nơi này": file nguồn nào cũng thuộc một hàng, bài kiểm nào cũng có nơi tự gọi' + in_(bg));
+  console.log((ht.length ? 'FAIL ' : 'ok   ') + 'main không giữ trang html (trang là next/app, bản tĩnh do scripts/khung.js dựng); còn thì chạy build.sh hoặc git rm --cached' + in_(ht));
   if (process.argv.includes('--doi')) doi(process.argv[process.argv.indexOf('--doi') + 1]);
-  process.exit(k.thieu.length || k.mat.length || bg.length ? 1 : 0);
+  process.exit(k.thieu.length || k.mat.length || bg.length || ht.length ? 1 : 0);
 }

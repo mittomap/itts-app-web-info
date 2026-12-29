@@ -5,7 +5,8 @@
    Dùng chung bảng tên cũ, bảng màn hình với app: scripts/dong-bo-chung.js của repo app. Phần máy không kiểm được: bảng đầu docs/checklist-dong-bo.md. */
 const fs = require('fs'), path = require('path'), http = require('http'); const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), CHAT = process.argv.includes('--chat');
-const APP = [process.argv.slice(2).find((x) => !/^--/.test(x)), process.env.APP, path.join(ROOT, '_app'), path.join(ROOT, '../itts-appweb')].filter(Boolean).map((d) => path.resolve(d)).find((d) => fs.existsSync(path.join(d, 'index.html')) && fs.existsSync(path.join(d, 'src/js')));
+const APP = [process.argv.slice(2).find((x) => !/^--/.test(x)), process.env.APP, path.join(ROOT, '_app'), path.join(ROOT, '../itts-appweb')].filter(Boolean).map((d) => path.resolve(d)).find((d) => fs.existsSync(path.join(d, 'src/js/app.js')));
+if (APP) require('./app-html.js')(APP);
 const doc = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), json = (f, d) => { try { return JSON.parse(doc(f)); } catch (e) { return d; } };
 const di = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? di(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
 
