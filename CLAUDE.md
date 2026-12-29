@@ -35,7 +35,7 @@ node scripts/kiem-tra.js                                      # BẮT BUỘC tr�
 node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
 node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat         # TRƯỚC KHI BÁO XONG: giá, số buổi, liên hệ khác app; link chết giữa app và web; tên gọi cũ; ảnh, clip cũ hơn màn hình (~15 giây); kiem-tra.js tự gọi (không --chat)
 node scripts/kiem-tra-ngat-dong.js                           # khi thêm khối, đổi cột, cỡ chữ: chữ rớt lẻ, gãy cụm, xuống dòng sớm, tràn (~30 giây, cần máy chủ 8799); kiem-tra.js tự gọi
-node scripts/kiem-tra-ban.js                                  # khi đụng giá tháng, gói chung kỳ thi, chiến dịch ưu đãi, Mentor, học 1-1; kiem-tra.js tự gọi (~30 giây)
+node scripts/kiem-tra-ban.js                                  # khi đụng giá tháng, gói chung kỳ thi, chiến dịch ưu đãi, Mentor, học 1 kèm 1; kiem-tra.js tự gọi (~30 giây)
 node scripts/kiem-tra-chinh-sach.js ../itts-appweb            # khi đụng 7 trang chính sách, hoàn tiền, tài khoản nhận tiền, đường dẫn (docs/chinh-sach.md); kiem-tra.js tự gọi (vài giây)
 node scripts/kiem-tra-toc-do.js                              # khi đụng tốc độ học, hộp chương trình từng tốc độ (data-cur trong site.js); kiem-tra.js tự gọi (~10 giây)
 node scripts/kiem-tra-lo-trinh.js                            # khi đụng form Chọn lộ trình, goal-calc.js: quét mọi tổ hợp số liệu (~20 giây, cần máy chủ 8799); kiem-tra.js tự gọi

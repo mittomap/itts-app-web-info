@@ -15,12 +15,13 @@ function run(log, app) {
     ok(!/nội bộ|\[cần|TODO/i.test(chu[x.slug]), x.slug + ' còn ghi chú làm việc'); ok(vs.includes(x.slug), 'vercel.json chưa có ' + x.slug); });
   ['index.html', 'vstep/index.html', 'aptis/index.html', 'landing/v1/index.html'].filter((f) => fs.existsSync(path.join(ROOT, f))).forEach((f) => { const h = doc(f); P.list.forEach((x) => ok(h.includes(x.slug + '/"'), `${f}: chân trang thiếu link ${x.slug}`)); });
   /* Con số theo app */
-  const B1 = ((D.ban || {}).tutor || {}).rows.find((r) => r.exam === 'VSTEP' && r.goal === 'B1') || {}, h = chu['chinh-sach-hoan-tien'] || '';
-  ok(h.includes(tien(B1.p1)) && h.includes(tien(B1.p10)) && h.includes(tien(B1.p10 - 3 * B1.p1)), 'ví dụ hoàn 1-1 khác giá trên app', [B1.p1, B1.p10]);
+  const gia = (n) => (((D.ban || {}).tutor || {}).gia || []).find((r) => +r.buoi === n) || {}, g1 = gia(1), g15 = gia(15), h = chu['chinh-sach-hoan-tien'] || '';
+  ok(g15.b1 > 5 * g1.b1 && [g1.b1, g1.b2, g1.mentor, g15.b1, 5 * g1.b1, g15.b1 - 5 * g1.b1, g15.b1 / 15, g15.mentor / 15, (g15.b1 - g15.mentor) / 15 * 10].every((x) => x > 0 && h.includes(tien(x))), 'ví dụ hoàn, đổi người dạy gói 1 kèm 1 khác giá trên app', [g1, g15]);
+  ok(!/giáo viên 1-1|Mentor theo buổi|buổi Mentor|90 phút|buổi đầu tiên \(/i.test(Object.values(chu).join(' ')), 'chính sách còn tên gói cũ', (Object.values(chu).join(' ').match(/.{30}(giáo viên 1-1|Mentor theo buổi|buổi Mentor|90 phút).{20}/i) || [])[0]);
   ok(D.pay && D.pay.accountNo && (chu['chinh-sach-thanh-toan'] || '').includes(D.pay.accountNo) && chu['chinh-sach-thanh-toan'].includes(D.pay.bankName), 'tài khoản nhận tiền khác app');
   /* Hợp đồng trong app đọc hai file này */
   const J = JSON.parse(doc('assets/data/chinh-sach.json')); ok(J.pages.length === P.list.length && J.pages.every((p) => p.html.length > 500), 'chinh-sach.json thiếu nội dung');
-  ok(J.versions.includes(J.date) && J.versions.every((n) => fs.existsSync(path.join(ROOT, `assets/data/chinh-sach-${n}.json`))), 'thiếu file của một bản đã ban hành', J.versions);
+  ok(J.versions.every((n) => n <= J.date), 'hợp đồng có thể mở nhầm bản chưa hiệu lực', J.versions); ok(J.versions.includes(J.date) && J.versions.every((n) => fs.existsSync(path.join(ROOT, `assets/data/chinh-sach-${n}.json`))), 'thiếu file của một bản đã ban hành', J.versions);
   ok(/includeFiles[^\n]*chinh-sach-ds\.js/.test(doc('vercel.json')), 'máy chủ /api thiếu scripts/chinh-sach-ds.js');
   /* Điều chính sách hứa thì app phải có (repo app đặt cạnh) */
   const A = app && fs.existsSync(path.join(app, 'src/js/hop-dong.js')) ? (f) => fs.readFileSync(path.join(app, f), 'utf8') : null;

@@ -28,7 +28,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, bài học, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
 | Thời lượng bài học cố định của khóa (vd VSTEP 2 giờ, 3 bài/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/bài học" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
 
-## Cách bán 23/12/2026: gói chung, chiến dịch ưu đãi, Mentor, học 1-1
+## Cách bán 23/12/2026: gói chung, chiến dịch ưu đãi, Mentor, học 1 kèm 1
 
 Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` chép vào `src/app-data.json` (`goal.G.mPacks`, `goal.D.MENTOR_UNITS`, `mentor.rows`, `ban`). Không viết lại ở web.
 
@@ -39,10 +39,10 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 | Gợi ý mốc ưu đãi | Form Tư vấn lộ trình đặt sẵn `R.sugMonths` (mốc dài hơn mà rẻ hơn số tháng cần `R.needMonths`), lý do do `campLine(..., need)` viết từ `campNeed` của app; chữ `moDu`, `moVua` ở `noi-dung.json` |
 | Lộ trình sát mốc tháng | 9 tuần thì gợi ý 2 tháng (24/12/2026): `App.moTight`, `R.needMin` trong goal-calc.js của app; một câu `moEarly` / `moRest`; ngày thi còn sau ngày học xong thì không rút tháng. App: docs/02 mục "Lộ trình nằm sát mốc tháng" |
 | Bảng giá 28/12/2026 (từng số tháng một giá, không còn công thức giảm %) | Bảng ở admin app, công thức `App.goalMonthPrice` trong goal-calc.js; web đọc theo, không viết giá ở web. 5 tháng đắt hơn 6 là cố ý |
-| Mentor theo buổi, theo tháng, gói App kèm Mentor | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói). KHÔNG bán riêng Mentor: chưa có gói app thì chỉ có App kèm Mentor 1, 3, 6, 9, 12 tháng. Đang kèm thì thanh số tháng chỉ dừng ở các mốc đó (`mocKem` trong `site.js`), giá hiện là giá gói kèm (`kemL`); chữ `mentorCard.kemName` |
+| Mentor theo ngày, theo tháng, gói App kèm Mentor | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói). KHÔNG bán riêng Mentor: chưa có gói app thì chỉ có App kèm Mentor 1, 3, 6, 9, 12 tháng. Đang kèm thì thanh số tháng chỉ dừng ở các mốc đó (`mocKem` trong `site.js`), giá hiện là giá gói kèm (`kemL`); chữ `mentorCard.kemName` |
 | Dấu ★ mốc giảm sâu, thời gian ghi theo tháng, tốc độ chọn sẵn | ★ đọc `GOAL.mStars`, `MENTOR_UNITS.*.stars` của app (`moTicks`, `saoTx` ở render.js; dòng `.pl-sao` ở ô Mentor); thời gian: `App.lauTx`, `App.lauR`; tốc độ chưa bấm là `pace: 'auto'`. Quy tắc: app docs/02 mục "Bảng giá 28/12/2026" |
 | Lời khuyên chọn gói dưới thanh số tháng | `App.goalAdvise` (goal-calc.js chép từ app), vẽ ở `site.js`; phải giống app từng chữ: `scripts/goi-y-goi-test.js` của repo app so hai bên. Quy tắc: app docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói" |
-| Học 1-1 | `tutorBlock` ngay dưới Học phí và ở landing Học phí; nút mở khung nhắn tư vấn viên với câu `ask` của app. Chưa có giá cho kỳ thi nào thì khối tự ẩn |
+| Học 1 kèm 1 (29/12/2026) | `tutorBlock` (`render.js`) ngay dưới Học phí và ở landing Học phí. Khung, giá, câu Zalo dùng hàm `App.k1*` của `goal-calc.js` (chép từ app; `build.js` đưa vào qua `env.k1`), dữ liệu là nguyên `A.TUTOR` của app. `site.js` (`[data-k1goc]`) đổi gói tại chỗ; `App.k1Dat` đổi kỳ thi, mục tiêu theo form Tư vấn và hiện gói Khám trình độ khi khách làm xong bài kiểm tra. Kiểu `.k1*` trong `site.css`. App tắt gói thì khối tự ẩn. Kiểm: `kiem-tra-ban.js` mục 4 |
 | Trang tài trợ | `pack`, `gom`, `chon` trong `assets/tai-tro/chung.js`: hai kỳ thi cùng gói là một suất |
 | Bài kiểm | `scripts/kiem-tra-ban.js` (chỉnh đồng hồ trước, trong, sau chiến dịch; app chưa có chiến dịch thì bài tự chèn chiến dịch mẫu), `kiem-tra.js` tự gọi |
 
@@ -56,7 +56,7 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 
 ## Tư vấn lộ trình theo mục tiêu (22/12/2026)
 
-- Ô Bạn có muốn thêm người kèm (23/12/2026): hiện các cách mua Mentor như popup Mua thêm của app (thanh `data-pl="adm"` Theo buổi / Theo tháng, nút − + đổi số lượng), dựng ở `R.addons.forEach` trong `site.js`; tên, dòng lợi ích, giá từ `goal.D.MENTOR_UNITS`. Giá tạm trong admin app (`tam`) thì web gắn nhãn Giá tạm như app (anh 23/12: web chưa public nên cứ hiện).
+- Ô Bạn có muốn thêm người kèm (23/12/2026): hiện các cách mua Mentor như popup Mua thêm của app (thanh `data-pl="adm"` Theo ngày / Theo tháng, nút − + đổi số lượng), dựng ở `R.addons.forEach` trong `site.js`; tên, dòng lợi ích, giá từ `goal.D.MENTOR_UNITS`. Giá tạm trong admin app (`tam`) thì web gắn nhãn Giá tạm như app (anh 23/12: web chưa public nên cứ hiện).
 - Nút chữ i cạnh Bạn có muốn thêm người kèm (23/12/2026): popup `data-adtip-pop` do `plannerBlock` dựng (`TIPS`, `TT`), mở đóng ở khối Nút chữ i trong `site.js`. Chữ lấy từ app (`addons[].tips`, `text.tip*`, `sync-from-app.js` điền sẵn số phút, hạn dùng, giờ Mentor), sửa ở admin app › Trang chọn lộ trình.
 - HTML `plannerBlock`, chữ `PL_TX`, dữ liệu `planData` trong `render.js`; hành vi ở khối `data-planner` trong `site.js`; công thức `assets/js/goal-calc.js` CHÉP NGUYÊN từ app khi đồng bộ (sai thì sửa ở app).
 - **Kiểm tra trình độ là popup ngay trên web** (anh chốt 22/12/2026, không mở app): `levelTest` trong `site.js`, khung `[data-pt]`, chữ `pt*`. Đề ở `assets/data/kiem-tra-trinh-do.json` (sinh từ admin app, chỉ tải khi mở bài), xếp bậc bằng `App.goalTestLevel` chung với app. Làm xong tự đóng, ô trình độ đổi và sáng một lần, các câu khác giữ nguyên. Bài dở và kết quả nhớ theo kỳ thi trong phiên (`sessionStorage`, khóa `itts-web-test`).
