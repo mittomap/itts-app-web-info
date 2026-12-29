@@ -77,24 +77,24 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-259247c2.mp4",
-    "bia": "toeic-ngang-259247c2.webp",
-    "biaNho": "toeic-ngang-259247c2-nho.webp",
+    "tep": "toeic-ngang-fd52947d.mp4",
+    "bia": "toeic-ngang-fd52947d.webp",
+    "biaNho": "toeic-ngang-fd52947d-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2332,
-    "ngay": "2026-12-28"
+    "kb": 2325,
+    "ngay": "2026-12-29"
    },
    "doc": {
-    "tep": "toeic-doc-6857ce6f.mp4",
-    "bia": "toeic-doc-6857ce6f.webp",
-    "biaNho": "toeic-doc-6857ce6f-nho.webp",
+    "tep": "toeic-doc-da69c9e7.mp4",
+    "bia": "toeic-doc-da69c9e7.webp",
+    "biaNho": "toeic-doc-da69c9e7-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3281,
-    "ngay": "2026-12-28"
+    "kb": 3276,
+    "ngay": "2026-12-29"
    }
   },
   "trang-chu": {
@@ -113,24 +113,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-fa3769d3.mp4",
-    "bia": "trang-chu-ngang-fa3769d3.webp",
-    "biaNho": "trang-chu-ngang-fa3769d3-nho.webp",
+    "tep": "trang-chu-ngang-7a079fb9.mp4",
+    "bia": "trang-chu-ngang-7a079fb9.webp",
+    "biaNho": "trang-chu-ngang-7a079fb9-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 5157,
-    "ngay": "2026-12-28"
+    "kb": 5139,
+    "ngay": "2026-12-29"
    },
    "doc": {
-    "tep": "trang-chu-doc-3d910d12.mp4",
-    "bia": "trang-chu-doc-3d910d12.webp",
-    "biaNho": "trang-chu-doc-3d910d12-nho.webp",
+    "tep": "trang-chu-doc-47081670.mp4",
+    "bia": "trang-chu-doc-47081670.webp",
+    "biaNho": "trang-chu-doc-47081670-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 68.3,
-    "kb": 4969,
-    "ngay": "2026-12-28"
+    "kb": 4959,
+    "ngay": "2026-12-29"
    }
   },
   "vstep": {
@@ -243,24 +243,24 @@
     "Nhập mã, tạo tài khoản, vào học"
    ],
    "ngang": {
-    "tep": "nhan-voucher-ngang-ab001042.mp4",
-    "bia": "nhan-voucher-ngang-ab001042.webp",
-    "biaNho": "nhan-voucher-ngang-ab001042-nho.webp",
+    "tep": "nhan-voucher-ngang-846c7826.mp4",
+    "bia": "nhan-voucher-ngang-846c7826.webp",
+    "biaNho": "nhan-voucher-ngang-846c7826-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 47.5,
-    "kb": 2690,
-    "ngay": "2026-12-28"
+    "kb": 2697,
+    "ngay": "2026-12-29"
    },
    "doc": {
-    "tep": "nhan-voucher-doc-50ff1532.mp4",
-    "bia": "nhan-voucher-doc-50ff1532.webp",
-    "biaNho": "nhan-voucher-doc-50ff1532-nho.webp",
+    "tep": "nhan-voucher-doc-0d7c4f94.mp4",
+    "bia": "nhan-voucher-doc-0d7c4f94.webp",
+    "biaNho": "nhan-voucher-doc-0d7c4f94-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 50.6,
     "kb": 3344,
-    "ngay": "2026-12-28"
+    "ngay": "2026-12-29"
    }
   }
  },
