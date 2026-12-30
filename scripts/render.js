@@ -1300,7 +1300,12 @@ ${lanEnd(ex)}`;
     pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}sitemap.xml\n`;
     setVars(''); policyVars(); PRE = site;
     const policies = { date: NGAY(), pages: POLICIES().map((x) => ({ slug: x.slug, name: x.name, h1: x.h1, html: policyBody(x.body).replace(/href="\.\.\//g, 'href="' + site) })) };
-    return { pages, policies, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
+    /* Chữ chân trang cho app (build.js ghi assets/data/chan-trang.json; app: next/man/nen/ChanTrang.tsx) và trang nhận voucher (tai-tro-dung.js). Đổi mục ở chân trang trên thì đổi cả đây */
+    const tho = (x) => fill(x).replace(/\*+/g, ''), F0 = C.footer || {};
+    const chan = { about: tho(F0.about), legal: tho(F0.legal), biz: tho(F0.biz), colCourses: tho(U('footer.colCourses', 'Khóa học')), colContact: tho(U('footer.colContact', 'Liên hệ')), colPolicy: tho(U('policies.nav', 'Chính sách')),
+      exams: EXS.map((x) => ({ ex: x, slug: x.toLowerCase(), name: `${NV[x.toLowerCase()] || 'Luyện thi ' + x} ${MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', ')}` })), policies: POLICIES().map((x) => ({ slug: x.slug, name: tho(x.name) })) };
+    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')])];
+    return { pages, policies, chan, lienHe, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
   render.LAN_STYLE = LAN_STYLE; render.LAN_STYLE_D = LAN_STYLE_D; render.LAN_DEF = LAN_DEF;
