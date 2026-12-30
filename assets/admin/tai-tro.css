@@ -100,4 +100,13 @@
   .afa-end{margin-left:0}.afa-dl>div{grid-template-columns:112px minmax(0,1fr)}.dlg .tt-newp{grid-template-columns:1fr}
 }
 .dlg .field,.dlg .tt-rad,.dlg .afa-ck{text-align:left}.dlg .btn.b-r{background:var(--red);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--redD)}
-@media (max-width:700px){.tt-ppl>li .ad-ra{justify-content:flex-start}.tt-tb td[data-l="Câu lạc bộ"] small,.tt-tb td[data-l="Câu lạc bộ"],.tt-tb td[data-l="Trưởng nhóm"]{font-size:14px;color:var(--mute)}}
+@media (max-width:700px){.tt-ppl>li .ad-ra{justify-content:flex-start}.tt-tb td[data-l="Câu lạc bộ"] small,.tt-tb td[data-l="Câu lạc bộ"],.tt-tb td[data-l="Người lấy mã"]{font-size:14px;color:var(--mute)}}
+/* Gói học: add-on và giá trị từng món (30/12/2026) */
+.afa-cs>.tt-col.tt-ad{gap:8px}.tt-dan{margin-bottom:16px!important}
+.tt-ad>div{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:12px;align-items:center;font-size:14.5px}
+.tt-adh{font-size:13px!important;color:var(--mute)}.tt-ad .ad-in{min-width:0;width:100%}.tt-ad .afa-num .ad-in{width:84px}
+.tt-tong{font-weight:600;font-size:15px}
+.tt-h3{font-size:14px;color:var(--mute);margin:4px 0 0;text-align:left;width:100%}.dlg.tt-md .afa-dl{width:100%;max-width:none}
+.tt-gia>div{grid-template-columns:minmax(0,1fr) auto}.tt-gia dt{color:var(--ink)}.tt-gia dd{white-space:nowrap}.tt-gia .t{font-weight:700;border-bottom:0}
+.tt-md{max-width:560px}
+@media (max-width:700px){.tt-ad>div{grid-template-columns:minmax(0,1fr) 116px 104px;gap:8px}.tt-ad .afa-num{gap:5px}.tt-ad .afa-num .ad-in{width:62px}.tt-gia>div{grid-template-columns:minmax(0,1fr) auto}.tt-tb td[data-l="Gói học"]{font-size:14px}}

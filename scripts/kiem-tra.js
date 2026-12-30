@@ -45,6 +45,7 @@ srv.listen(0, async () => {
     check(!thua.length, 'số đề ghi trên web không nhiều hơn số đề app đang có' + (thua.length ? ': ' + thua.join('; ') : '')); }
   check(dl.status === 0, 'đo lường (GTM, GA4) khớp với nút, form của web');
   /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
+  fail += require('./kiem-tra-an.js').run(console.log).fail; /* kỳ thi đang ẩn, đang hiện ở app: web theo đủ mọi chỗ */
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
   /* 7 trang chính sách khớp app (docs/chinh-sach.md) */
   fail += require('./kiem-tra-chinh-sach.js').run(console.log, require('path').join(__dirname, '../../itts-appweb')).fail;

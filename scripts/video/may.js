@@ -73,7 +73,7 @@ async function chayCanh(browser, o) {
     await p.goto(o.goc + '/__san-khau');
     await p.clock.pauseAt(new Date(NQ.getTime() + 6e4));
     const S = (f, a) => p.evaluate(f, a);
-    await S(() => document.fonts.ready.then(() => Promise.all(['600 27px Lexend', '700 27px Lexend'].map((x) => document.fonts.load(x, 'ăơạ a')))));
+    await S(() => document.fonts.ready.then(() => Promise.all(['500 27px Plus Jakarta Sans', '700 27px Plus Jakarta Sans'].map((x) => document.fonts.load(x, 'ăơạ a')))));
     if (ra) {
       ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-vf', `scale=${kho === 'ngang' ? '1600:900:flags=lanczos:' : ''}out_color_matrix=bt709:out_range=tv,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-g', '150', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-video_track_timescale', '15360', '-an', ra], { stdio: ['pipe', 'inherit', 'inherit'] });
       ff.xong = new Promise((ok, ko) => { ff.on('close', (c) => (c ? ko(new Error('ffmpeg lỗi ' + c)) : ok())); ff.on('error', ko); }); ff.xong.catch(() => {}); ff.stdin.on('error', () => {}); ff.setMaxListeners(0); ff.stdin.setMaxListeners(0);
@@ -101,7 +101,7 @@ async function chayCanh(browser, o) {
     } else {
       /* ---- Mở app ---- */
       await S((k) => SK.khoi(k), { kho, rong: K.rong, cao: K.cao });
-      await S((v) => { localStorage.clear(); sessionStorage.clear(); if (v === 'khach') sessionStorage.setItem('itts-login', ''); }, canh.vai);
+      await S((v) => { localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('itts-nhu-hv', '1'); /* như học viên: không hiện kỳ thi đang ẩn */ if (v === 'khach') sessionStorage.setItem('itts-login', ''); }, canh.vai);
       let lanMo = 0;
       const mo = async (duong) => { await S((u) => new Promise((ok) => { const f = document.querySelector('#app'); f.onload = () => ok(); f.src = u; }), /^\/[a-z]/.test(duong) ? duong : '/' + (canh.trang || 'index.html') + '?q=' + (++lanMo) + duong);
         for (let i = 0; i < 40; i++) { await khung(true); if (i % 4 === 0) await new Promise((r) => setTimeout(r, 25)); } await S(() => document.querySelector('#app').contentDocument.fonts.ready.then(() => 1)); };
