@@ -431,13 +431,13 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 .mqh-zc-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap}
 #mq-zslot>:not(.mqh-zcall){position:relative;z-index:1}
 @media (max-width:640px){.mqs-main .mqh-zslot{min-height:0;aspect-ratio:4/3}.mqh-zc-pic.be svg{width:56px;height:56px}.mqh-zcall b{font-size:17px}.mqh-zcall{padding-bottom:52px}.mqh-zc-bar{bottom:10px}}
-.mqh-zoff .mqh-zc-pic.mqh-zart{background:radial-gradient(circle at 50% 38%,#FFF3E8 0,#FDE7E4 60%,#F8DCD8 100%);place-items:end center;box-shadow:0 0 0 4px rgba(255,255,255,.08)}
-.mqh-zoff.pz .mqh-zc-pic img{filter:grayscale(.85);opacity:.75}
+/* Màn chờ chỉ có chữ (bỏ hình nhân vật, anh 30/12/2026): đệm trên dưới bằng nhau để chữ nằm đúng giữa khung */
+.mqh-zoff .mqh-zcall{padding:56px 20px}
 .mqh-zoff .mqh-zcall small{max-width:440px;line-height:1.5}
 .mqh-zoff .mqh-zrow{margin-top:10px;justify-content:center}
 .mqh-zoff.err .mqh-zcall small{color:#FFD0C7}
 .mqh-zdev .mqc-dev{margin:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
-@media (max-width:640px){.mqh-zoff .mqh-zcall{position:relative;inset:auto;padding:24px 16px}.mqh-zoff .mqh-zc-bar{display:none}.mqh-zoff .mqh-zcall small{font-size:13px}}
+@media (max-width:640px){.mqh-zoff .mqh-zcall{position:relative;inset:auto;height:100%;min-height:200px;padding:24px 16px}.mqh-zoff .mqh-zc-bar{display:none}.mqh-zoff .mqh-zcall small{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.mqh-zc-ring,.mqh-zc-dots i{animation:none}}
 /* Dải Hàng chờ neo trên video (16/12/2026): một dòng gọn, bấm để mở đủ */.mqs-qs-av .mp-av{width:28px;height:28px;font-size:11px;margin-left:-6px;box-shadow:0 0 0 2px var(--card)}.mqs-qs-av .mp-av:first-child{margin-left:0}.mqs-qs-t b{display:inline-block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 @media (max-width:640px){.mqs-qs-t b{max-width:8em}.mqs-qs-av .mp-av:not(.first){display:none}}
