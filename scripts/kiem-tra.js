@@ -202,6 +202,8 @@ srv.listen(0, async () => {
   fail += (await require('./kiem-tra-cot.js').run(b, B.replace(/\/$/, ''))).fail;
   /* Khối thẳng trục, nhãn sát nút, thẻ không rỗng, một kiểu canh lề (scripts/kiem-tra-can-doi.js) */
   fail += (await require('./kiem-tra-can-doi.js').run(b, B.replace(/\/$/, ''))).fail;
+  /* Tư vấn lộ trình vừa một khung hình, 5 cỡ màn (scripts/kiem-tra-khung.js) */
+  fail += (await require('./kiem-tra-khung.js').run(b, B.replace(/\/$/, ''))).fail;
   /* Chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn (scripts/kiem-tra-ngat-dong.js) */
   fail += (await require('./kiem-tra-ngat-dong.js').run(b, B.replace(/\/$/, ''))).fail;
   /* Cách bán: gói chung kỳ thi, chiến dịch ưu đãi theo ngày, Mentor, học 1-1 (scripts/kiem-tra-ban.js) */

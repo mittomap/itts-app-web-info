@@ -59,6 +59,8 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 
 ## Tư vấn lộ trình theo mục tiêu (22/12/2026)
 
+> **Một khung hình (anh, 30/12/2026):** ở mức thu phóng 100%, mọi màn tư vấn vừa đúng một khung hình, máy tính lẫn điện thoại. Máy tính: hàng câu trả lời ở trên, kết quả chia bốn thẻ Gợi ý, Tốc độ, Chi tiết, Học phí (`data-pltab`), giá và nút chính (`.pl-mua`) luôn đứng yên. Điện thoại: hỏi từng câu (`data-cau`), nút Câu trước, Câu tiếp (`cauTruoc`, `cauTiep`). Tư vấn không chọn Mentor, chỉ có một dòng dẫn xuống Học phí. Mã: khối "Tư vấn lộ trình vừa một khung hình" cuối `site.js`, `site.css`. Kiểm: `scripts/kiem-tra-khung.js`.
+
 - Ô Bạn có muốn thêm người kèm (23/12/2026): hiện các cách mua Mentor như popup Mua thêm của app (thanh `data-pl="adm"` Theo ngày / Theo tháng, nút − + đổi số lượng), dựng ở `R.addons.forEach` trong `site.js`; tên, dòng lợi ích, giá từ `goal.D.MENTOR_UNITS`. Giá tạm trong admin app (`tam`) thì web gắn nhãn Giá tạm như app (anh 23/12: web chưa public nên cứ hiện).
 - Nút chữ i cạnh Bạn có muốn thêm người kèm (23/12/2026): popup `data-adtip-pop` do `plannerBlock` dựng (`TIPS`, `TT`), mở đóng ở khối Nút chữ i trong `site.js`. Chữ lấy từ app (`addons[].tips`, `text.tip*`, `sync-from-app.js` điền sẵn số phút, hạn dùng, giờ Mentor), sửa ở admin app › Trang chọn lộ trình.
 - HTML `plannerBlock`, chữ `PL_TX`, dữ liệu `planData` trong `render.js`; hành vi ở khối `data-planner` trong `site.js`; công thức `assets/js/goal-calc.js` CHÉP NGUYÊN từ app khi đồng bộ (sai thì sửa ở app).

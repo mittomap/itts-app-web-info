@@ -39,6 +39,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 | `assets/js/o-chon.js`, phần giữa `o-chon:dau` và `o-chon:cuoi` trong `site.css` | CHÉP từ app bởi `sync-from-app.js` (sửa ở repo app): danh sách xổ xuống của mọi thẻ `<select>` trên web và Quản trị web. Luật: docs/10 mục 67 repo app |
 | `scripts/kiem-tra-ngat-dong.js` | Đo chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn ở 12 trang, 4 cỡ màn (`kiem-tra.js` tự gọi, ~30 giây). Không dùng `text-wrap` cho chữ canh trái |
 | `scripts/kiem-tra-cot.js` | Đo khối nhiều cột trống lệch một bên, phần dính bị che hay cắt đáy (`kiem-tra.js` tự gọi; luật ở `trang-ban-hang.md`) |
+| `scripts/kiem-tra-khung.js` | Tư vấn lộ trình vừa một khung hình ở 5 cỡ màn, giá và nút chính luôn thấy (docs/10 mục 71 repo app) |
 | `scripts/kiem-tra-can-doi.js` | Đo khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề ở mọi trang, 3 cỡ máy tính (`kiem-tra.js` tự gọi, ~15 giây; docs/10 mục 66 repo app). Chỗ chờ thay ghi `cho: 1` trong `BO_QUA`, thay xong thì xóa dòng |
 | `scripts/viec-kem-theo.js` | In việc kèm theo (theo `docs/checklist-dong-bo.md`) từ các file vừa đổi so với `origin/main` |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`, gồm `web_tt_`); kiểm sức khỏe hằng ngày (chỉ đọc) |
