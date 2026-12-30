@@ -444,9 +444,9 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     /* Mentor 1-1 (theo ngày, tháng, buổi) và Giáo viên 1-1 (theo buổi), anh chốt 30/12/2026. Dữ liệu: A.TUTOR, A.MENTOR_UNITS của app (admin app › Bán hàng › Bảng giá). Cùng khung, cùng cách tính với app (App.k1Html, goal-calc.js: build.js đưa qua env.k1, khung xem trước lấy từ window.App).
        site.js đổi lựa chọn, kéo thanh tại chỗ; nút là nhắn tư vấn viên, chưa thanh toán trên web. Giá Mentor thật, không nhắc gói app */
     const K1 = env.k1 || (typeof window !== 'undefined' && window.App) || {}, tutorOf = (exs) => (BAN.tutor && K1.k1On ? BAN.tutor.exs.filter((e) => exs.includes(e)) : []);
-    const k1Opt = (L) => ({ exs: L, h: 'h3', nut: 'btn b-f', icon: ic('chat', 18), dau: TAM(BAN.tutor), sao: BTX.moStar || '', han: BAN.hanMentor || 6, mu: BAN.units || {}, phong: D.mentorRoom, cs: PRE + 'chinh-sach-cung-cap-dich-vu/', csH: PRE + 'chinh-sach-hoan-tien/' });
+    const k1Opt = (L) => ({ exs: L, h: 'h3', nut: 'btn b-f', icon: ic('chat', 18), canApp: HP('k1App', 'Cần có gói app còn hạn.'), dau: TAM(BAN.tutor), sao: BTX.moStar || '', han: BAN.hanMentor || 6, mu: BAN.units || {}, phong: D.mentorRoom, cs: PRE + 'chinh-sach-cung-cap-dich-vu/', csH: PRE + 'chinh-sach-hoan-tien/' });
     const tutorBlock = (ex) => { const X = BAN.tutor, L = tutorOf(ex ? [ex] : EXS); if (!L.length) return ''; const o = k1Opt(L);
-      return `<div class="card k1 rv" id="mentor-giao-vien" data-k1goc data-zalo="${zalo}"><script type="application/json" data-k1-data>${JSON.stringify({ T: X, o }).replace(/</g, '\\u003c')}</script><div class="k1-o" data-k1-o>${K1.k1Html(X, { ex: L[0], lv: 'B1' }, o)}</div></div>`; };
+      return `<div class="card k1 rv" id="mentor-giao-vien" data-k1goc data-zalo="${zalo}"><span class="k1-neo" id="hoc-cung-mentor"></span><span class="k1-neo" id="giao-vien-1-1"></span><script type="application/json" data-k1-data>${JSON.stringify({ T: X, o }).replace(/</g, '\\u003c')}</script><div class="k1-o" data-k1-o>${K1.k1Html(X, { ex: L[0], lv: 'B1' }, o)}</div></div>`; };
     /* Khối Học phí gọn (anh chốt 22/12/2026): giá một tháng, nút sang phần Chọn lộ trình để biết cần mấy tháng. Không bảng so sánh, không giục mua dài.
        Tự chọn số tháng thì mở popup (thanh trượt nằm trong đó). Landing Học phí (noBuy) có thẻ thanh trượt ở đầu trang nên chỉ in phần Gói học có gì. */
     const moPlans = (noBuy) => { const s = SEC['hoc-phi'] || {}, ex = VARS.ex || '', G = moGroups(ex ? [ex] : PG === 'home' ? EXS : BASE), pl = on('lap-lo-trinh') && GO, soon = G.every((g) => g.exs.every((e) => byOpen(e)));
@@ -777,7 +777,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 
     /* ---------- Khung trang ---------- */
     const NV = C.nav || {};
-    const NAV = [...EXS.map((e) => { const k = e.toLowerCase(); return [k + '/', NV[k] || 'Luyện thi ' + e, k, 'nav.' + k]; }), ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'], ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
+    const NAV = [...EXS.map((e) => { const k = e.toLowerCase(); return [k + '/', NV[k] || 'Luyện thi ' + e, k, 'nav.' + k]; }), ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'],
+      /* Hai mục nhảy tới khối Mentor, Giáo viên 1-1 ở Học phí, chọn sẵn đúng người (site.js); cùng tên với thanh trên của app (anh 30/12/2026) */
+      ...[['#hoc-cung-mentor', 'mentor', 'mentor'], ['#giao-vien-1-1', 'teacher', 'gv']].filter((x) => tutorOf(EXS).some((e) => (x[2] === 'gv' ? K1.k1Goi(BAN.tutor, e, 'gv').length : K1.k1Cach(BAN.tutor, { ex: e, ai: 'mentor' }, k1Opt([e])).length))).map((x) => [x[0], NV[x[1]], null, 'nav.' + x[1], 'hoc-phi']), ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
     /* Mã đo lường chỉ nhận đúng dạng của từng hãng: dán nhầm, dán cả đoạn mã thì bỏ qua, không để chữ lạ lọt vào thẻ script của mọi trang */
     const okId = (v, re) => { v = String(v || '').trim(); return re.test(v) ? v : ''; }, A0 = C.analytics || {};
     const A = Object.assign({}, A0, { ga4: okId(A0.ga4, /^G-[A-Z0-9]+$/i), googleAds: okId(A0.googleAds, /^AW-\d+$/i), googleAdsLead: okId(A0.googleAdsLead, /^AW-\d+\/[\w-]+$/i), metaPixel: okId(A0.metaPixel, /^\d{5,20}$/), tiktokPixel: okId(A0.tiktokPixel, /^[A-Z0-9]{8,40}$/i) });
@@ -823,7 +825,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       }).join('');
       /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và giấy ấm (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
       /* Landing: câu hỏi đáp, nút dùng chung có thể trỏ tới khối trang này không có (#lap-lo-trinh, #hoc-phi) hoặc trang kỳ thi (toeic/): đưa sang đúng trang */
-      if (lean) body = body.replace(/href="(vstep|aptis|toeic)\//g, (m, e) => `href="${pre}${e}/`).replace(/href="#(lap-lo-trinh|hoc-phi|khoa-hoc|lam-thu)"/g, (m, k) => (body.includes(`id="${k}"`) ? m : `href="${pre}${exam ? exam.toLowerCase() + '/' : ''}#${k}"`));
+      if (lean) body = body.replace(/href="(vstep|aptis|toeic)\//g, (m, e) => `href="${pre}${e}/`).replace(/href="#(lap-lo-trinh|hoc-phi|khoa-hoc|lam-thu|hoc-cung-mentor|giao-vien-1-1)"/g, (m, k) => (body.includes(`id="${k}"`) ? m : `href="${pre}${exam ? exam.toLowerCase() + '/' : ''}#${k}"`));
       let tn = 0; body = body.replace(/<section class="sec(?=[ "])([^"]*)"/g, (m, c) => (/tone-dark/.test(c) ? (tn = 0, m) : /lan-last/.test(c) ? m : `<section class="sec t${tn++ % 2}${c}"`));
       return `<!DOCTYPE html>
 <html lang="vi" data-bd="${DEF}" data-bd-def="${DEF}"${S.rememberBuddy === false ? ' data-bd-nosave' : ''}>
