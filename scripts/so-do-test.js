@@ -77,7 +77,7 @@ function kiem() {
     if (/đã (xóa|bỏ|gỡ|đổi)|không còn|trước đây|thay (bằng|bộ cũ)|SINH RA|sinh ra|\/mnt\/project-files|thì xóa|kho file dự án/i.test(l) || (!coKia() && (APP ? /\bweb\b/i : /\bapp\b/i).test(l))) return;
     for (const m of l.matchAll(/`((?:[\w.-]+\/)*[\w-]+\.(?:js|ts|tsx|mjs|cjs|md|css|html|yml|sh|py|gs|json|sql))`/g)) if (!ten.has(path.basename(m[1])) && !(/^(index|admin|mentor|404|dev)\.html$/.test(m[1])) /* trang bản tĩnh do scripts/khung.js dựng, không nằm trong git; repo web cũng nhắc tên */ && !/^(00N|NNN)_/.test(path.basename(m[1]))) mat.push(`${f}:${i + 1} ${m[1]}`); }); });
   /* Hàm A.ten viết trong bản đồ phải còn trong mã app; bảng trong docs/00 phải đủ ô */
-  if (APP) { const ma = files.filter((f) => /^(src|next\/(man|lib|khach)|scripts\/apps-script)\//.test(f) && /\.(js|ts|tsx|gs)$/.test(f) && !/data\/(sessions-|mock-|guidebook-shots|chu-cu)|man-qt/.test(f)).map(doc).join('\n'), con = new Set(ma.match(/[A-Za-z_$][\w$]*/g));
+  if (APP) { const ma = files.filter((f) => /^(src|next\/(man|lib|khach)|scripts\/apps-script)\//.test(f) && /\.(js|ts|tsx|gs)$/.test(f) && !/data\/(sessions-|mock-|chu-cu)|man-qt/.test(f)).map(doc).join('\n'), con = new Set(ma.match(/[A-Za-z_$][\w$]*/g));
     LUONG.forEach((f) => doc(f).split('\n').forEach((l, i) => { if (/đã (xóa|bỏ|gỡ)|không còn|trước đây/i.test(l)) return; for (const m of l.matchAll(/`A\.([A-Za-z]\w{2,})/g)) if (!con.has(m[1])) mat.push(`${f}:${i + 1} A.${m[1]} (không còn trong mã)`); })); }
   { let n = 0; doc('docs/00-so-do-tri-thuc.md').split('\n').forEach((l, i) => { if (!/^\|/.test(l)) { n = 0; return; } const o = l.split(/(?<!\\)\|/).length; if (!n) n = o; else if (o !== n) mat.push(`docs/00-so-do-tri-thuc.md:${i + 1} hàng này thừa hoặc thiếu ô, bảng bị vỡ`); }); }
   return { thieu: [...thieu, ...trang], mat: [...new Set(mat)] };
@@ -92,7 +92,7 @@ function lienKet() {
   const muc = (f, l, i) => { for (const m of l.matchAll(/docs\/(\d\d)(?:-[\w-]+)?(?:\.md)?`? *\(?mục (\d+[a-z]?)(?![\w/])/g)) { if (M[m[1]] && M[m[1]].has(m[2])) continue;
     const sangKia = !M[m[1]] || (APP ? /repo web|\[web\]/i : /repo app|\[app\]/i).test(l); if (sangKia && (!K || (K[m[1]] && K[m[1]].has(m[2])))) continue; sai.push(`${f}:${i + 1} ${m[0]} (không có mục này)`); } };
   files.filter((f) => /\.md$/.test(f)).forEach((f) => { let khoi = false; doc(f).split('\n').forEach((l, i) => { if (/^\s*```/.test(l)) khoi = !khoi; if (!khoi) for (const m of l.replace(/`[^`]*`/g, '').matchAll(/\]\((?!https?:|#|mailto:|\/)([^)\s]+)\)/g)) { const p = decodeURI(m[1].split('#')[0]); if (p && !/^cmsg_/.test(p) && !/^(\.\/)?(index|admin|mentor|dev|404)\.html$/.test(p) && !fs.existsSync(path.join(ROOT, path.dirname(f), p))) sai.push(`${f}:${i + 1} link ${m[1]} (không có file)`); } muc(f, l, i); }); });
-  files.filter((f) => /^(src|scripts|next|server|assets\/(js|css|admin))\/.*\.(js|ts|tsx|css|sh|py|mjs|gs)$/.test(f) && !/data\/(sessions-|mock-|guidebook-shots)|man-(react|sau|qt)\.js|so-do-test/.test(f)).forEach((f) => { const s = doc(f); if (/docs\/\d\d/.test(s)) s.split('\n').forEach((l, i) => muc(f, l, i)); });
+  files.filter((f) => /^(src|scripts|next|server|assets\/(js|css|admin))\/.*\.(js|ts|tsx|css|sh|py|mjs|gs)$/.test(f) && !/data\/(sessions-|mock-)|man-(react|sau|qt)\.js|so-do-test/.test(f)).forEach((f) => { const s = doc(f); if (/docs\/\d\d/.test(s)) s.split('\n').forEach((l, i) => muc(f, l, i)); });
   return [...new Set(sai)];
 }
 

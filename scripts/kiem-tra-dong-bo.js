@@ -28,12 +28,12 @@ async function run(log = console.log) {
   const ND = json('src/noi-dung.json', {}), appUrl = String((ND.settings || {}).appUrl || '').replace(/\/?$/, '/');
   const TRANG = ['index.html', 'vstep', 'aptis', 'toeic', ...require('./chinh-sach-ds.js').slugs(), 'thanh-vien-dac-biet', 'landing'].flatMap((d) => { const f = path.join(ROOT, d); return /\.html$/.test(d) ? [f] : di(f).filter((x) => /\.html$/.test(x)); }).filter((f) => fs.existsSync(f));
   const gomLink = '/mnt/project-files/trang-link/index.html', gom = fs.existsSync(gomLink) ? fs.readFileSync(gomLink, 'utf8') : '';
-  { const D = new Map(), them = (h, noi) => { const x = h.replace(/&amp;/g, '&').replace(/[?&].*$/, ''); if (/^#\/[\w\/-]+$/.test(x) && !/^#\/(admin|mentor|huong-dan)(\/|$)/.test(x)) D.set(x, (D.get(x) || new Set()).add(noi)); };
+  { const D = new Map(), them = (h, noi) => { const x = h.replace(/&amp;/g, '&').replace(/[?&].*$/, ''); if (/^#\/[\w\/-]+$/.test(x) && !/^#\/(admin|mentor)(\/|$)/.test(x)) D.set(x, (D.get(x) || new Set()).add(noi)); };
     const sangApp = new RegExp(appUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:index\\.html)?((?:#\\/)?[\\w\\/-]*)', 'g');
     TRANG.forEach((f) => { for (const m of fs.readFileSync(f, 'utf8').matchAll(sangApp)) if (m[1]) them(m[1].replace(/^(?!#)\/?/, '#/'), path.relative(ROOT, f)); });
     ['scripts/sync-from-app.js', 'scripts/record-clips.js', 'assets/js/site.js', 'src/noi-dung.json', ...di(path.join(ROOT, 'video/canh')).map((f) => path.relative(ROOT, f))].forEach((f) => { if (!fs.existsSync(path.join(ROOT, f))) return;
       for (const m of doc(f).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/['"](#\/[a-z0-9][\w\/-]*)['"]/g)) them(m[1], f); });
-    for (const m of gom.matchAll(/A\+'(#?\/?[\w\/-]*)'/g)) if (m[1] && !/^huong-dan/.test(m[1])) them(m[1].replace(/^(?!#)\/?/, '#/'), 'trang gom link');
+    for (const m of gom.matchAll(/A\+'(#?\/?[\w\/-]*)'/g)) if (m[1]) them(m[1].replace(/^(?!#)\/?/, '#/'), 'trang gom link');
     const TY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
     /* kỳ thi app đang ẩn: khách không mở được là đúng, link giữ tới lúc mở lại */
     (json('src/app-data.json', {}).examsOff || []).forEach((e) => { for (const k of [...D.keys()]) if (k.includes(e.toLowerCase())) D.delete(k); });

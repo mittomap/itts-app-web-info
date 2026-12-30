@@ -23,7 +23,7 @@
 | Bạn cần đạt mức nào và khi nào thi? | Bạn cần mức nào, bao giờ thi? |
 | Mỗi bài có nhiều phần ngắn, bạn học lần lượt | Một bài học có gì? |
 | 4 khó khăn khi tự luyện thi và cách app giúp bạn | Tự luyện thi, bạn hay kẹt ở đâu? |
-| Khi quên cách dùng, bạn mở Sổ tay | Không rõ nút nào thì mở Sổ tay |
+| Khi quên cách dùng, bạn hỏi trợ lý | Không rõ chỗ nào thì hỏi bé |
 | Tự học nhưng vẫn có người để hỏi | Có Mentor để hỏi bài |
 | Chưa biết nên học thế nào? Bạn cứ hỏi tư vấn viên. | Hỏi tư vấn viên |
 
