@@ -29,7 +29,7 @@
 
 ```bash
 node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu   # lấy dữ liệu từ app (bỏ --chi-du-lieu để chụp lại ảnh); repo app đặt cạnh repo này
-node scripts/build.js                                         # dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
+npm run build                                                 # (tải video rồi build.js; chạy build.js không thôi trên máy mới thì trang mất khối video) dựng mọi trang + quan-tri/ (sau mọi sửa render.js, noi-dung.json, assets/)
 node scripts/video/dung.js ../itts-appweb                      # quay lại cảnh video giới thiệu nào đã đổi (docs/video.md; mỗi đêm video.yml tự chạy)
 node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (đối chiếu đo lường + SEO/og/sitemap/liên hệ qua kiem-tra-seo.js + mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
 node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
