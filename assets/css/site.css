@@ -2081,3 +2081,5 @@ select:disabled{cursor:default}
 .planner.cho{grid-template-columns:minmax(0,1fr)}.planner.cho .pl-out{display:none}.planner.cho .pl-in{border:0;position:static}
 .pl-cho{margin:0;font-size:15px;color:var(--ink2)}.pl-cho[hidden]{display:none}
 @media (min-width:861px){.planner.cho .pl-in{display:block;columns:2;column-gap:clamp(40px,5vw,72px)}.planner.cho .pl-in>*{break-inside:avoid;margin-bottom:18px}.planner.cho .pl-when{break-before:column}.planner.cho .pl-in>.pl-cho{margin:0}}
+/* Thẻ học phí, từ tiêu đề tới nút và ghi chú, gọn trong một màn máy tính (anh, 30/12/2026): Bao gồm ít xuống dòng */
+@media (min-width:901px){.k1-t:has(.k1-g) .k1-ck:has(.k1-co li:nth-child(3)){grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}.k1-t:has(.k1-g) .k1-ck li{line-height:1.4;padding-left:20px;font-size:13.5px}.k1-t:has(.k1-g){gap:16px 22px}.k1-g button{padding-top:8px;padding-bottom:8px}}
