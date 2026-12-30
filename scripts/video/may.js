@@ -217,7 +217,7 @@ async function chayCanh(browser, o) {
 
 /* Lộ trình mẫu của app về mức app báo Kịp, để video không hiện cảnh báo quá dày (cùng cách scripts/lo-trinh-mau.js) */
 async function loTrinhVuaSuc(F, mo, duong) {
-  for (const m of [90, 120, 150]) for (const d of [60, 90, 120, 150]) {
+  for (const m of [90, 120, 150, 180]) for (const d of [60, 90, 120, 150]) {
     await F().evaluate(([d, m]) => { const A = window.App, s = A.store.get(), t = new Date(Date.now() + d * 864e5); s.profile.examDate = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); s.plan = Object.assign({}, s.plan, { mins: m, day: '', sig: '', tasks: [] }); A.store.save(); A.rerenderView(); }, [d, m]);
     if (await F().locator('.pl-ok').count()) { await mo(duong); if (await F().locator('.pl-ok').count()) return; }
   }
