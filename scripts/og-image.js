@@ -13,7 +13,7 @@ const render = require('./render.js');
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8'));
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8'));
 const b64 = (f) => 'data:image/' + path.extname(f).slice(1) + ';base64,' + fs.readFileSync(path.join(ROOT, f)).toString('base64');
-/* Phông Lexend lấy từ assets/fonts (tự host), không gọi Google Fonts: dịch vụ ngoài đổi hay chặn thì ảnh vẫn dựng được */
+/* Phông Plus Jakarta Sans lấy từ assets/fonts (tự host), không gọi Google Fonts: dịch vụ ngoài đổi hay chặn thì ảnh vẫn dựng được */
 const FONTS = render.ogFonts((f) => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64'));
 const SHOTS = new Set(fs.readdirSync(path.join(ROOT, 'assets/img/app/dien-thoai')).filter((f) => /^[a-z-]+\.webp$/.test(f) && !/-\d+\.webp$/.test(f)).map((f) => f.replace(/\.webp$/, '')));
 const A = { D, fonts: FONTS, logo: b64('assets/img/logo.png'), logoWhite: b64('assets/img/logo-white.png'), shot: (n) => b64('assets/img/app/dien-thoai/' + (SHOTS.has(n) ? n : 'trang-chu') + '.webp') };

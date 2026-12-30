@@ -914,7 +914,7 @@
   if (!A.afi || !A.qrDraw) return;
   const F = A.afi, W = 1080, H = 1440, RED = '#E11D2A', INK = '#12151C', MUTE = '#454C5A';
   const pic = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const font = (w, s) => `${w} ${s}px Lexend, system-ui, sans-serif`;
+  const font = (w, s) => `${w} ${s}px Plus Jakarta Sans, system-ui, sans-serif`;
   /* Ngắt dòng theo bề rộng; quá số dòng thì thu nhỏ chữ dần */
   const fit = (g, text, w, size, min, maxLines, weight, maxH) => { for (let s = size; ; s -= 2) { g.font = font(weight, s); const L = []; let ln = ''; String(text).split(/[ \n]+/).forEach((x) => { const t = ln ? ln + ' ' + x : x; if (ln && g.measureText(t).width > w) { L.push(ln); ln = x; } else ln = t; }); if (ln) L.push(ln);
     if (L.length <= maxLines && (!maxH || L.length * s * 1.18 <= maxH) && L.every((l) => g.measureText(l).width <= w)) return { L, s }; if (s <= min) { if (L.length > maxLines) { L.length = maxLines; L[maxLines - 1] += '…'; } return { L, s }; } } };
@@ -925,7 +925,7 @@
     try { await Promise.all([700, 500].map((w) => document.fonts.load(font(w, 40), 'Khóa học Tiếng Việt ưđ ' + t('vcTitle') + v.khoa))); } catch (e) { /* dùng chữ hệ thống */ }
     const svg = (A.buddyArt ? A.buddyArt('happy', 220) : A.cam('happy', 220)).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
     const [logo, bud] = await Promise.all([pic((A.afi.data.root || '/') + 'assets/img/logo.png'), pic('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg))]);
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.wordSpacing = '.07em'; /* canvas không theo CSS */
     /* Nền đỏ thương hiệu, vòng bia ngắm lấy từ logo */
     const bg = c.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#E8323E'); bg.addColorStop(1, '#A3141F'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
     c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 34; [150, 260, 370, 480].forEach((r) => { c.beginPath(); c.arc(W - 90, 90, r, 0, 7); c.stroke(); });
@@ -1488,7 +1488,7 @@
     { g: 'Cài đặt', id: 'menu', name: 'Menu và chân trang', icon: 'grid', prev: 'index.html', cards: [
       { t: 'Menu', d: 'Mỗi kỳ thi là một trang riêng. Tư vấn lộ trình, Học phí, Hỏi đáp là mục nhảy tới khối trên trang đang xem, có vạch ngăn với nhóm trang; tự ẩn khi tắt khối tương ứng.', f: [...EXS.map((e) => ['nav.' + e.toLowerCase(), 'Trang ' + e, 'text']), ['nav.jumpLabel', 'Nhãn nhóm mục nhảy (menu điện thoại)', 'text'], ['nav.planner', 'Tư vấn lộ trình', 'text'], ['nav.price', 'Học phí', 'text'], ['nav.faq', 'Hỏi đáp', 'text'], ['nav.cta', 'Nút trên cùng (mở Zalo, kèm tóm tắt lựa chọn)', 'text'], ['nav.ctaLan', 'Nút trên cùng ở landing (mở popup đăng ký)', 'text']] },
       { t: 'Nút liên hệ nổi (góc phải, mọi trang)', d: 'Bấm mở bảng các kênh. Kiểu Đăng ký mở popup đăng ký; Gọi dùng hotline của app, Zalo dùng số Zalo ở Cài đặt; số ghi thống nhất kiểu Hotline 0907 345 178, Zalo 0359 253 864 ({hotline}, {zalo}); Messenger, Liên kết khác dùng đường dẫn bên dưới. Nút tự ẩn khi người xem đang ở form đăng ký cuối trang.', on: 'contactFab.on', f: [['contactFab.label', 'Chữ trên nút (máy tính)', 'text'], ['contactFab.title', 'Lời chào', 'text'], ['contactFab.sub', 'Dòng phụ (giờ trực…)', 'text'], ['contactFab.items', 'Các kênh', 'items', { title: (x) => x.h, f: [['on', 'Hiện kênh này', 'sw'], ['t', 'Kiểu', 'sel', { options: () => ({ pop: 'Đăng ký (mở popup)', zalo: 'Zalo', messenger: 'Messenger', call: 'Gọi điện', link: 'Liên kết khác' }) }], ['h', 'Tiêu đề', 'text'], ['s', 'Dòng phụ ({hotline} = số hotline)', 'text'], ['href', 'Đường dẫn (Messenger, Liên kết khác)', 'text', { mono: true, when: (x) => x.t === 'messenger' || x.t === 'link' }]], add: { on: true, t: 'link', h: '', s: '', href: '' } }]] },
-      { t: 'Chân trang', f: [['footer.about', 'Giới thiệu ngắn', 'area'], ['footer.legal', 'Ghi chú pháp lý', 'area'], ['footer.colCourses', 'Tiêu đề cột khóa học', 'text'], ['footer.appLink', 'Liên kết mở app trong cột khóa học', 'text'], ['footer.colContact', 'Tiêu đề cột liên hệ', 'text']] },
+      { t: 'Chân trang', f: [['footer.about', 'Giới thiệu ngắn', 'area'], ['footer.legal', 'Ghi chú pháp lý', 'area'], ['footer.colCourses', 'Tiêu đề cột khóa học', 'text'], ['footer.appLink', 'Liên kết mở app trong cột khóa học', 'text'], ['footer.colContact', 'Tiêu đề cột liên hệ', 'text'], ['footer.hours', 'Dòng giờ làm việc ({gio} lấy từ admin app › Thông tin trung tâm)', 'text']] },
       { t: 'Logo và biểu tượng tab', d: 'Logo hiện trên menu, chân trang và thông tin gửi Google. Biểu tượng tab hiện trên thẻ trình duyệt, khi lưu web ra màn hình điện thoại. Để trống là dùng ảnh mặc định của web.', f: [['settings.logo', 'Logo', 'photo', { up: 'logo', def: 'assets/img/logo.png', ph: 'Để trống: dùng logo mặc định', clear: 'Dùng lại logo mặc định' }], ['settings.favicon', 'Biểu tượng tab', 'photo', { up: 'icon', def: 'assets/img/favicon.png', ph: 'Để trống: dùng biểu tượng mặc định', clear: 'Dùng lại biểu tượng mặc định' }]] }
     ] },
     { g: 'Cài đặt', id: 'so-lieu', name: 'Số liệu hiển thị', icon: 'chart', prev: 'index.html', cards: [
