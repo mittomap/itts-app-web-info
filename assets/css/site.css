@@ -2095,7 +2095,7 @@ select:disabled{cursor:default}
   .pl-dau button{flex:none;border:0;border-radius:10px;background:rgba(18,21,28,.05);padding:7px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.pl-dau button.on{background:color-mix(in srgb,var(--oc,var(--ac)) 11%,var(--card));color:var(--oc,var(--ac))}
   .pl-in>:is(.field,.pl-when):not(.nay),.planner .pl-in>.pl-cho,.planner:not([data-cau=xong]) .pl-out{display:none}
   .pl-in .nay :is(.lbl,label){font-size:18px}
-  .pl-in[data-chua~=goal] [data-k=goal][aria-checked=true],.pl-in[data-chua~=when] [data-k=when][aria-checked=true]:not([data-v=date]),.pl-in[data-chua~=hpd] [data-k=hpd][aria-checked=true]{background:var(--card);color:inherit;box-shadow:none;border-color:var(--line2);font-weight:inherit}
+  .planner .pl-in.pl-in.pl-in[data-chua~=goal] [data-k=goal][aria-checked=true],.planner .pl-in.pl-in.pl-in[data-chua~=when] [data-k=when][aria-checked=true]:not([data-v=date]),.planner .pl-in.pl-in.pl-in[data-chua~=hpd] [data-k=hpd][aria-checked=true]{background:var(--card);color:inherit;box-shadow:none;border-color:var(--line2);font-weight:inherit}
   .pl-di{display:flex;justify-content:space-between;gap:10px}.pl-di .btn{min-height:44px;padding:0 16px}.pl-di [data-pl=toi]{margin-left:auto}.pl-di .btn[hidden],.planner[data-cau=xong] .pl-di{display:none}
   .planner[data-cau=xong] .pl-in{padding-bottom:4px}.pl-out{padding:8px 16px 0;gap:10px;background:none}
   .pl-out[data-the=gia]>:is(.gl-kn,.pl-top,.pl-fix,.pl-adw,.pl-dan){display:none}
@@ -2129,5 +2129,5 @@ select:disabled{cursor:default}
 @media (max-width:900px){.mo-rong .mo-xem{display:block;color:var(--redI,#B4141F);text-decoration:underline;text-underline-offset:3px;order:2;min-height:36px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer}.mo-rong.mo-du .mo-xem{display:none}.mo-rong:not(.mo-du) .k1-kh,.mo-rong:not(.mo-du) .k1-gap{display:none!important}}
 /* Ô đang chọn ở form tư vấn: ba nhóm câu, ba màu như app (docs/10 mục 77 repo app). Màu lấy từ admin app (D.tvMau), đây là màu dự phòng */
 :root{--tvM:#1D4ED8;--tvD:#7C3AED;--tvG:#15803D}
-.pl-in :is([data-k=exam],[data-k=goal],[data-plcau="0"],[data-plcau="1"]){--oc:var(--tvM)}.pl-in :is([data-k=now],.pl-lv,.pl-test,[data-plcau="2"]){--oc:var(--tvD)}.pl-in :is([data-k=when],[data-k=hpd],[data-plcau="3"],[data-plcau="4"]){--oc:var(--tvG)}
+.pl-in :is([data-k=exam],[data-k=goal],[data-plk=exam],[data-plk=goal]){--oc:var(--tvM)}.pl-in :is([data-k=now],.pl-lv,.pl-test,[data-plk=now]){--oc:var(--tvD)}.pl-in :is([data-k=when],[data-k=hpd],[data-plk=when],[data-plk=hpd]){--oc:var(--tvG)}
 .sh-seg.pl-the button[aria-checked=true]{background:var(--line);color:var(--ink)}

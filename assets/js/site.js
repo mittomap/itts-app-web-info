@@ -278,7 +278,7 @@
       Q.forEach(function (q, i) {
         q.e.classList.toggle('nay', i === cau);
         if (!roi(q) || !nhan(q)) return;
-        var b = document.createElement('button'); b.type = 'button'; b.className = i === cau ? 'on' : ''; b.textContent = nhan(q); b.setAttribute('data-plcau', i); dau.appendChild(b);
+        var b = document.createElement('button'); b.type = 'button'; b.className = i === cau ? 'on' : ''; b.textContent = nhan(q); b.setAttribute('data-plcau', i); b.setAttribute('data-plk', q.k); dau.appendChild(b);
       });
       lui.hidden = !(cau > 0 && cau < N); di.hidden = !(cau < N && roi(Q[cau]));
     };
