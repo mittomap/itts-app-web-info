@@ -34,7 +34,7 @@ Kéo `main` ngay trước khi sửa và trước khi đẩy; commit nhỏ; khôn
 
 | File chung | Luật |
 |---|---|
-| `assets/js/goal-calc.js`, `assets/js/ngat-dong.js` | CHÉP NGUYÊN từ app khi đồng bộ: sai thì sửa ở app |
+| `assets/js/goal-calc.js`, `assets/js/ngat-dong.js`, `assets/js/o-chon.js` | CHÉP NGUYÊN từ app khi đồng bộ: sai thì sửa ở app |
 | `src/noi-dung.json` | Quản trị web cũng ghi vào `main`: kéo trước, chỉ sửa đúng khóa cần, không ghi lại cả file bằng công cụ đổi định dạng |
 | `scripts/render.js`, `assets/js/site.js`, `assets/css/site.css` | Khối mới là hàm riêng, chữ lấy từ `noi-dung.json`; chỉ thêm một chỗ gọi trong `home` / `examPage` |
 | `assets/admin/admin.js` | Thêm ô cạnh ô cùng khối, không đổi `id` mục cũ |

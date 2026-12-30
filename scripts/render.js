@@ -830,6 +830,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <meta charset="utf-8">
 <script>document.documentElement.className+=' js'</script>
 <script src="${pre}assets/js/ngat-dong.js?v=${vq('assets/js/ngat-dong.js')}"></script>
+<script src="${pre}assets/js/o-chon.js?v=${vq('assets/js/o-chon.js')}"></script>
 <script>/* Cỡ hiển thị như app (admin app › Cài đặt › Cỡ hiển thị): thu cả trang bằng zoom trên màn từ 1024px, điện thoại giữ cỡ gốc. Trình duyệt đã tự thu nhỏ (outerWidth/innerWidth < 1) thì bớt phần thu của trang để cỡ thật không nhỏ hơn cài đặt; xem nguyên tắc hiển thị ở docs/10 của repo app */window.ITTS_ZOOM=function(v){var d=document.documentElement,m=window.matchMedia&&matchMedia('(min-width:1024px)');if(v!=null)window.ITTS_Z=Math.max(70,Math.min(110,+v||100));var u=(window.ITTS_Z||100)/100,o=window.outerWidth,i=window.innerWidth,r=o&&i?o/i:1,bz=r<0.97&&r>0.2?r:1,z=m&&m.matches?(u<1?Math.round(Math.min(1,u/bz)*100)/100:u):1;d.style.zoom=z===1?'':String(z);if(m&&!window.ITTS_ZL){window.ITTS_ZL=1;(m.addEventListener?m.addEventListener('change',function(){window.ITTS_ZOOM()}):m.addListener(function(){window.ITTS_ZOOM()}));var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){window.ITTS_ZOOM()},150)})}};window.ITTS_ZOOM(${+(D.uiZoom || 100)})</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${P(title)}</title>
@@ -1300,7 +1301,12 @@ ${lanEnd(ex)}`;
     pages['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site}sitemap.xml\n`;
     setVars(''); policyVars(); PRE = site;
     const policies = { date: NGAY(), pages: POLICIES().map((x) => ({ slug: x.slug, name: x.name, h1: x.h1, html: policyBody(x.body).replace(/href="\.\.\//g, 'href="' + site) })) };
-    return { pages, policies, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
+    /* Chữ chân trang cho app (build.js ghi assets/data/chan-trang.json; app: next/man/nen/ChanTrang.tsx) và trang nhận voucher (tai-tro-dung.js). Đổi mục ở chân trang trên thì đổi cả đây */
+    const tho = (x) => fill(x).replace(/\*+/g, ''), F0 = C.footer || {};
+    const chan = { about: tho(F0.about), legal: tho(F0.legal), biz: tho(F0.biz), colCourses: tho(U('footer.colCourses', 'Khóa học')), colContact: tho(U('footer.colContact', 'Liên hệ')), colPolicy: tho(U('policies.nav', 'Chính sách')),
+      exams: EXS.map((x) => ({ ex: x, slug: x.toLowerCase(), name: `${NV[x.toLowerCase()] || 'Luyện thi ' + x} ${MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', ')}` })), policies: POLICIES().map((x) => ({ slug: x.slug, name: tho(x.name) })) };
+    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')])];
+    return { pages, policies, chan, lienHe, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
   render.LAN_STYLE = LAN_STYLE; render.LAN_STYLE_D = LAN_STYLE_D; render.LAN_DEF = LAN_DEF;

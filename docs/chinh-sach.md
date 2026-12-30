@@ -41,7 +41,7 @@ Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu d�
 | Báo trước khi hết hạn | Điều khoản 2 | App hiện Sắp hết hạn; nhân viên nhắn (`app: docs/04` dòng 8d2) | làm tay |
 | Trả lời trong 3 ngày, chuyển tiền ngày 10 hoặc 25 | Đổi gói, hoàn tiền 3, Khiếu nại 3 | Nhân viên (`app: docs/03`) | làm tay |
 | Dữ liệu thu, bên nhận (Vercel, Google, Zoom, VietQR...), thời hạn lưu | Bảo mật 2, 3 | `server/`, `app: scripts/apps-script/`, `app: next/lib/may-chu/`, `THI_KEEP`, `bnClean` | đọc lại khi đổi máy chủ |
-| Tên công ty, mã số, trụ sở, người đại diện | Thông tin doanh nghiệp, chân trang `footer.biz`; app: chân trang khách `UI_TEXT.csTen`, `csMst`, `csDc`, `csLh`, `csGio`, `csChan` | Giấy đăng ký doanh nghiệp | `app: chinh-sach-test.js` |
+| Tên công ty, mã số, trụ sở, người đại diện | Thông tin doanh nghiệp, chân trang `footer.biz`; app: chân trang trang khách đọc `assets/data/chan-trang.json` (build.js ghi) | Giấy đăng ký doanh nghiệp | `app: chan-trang-test.js` |
 
 **Khi chuyển máy chủ, dữ liệu sang nhà cung cấp khác:** sửa bảng bên nhận ở Chính sách bảo mật mục 3 và mục hosting của tờ khai trong cùng đợt.
 
