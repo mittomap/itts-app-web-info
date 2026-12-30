@@ -35,6 +35,7 @@ node scripts/kiem-tra.js                                      # BẮT BUỘC tr�
 node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
 node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat         # TRƯỚC KHI BÁO XONG: giá, số buổi, liên hệ khác app; link chết giữa app và web; tên gọi cũ; ảnh, clip cũ hơn màn hình (~15 giây); kiem-tra.js tự gọi (không --chat)
 node scripts/kiem-tra-ngat-dong.js                           # khi thêm khối, đổi cột, cỡ chữ: chữ rớt lẻ, gãy cụm, xuống dòng sớm, tràn (~30 giây, cần máy chủ 8799); kiem-tra.js tự gọi
+node scripts/kiem-tra-can-doi.js                             # khi thêm khối, thẻ, cột, form: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề (docs/10 mục 66 repo app; ~15 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 node scripts/kiem-tra-ban.js                                  # khi đụng giá tháng, gói chung kỳ thi, chiến dịch ưu đãi, Mentor, học 1 kèm 1; kiem-tra.js tự gọi (~30 giây)
 node scripts/kiem-tra-chinh-sach.js ../itts-appweb            # khi đụng 7 trang chính sách, hoàn tiền, tài khoản nhận tiền, đường dẫn (docs/chinh-sach.md); kiem-tra.js tự gọi (vài giây)
 node scripts/kiem-tra-toc-do.js                              # khi đụng tốc độ học, hộp chương trình từng tốc độ (data-cur trong site.js); kiem-tra.js tự gọi (~10 giây)
@@ -77,6 +78,7 @@ Thêm, sửa, bỏ nút liên hệ, form, landing, học thử hay sự kiện (
 - Web chỉ nói điều app **đang có thật**; không để web hứa thứ app không có. Ảnh minh họa phải chụp từ app thật.
 - Viết theo giọng văn The Tutors: `docs/giong-van.md` (tên thương hiệu của app, web là **The Tutors**; câu nói nguồn gốc nội dung "đội ngũ IELTS The Tutors" là cố ý, giữ; xưng "bạn"; không hứa chắc, không thúc ép).
 - Mọi chữ, khối mới phải sửa được trong Quản trị web (`src/noi-dung.json` + ô trong `assets/admin/admin.js`), không code cứng trong `render.js` (câu trong `render.js` chỉ là dự phòng khi ô trống; dùng `U`/`UT`/`UJ`, xem `docs/chu-giao-dien.md`).
+- **Vẽ khung trước, đặt khối sau** (docs/10 mục 66 repo app, anh chê phần Học phí 30/12/2026): khối cùng cấp chung mép trái, bề rộng, khuôn; nhãn sát nút; thẻ cao theo nội dung; một thẻ một kiểu canh lề.
 - Đồng bộ kiểu với app (Lexend, `.sh-seg`, `.tag`, line icon nét 2, không viền màu để nhấn). Nguyên tắc hiển thị chung: `docs/10-nguyen-tac-hien-thi.md` của **repo app**.
 - `scripts/render.js` chạy cả trong Node lẫn trình duyệt (khung xem trước): không dùng `require`, `fs`, `__dirname` trực tiếp; cần đọc đĩa thì `build.js` tính sẵn rồi truyền qua `env` (chỗ cũ có dùng thì phải sau kiểm `typeof require === 'function'`).
 - Tiền tố class: mã nguồn `assets/admin/` (admin.js, web-admin.css) dùng `ad-`, `admin.css` chép từ app (dùng `qtr-` từ lần đồng bộ 17/12/2026); `build.js` đổi cả hai sang `qt-` cho bản đăng. Trang công khai không đặt class `ad-`, `ads`, `banner`...
