@@ -46,10 +46,10 @@
   function render(C, D, env) {
     env = env || {};
     /* Kỳ thi app đang ẩn (admin app › Kỳ thi › Hiện trên app, trang bán; dữ liệu D.examsOff do sync-from-app.js ghi): không có trang, thẻ, giá, lựa chọn.
-       Chữ dùng chung còn nhắc kỳ thi đó thì đổi theo exams.<kỳ thi>.offText = [{ k: đường dẫn chữ, v: câu thay khi ẩn }], sửa ở Quản trị web */
+       Chữ dùng chung còn nhắc kỳ thi đó thì đổi theo exams.<kỳ thi>.offText = [{ k: đường dẫn chữ, v: câu thay khi ẩn, tim: chỉ thay đúng đoạn này (bài dài như chính sách), trống là thay cả câu }], sửa ở Quản trị web */
     const XOFF = D.examsOff || [];
     if (XOFF.length) { C = JSON.parse(JSON.stringify(C));
-      XOFF.forEach((e) => (((C.exams || {})[e] || {}).offText || []).forEach((x) => { const ks = String((x || {}).k || '').split('.'), last = ks.pop(), o = ks.reduce((a, k) => (a == null ? a : a[k]), C); if (o && typeof o === 'object' && last) o[last] = x.v || ''; })); }
+      XOFF.forEach((e) => (((C.exams || {})[e] || {}).offText || []).forEach((x) => { const ks = String((x || {}).k || '').split('.'), last = ks.pop(), o = ks.reduce((a, k) => (a == null ? a : a[k]), C); if (!o || typeof o !== 'object' || !last) return; const cu = o[last]; if (!x.tim) o[last] = x.v || ''; else if (typeof cu === 'string') o[last] = cu.split(x.tim).join(x.v || ''); })); }
     const S = C.settings || {};
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const vnd = (n) => Number(n).toLocaleString('de-DE') + 'đ';
@@ -77,6 +77,7 @@
     /* Đường dẫn app không còn dấu # (22/12/2026, src/js/duong-dan.js repo app). Ô trong Quản trị web ghi kiểu nào cũng nhận: '#/hoc-thu', '/hoc-thu/', 'hoc-thu' */
     const appLink = (hash = '') => { const p = String(hash).replace(/^[#/]+|\/+$/g, ''); return APP + (p ? p + '/' : '') + (VARS && EX_RE.test(VARS.ex) ? '?ky=' + VARS.ex.toLowerCase() : ''); };
     /* Giờ làm việc: chỉ hiện khi admin app đã nhập (CONTACT.hours), không tự bịa giờ */
+    const HOURS = String(((D.contact || {}).hours) || '').trim(), hoursLine = () => (HOURS ? String(U('footer.hours', 'Giờ làm việc: {gio}')).replace('{gio}', HOURS.replace(/, ([^,]+)$/, (m, x) => ', ' + x.replace(/ /g, '\u00a0'))) : ''); /* phần ngày đi liền một cụm, không rớt lẻ */
     const withHours = (t) => { const h = String(((D.contact || {}).hours) || '').trim(); return h ? String(t || '').replace(/trong giờ làm việc/g, 'trong giờ làm việc (' + h + ')') : t; };
     /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở Quản trị web › Ưu đãi & ra mắt › Ra mắt app */
     const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
@@ -159,12 +160,12 @@
       /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00" (+ phòng có giờ riêng, vd. "Phòng đặc biệt mở thêm 12:00–15:00, 20:00–22:00"), {mentorTurn} = số phút mỗi lượt */
       { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.trialSes = D.trialSes == null ? 1 : D.trialSes; { const GT = D.guestTry || {}; VARS.luyenThu = GT.practice == null ? 1 : GT.practice; VARS.thiThuThu = GT.mocks == null ? 1 : GT.mocks; } VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
       /* Giá tự động cho chữ (hỏi đáp, lời dẫn): luôn theo giá đang đặt trong app */
-      { const P = PLANS(), Bd = [B0(), BM()].filter(Boolean), md = (D.modules || []).map((m) => +m.price).filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
+      { const P = PLANS(), Bd = [B0(), BM()].filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
         /* 17/12/2026 (anh: giá phải tự đồng bộ, sửa MỘT chỗ là bảng giá trong admin app): mọi số giá, số tháng, quà tặng trong chữ dùng biến, không viết tay.
-           {leFrom} giá Khóa lẻ thấp nhất (một khóa), {thangLe} / {thangLeDai} số tháng gói lẻ ngắn / dài, {thangFull} hạn Trọn bộ, {thangMentor} số tháng Mentor kèm Trọn bộ + Mentor, {quaMentor} số buổi Mentor tặng, {quaModule} số module tặng */
+           {leFrom} giá Khóa lẻ thấp nhất (một khóa), {thangLe} / {thangLeDai} số tháng gói lẻ ngắn / dài, {thangFull} hạn Trọn bộ, {thangMentor} số tháng Mentor kèm Trọn bộ + Mentor, {quaMentor} số buổi Mentor tặng */
         const B0x = Bd.find((b) => !b.mentorMonths) || Bd[0] || {}, BMx = Bd.find((b) => b.mentorMonths) || {};
-        Object.assign(VARS, { leFrom: P.length ? vnd(Math.min.apply(null, P.map((p) => p.price))) : '', thangLe: P.length ? P[0].months : '', thangLeDai: P.length ? P[P.length - 1].months : '', thangFull: B0x.months || '', thangMentor: BMx.mentorMonths || '', quaMentor: B0x.giftMentor || 0, quaModule: B0x.giftModule || 0 });
-        Object.assign(VARS, { le6: pr(P[0]), le12: pr(P[P.length - 1]), full: pr(Bd.find((b) => !b.mentorMonths) || Bd[0]), fullm: pr(Bd.find((b) => b.mentorMonths)), mentorNgay: pr(mRow('day')), mentorTuan: pr(mRow('week')), mentorMonth: pr(mRow('month')), module: md.length ? vnd(Math.min.apply(null, md)) : '' });
+        Object.assign(VARS, { leFrom: P.length ? vnd(Math.min.apply(null, P.map((p) => p.price))) : '', thangLe: P.length ? P[0].months : '', thangLeDai: P.length ? P[P.length - 1].months : '', thangFull: B0x.months || '', thangMentor: BMx.mentorMonths || '', quaMentor: B0x.giftMentor || 0 });
+        Object.assign(VARS, { le6: pr(P[0]), le12: pr(P[P.length - 1]), full: pr(Bd.find((b) => !b.mentorMonths) || Bd[0]), fullm: pr(Bd.find((b) => b.mentorMonths)), mentorNgay: pr(mRow('day')), mentorTuan: pr(mRow('week')), mentorMonth: pr(mRow('month')) });
         /* Bán theo tháng: {giaThang} giá 1 tháng (trang chung: kỳ thi rẻ nhất), {giaThangMin} giá quy ra mỗi tháng khi mua dài nhất, {gia3} {gia6} {gia12} giá theo mốc tháng của app, {giamThang} mỗi tháng thêm giảm bao nhiêu %, {giamMax} giảm nhiều nhất,
            {thangMax} số tháng nhiều nhất, {giaMentor} {thangMentor} gói Mentor thêm. {leFrom}, {perMonth} (bài cũ) theo giá tháng */
         if (MO) { const e0 = ex || EXS.slice().sort((a, b) => moBase(a) - moBase(b))[0], q = (n) => moQ(n, e0), mm = moMentor();
@@ -174,7 +175,7 @@
     /* Mentor mua thêm khi đang có gói app: một ngày, một tháng (app: A.MENTOR_UNITS). Cần có gói app; mua cùng gói app thì cộng thẳng hai giá (anh 30/12/2026: bỏ gói App kèm Mentor) */
     const mRow = (u) => ((D.mentor || {}).rows || []).find((m) => m.unit === u) || null, moMentor = () => mRow('month') || ((D.mentor || {}).rows || [])[0] || null;
     let PRE = '';
-    /* Quà tặng theo app có thể về 0: bỏ vế "và 0 module tự chọn" / "0 ngày Mentor định hướng và" cho câu còn tự nhiên (dòng chỉ còn "Tặng 0 ..." thì checks ẩn) */
+    /* Quà tặng theo app có thể về 0: dòng chỉ còn "Tặng 0 ..." thì checks ẩn */
     const gift0 = (t) => t.replace(/,?\s*(?:và|,)\s*0 (?:module tự chọn|(?:buổi|ngày) Mentor định hướng)/g, '').replace(/([Tt]ặng) 0 (?:(?:buổi|ngày) Mentor định hướng|module tự chọn) và /g, '$1 ');
     /* Khóa ghi cố định thời lượng buổi (admin app › Khóa học, vd VSTEP 2 giờ theo chính sách khóa): câu "khoảng {mins} phút" thành "2 giờ", khớp app */
     const fill = (s) => gift0(String(s == null ? '' : s).replace(/(?:khoảng |chừng |~)?\{mins\} phút/gi, (m) => (VARS.minsLen ? (m[0] === 'K' || m[0] === 'C' ? VARS.minsLen[0].toUpperCase() + VARS.minsLen.slice(1) : VARS.minsLen) : m)).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m)));
@@ -376,8 +377,8 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 
     /* Module mua thêm (giá và số bài dùng thử lấy từ app) */
     const MOD_ICON = { vocab: 'image', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' };
-    const modBlock = () => `<div class="grid g3 mods">${(D.modules || []).map((m, k) => `<div class="mod card rv" style="--d:${(k % 3) * 60}ms;--mc:${esc(m.color)};--mt:${esc(m.tint)}"><span class="ico">${ic(MOD_ICON[m.id] || 'grid')}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="mod-f"><span class="tag g">Dùng thử ${m.trial} ${esc(m.unit === 'topic' ? 'topic' : 'bài')} đầu</span><b>${vnd(m.price)}</b></div></div>`).join('')}</div>
-<p class="note rv">${ic('bulb')}<span${K('sections.module.note')}>${T(String((SEC.module || {}).note || '').replace('{discount}', D.moduleDiscount || '10%'))}</span></p>`;
+    const modBlock = () => `<div class="grid g3 mods">${(D.modules || []).map((m, k) => `<div class="mod card rv" style="--d:${(k % 3) * 60}ms;--mc:${esc(m.color)};--mt:${esc(m.tint)}"><span class="ico">${ic(MOD_ICON[m.id] || 'grid')}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>${m.so ? `<div class="mod-f"><b>${esc(m.so)}</b></div>` : ''}</div>`).join('')}</div>
+<p class="note rv">${ic('bulb')}<span${K('sections.module.note')}>${T(String((SEC.module || {}).note || ''))}</span></p>`;
 
     const buddyBlock = () => {
       const b = BUD[DEF], s = SEC['be-dong-hanh'] || {};
@@ -553,7 +554,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         ${mm ? `<div class="lp-q"><span class="lp-l"><i class="lp-n">4</i><span${K('leadPop.q3')}>${T(Q.q3 || 'Thêm Mentor?')}</span>${TAM(mm)}</span>${seg('data-lp-mt', [['0', T(Q.mNo || 'Không cần'), '', true]].concat(D.mentor.rows.map((m) => [m.id, esc(String(m.name).replace(/^Mentor /, '')), '+' + vnd(m.price), false])), 'Thêm Mentor', ' lp-mts')}</div>` : ''}
         <p class="sh-note" data-lp-monote${K('leadPop.moNote')}>${T(Q.moNote || 'Chưa biết học mấy tháng thì chọn Chưa chắc ở câu 2 để hỏi qua Zalo.')}</p>
       </div>`; };
-      const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng {quaMentor} ngày Mentor định hướng và {quaModule} module tự chọn.') : '';
+      const gift = b0 && b0.giftMentor ? (Q.fullGift || 'Tặng {quaMentor} ngày Mentor định hướng.') : '';
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}<span data-lp-swap data-tv="${P(T(Q.badgeTv || Q.badge))}">${T(Q.badge)}</span></div></div>
@@ -888,7 +889,7 @@ ${body}
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
       <div><h2${K('footer.colCourses')}>${T(U('footer.colCourses', 'Khóa học'))}</h2><ul>${EXS.map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()] || 'Luyện thi ' + x)} ${esc(MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${PRE_LAUNCH ? '' : `<li><a href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')}</a></li>`}</ul></div>
-      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).replace('/', '/<wbr>')}</a></li>`).join('')}</ul></div>
+      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).replace('/', '/<wbr>')}</a></li>`).join('')}${hoursLine() ? `<li class="f-gio">${esc(hoursLine())}</li>` : ''}</ul></div>
       <div class="f-cs"><h2${K('policies.nav')}>${T(U('policies.nav', 'Chính sách'))}</h2><ul>${POLICIES().map((x) => `<li><a href="${pre}${x.slug}/">${T(x.name)}</a></li>`).join('')}</ul></div>
     </div>`}
     <div class="legal">
@@ -913,7 +914,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
     /* Video giới thiệu (22/12/2026): quay tự động từ app thật, máy tự quay lại khi app đổi. Kịch bản video/, máy quay scripts/video/, hướng dẫn docs/video.md.
        PHIM = src/video.json (build.js chỉ đưa vào video có đủ file). Chọn video cho từng trang: videos.cho (home, VSTEP, APTIS, TOEIC, lan-<đường dẫn>), "-" là không hiện. Không có video thì khối tự ẩn */
     const VD = C.videos || {}, PHIM = env.phim || {};
-    const phimOf = (noi, def) => { const v = (VD.cho || {})[noi], F = VD.on === false || v === '-' ? null : PHIM[v && PHIM[v] ? v : def]; return F && F.ngang && F.doc ? F : null; };
+    const phimOf = (noi, def) => { const v = (VD.cho || {})[noi], F = VD.on === false || v === '-' ? null : PHIM[v && PHIM[v] ? v : def]; return F && F.ngang && F.doc && !XOFF.some((e) => (F.cau || []).join(' ').includes(e)) /* video còn nhắc kỳ thi đang ẩn thì chờ bản quay lại (video.yml) */ ? F : null; };
     const phimSec = (noi, def, coThu) => { const F = phimOf(noi, def); if (!F) return '';
       const u = (f) => `${PRE}assets/video/gt/${f}`, ph = P(U('ui.vdPlay', 'Phát video')), du = P(U('ui.vdPause', 'Dừng video'));
       return `<section class="sec" id="video"><div class="wrap"><div class="sec-h rv"><h2${K('videos.h2')}>${T(VD.h2 || F.ten)}</h2>${VD.p ? `<p${K('videos.p')}>${T(VD.p)}</p>` : ''}</div>
@@ -1150,7 +1151,7 @@ ${on('dang-ky') ? endBlock(ex, '') : ''}`;
     const lanBtn = (k, pop = '', ex = '', src = 'đầu trang', cls = 'b-f') => `<a class="btn ${cls}" href="${zalo}" target="_blank" rel="noopener" data-pop="${pop}"${ex ? ` data-exam="${ex}"` : ''} data-src="${src}">${ic(cls.includes('b-f') ? 'chat' : 'zalo', 18)}${lt(k)}</a>`;
     const lanJump = (href, k, icon = 'down', cls = 'b-o') => `<a class="btn ${cls}" href="${href}">${ic(icon, 18)}${lt(k)}</a>`;
     const lsec = (id, pre, inner, o = {}) => { const eb = lv(pre + 'Eyebrow'), p = lv(pre + 'P'); return `<section class="sec${o.cls ? ' ' + o.cls : ''}${o.fold ? ' m-fold' : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${o.center ? ' c' : ''} rv">${eb ? `<div class="eyebrow"${LK(pre + 'Eyebrow')}>${T(eb)}</div>` : ''}<h2${LK(pre + 'H2')}>${T(lv(pre + 'H2'))}</h2>${p ? `<p${LK(pre + 'P')}>${T(p)}</p>` : ''}${o.fold ? foldBtn() : ''}</div>${inner}</div></section>`; };
-    const lanFaqSec = (ex) => { const own = Array.isArray(LX.faq) && LX.faq.some((f) => f && f.q); const L = own ? LX.faq.map((f, i) => [f, `landings.${LI}.faq.${i}`]).filter(([f]) => f && f.q) : (lv('faqPick') || []).map((i) => [(C.faq || [])[i], 'faq.' + i]).filter(([f]) => f).concat(ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, `exams.${ex}.faq.${i}`]) : []);
+    const lanFaqSec = (ex) => { const own = Array.isArray(LX.faq) && LX.faq.some((f) => f && f.q); const L = own ? LX.faq.map((f, i) => [f, `landings.${LI}.faq.${i}`]).filter(([f]) => f && f.q) : (lv('faqPick') || []).map((i) => [(C.faq || [])[i], 'faq.' + i]).filter(([f]) => f && !XOFF.includes(f.only)).concat(ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, `exams.${ex}.faq.${i}`]) : []);
       L.forEach((x) => { x[0] = noTry(x[0]); });
       return L.length ? `<section class="sec lan-narrow" id="hoi-dap"><div class="wrap"><div class="sec-h rv"><h2${LK('faqH2')}>${T(lv('faqH2'))}</h2></div><div class="faq">${L.map(([f, k]) => `<details class="card rv"><summary><span${K(k + '.q')}>${T(f.q)}</span>${ic('next')}</summary><p${K(k + '.a')}>${T(f.a)}</p></details>`).join('')}</div></div></section>` : ''; };
     const lanEnd = (ex, src = 'cuối trang') => `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv lan-end">
@@ -1220,7 +1221,6 @@ ${lanEnd(ex)}`; }
         ['Bài học, đề luyện, thi thử của khóa', y, y, y],
         ['Học thử miễn phí trước khi mua', `${VARS.trialSes} bài đầu`, `${VARS.trialSes} bài đầu`, `${VARS.trialSes} bài đầu`],
         ['Buổi Mentor định hướng', no, b0 && b0.giftMentor ? 'Tặng ' + b0.giftMentor + ' buổi' : no, bm && bm.giftMentor ? 'Tặng ' + bm.giftMentor + ' buổi' : no],
-        ['Module học thêm', no, b0 && b0.giftModule ? 'Tặng ' + b0.giftModule + ' module' : no, bm && bm.giftModule ? 'Tặng ' + bm.giftModule + ' module' : no],
         ['Mentor hỏi bài, chữa bài ngắn', 'Mua thêm trong app', 'Mua thêm trong app', bm ? `Có sẵn ${bm.mentorMonths} tháng` : ''],
         ['Tính ra mỗi tháng', `từ ${per(pH)}`, b0 ? per(b0) : '', bm ? per(bm) : '']
       ];
@@ -1305,7 +1305,7 @@ ${lanEnd(ex)}`;
     const tho = (x) => fill(x).replace(/\*+/g, ''), F0 = C.footer || {};
     const chan = { about: tho(F0.about), legal: tho(F0.legal), biz: tho(F0.biz), colCourses: tho(U('footer.colCourses', 'Khóa học')), colContact: tho(U('footer.colContact', 'Liên hệ')), colPolicy: tho(U('policies.nav', 'Chính sách')),
       exams: EXS.map((x) => ({ ex: x, slug: x.toLowerCase(), name: `${NV[x.toLowerCase()] || 'Luyện thi ' + x} ${MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', ')}` })), policies: POLICIES().map((x) => ({ slug: x.slug, name: tho(x.name) })) };
-    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')])];
+    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')]), ...(HOURS ? [['', hoursLine()]] : [])];
     return { pages, policies, chan, lienHe, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
