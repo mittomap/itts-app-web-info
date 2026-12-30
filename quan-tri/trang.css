@@ -784,7 +784,6 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .field.er-bad input,.field.er-bad select{border-color:var(--red)}
 .field textarea{padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:inherit}
 @media (max-width:640px){.ph{padding:12px 14px;gap:10px 12px;align-items:flex-start}
-.ph>.mascot{display:none}
 .ph-tx{flex-basis:0}
 .ph-sub{font-size:14px}
 .ph-aside{flex:1 1 100%;margin-left:0}
