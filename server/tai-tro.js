@@ -44,6 +44,22 @@ const own = (g) => g.o || g.l; /* người đang giữ mã (tính vào trần c�
 const live = (g, now) => !g.offAt && (!!g.actAt || st(g, now) === 'new');
 const used = (D, q, now) => D.G.filter((g) => g.p === q.p && (!q.l || own(g) === q.l) && (!q.c || g.cl === q.c) && live(g, now)).length;
 
+/* ---------- Gói của một mã ----------
+   Gói = khóa (cids), số tháng, add-on kèm theo: [{ k, n, gia }]. k: md ngày Mentor, mm tháng Mentor, m1 buổi Mentor 1-1, g1 buổi Giáo viên 1-1 (cùng tiền tố với app).
+   gia: giá trị tính bằng đồng, Quản trị web điền theo bảng giá của app lúc lưu và sửa được; chép vào mã lúc lấy nên giá đổi sau này không làm đổi mã cũ */
+const ADD = { md: 60, mm: 24, m1: 60, g1: 60 };
+const addIn = (L) => Object.keys(ADD).map((k) => { const x = (Array.isArray(L) ? L : []).find((y) => y && y.k === k), n = x ? int(x.n, 0, ADD[k], 0) : 0; return n ? { k, n, gia: int(x.gia, 0, 1e9, 0) } : null; }).filter(Boolean);
+const addOf = (o) => (o && o.add) || [];
+/* Đổi gói của một mã. Mã đã có người nhận hay đang giữ số thì chỉ thêm, không bớt. Mã giảm một phần đã nhận thì chỉ thêm add-on: thêm khóa, tháng là đổi số tiền học viên phải trả */
+function setGoi(D, g, v, now) {
+  const s0 = st(g, now); if (/^(off|exp)$/.test(s0)) return 'Mã đã thu hồi hoặc hết hạn nên không đổi gói được.';
+  const had = cidsOf(g), cids = [...new Set((Array.isArray(v.cids) ? v.cids : had).map(String).filter((c) => /^[\w-]{1,40}$/.test(c)))].filter((c) => onCids(D, [c]).length || had.includes(c) || g.snap.cids.includes(c)).slice(0, 30), months = int(v.months, 1, 36, g.snap.months), add = addIn(v.add), old = addOf(g.snap);
+  if (!cids.length) return 'Chọn ít nhất một khóa.';
+  if (g.actAt || held(g, now)) { if (g.actAt && g.snap.pct < 100 && (months !== g.snap.months || had.length !== cids.length || had.some((c) => !cids.includes(c)))) return 'Mã giảm một phần đã có người nhận nên chỉ thêm được phần kèm theo. Muốn thêm khóa hay tháng thì cấp mã mới.'; if (had.some((c) => !cids.includes(c)) || months < g.snap.months || old.some((x) => ((add.find((y) => y.k === x.k) || {}).n || 0) < x.n)) return 'Học viên đã nhận gói này nên chỉ thêm được, không bớt. Muốn bỏ thì thu hồi mã.'; }
+  const same = cids.slice().sort().join() === g.snap.cids.slice().sort().join(); if (!same || g.pick) { g.snap.pick = same && !g.pick ? g.snap.pick : 'all'; } if (g.pick) g.pick = cids.slice(); else if (g.want && !cids.includes(g.want)) g.want = cids[0];
+  Object.assign(g.snap, { cids, months, add }); g.v = (g.v || 0) + 1; return '';
+}
+
 /* ---------- Đợt, trần, phân công ---------- */
 const EX0 = ['VSTEP', 'APTIS'];
 const exams = (D) => (Array.isArray(D.S.exams) && D.S.exams.length ? D.S.exams : EX0);
@@ -61,13 +77,13 @@ const leftOf = (D, l, c, p, now) => { if (!fits(p, c)) return 0; let n = ((l.cap
   if (m > 0) n = Math.min(n, m - used(D, { p: p.id, c: c.id }, now)); if (p.cap) n = Math.min(n, p.cap - used(D, { p: p.id }, now)); return Math.max(0, n); };
 const choose = (g) => g.snap.pick === 'one' && !g.pick && cidsOf(g).length > 1;
 const grantOut = (g, now) => { const h = held(g, now); return { heldTo: h && !g.acc ? g.held + HOLD : 0, id: g.id, c: g.c, l: g.l, o: own(g), cl: g.cl, p: g.p, n: g.n || '', ph: bound(g, now), nt: g.nt || '', sent: g.sent ? 1 : 0, at: g.at, st: st(g, now), until: g.snap.until, actAt: g.actAt || 0, paidAt: g.paidAt || 0, offAt: g.offAt || 0, pct: g.snap.pct, months: g.snap.months,
-  cids: h && g.want ? [g.want] : cidsOf(g), one: choose(g) && !(h && g.want), held: h ? 1 : 0, acc: h && g.acc ? 1 : 0, offBy: g.offBy ? (g.offBy === 'admin' ? 'admin' : 'lead') : '', ord: g.ord || '', devs: (g.devs || []).length, maxDevs: g.snap.devs }; };
+  cids: h && g.want ? [g.want] : cidsOf(g), one: choose(g) && !(h && g.want), held: h ? 1 : 0, acc: h && g.acc ? 1 : 0, offBy: g.offBy ? (g.offBy === 'admin' ? 'admin' : 'lead') : '', ord: g.ord || '', devs: (g.devs || []).length, maxDevs: g.snap.devs, add: addOf(g.snap), v: g.v || 0 }; };
 /* Tên hiện cho người nhận mã: kèm trường, để không nhầm với câu lạc bộ trùng tên ở trường khác */
 const fullName = (D, c) => { const t = c && get(D.T, c.t), s = t && t.id !== 'khac' ? t.name.replace(/^(Trường )?Đại học /i, 'ĐH ') : ''; return !c ? '' : t && t.tt ? t.name /* trung tâm tặng học viên của mình: voucher chỉ ghi tên trung tâm, không ghi phòng */ : !s || c.name.includes(s) ? c.name : c.name + ' - ' + s; };
 /* Người mở mã thấy: không có họ tên, số điện thoại, chỉ 3 số cuối. ve: đúng vé của người đã kích hoạt trên web thì trả thêm số điện thoại, khóa đã chọn để app điền sẵn */
 const isVe = (g, ve) => !!ve && !!g.ve && g.ve === sha(ve);
 const memberOut = (D, g, dev, now, ve) => { const c = get(D.C, g.cl) || {}, p = get(D.P, g.p) || {};
-  return Object.assign({ code: g.c, st: st(g, now), any: !!DEMO[c.t] || (c.t === ITTS.id && !!D.S.itts_mo), club: fullName(D, get(D.C, g.cl)), prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: cidsOf(g), pick: g.snap.pick, got: g.pick || null, months: g.snap.months, until: g.snap.until || 0, held: held(g, now) ? 1 : 0, acc: held(g, now) && g.acc ? 1 : 0,
+  return Object.assign({ code: g.c, st: st(g, now), any: !!DEMO[c.t] || (c.t === ITTS.id && !!D.S.itts_mo), club: fullName(D, get(D.C, g.cl)), prog: p.name || '', note: p.note || '', pct: g.snap.pct, cids: cidsOf(g), pick: g.snap.pick, got: g.pick || null, months: g.snap.months, add: addOf(g.snap), v: g.v || 0, until: g.snap.until || 0, held: held(g, now) ? 1 : 0, acc: held(g, now) && g.acc ? 1 : 0,
     tail: bound(g, now).slice(-3), mine: !!dev && (g.devs || []).includes(dev), devs: (g.devs || []).length, maxDevs: g.snap.devs, start: g.snap.pct >= 100 ? g.actAt || 0 : g.paidAt || 0 }, isVe(g, ve) && !g.actAt ? { ve: 1, ph: g.ph || '', want: g.want || '' } : {}); };
 
 /* ---------- Hai trường có sẵn (anh dặn 22/12/2026: "2 trường demo đi cho dễ: Văn Hiến, Văn Lang") ----------
@@ -78,7 +94,7 @@ const memberOut = (D, g, dev, now, ve) => { const c = get(D.C, g.cl) || {}, p = 
    G2: phần thêm 23/12/2026 cho trang trưởng nhóm có đủ mọi tình huống (hết hạn học, sắp hết hạn học, mã sắp hết hạn, mã hết hạn...) */
 const DOT = 'Suất học VSTEP, APTIS 2026';
 const DEMO = {
-  'van-hien': { name: 'Đại học Văn Hiến', tok: 'TN-SMVH-2026-SAOM', ph: '09000001', C: [['vh-c-saomai', 'Câu lạc bộ tiếng Anh Sao Mai'], ['vh-c-dulich', 'Khoa Du lịch'], ['vh-c-hoisv', 'Hội Sinh viên']],
+  'van-hien': { add: [{ k: 'md', n: 3, gia: 320000 }], name: 'Đại học Văn Hiến', tok: 'TN-SMVH-2026-SAOM', ph: '09000001', C: [['vh-c-saomai', 'Câu lạc bộ tiếng Anh Sao Mai'], ['vh-c-dulich', 'Khoa Du lịch'], ['vh-c-hoisv', 'Hội Sinh viên']],
     L: [['vh-saomai', 'Nguyễn Hoàng Nam', 50, [0]], ['vh-dulich', 'Trần Bảo Ngọc', 15, [1]], ['vh-hoisv', 'Lê Quốc Huy', 10, [2]]],
     G: [[0, 0, 'Phạm Gia Hân', 24, 'V', 'đợt 1'], [0, 0, 'Võ Minh Khôi', 24, 'V', 'đợt 1'], [0, 0, 'Đặng Thảo Vy', 24, 'A', 'đợt 1'], [0, 0, 'Hồ Ngọc Mai', 24, 'A', 'đợt 1'], [0, 0, '', 28, 'new', 'đợt 1'], [0, 0, '', 40, 'new', 'đợt 1'], [0, 0, '', 20, 'off', 'gửi nhầm'], [0, 0, 'Đỗ Quang Vinh', 6, 'V', 'đợt 2'], [0, 0, 'Lý Kim Ngân', 6, 'A', 'đợt 2'], [0, 0, '', 6, 'new', 'đợt 2'], [0, 0, '', 6, 'new', 'đợt 2'],
       [1, 1, 'Mai Phương Anh', 12, 'V', 'năm nhất'], [1, 1, 'Cao Thành Đạt', 12, 'A', 'năm nhất'], [1, 1, '', 3, 'new', ''], [1, 1, '', 3, 'new', '']],
@@ -100,15 +116,15 @@ function seedItts(D, now) {
   const id = ITTS.id, cl = 'itts-c-tuvan', lid = 'itts-tuvan'; if (get(D.T, id)) return;
   D.add('T', { id, at: now, name: ITTS.name, on: true, tt: 1 }); D.add('C', { id: cl, at: now, t: id, name: ITTS.clb, on: true, caps: {} });
   D.add('P', { id, at: now, name: 'Tặng học viên', on: true, ts: [id], pct: 100, cids: ITTS.cids, pick: 'all', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' });
-  D.add('L', { id: lid, at: now, name: ITTS.lead, phone: '', on: true, com: '', vn: 0, vdue: '', caps: { [id]: ITTS.suat }, ...(ITTS.tok ? { tok: ITTS.tok } : {}), h: tokHash(ITTS.tok || newTok()), tokAt: now }); D.add('A', { id: 'a-' + lid, l: lid, c: cl, from: now, to: 0 }); D.set('itts_mo', ITTS.tok ? 1 : 0); /* tok trống: phải tạo mã trong Quản trị web mới đăng nhập được */
+  D.add('L', { id: lid, at: now, name: ITTS.lead, phone: '', on: true, vn: 0, vdue: '', caps: { [id]: ITTS.suat }, ...(ITTS.tok ? { tok: ITTS.tok } : {}), h: tokHash(ITTS.tok || newTok()), tokAt: now }); D.add('A', { id: 'a-' + lid, l: lid, c: cl, from: now, to: 0 }); D.set('itts_mo', ITTS.tok ? 1 : 0); /* tok trống: phải tạo mã trong Quản trị web mới đăng nhập được */
 }
 const demoTok = (l) => Object.keys(DEMO).find((id) => l && l.tok === DEMO[id].tok);
 function seed(D, id, now) {
   const X = DEMO[id]; if (!X || (get(D.T, id) && D.S['seed_' + id] !== 0)) return; const add = (k, x) => { if (!get(D[k], x.id)) D.add(k, x); }; /* xóa rồi tạo lại mà còn dữ liệu thật thì chỉ thêm phần thiếu */
   add('T', { id, at: now, name: X.name, on: true });
-  const P = { id, at: now, name: DOT, on: true, ts: [id], pct: 100, cids: exams(D).map((e) => 'lt-' + e), pick: exams(D).length > 1 ? 'one' : 'all', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '' }; P.demo = 1; add('P', P);
+  const P = { id, at: now, name: DOT, on: true, ts: [id], pct: 100, cids: exams(D).map((e) => 'lt-' + e), pick: exams(D).length > 1 ? 'one' : 'all', months: 6, codeDays: 30, devs: 3, cap: 0, from: '', to: '', note: '', add: clone(X.add || []) }; P.demo = 1; add('P', P);
   X.C.forEach((v) => add('C', { id: v[0], at: now, t: id, name: v[1], on: true, caps: {}, demo: 1 }));
-  X.L.forEach((v, i) => { const t = i ? newTok() : X.tok; add('L', { id: v[0], at: now, name: v[1], phone: '', on: true, com: '', vn: 0, vdue: '', caps: { [id]: v[2] }, tok: t, h: tokHash(t), tokAt: now, demo: id }); v[3].forEach((c) => add('A', { id: 'a-' + v[0] + c, l: v[0], c: X.C[c][0], from: now - 200 * DAY, to: 0 })); });
+  X.L.forEach((v, i) => { const t = i ? newTok() : X.tok; add('L', { id: v[0], at: now, name: v[1], phone: '', on: true, vn: 0, vdue: '', caps: { [id]: v[2] }, tok: t, h: tokHash(t), tokAt: now, demo: id }); v[3].forEach((c) => add('A', { id: 'a-' + v[0] + c, l: v[0], c: X.C[c][0], from: now - 200 * DAY, to: 0 })); });
   seedG(D, id, X.G.concat(X.G2), 0, now);
 }
 /* Mã demo chưa ai đụng tới thì mỗi ngày dời mốc theo ngày thật, để trang luôn có đủ tình huống (sắp hết hạn, đang tạo tài khoản...). Có người dùng, gửi, thu hồi thì dấu khác đi, không dời nữa */
@@ -122,7 +138,7 @@ const clbDemo = (D, id, v) => { const X = DEMO[id], a = X.C[v[0]][0], b = 'c-' +
 function seedG(D, id, L, i0, now) {
   const X = DEMO[id], P = get(D.P, id); if (!P) return;
   L.forEach((v, k) => { const i = i0 + k, c = newCode(), at = now - v[3] * DAY - (99 - i) * 6e4;
-    const g = { id: 'g' + c.toLowerCase(), c, l: X.L[v[1]][0], cl: clbDemo(D, id, v), p: id, n: v[2], ph: v[2] ? X.ph + (10 + i) : '', nt: v[5], rid: '', at, sent: v[4] === 'moi' ? 0 : at, demo: 1, snap: { pct: 100, cids: P.cids, pick: P.pick, months: 6, devs: 3, until: at + 30 * DAY } };
+    const g = { id: 'g' + c.toLowerCase(), c, l: X.L[v[1]][0], cl: clbDemo(D, id, v), p: id, n: v[2], ph: v[2] ? X.ph + (10 + i) : '', nt: v[5], rid: '', at, sent: v[4] === 'moi' ? 0 : at, demo: 1, snap: { pct: 100, cids: P.cids, pick: P.pick, months: 6, devs: 3, until: at + 30 * DAY, add: clone(addOf(P)) } };
     if (/^[VA]$/.test(v[4])) { g.actAt = at + 6e7; g.pick = [v[4] === 'V' ? 'lt-VSTEP' : 'lt-APTIS']; g.devs = [id + i]; } if (v[4] === 'off') { g.offAt = at + DAY; g.offBy = g.l; } if (/^(giu|acc)$/.test(v[4])) { g.ph = X.ph + (10 + i); g.held = now - 36e5; if (v[4] === 'acc') g.acc = 1; else g.want = P.cids[0]; } g.mau = dauMau(g); D.add('G', g); });
 }
 /* Trường demo tạo trước 23/12/2026: thêm phần G2, chạy một lần. Chỉ thêm khi câu lạc bộ, trưởng nhóm demo còn nguyên; mã đang có không đổi trạng thái */
@@ -132,6 +148,8 @@ function seedThem(D, id, now) {
   seedG(D, id, X.G2.filter((v) => clbDemo(D, id, v) && get(D.L, X.L[v[1]][0])), X.G.length, now);
   X.L.forEach((v) => { const l = get(D.L, v[0]); if (l && (l.caps[id] || 0) < v[2]) { l.caps[id] = v[2]; D.save('L', l); } D.A.filter((a) => [''].concat(v[3]).some((c) => a.id === 'a-' + v[0] + c) && !a.to && a.from > now - 200 * DAY).forEach((a) => { a.from = now - 200 * DAY; D.save('A', a); }); });
 }
+/* 30/12/2026: đợt demo Văn Hiến kèm 3 ngày Mentor để xem gói có add-on. Chỉ đổi đợt chưa đặt add-on và mã demo chưa ai đụng */
+function seedAdd(D, id) { const X = DEMO[id], P = get(D.P, id); if (!P || !X.add || P.add) return; P.add = clone(X.add); D.save('P', P); D.G.filter((g) => g.demo && g.p === id && g.mau && g.mau === dauMau(g) && !g.snap.add).forEach((g) => { g.snap.add = clone(X.add); D.save('G', g); }); }
 /* Xóa dữ liệu demo của một trường: CHỈ bản ghi mang dấu demo (đặt lúc tạo, và trên mọi mã do trưởng nhóm demo lấy). Câu lạc bộ, người, mã thật lỡ tạo trong trường này thì giữ nguyên, trường cũng ở lại.
    Mã đã kích hoạt ghi vào gone để app trên máy đã dùng thử đóng khóa */
 function seedDel(D, id) {
@@ -147,17 +165,14 @@ function seedDel(D, id) {
 const newCode = () => { let c = rand(8); while (/^TV/.test(c)) c = rand(8); return c; }; /* bắt đầu bằng TV sẽ lẫn với tiền tố TV- */
 
 /* ---------- Hoa hồng (mặc định TẮT; chỉ tính trên tiền quản trị xác nhận đã nhận, % chốt lúc xác nhận; tính cho người đã cấp mã) ---------- */
-const comCfg = (D) => { const c = D.S.com || {}; return { on: c.on === true, pct: int(c.pct || NaN, 1, 100, '') }; };
-const comOf = (g) => (g.recAt && g.cp > 0 ? Math.round(g.rec * g.cp / 100) : 0);
-const comSum = (D, lid) => { const o = { rec: 0, got: 0, paid: 0, left: 0 }; D.G.forEach((g) => { if (g.l !== lid) return; if (g.recAt && g.cp > 0) o.rec += g.rec; o.got += comOf(g); o.paid += g.cpAmt || 0; }); o.left = o.got - o.paid; return o; };
 
 /* ---------- Quản trị ---------- */
-const ADM = /^(admin|truong|truongdel|clb|clbdel|nhanh|bangiao|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|doi|resetdev|com|recv|compay|vidset|exams|vhdel|vhnew|nhatky)$/;
+const ADM = /^(admin|truong|truongdel|clb|clbdel|nhanh|bangiao|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|goi|doi|resetdev|recv|vidset|exams|vhdel|vhnew|nhatky)$/;
 function adminView(D, now) {
-  return { ok: true, now, com: comCfg(D), exams: exams(D), demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name, on: get(D.T, id) && D.S['seed_' + id] !== 0 ? 1 : 0 })), truong: D.T, clb: D.C, pc: D.A,
+  return { ok: true, now, exams: exams(D), demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name, on: get(D.T, id) && D.S['seed_' + id] !== 0 ? 1 : 0 })), truong: D.T, clb: D.C, pc: D.A,
     progs: D.P.map((x) => Object.assign(clone(x), { used: used(D, { p: x.id }, now), all: D.G.filter((g) => g.p === x.id).length, shut: shut(D, x, now) })),
-    leads: D.L.map((x) => { const o = clone(x); delete o.h; o.demo = demoTok(x) || ''; o.mo = ittsMo(D, x) ? 1 : 0; o.used = {}; D.P.forEach((q) => { o.used[q.id] = used(D, { p: q.id, l: x.id }, now); }); o.all = D.G.filter((g) => g.l === x.id || own(g) === x.id).length; o.cs = comSum(D, x.id); return o; }),
-    grants: D.G.slice(-5000).reverse().map((g) => Object.assign(grantOut(g, now), { amt: g.amt || 0, rec: g.rec || 0, recAt: g.recAt || 0, cp: g.cp || 0, cv: comOf(g), cpAt: g.cpAmt ? g.cpAt : 0, cpAmt: g.cpAmt || 0 })), total: D.G.length };
+    leads: D.L.map((x) => { const o = clone(x); delete o.h; o.demo = demoTok(x) || ''; o.mo = ittsMo(D, x) ? 1 : 0; o.used = {}; D.P.forEach((q) => { o.used[q.id] = used(D, { p: q.id, l: x.id }, now); }); o.all = D.G.filter((g) => g.l === x.id || own(g) === x.id).length; return o; }),
+    grants: D.G.slice(-5000).reverse().map((g) => Object.assign(grantOut(g, now), { amt: g.amt || 0, rec: g.rec || 0, recAt: g.recAt || 0 })), total: D.G.length };
 }
 const key = (o) => o.cids.slice().sort().join() + (o.cids.length > 1 ? '|' + o.pick : '');
 /* Đổi kỳ thi được tặng: đợt đang tặng đủ các kỳ thi cũ thì theo đủ kỳ thi mới; cố ý tặng ít hơn thì giữ phần còn được tặng.
@@ -177,7 +192,7 @@ function person(D, v, now, self) {
   const who = str(v.name, 60), has = String(v.phone || '').trim(), ph = has ? phoneOf(v.phone) : ''; if (who.length < 2) return 'Nhập tên trưởng nhóm.'; if (has && !ph) return 'Số điện thoại cần đủ 10 số và bắt đầu bằng 0.';
   const same = ph && D.L.find((x) => x !== self && x.phone === ph); if (same) return 'Số này là của ' + same.name + '. Bạn chọn ' + same.name + ' trong danh sách thay vì thêm mới nhé.';
   if (self) { self.name = who; self.phone = ph; return self; }
-  const tok = newTok(), l = { id: 'l' + rand(6).toLowerCase(), at: now, name: who, phone: ph, on: true, com: '', vn: 0, vdue: '', caps: {}, h: tokHash(tok), tokAt: now }; D.add('L', l); D.newTok = tok; return l;
+  const tok = newTok(), l = { id: 'l' + rand(6).toLowerCase(), at: now, name: who, phone: ph, on: true, vn: 0, vdue: '', caps: {}, h: tokHash(tok), tokAt: now }; D.add('L', l); D.newTok = tok; return l;
 }
 function setClubs(D, l, ids, now) { /* đặt đúng danh sách câu lạc bộ đang phụ trách; bỏ ra thì kết thúc phân công từ bây giờ */
   D.A.forEach((a) => { if (a.l === l.id && (!a.to || a.to > now) && !ids.includes(a.c)) { a.to = now; D.save('A', a); D.log('phan-cong-ket-thuc', { l: l.id, c: a.c }); } });
@@ -235,10 +250,11 @@ function admin(act, p, D, now) {
     const from = dayOf(v.from), to = dayOf(v.to); if (from && to && to < from) return err('Ngày kết thúc phải sau ngày bắt đầu.');
     const ts = [...new Set((Array.isArray(v.ts) ? v.ts : []).map(String).filter((t) => get(D.T, t)))], isNew = !x; if (isNew) x = { id: 'p' + rand(6).toLowerCase(), at: now };
     if (!isNew && D.G.some((g) => g.p === x.id && !fits({ ts }, get(D.C, g.cl)))) return err('Có trường đã lấy mã của đợt này nên không bỏ ra được.');
-    Object.assign(x, { name, on: v.on !== false, ts, pct: int(v.pct, 1, 100, 100), cids, pick: v.pick === 'one' && cids.length > 1 ? 'one' : 'all', months: int(v.months, 1, 36, 6), codeDays: int(v.codeDays, 0, 365, 30), devs: int(v.devs, 1, 5, 3), cap: int(v.cap, 0, 100000, 0), from, to, note: str(v.note, 400) });
+    Object.assign(x, { name, on: v.on !== false, ts, pct: int(v.pct, 1, 100, 100), cids, pick: v.pick === 'one' && cids.length > 1 ? 'one' : 'all', months: int(v.months, 1, 36, 6), codeDays: int(v.codeDays, 0, 365, 30), devs: int(v.devs, 1, 5, 3), cap: int(v.cap, 0, 100000, 0), from, to, note: str(v.note, 400), add: addIn(v.add) });
     if (isNew) D.add('P', x); else D.save('P', x);
     if (v.copy && get(D.P, String(v.copy)) && String(v.copy) !== x.id) D.L.forEach((l) => { const n = l.caps[v.copy]; if (n && !l.caps[x.id] && !demoBad(D, l, [], { [x.id]: n }) && clubsOf(D, l.id, now).some((c) => fits(x, c))) { l.caps[x.id] = n; D.save('L', l); D.log('tran', { l: l.id, p: x.id, ct: { tran: n, chepTu: v.copy } }); } });
-    D.log('dot', { p: x.id, ct: { ten: name, on: x.on, giam: x.pct, thang: x.months, tran: x.cap } }); extra.id = x.id;
+    D.log('dot', { p: x.id, ct: { ten: name, on: x.on, giam: x.pct, thang: x.months, tran: x.cap, add: x.add } }); extra.id = x.id;
+    if (v.ma === true) { let n = 0; D.backup(); D.G.forEach((g) => { if (g.p !== x.id || !free(g, now)) return; Object.assign(g.snap, { cids: onCids(D, x.cids).length ? onCids(D, x.cids) : x.cids, pick: x.pick, months: x.months, add: clone(x.add) }); g.v = (g.v || 0) + 1; D.save('G', g); n++; }); D.log('doi-goi', { p: x.id, ct: { so: n } }); extra.ma = n; } /* đổi cả mã chưa ai nhận: khóa, số tháng, add-on; mức giảm và hạn giữ nguyên */
   } else if (act === 'progdel') {
     x = get(D.P, p.id); if (!x) return err('Không tìm thấy đợt này.'); if (D.G.some((g) => g.p === x.id)) return err('Đợt này đã có mã nên không xóa được. Bạn tắt Đang chạy để dừng.');
     D.L.forEach((l) => { if (l.caps[x.id]) { delete l.caps[x.id]; D.save('L', l); } }); D.C.forEach((c) => { if (c.caps && c.caps[x.id]) { delete c.caps[x.id]; D.save('C', c); } }); D.del('P', x); D.log('dot-xoa', { ct: { ten: x.name } });
@@ -251,7 +267,7 @@ function admin(act, p, D, now) {
     x = find('L'); if (v.id && !x) return err(NOLEAD); const cls = [...new Set((Array.isArray(v.cls) ? v.cls : []).map(String))].map((id) => get(D.C, id)); if (cls.includes(undefined)) return err(NOCLUB); if (!x && !cls.length) return err('Chọn ít nhất một câu lạc bộ.');
     const caps = capsIn(D, v.caps), lost = Object.keys(caps).find((k) => cls.length && !cls.some((c) => fits(get(D.P, k), c)) && caps[k] !== ((x || {}).caps || {})[k]); if (lost) return err('Đợt ' + get(D.P, lost).name + ' không dành cho trường của người này.');
     const bad = demoBad(D, x, cls, caps); if (bad) return err(bad); const l = person(D, v, now, x); if (typeof l === 'string') return err(l);
-    const was = JSON.stringify(l.caps); Object.assign(l, { on: v.on !== false, com: v.com === '' || v.com == null ? '' : int(v.com, 0, 100, ''), vn: int(v.vn, 0, 10, 0), vdue: dayOf(v.vdue), caps }); D.save('L', l); setClubs(D, l, cls.map((c) => c.id), now);
+    const was = JSON.stringify(l.caps); Object.assign(l, { on: v.on !== false, vn: int(v.vn, 0, 10, 0), vdue: dayOf(v.vdue), caps }); D.save('L', l); setClubs(D, l, cls.map((c) => c.id), now);
     if (v.ends) D.A.forEach((a) => { if (a.l === l.id && (!a.to || a.to > now) && a.c in v.ends) { const e = dayOf(v.ends[a.c]), to = e ? Date.parse(e + 'T00:00:00+07:00') + DAY : 0; if (to !== (a.to || 0)) { a.to = to && to <= now ? now : to; D.save('A', a); D.log('phan-cong-ngay', { l: l.id, c: a.c, ct: { den: e } }); } } });
     if (was !== JSON.stringify(caps)) D.log('tran', { l: l.id, ct: { tran: caps } }); D.log('nhom', { l: l.id, ct: { ten: l.name, on: l.on } }); extra.id = l.id;
   } else if (act === 'leadtok') {
@@ -263,24 +279,18 @@ function admin(act, p, D, now) {
   } else if (act === 'leadoff') { /* lộ mã trưởng nhóm, cấp nhầm: thu hồi một lượt mã CHƯA AI NHẬN người này đang giữ */
     x = get(D.L, p.id); if (!x) return err(NOLEAD); let hit = 0; D.G.forEach((g) => { if (own(g) === x.id && free(g, now)) { undo(D, g, now, 'admin'); hit++; } }); extra.hit = hit;
   } else if (act === 'doi') { const r = toClub(D, String(p.ids || '').split(',').slice(0, 500), get(D.C, p.clb), now, () => true); if (typeof r === 'string') return err(r); extra.hit = r;
-  } else if (act === 'com') {
-    v = v || {}; if (v.on === true && !(+v.pct >= 1 && +v.pct <= 100)) return err('Nhập mức chung từ 1 đến 100% trước khi bật.');
-    D.set('com', { on: v.on === true, pct: v.pct === '' ? '' : int(v.pct, 1, 100, '') }); D.log('hoa-hong', { ct: D.S.com });
   } else if (act === 'recv') { /* xác nhận đã nhận tiền; 0 = không nhận được tiền; trống = bỏ xác nhận */
     x = get(D.G, p.id); if (!x) return err('Không tìm thấy mã này.');
-    if (String(p.amt == null ? '' : p.amt).trim() === '') { delete x.rec; delete x.recAt; delete x.cp; } else {
+    if (String(p.amt == null ? '' : p.amt).trim() === '') { delete x.rec; delete x.recAt; } else {
       if (x.snap.pct >= 100 || !x.paidAt) return err('Mã này chưa có đơn thanh toán.');
       if (x.recAt) return err('Mã này đã được xác nhận trước đó. Bạn bấm Tải lại để xem số mới nhất.');
       const a = Math.round(+p.amt); if (!(a >= 0 && a <= 1e9)) return err('Số tiền đã nhận chưa đúng.');
-      const C = comCfg(D), l = get(D.L, x.l) || {}; x.rec = a; x.recAt = now; x.cp = C.on ? (l.com === '' || l.com == null ? C.pct : l.com) : 0; }
+      x.rec = a; x.recAt = now; }
     D.save('G', x); D.log('nhan-tien', { g: x.c, p: x.p, ct: { so: x.rec == null ? null : x.rec } });
   } else if (act === 'vidset') {
     x = get(D.L, p.id); const vd = x && get(x.vids || [], p.vid); if (!vd) return err('Không tìm thấy video này. Bạn bấm Tải lại nhé.');
     vd.st = /^(ok|no|new)$/.test(p.st) ? p.st : 'new'; vd.why = vd.st === 'no' ? str(p.why, 200) : ''; D.save('L', x); D.log('duyet-video', { l: x.id, ct: { kq: vd.st } });
-  } else if (act === 'compay') { /* sum là số quản trị đang thấy, lệch thì không ghi */
-    x = get(D.L, p.id); if (!x) return err(NOLEAD);
-    const due = comSum(D, x.id).left; if (due <= 0) return err('Không còn hoa hồng chờ chi cho trưởng nhóm này.'); if (due !== +p.sum) return err('Số tiền vừa thay đổi. Bạn bấm Tải lại rồi kiểm tra lại nhé.');
-    D.G.forEach((g) => { if (g.l === x.id && (g.cpAmt || 0) !== comOf(g)) { g.cpAmt = comOf(g); g.cpAt = now; D.save('G', g); } }); D.log('chi-hoa-hong', { l: x.id, ct: { so: due } });
+  } else if (act === 'goi') { x = get(D.G, p.id); if (!x) return err('Không tìm thấy mã này.'); v = v || {}; const cu = { khoa: cidsOf(x), thang: x.snap.months, add: addOf(x.snap) }, bad = setGoi(D, x, v, now); if (bad) return err(bad); D.save('G', x); D.log('doi-goi', { g: x.c, p: x.p, c: x.cl, ct: { cu, moi: { khoa: cidsOf(x), thang: x.snap.months, add: x.snap.add } } });
   } else if (act === 'revoke') { x = get(D.G, p.id); if (!x) return err('Không tìm thấy mã này.'); if (!x.offAt) undo(D, x, now, 'admin');
   } else if (act === 'resetdev') { /* đổi máy, quên mật khẩu; ph=1: gõ nhầm số, gỡ ra để gắn số khác */
     x = get(D.G, p.id); if (!x) return err('Không tìm thấy mã này.');
@@ -293,13 +303,13 @@ const unHold = (g) => { g.ph = ''; g.n = ''; ['held', 'acc', 'want', 've'].forEa
 
 /* ---------- Trưởng nhóm ---------- */
 function leaderView(D, l, now) {
-  const C = comCfg(D), cs = clubsOf(D, l.id, now), nm = (id) => (get(D.L, id) || {}).name || '';
+  const cs = clubsOf(D, l.id, now), nm = (id) => (get(D.L, id) || {}).name || '';
   const ps = D.P.filter((q) => l.caps[q.id] > 0 && cs.some((c) => fits(q, c)));
-  return { ok: true, now, batch: BATCH, com: C.on ? Object.assign(comSum(D, l.id), { pct: l.com === '' || l.com == null ? C.pct : l.com }) : null,
+  return { ok: true, now, batch: BATCH,
     me: { id: l.id, name: l.name, club: cs.map((c) => c.name).join(', '), vn: l.vn || 0, vdue: l.vdue || '', vids: (l.vids || []).map((y) => ({ id: y.id, u: y.u, at: y.at, st: y.st, why: y.why || '' })) },
     clubs: cs.map((c) => { const a = D.A.find((k) => k.l === l.id && k.c === c.id && isOn(k, now)); return { id: c.id, name: c.name, full: fullName(D, c), truong: (get(D.T, c.t) || {}).name || '', shut: clubShut(D, c), to: a.to || 0, co: D.A.filter((k) => k.c === c.id && k.l !== l.id && isOn(k, now)).map((k) => nm(k.l)), left: Object.fromEntries(ps.filter((q) => fits(q, c)).map((q) => [q.id, leftOf(D, l, c, q, now)])) }; }),
     progs: ps.map((q) => { const on = onCids(D, q.cids), n = used(D, { p: q.id, l: l.id }, now), cap = l.caps[q.id];
-      return { id: q.id, name: q.name, pct: q.pct, cids: on.length ? on : q.cids, pick: q.pick, months: q.months, codeDays: q.codeDays, from: q.from, to: q.to, note: q.note, cap, used: n, left: Math.max(0, cap - n), shut: shut(D, q, now) }; }),
+      return { id: q.id, name: q.name, pct: q.pct, cids: on.length ? on : q.cids, pick: q.pick, months: q.months, add: addOf(q), codeDays: q.codeDays, from: q.from, to: q.to, note: q.note, cap, used: n, left: Math.max(0, cap - n), shut: shut(D, q, now) }; }),
     /* Mã người cùng phụ trách cấp: thấy trạng thái và 4 ký tự cuối, không thấy trọn mã (thấy là đem phát được, mà suất tính cho người kia) */
     grants: D.G.filter((g) => cs.some((c) => c.id === g.cl)).slice(-1000).sort((a, b) => b.at - a.at).map((g) => { const o = grantOut(g, now), mine = own(g) === l.id; if (o.ph) o.ph = '•••' + o.ph.slice(-3); o.mine = mine ? 1 : 0; o.by = nm(mine ? g.l : own(g)); if (!mine) { o.c = '••••' + g.c.slice(-4); o.id = 'x' + sha(g.id).slice(0, 12); } /* id suy ra từ mã nên cũng phải che */ delete o.o; delete o.l; return o; }) };
 }
@@ -316,7 +326,7 @@ function leader(act, p, D, now, l) {
     const left = leftOf(D, l, c, q, now); if (n > left) return err(left ? 'Bạn còn ' + left + ' suất. Bạn giảm số mã rồi lấy lại nhé.' : 'Bạn đã dùng hết số suất của đợt này.');
     let until = q.codeDays ? now + q.codeDays * DAY : 0; if (q.to && (!until || endOf(q.to) < until)) until = endOf(q.to);
     const nt = str(p.note, 60), add = [];
-    for (let i = 0; i < n; i++) { const k = newCode(), g = { id: 'g' + k.toLowerCase(), c: k, l: l.id, cl: c.id, p: q.id, n: '', ph: '', nt, rid, at: now, snap: { pct: q.pct, cids: onCids(D, q.cids), pick: q.pick, months: q.months, devs: q.devs, until } }; if (l.demo) g.demo = 1; D.add('G', g); add.push(g.id); }
+    for (let i = 0; i < n; i++) { const k = newCode(), g = { id: 'g' + k.toLowerCase(), c: k, l: l.id, cl: c.id, p: q.id, n: '', ph: '', nt, rid, at: now, snap: { pct: q.pct, cids: onCids(D, q.cids), pick: q.pick, months: q.months, devs: q.devs, until, add: clone(addOf(q)) } }; if (l.demo) g.demo = 1; D.add('G', g); add.push(g.id); }
     D.log('lay-ma', { p: q.id, c: c.id, l: l.id, ct: { so: n } }); return Object.assign(leaderView(D, l, now), { added: add });
   }
   if (act === 'vid') {
@@ -345,7 +355,8 @@ function use(act, p, D, now) {
       if (in1 && x.pk !== pk) { x.pk = pk; D.save('G', x); } else if (!in1 && (x.pk === pk || (!x.pk && x.ph && x.ph === ph)) && x.actAt && !x.offAt && !(x.old || []).includes(dev) && devs.length < x.snap.devs) { x.pk = pk; x.devs = devs.concat(dev); D.save('G', x); } });
     C.forEach((c) => { const x = byCode(c); if (!x) { if ((D.S.gone || []).includes(c)) out[c] = 'off'; return; }
       if ((x.devs || []).includes(dev)) out[c] = st(x, now); else if ((x.old || []).includes(dev)) out[c] = x.offAt ? 'off' : 'moved'; else if (x.offAt && x.ph && x.ph === ph) out[c] = 'off'; else if (pk && x.pk === pk && x.actAt && (x.devs || []).length >= x.snap.devs) out[c] = 'devs'; });
-    return { ok: true, st: out };
+    const goi = {}; C.forEach((c) => { const x = byCode(c); if (x && /^(act|claim)$/.test(out[c])) goi[c] = { v: x.v, cids: cidsOf(x), months: x.snap.months, add: addOf(x.snap), start: x.snap.pct >= 100 ? x.actAt || 0 : x.paidAt || 0 }; }); /* gói vừa được thêm ở Quản trị web */
+    return { ok: true, st: out, goi };
   }
   const g = byCode(codeOf(p.code)); if (!g) return err('code');
   const me = () => memberOut(D, g, dev, now, ve), ref = { g: g.c, p: g.p, c: g.cl };
@@ -423,7 +434,7 @@ async function askSheet() {
 async function prepare(now = Date.now()) {
   const nay = ngayVN(now); if (ready === nay) return true; let s = await cfg(['nhap', 'demo_ban', 'demo_ngay', ...SEEDS]);
   if (!s.nhap && process.env.VERCEL_ENV === 'production') { importing = importing || askSheet().finally(() => { importing = null; }); await importing; s = await cfg(['nhap', 'demo_ban', 'demo_ngay', ...SEEDS]); if (!s.nhap) return false; }
-  if (s.demo_ban !== 2 || !s.seed_itts || (s.demo_ngay || 0) < nay || Object.keys(DEMO).some((id) => s['seed_' + id] === undefined)) await locked(async (c) => { const D = await open(c, 'he-thong', ''); if (D.S.demo_ngay) doiMau(D, nay - D.S.demo_ngay); Object.keys(DEMO).forEach((id) => { if (D.S['seed_' + id] === 1 && D.S.demo_ban !== 2) seedThem(D, id, now); if (D.S['seed_' + id] === undefined) { seed(D, id, now); D.set('seed_' + id, 1); D.log('demo-tao', { ct: { truong: id } }); } }); if (!D.S.seed_itts) { seedItts(D, now); D.set('seed_itts', 1); } D.set('demo_ban', 2); if ((D.S.demo_ngay || 0) < nay) D.set('demo_ngay', nay); await D.flush(); });
+  if (s.demo_ban !== 3 || !s.seed_itts || (s.demo_ngay || 0) < nay || Object.keys(DEMO).some((id) => s['seed_' + id] === undefined)) await locked(async (c) => { const D = await open(c, 'he-thong', ''); if (D.S.demo_ngay) doiMau(D, nay - D.S.demo_ngay); Object.keys(DEMO).forEach((id) => { if (D.S['seed_' + id] === 1 && !(D.S.demo_ban >= 2)) seedThem(D, id, now); if (D.S['seed_' + id] === 1 && D.S.demo_ban !== 3) seedAdd(D, id); if (D.S['seed_' + id] === undefined) { seed(D, id, now); D.set('seed_' + id, 1); D.log('demo-tao', { ct: { truong: id } }); } }); if (!D.S.seed_itts) { seedItts(D, now); D.set('seed_itts', 1); } D.set('demo_ban', 3); if ((D.S.demo_ngay || 0) < nay) D.set('demo_ngay', nay); await D.flush(); });
   ready = nay; return true;
 }
 /* Dữ liệu cũ mỗi trưởng nhóm là một câu lạc bộ: tách thành câu lạc bộ, người, phân công. Mã, link, mã trưởng nhóm giữ nguyên */
@@ -438,7 +449,7 @@ async function nhap(p) {
       D.add('C', { id: cid, at: x.at || now, t: vh ? VH : 'khac', name: String(x.club || x.name).replace(vh ? / - ĐH Văn Hiến$/ : /$^/, ''), on: true, caps: {}, demo: vh ? 1 : undefined });
       if (vh) x.demo = VH; D.add('A', { id: 'a-' + x.id, l: x.id, c: cid, from: x.at || now, to: x.until ? endOf(x.until) + 1000 : 0 }); x.caps = x.caps || {}; delete x.club; delete x.until; D.add('L', x); });
     G.forEach((g) => { g.cl = 'c-' + g.l; if (/^vh-/.test(g.l)) g.demo = 1; if (g.held && !g.actAt) g.acc = 1; D.add('G', g); });
-    if (Array.isArray(S.exams)) D.set('exams', S.exams); if (S.com) D.set('com', S.com); if (Array.isArray(S.gone)) D.set('gone', S.gone); if (S.seed === 0 || S.seed === 1) D.set('seed_' + VH, S.seed);
+    if (Array.isArray(S.exams)) D.set('exams', S.exams); if (Array.isArray(S.gone)) D.set('gone', S.gone); if (S.seed === 0 || S.seed === 1) D.set('seed_' + VH, S.seed);
     D.set('nhap', { luc: now, dot: D.P.length, nhom: D.L.length, ma: G.length }); D.set('khoa_sheet', sha(n)); D.set('cho_nhap', []); D.log('nhap-cu', { ct: D.S.nhap }); await D.flush();
     const k = (await c.query('select count(*)::int as n from web_tt_ma where ma = any($1)', [G.map((g) => g.c)])).rows[0].n; if (k !== G.length) throw new Error('nhập thiếu mã'); return { ok: true, n: k };
   });
