@@ -81,7 +81,7 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 
 CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải theo:
 
-- **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (giấy ấm) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
+- **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (xám nhạt `--paper`, cùng nền app; anh 31/12/2026, đầu trang cũng nền này, không còn nền hồng) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
 - **Màn đầu**: `heroPic(ảnh điện thoại, mô tả, thẻ cắt cận)`: một điện thoại to chạm đáy, một thẻ cắt cận chữ đọc được. Chọn thẻ ở ô `imgCut` (`home`, `exams.<KỲ THI>`, `landings[]`; `-` = không hiện).
 - **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`, số cuối là chiều cao tối đa), ở ba bước trang chủ nằm trong khung điện thoại `.gd-cut` (repo app docs/10 mục 55), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
 - **Bé và màu mặc định: Bé Dâu, đỏ (anh chốt 30/12/2026)**: `settings.buddy` ở Quản trị web. Người xem chọn bé khác thì trang đổi màu theo và máy họ nhớ (`itts-web-bd2`); đổi mặc định mà muốn máy cũ cũng theo thì đổi tên khóa này ở `render.js` và `site.js`.

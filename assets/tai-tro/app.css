@@ -1,5 +1,5 @@
 /* FILE SINH RA từ app.css của app (scripts/tai-tro-css.js), không sửa tay */
-:root{color-scheme:only light;--bg:#F2F3F6;--card:#FFFFFF;--ink:#12151C;--ink2:#262B35;--mute:#454C5A;--faint:#646B79;--line:#DADDE3;--line2:#C3C8D1;--soft:#ECEEF2;--soft2:#F6F7F9;--red:#E11D2A;--redD:#A3141F;--redT:#FDECEC;--redI:#B4141F;--bad:#D61F2C;--badT:#FDE8E8;--grn:#1E9E57;--grnD:#137A42;--grnT:#E3F7EA;--grnI:#11703F;--blu:#1D4ED8;--bluT:#E8F0FE;--pur:#5B2DB3;--purT:#F1EAFD;--amb:#8F5500;--ambT:#FFF4E0;--orgI:#C2410C;--org:#E8590C;--radius:16px;--shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);}
+:root{color-scheme:only light;--bg:#F2F3F6;--card:#FFFFFF;--ink:#12151C;--ink2:#262B35;--mute:#454C5A;--faint:#646B79;--line:#DADDE3;--line2:#C3C8D1;--soft:#ECEEF2;--soft2:#F6F7F9;--red:#E11D2A;--redD:#A3141F;--redT:#FDECEC;--redI:#B4141F;--bad:#D61F2C;--badT:#FDE8E8;--grn:#1E9E57;--grnD:#137A42;--grnT:#E3F7EA;--grnI:#11703F;--blu:#1D4ED8;--bluT:#E8F0FE;--knI:#1E3A66;--pur:#5B2DB3;--purT:#F1EAFD;--amb:#8F5500;--ambT:#FFF4E0;--orgI:#C2410C;--org:#E8590C;--radius:16px;--shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);}
 *{box-sizing:border-box;min-width:0;word-spacing:.07em}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
@@ -201,7 +201,7 @@ html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:paddi
 @media (max-width:640px){.one-card{padding:28px 20px}}
 .btn[data-act="hint"]>svg,.btn[data-hint]>svg{color:var(--amb)}
 .sent{white-space:pre-line}
-:root{--gxP:#F7F4F1;--gxN:#211B18;--gxNt:#D8CFC8}
+:root{--gxP:var(--bg);--gxN:#211B18;--gxNt:#D8CFC8}
 @media (max-width:759px){:root{--tabh:calc(68px + env(safe-area-inset-bottom))}}
 .dlg[data-con]::after{margin:-76px -24px 0;bottom:-24px}
 .xemvd{align-self:flex-start;justify-self:start;margin-top:8px}

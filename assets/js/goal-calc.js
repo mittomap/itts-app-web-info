@@ -394,6 +394,10 @@
       so: (id) => { const s = S.find((x) => x.id === id); return !s ? null : { can: R.W || s.itNhat ? hm(R.W ? A.goalCan(R, s) : s.itNhat).replace(/(giờ \d+) phút$/, '$1') : '', nang: !!R.W && A.goalCan(R, s) > num(G.advMaxH, 2) + 1e-9, lau: id === R.pace ? A.lauR(R) : A.lauR({ cls: s.cls, weeks: s.weeks, W: R.W, haveD: R.haveD, needMonths: s.needM }) }; } };
   };
 
+  /* Biểu tượng đầu mỗi cách ở lời khuyên (anh 31/12/2026, theo mẫu): dời ngày thi, thêm giờ, đổi tốc độ, đổi gói, học với Giáo viên. App và web vẽ cùng nét */
+  const KNI = { lich: '<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 16.5h.01M12 16.5h.01"/>', gio: '<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4M19 7l1.5-1.5"/>', nhip: '<path d="M4.5 19a9.5 9.5 0 1 1 15 0"/><path d="M12 14.5l4-5"/><circle cx="12" cy="14.5" r="1.2"/>', goi: '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/>', gv: '<circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4 2.6-6.5 5.5-6.5L12 17.5l2.500-3c2.900 0 5.500 2.500 5.500 6.500z"/>' };
+  A.knIcon = (k) => `<svg class="kn-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KNI[k] || KNI.nhip}</svg>`;
+
   /* LỜI KHUYÊN CHỌN GÓI (anh 28/12/2026; chuyên gia học thuật, tư vấn bán, UX cân luật): với lựa chọn đang có thì khả năng cao sẽ ra sao, và nên đổi gì. App, màn khách, web dùng chung.
      run(ans) = hàm tính (app: A.goalRun, web: goalCalc với dữ liệu của web): mỗi phương án là một lần tính lại bằng chính công thức đó nên số tuần, số tháng, tiền luôn đúng.
      Trả { st, tone (grn, amb, red, gray), theo (đang theo gợi ý), t, s, k (% chương trình học được), opts: [{ set, t, s, dk (số tháng tối thiểu nên đăng ký), nang }], nguoi: { kind: 'buoi' | 'tutor' | 'note', s, btn, set, key } }
@@ -448,10 +452,10 @@
     let nguoi = null; const AD = R.addons || [], ngay = AD.find((a) => a.mode === 'day' && !a.soon), dangMt = AD.some((a) => a.on && a.mode), U = ngay && ((A.MENTOR_UNITS || {}).day || null), TU = A.TUTOR || {}, tut = A.k1On(TU, R.exam) ? A.k1Chon(TU, { ex: R.exam, ai: 'gv', goi: 'nuoc-rut' }) : null;
     const khac = AD.filter((a) => a.on && !a.mode).map((a) => a.id), buoi = (n, key, v) => { if (!ngay || !U) return null; const x = Math.min(n, A.unitMax(U)), g = A.unitPrice(U, x); return { kind: 'buoi', key, s: f(key, Object.assign({ n: x, gia: tien(g) }, v)), btn: f('knMtBtn', { n: x, gia: tien(g) }), set: { picks: khac.concat(ngay.id), qty: Object.assign({}, ans.qty, { [ngay.id]: x }) } }; };
     if (!R.cls) {
-      if (st === 'late') nguoi = tut ? { kind: 'tutor', key: [tut.goi, R.exam, tut.ai, tut.n].join('|'), t: f('knTut', V), s: f('knTutS'), dk: f('knTutGia', { n: tut.n, gia: tien(tut.gia) }) } : null;
+      if (st === 'late') nguoi = tut ? { kind: 'tutor', key: [tut.goi, R.exam, tut.ai, tut.n].join('|'), t: f('knTut', V), s: f('knTutS'), dk: f('knTutGia', { n: tut.n, gia: tien(tut.gia) }), tag: f('knTutTag'), ic: 'gv' } : null;
       else if (!dangMt && !/^(more|short|better)$/.test(st)) nguoi = st === 'tight' ? buoi(3, 'knMtTight') : R.nhieu && !/^\d+$/.test(R.goal) ? buoi(3, 'knMtCuoi') : tw >= 13 ? buoi(4, 'knMtLong') : /^\d+$/.test(R.goal) ? null : buoi(3, 'knMtNgan');
     }
-    return { st, tone, theo: !R.own && duHan(R) && !/^(late|short|end|more|better)$/.test(st), t, s, k, opts: O.map((o) => ({ set: o.set, t: o.t, s: o.s, dk: o.dk, nang: o.nang, d: o.d })), optT: O.length ? f(st === 'late' ? 'knOptLate' : 'knOptT') : '', nguoi };
+    return { st, tone, theo: !R.own && duHan(R) && !/^(late|short|end|more|better)$/.test(st), t, s, k, opts: O.map((o) => ({ set: o.set, t: o.t, s: o.s, dk: o.dk, nang: o.nang, d: o.d, ic: o.set.plan ? 'goi' : o.set.weeks ? 'lich' : o.set.hpd ? 'gio' : 'nhip' })), optT: O.length ? f(st === 'late' ? 'knOptLate' : 'knOptT') : '', nguoi };
   };
 
   /* Khả năng đạt (anh 23/12/2026): chỉ học app được bao nhiêu, thêm gói ở câu Bạn muốn thêm gì không thì lên bao nhiêu. App và web dùng chung.
