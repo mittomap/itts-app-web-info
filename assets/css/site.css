@@ -107,6 +107,7 @@ html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:
 .mnav .menu a{padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
 .mnav .menu a:hover,.mnav .menu a[aria-current=page]{background:var(--acT);color:var(--acI)}
 @media (max-width:1023px){.nav{display:none}.mnav{display:block}.top .cta .t{display:none}.top .cta{width:44px;padding:0;height:44px}}
+@media (min-width:761px) and (max-width:1023px){.lan .top .cta{width:auto;padding:0 18px}.lan .top .cta .t{display:inline}} /* landing không có icon trong nút: ẩn chữ là thành ô đỏ trống (30/12/2026) */
 @media (max-width:760px){.top .cta{display:none}}
 
 /* ---------- Đầu trang (khung chào giống Trang chủ app) ---------- */
@@ -847,12 +848,12 @@ input[type=checkbox]+.sh-tx{}
 @media (min-width:861px){.pl-in .sh-seg.sm button{min-height:40px}}
 /* Thanh trượt theo mốc: cùng kiểu .gl-sl của app, màu trung tính để nút gửi vẫn là điểm nhấn */
 .pl-when{display:flex;flex-direction:column;gap:8px}.pl-sl{display:flex;flex-direction:column;gap:2px}.pl-sl[hidden]{display:none}.pl-slv{font-size:17px;font-weight:600}
-.planner input.pl-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.planner input.pl-range,.k1 input.pl-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .pl-range::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
 .pl-range::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ink) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
 .pl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
 .pl-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--card);border:0;box-shadow:0 1px 4px rgba(15,23,42,.3),0 0 0 6px rgba(15,23,42,.08);cursor:grab}
-.planner input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
+.planner input.pl-range:focus-visible,.k1 input.pl-range:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:2px;border-radius:12px}
 .pl-ticks{position:relative;height:18px;margin:0 13px;font-size:12px;color:var(--mute)}
 .pl-ticks i,.pl-sao i{font-style:normal;color:#b45309}.pl-sao{margin:0;font-size:12px;color:var(--mute)}
 .pl-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.pl-ticks span.l{transform:translateX(-13px)}.pl-ticks span.r{transform:translateX(calc(-100% + 13px))}
@@ -1478,6 +1479,10 @@ body.pop-on .ck{visibility:hidden}
 .mo-ones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;width:100%}.mo-one{text-align:center}.mo-one-s{display:block}.mo-one b{display:block;font-size:15px;color:var(--ink2)}.mo-one .price{margin:0;display:inline;font-size:30px;font-weight:700;color:var(--acI)}.mo-one .price s{font-size:16px;font-weight:500;color:var(--mute)}
 .mo-simple ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}.mo-simple li{display:flex;gap:8px;font-size:15.5px}.mo-simple li svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--grnI)}
 .mo-simple .mo-act{width:100%;justify-content:center}.plan-trust p{margin:0}
+/* Học phí: thẻ gói app cùng bề rộng, cùng lề, cùng tỷ lệ cột với thẻ Mentor và Giáo viên 1-1 bên dưới (30/12/2026) */
+.mo-rong{max-width:none;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px 22px;align-items:start}.mo-rong>.camp-bar{grid-column:1/-1}.mo-rong .mo-t h3{margin:0;font-size:22px}.mo-rong .mo-t{display:grid;gap:12px}.mo-rong .mo-goi{text-align:left}
+.mo-rong .mo-mua{border-radius:16px;background:var(--soft);padding:18px;display:grid;gap:14px}.mo-rong .mo-ones{justify-content:flex-start;gap:12px 28px}.mo-rong .mo-one{text-align:left}.mo-rong .mo-ones:has(.mo-one+.mo-one){display:grid;grid-template-columns:1fr 1fr;gap:12px}.mo-rong .mo-one+.mo-one .price,.mo-rong .mo-one:not(:last-child) .price{font-size:26px;white-space:nowrap}.mo-rong .mo-one+.mo-one small,.mo-rong .mo-one:not(:last-child) small{display:block}.mo-rong .mo-act{flex-direction:column;margin:0}.mo-rong .mo-act .btn{flex:none;width:100%}
+@media (max-width:900px){.mo-rong{grid-template-columns:1fr;padding:20px 18px}}
 @media (max-width:640px){.mo-simple{padding:22px 18px;align-items:stretch}.mo-simple .mo-soon{text-align:center}}
 .lan-mo{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:15px}.lan-mo th,.lan-mo td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.lan-mo th:first-child{text-align:left}.lan-mo thead th{color:var(--mute);font-weight:600;font-size:14px;white-space:normal}.lan-mo tr:last-child>*{border-bottom:0}.lan-mo tbody th{font-weight:600}.lan-mo tr.best>*{background:var(--acT);font-weight:700}.lan-mo-h{padding:14px 18px 0;font-size:16px}@media (max-width:640px){.lan-mo{font-size:14px}.lan-mo th,.lan-mo td{padding:10px 7px}.lan-mo thead th{font-size:12.5px}}
 .pl-mo{margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}.pl-mo[hidden]{display:none}.pl-mo>label{font-size:14px;font-weight:600}
@@ -1818,18 +1823,18 @@ main .sec-h.c{text-align:left;margin-left:0}
 .tm-ph img{max-width:280px;margin-inline:auto}
 
 /* ---------- Video giới thiệu (22/12/2026, docs/video.md): máy tính bản ngang 16:9, điện thoại bản dọc 3:4 (site.js chọn file) ---------- */
-.vd{position:relative;max-width:1040px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#f8f1ea;box-shadow:0 14px 44px rgba(92,48,20,.14)}
+.vd{position:relative;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#f8f1ea;box-shadow:0 14px 44px rgba(92,48,20,.14)}
 .vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vd-b{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(18,21,28,.62);color:#fff;cursor:pointer;opacity:.8}
 .vd-b:focus-visible{opacity:1}.vd .i-pause{display:none}.vd.on .i-pause{display:block}.vd.on .i-play{display:none}
 .vd.cho .vd-b{right:50%;bottom:50%;width:72px;height:72px;margin:0 -36px -36px 0;background:#c8102e;opacity:1}.vd.cho .vd-b svg{width:34px;height:34px}
 @media (hover:hover){.vd-b:hover{opacity:1}}
 .vd-p{position:absolute;left:0;right:0;bottom:0;height:4px;background:#c8102e;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
-.vd-duoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:22px}
+.vd-duoi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px} /* video rộng bằng khung, nút dưới nó cùng mép trái với tiêu đề (docs/10 mục 66 repo app) */
 /* Đã có video ở khối ngay trên thì khối Video tương tác chỉ còn các bước, không chiếu lại cùng một clip */
 .vt-chu{grid-template-columns:minmax(0,1fr)}.vt-chu .gd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.vt-chu .gd-steps li{align-items:flex-start}.vt-chu .gd-steps li.vt-act{grid-column:1/-1;justify-content:center;align-items:center}
 @media (max-width:900px){.vt-chu .gd-steps{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.vd{aspect-ratio:3/4;max-width:460px;border-radius:18px}}
+@media (max-width:760px){.vd{aspect-ratio:3/4;max-width:460px;border-radius:18px}.vd-duoi{justify-content:center}}
 
 /* ---------- Màn đầu có câu hỏi làm được ngay (22/12/2026) ---------- */
 @media (min-width:1500px){:root{--wrap:1320px}}
@@ -1976,8 +1981,13 @@ main .sec-h.c{text-align:left;margin-left:0}
 .k1-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto}.k1-p b{font-size:22px;white-space:nowrap}.k1-p span{color:var(--mute);font-size:14px}.k1-k>.btn{width:100%;justify-content:center}
 .k1-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}.k1-m{display:flex;flex-direction:column;gap:8px}
 .k1-thu{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 16px;border-radius:14px;background:var(--soft)}.k1-thu p{margin:3px 0 0;font-size:14.5px;color:var(--mute)}.k1-thu-r{display:flex;align-items:center;gap:14px;flex:none}.k1-thu-r>b{white-space:nowrap}
-@media (max-width:900px){.k1{padding:20px 18px}.k1-t{grid-template-columns:1fr}}
-@media (max-width:560px){.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}.k1-k{padding:16px}}
+.k1-tab .sh-seg button{white-space:nowrap}.k1-tab{display:flex;flex-wrap:wrap;gap:10px 14px}.k1-can b{font-size:15px}.k1 .pl-msl{padding:0}.k1-t>.k1-k{align-self:start}.k1-ph{display:flex;flex-direction:column;gap:18px;min-width:0}.k1-ct:empty{display:none}
+.k1-ct{border-radius:14px;background:var(--soft);padding:14px 16px;display:flex;flex-direction:column;gap:6px;scroll-margin:84px}.k1-ct ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
+.k1-gap{font-size:14px;line-height:1.5}.k1-gap b{font-size:14.5px}.k1-gap ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}.k1-gap a{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.k1-ck{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}.k1-ck b{font-size:14.5px}.k1-ck ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}.k1-ck li{position:relative;padding-left:22px}
+.k1-ck li::before{content:"";position:absolute;left:2px;top:.32em;width:11px;height:6px;border:solid var(--grnI);border-width:0 0 2px 2px;transform:rotate(-45deg)}.k1-ck .k1-kh li{color:var(--mute)}.k1-ck .k1-kh li::before{top:.66em;height:0;border-width:0 0 2px;border-color:var(--mute);transform:none}
+@media (max-width:900px){.k1{padding:20px 18px}.k1-t{grid-template-columns:1fr}.k1-ph{display:contents}.k1-ph .k1-ck,.k1-ph>.k1-n{order:1}.k1-t .k1-k{order:-1}}
+@media (max-width:560px){.k1-tab .sh-seg button{padding-left:12px;padding-right:12px}.k1-ck{grid-template-columns:1fr}.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}.k1-k{padding:16px}}
 /* Lời khuyên chọn gói ở form Tư vấn, cùng khối .gl-kn của app */
 .gl-kn{padding:18px;border-radius:16px;background:var(--soft);outline:0;scroll-margin-top:84px}.gl-kn[hidden]{display:none}.gl-kn.grn{background:var(--grnT)}.gl-kn.amb,.gl-kn.red{background:var(--ambT)}
 .gl-kn-h{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink2)}.gl-kn-h::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}.gl-kn.grn .gl-kn-h::before{background:var(--grnI);opacity:1}
@@ -2022,3 +2032,29 @@ main .sec-h.c{text-align:left;margin-left:0}
 .pl-odds{padding:14px 16px;border-radius:14px;background:var(--soft)}.pl-odds[hidden]{display:none}.pl-odds h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pl-odds h4 .tag{font-style:normal}.pl-odds p{margin:10px 0 0;font-size:13px}
 .pl-or{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:14px;--pc:var(--ink2)}.pl-or>b{font-size:17px}.pl-or.on{--pc:var(--grnI)}.pl-or.on>b{font-size:22px;color:var(--grnI)}.pl-or .pl-bar{grid-column:1/-1;background:var(--line)}
 .pl-odds ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+/* o-chon:dau */
+/* ===== Ô chọn (<select>): mũi tên chung, danh sách xổ xuống do o-chon.js vẽ (docs/10 mục 67). web chép phần giữa hai dòng o-chon này vào site.css khi đồng bộ ===== */
+select:not([multiple],[data-goc]){-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:18px!important}
+select:disabled{cursor:default}
+.oc-doc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.oc-ds{position:fixed;z-index:1200;overflow:auto;overscroll-behavior:contain;width:max-content;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 14px 40px rgba(18,21,28,.16);font-size:15px;line-height:1.4;text-align:left}
+.oc-o{position:relative;padding:9px 38px 9px 12px;border-radius:9px;font-weight:500;cursor:pointer;overflow-wrap:anywhere}
+.oc-o.tro{background:var(--soft)}
+.oc-o.cho{color:var(--mute)}
+.oc-o[aria-selected=true]:not(.cho){background:var(--acT,var(--redT));color:var(--acI,var(--redI));font-weight:600}
+.oc-o[aria-selected=true]:not(.cho).tro{background:color-mix(in srgb,var(--ac,var(--red)) 16%,var(--card))}
+.oc-o[aria-selected=true]:not(.cho)::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.oc-o[aria-disabled=true]{color:var(--mute);opacity:.6;cursor:default}
+.oc-nhom{padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--mute)}
+/* o-chon:cuoi */
+
+/* Nút mở thẳng Zalo màu xanh Zalo (logo trong nút). Nút tư vấn mở khung ngay trên trang (data-pop) giữ màu nút chính; .zl: nút mang tên Nhắn Zalo dù mở khung chép tin (anh, 30/12/2026). Cùng màu với app (app.css) */
+.btn.btn.btn:is(:not([data-pop]),.zl):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}
+.btn.btn.btn.btn-sm:is(:not([data-pop]),.zl):has(.ic-zl){box-shadow:0 3px 0 #0050C7}
+@media (hover:hover){.btn.btn.btn:hover:is(:not([data-pop]),.zl):has(.ic-zl){background:#005BE0}}
+.btn.btn.btn:active:not(:disabled):is(:not([data-pop]),.zl):has(.ic-zl){box-shadow:0 1px 0 #0050C7}
+.btn.btn.btn.b-o.b-o:is(:not([data-pop]),.zl):has(.ic-zl){background:#E5F0FF;color:#0057D6;box-shadow:none;border:1px solid #BFD9FF}
+@media (hover:hover){.btn.btn.btn.b-o.b-o:hover:is(:not([data-pop]),.zl):has(.ic-zl){background:#D6E7FF;color:#0057D6}}
+.ic-zl{flex:none}
+/* Đang tắt mua: nút chính đã là Liên hệ tư vấn viên thì bỏ nút Tư vấn qua Zalo cạnh nó */
+.acts[data-tv] [data-pl="ask"].b-o,.mo-act[data-tv] [data-mo="ask"]{display:none}

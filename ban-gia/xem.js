@@ -37,7 +37,7 @@
   });
   { const i = khoi(D.dung.ten), g = the('div', 'ba'); D.dung.o.forEach(([k, t, x]) => { const d = the('div'); d.append(the('h3', '', t), chuO(k, x, 'Cách sử dụng ' + t)); g.append(d); }); i.append(g); }
   D.khac.forEach((b, bi) => {
-    const i = khoi(b.ten); i.append(chuO('tx-' + b.id, b.mo, 'Cách sử dụng ' + b.ten), bang(b.dau, b.cot, b.hang.map((h, j) => { const sao = b.id === 'mb' && j % 3 === 2, r = the('tr', sao ? 'sao' : ''); r.append(moc(h[0], sao), ...h.slice(1).map((x, y) => soO(`${b.id}-${y}-${j}`, x, `${b.ten} ${h[0].toLowerCase()}, ${b.cot[y]}`))); return r; }), b.cot.length > 3));
+    const i = khoi(b.ten); i.append(chuO('tx-' + b.id, b.mo, b.ten)); if (b.hang.length) i.append(bang(b.dau, b.cot, b.hang.map((h, j) => { const sao = b.id === 'mb' && j % 3 === 2, r = the('tr', sao ? 'sao' : ''); r.append(moc(h[0], sao), ...h.slice(1).map((x, y) => soO(`${b.id}-${y}-${j}`, x, `${b.ten} ${h[0].toLowerCase()}, ${b.cot[y]}`))); return r; }), b.cot.length > 3));
     if (bi === D.khac.length - 1) i.append(the('p', 'ghi', D.cuoi));
   });
   /* Điều khoản: tab thứ hai, mỗi mục một ô sửa thẳng, dưới là góp ý (nếu có) */
@@ -116,7 +116,7 @@
     const T = [D.ten.toUpperCase(), D.nhap, '★ là mốc giảm sâu.'], th = (x) => { if (x) T.push(x); };
     D.cap.forEach((c) => { T.push('', c.ten + (c.dx ? ' (giá đề xuất)' : '')); th(v('tx-' + c.id)); c.t.forEach((n) => { const L = Object.keys(D.cot).filter((q) => v(`${c.id}-${q}-${n}`)).map((q) => D.cot[q] + ' ' + f(v(`${c.id}-${q}-${n}`))); if (L.length) T.push(`${n} tháng${n > 2 && n % 3 === 0 ? ' ★' : ''}: ${L.join(', ')}`); }); });
     T.push('', D.dung.ten); D.dung.o.forEach(([k, t]) => th(v(k) && `${t}: ${v(k)}`));
-    D.khac.forEach((b) => { T.push('', b.ten); th(v('tx-' + b.id)); b.hang.forEach((h, j) => { const L = b.cot.map((c, y) => [c, v(`${b.id}-${y}-${j}`)]).filter((x) => x[1]).map((x) => x[0] + ' ' + f(x[1])); if (L.length) T.push(`${h[0]}${b.id === 'mb' && j % 3 === 2 ? ' ★' : ''}: ${L.join(', ')}`); }); });
+    D.khac.filter((b) => !b.nb /* khối chỉ để nội bộ xem, không chép ra */).forEach((b) => { T.push('', b.ten); th(v('tx-' + b.id)); b.hang.forEach((h, j) => { const L = b.cot.map((c, y) => [c, v(`${b.id}-${y}-${j}`)]).filter((x) => x[1]).map((x) => x[0] + ' ' + f(x[1])); if (L.length) T.push(`${h[0]}${b.id === 'mb' && j % 3 === 2 ? ' ★' : ''}: ${L.join(', ')}`); }); });
     try { await navigator.clipboard.writeText(T.join('\n')); noi('Đã chép cả bảng. Đây là bản nháp, chỉ gửi nội bộ.'); } catch (e) { noi('Máy này không cho chép tự động.', true); }
   };
 })();

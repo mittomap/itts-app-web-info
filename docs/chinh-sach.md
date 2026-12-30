@@ -1,6 +1,6 @@
 # 7 trang chính sách: nối từng ý với app, web, máy chủ
 
-Đăng 28/12/2026; bản đang áp dụng có hiệu lực 29/12/2026 (gói Học 1 kèm 1, Mentor theo ngày). Một nguồn chữ: `policies` trong `src/noi-dung.json`, sửa ở **Quản trị web › Chính sách**. Từ đó sinh ra 7 trang, cột Chính sách ở chân trang, và `assets/data/chinh-sach.json` cho hợp đồng trong app (`src/js/hop-dong.js` của repo app). Không chép chữ chính sách sang chỗ khác.
+Đăng 28/12/2026; bản đang áp dụng có hiệu lực 30/12/2026 (Mentor theo ngày, tháng, buổi; Giáo viên 1-1; giờ trực và số phút mỗi lượt). Một nguồn chữ: `policies` trong `src/noi-dung.json`, sửa ở **Quản trị web › Chính sách**. Từ đó sinh ra 7 trang, cột Chính sách ở chân trang, và `assets/data/chinh-sach.json` cho hợp đồng trong app (`src/js/hop-dong.js` của repo app). Không chép chữ chính sách sang chỗ khác.
 
 ## Đổi chính sách thì làm gì
 
@@ -9,7 +9,7 @@
 3. `node scripts/kiem-tra-chinh-sach.js ../itts-appweb` và, ở repo app, `node scripts/chinh-sach-test.js`.
 4. Tờ khai Sở Công Thương ghi cùng thông tin: sửa theo, kiểm bằng `kiem.js` (bộ nhớ dự án `thong-bao-bct`).
 
-Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu dòng, `1. ` đánh số, `| a | b |` là bảng, ` // ` xuống dòng trong ô, `[chữ](../duong-dan/)` là link. Mỗi thông tin một dòng. Số tiền, tài khoản, liên hệ dùng biến, web tự điền từ app: `{gia1}` `{gia1B2}` `{gia1M}` `{gia15}` `{giaDaHoc5}` `{giaHoan15}` `{giaBuoi15}` `{giaBuoi15M}` `{giaDoi}` `{nganHang}` `{soTaiKhoan}` `{email}` `{hotline}` `{hotlineSo}` `{zalo}`.
+Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu dòng, `1. ` đánh số, `| a | b |` là bảng, ` // ` xuống dòng trong ô, `[chữ](../duong-dan/)` là link. Mỗi thông tin một dòng. Số tiền, tài khoản, liên hệ dùng biến, web tự điền từ app: `{gia1}` `{gia1M}` `{gia15}` `{giaDaHoc5}` `{giaHoan15}` `{giaBuoi15}` `{giaBuoi15M}` `{giaDoi}` `{gioMentor}` `{phutLuot}` `{soLanGoi}` `{giayGoi}` `{nganHang}` `{soTaiKhoan}` `{email}` `{hotline}` `{hotlineSo}` `{zalo}`.
 
 ## Bảng nối
 
@@ -18,9 +18,10 @@ Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu d�
 | Ý trong chính sách | Trang, mục | Chỗ thật | Kiểm |
 |---|---|---|---|
 | Giá gói app, Mentor | Giá và thanh toán 1 | Không ghi số, dẫn tới Học phí; giá sửa ở admin app › Bán hàng | giá: `kiem-tra-ban.js` |
-| Giá 1 kèm 1, ví dụ hoàn, ví dụ đổi người dạy | Đổi gói, hoàn tiền 1 | Biến lấy từ `A.TUTOR.gia` của app (gói 1 buổi, gói 15 buổi) | `kiem-tra-chinh-sach.js` |
-| Buổi 1 kèm 1 dài 60 phút, dùng trong 6 tháng, dời lịch báo trước 24 giờ | Cung cấp dịch vụ 2 | `app: A.TUTOR.mins`; lịch, số buổi đã học: tư vấn viên ghi ở Google Sheet của trung tâm | làm tay |
-| Khám trình độ, Thi Nói như thật, Vá 3 lỗi mua một lần | Cung cấp dịch vụ 2 | `app: A.TUTOR.thu` ô Mỗi người mua một lần; tư vấn viên tra Sheet trước khi nhận tiền | làm tay |
+| Giá Mentor 1-1, Giáo viên 1-1, ví dụ hoàn, ví dụ đổi người dạy | Đổi gói, hoàn tiền 1 | Biến lấy từ `A.TUTOR.gia` của app (mốc 1 buổi, 15 buổi) | `kiem-tra-chinh-sach.js` |
+| Buổi Mentor 1-1, Giáo viên 1-1 dài 60 phút, dùng trong 6 tháng, dời lịch báo trước 24 giờ | Cung cấp dịch vụ 2 | `app: A.TUTOR.mins`; lịch, số buổi đã học: tư vấn viên ghi ở Google Sheet của trung tâm | làm tay |
+| Giờ trực Mentor, mỗi lượt mấy phút, gọi mấy lần | Cung cấp dịch vụ 2 | Biến lấy từ `app: A.MENTOR_ROOM` (`slots`, `turnMins`, `maxCalls`, `callSecs`), đổi ở admin app › Mentor › Khung giờ & phòng | `kiem-tra-chinh-sach.js` |
+| Mentor theo ngày, theo tháng cần có gói app còn hạn; Mentor 1-1, Giáo viên 1-1 thì không | Cung cấp dịch vụ 2 | `app: A.mentorCap` | `app: kem1-test.js` |
 | Tài khoản nhận tiền | Giá và thanh toán 2 | `app: A.PAYMENT` (admin app › Bán hàng › Thanh toán) | `kiem-tra-chinh-sach.js` |
 | QR hiện sau khi gửi đơn, mở gói khi nhận đủ tiền | Điều khoản 2, Giá và thanh toán 2 | `app: views/checkout.js`, `order.gs`, `don.ts` | `app: order-test.js` |
 | Đánh dấu đồng ý trước khi gửi đơn | Điều khoản 2 | `app: UI_TEXT.coAgree`, `ThanhToan.tsx` `DongY`; máy chủ ghi giờ: `order.gs` `dongY`, `orders.terms_agreed_at`; admin app › Đơn chuyển khoản | `app: chinh-sach-test.js` |
@@ -40,9 +41,26 @@ Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu d�
 | Báo trước khi hết hạn | Điều khoản 2 | App hiện Sắp hết hạn; nhân viên nhắn (`app: docs/04` dòng 8d2) | làm tay |
 | Trả lời trong 3 ngày, chuyển tiền ngày 10 hoặc 25 | Đổi gói, hoàn tiền 3, Khiếu nại 3 | Nhân viên (`app: docs/03`) | làm tay |
 | Dữ liệu thu, bên nhận (Vercel, Google, Zoom, VietQR...), thời hạn lưu | Bảo mật 2, 3 | `server/`, `app: scripts/apps-script/`, `app: next/lib/may-chu/`, `THI_KEEP`, `bnClean` | đọc lại khi đổi máy chủ |
-| Tên công ty, mã số, trụ sở, người đại diện | Thông tin doanh nghiệp, chân trang `footer.biz`; app: dòng cuối trang khách `UI_TEXT.csChan` | Giấy đăng ký doanh nghiệp | đọc lại |
+| Tên công ty, mã số, trụ sở, người đại diện | Thông tin doanh nghiệp, chân trang `footer.biz`; app: chân trang trang khách đọc `assets/data/chan-trang.json` (build.js ghi) | Giấy đăng ký doanh nghiệp | `app: chan-trang-test.js` |
 
 **Khi chuyển máy chủ, dữ liệu sang nhà cung cấp khác:** sửa bảng bên nhận ở Chính sách bảo mật mục 3 và mục hosting của tờ khai trong cùng đợt.
+
+## Luật đòi gì, đối chiếu ngày 30/12/2026
+
+Nguồn: Luật Thương mại điện tử số 122/2025/QH15 (Công báo số 41), Nghị định 248/2026/NĐ-CP (Công báo số 407). Bài chia sẻ của một chủ web bán điện thoại trong nhóm Facebook chỉ là kinh nghiệm cá nhân, điểm nào dùng được đã kiểm lại ở đây.
+
+| Điều | Luật đòi | Mình đang có |
+|---|---|---|
+| NĐ 248 Điều 4 | Tên, trụ sở, người đại diện; số, ngày cấp, nơi cấp đăng ký doanh nghiệp | Chân trang web, trang Thông tin doanh nghiệp |
+| NĐ 248 Điều 17 khoản 1a | Mọi nội dung Chương II hoặc link tới chúng nằm trên màn hình chính, dễ phân biệt | Chân trang web và chân trang khách của app, đủ 7 link |
+| Luật Điều 3 khoản 8 | Chức năng đặt hàng trực tuyến là chức năng cho giao kết hợp đồng điện tử trên nền tảng | App: `PAYMENT.buyOn`. Tắt thì khách mua qua tư vấn viên. Form đăng ký trên web có ô đồng ý, có thể vẫn bị coi là đặt hàng, nên cứ nộp thông báo sớm |
+| Luật Điều 12 | Trước khi đặt hàng: khách thấy và đồng ý gói, giá, thời hạn, cách trả tiền, sửa được. Sau khi đặt: xem lại được trong tài khoản | Ô đồng ý và hợp đồng trong Hồ sơ của app |
+| Luật Điều 14 khoản 1 | Thông báo với cơ quan nhà nước trước khi vận hành nền tảng có đặt hàng trực tuyến | Chưa nộp |
+| NĐ 248 Điều 23 khoản 1 | Phải được xác nhận thông báo trước khi vận hành | Giữ `buyOn` tắt tới khi được xác nhận |
+| NĐ 248 Điều 23 khoản 3 | Đổi tên miền, người chịu trách nhiệm, đăng ký doanh nghiệp, điều kiện hoạt động hoặc điều kiện giao dịch đã công khai thì nộp sửa đổi trong 20 ngày làm việc (đổi mã số thuế thì chấm dứt thông báo, khoản 4c) | Sau khi nộp, lần nào sửa 7 trang này cũng phải xem có cần nộp sửa đổi |
+| NĐ 248 Điều 23 khoản 5a | Không trả lời yêu cầu trên hệ thống quá 30 ngày thì bị chấm dứt thông báo | Cần người canh tài khoản và email đã khai |
+
+Nghị định không đòi giờ hoạt động ở chân trang. Cá nhân cũng thông báo được (Điều 4 nhắc tới cá nhân), nhưng The Tutors khai theo công ty.
 
 ## Mã nguồn
 

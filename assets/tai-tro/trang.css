@@ -134,3 +134,23 @@ a.afi-sb:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-ra
 .tt-see .afa-dl{margin:0;width:100%;text-align:left}.tt-see .afa-dl>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}.tt-see .afa-dl>div:last-child{border-bottom:0}.tt-see .afa-dl dt{color:var(--mute)}.tt-see .afa-dl dd{margin:0;overflow-wrap:anywhere;font-weight:500}
 .tt-see .tt-ct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tt-see h2{padding-right:32px}
 .tt-see .dlg-acts{position:sticky;bottom:-24px;background:var(--card);padding:10px 0 24px;margin-bottom:-24px}
+
+/* Chân trang của trung tâm (tai-tro-dung.js chanTrang), màu như chân trang các trang khác. Màn ngắn thì chân trang vẫn nằm dưới đáy */
+body.tt{display:flex;flex-direction:column;min-height:100vh}
+body.tt>#tt{flex:1 0 auto;width:100%;box-sizing:border-box}
+.ct-foot{background:#211B18;color:#D8CFC8;font-size:15px;line-height:1.5;padding:clamp(44px,5vw,72px) 0 calc(32px + env(safe-area-inset-bottom))}
+.ct-in{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,3vw,32px)}
+.ct-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.95fr) minmax(0,1.2fr) minmax(0,.9fr);gap:32px}
+.ct-foot img{display:block;height:56px;width:auto;margin-bottom:12px}
+.ct-foot h2{margin:0 0 12px;font-size:16px;font-weight:600;color:#fff}
+.ct-foot p{margin:0}
+.ct-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ct-foot a{color:#F1EAE4;text-decoration:none;overflow-wrap:anywhere}
+.ct-foot a:hover{color:#fff;text-decoration:underline}
+.ct-legal{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:1023px){.ct-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)}.ct-cols>:first-child{grid-column:1/-1}}
+@media (max-width:759px){
+  .ct-foot{padding-top:32px}.ct-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.ct-cols>:first-child,.ct-cols>.ct-cs{grid-column:1/-1}
+  .ct-foot ul{gap:0;font-size:14px}.ct-foot li a{display:inline-block;padding-block:11.5px}
+  .ct-cs ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+}

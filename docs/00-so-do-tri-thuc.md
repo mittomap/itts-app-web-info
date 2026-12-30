@@ -16,7 +16,7 @@
 
 | Việc nói tới | Mở |
 |---|---|
-| Nội dung trang chủ, trang kỳ thi (VSTEP, APTIS, TOEIC), học phí, cách bán, **form Tư vấn lộ trình, lời khuyên chọn gói**, App kèm Mentor, popup đăng ký, học thử, hỏi đáp, landing | `docs/luong/trang-ban-hang.md` |
+| Nội dung trang chủ, trang kỳ thi (VSTEP, APTIS, TOEIC), học phí, cách bán, **form Tư vấn lộ trình, lời khuyên chọn gói**, Mentor, Giáo viên 1-1, popup đăng ký, học thử, hỏi đáp, landing | `docs/luong/trang-ban-hang.md` |
 | Trang nội bộ chỉ người có link xem: `/ban-duyet/` (bản chờ giám đốc duyệt), `/ban-gia/` (bảng giá cho nhóm bán hàng) | `docs/luong/trang-ban-hang.md` mục Trang bản duyệt |
 | Lấy khóa, giá, ảnh, clip từ app; build, đăng Vercel, workflow, tên miền | `docs/luong/dong-bo-app.md` |
 | **Video giới thiệu** (tự quay lại khi app đổi): thêm video, sửa cảnh, câu phụ đề, đặt ở trang nào | `docs/video.md` |
@@ -34,7 +34,7 @@ Kéo `main` ngay trước khi sửa và trước khi đẩy; commit nhỏ; khôn
 
 | File chung | Luật |
 |---|---|
-| `assets/js/goal-calc.js`, `assets/js/ngat-dong.js` | CHÉP NGUYÊN từ app khi đồng bộ: sai thì sửa ở app |
+| `assets/js/goal-calc.js`, `assets/js/ngat-dong.js`, `assets/js/o-chon.js` | CHÉP NGUYÊN từ app khi đồng bộ: sai thì sửa ở app |
 | `src/noi-dung.json` | Quản trị web cũng ghi vào `main`: kéo trước, chỉ sửa đúng khóa cần, không ghi lại cả file bằng công cụ đổi định dạng |
 | `scripts/render.js`, `assets/js/site.js`, `assets/css/site.css` | Khối mới là hàm riêng, chữ lấy từ `noi-dung.json`; chỉ thêm một chỗ gọi trong `home` / `examPage` |
 | `assets/admin/admin.js` | Thêm ô cạnh ô cùng khối, không đổi `id` mục cũ |

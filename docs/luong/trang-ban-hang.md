@@ -2,6 +2,9 @@
 
 > Luồng của repo [web]. Bảng chọn luồng, file dùng chung: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy. Repo CÔNG KHAI: không ghi bí mật.
 
+> **App đang tạm tắt mua (30/12/2026):** `sync-from-app.js` ghi `buyOn` vào `app-data.json`. Tắt thì `render.js` (biến `TV`) đổi nút Mua N tháng, Đăng ký N tháng thành Liên hệ tư vấn viên và bỏ nút Zalo trùng cạnh nó. Chữ: `sections.lap-lo-trinh.btnTv`, `sections.hoc-phi.moBtnTv`. Bật, tắt ở admin app › Thanh toán rồi đồng bộ lại.
+> **Nút Zalo, nút tư vấn:** nút mở thẳng Zalo có logo `ic('zalo')` thì tự thành xanh (`site.css`, `.ic-zl`). Nút mở khung tư vấn ngay trên trang (`data-pop`) giữ màu nút chính, nền đậm thì dùng `ic('chat')`; nút mang tên Nhắn Zalo mà mở khung chép tin thì thêm lớp `zl`. Nút mở form đăng ký dùng `ic('reg')`.
+
 Trang chủ, trang từng kỳ thi (`/vstep/`, `/aptis/`, `/toeic/`), học phí, lập lộ trình, popup đăng ký, landing. Nội dung và cách bán **theo app**: app có gì web nói nấy.
 
 ## File
@@ -28,7 +31,7 @@ Hàm trong `render.js` (tìm bằng `grep -n "const <tên>\|function <tên>"`): 
 | **Chính sách khóa học** (sale gửi Sheet mới: tên khóa, bài học, thời lượng, học liệu, đầu vào, đầu ra, giá, Mentor) | Nguồn chuẩn ở **repo app**: `docs/chinh-sach-khoa-hoc.md` (nơi hiện, bản cũ / bản mới, bảng đối chiếu). Ở web chỉ có chữ riêng: `exams.<kỳ thi>.courses` (dòng mục tiêu, mô tả thẻ khóa), `exams.*.faq`, `seo*` trong `src/noi-dung.json`; phần còn lại web đọc từ app qua `src/app-data.json` |
 | Thời lượng bài học cố định của khóa (vd VSTEP 2 giờ, 3 bài/tuần theo Sheet sale 17/12/2026) | App ghi `mins`, `perWeek` trong `A.COURSES`; `sync-from-app.js` đưa sang `src/app-data.json` (`courses[].mins`, `minsText`, `perWeek`). `render.js`: thẻ khóa ghi "2 giờ/bài học" (`sections.khoa-hoc.hourUnit`), câu "khoảng {mins} phút" tự thành "2 giờ" khi mọi khóa của trang ghi cố định (`VARS.minsLen`). Khóa không ghi cố định (APTIS) vẫn "~N phút" ước từ bài |
 
-## Cách bán 23/12/2026: gói chung, chiến dịch ưu đãi, Mentor, học 1 kèm 1
+## Cách bán 23/12/2026: gói chung, chiến dịch ưu đãi, Mentor, Giáo viên 1-1
 
 Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` chép vào `src/app-data.json` (`goal.G.mPacks`, `goal.D.MENTOR_UNITS`, `mentor.rows`, `ban`). Không viết lại ở web.
 
@@ -39,10 +42,10 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 | Gợi ý mốc ưu đãi | Form Tư vấn lộ trình đặt sẵn `R.sugMonths` (mốc dài hơn mà rẻ hơn số tháng cần `R.needMonths`), lý do do `campLine(..., need)` viết từ `campNeed` của app; chữ `moDu`, `moVua` ở `noi-dung.json` |
 | Lộ trình sát mốc tháng | 9 tuần thì gợi ý 2 tháng (24/12/2026): `App.moTight`, `R.needMin` trong goal-calc.js của app; một câu `moEarly` / `moRest`; ngày thi còn sau ngày học xong thì không rút tháng. App: docs/02 mục "Lộ trình nằm sát mốc tháng" |
 | Bảng giá 28/12/2026 (từng số tháng một giá, không còn công thức giảm %) | Bảng ở admin app, công thức `App.goalMonthPrice` trong goal-calc.js; web đọc theo, không viết giá ở web. 5 tháng đắt hơn 6 là cố ý |
-| Mentor theo ngày, theo tháng, gói App kèm Mentor | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói). KHÔNG bán riêng Mentor: chưa có gói app thì chỉ có App kèm Mentor 1, 3, 6, 9, 12 tháng. Đang kèm thì thanh số tháng chỉ dừng ở các mốc đó (`mocKem` trong `site.js`), giá hiện là giá gói kèm (`kemL`); chữ `mentorCard.kemName` |
+| Mentor theo ngày, theo tháng mua cùng gói app | `mRow`, khối Mentor (`.mt-rows`), popup câu 4 (`data-lp-mt` = mã gói). Hiện giá Mentor thật, tổng là hai giá cộng lại (bỏ gói App kèm Mentor 30/12/2026). Mentor theo tháng ở popup, form Tư vấn đi theo số tháng của gói app (`mtTheo`, `mtGia` trong `site.js`) |
 | Dấu ★ mốc giảm sâu, thời gian ghi theo tháng, tốc độ chọn sẵn | ★ đọc `GOAL.mStars`, `MENTOR_UNITS.*.stars` của app (`moTicks`, `saoTx` ở render.js; dòng `.pl-sao` ở ô Mentor); thời gian: `App.lauTx`, `App.lauR`; tốc độ chưa bấm là `pace: 'auto'`. Quy tắc: app docs/02 mục "Bảng giá 28/12/2026" |
 | Lời khuyên chọn gói dưới thanh số tháng | `App.goalAdvise` (goal-calc.js chép từ app), vẽ ở `site.js`; phải giống app từng chữ: `scripts/goi-y-goi-test.js` của repo app so hai bên. Quy tắc: app docs/02 mục "Bảng giá 28/12/2026 và lời khuyên chọn gói" |
-| Học 1 kèm 1 (29/12/2026) | `tutorBlock` (`render.js`) ngay dưới Học phí và ở landing Học phí. Khung, giá, câu Zalo dùng hàm `App.k1*` của `goal-calc.js` (chép từ app; `build.js` đưa vào qua `env.k1`), dữ liệu là nguyên `A.TUTOR` của app. `site.js` (`[data-k1goc]`) đổi gói tại chỗ; `App.k1Dat` đổi kỳ thi, mục tiêu theo form Tư vấn và hiện gói Khám trình độ khi khách làm xong bài kiểm tra. Kiểu `.k1*` trong `site.css`. App tắt gói thì khối tự ẩn. Kiểm: `kiem-tra-ban.js` mục 4 |
+| Khối Mentor và Giáo viên 1-1 (30/12/2026) | `tutorBlock` (`render.js`, `#mentor-giao-vien`) ngay dưới Học phí và ở landing Học phí. Mentor có Theo ngày, Theo tháng, Theo buổi; Giáo viên 1-1 chỉ theo buổi; kéo số lượng, cột Bao gồm và Không bao gồm, khối Cách gặp Mentor có link chính sách. Khung, giá, câu Zalo dùng hàm `App.k1*` của `goal-calc.js` (chép từ app; `build.js` đưa vào qua `env.k1`), dữ liệu là `A.TUTOR`, `A.MENTOR_UNITS`, giờ trực của app. `site.js` (`[data-k1goc]`) đổi tại chỗ. Kiểu `.k1*` trong `site.css`. Không có mục Học 1 kèm 1 riêng. Kiểm: `kiem-tra-ban.js` mục 4 |
 | Trang tài trợ | `pack`, `gom`, `chon` trong `assets/tai-tro/chung.js`: hai kỳ thi cùng gói là một suất |
 | Bài kiểm | `scripts/kiem-tra-ban.js` (chỉnh đồng hồ trước, trong, sau chiến dịch; app chưa có chiến dịch thì bài tự chèn chiến dịch mẫu), `kiem-tra.js` tự gọi |
 
@@ -81,6 +84,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (giấy ấm) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
 - **Màn đầu**: `heroPic(ảnh điện thoại, mô tả, thẻ cắt cận)`: một điện thoại to chạm đáy, một thẻ cắt cận chữ đọc được. Chọn thẻ ở ô `imgCut` (`home`, `exams.<KỲ THI>`, `landings[]`; `-` = không hiện).
 - **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`, số cuối là chiều cao tối đa), ở ba bước trang chủ nằm trong khung điện thoại `.gd-cut` (repo app docs/10 mục 55), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
+- **Bé và màu mặc định: Bé Dâu, đỏ (anh chốt 30/12/2026)**: `settings.buddy` ở Quản trị web. Người xem chọn bé khác thì trang đổi màu theo và máy họ nhớ (`itts-web-bd2`); đổi mặc định mà muốn máy cũ cũng theo thì đổi tên khóa này ở `render.js` và `site.js`.
 - **Màn đầu gọn (anh chốt 22/12/2026)**: chỉ một tiêu đề tối đa 2 dòng trên máy tính, một dòng phụ (khoảng 50 chữ cái), hai nút. Ô `eyebrow` và `checks` để trống, `render.js` tự ẩn; cần nói thêm thì đưa xuống khối dưới, không nhồi lại. Áp cho trang chủ, 3 trang kỳ thi, 5 landing, không có câu bé nói cạnh ảnh; cả `LAN_DEF` trong `render.js`. Giá trong dòng phụ dùng `{giaThang}`. Từ khóa dài nằm ở title, description. Landing v1: ba lời cam kết (`trustItems`) nằm dưới dải số liệu.
 - **Nhãn nhỏ trên tiêu đề** (`eyebrow`) mọi khối để trống (điền thì vẫn hiện). Tiêu đề khối căn trái.
 - **Dải số liệu** (`statsBar`) chỉ đếm bài đã mở trên app (`openSes`), không chạy số từ 0.
@@ -116,6 +120,7 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 | Việc | Ở đâu |
 |---|---|
 | Công thức giá | `moQ(n, ex, goal)` trong `render.js` (lúc dựng) phải bằng `App.goalMonthPrice` trong `assets/js/goal-calc.js` (lúc chạy, chép từ app); `kiem-tra.js` đối chiếu giá trên trang |
+| Bố cục Học phí (30/12/2026) | `.mo-rong`: thẻ Gói app và thẻ Mentor, Giáo viên 1-1 rộng bằng nhau, cùng khuôn hai cột (trái là gồm gì, phải là khung giá và nút). Trang có hai gói app thì hai giá đứng cạnh nhau (`goiChon`) | `render.js` `moPlans`, `tutorBlock`; `site.css` |
 | Khối Học phí gọn (trang chủ, trang kỳ thi, landing kỳ thi): giá 1 tháng, 3 ý, nút Tư vấn lộ trình, nút Tự chọn số tháng mở popup | `moPlans` trong `render.js`, `.mo-simple` trong `site.css`; chữ `moUnit`, `moItems`, `moCalc`, `moSelf`, `trust`. Không ghi tiết kiệm %, giá chia theo tháng (anh chốt 22/12: không khuyến khích mua nhiều) |
 | Thanh trượt 1 đến 12 tháng, để sẵn 1 tháng (popup, đầu landing Học phí, kết quả Tư vấn lộ trình). Landing Học phí: khách chưa tính lộ trình thì nút chính là Tư vấn lộ trình (`data-mo="calc"`), Đăng ký {thang} tháng là nút phụ; tính xong thì đổi lại (23/12/2026) | `moBuy`, `moRange` trong `render.js`, `[data-mo-buy]` trong `site.js`; bản gọn ở đầu landing Học phí; popup dùng `[data-lp-mor]`. Khối Tư vấn lộ trình tính xong thì phát sự kiện `itts-plan`, thanh trượt và popup lấy theo. Dưới thanh chỉ có tổng tiền, hạn học (`moHan`) và một câu so với số tháng khách cần, khi khách đã trả lời từ 3 câu (`moFitTx` trong `site.js`; thi quá gần thì dùng câu `moLate`; chữ `moFitOk`, `moFitLess`, `moFitMore`); chưa trả lời Tư vấn lộ trình thì là lời mời trả lời (`moFitAsk`). `kiem-tra.js` chặn câu giục mua nhiều quay lại trên mọi trang. |
 | Dải giá, bảng giá đủ | `priceStrip`, `lanPhi`; chữ `stripMo`, `moCol*` |
