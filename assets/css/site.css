@@ -2031,3 +2031,14 @@ main .sec-h.c{text-align:left;margin-left:0}
 .pl-odds{padding:14px 16px;border-radius:14px;background:var(--soft)}.pl-odds[hidden]{display:none}.pl-odds h4{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pl-odds h4 .tag{font-style:normal}.pl-odds p{margin:10px 0 0;font-size:13px}
 .pl-or{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:14px;--pc:var(--ink2)}.pl-or>b{font-size:17px}.pl-or.on{--pc:var(--grnI)}.pl-or.on>b{font-size:22px;color:var(--grnI)}.pl-or .pl-bar{grid-column:1/-1;background:var(--line)}
 .pl-odds ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+
+/* Nút mở thẳng Zalo màu xanh Zalo (logo trong nút). Nút tư vấn mở khung ngay trên trang (data-pop) giữ màu nút chính; .zl: nút mang tên Nhắn Zalo dù mở khung chép tin (anh, 30/12/2026). Cùng màu với app (app.css) */
+.btn.btn.btn:is(:not([data-pop]),.zl):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}
+.btn.btn.btn.btn-sm:is(:not([data-pop]),.zl):has(.ic-zl){box-shadow:0 3px 0 #0050C7}
+@media (hover:hover){.btn.btn.btn:hover:is(:not([data-pop]),.zl):has(.ic-zl){background:#005BE0}}
+.btn.btn.btn:active:not(:disabled):is(:not([data-pop]),.zl):has(.ic-zl){box-shadow:0 1px 0 #0050C7}
+.btn.btn.btn.b-o.b-o:is(:not([data-pop]),.zl):has(.ic-zl){background:#E5F0FF;color:#0057D6;box-shadow:none;border:1px solid #BFD9FF}
+@media (hover:hover){.btn.btn.btn.b-o.b-o:hover:is(:not([data-pop]),.zl):has(.ic-zl){background:#D6E7FF;color:#0057D6}}
+.ic-zl{flex:none}
+/* Đang tắt mua: nút chính đã là Liên hệ tư vấn viên thì bỏ nút Tư vấn qua Zalo cạnh nó */
+.acts[data-tv] [data-pl="ask"].b-o,.mo-act[data-tv] [data-mo="ask"]{display:none}
