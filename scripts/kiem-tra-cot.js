@@ -3,10 +3,10 @@
    và khi phần dính bị menu trên che hay bị cắt đáy.
    Chạy riêng:  node scripts/kiem-tra-cot.js [địa chỉ]   (kiem-tra.js tự gọi)
    Bỏ qua chân trang: các cột liên kết dài ngắn khác nhau là bình thường. */
-const TRANG = ['/', '/vstep/', '/aptis/', '/toeic/', '/landing/v1/', '/landing/v2/', '/landing/v3/', '/landing/v4/', '/landing/v5/', ...require('./chinh-sach-ds.js').slugs().map((x) => '/' + x + '/'), '/404.html'];
+const TRANG = ['/', '/vstep/', '/aptis/', '/toeic/', '/landing/v1/', '/landing/v2/', '/landing/v3/', '/landing/v4/', '/landing/v5/', ...require('./chinh-sach-ds.js').slugs().map((x) => '/' + x + '/'), '/404.html'].filter((t) => !/^\/(vstep|aptis|toeic)\/$/.test(t) || require('fs').existsSync(require('path').join(__dirname, '..', t))) /* kỳ thi app đang ẩn thì không có trang */;
 const CO = [[1440, 900], [1100, 800], [820, 1100]];
 /* màn thấp, bấm từng nút của bộ tính lộ trình rồi đo lại: cột dính đổi chiều cao theo lựa chọn */
-const CO_BAM = [[1366, 650], [1440, 760], [900, 800]], TRANG_BAM = ['/', '/vstep/', '/toeic/', '/landing/v3/'];
+const CO_BAM = [[1366, 650], [1440, 760], [900, 800]], TRANG_BAM = ['/', '/vstep/', '/toeic/', '/landing/v3/'].filter((t) => TRANG.includes(t));
 const LECH = 120;
 
 /* Chạy trong trình duyệt. goc: chỉ đo bên trong phần tử này (popup), bỏ trống thì đo cả trang */

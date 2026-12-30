@@ -101,7 +101,7 @@ async function chayCanh(browser, o) {
     } else {
       /* ---- Mở app ---- */
       await S((k) => SK.khoi(k), { kho, rong: K.rong, cao: K.cao });
-      await S((v) => { localStorage.clear(); sessionStorage.clear(); if (v === 'khach') sessionStorage.setItem('itts-login', ''); }, canh.vai);
+      await S((v) => { localStorage.clear(); sessionStorage.clear(); sessionStorage.setItem('itts-nhu-hv', '1'); /* như học viên: không hiện kỳ thi đang ẩn */ if (v === 'khach') sessionStorage.setItem('itts-login', ''); }, canh.vai);
       let lanMo = 0;
       const mo = async (duong) => { await S((u) => new Promise((ok) => { const f = document.querySelector('#app'); f.onload = () => ok(); f.src = u; }), /^\/[a-z]/.test(duong) ? duong : '/' + (canh.trang || 'index.html') + '?q=' + (++lanMo) + duong);
         for (let i = 0; i < 40; i++) { await khung(true); if (i % 4 === 0) await new Promise((r) => setTimeout(r, 25)); } await S(() => document.querySelector('#app').contentDocument.fonts.ready.then(() => 1)); };

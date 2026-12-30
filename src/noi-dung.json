@@ -1003,7 +1003,8 @@
     },
     {
      "k": "footer.legal",
-     "v": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi. Bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức."
+     "tim": " TOEIC là bài thi của ETS.",
+     "v": ""
     },
     {
      "k": "home.seoTitle",
@@ -1011,43 +1012,67 @@
     },
     {
      "k": "home.seoDesc",
-     "v": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng nên học và học phí. VSTEP, APTIS từ A1 đến B2."
+     "v": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng cần học và học phí. Có đủ các chặng VSTEP, APTIS từ A1 đến B2."
     },
     {
      "k": "home.shareTitle",
      "v": "Cần B1 hay B2? Chọn mục tiêu để xem lộ trình"
     },
     {
-     "k": "home.shareDesc",
-     "v": "Bạn trả lời vài câu để biết cần học mấy tháng, có kịp ngày thi không và học phí bao nhiêu."
-    },
-    {
      "k": "home.ogH",
      "v": "Cần *VSTEP* hay *APTIS*? Xem lộ trình của bạn"
     },
     {
-     "k": "home.eyebrow",
-     "v": "VSTEP, APTIS by {brand}"
-    },
-    {
      "k": "home.h1",
-     "v": "Luyện thi *VSTEP, APTIS* theo mục tiêu và ngày thi của bạn"
-    },
-    {
-     "k": "home.checks.0",
-     "v": "VSTEP, APTIS từ A1 đến B2"
-    },
-    {
-     "k": "sections.dang-ky.trustText",
-     "v": "Lộ trình VSTEP, APTIS do đội ngũ IELTS The Tutors biên soạn."
+     "v": "Luyện thi *VSTEP, APTIS*"
     },
     {
      "k": "faq.1.a",
-     "v": "Có. Bạn làm thử được vài câu ngay trên trang này. Trong app, bạn chưa cần tạo tài khoản mà vẫn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, làm {luyenThu} đề luyện và {thiThuThu} đề thi thử cho mỗi kỳ thi, cùng vài bài đầu của mỗi module. Khi tạo tài khoản miễn phí, bạn lưu được tiến độ và hỏi thử Mentor {freeAsks} câu. Các bài còn lại mở khi bạn có gói còn hạn của kỳ thi đó."
+     "v": "Có. Bạn làm thử được vài câu ngay trên trang này. Trong app, bạn chưa cần tạo tài khoản mà vẫn học thử được {trialSes} bài đầu của mỗi chặng VSTEP, APTIS, làm {luyenThu} đề luyện và {thiThuThu} đề thi thử cho mỗi kỳ thi. Các module học thêm như từ vựng, nghe chép mở hết bài. Khi tạo tài khoản miễn phí, bạn lưu được tiến độ và hỏi thử Mentor {freeAsks} câu. Các bài còn lại mở khi bạn có gói còn hạn của kỳ thi đó."
     },
     {
      "k": "faq.4.q",
      "v": "Tôi nên chọn VSTEP hay APTIS?"
+    },
+    {
+     "k": "policies.list.0.body",
+     "tim": "các gói VSTEP, APTIS, TOEIC và",
+     "v": "các gói VSTEP, APTIS và"
+    },
+    {
+     "k": "policies.list.1.body",
+     "tim": "(VSTEP, APTIS, TOEIC)",
+     "v": "(VSTEP, APTIS)"
+    },
+    {
+     "k": "policies.list.1.body",
+     "tim": "VSTEP, APTIS hoặc TOEIC",
+     "v": "VSTEP hoặc APTIS"
+    },
+    {
+     "k": "policies.list.4.body",
+     "tim": "(VSTEP, APTIS, TOEIC)",
+     "v": "(VSTEP, APTIS)"
+    },
+    {
+     "k": "policies.list.4.body",
+     "tim": " dùng chung một gói, TOEIC là gói khác.",
+     "v": " dùng chung một gói."
+    },
+    {
+     "k": "policies.list.4.body",
+     "tim": " Riêng TOEIC tính từ ngày toàn bộ bài của gói được mở; app báo ngày này.",
+     "v": ""
+    },
+    {
+     "k": "policies.list.5.body",
+     "tim": " // Với gói TOEIC, 3 ngày cũng tính từ ngày app báo gói được mở.",
+     "v": ""
+    },
+    {
+     "k": "policies.list.5.body",
+     "tim": "Gói Phát âm rõ, Nói tự tin và gói TOEIC tính",
+     "v": "Gói Phát âm rõ, Nói tự tin tính"
     }
    ]
   }
@@ -1195,7 +1220,6 @@
    "btnTv": "Liên hệ tư vấn viên",
    "pickLabel": "Học phí lộ trình này",
    "adH": "Thêm để học hiệu quả hơn",
-   "sayStart": "Bạn trả lời xong, gói gợi ý hiện ở đây.",
    "lbEx": "Bạn thi gì?",
    "lbGoal": "Bạn cần đạt mức nào?",
    "lbNow": "Hiện bạn đang ở trình độ nào?",
@@ -1207,7 +1231,6 @@
    "min": "{so} phút",
    "nowPick": "Chọn trình độ",
    "askNow": "Chọn trình độ để xem lộ trình của bạn",
-   "askNowP": "App tính ngay thời gian cần học và học phí.",
    "ptGoT": "Chưa chắc trình độ?",
    "ptGo": "Làm bài {n} câu, khoảng {phut} phút",
    "ptOn": "Làm tiếp bài kiểm tra, câu {so}/{n}",
@@ -1277,8 +1300,7 @@
    ],
    "fullItems": [
     "Dùng chung một thời hạn cho cả lộ trình",
-    "Tặng {quaMentor} ngày Mentor định hướng",
-    "Tặng {quaModule} module tự chọn"
+    "Tặng {quaMentor} ngày Mentor định hướng"
    ],
    "fullmItems": [
     "Mọi quyền lợi của gói Trọn bộ",
@@ -1348,8 +1370,8 @@
    "on": false,
    "eyebrow": "",
    "h2": "Module học thêm",
-   "p": "Không bắt buộc. Module nào cũng có vài bài miễn phí để thử.",
-   "note": "Mua một lần, dùng được khi gói học còn hạn.",
+   "p": "Không bắt buộc. Module nào cũng mở hết bài.",
+   "note": "Vào học được ngay, không cần mua.",
    "home": false,
    "mobile": "fold"
   },
@@ -1659,7 +1681,7 @@
   {
    "g": 3,
    "q": "Tổng cộng hết bao nhiêu, có phát sinh gì không?",
-   "a": "{giaThang} một tháng, học được mọi đầu ra {goiThi}. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Muốn hỏi bài qua video thì mua thêm Mentor, {mentorNgay} một ngày. Học riêng thì có Mentor 1-1 và Giáo viên 1-1 theo buổi. Bộ bài luyện thêm như từ vựng, nghe chép là {module} mỗi bộ. Lệ phí thi do nơi tổ chức thi thu riêng."
+   "a": "{giaThang} một tháng, học được mọi đầu ra {goiThi}. Tổng tiền hiện ra khi bạn tính số tháng ở [Tư vấn lộ trình](#lap-lo-trinh). Muốn hỏi bài qua video thì mua thêm Mentor, {mentorNgay} một ngày. Học riêng thì có Mentor 1-1 và Giáo viên 1-1 theo buổi. Các module học thêm như từ vựng, nghe chép mở sẵn, không tính thêm tiền. Lệ phí thi do nơi tổ chức thi thu riêng."
   },
   {
    "g": 3,
@@ -1977,7 +1999,7 @@
   "q3": "Thêm Mentor?",
   "mNo": "Không cần",
   "mYes": "Mentor {m} tháng",
-  "fullGift": "Tặng {quaMentor} ngày Mentor định hướng và {quaModule} module tự chọn.",
+  "fullGift": "Tặng {quaMentor} ngày Mentor định hướng.",
   "fullNote": "Khi tích ô này, bạn chỉ cần trả phần chênh lệch.",
   "cartLe": "Khóa lẻ {khoa} · {thang} tháng",
   "cartFull": "{goi} · {n} khóa, {thang} tháng",

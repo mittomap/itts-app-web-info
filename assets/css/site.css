@@ -850,7 +850,7 @@ input[type=checkbox]+.sh-tx{}
 .pl-ad .pl-adm{display:flex;flex-direction:row;gap:4px;width:max-content;max-width:100%;margin-bottom:0}.pl-adm button{padding:8px 14px;white-space:nowrap}.pl-adm button small{display:inline-flex;order:-1;color:var(--grnI)!important}.pl-adm button small[hidden]{display:none}
 .pl-recl{margin-left:10px;font-size:13.5px;font-weight:400;color:var(--grnI);white-space:nowrap}.pl-recl::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:currentColor}
 .pl-msl{padding:6px 14px 10px}.pl-msl .pl-ticks{margin-bottom:4px}.pl-msl .pl-sao[hidden]{display:none}
-.pl-wait>:not(.pl-top){display:none}.pl-wait{justify-content:center}.pl-up{margin-top:-6px}
+.pl-out.pl-wait{display:none}.pl-up{margin-top:-6px}
 @media (max-width:520px){.pl-in .row2 .field{grid-column:1/-1}.pl-in select{padding-left:12px;padding-right:4px}}
 @media (min-width:861px){.pl-in .sh-seg.sm button{min-height:40px}}
 /* Thanh trượt theo mốc: cùng kiểu .gl-sl của app, màu trung tính để nút gửi vẫn là điểm nhấn */
@@ -1892,11 +1892,10 @@ main .sec-h.c{text-align:left;margin-left:0}
 .pl-lv button{min-height:44px;padding:8px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--card);font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
 .pl-lv button[aria-checked=true]{background:var(--acT);border-color:transparent;color:var(--acI);font-weight:600}
 @media (hover:hover){.pl-lv button:hover{background:var(--soft)}.pl-lv button[aria-checked=true]:hover{background:var(--acT)}}
-.pl-be{display:none}
-.pl-wait>.pl-be{display:block}.pl-be .mascot{width:150px;height:150px}
-.pl-out.pl-wait{align-items:center;text-align:center}
-.pl-wait .pl-vh{font-size:clamp(22px,2vw,28px);max-width:22em;margin:0 auto}
-@media (max-width:860px){.pl-be .mascot{width:96px;height:96px}}
+
+/* Chưa đủ câu trả lời (.cho, site.js đặt) thì không có cột kết quả (anh 30/12/2026): form rộng cả khung, câu hỏi chia hai cột; đủ rồi về form trái, kết quả phải */
+.pl-cho{margin:0;font-size:15px;color:var(--ink2)}.pl-cho[hidden]{display:none}
+@media (min-width:861px){.planner.cho{grid-template-columns:minmax(0,1fr)}.planner.cho .pl-in{display:block;columns:2;column-gap:clamp(40px,5vw,72px);position:static}.planner.cho .pl-in>*{break-inside:avoid;margin-bottom:18px}.planner.cho .pl-when{break-before:column}.planner.cho .pl-in>.pl-cho{column-span:all;margin:0;padding-top:16px;border-top:1px solid var(--line)}}
 @media (max-width:900px){.hero .by{display:none}}
 .lan-v3ok{margin-top:20px}.lan-v3ok .mo-simple{background:none;border:0;box-shadow:none;padding:0;margin:0;max-width:none}.lan-v3ok ul{margin:0;display:grid;gap:12px;font-size:18px;text-align:left;justify-content:start}
 @media (max-width:900px){.lan-v3ok{margin-top:12px}.lan-v3ok ul{gap:8px;font-size:16px}}
@@ -1923,7 +1922,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 .tone-dark .b-f{box-shadow:0 4px 0 color-mix(in srgb,var(--acD) 80%,#000)}
 
 /* Kết quả tư vấn: số tuần là điểm nhìn chính, dưới là một câu khuyên, các chặng, giá, một nút */
-.pl-wait .pl-vh{font-size:18px}.pl-vh[hidden],.pl-top p[hidden]{display:none}
+.pl-vh[hidden],.pl-top p[hidden]{display:none}
 .pl-path{flex-direction:column;align-items:stretch;gap:0}
 .pl-path li{justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
 .pl-path li:last-child{border-bottom:0}
@@ -2016,7 +2015,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 .tone-dark .mt-rows>div+div{border-color:rgba(255,255,255,.14)}
 /* Tư vấn lộ trình (anh chọn 23/12/2026): nút mốc thay thanh kéo; kết quả nêu số buổi trước, rồi 3 thẻ tốc độ, như app (.gl-moc, .gl-paces) */
 .pl-in .sh-seg.sm:is([aria-labelledby=lb-when],[aria-labelledby=lb-hpd]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:none;padding:0;border:0;background:none;border-radius:0;grid-auto-flow:row;grid-auto-columns:auto}
-.pl-in .sh-seg.sm[aria-labelledby=lb-hpd]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pl-in .sh-seg.sm[aria-labelledby=lb-hpd]{grid-template-columns:repeat(5,minmax(0,1fr))}.pl-in .sh-seg.sm[aria-labelledby=lb-hpd]:has(button:nth-of-type(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
 .pl-in .sh-seg.sm:is([aria-labelledby=lb-when],[aria-labelledby=lb-hpd]) button{min-height:44px;padding:8px 6px;border:1px solid var(--line2);border-radius:12px;background:var(--card);font-size:15px}
 .pl-in .sh-seg.sm:is([aria-labelledby=lb-when],[aria-labelledby=lb-hpd]) button[aria-checked=true]{background:var(--acT);border-color:transparent}
 .pl-out:not(.pl-wait) .pl-vh{font-size:clamp(27px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em}

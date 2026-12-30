@@ -120,7 +120,7 @@ html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:paddi
 @media (max-width:560px){.exp-note{flex-wrap:wrap}
 .exp-note .btn{width:100%}}
 .dlg>*{flex-shrink:0}
-:root{--bf1:#FFF4E6;--bf2:#FFDDB8;--bfk:#B8480A;--bfw:rgba(255,248,240,.8)}
+:root{--bf1:#FFEFEC;--bf2:#FFC4BF;--bfk:#A8121F;--bfw:rgba(255,246,245,.82)}
 .ghi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;margin-top:10px}
 .ghi audio{height:40px;width:min(100%,340px)}
 .er-t-blu{background:var(--bluT);color:var(--blu)}

@@ -656,7 +656,9 @@
         if (SY.rec === id) { var em = document.createElement('em'); em.className = 'pl-prec'; em.textContent = X.advTag || ''; h2.appendChild(em); } b.appendChild(h2); if (n1 && HE.cot.can) b.appendChild(sp1('pl-pso' + (n1.nang ? ' nang' : ''), n1.can, HE.cot.can)); if (n1) b.appendChild(sp1('pl-pso', n1.lau, HE.cot.lau)); d.textContent = c ? c.sub : (G.paceWhy || {})[id] || ''; b.appendChild(d); g.appendChild(b); }); press('pace', ask ? st.ask : R.pace); if (had) $('[aria-checked=true]', g).focus({ preventScroll: true });
       out('spa').hidden = !ask; if (ask) { out('spq').textContent = tpl(X.paceNeedLine || 'Cần {dauvao}', ask.V) + '. ' + (X.paceAskT || '') + (X.paceAsk ? ' ' + X.paceAsk : ''); var B = $$('[data-pace-ok]', box); B[0].textContent = X.paceYes || ''; B[1].textContent = tpl(X.paceNo || '', { thuong: spTx(R, 'mid').name }); }
     };
-    var spSet = function (v) { st.pace = v; st.paceFor = sig(); st.ask = ''; st.picks = null; st.adm = ''; st.plan = null; };
+    var spSet = function (v) { st.pace = v; st.paceFor = sig(); st.ask = ''; st.picks = null; st.adm = ''; st.plan = null;
+      /* Tốc độ có mức tối thiểu mỗi ngày (GOAL.paceMinH, như paceSet ở app): đang chọn ít giờ hơn thì đưa lên đúng mức đó và nói cho khách biết */
+      var s = ((st.R || {}).speeds || []).filter(function (x) { return x.id === v; })[0]; st.hpdUp = 0; if (s && s.chan > st.hpd + 1e-9) { st.hpd = s.chan; st.hpdUp = s.chan; } };
     /* Lời khuyên chọn gói (App.goalAdvise, goal-calc.js, chung với app): với lựa chọn đang có thì ra sao, đổi gì thì tốt hơn, nên đăng ký tối thiểu mấy tháng, có cần người kèm không */
     var CU = null, knDoi = function (d) {
       var keep = {}; ['pace', 'paceFor', 'ask', 'askFor', 'picks', 'plan', 'qty', 'hpd', 'when', 'whenMode', 'adm'].forEach(function (k) { keep[k] = st[k]; }); var ngay = date.value;
@@ -693,12 +695,13 @@
       var RW = R.cls ? R.weeks : R.ownW || R.weeks, HD = R.cls ? R.useD : R.hpd, KD = HE.fit !== 'late' ? HE.fit : R.minH || R.cls ? 'late' : 'hopeless', ses = R.courses.reduce(function (s, c) { return s + c.sessions; }, 0);
       /* Ngày thi quá gần, chặng chỉ có một tốc độ: nói ngay dưới các câu hỏi (có thẻ tốc độ thì câu này nằm dưới thẻ) */
       if (nw && W > 0 && (R.speeds || []).length < 2 && SAY.note !== HE.line) hint = SAY.note;
+      if (nw && !hint && st.hpdUp && st.hpdUp === st.hpd && st.pace === R.pace) hint = tpl((G.text || {}).paceUp || '', { toithieu: App.goalHm(st.hpdUp) });
       out('tong').textContent = nw && W >= 0 && R.cls ? SAY.hours : ''; /* lớp có giáo viên: giờ học trên lớp và tự học; còn lại khối lời khuyên đã nói */ out('fix').hidden = !out('tong').textContent;
       out('hint').textContent = hint; out('hint').hidden = !hint; box.dataset.tuan = RW;
       var X = G.text || {}, tag = out('tag'); tag.textContent = W < 0 ? px('tagGone') : HE.tag; tag.className = 'tag ' + (W < 0 ? 'pl-t-mid' : TONE[HE.tone]); tag.hidden = !nw || (W >= 0 && (!HE.tag || (R.speeds || []).length > 1)); /* có thẻ tốc độ: nhãn đã nằm trên thẻ đang chọn */
       /* Chưa chọn trình độ, ngày thi đã qua: chỉ nhắc chọn, không hiện con số nào */
       var wait = W < 0 || !nw, KN = wait ? null : App.goalAdvise(ANS(rv('hpd')), function (a) { return GC(a, G, P.D); }, G, function (ids) { return ids.some(function (id) { return (P.soon || []).indexOf(id) >= 0; }); }); knPaint(KN); $('.pl-out', box).classList.toggle('pl-wait', wait); box.classList.toggle('cho', wait); if (out('cho')) { out('cho').hidden = !wait; out('cho').textContent = W < 0 && nw ? px('dateGone') : px('askNow'); }
-      out('vh').textContent = !nw ? px('askNow') : W < 0 ? px('dateGone') : ''; out('vh').hidden = !wait; out('sub').textContent = HE.sub; out('vt').textContent = HE.big; out('xem').hidden = wait; out('ask0').textContent = nw ? '' : px('askNowP'); out('ask0').hidden = !!nw; tag.hidden = tag.hidden || !wait;
+      out('vh').textContent = !nw ? px('askNow') : W < 0 ? px('dateGone') : ''; out('vh').hidden = !wait; out('sub').textContent = HE.sub; out('vt').textContent = HE.big; out('xem').hidden = wait; tag.hidden = tag.hidden || !wait;
       /* Khả năng đạt: chỉ học app được bao nhiêu, thêm gói thì lên bao nhiêu (App.goalOdds, chung với app). Số tạm mà app đang bán thật thì chỉ nói gói giúp gì */
       var OD = wait ? null : App.goalOdds(R, G, P.real), od = out('odds'), oel = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, orow = function (t, n, on) { var r = oel('div', 'pl-or' + (on ? ' on' : '')), m = oel('i', 'pl-bar'), f = oel('i'); f.style.width = n + '%'; m.appendChild(f); r.appendChild(oel('span', '', t)); r.appendChild(oel('b', '', n + '%')); r.appendChild(m); return r; };
       od.hidden = !OD; od.textContent = ''; if (OD) { var oh = oel('h4', '', OD.tx.t); if (OD.mode === 'pct' && OD.tam) { oh.appendChild(document.createTextNode(' ')); oh.appendChild(oel('i', 'tag pl-t-mid', OD.tx.tam)); } od.appendChild(oh);

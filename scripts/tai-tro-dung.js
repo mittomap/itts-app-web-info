@@ -56,7 +56,7 @@ ${['assets/js/ngat-dong.js', 'assets/js/goal-calc.js'].concat(JS.map((f) => 'ass
 `);
   /* Đường dẫn con (/TV-..., /truong-nhom) và đường dẫn cũ: máy chủ Vercel */
   const VF = path.join(ROOT, 'vercel.json'), raw = fs.readFileSync(VF, 'utf8'), v = JSON.parse(raw), MA = ':ma((?:[Tt][Vv]|[Tt][Nn]|truong-nhom)[A-Za-z0-9-]*)';
-  const mine = (r) => r.source.includes(MA) || (r.permanent === false && /^\/[a-z0-9-]+\/?$/.test(r.source));
+  const mine = (r) => r.source.includes(MA) || (r.permanent === false && /^\/[a-z0-9-]+\/?$/.test(r.source) && !/^\/(vstep|aptis|toeic)\/?$/.test(r.source) /* của kỳ thi đang ẩn, build.js ghi */);
   v.redirects = v.redirects.filter((r) => !mine(r)).concat({ source: '/' + slug, destination: '/' + slug + '/', permanent: false }, ...cu(C).flatMap((s) => [{ source: '/' + s, destination: '/' + slug + '/', permanent: false }, { source: '/' + s + '/', destination: '/' + slug + '/', permanent: false }, { source: '/' + s + '/' + MA, destination: '/' + slug + '/:ma', permanent: false }]));
   v.rewrites = [{ source: '/' + slug + '/' + MA, destination: '/' + slug + '/index.html' }].concat(v.rewrites.filter((r) => !mine(r)));
   const H = (r) => r.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow'); v.headers = v.headers.filter((r) => !H(r)).concat({ source: '/' + slug + '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'no-cache, must-revalidate' }, { key: 'Referrer-Policy', value: 'no-referrer' }] });
