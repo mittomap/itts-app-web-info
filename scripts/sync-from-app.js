@@ -60,7 +60,6 @@ const SHOTS = [
   ['luyen-tap-aptis', '#/luyen-tap', 'aptis'],
   ['toeic-video', '#/khoa-hoc/toeic-450/buoi-1/phan-1', 'tvideo'], /* video tương tác TOEIC: chụp lúc video dừng, câu hỏi trượt lên */
   ['toeic-khoa', '#/khoa-hoc/toeic-450'],
-  ['so-tay', '#/so-tay'],
   /* Hỏi Mentor (gọi video, hàng chờ): chụp ở bản demo của app (không gọi máy chủ thật), đồng hồ đặt 10:05 giờ Việt Nam cho đúng giờ trực,
      Mentor vào trực cả 2 phòng, hàng trống (xếp hàng là vào ngay). Khối Mentor của web dùng ảnh này (mentorCard.img) */
   ['hoi-mentor', '#/hoi-mentor', 'mentor']
@@ -74,7 +73,7 @@ const CARDS = [
   ['dem-ngay', '#/lo-trinh', '.pl-hero'],
   ['cau-sai', '#/khoa-hoc/vstep-b1ft/so-cau-sai', '.ws-card'],
   ['de-thi', '#/thi-thu', '.mock-card'],
-  ['so-tay', '#/so-tay', '.gb', 640], /* số cuối: chỉ lấy chừng này px đầu của phần tử dài */
+  ['hoi-be', '#/', 'be', 'Làm sai thì xem lại ở đâu?'], /* khung chat trợ lý bé, đã trả lời câu hỏi này */
   ['phong-mentor', '#/hoi-mentor', 'mentor']
 ];
 /* Ẩn thứ không dành cho người xem quảng cáo: nút sửa trực tiếp, link quản trị, bong bóng nổi, tour */
@@ -234,8 +233,9 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       try {
         let png;
         if (sel === 'mentor') png = await mentorShot(true, null, '.mq-rc');
+        else if (sel === 'be') { await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1200); await p.addStyleTag({ content: HIDE + '.as-form,.as-foot{display:none!important}.as-box{position:static!important;height:auto!important;max-height:none!important;min-height:0!important;align-self:flex-start!important;border-radius:0!important}.as-log{outline:none!important;flex:none!important}.as-log>.as-m:first-child{display:none!important}' }); /* bỏ câu chào, viền chọn: chỉ còn câu hỏi và câu trả lời */
+          await p.evaluate((q) => App.assistOpen(q), cao); await p.waitForTimeout(2500); png = await p.locator('.as-box').first().screenshot({ timeout: 6000 }); await p.evaluate(() => { try { sessionStorage.clear(); } catch (e) { /* bỏ qua */ } }); }
         else { await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1500); await p.addStyleTag({ content: HIDE + '.tabbar,.topbar{display:none!important}' }); await p.waitForTimeout(300);
-          if (cao) await p.locator(sel).first().evaluate((e, h) => { e.style.height = h + 'px'; e.style.overflow = 'hidden'; }, cao);
           png = await p.locator(sel).first().screenshot({ timeout: 6000 }); }
         for (const [w, suf] of [[820, ''], [480, '-480']]) {
           const b64 = await conv.evaluate(async ([src, w]) => { const im = new Image(); im.src = src; await im.decode(); const h = Math.round(im.height * w / im.width), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h); return c.toDataURL('image/webp', 0.86).split(',')[1]; }, ['data:image/png;base64,' + png.toString('base64'), w]);

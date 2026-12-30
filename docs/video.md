@@ -105,7 +105,7 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 | 2 | App: màn mở đầu của khách, Dùng thử như học viên | Cảnh `mo-dau`, `dung-thu`, nằm trong video `trang-chu`. Trong app các màn khách đã có clip cận cảnh riêng (`scripts/clip-khach.js` repo app) nên không gắn thêm nút video | Đã có |
 | Không | App, thanh toán | | Trang đã có khối các bước; app ngân hàng mỗi người một khác, số tiền đổi theo gói nên video dễ nói sai |
 | 2 | App, Hỏi Mentor | `hoi-mentor`: xếp hàng tới lượt được gọi, nhắn câu hỏi và nhận trả lời | Đã có |
-| 3 | App, Sổ tay: nộp bài thầy giao, đăng ký thi, lập lộ trình | Mỗi việc một đoạn dưới 25 giây, đặt đầu trang Sổ tay của việc đó | Chưa làm |
+| 3 | App: nộp bài thầy giao, đăng ký thi, lập lộ trình | Mỗi việc một đoạn dưới 25 giây, đặt ngay trang của việc đó | Chưa làm |
 | 3 | Cổng Mentor | Vào ca, nhận câu hỏi, chấm bài | Chưa làm |
 | 3 | Admin app, Quản trị web | Nhập bài từ Word, sửa giá, xuất bản | Chưa làm |
 | Không | Học phí, hỏi đáp, giáo viên, danh hiệu, chính sách | | Chữ và ảnh đủ rõ |

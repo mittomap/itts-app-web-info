@@ -2031,11 +2031,11 @@
    "p": "Trang chủ hiện sẵn việc hôm nay và bài đang học dở."
   },
   {
-   "img": "the/so-tay",
-   "icon": "guide",
+   "img": "the/hoi-be",
+   "icon": "chat",
    "tone": "b",
-   "h": "Không rõ nút nào thì mở Sổ tay",
-   "p": "Sổ tay là phần hướng dẫn dùng app bằng ảnh, có sẵn trong app."
+   "h": "Không rõ chỗ nào thì hỏi bé",
+   "p": "Bấm bé ở góc màn hình, gõ câu hỏi. Bé trả lời và mở giúp đúng trang."
   }
  ],
  "mentorCard": {

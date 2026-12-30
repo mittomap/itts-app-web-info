@@ -156,13 +156,6 @@ body.qtr-embed .qtr-content{padding:12px 14px 80px;max-width:none}
 /* Audit 13/12: số liệu Bảng điều khiển trên điện thoại 2 ô một hàng (trước đây 10 ô xếp dọc, phải cuộn rất dài) */
 @media (max-width:640px){.qtr-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qtr-stat{padding:10px 12px}}
 
-/* Sổ tay bằng ảnh: tai ẩn menu trái để đọc rộng (vẽ ở app.css .gb-grip) */
-.qtr-content .gb-grip{--sbw:260px}
-@media (min-width:1001px){
-  .gb-wide #admin:has(.gb){grid-template-columns:minmax(0,1fr)}
-  .gb-wide #admin:has(.gb) .qtr-side{display:none}
-  .gb-wide .qtr-content:has(.gb){max-width:1640px;padding-left:56px}
-}
 /* Hàng chờ Mentor */
 .mq-adrooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
 .mq-adroom h3{font-size:16px;margin:0 0 8px}
@@ -449,7 +442,7 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 /* Dải Hàng chờ neo trên video (16/12/2026): một dòng gọn, bấm để mở đủ */.mqs-qs-av .mp-av{width:28px;height:28px;font-size:11px;margin-left:-6px;box-shadow:0 0 0 2px var(--card)}.mqs-qs-av .mp-av:first-child{margin-left:0}.mqs-qs-t b{display:inline-block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 @media (max-width:640px){.mqs-qs-t b{max-width:8em}.mqs-qs-av .mp-av:not(.first){display:none}}
 .mqh-zcall b{max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mqh-zc-bar{max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
-/* Trang có thẻ (Khóa học, Module, Bảng giá, Danh hiệu, Chữ trên app, Tour hướng dẫn, Sổ tay): thanh thẻ dùng đúng kiểu .st-tabs của trình soạn */
+/* Trang có thẻ (Khóa học, Module, Bảng giá, Danh hiệu, Chữ trên app, Tour hướng dẫn): thanh thẻ dùng đúng kiểu .st-tabs của trình soạn */
 .qtr-tabs{align-self:flex-start;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:-4px 0 0}
 .qtr-tabs::-webkit-scrollbar{display:none}.qtr-tabs a{flex:none}
 /* Danh sách khóa, module: thẻ bấm được (cùng kiểu .qtr-link) xếp lưới */
