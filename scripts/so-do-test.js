@@ -4,6 +4,7 @@
 
      node scripts/so-do-test.js              bản đồ trỏ tới file không còn, hoặc có file, trang mới mà bản đồ và file luồng đều không nhắc: FAIL
                                              bảng "đổi cái này thì xem những nơi này" có file nguồn chưa thuộc hàng nào, có bài kiểm không ai gọi: FAIL
+                                             link trong docs tới file không còn, "docs/NN mục X" trỏ tới mục không còn: FAIL
      node scripts/so-do-test.js --doi [mốc]  thêm: file mình vừa đổi (so với origin/main) thuộc file luồng nào, hàng nào của bảng, file luồng nào chưa sửa
 
    Ai gọi: dong-bo-test.js (app), kiem-tra-dong-bo.js (web), và việc "Bản đồ tri thức" trong workflow: hỏng thì commit mang dấu ✗, không chặn đưa bản mới lên mạng.
@@ -82,6 +83,19 @@ function kiem() {
   return { thieu: [...thieu, ...trang], mat: [...new Set(mat)] };
 }
 
+/* Liên kết trong docs: link markdown tới file không còn; "docs/NN mục X" trỏ tới mục không còn (đọc cả chú thích trong mã). Mục = tiêu đề đánh số, hoặc dòng đánh số trong bảng.
+   Chữ trong dấu ` là ví dụ, bỏ qua. Nói tới repo kia mà repo kia không đặt cạnh thì bỏ qua. */
+function lienKet() {
+  const mucCua = (goc) => { const r = {}, d = path.join(goc, 'docs'); fs.readdirSync(d).forEach((f) => { const m = f.match(/^(\d\d)-.*\.md$/); if (!m) return; const s = fs.readFileSync(path.join(d, f), 'utf8'), S = r[m[1]] = r[m[1]] || new Set();
+    for (const x of s.matchAll(/^(?:#{2,4} +|\| *(?:\*\*)?)(?:mục )?(\d+[a-z]?\d?)(?=[.):\s*|])/gim)) S.add(x[1]); }); return r; };
+  const M = mucCua(ROOT), K = coKia() ? mucCua(KIA) : null, sai = [], files = dsFile().filter((f) => !CH.bo.some((r) => r.test(f)));
+  const muc = (f, l, i) => { for (const m of l.matchAll(/docs\/(\d\d)(?:-[\w-]+)?(?:\.md)?`? *\(?mục (\d+[a-z]?)(?![\w/])/g)) { if (M[m[1]] && M[m[1]].has(m[2])) continue;
+    const sangKia = !M[m[1]] || (APP ? /repo web|\[web\]/i : /repo app|\[app\]/i).test(l); if (sangKia && (!K || (K[m[1]] && K[m[1]].has(m[2])))) continue; sai.push(`${f}:${i + 1} ${m[0]} (không có mục này)`); } };
+  files.filter((f) => /\.md$/.test(f)).forEach((f) => { let khoi = false; doc(f).split('\n').forEach((l, i) => { if (/^\s*```/.test(l)) khoi = !khoi; if (!khoi) for (const m of l.replace(/`[^`]*`/g, '').matchAll(/\]\((?!https?:|#|mailto:|\/)([^)\s]+)\)/g)) { const p = decodeURI(m[1].split('#')[0]); if (p && !/^cmsg_/.test(p) && !/^(\.\/)?(index|admin|mentor|dev|404)\.html$/.test(p) && !fs.existsSync(path.join(ROOT, path.dirname(f), p))) sai.push(`${f}:${i + 1} link ${m[1]} (không có file)`); } muc(f, l, i); }); });
+  files.filter((f) => /^(src|scripts|next|server|assets\/(js|css|admin))\/.*\.(js|ts|tsx|css|sh|py|mjs|gs)$/.test(f) && !/data\/(sessions-|mock-|guidebook-shots)|man-(react|sau|qt)\.js|so-do-test/.test(f)).forEach((f) => { const s = doc(f); if (/docs\/\d\d/.test(s)) s.split('\n').forEach((l, i) => muc(f, l, i)); });
+  return [...new Set(sai)];
+}
+
 /* Bảng "đổi cái này thì xem những nơi này" (docs/checklist-dong-bo.md): đủ hàng, file nào cũng có hàng, bài kiểm ở cột "Máy tự bắt" có nơi tự gọi */
 const hangBang = () => ((doc('docs/checklist-dong-bo.md').match(/<!-- bang-doi-theo[\s\S]*?\/bang-doi-theo -->/) || [''])[0].match(/^\| \*\*.*$/gm) || []).map((l) => ({ ten: l.match(/\*\*(.+?)\*\*/)[1], cot: l.split(/(?<!\\)\|/).slice(1, -1).map((x) => x.trim()) }));
 function bang() {
@@ -112,14 +126,15 @@ function doi(moc) {
 }
 /* Trang của app là next/app, main không giữ trang html (anh, 29/12/2026) */
 const trangHtml = () => git('ls-files', '*.html').filter((f) => !/^(docs|scripts)\//.test(f) && fs.existsSync(path.join(ROOT, f)));
-module.exports = { kiem, bang, doi };
+module.exports = { kiem, bang, doi, lienKet };
 
 if (require.main === module) {
-  const k = kiem(), bg = bang(), ht = fs.existsSync(path.join(ROOT, 'scripts/khung.js')) ? trangHtml() : [], in_ = (l) => l.map((x) => '\n       ' + x).join('');
+  const k = kiem(), bg = bang(), lk = lienKet(), ht = fs.existsSync(path.join(ROOT, 'scripts/khung.js')) ? trangHtml() : [], in_ = (l) => l.map((x) => '\n       ' + x).join('');
   console.log((k.mat.length ? 'FAIL ' : 'ok   ') + 'bản đồ tri thức: mọi file được nhắc tới còn thật' + in_(k.mat));
   console.log((k.thieu.length ? 'FAIL ' : 'ok   ') + 'bản đồ tri thức: mọi file nguồn, trang đều có người nhắc (thiếu thì viết một dòng vào file luồng hợp nhất trong docs/luong/)' + in_(k.thieu));
   console.log((bg.length ? 'FAIL ' : 'ok   ') + 'bảng "đổi cái này thì xem những nơi này": file nguồn nào cũng thuộc một hàng, bài kiểm nào cũng có nơi tự gọi' + in_(bg));
+  console.log((lk.length ? 'FAIL ' : 'ok   ') + 'liên kết trong docs: link nào cũng tới file có thật, "docs/NN mục X" nào cũng có mục đó' + in_(lk));
   console.log((ht.length ? 'FAIL ' : 'ok   ') + 'main không giữ trang html (trang là next/app, bản tĩnh do scripts/khung.js dựng); còn thì chạy build.sh hoặc git rm --cached' + in_(ht));
   if (process.argv.includes('--doi')) doi(process.argv[process.argv.indexOf('--doi') + 1]);
-  process.exit(k.thieu.length || k.mat.length || bg.length || ht.length ? 1 : 0);
+  process.exit(k.thieu.length || k.mat.length || bg.length || ht.length || lk.length ? 1 : 0);
 }

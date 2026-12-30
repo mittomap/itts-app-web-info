@@ -23,7 +23,7 @@ Xếp theo mức quan trọng. Cột "Nếu mất" là điều xảy ra với we
 | **Tài khoản Vercel** | Tài khoản còn hoạt động, thẻ thanh toán còn hạn (nếu dùng gói trả phí) | **Web biến mất** | Xem mục 4. Lưu ý: gói miễn phí Hobby của Vercel chỉ cho dùng cá nhân, không thương mại; web bán khóa học nên cân nhắc gói Pro |
 | **Database (Neon qua Vercel)** | Tài khoản còn, chưa vượt 0,5 GB của gói miễn phí | Trang vẫn chạy. Form tư vấn tự chuyển sang Zalo; Quản trị web không vào được | Báo cáo sức khỏe hằng ngày có đo dung lượng |
 | **GitHub** (repo + Actions, khóa `GH_DISPATCH_TOKEN`) | Repo còn, Actions còn bật, khóa còn hạn (mục 9) | Web vẫn chạy **bản cuối cùng**. Sửa trong Quản trị web không lên web được nữa (khóa hết hạn thì chỉ chậm, vài giờ); không còn sao lưu, kiểm tra | Xem issue "Sức khỏe web (tự động)" mỗi tuần |
-| **App học** (hiện `mittomap.github.io/ITTs-Appweb`, sắp chuyển `app.thetutors.edu.vn`) | App còn chạy ở địa chỉ trong ô **Địa chỉ app học** | Nút "Mở app" dẫn vào trang lỗi, Early bird chỉ theo bản đồng bộ hằng ngày | Đổi địa chỉ app: chỉ sửa ô Địa chỉ app học rồi Xuất bản (mục 7) |
+| **App học** (ô đang trỏ `mittomap.github.io/ITTs-Appweb`; app đã có bản `app.thetutors.edu.vn`, chưa mở cho khách) | App còn chạy ở địa chỉ trong ô **Địa chỉ app học** | Nút "Mở app" dẫn vào trang lỗi, Early bird chỉ theo bản đồng bộ hằng ngày | Đổi địa chỉ app: chỉ sửa ô Địa chỉ app học rồi Xuất bản (mục 7) |
 | Zalo, hotline | Số còn dùng | Khách không liên hệ được | Đổi số trong Quản trị web › Cài đặt |
 | Google Analytics, Pixel Facebook, TikTok | Không bắt buộc | Chỉ mất số liệu quảng cáo, web vẫn chạy | |
 | Google Sheet (bản chép phụ của form) | Không bắt buộc | Đăng ký vẫn lưu trong database | |
@@ -108,7 +108,7 @@ Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản 
 | Link "Sửa trong admin app", "Mở admin app" trong Quản trị web | `APP_ADMIN()` trong `admin.js` = ô + `admin/<mục>/` |
 | Đồng bộ dữ liệu, ảnh, clip từ app (`sync-from-app.js`, `og-image.js`, `record-clips.js`) | mở bản build của **repo app** ngay trong workflow, không qua địa chỉ web nên không bị ảnh hưởng |
 
-**Các bước khi chuyển** (chưa làm; địa chỉ thật vẫn là GitHub Pages):
+**Các bước khi chuyển** (bước 1 xong 28/12/2026: `app.thetutors.edu.vn` đã chạy bản Next.js, HTTPS; các bước còn lại chờ anh chốt ngày mở, web vẫn trỏ GitHub Pages):
 
 0. [app] Sửa `goc` trong `src/dia-chi.json` của repo app rồi `scripts/build.sh` (thẻ chia sẻ, canonical, 404.html theo đó).
 1. [app] Đưa app lên `app.thetutors.edu.vn` (thêm bản ghi CNAME `app` ở PA Việt Nam trỏ về nơi chạy app; chờ có HTTPS). Kiểm: `curl -I https://app.thetutors.edu.vn/` và `https://app.thetutors.edu.vn/content-data.js` đều 200.
@@ -161,7 +161,7 @@ Khóa chỉ cho phép bấm chạy việc tự động của đúng repo web; l�
 Anh bỏ lệnh chờ (18/12/2026): web đồng bộ theo app hiện tại, app đổi thì cập nhật tiếp. Còn để ý:
 
 - **Trang Khóa học của app** (kiểu A/D/E, mặc định D) và **màn khách** (thread [app] khách/đăng nhập đang làm: khách chỉ thấy Trang chủ, Luyện tập, Thi thử; tab Khóa học thành "Khóa của tôi") chưa chốt: web chưa có ảnh trang Khóa học. Khi chốt, thêm ảnh vào `SHOTS` (`sync-from-app.js`), `IMGS`/`IMG_NAME` (`assets/admin/admin.js`) và một thẻ `feats` nếu cần.
-- **Luồng mua trên web vẫn là form tư vấn** (tư vấn viên nhắn Zalo hướng dẫn thanh toán): trang thanh toán của app còn là mô phỏng (QR minh họa, chưa có máy chủ). Khi app có cổng thanh toán thật (VietQR), đổi nút Chọn gói trên web sang trang thanh toán của app, sửa `sections.hoc-phi.trust`, `leadPop.title`, `seoDesc` trang Học phí, hỏi đáp "đăng ký thế nào".
+- **Luồng mua trên web vẫn là form tư vấn** (tư vấn viên nhắn Zalo hướng dẫn thanh toán): app đã có chuyển khoản QR thật, đơn vào admin, nhưng chưa mở bán. Khi mở bán, đổi nút Chọn gói trên web sang trang thanh toán của app, sửa `sections.hoc-phi.trust`, `leadPop.title`, `seoDesc` trang Học phí, hỏi đáp "đăng ký thế nào".
 - **Chính sách bảo mật mục 3** nói tài khoản app lưu trên trình duyệt: khi app lưu tài khoản lên máy chủ hoặc có nút xóa tài khoản, sửa lại mục này.
 - Mục "Ra mắt app" (`launch.*`) giữ TẮT: chữ trong đó (1/2027, kích hoạt, giữ chỗ) đã cũ.
 
