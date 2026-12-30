@@ -615,8 +615,7 @@
       var b = e.target.closest('[data-k1],[data-k1hoi],[data-k1thu]'); if (!b) return;
       if (b.hasAttribute('data-k1hoi')) return hoi(b, App.k1Xong(T, S, o));
       if (b.dataset.k1thu) return hoi(b, App.k1Ma(T, b.dataset.k1thu));
-      var v = b.dataset.k1, d = App.k1Du(T, S, o); S = App.k1Bam(Object.assign({}, S, { ai: d.ai, cach: d.cach }), v); ve(); tim('[data-k1="' + v + '"]');
-      if (/^goi:/.test(v)) { var ct = $('.k1-ct', O); if (ct && ct.firstChild) ct.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+      var v = b.dataset.k1, d = App.k1Du(T, S, o); S = App.k1Bam(Object.assign({}, S, { ai: d.ai, cach: d.cach }), v, T); ve(); tim('[data-k1="' + v + '"]');
     });
     /* Mục Học cùng Mentor, Giáo viên 1-1 trên menu: mở đúng người (cả khi vào từ trang khác, bấm lại lần nữa) */
     var AI = { '#hoc-cung-mentor': 'mentor', '#giao-vien-1-1': 'gv' }, moAi = function (h) { if (AI[h] && App.k1Du(T, S, o).ai !== AI[h]) { S = Object.assign({}, S, { ai: AI[h] }); ve(); } };
