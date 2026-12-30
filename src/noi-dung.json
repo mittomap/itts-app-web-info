@@ -1191,6 +1191,7 @@
    "h2Exam": "Bạn cần {ex} mức nào, bao giờ thi?",
    "note": "Thời gian học chỉ là ước tính.",
    "btn": "Mua {thang} tháng",
+   "btnTv": "Liên hệ tư vấn viên",
    "pickLabel": "Học phí lộ trình này",
    "adH": "Thêm để học hiệu quả hơn",
    "sayStart": "Bạn trả lời xong, gói gợi ý hiện ở đây.",
@@ -1294,6 +1295,7 @@
    "ownPriceBtn": "Xem học phí {ex}",
    "moName": "{thang} tháng",
    "moBtn": "Đăng ký {thang} tháng",
+   "moBtnTv": "Liên hệ tư vấn viên",
    "moPick": "Bạn thi gì?",
    "moItems": [
     "Học được mọi đầu ra {goiThi}, đổi mục tiêu lúc nào cũng được",
