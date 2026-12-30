@@ -851,7 +851,7 @@
       r.style.setProperty('--p', (m - 1) / Math.max(1, r.max - 1) * 100 + '%'); r.setAttribute('aria-valuetext', tpl(D.tx.n, V) + ', ' + vnd(pr));
       o('n').textContent = tpl(D.tx.n, V); o('name').textContent = tpl(g.name, V);
       o('price').innerHTML = (pr < q.was ? '<s>' + vnd(q.was) + '</s> ' : '') + vnd(pr); campLine(o('camp'), m, g.ex, function (n) { slideTo(r, n); }, moCan(g.exs, g.goal)); o('han').textContent = g.soon ? '' : moHan(D.fit, m); var has = moFitTx(o('fit'), D.fit, m, g.exs, g.goal, g.soon), ask = has && !g.soon && !!$('[data-mo-calc]', o('fit')); /* chưa có lộ trình để so: nút chính là Tư vấn lộ trình */
-      var b = o('btn'); b.textContent = tpl(D.tx.btn, V); b.dataset.months = m; b.dataset.goal = g.goal || '';
+      var b = o('btn'); (b.querySelector('span') || b).textContent = tpl(D.tx.btn, V); b.dataset.months = m; b.dataset.goal = g.goal || '';
       [b, o('ask'), o('soon')].forEach(function (x) { if (g.one) x.dataset.exam = g.one; else delete x.dataset.exam; });
       o('calc').hidden = !ask; b.classList.toggle('b-f', !ask); b.classList.toggle('b-o', ask); b.hidden = o('ask').hidden = !!g.soon; o('soon').hidden = o('open').hidden = !g.soon;
     };
