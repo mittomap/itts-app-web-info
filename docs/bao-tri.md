@@ -11,7 +11,7 @@ Vì vậy web ưu tiên ổn định hơn mới: khóa cứng phiên bản, khô
 - **Database Postgres** của Vercel (do Neon cung cấp): đăng ký tư vấn, tài khoản và nội dung Quản trị web. Chỉ dùng các bảng `web_*`.
 - **GitHub Actions** (máy chạy tự động của GitHub): dựng và đăng bản mới, đồng bộ với app, xuất bản nội dung từ Quản trị web, sao lưu, kiểm tra sức khỏe.
 - **Thư viện ngoài:** chỉ 4 thư viện. `pg` chạy trên máy chủ để nối database. `terser`, `clean-css`, `html-minifier-terser` chỉ dùng lúc dựng trang để nén file.
-- **Phông chữ** Lexend đã tự host trong `assets/fonts` (không gọi Google Fonts, kể cả lúc tạo ảnh chia sẻ).
+- **Phông chữ** Plus Jakarta Sans đã tự host trong `assets/fonts` (không gọi Google Fonts, kể cả lúc tạo ảnh chia sẻ).
 
 ## 2. Nếu không ai đụng tới, web còn phụ thuộc vào gì
 

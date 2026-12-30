@@ -4,7 +4,7 @@
   if (!A.afi || !A.qrDraw) return;
   const F = A.afi, W = 1080, H = 1440, RED = '#E11D2A', INK = '#12151C', MUTE = '#454C5A';
   const pic = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const font = (w, s) => `${w} ${s}px Lexend, system-ui, sans-serif`;
+  const font = (w, s) => `${w} ${s}px Plus Jakarta Sans, system-ui, sans-serif`;
   /* Ngắt dòng theo bề rộng; quá số dòng thì thu nhỏ chữ dần */
   const fit = (g, text, w, size, min, maxLines, weight, maxH) => { for (let s = size; ; s -= 2) { g.font = font(weight, s); const L = []; let ln = ''; String(text).split(/[ \n]+/).forEach((x) => { const t = ln ? ln + ' ' + x : x; if (ln && g.measureText(t).width > w) { L.push(ln); ln = x; } else ln = t; }); if (ln) L.push(ln);
     if (L.length <= maxLines && (!maxH || L.length * s * 1.18 <= maxH) && L.every((l) => g.measureText(l).width <= w)) return { L, s }; if (s <= min) { if (L.length > maxLines) { L.length = maxLines; L[maxLines - 1] += '…'; } return { L, s }; } } };
@@ -15,7 +15,7 @@
     try { await Promise.all([700, 500].map((w) => document.fonts.load(font(w, 40), 'Khóa học Tiếng Việt ưđ ' + t('vcTitle') + v.khoa))); } catch (e) { /* dùng chữ hệ thống */ }
     const svg = (A.buddyArt ? A.buddyArt('happy', 220) : A.cam('happy', 220)).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
     const [logo, bud] = await Promise.all([pic((A.afi.data.root || '/') + 'assets/img/logo.png'), pic('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg))]);
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'); c.wordSpacing = '.07em'; /* canvas không theo CSS */
     /* Nền đỏ thương hiệu, vòng bia ngắm lấy từ logo */
     const bg = c.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#E8323E'); bg.addColorStop(1, '#A3141F'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
     c.strokeStyle = 'rgba(255,255,255,.10)'; c.lineWidth = 34; [150, 260, 370, 480].forEach((r) => { c.beginPath(); c.arc(W - 90, 90, r, 0, 7); c.stroke(); });

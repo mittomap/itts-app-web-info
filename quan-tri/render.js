@@ -857,8 +857,8 @@ ${A.googleVerify && !env.edit ? String(A.googleVerify).split(/[,\s]+(?=[^"]*(?:"
 <meta name="twitter:image" content="${ogUrl}">
 <link rel="icon" type="${FAV_T}" href="${favSrc(pre)}">
 <link rel="apple-touch-icon" href="${favSrc(pre)}">
-<link rel="preload" href="${pre}assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${pre}assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pre}assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pre}assets/fonts/plus-jakarta-sans-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${pre}assets/css/site.css?v=${vq('assets/css/site.css')}">
 <style>${themeCss}</style>
 ${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts-web-bd2');if(/^(${D.buddies.map((b) => b.id).join('|')})$/.test(b))document.documentElement.dataset.bd=b}catch(e){}</script>`}
@@ -1340,11 +1340,11 @@ ${lanEnd(ex)}`;
      và ô Xem trước ảnh chia sẻ trong Quản trị web. A = { fonts: css @font-face, logo, logoWhite, shot(tên ảnh điện thoại) → địa chỉ ảnh, D: dữ liệu app }.
      Thiết kế cho người lướt feed trên điện thoại (ảnh chỉ còn 360–500px ngang): một thông điệp chữ to, logo The Tutors, màu thương hiệu,
      một điện thoại phóng to (bỏ thanh đầu app để không lặp logo), bé Cam nhỏ ở góc. Xong thì body có data-ok (đã có phông, đã thu cỡ chữ). */
-  /* Phông Lexend tự host (assets/fonts), chia theo bảng chữ như site.css; url(f) → địa chỉ file (data: khi dựng ảnh, đường dẫn web khi xem trước) */
-  render.ogFonts = (url) => [['lexend-vietnamese-wght-normal.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
-    ['lexend-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
-    ['lexend-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']]
-    .map(([f, r]) => `@font-face{font-family:Lexend;font-weight:100 900;src:url(${url(f)}) format('woff2');unicode-range:${r}}`).join('');
+  /* Phông Plus Jakarta Sans tự host (assets/fonts), chia theo bảng chữ như site.css; url(f) → địa chỉ file (data: khi dựng ảnh, đường dẫn web khi xem trước) */
+  render.ogFonts = (url) => [['plus-jakarta-sans-vietnamese-wght-normal.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
+    ['plus-jakarta-sans-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['plus-jakarta-sans-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']]
+    .flatMap((x) => [500, 700, 800].map((w) => [...x, w])).map(([f, r, w]) => `@font-face{font-family:'Plus Jakarta Sans';font-weight:${w};src:url(${url(f)}) format('woff2');unicode-range:${r}}`).join('');
   render.OG_LOOKS = { a: 'Nền sáng, một điện thoại', b: 'Nền đỏ thương hiệu, chữ trắng', c: 'Nền xám như app, hai điện thoại' };
   render.ogHtml = function (s, A) {
     const D = A.D || {}, BR = Object.assign({ ac: '#E11D2A', acD: '#A91620', acT: '#FCE8EA', acI: '#C61A25' }, D.brandAccent || {});
@@ -1370,7 +1370,7 @@ ${lanEnd(ex)}`;
       : look === 'c' ? left(A.logo) + phone(s.shot2, 'p1') + phone(s.shot, 'p2') + `<div class="m">${mascot('hi', 116)}</div>`
         : left(A.logo) + phone(s.shot, 'p1') + `<div class="m">${mascot('win', 120)}</div>`;
     return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${A.fonts || ''}
-*{box-sizing:border-box}html,body{margin:0}body{width:1200px;height:630px;font-family:Lexend,sans-serif;color:#12151C;position:relative;overflow:hidden}
+*{box-sizing:border-box;word-spacing:.07em}html,body{margin:0}body{width:1200px;height:630px;font-family:'Plus Jakarta Sans',sans-serif;color:#12151C;position:relative;overflow:hidden}
 h1{margin:0;font-weight:700;letter-spacing:-.5px;line-height:1.12;text-wrap:pretty}h1 em{font-style:normal;white-space:nowrap}
 .l{position:absolute;left:72px;top:56px;bottom:56px;width:640px;display:flex;flex-direction:column;align-items:flex-start;z-index:2}
 .logo{height:84px;display:block;margin-bottom:auto}

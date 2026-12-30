@@ -42,7 +42,7 @@ ${/* Ảnh, chữ hiện khi gửi link qua Zalo, Messenger. KHÔNG đặt og:ur
 <meta name="twitter:title" content="${t('ogTitle')}">
 <meta name="twitter:image" content="${im}">`; })()}
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="preload" href="../assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 ${CSS.map((f) => `<link rel="stylesheet" href="${as('assets/tai-tro/' + f)}">`).join('\n')}
 </head>
 <body class="tt">
