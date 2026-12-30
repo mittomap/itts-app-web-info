@@ -31,12 +31,12 @@ Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu d�
 | Dưới 18 tuổi cha mẹ đồng ý khi mua | Điều khoản 1, Cung cấp dịch vụ 5 | `app: UI_TEXT.coAgree` | `app: chinh-sach-test.js` |
 | Dưới 16 tuổi cha mẹ đồng ý khi tạo tài khoản, đăng ký thi | Bảo mật 4 | `app: UI_TEXT.signupPrivacy`, `erTeen` | `app: chinh-sach-test.js` |
 | Tối đa 3 thiết bị | Điều khoản 4, Cung cấp dịch vụ 5 | `app: tk.gs` `tkOpen`, `tai-khoan.ts` `mo`, `UI_TEXT.tkDev` | `app: chinh-sach-test.js` |
-| Không học cùng lúc hai máy; nhắc, khóa tài khoản vi phạm | Điều khoản 4, 5 | Quy định, nhân viên làm tay (`app: docs/04` dòng 8d2) | làm tay |
+| Không học cùng lúc hai máy; nhắc, khóa tài khoản vi phạm | Điều khoản 4, 5 | Quy định. Nhân viên khóa ở admin app › Học viên › Tạm khóa; hai máy cùng lúc chưa chặn (`app: docs/04` dòng 8d2) | `app: hoc-vien-test.js` |
 | Nút "Đổi, bảo lưu, dừng gói" | Đổi gói, hoàn tiền 3 | `app: UI_TEXT.dsT`, `hop-dong.js`, Hồ sơ | cả hai bài |
 | Hoàn 100% trong 3 ngày, chưa dùng, từ 3 tháng | Đổi gói, hoàn tiền 1 | Câu ngắn: `app: UI_TEXT.noRefund`, `dsDungS`; web: `sections.hoc-phi.trust`, Hỏi đáp | đọc lại |
 | Đổi gói trong 7 ngày, chưa quá 3 bài | Đổi gói, hoàn tiền 1 | `app: UI_TEXT.swapNote`, `dsDoiS`, trợ lý bé `doi-khoa` | đọc lại |
-| Bảo lưu một lần, 30 ngày, từ 3 tháng | Cung cấp dịch vụ 3 | `app: UI_TEXT.dsLuuS`, trợ lý bé `bao-luu`; nhân viên bù bằng Cấp khóa | đọc lại |
-| Chưa đạt thì học tiếp miễn phí | Cung cấp dịch vụ 4 | Nhân viên xét, cấp bằng admin app › Cấp khóa | làm tay |
+| Bảo lưu một lần, 30 ngày, từ 3 tháng | Cung cấp dịch vụ 3 | `app: UI_TEXT.dsLuuS`, trợ lý bé `bao-luu`; nhân viên bù ở admin app › Học viên › Cấp gói | đọc lại |
+| Chưa đạt thì học tiếp miễn phí | Cung cấp dịch vụ 4 | Nhân viên xét, cấp ở admin app › Học viên › Cấp gói | làm tay |
 | Mentor chỉ mua khi có gói app, không dài hơn gói app | Cung cấp dịch vụ 1 | `app: account.js` `mentorCap`, `mentorKem` | `app: ban-test.js` |
 | Báo trước khi hết hạn | Điều khoản 2 | App hiện Sắp hết hạn; nhân viên nhắn (`app: docs/04` dòng 8d2) | làm tay |
 | Trả lời trong 3 ngày, chuyển tiền ngày 10 hoặc 25 | Đổi gói, hoàn tiền 3, Khiếu nại 3 | Nhân viên (`app: docs/03`) | làm tay |
