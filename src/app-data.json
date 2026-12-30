@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-30T17:04:03.266Z",
+ "syncedAt": "2026-12-30T18:03:37.686Z",
  "examsOff": [
   "TOEIC"
  ],
@@ -6002,7 +6002,7 @@
    "subB": "Mỗi buổi {phut} phút, một người dạy một học viên.",
    "btn": "Liên hệ tư vấn viên",
    "ask": "mình muốn học theo buổi với {ai}, {kythi}",
-   "askS": "Mình cần {goi}, chọn {n} buổi, giá {gia}",
+   "askS": "Mình quan tâm: {goi}. Mình chọn {n} buổi, giá {gia}",
    "askS0": "Mình chọn {n} buổi, giá {gia}",
    "askU": "mình muốn mua {goi}, {kythi}",
    "askUS": "Mình thấy giá {gia}",
@@ -6038,6 +6038,7 @@
     {
      "id": "len-bac",
      "on": true,
+     "icon": "chart",
      "name": "Lên một bậc",
      "need": "Cần cao hơn một bậc so với hiện tại | [TOEIC] Cần tăng một mốc điểm",
      "mentor": false,
@@ -6053,6 +6054,7 @@
     {
      "id": "ky-nang",
      "on": true,
+     "icon": "wrench",
      "name": "Chữa kỹ năng yếu",
      "need": "Yếu một trong bốn kỹ năng | [TOEIC] Yếu Nghe hoặc Đọc",
      "mentor": true,
@@ -6068,6 +6070,7 @@
     {
      "id": "cham-chua",
      "on": true,
+     "icon": "pen",
      "name": "Chấm chữa bài",
      "need": "Đã làm bài, cần người chữa",
      "mentor": true,
@@ -6084,6 +6087,7 @@
     {
      "id": "thi-noi",
      "on": true,
+     "icon": "mic",
      "name": "Thi thử Nói",
      "need": "Sắp thi, muốn quen phòng thi",
      "mentor": true,
@@ -6099,6 +6103,7 @@
     {
      "id": "phat-am",
      "on": true,
+     "icon": "volume",
      "name": "Phát âm rõ",
      "need": "Người nghe hay hỏi lại",
      "mentor": true,
@@ -6114,6 +6119,7 @@
     {
      "id": "noi-tu-tin",
      "on": true,
+     "icon": "chat",
      "name": "Nói tự tin",
      "need": "Biết từ mà không dám nói",
      "mentor": true,
@@ -6129,6 +6135,7 @@
     {
      "id": "nuoc-rut",
      "on": true,
+     "icon": "timer",
      "name": "Ôn nước rút",
      "need": "Còn 2 đến 4 tuần là thi",
      "mentor": false,
@@ -6143,6 +6150,7 @@
     {
      "id": "lay-goc",
      "on": true,
+     "icon": "layers",
      "name": "Lấy lại gốc",
      "need": "Mất gốc, cần học lại từ đầu",
      "mentor": true,
@@ -6238,7 +6246,8 @@
     "dv": "buổi",
     "ky": "Kỳ thi",
     "can": "Bạn quan tâm phần nào?",
-    "canS": "Mua rồi thì hỏi phần nào của {kythi} cũng được. Bấm vào để xem buổi học làm gì.",
+    "canS": "Chọn được nhiều mục. Mua rồi thì hỏi phần nào của {kythi} cũng được.",
+    "canK": "Bấm một mục để xem buổi học làm gì. Chưa rõ mình cần gì thì cứ nhắn, tư vấn viên hỏi thêm.",
     "hoanB": "Dừng giữa chừng thì được hoàn phần còn lại, buổi đã học tính theo giá 1 buổi.",
     "hoanCs": "Xem chính sách hoàn học phí",
     "so": "Số {dv}",
@@ -6918,6 +6927,7 @@
   "read": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z\"/></svg>",
   "cards": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"13\" height=\"15\" rx=\"2\"/><path d=\"M8 3h11a2 2 0 0 1 2 2v13\"/></svg>",
   "layers": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 12.5l9 5 9-5\"/><path d=\"M3 17l9 5 9-5\"/></svg>",
+  "wrench": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z\"/></svg>",
   "pen": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/></svg>",
   "mic": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"2\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 10a7 7 0 0 0 14 0M12 17v5\"/></svg>",
   "zalo": "<svg class=\"ic-zl\" width=\"32\" height=\"32\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"24\" r=\"24\" fill=\"#fff\"/><g fill=\"#0068FF\"><path d=\"M13 5C4 12 3 32 10 38c7 6 21 5 30 0-8 8-26 9-33 2C-1 32 2 11 13 5z\"/><path stroke=\"#0068FF\" stroke-width=\".55\" transform=\"translate(9.6 6.2) scale(1.36)\" d=\"M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z\"/></g></svg>",
@@ -6970,5 +6980,5 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "59a4927f59ae2eb670189cd76201caff7f82aae0"
+ "appCommit": "4cfa268de7690350efb3aac6f9deff89ec8d7e0f"
 }
