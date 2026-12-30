@@ -1320,7 +1320,9 @@
    "moFitMore": "Bạn chỉ cần {can} tháng để học hết lộ trình.",
    "moFitAsk": "Chưa biết cần mấy tháng? Trả lời vài câu",
    "moSelf": "Tự chọn số tháng",
-   "moOneSoon": "mới có {so} bài mẫu, đang mở dần"
+   "moOneSoon": "mới có {so} bài mẫu, đang mở dần",
+   "moTitle": "Gói app",
+   "goiChon": "của gói bạn chọn"
   },
   "module": {
    "on": false,

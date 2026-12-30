@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-30T07:57:38.290Z",
+ "syncedAt": "2026-12-30T08:14:00.161Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -7183,11 +7183,11 @@
      "co": [
       "Gọi video hỏi bài {kythi} với Mentor",
       "Giải thích câu sai, ngữ pháp, từ vựng",
-      "Chữa đoạn viết, câu nói ngắn"
+      "[VSTEP, APTIS] Chữa đoạn viết, câu nói ngắn"
      ],
      "khong": [
-      "Chấm chữa trọn bài Viết, bài Nói",
-      "Thi thử Nói",
+      "[VSTEP, APTIS] Chấm chữa trọn bài Viết, bài Nói",
+      "[VSTEP, APTIS] Thi thử Nói",
       "Buổi học hẹn riêng {phut} phút"
      ],
      "lab": "Theo ngày",
@@ -7220,11 +7220,11 @@
      "co": [
       "Gọi video hỏi bài {kythi} với Mentor",
       "Giải thích câu sai, ngữ pháp, từ vựng",
-      "Chữa đoạn viết, câu nói ngắn"
+      "[VSTEP, APTIS] Chữa đoạn viết, câu nói ngắn"
      ],
      "khong": [
-      "Chấm chữa trọn bài Viết, bài Nói",
-      "Thi thử Nói",
+      "[VSTEP, APTIS] Chấm chữa trọn bài Viết, bài Nói",
+      "[VSTEP, APTIS] Thi thử Nói",
       "Buổi học hẹn riêng {phut} phút"
      ],
      "lab": "Theo tháng",
@@ -7569,7 +7569,9 @@
     "dv": "buổi",
     "ky": "Kỳ thi",
     "can": "Bạn quan tâm phần nào?",
-    "canS": "Mua rồi thì hỏi phần nào của {kythi} cũng được. Bấm một mục để xem buổi học làm gì.",
+    "canS": "Mua rồi thì hỏi phần nào của {kythi} cũng được. Bấm vào để xem buổi học làm gì.",
+    "hoanB": "Dừng giữa chừng thì được hoàn phần còn lại, buổi đã học tính theo giá 1 buổi.",
+    "hoanCs": "Xem chính sách hoàn học phí",
     "so": "Số {dv}",
     "nen": "Mục này nên học khoảng {n} buổi.",
     "nen2": "Mục này nên học từ {n} đến {m} buổi.",
@@ -7616,11 +7618,11 @@
     "co": [
      "Gọi video hỏi bài {kythi} với Mentor",
      "Giải thích câu sai, ngữ pháp, từ vựng",
-     "Chữa đoạn viết, câu nói ngắn"
+     "[VSTEP, APTIS] Chữa đoạn viết, câu nói ngắn"
     ],
     "khong": [
-     "Chấm chữa trọn bài Viết, bài Nói",
-     "Thi thử Nói",
+     "[VSTEP, APTIS] Chấm chữa trọn bài Viết, bài Nói",
+     "[VSTEP, APTIS] Thi thử Nói",
      "Buổi học hẹn riêng {phut} phút"
     ]
    },
@@ -7661,11 +7663,11 @@
     "co": [
      "Gọi video hỏi bài {kythi} với Mentor",
      "Giải thích câu sai, ngữ pháp, từ vựng",
-     "Chữa đoạn viết, câu nói ngắn"
+     "[VSTEP, APTIS] Chữa đoạn viết, câu nói ngắn"
     ],
     "khong": [
-     "Chấm chữa trọn bài Viết, bài Nói",
-     "Thi thử Nói",
+     "[VSTEP, APTIS] Chấm chữa trọn bài Viết, bài Nói",
+     "[VSTEP, APTIS] Thi thử Nói",
      "Buổi học hẹn riêng {phut} phút"
     ]
    }
