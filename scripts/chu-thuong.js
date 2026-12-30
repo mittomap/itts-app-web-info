@@ -11,6 +11,8 @@ const vaLop = (o) => { const P = Object.getPrototypeOf(o); ['innerText', 'textCo
 const vaTay = (o) => { const P = Object.getPrototypeOf(o); ['$', '$$', 'waitForSelector'].forEach((k) => { const f = P[k]; if (typeof f !== 'function' || f._thuong) return; P[k] = async function (...a) { const r = await f.apply(this, a); [].concat(r || []).slice(0, 1).forEach((h) => { vaLop(h); vaTay(h); }); return r; }; P[k]._thuong = 1; }); };
 const vaTrang = (p) => { vaTay(p); vaTay(p.mainFrame()); vaLop(p); vaLop(p.mainFrame()); vaLop(p.locator('body')); return p; };
 const boc = (T) => new Proxy(T, { get: (t, k) => { const v = t[k]; if (k === 'launch') return async (...a) => trinhDuyet(await t.launch(...a)); if (k === 'launchPersistentContext') return async (...a) => { const c = await t.launchPersistentContext(...a); await c.addInitScript(doc); return c; }; return typeof v === 'function' ? v.bind(t) : v; } });
-const trinhDuyet = (b) => { const nc = b.newContext.bind(b); b.newContext = async (...a) => { const c = await nc(...a); await c.addInitScript(doc); c.on('page', vaTrang); return c; };
-  const np = b.newPage.bind(b); b.newPage = async (...a) => { const p = await np(...a); await p.addInitScript(doc); return vaTrang(p); }; return b; };
-module.exports = Object.assign({}, pw, { chromium: boc(pw.chromium), webkit: boc(pw.webkit), firefox: boc(pw.firefox) });
+/* App đang tạm tắt mua (A.PAYMENT.buyOn). Bài kiểm luồng mua, thanh toán dùng require('./chu-thuong.js').muaThu() để bật lại riêng trong trình duyệt kiểm (A.muaOn); bài khác chạy đúng như người dùng thật đang thấy */
+let MUA = false; const batMua = (o) => (MUA ? o.addInitScript(() => { window.ITTS_MUA_THU = 1; }) : null);
+const trinhDuyet = (b) => { const nc = b.newContext.bind(b); b.newContext = async (...a) => { const c = await nc(...a); await c.addInitScript(doc); await batMua(c); c.on('page', vaTrang); return c; };
+  const np = b.newPage.bind(b); b.newPage = async (...a) => { const p = await np(...a); await p.addInitScript(doc); await batMua(p); return vaTrang(p); }; return b; };
+module.exports = Object.assign({}, pw, { chromium: boc(pw.chromium), webkit: boc(pw.webkit), firefox: boc(pw.firefox), muaThu() { MUA = true; return module.exports; } });

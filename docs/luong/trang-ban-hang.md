@@ -2,6 +2,9 @@
 
 > Luồng của repo [web]. Bảng chọn luồng, file dùng chung: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy. Repo CÔNG KHAI: không ghi bí mật.
 
+> **App đang tạm tắt mua (30/12/2026):** `sync-from-app.js` ghi `buyOn` vào `app-data.json`. Tắt thì `render.js` (biến `TV`) đổi nút Mua N tháng, Đăng ký N tháng thành Liên hệ tư vấn viên và bỏ nút Zalo trùng cạnh nó. Chữ: `sections.lap-lo-trinh.btnTv`, `sections.hoc-phi.moBtnTv`. Bật, tắt ở admin app › Thanh toán rồi đồng bộ lại.
+> **Nút Zalo, nút tư vấn:** nút mở thẳng Zalo có logo `ic('zalo')` thì tự thành xanh (`site.css`, `.ic-zl`). Nút mở khung tư vấn ngay trên trang (`data-pop`) giữ màu nút chính, nền đậm thì dùng `ic('chat')`; nút mang tên Nhắn Zalo mà mở khung chép tin thì thêm lớp `zl`. Nút mở form đăng ký dùng `ic('reg')`.
+
 Trang chủ, trang từng kỳ thi (`/vstep/`, `/aptis/`, `/toeic/`), học phí, lập lộ trình, popup đăng ký, landing. Nội dung và cách bán **theo app**: app có gì web nói nấy.
 
 ## File

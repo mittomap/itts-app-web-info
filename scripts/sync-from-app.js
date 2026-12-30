@@ -155,7 +155,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
         tutor: A.k1On && A.TUTOR && A.TUTOR.on !== false ? Object.assign({}, A.TUTOR, { exs: (A.EXAMS_ORDER || ['VSTEP', 'APTIS', 'TOEIC']).filter((e) => !OFF.includes(e) && A.k1On(A.TUTOR, e)) }) : null /* Học 1 kèm 1: chép nguyên A.TUTOR, web tính giá, vẽ khung bằng A.k1* của goal-calc.js */ },
       /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
       uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
-      contact: A.CONTACT, pay: { bankName: (A.PAYMENT || {}).bankName || '', accountNo: (A.PAYMENT || {}).accountNo || '' } /* trang Giá và thanh toán */, buddies,
+      contact: A.CONTACT, buyOn: !A.muaOn || A.muaOn() /* đang tạm tắt mua trên app thì nút mua trên web đổi thành liên hệ tư vấn viên */, pay: { bankName: (A.PAYMENT || {}).bankName || '', accountNo: (A.PAYMENT || {}).accountNo || '' } /* trang Giá và thanh toán */, buddies,
       /* Module mua thêm, bỏ module đang tạm khóa (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
       modules: Object.values(A.MODULES || {}).filter((m) => !m.tam).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
       moduleDiscount: '10%', 

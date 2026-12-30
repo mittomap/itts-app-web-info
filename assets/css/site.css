@@ -2037,3 +2037,14 @@ select:disabled{cursor:default}
 .oc-o[aria-disabled=true]{color:var(--mute);opacity:.6;cursor:default}
 .oc-nhom{padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--mute)}
 /* o-chon:cuoi */
+
+/* Nút mở thẳng Zalo màu xanh Zalo (logo trong nút). Nút tư vấn mở khung ngay trên trang (data-pop) giữ màu nút chính; .zl: nút mang tên Nhắn Zalo dù mở khung chép tin (anh, 30/12/2026). Cùng màu với app (app.css) */
+.btn.btn.btn:is(:not([data-pop]),.zl):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}
+.btn.btn.btn.btn-sm:is(:not([data-pop]),.zl):has(.ic-zl){box-shadow:0 3px 0 #0050C7}
+@media (hover:hover){.btn.btn.btn:hover:is(:not([data-pop]),.zl):has(.ic-zl){background:#005BE0}}
+.btn.btn.btn:active:not(:disabled):is(:not([data-pop]),.zl):has(.ic-zl){box-shadow:0 1px 0 #0050C7}
+.btn.btn.btn.b-o.b-o:is(:not([data-pop]),.zl):has(.ic-zl){background:#E5F0FF;color:#0057D6;box-shadow:none;border:1px solid #BFD9FF}
+@media (hover:hover){.btn.btn.btn.b-o.b-o:hover:is(:not([data-pop]),.zl):has(.ic-zl){background:#D6E7FF;color:#0057D6}}
+.ic-zl{flex:none}
+/* Đang tắt mua: nút chính đã là Liên hệ tư vấn viên thì bỏ nút Tư vấn qua Zalo cạnh nó */
+.acts[data-tv] [data-pl="ask"].b-o,.mo-act[data-tv] [data-mo="ask"]{display:none}
