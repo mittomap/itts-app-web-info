@@ -856,7 +856,7 @@ ${A.googleVerify && !env.edit ? String(A.googleVerify).split(/[,\s]+(?=[^"]*(?:"
 <link rel="preload" href="${pre}assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${pre}assets/css/site.css?v=${vq('assets/css/site.css')}">
 <style>${themeCss}</style>
-${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts-web-bd');if(/^(${D.buddies.map((b) => b.id).join('|')})$/.test(b))document.documentElement.dataset.bd=b}catch(e){}</script>`}
+${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts-web-bd2');if(/^(${D.buddies.map((b) => b.id).join('|')})$/.test(b))document.documentElement.dataset.bd=b}catch(e){}</script>`}
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
 ${analytics()}
 </head>
