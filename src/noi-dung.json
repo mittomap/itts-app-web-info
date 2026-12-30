@@ -1252,7 +1252,11 @@
    "btnCls": "Hỏi lịch lớp qua Zalo",
    "btnAsk": "Tư vấn qua Zalo",
    "upGoal": "Bạn đã ở mức {co} nên app tính tới {dau}.",
-   "moLate": "Tới ngày thi bạn chưa kịp học hết lộ trình. App gợi ý gói {goi} tháng."
+   "moLate": "Tới ngày thi bạn chưa kịp học hết lộ trình. Gói {goi} tháng dùng được tới ngày thi.",
+   "danTx": "Vướng bài thì có Mentor gọi video gỡ giúp.",
+   "danBtn": "Xem Mentor và Giáo viên 1-1",
+   "pickLate": "Nếu bạn giữ nguyên ngày thi",
+   "pkSub": "Mục tiêu của bạn: {dau}"
   },
   "hoc-phi": {
    "on": true,
@@ -1262,7 +1266,7 @@
    "pExam": "",
    "bestTag": "Nên chọn",
    "trust": [
-    "Gói app, Mentor từ 3 tháng được hoàn học phí nếu bạn báo trong 3 ngày và chưa dùng"
+    "Gói app hoặc Mentor theo tháng, từ 3 tháng trở lên: được hoàn học phí nếu bạn báo trong 3 ngày và chưa dùng"
    ],
    "note": "",
    "fine": "",
@@ -1299,13 +1303,11 @@
    "moPick": "Bạn thi gì?",
    "moItems": [
     "Học được mọi đầu ra {goiThi}, đổi mục tiêu lúc nào cũng được",
-    "Đủ bài học, đề luyện, đề thi thử{duky}",
-    "Trả một lần, hết hạn không tự trừ tiền"
+    "Đủ bài học, đề luyện, đề thi thử{duky}"
    ],
    "moItemsOpen": [
     "Học được mọi đầu ra {goiThi}, đổi mục tiêu lúc nào cũng được",
-    "Hiện có {so} bài mẫu, các bài khác đang mở dần",
-    "Trả một lần, hết hạn không tự trừ tiền"
+    "Hiện có {so} bài mẫu, các bài khác đang mở dần"
    ],
    "moCalc": "Tư vấn lộ trình",
    "stripMo": "Học phí một tháng",
@@ -1324,7 +1326,22 @@
    "moSelf": "Tự chọn số tháng",
    "moOneSoon": "mới có {so} bài mẫu, đang mở dần",
    "moTitle": "Gói app",
-   "goiChon": "của gói bạn chọn"
+   "goiChon": "của gói bạn chọn",
+   "moCo": "Bao gồm",
+   "moKo": "Không bao gồm",
+   "moKhong": [
+    "Mentor hỏi bài",
+    "Giáo viên dạy riêng"
+   ],
+   "moKhongKy": "Bài học {kythi}",
+   "moTong": "Tổng cộng",
+   "moTinh": "Cách tính học phí",
+   "moTinhs": [
+    "Trả một lần, hết hạn không tự trừ tiền",
+    "Hết hạn thì gia hạn tiếp, phần đã học vẫn được giữ"
+   ],
+   "moTv": "Gói bạn vừa tư vấn",
+   "moDoi": "Đổi số tháng"
   },
   "module": {
    "on": false,
@@ -2013,7 +2030,9 @@
   "zlCode": "có dùng mã {ma}",
   "zlBuyEnd": "Trung tâm liên hệ giúp mình nhé.",
   "zlEnd": "Trung tâm tư vấn giúp mình nhé.",
-  "moFrom": "Bắt đầu từ chặng {chang}"
+  "moFrom": "Bắt đầu từ chặng {chang}",
+  "titlePlanTv": "Để lại số Zalo, tư vấn viên nhắn bạn",
+  "btnTat": "Gửi cho tư vấn viên"
  },
  "guideSteps": [
   {
