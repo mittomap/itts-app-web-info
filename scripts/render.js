@@ -823,7 +823,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         const h = href.startsWith('#') ? (navKey === 'home' || EXS.some((e) => e.toLowerCase() === navKey) ? href : pre + href) : (pre + href || './');
         return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
-      /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và giấy ấm (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
+      /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và xám nhạt (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
       /* Landing: câu hỏi đáp, nút dùng chung có thể trỏ tới khối trang này không có (#lap-lo-trinh, #hoc-phi) hoặc trang kỳ thi (toeic/): đưa sang đúng trang */
       if (lean) body = body.replace(/href="(vstep|aptis|toeic)\//g, (m, e) => `href="${pre}${e}/`).replace(/href="#(lap-lo-trinh|hoc-phi|khoa-hoc|lam-thu|hoc-cung-mentor|giao-vien-1-1)"/g, (m, k) => (body.includes(`id="${k}"`) ? m : `href="${pre}${exam ? exam.toLowerCase() + '/' : ''}#${k}"`));
       let tn = 0; body = body.replace(/<section class="sec(?=[ "])([^"]*)"/g, (m, c) => (/tone-dark/.test(c) ? (tn = 0, m) : /lan-last/.test(c) ? m : `<section class="sec t${tn++ % 2}${c}"`));

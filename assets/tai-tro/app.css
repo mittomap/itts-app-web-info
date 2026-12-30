@@ -201,7 +201,7 @@ html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:paddi
 @media (max-width:640px){.one-card{padding:28px 20px}}
 .btn[data-act="hint"]>svg,.btn[data-hint]>svg{color:var(--amb)}
 .sent{white-space:pre-line}
-:root{--gxP:#F7F4F1;--gxN:#211B18;--gxNt:#D8CFC8}
+:root{--gxP:var(--bg);--gxN:#211B18;--gxNt:#D8CFC8}
 @media (max-width:759px){:root{--tabh:calc(68px + env(safe-area-inset-bottom))}}
 .dlg[data-con]::after{margin:-76px -24px 0;bottom:-24px}
 .xemvd{align-self:flex-start;justify-self:start;margin-top:8px}
