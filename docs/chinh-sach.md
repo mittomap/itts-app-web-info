@@ -60,7 +60,7 @@ Nguồn: Luật Thương mại điện tử số 122/2025/QH15 (Công báo số 
 | NĐ 248 Điều 23 khoản 3 | Đổi tên miền, người chịu trách nhiệm, đăng ký doanh nghiệp, điều kiện hoạt động hoặc điều kiện giao dịch đã công khai thì nộp sửa đổi trong 20 ngày làm việc (đổi mã số thuế thì chấm dứt thông báo, khoản 4c) | Sau khi nộp, lần nào sửa 7 trang này cũng phải xem có cần nộp sửa đổi |
 | NĐ 248 Điều 23 khoản 5a | Không trả lời yêu cầu trên hệ thống quá 30 ngày thì bị chấm dứt thông báo | Cần người canh tài khoản và email đã khai |
 
-Nghị định không đòi giờ hoạt động ở chân trang. Cá nhân cũng thông báo được (Điều 4 nhắc tới cá nhân), nhưng The Tutors khai theo công ty.
+Nghị định không đòi giờ hoạt động ở chân trang; The Tutors vẫn ghi: 9:00 đến 21:00, thứ Hai đến thứ Bảy (`CONTACT.hours`, admin app › Thông tin trung tâm; chữ quanh giờ: ô `footer.hours`). Giờ này khác giờ trực Mentor ở trang Cung cấp dịch vụ. Cá nhân cũng thông báo được (Điều 4 nhắc tới cá nhân), nhưng The Tutors khai theo công ty.
 
 ## Mã nguồn
 

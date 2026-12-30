@@ -142,7 +142,19 @@ Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-
 
 ## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
 
-**Ẩn cả một kỳ thi:** admin app tắt "Hiện trên app, trang bán" (`A.EXAMS[x].on=false`) → lần đồng bộ sau có `examsOff`: web tự bỏ trang, thẻ, giá, lựa chọn, sitemap; chữ dùng chung đổi theo `exams.<kỳ thi>.offText`; câu hỏi đáp có `only` = kỳ thi đó thì ẩn. Thêm câu mới nhắc TOEIC ở chữ chung thì thêm dòng vào `offText`.
+### Ẩn, mở lại một kỳ thi
+
+**TOEIC đang ẩn từ 30/12/2026** (anh chốt, bài còn đang làm). Chỉ ẩn, chữ và ảnh TOEIC giữ nguyên trong `src/noi-dung.json`, Quản trị web vẫn sửa được. Các bước mở lại cả app lẫn web: repo app `docs/luong/hoc-toeic.md` › Mở lại.
+
+Công tắc ở admin app (`A.EXAMS[x].on`), web theo ở lần đồng bộ sau qua `examsOff` trong `src/app-data.json`:
+
+- **Tự bỏ** (`render.js`, `XOFF`, `EXS`): trang kỳ thi, menu, thẻ, giá, lựa chọn trong form và bài kiểm tra trình độ, landing, câu hỏi đáp có `only` = kỳ thi đó, sitemap, ảnh chia sẻ, video còn nhắc kỳ thi đó.
+- **Chữ dùng chung** đổi theo `exams.<kỳ thi>.offText` (Quản trị web › Trang kỳ thi › Chữ thay khi ẩn kỳ thi này): `k` đường dẫn chữ, `v` câu thay, `tim` nếu chỉ thay một đoạn trong bài dài (7 trang chính sách). Thêm câu mới nhắc TOEIC ở chữ chung thì thêm dòng vào đây.
+- **Địa chỉ cũ** `/toeic/` chuyển tạm (307) về trang chủ: `build.js` tự ghi vào `vercel.json`, mở lại thì tự gỡ.
+- **Ảnh, clip, video** của kỳ thi đang ẩn: không chụp lại, giữ file cũ (`sync-from-app.js`, `record-clips.js`). Kịch bản video: câu có `noiAn` dùng câu thay, phim có `kyThi` thì để yên (`scripts/video/kich-ban.js`).
+- Script mở app đều đặt `itts-nhu-hv` để thấy như học viên; quên đặt thì phiên quản trị thấy cả TOEIC.
+- Dòng "Luyện thi TOEIC" trong bảng giấy phép ở Thông tin doanh nghiệp giữ nguyên vì là nguyên văn giấy tờ.
+- Kiểm: `node scripts/kiem-tra-an.js` (`kiem-tra.js` tự gọi). Thử trước lúc mở lại, không commit: `node scripts/sync-from-app.js ../itts-appweb --chi-du-lieu --xem-mo && npm run build && node scripts/kiem-tra-an.js`.
 
 Danh sách kỳ thi: `EXS` trong `render.js` (và `EXS` trong `assets/admin/admin.js`), chỉ hiện kỳ thi app có khóa **và** `src/noi-dung.json` có `exams.<KỲ THI>`. Code mới dùng `EXS`, `EXTX('hay'|'và')`, biến `{exList}` `{exAnd}`; không viết cứng hai kỳ thi.
 

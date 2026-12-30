@@ -14,6 +14,7 @@ const HANG = {
   'Tài trợ thành viên': /tai-tro/,
   'Máy chủ': /^server\/|^api\//,
   'Database': /^server\/(migrations\/|db\.js|migrate\.js)/,
+  'Ẩn, mở lại một kỳ thi': /^scripts\/(kiem-tra-an|sync-from-app|render|build)\.js$|^src\/noi-dung\.json$/,
   'Chính sách, điều khoản, thanh toán': /^scripts\/(chinh-sach-ds|kiem-tra-chinh-sach)\.js$|^server\/nang-cap-noi-dung\.js$/,
   'Liên hệ': /^src\/noi-dung\.json$|^scripts\/sync-from-app\.js$/,
   'Tính năng thêm, bỏ': /^assets\/admin\/|^ban-duyet\//

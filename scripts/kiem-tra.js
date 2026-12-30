@@ -34,6 +34,7 @@ srv.listen(0, async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
   /* 0) Đo lường khớp với web: mọi nút data-track / track() có sự kiện GTM tương ứng (src/do-luong.json, docs/do-luong.md) */
+  { const og = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'og-image.js'), '--kiem'], { encoding: 'utf8' }); if (og.status) { fail++; console.log('FAIL dựng ảnh chia sẻ link (og-image.js): ' + String(og.stderr || og.stdout).slice(0, 400)); } else console.log('ok   dựng được ảnh chia sẻ link: ' + og.stdout.trim()); }
   const dl = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'kiem-tra-do-luong.js')], { encoding: 'utf8' });
   process.stdout.write(dl.stdout || ''); process.stdout.write(dl.stderr || '');
   { /* số đề ghi tay (Quản trị web › Số đề hiển thị) không được nhiều hơn số đề app đang có: web không hứa thừa */
@@ -44,6 +45,7 @@ srv.listen(0, async () => {
     check(!thua.length, 'số đề ghi trên web không nhiều hơn số đề app đang có' + (thua.length ? ': ' + thua.join('; ') : '')); }
   check(dl.status === 0, 'đo lường (GTM, GA4) khớp với nút, form của web');
   /* SEO, khung chia sẻ link, sitemap, liên hệ khớp admin app (kiểm tĩnh trên trang đã dựng, scripts/kiem-tra-seo.js; danh sách việc kèm theo: docs/checklist-dong-bo.md) */
+  fail += require('./kiem-tra-an.js').run(console.log).fail; /* kỳ thi đang ẩn, đang hiện ở app: web theo đủ mọi chỗ */
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
   /* 7 trang chính sách khớp app (docs/chinh-sach.md) */
   fail += require('./kiem-tra-chinh-sach.js').run(console.log, require('path').join(__dirname, '../../itts-appweb')).fail;

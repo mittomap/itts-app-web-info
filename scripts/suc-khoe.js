@@ -28,7 +28,10 @@ function video() {
 }
 
 async function pages() {
-  for (const [p, must] of [['', 'VSTEP'], ['vstep/', 'VSTEP'], ['aptis/', 'APTIS'], ['toeic/', 'TOEIC'], ...require('./chinh-sach-ds.js').slugs().map((x) => [x + '/', '']), ['sitemap.xml', 'urlset'], ['robots.txt', 'Sitemap']]) {
+  let OFF = []; try { OFF = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../src/app-data.json'), 'utf8')).examsOff || []; } catch (e) { /* chưa có dữ liệu app */ }
+  /* Kỳ thi app đang ẩn: địa chỉ cũ phải về trang chủ (vercel.json, build.js ghi), không ra trang lỗi */
+  for (const e of OFF) { const u = '/' + e.toLowerCase() + '/'; try { const r = await get(B + u, { redirect: 'manual' }), l = r.headers.get('location') || ''; if (r.status >= 300 && r.status < 400 && new URL(l, B).pathname === '/') ok('Trang ' + u, 'đang ẩn, đưa về trang chủ'); else bad('Trang ' + u, 'kỳ thi đang ẩn mà địa chỉ này trả về mã ' + r.status + ', phải chuyển về trang chủ'); } catch (x) { bad('Trang ' + u, 'không mở được: ' + x.message); } }
+  for (const [p, must] of [['', 'VSTEP'], ['vstep/', 'VSTEP'], ['aptis/', 'APTIS'], ...(OFF.includes('TOEIC') ? [] : [['toeic/', 'TOEIC']]), ...require('./chinh-sach-ds.js').slugs().map((x) => [x + '/', '']), ['sitemap.xml', 'urlset'], ['robots.txt', 'Sitemap']]) {
     try {
       const r = await get(B + '/' + p); const t = await r.text();
       if (r.status !== 200) bad('Trang /' + p, 'trả về mã ' + r.status);
