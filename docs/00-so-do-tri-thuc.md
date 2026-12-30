@@ -16,7 +16,7 @@
 
 | Việc nói tới | Mở |
 |---|---|
-| Nội dung trang chủ, trang kỳ thi (VSTEP, APTIS, TOEIC), học phí, cách bán, **form Tư vấn lộ trình, lời khuyên chọn gói**, App kèm Mentor, popup đăng ký, học thử, hỏi đáp, landing | `docs/luong/trang-ban-hang.md` |
+| Nội dung trang chủ, trang kỳ thi (VSTEP, APTIS, TOEIC), học phí, cách bán, **form Tư vấn lộ trình, lời khuyên chọn gói**, Mentor, Giáo viên 1-1, popup đăng ký, học thử, hỏi đáp, landing | `docs/luong/trang-ban-hang.md` |
 | Trang nội bộ chỉ người có link xem: `/ban-duyet/` (bản chờ giám đốc duyệt), `/ban-gia/` (bảng giá cho nhóm bán hàng) | `docs/luong/trang-ban-hang.md` mục Trang bản duyệt |
 | Lấy khóa, giá, ảnh, clip từ app; build, đăng Vercel, workflow, tên miền | `docs/luong/dong-bo-app.md` |
 | **Video giới thiệu** (tự quay lại khi app đổi): thêm video, sửa cảnh, câu phụ đề, đặt ở trang nào | `docs/video.md` |
