@@ -96,7 +96,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Trang chủ, 3 trang kỳ thi:** bên phải màn đầu là một câu hỏi thật làm được ngay (`heroThu`, id `lam-thu`; chữ ở `game.heroSay`). Tắt Học thử thì tự về ảnh điện thoại. Câu "chọn đáp án" luôn đứng đầu (`gameBlock(dau)`).
 - **Nút chính:** "Tư vấn lộ trình" (`home.btnPlan`; mọi nút tới form này, menu, link hỏi đáp cùng một tên) xuống form Tư vấn lộ trình; Zalo là nút phụ. `heroActs()`.
 - **Chọn kỳ thi** nằm ngay dưới màn đầu trang chủ. Bỏ hàng số liệu.
-- **Form Tư vấn lộ trình:** trình độ là hàng nút `.pl-lv` (ô `select` vẫn có, ẩn, giữ dữ liệu); chưa chọn thì cột kết quả là bé và câu mời (`.pl-be`).
+- **Form Tư vấn lộ trình:** trình độ là hàng nút `.pl-lv` (ô `select` vẫn có, ẩn, giữ dữ liệu); chưa chọn đủ thì KHÔNG hiện cột kết quả (anh bỏ thẻ chờ 30/12/2026, đừng thêm lại): `.planner.cho` trải form hết khung, câu hỏi hai cột, chân form có một dòng nhắc `.pl-cho`; chọn đủ thì kết quả hiện bên phải. App làm giống vậy (`BoTuVan.tsx`, `.gl-cho`). Mỗi tốc độ ghi số giờ ít nhất mỗi ngày, số lấy từ app (`GOAL.paceMinH`).
 - **Landing:** bỏ thẻ cắt cận đè lên ảnh; v3 màn đầu có Tư vấn lộ trình là nút chính, Đăng ký là nút phụ.
 - Biến `{openSes}` dùng được trong dải số liệu: số bài đang mở thật trên app.
 - Màn rộng từ 1500px: khung nội dung 1320px.

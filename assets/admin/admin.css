@@ -533,3 +533,9 @@ p.qtr-mute.mqs-wq-0{font-size:13px;margin:8px 4px 0}
 .qtr-camp+.qtr-camp{margin-top:20px}.oda-cap .qtr-f{margin:0}.oda-cap .qtr-f>span{font-size:13px;font-weight:600;color:var(--mute)}
 
 /* Kho bài tập: điện thoại bớt cột Phần để thấy cột Sửa lần cuối */
+/* Hộp Cấp gói, Thu hồi, Tạm khóa ở trang Học viên (src/admin/hoc-vien.js): ô nhập cách đều, chữ canh trái */
+.hv-hop{display:grid;gap:12px;text-align:left}.hv-hop p{margin:0}.hv-hai{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hv-ds{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;list-style:disc}
+/* Tiêu đề thẻ, cột đầu bảng và thẻ Tài khoản chung một mép trái */
+.hv-the .qtr-tbl :is(th,td):first-child{padding-left:20px}.hv-the .qtr-tbl :is(th,td):last-child{padding-right:20px}.hv-trong{margin:0;padding:0 20px 16px}
+@media(max-width:700px){.qtr-card.hv-the>.qtr-ch{padding:14px 14px 0;margin-bottom:0}.hv-the .qtr-tbl.xep td:is(:first-child,:last-child){padding-left:0;padding-right:0}.hv-trong{padding:8px 14px 14px}}
