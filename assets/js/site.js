@@ -106,7 +106,8 @@
   var setBuddy = function (id, save) {
     if (!BD || !BD[id]) return;
     html.dataset.bd = id;
-    if (save && !html.hasAttribute('data-bd-nosave')) { try { localStorage.setItem('itts-web-bd', id); } catch (e) { /* chế độ riêng tư */ } }
+    /* itts-web-bd2: đổi tên khóa 30/12/2026 khi bé mặc định thành Bé Dâu, để máy từng chọn bé trước đó cũng về mặc định mới */
+    if (save && !html.hasAttribute('data-bd-nosave')) { try { localStorage.setItem('itts-web-bd2', id); } catch (e) { /* chế độ riêng tư */ } }
     var b = BD[id];
     $$('[data-buddy]').forEach(function (box) {
       $$('.sh-seg button', box).forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.bd === id)); });
