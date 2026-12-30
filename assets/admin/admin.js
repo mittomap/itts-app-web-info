@@ -746,13 +746,15 @@
   /* Menu gọn (cùng kiểu admin app): mỗi nhóm thu gọn được, mặc định chỉ mở nhóm đang dùng và nhóm vừa bấm mở. Nhóm đang đóng vẫn báo
      chấm vàng nếu có thay đổi chưa xuất bản. Nhóm đầu (Tổng quan) không có tiêu đề. */
   const GIC = { 'Việc cần xử lý': 'inbox', 'Tài trợ thành viên': 'award', Trang: 'home', 'Khối giới thiệu app': 'book', 'Khối giá & đăng ký': 'tag', 'Ưu đãi & ra mắt': 'sparkle', 'Khối uy tín & hỏi đáp': 'quote', 'Landing quảng cáo': 'flag', 'Cài đặt': 'gear' };
+  /* Màu biểu tượng từng nhóm, cùng bộ màu với menu trang quản trị app (docs/10 mục 67 repo app); admin.css đọc biến --mi */
+  const GMAU = { 'Hôm nay': '#0284C7', 'Việc cần xử lý': '#0D9488', 'Tài trợ thành viên': '#7C3AED', Trang: '#EA580C', 'Khối giới thiệu app': '#DC2626', 'Khối giá & đăng ký': '#B08600', 'Ưu đãi & ra mắt': '#DB2777', 'Khối uy tín & hỏi đáp': '#1D4ED8', 'Landing quảng cáo': '#15803D', 'Cài đặt': '#475569' }, mau = (g) => (GMAU[g] ? ` style="--mi:${GMAU[g]}"` : '');
   let navOpen = sessionStorage.getItem('itts-web-nav') || '', navShut = '';
   const navOpenG = (g, L) => (L.some((p) => p.id === cur) && navShut !== g) || navOpen === g;
   const navGroups = () => { const G = []; PAGES.forEach((p) => { if (p.hidden || !allowed(p)) return; let g = G.find((x) => x[0] === p.g); if (!g) G.push(g = [p.g, []]); g[1].push(p); }); return G; };
-  const nav = () => { const ch = changed(); return navGroups().map(([g, L], gi) => { let dot = 0; const items = L.map((p) => { const off = (p.cards || []).some((c) => c.on && get(W, c.on) === false); const has = p.id === 'xuat-ban' ? ch.length : 0; dot += has; return `<a class="ad-ni${p.id === cur ? ' on' : ''}" href="#/${p.id}">${ic(p.icon, 18)}<span>${esc(p.name)}</span>${off ? '<span class="ad-tag">Ẩn</span>' : ''}${has ? `<span class="ad-dot" title="${has} chỗ chưa xuất bản"></span>` : ''}</a>`; }).join('');
+  const nav = () => { const ch = changed(); return navGroups().map(([g, L], gi) => { let dot = 0; const items = L.map((p) => { const off = (p.cards || []).some((c) => c.on && get(W, c.on) === false); const has = p.id === 'xuat-ban' ? ch.length : 0; dot += has; return `<a class="ad-ni${p.id === cur ? ' on' : ''}"${mau(p.g)} href="#/${p.id}">${ic(p.icon, 18)}<span>${esc(p.name)}</span>${off ? '<span class="ad-tag">Ẩn</span>' : ''}${has ? `<span class="ad-dot" title="${has} chỗ chưa xuất bản"></span>` : ''}</a>`; }).join('');
     if (!gi) return `<div class="ad-g ad-g0">${items}</div>`;
     const open = navOpenG(g, L);
-    return `<div class="ad-g${open ? ' open' : ''}"><button type="button" class="ad-gh" data-a="navg" data-g="${esc(g)}" aria-expanded="${open}">${ic(GIC[g] || 'grid', 18)}<span>${esc(g)}</span>${!open && dot ? '<span class="ad-dot" title="Có thay đổi chưa xuất bản"></span>' : ''}${ic('next', 15)}</button><div class="ad-gi">${items}</div></div>`; }).join(''); };
+    return `<div class="ad-g${open ? ' open' : ''}"><button type="button" class="ad-gh" data-a="navg" data-g="${esc(g)}" aria-expanded="${open}"${mau(g)}>${ic(GIC[g] || 'grid', 18)}<span>${esc(g)}</span>${!open && dot ? '<span class="ad-dot" title="Có thay đổi chưa xuất bản"></span>' : ''}${ic('next', 15)}</button><div class="ad-gi">${items}</div></div>`; }).join(''); };
   /* Lời giới thiệu trang (cùng kiểu admin app): chỉ hiện câu đầu, phần dài gập vào “Xem cách dùng”. */
   const descHtml = (t) => {
     t = String(t || ''); if (!t) return '';
