@@ -183,13 +183,13 @@
     {
      "id": "vstep-b1ct",
      "out": "",
-     "desc": "Lộ trình rút gọn cho bạn đã có nền A1+ đến A2 và cần chứng chỉ B1 sớm. Chặng này có 12 buổi, 2 lần thi thử, giáo viên chấm 6 bài Viết và 2 lượt Nói. Bài học trên app đang được soạn.",
+     "desc": "Lộ trình rút gọn cho bạn đã có nền A1+ đến A2 và cần chứng chỉ B1 sớm. Chặng này có 12 bài tự học và 2 lần thi thử, làm đề ngay từ bài đầu.",
      "main": false
     },
     {
      "id": "vstep-b2ct",
      "out": "",
-     "desc": "Lộ trình rút gọn cho bạn đã có nền B1 khá (đầu vào từ 5.0) và cần chứng chỉ B2 sớm. Chặng này có 15 buổi trong 5 tuần, 2 lần thi thử, giáo viên chấm 8 bài Viết và 3 lượt Nói. Bài học trên app đang được soạn.",
+     "desc": "Lộ trình rút gọn cho bạn đã có nền B1 khá (đầu vào từ 5.0) và cần chứng chỉ B2 sớm. Chặng này có 15 bài tự học và 2 lần thi thử, tập trung vào luận và các câu bậc 4.",
      "main": false
     }
    ],
