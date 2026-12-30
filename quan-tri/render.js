@@ -77,6 +77,7 @@
     /* Đường dẫn app không còn dấu # (22/12/2026, src/js/duong-dan.js repo app). Ô trong Quản trị web ghi kiểu nào cũng nhận: '#/hoc-thu', '/hoc-thu/', 'hoc-thu' */
     const appLink = (hash = '') => { const p = String(hash).replace(/^[#/]+|\/+$/g, ''); return APP + (p ? p + '/' : '') + (VARS && EX_RE.test(VARS.ex) ? '?ky=' + VARS.ex.toLowerCase() : ''); };
     /* Giờ làm việc: chỉ hiện khi admin app đã nhập (CONTACT.hours), không tự bịa giờ */
+    const HOURS = String(((D.contact || {}).hours) || '').trim(), hoursLine = () => (HOURS ? String(U('footer.hours', 'Giờ làm việc: {gio}')).replace('{gio}', HOURS.replace(/, ([^,]+)$/, (m, x) => ', ' + x.replace(/ /g, '\u00a0'))) : ''); /* phần ngày đi liền một cụm, không rớt lẻ */
     const withHours = (t) => { const h = String(((D.contact || {}).hours) || '').trim(); return h ? String(t || '').replace(/trong giờ làm việc/g, 'trong giờ làm việc (' + h + ')') : t; };
     /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở Quản trị web › Ưu đãi & ra mắt › Ra mắt app */
     const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
@@ -888,7 +889,7 @@ ${body}
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
       <div><h2${K('footer.colCourses')}>${T(U('footer.colCourses', 'Khóa học'))}</h2><ul>${EXS.map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()] || 'Luyện thi ' + x)} ${esc(MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${PRE_LAUNCH ? '' : `<li><a href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')}</a></li>`}</ul></div>
-      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).replace('/', '/<wbr>')}</a></li>`).join('')}</ul></div>
+      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).replace('/', '/<wbr>')}</a></li>`).join('')}${hoursLine() ? `<li class="f-gio">${esc(hoursLine())}</li>` : ''}</ul></div>
       <div class="f-cs"><h2${K('policies.nav')}>${T(U('policies.nav', 'Chính sách'))}</h2><ul>${POLICIES().map((x) => `<li><a href="${pre}${x.slug}/">${T(x.name)}</a></li>`).join('')}</ul></div>
     </div>`}
     <div class="legal">
@@ -1305,7 +1306,7 @@ ${lanEnd(ex)}`;
     const tho = (x) => fill(x).replace(/\*+/g, ''), F0 = C.footer || {};
     const chan = { about: tho(F0.about), legal: tho(F0.legal), biz: tho(F0.biz), colCourses: tho(U('footer.colCourses', 'Khóa học')), colContact: tho(U('footer.colContact', 'Liên hệ')), colPolicy: tho(U('policies.nav', 'Chính sách')),
       exams: EXS.map((x) => ({ ex: x, slug: x.toLowerCase(), name: `${NV[x.toLowerCase()] || 'Luyện thi ' + x} ${MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', ')}` })), policies: POLICIES().map((x) => ({ slug: x.slug, name: tho(x.name) })) };
-    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')])];
+    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')]), ...(HOURS ? [['', hoursLine()]] : [])];
     return { pages, policies, chan, lienHe, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
