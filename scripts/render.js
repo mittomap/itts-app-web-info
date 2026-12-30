@@ -726,7 +726,8 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       /* Thanh trượt theo mốc như app (.gl-sl): thanh chạy theo thứ tự mốc nên các mốc cách đều; marks = mốc có nhãn dưới thanh */
       const slider = (k, L, cur, label, marks, mk) => { const n = L.length - 1, i = L.reduce((b, x, j) => (Math.abs(x - cur) < Math.abs(L[b] - cur) ? j : b), 0), at = (j) => (n ? j / n * 100 : 0);
         return `<div class="pl-sl" data-pl="sl-${k}"><output class="pl-slv" aria-live="off" for="pl-${k}" data-pl="o-${k}"></output><input type="range" class="pl-range" id="pl-${k}" min="0" max="${n}" step="1" value="${i}" data-k="${k}" data-stops="${L.join(',')}" aria-label="${label.replace(/<[^>]*>/g, '')}" style="--p:${at(i)}%"><div class="pl-ticks" aria-hidden="true">${L.map((v, j) => (marks.includes(v) ? `<span class="${j === 0 ? 'l' : j === n ? 'r' : ''}" style="left:${at(j)}%">${esc(mk(v))}</span>` : '')).join('')}</div></div>`; };
-      return `<div class="planner cho card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
+      const MT = D.tvMau || {}, mauTv = [['--tvM', MT.mucTieu], ['--tvD', MT.trinhDo], ['--tvG', MT.thoiGian]].filter((x) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(x[1] || '')).map((x) => x.join(':')).join(';'); /* ba màu ô đang chọn, theo admin app */
+      return `<div class="planner cho card rv" data-planner${mauTv ? ` style="${mauTv}"` : ''}${ex ? ` data-ex="${ex}"` : ''}>
   <form class="pl-in" onsubmit="return false" aria-label="${P(U(S + 'formL', 'Câu hỏi để chọn lộ trình'))}">
     <div class="pl-dau" data-pl="dau"></div>
     ${exs.length < 2 ? '' : seg('exam', UT(S + 'lbEx', 'Bạn thi gì?'), exs.map((e) => [e, e]), e0)}
