@@ -164,8 +164,6 @@ function seedDel(D, id) {
 }
 const newCode = () => { let c = rand(8); while (/^TV/.test(c)) c = rand(8); return c; }; /* bắt đầu bằng TV sẽ lẫn với tiền tố TV- */
 
-/* ---------- Hoa hồng (mặc định TẮT; chỉ tính trên tiền quản trị xác nhận đã nhận, % chốt lúc xác nhận; tính cho người đã cấp mã) ---------- */
-
 /* ---------- Quản trị ---------- */
 const ADM = /^(admin|truong|truongdel|clb|clbdel|nhanh|bangiao|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|goi|doi|resetdev|recv|vidset|exams|vhdel|vhnew|nhatky)$/;
 function adminView(D, now) {
