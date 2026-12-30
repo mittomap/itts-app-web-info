@@ -1,6 +1,6 @@
 # CLAUDE.md: repo WEB GIỚI THIỆU (mittomap/itts-app-web-info)
 
-> **LUÔN GIỮ (anh, 22/12/2026): đổi một nơi thì mọi nơi liên quan đổi theo trong cùng đợt** (app, admin, Cổng Mentor, web, Quản trị web, video, tour, Sổ tay, trợ lý bé, docs, sơ đồ tri thức, trang gom link, voucher và QR). Tra bảng "Đổi cái này, phải xem những nơi này" ở đầu [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md), chạy `node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat`. Còn sót thì chưa báo xong.
+> **LUÔN GIỮ (anh, 22/12/2026): đổi một nơi thì mọi nơi liên quan đổi theo trong cùng đợt** (app, admin, Cổng Mentor, web, Quản trị web, video, tour, trợ lý bé, docs, sơ đồ tri thức, trang gom link, voucher và QR). Tra bảng "Đổi cái này, phải xem những nơi này" ở đầu [docs/checklist-dong-bo.md](docs/checklist-dong-bo.md), chạy `node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat`. Còn sót thì chưa báo xong.
 
 > **GitHub không gửi mail cho anh (anh dặn 23/12/2026):** lượt chạy hỏng vẫn xanh, lỗi ghi ở commit. Đẩy xong, đợi lượt chạy xong rồi tự đọc: `node scripts/bao-loi.js xem`; có ✗ của mình thì sửa. Không hủy tay lượt chạy, không tạo issue, bình luận, không để workflow mới đỏ.
 

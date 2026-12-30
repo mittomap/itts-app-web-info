@@ -357,7 +357,11 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 .mqs-min .mqs-side{flex-basis:14px;width:14px;align-self:stretch}
 .mqs-min .mqs-side>:not(.l-grip){display:none}
 .mqs-min .mqs-side .l-grip{cursor:w-resize}
-.mqs-main .mqh-zslot{min-height:420px}
+/* Phòng Mentor đứng đầu trang (anh 30/12/2026): khung cao vừa phần màn còn lại sau thanh điều khiển (--mqbh, đo khi vẽ), dòng báo và Hàng chờ,
+   để không cuộn vẫn thấy khung gọi và mọi nút. Video cao hơn thì khung giãn theo, không cắt */
+.mqs-main .mqh-zslot{min-height:clamp(300px,calc(100vh * var(--vf,1) - var(--mqbh,88px) - 180px),460px);aspect-ratio:auto;display:grid;align-items:center}
+.mqs-main:has(>.mqc-ring) .mqh-zslot{min-height:clamp(260px,calc(100vh * var(--vf,1) - var(--mqbh,88px) - 284px),460px)}
+.mqs-main>.mqc-ring,.mqs-main .mqh-ctl{margin:0}
 @media (max-width:900px){.mqs-min .mqs-side{width:100%}.mqs-min .mqs-side>:not(.l-grip){display:flex}}
 /* Chuông gọi Mentor: có học viên chờ mà chưa vào phòng Mentor / đang ngưng nhận; trình duyệt tắt tiếng (cùng màu với .er-alert) */
 .mqc-ring{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 0;padding:12px 16px;border:1px solid #F2C46D;border-radius:16px;background:#FFF8EA;font-size:15px;animation:mqRing 1.6s ease-in-out infinite}
@@ -374,7 +378,6 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 /* Nút Đăng xuất: chữ, icon đỏ, giống trang Hồ sơ của app (anh 22/12/2026) */
 .qtr-btn[data-a="admlogout"],.qtr-ib[data-a="mplogout"],.qtr-ib[data-a="mplogout"]:hover{color:var(--redI)}
 .mqc-bar .mqs-clock.pause b{font-size:15px;font-weight:600}
-.mqc-ring.idle.pz{background:#F3F7FD;border-color:#CFE0F7}.mqc-ring.idle.pz>svg{color:#1E4E8C}
 @media (max-width:900px){.mqc-acts .qtr-btn.ghost.danger{border-color:var(--line2)}}
 /* Ghi chú, giao bài nằm dưới khung video (16/12/2026): 2 cột trên máy tính, 1 cột trên điện thoại */
 .mqs-notec .mqs-note{border-top:0;padding-top:0}
@@ -430,7 +433,7 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
 .mqh-zc-dots i{font-style:normal;animation:bootP .9s ease-in-out infinite alternate}.mqh-zc-dots i:nth-child(2){animation-delay:.3s}.mqh-zc-dots i:nth-child(3){animation-delay:.6s}
 .mqh-zc-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap}
 #mq-zslot>:not(.mqh-zcall){position:relative;z-index:1}
-@media (max-width:640px){.mqs-main .mqh-zslot{min-height:0;aspect-ratio:4/3}.mqh-zc-pic.be svg{width:56px;height:56px}.mqh-zcall b{font-size:17px}.mqh-zcall{padding-bottom:52px}.mqh-zc-bar{bottom:10px}}
+@media (max-width:640px){.mqs-main .mqh-zslot,.mqs-main:has(>.mqc-ring) .mqh-zslot{min-height:200px}.mqs-main{gap:10px}.qtr-content:has(.mqs-main){padding-top:8px}.mqc-bar{gap:6px 8px;padding:8px 12px}.mqc-id{flex-basis:100%}.mqc-id .mp-av{display:none}.mqc-id .mqc-rn{flex-direction:row;align-items:center;gap:10px}.mqc-bar .mqs-clock{padding:5px 12px}.mqc-bar .mqs-clock b{white-space:nowrap;flex:none}.mqc-bar .mqs-clock.call:not(.conn) b{font-size:20px}.mqc-bar .mqs-clock small{min-width:0;flex:1 1 0}.mqc-acts .qtr-btn{padding-inline:8px;font-size:13.5px;gap:6px}.mqc-acts .qtr-btn svg{display:none}.mqc-acts>.qtr-btn:first-child{flex-basis:100%;font-size:15px}.mqc-bar.co-luot .mqc-id{display:none}.mqs-main .mqh-zoff{align-items:stretch}.mqh-zdev .mqc-dev .mq-dev.ok{flex-wrap:wrap;align-self:stretch}.mqh-zdev .mq-dev.ok>.mq-dev-sub{flex:1 1 100%}.mqh-zc-pic.be svg{width:56px;height:56px}.mqh-zcall b{font-size:17px}.mqh-zcall{padding-bottom:52px}.mqh-zc-bar{bottom:10px}}
 /* Màn chờ chỉ có chữ (bỏ hình nhân vật, anh 30/12/2026): đệm trên dưới bằng nhau để chữ nằm đúng giữa khung */
 .mqh-zoff .mqh-zcall{padding:56px 20px}
 .mqh-zoff .mqh-zcall small{max-width:440px;line-height:1.5}

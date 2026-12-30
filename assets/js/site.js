@@ -625,6 +625,8 @@
     goc.addEventListener('pointercancel', function (e) { if (la(e) && e.target._v0 != null) { giu = e.target._v0; e.target.value = giu; keo(e.target); } }, true);
     goc.addEventListener('input', function (e) { if (!la(e)) return; if (giu != null) e.target.value = giu; keo(e.target); });
     goc.addEventListener('change', function (e) { if (!la(e)) return; if (giu != null) { e.target.value = giu; giu = null; return keo(e.target); } S = App.k1Tha(T, S, o, so(e.target)); ve(); tim('[data-gr=k1n]'); });
+    /* Điện thoại: thẻ Gói app chỉ hiện Bao gồm cho vừa một màn, phần còn lại bấm mới mở */
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mo-xem]'); if (!b) return; var mo = b.closest('.mo-rong').classList.toggle('mo-du'); b.setAttribute('aria-expanded', mo); });
     /* Dòng dẫn, thẻ học 1-1 ở form Tư vấn: mở đúng nhóm, đúng số ngày hay số buổi. data-k1mo="mentor:day:3" | "gv::5" | trống = chỉ cuộn tới */
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-k1mo]'); if (!a) return; e.preventDefault(); var v = a.dataset.k1mo.split(':'); if (v[0]) { S = Object.assign({}, S, v[0] === 'gv' ? { ai: 'gv', goi: '', n: +v[2] || 0 } : { ai: 'mentor', cach: v[1] || 'day', q: +v[2] || 0 }); ve(); }
       goc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); tim('.k1-k h3'); });
