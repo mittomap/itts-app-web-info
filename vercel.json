@@ -146,7 +146,7 @@
       ]
     },
     {
-      "source": "/assets/data/chinh-sach(.*)",
+      "source": "/assets/data/(chinh-sach|chan-trang)(.*)",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",

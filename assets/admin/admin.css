@@ -57,7 +57,6 @@ body.qtr{background:var(--bg)}
 .qtr-in.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
 .qtr-in.num{max-width:none}
 .qtr-ta{resize:vertical;min-height:64px}
-select.qtr-in{appearance:auto}
 .qtr-hint{font-size:12px;color:var(--faint)}
 .qtr-color{display:flex;gap:8px;align-items:center}.qtr-color input[type=color]{width:42px;height:40px;border:1.5px solid var(--line);border-radius:10px;padding:3px;background:var(--card);flex:none}
 .qtr-sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);min-height:40px}
