@@ -73,6 +73,8 @@
   "toeic": "Luyện thi TOEIC",
   "planner": "Tư vấn lộ trình",
   "price": "Học phí",
+  "mentor": "Học cùng Mentor",
+  "teacher": "Giáo viên 1-1",
   "faq": "Hỏi đáp",
   "cta": "Tư vấn qua Zalo",
   "jumpLabel": "Xem nhanh trên trang này",
@@ -1341,6 +1343,7 @@
    "moSoon": "Hỏi lịch mở qua Zalo",
    "moOpen": "Bài học đang mở dần, chưa có ngày mở đủ. Thời hạn chỉ tính từ ngày mở đủ bài.",
    "moUnit": "một tháng",
+   "k1App": "Cần có gói app còn hạn.",
    "moHan": "Học từ hôm nay tới {ngay}.",
    "moFitOk": "{thang} tháng là đủ để bạn học hết lộ trình.",
    "moFitLess": "Bạn cần khoảng {can} tháng để học hết lộ trình.",
@@ -1531,8 +1534,7 @@
    "p": "Trong đó có đáp án bạn chọn, đáp án đúng và giải thích.",
    "items": [
     "Lọc theo bài học, kỹ năng, dạng câu",
-    "Làm lại đúng thì câu đó chuyển sang Đã xong",
-    "Luyện nhanh 5 phút mỗi ngày"
+    "Làm lại đúng thì câu đó chuyển sang Đã xong"
    ],
    "img": "dien-thoai/so-cau-sai",
    "alt": "Sổ câu sai trên điện thoại: câu đã chọn, đáp án đúng, nút làm lại",

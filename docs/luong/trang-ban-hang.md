@@ -142,6 +142,8 @@ Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-
 
 **Menu đầu trang (22/12/2026, anh báo menu rớt hai dòng):** mỗi mục luôn một dòng; dưới 1024px hoặc khi `site.js` đo thấy không đủ chỗ (`.nav-min`) thì chuyển sang nút menu. `kiem-tra.js` đo 16 bề rộng trên mọi trang, và kiểm mọi link trong trang tới đúng chỗ.
 
+**Học cùng Mentor, Giáo viên 1-1 trên menu (anh, 30/12/2026):** hai mục nhảy tới khối `#mentor-giao-vien` ở Học phí, mở sẵn đúng người (`#hoc-cung-mentor`, `#giao-vien-1-1`: neo trong `tutorBlock`, `render.js`; chọn người ở `site.js`, đoạn `data-k1goc`). Chữ: Quản trị web › Menu và chân trang (`nav.mentor`, `nav.teacher`). Tự ẩn khi tắt Học phí hoặc app tắt bán người dạy đó. App có hai trang riêng cùng tên; web chỉ nhảy tới khối, vì cả ba nhóm giá đang đứng chung một phần.
+
 ## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
 
 ### Ẩn, mở lại một kỳ thi

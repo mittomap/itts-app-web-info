@@ -618,6 +618,10 @@
       var v = b.dataset.k1, d = App.k1Du(T, S, o); S = App.k1Bam(Object.assign({}, S, { ai: d.ai, cach: d.cach }), v); ve(); tim('[data-k1="' + v + '"]');
       if (/^goi:/.test(v)) { var ct = $('.k1-ct', O); if (ct && ct.firstChild) ct.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
     });
+    /* Mục Học cùng Mentor, Giáo viên 1-1 trên menu: mở đúng người (cả khi vào từ trang khác, bấm lại lần nữa) */
+    var AI = { '#hoc-cung-mentor': 'mentor', '#giao-vien-1-1': 'gv' }, moAi = function (h) { if (AI[h] && App.k1Du(T, S, o).ai !== AI[h]) { S = Object.assign({}, S, { ai: AI[h] }); ve(); } };
+    moAi(location.hash); window.addEventListener('hashchange', function () { moAi(location.hash); });
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="#"]'); if (a) moAi(a.hash); });
     /* Kéo thanh: chữ và tổng tiền đổi ngay, thả tay thì giữ số đó. Vuốt trang chạm trúng thanh (pointercancel) thì trả về số cũ */
     var so = function (r) { return +r.dataset.stops.split(',')[+r.value]; }, keo = function (r) { var t = App.k1Keo(T, S, o, O, so(r)); $('.pl-slv', O).textContent = t; r.setAttribute('aria-valuetext', t); r.style.setProperty('--p', (+r.max ? r.value / r.max * 100 : 0) + '%'); };
     var la = function (e) { return e.target.matches && e.target.matches('input[data-gr=k1n]'); };
