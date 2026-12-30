@@ -2031,8 +2031,8 @@ main .sec-h.c{text-align:left;margin-left:0}
 .pl-paces button small{grid-column:2/-1}.pl-paces button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--faint)}
 .pl-paces button[aria-checked=true]::before{box-shadow:inset 0 0 0 6px var(--ac)}.pl-paces button:disabled::before{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
 .pl-pso{font-size:15.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.pl-pso.nang{color:var(--ambI)}.pl-prec{font-size:13px;font-weight:600;font-style:normal;color:var(--grnI);white-space:nowrap}
-@media (max-width:480px){.pl-paces button,.pl-pcot{grid-template-columns:20px minmax(0,1fr) 70px 76px;column-gap:8px;padding-left:12px;padding-right:12px}.pl-paces.mot button,.mot .pl-pcot{grid-template-columns:20px minmax(0,1fr) 84px}.pl-pso{font-size:14.5px}}
-@media (max-width:389px){.pl-paces button,.pl-pcot{grid-template-columns:18px minmax(0,1fr) 64px 70px;column-gap:6px;padding-left:10px;padding-right:10px}.pl-pso{font-size:13.5px;letter-spacing:-.01em}.pl-paces button b{font-size:15px}}
+@media (max-width:480px){.pl-paces button,.pl-pcot{grid-template-columns:20px minmax(0,1fr) 66px 86px;column-gap:8px;padding-left:12px;padding-right:12px}.pl-paces.mot button,.mot .pl-pcot{grid-template-columns:20px minmax(0,1fr) 84px}.pl-pso{font-size:14.5px}}
+@media (max-width:389px){.pl-paces button,.pl-pcot{grid-template-columns:18px minmax(0,1fr) 60px 84px;column-gap:6px;padding-left:10px;padding-right:10px}.pl-pso{font-size:13.5px;letter-spacing:-.01em}.pl-paces button b{font-size:15px}}
 .pl-mo h4{margin:0 0 6px;font-size:16px;font-weight:600}.pl-out>.pl-mo{margin-top:0;padding-top:0;border-top:0}.pl-xem{border-top:1px solid var(--line)}
 .pl-fix[hidden]{display:none}.pl-paces .pl-need{color:var(--ink)}.pl-adw .lbl{font-weight:600}.pl-in .pl-adw .pl-adm{margin-bottom:4px}.pl-opt .sh-best{white-space:nowrap}.pl-out .pl-adw{padding-top:0;border-top:0}
 @media (max-width:560px){.pl-opt{flex-wrap:wrap}.pl-opt .pl-otx{flex:1 1 200px}.pl-opt>.pl-oprice{flex:1 0 100%}}
