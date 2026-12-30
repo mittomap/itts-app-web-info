@@ -81,7 +81,7 @@ Số liệu và phần lớn chữ lấy từ admin app, `sync-from-app.js` ché
 
 CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải theo:
 
-- **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (giấy ấm) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
+- **Nhịp nền**: `layout` tự gắn `t0` (trắng), `t1` (xám nhạt `--paper`, cùng nền app; anh 31/12/2026, đầu trang cũng nền này, không còn nền hồng) xen kẽ cho mọi `.sec`; vùng tối duy nhất là khối Mentor (`tone-dark`) và chân trang. Không tự đặt màu nền cho khối.
 - **Màn đầu**: `heroPic(ảnh điện thoại, mô tả, thẻ cắt cận)`: một điện thoại to chạm đáy, một thẻ cắt cận chữ đọc được. Chọn thẻ ở ô `imgCut` (`home`, `exams.<KỲ THI>`, `landings[]`; `-` = không hiện).
 - **Thẻ cắt cận** `the/<tên>`: chụp tự động (`CARDS` trong `scripts/sync-from-app.js`, số cuối là chiều cao tối đa), ở ba bước trang chủ nằm trong khung điện thoại `.gd-cut` (repo app docs/10 mục 55), dùng được ở mọi ô chọn ảnh. Ảnh app phải đọc được chữ; ảnh máy tính thu nhỏ thì thay bằng thẻ cắt cận hoặc ảnh điện thoại.
 - **Bé và màu mặc định: Bé Dâu, đỏ (anh chốt 30/12/2026)**: `settings.buddy` ở Quản trị web. Người xem chọn bé khác thì trang đổi màu theo và máy họ nhớ (`itts-web-bd2`); đổi mặc định mà muốn máy cũ cũng theo thì đổi tên khóa này ở `render.js` và `site.js`.
@@ -140,7 +140,7 @@ Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-
 
 **Menu đầu trang (22/12/2026, anh báo menu rớt hai dòng):** mỗi mục luôn một dòng; dưới 1024px hoặc khi `site.js` đo thấy không đủ chỗ (`.nav-min`) thì chuyển sang nút menu. `kiem-tra.js` đo 16 bề rộng trên mọi trang, và kiểm mọi link trong trang tới đúng chỗ.
 
-**Học cùng Mentor, Giáo viên 1-1 trên menu (anh, 30/12/2026):** hai mục nhảy tới khối `#mentor-giao-vien` ở Học phí, mở sẵn đúng người (`#hoc-cung-mentor`, `#giao-vien-1-1`: neo trong `tutorBlock`, `render.js`; chọn người ở `site.js`, đoạn `data-k1goc`). Chữ: Quản trị web › Menu và chân trang (`nav.mentor`, `nav.teacher`). Tự ẩn khi tắt Học phí hoặc app tắt bán người dạy đó. App có hai trang riêng cùng tên; web chỉ nhảy tới khối, vì cả ba nhóm giá đang đứng chung một phần.
+**Học cùng Mentor, Giáo viên 1-1 trên menu (anh, 30/12/2026):** hai mục nhảy tới khối `#mentor-giao-vien` ở Học phí, mở sẵn đúng người (`#hoc-cung-mentor`, `#giao-vien-1-1`: neo trong `tutorBlock`, `render.js`; chọn người ở `site.js`, đoạn `data-k1goc`). Chữ: Quản trị web › Menu và chân trang (`nav.mentor`, `nav.teacher`). Tự ẩn khi tắt Học phí hoặc app tắt bán người dạy đó. App có hai trang riêng cùng tên; web chỉ nhảy tới khối, vì cả ba nhóm giá đang đứng chung một phần. Mục quan tâm chọn được nhiều, bấm lại thì bỏ (cùng `App.k1Bam`, `App.k1Chon` với app); biểu tượng từng mục truyền qua `hinh` ở `k1Opt`. Ô đang chọn nền đỏ chữ trắng, thanh kéo `.pl-range` màu hồng (docs/10 mục 72 repo app).
 
 ## Nhiều kỳ thi (VSTEP, APTIS, TOEIC)
 

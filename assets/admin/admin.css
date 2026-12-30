@@ -12,14 +12,14 @@ body.qtr{background:var(--bg)}
 .qtr-gh:hover{background:var(--soft)}.qtr-gh svg{flex:none;color:currentColor}.qtr-g.open>.qtr-gh{font-weight:600;color:var(--ink)}.qtr-gh span{flex:1}
 .qtr-gh>svg:last-child{transition:transform .15s}.qtr-g.open>.qtr-gh>svg:last-child{transform:rotate(90deg)}
 .qtr-g:not(.open)>.qtr-gi{display:none}
-.qtr-gi{padding:0 0 4px 12px;margin-left:24px;border-left:1px solid var(--line)}
-.qtr-gi .qtr-ni{min-height:30px;padding:0 12px;font-size:14.5px;border-radius:10px}.qtr-gi .qtr-ni>svg:first-child{display:none}
+.qtr-gi{padding:0 0 4px 4px;margin-left:22px;border-left:1px solid var(--line)}
+.qtr-gi .qtr-ni{min-height:30px;padding:0 6px 0 8px;gap:8px;font-size:14px;border-radius:10px}.qtr-gi .qtr-ni>svg:first-child{width:16px;height:16px}
 .qtr-ni{display:flex;align-items:center;gap:12px;min-height:38px;padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
 button.qtr-ni{border:0;background:none;font-family:inherit;text-align:left;cursor:pointer}
 .qtr-ni svg{flex:none;color:currentColor}.qtr-ni span{flex:1}
 .qtr-ni:hover{background:var(--soft)}
 .qtr-ni.on{background:var(--acT, var(--redT));color:var(--acI, var(--redI));font-weight:600}.qtr-ni.on svg{color:currentColor}
-.qtr-gh>svg:first-child,.qtr-ni>svg:first-child,.qtr-ni.on>svg:first-child{color:var(--mi,currentColor)} /* mỗi mục một màu: DISPLAY.navMauQt, docs/10 mục 67 */
+.qtr-gh>svg:first-child,.qtr-ni>svg:first-child,.qtr-ni.on>svg:first-child,.qtr-quick h3>svg:first-child{color:var(--mi,currentColor)} /* mỗi mục một màu, ở menu và khối Đi nhanh tới: DISPLAY.navMauQt, docs/10 mục 67 */
 .qtr-dot{width:8px;height:8px;border-radius:50%;background:var(--amb);flex:none}
 .qtr-main{min-width:0;display:flex;flex-direction:column}
 .qtr-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}

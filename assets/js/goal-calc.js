@@ -394,6 +394,10 @@
       so: (id) => { const s = S.find((x) => x.id === id); return !s ? null : { can: R.W || s.itNhat ? hm(R.W ? A.goalCan(R, s) : s.itNhat).replace(/(giờ \d+) phút$/, '$1') : '', nang: !!R.W && A.goalCan(R, s) > num(G.advMaxH, 2) + 1e-9, lau: id === R.pace ? A.lauR(R) : A.lauR({ cls: s.cls, weeks: s.weeks, W: R.W, haveD: R.haveD, needMonths: s.needM }) }; } };
   };
 
+  /* Biểu tượng đầu mỗi cách ở lời khuyên (anh 31/12/2026, theo mẫu): dời ngày thi, thêm giờ, đổi tốc độ, đổi gói, học với Giáo viên. App và web vẽ cùng nét */
+  const KNI = { lich: '<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 16.5h.01M12 16.5h.01"/>', gio: '<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4M19 7l1.5-1.5"/>', nhip: '<path d="M4.5 19a9.5 9.5 0 1 1 15 0"/><path d="M12 14.5l4-5"/><circle cx="12" cy="14.5" r="1.2"/>', goi: '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/>', gv: '<circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4 2.6-6.5 5.5-6.5L12 17.5l2.500-3c2.900 0 5.500 2.500 5.500 6.500z"/>' };
+  A.knIcon = (k) => `<svg class="kn-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KNI[k] || KNI.nhip}</svg>`;
+
   /* LỜI KHUYÊN CHỌN GÓI (anh 28/12/2026; chuyên gia học thuật, tư vấn bán, UX cân luật): với lựa chọn đang có thì khả năng cao sẽ ra sao, và nên đổi gì. App, màn khách, web dùng chung.
      run(ans) = hàm tính (app: A.goalRun, web: goalCalc với dữ liệu của web): mỗi phương án là một lần tính lại bằng chính công thức đó nên số tuần, số tháng, tiền luôn đúng.
      Trả { st, tone (grn, amb, red, gray), theo (đang theo gợi ý), t, s, k (% chương trình học được), opts: [{ set, t, s, dk (số tháng tối thiểu nên đăng ký), nang }], nguoi: { kind: 'buoi' | 'tutor' | 'note', s, btn, set, key } }
@@ -448,10 +452,10 @@
     let nguoi = null; const AD = R.addons || [], ngay = AD.find((a) => a.mode === 'day' && !a.soon), dangMt = AD.some((a) => a.on && a.mode), U = ngay && ((A.MENTOR_UNITS || {}).day || null), TU = A.TUTOR || {}, tut = A.k1On(TU, R.exam) ? A.k1Chon(TU, { ex: R.exam, ai: 'gv', goi: 'nuoc-rut' }) : null;
     const khac = AD.filter((a) => a.on && !a.mode).map((a) => a.id), buoi = (n, key, v) => { if (!ngay || !U) return null; const x = Math.min(n, A.unitMax(U)), g = A.unitPrice(U, x); return { kind: 'buoi', key, s: f(key, Object.assign({ n: x, gia: tien(g) }, v)), btn: f('knMtBtn', { n: x, gia: tien(g) }), set: { picks: khac.concat(ngay.id), qty: Object.assign({}, ans.qty, { [ngay.id]: x }) } }; };
     if (!R.cls) {
-      if (st === 'late') nguoi = tut ? { kind: 'tutor', key: [tut.goi, R.exam, tut.ai, tut.n].join('|'), t: f('knTut', V), s: f('knTutS'), dk: f('knTutGia', { n: tut.n, gia: tien(tut.gia) }) } : null;
+      if (st === 'late') nguoi = tut ? { kind: 'tutor', key: [tut.goi, R.exam, tut.ai, tut.n].join('|'), t: f('knTut', V), s: f('knTutS'), dk: f('knTutGia', { n: tut.n, gia: tien(tut.gia) }), tag: f('knTutTag'), ic: 'gv' } : null;
       else if (!dangMt && !/^(more|short|better)$/.test(st)) nguoi = st === 'tight' ? buoi(3, 'knMtTight') : R.nhieu && !/^\d+$/.test(R.goal) ? buoi(3, 'knMtCuoi') : tw >= 13 ? buoi(4, 'knMtLong') : /^\d+$/.test(R.goal) ? null : buoi(3, 'knMtNgan');
     }
-    return { st, tone, theo: !R.own && duHan(R) && !/^(late|short|end|more|better)$/.test(st), t, s, k, opts: O.map((o) => ({ set: o.set, t: o.t, s: o.s, dk: o.dk, nang: o.nang, d: o.d })), optT: O.length ? f(st === 'late' ? 'knOptLate' : 'knOptT') : '', nguoi };
+    return { st, tone, theo: !R.own && duHan(R) && !/^(late|short|end|more|better)$/.test(st), t, s, k, opts: O.map((o) => ({ set: o.set, t: o.t, s: o.s, dk: o.dk, nang: o.nang, d: o.d, ic: o.set.plan ? 'goi' : o.set.weeks ? 'lich' : o.set.hpd ? 'gio' : 'nhip' })), optT: O.length ? f(st === 'late' ? 'knOptLate' : 'knOptT') : '', nguoi };
   };
 
   /* Khả năng đạt (anh 23/12/2026): chỉ học app được bao nhiêu, thêm gói ở câu Bạn muốn thêm gì không thì lên bao nhiêu. App và web dùng chung.
@@ -507,6 +511,7 @@
   /* ---------- Mentor và Giáo viên (anh chốt 30/12/2026): ba nhóm bán là App, Mentor (theo ngày, theo tháng, theo buổi), Giáo viên (chỉ theo buổi). App và web dùng chung cách chọn, tính giá, khung hiện ----------
      T = A.TUTOR: phần theo buổi. S = { ex, ai, cach, goi, n, q }: kỳ thi, nhóm (mentor | gv), cách mua Mentor (day | month | buoi), mục đang xem (trống = chưa bấm mục nào), số buổi, q = số ngày, tháng đang chọn.
      A.k1Chon luôn trả về bộ chọn được (đổi mục tiêu, đổi người dạy mà mục đang xem không còn thì bỏ mục đó) */
+  const k1Ids = (x) => String(x || '').split(',').map((y) => y.trim()).filter((y, i, L) => y && L.indexOf(y) === i);
   const k1Ds = (x) => String(x || '').split(',').map((y) => y.trim().toUpperCase()).filter(Boolean), k1E = (x) => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const k1F = (t, V) => String(t || '').replace(/\{(\w+)\}/g, (m, k) => (V[k] != null ? V[k] : m)), k1M = (n) => Math.round(n).toLocaleString('vi-VN') + 'đ', k1Ky = (x, ex) => !k1Ds(x).length || [].concat(ex).some((e) => k1Ds(x).includes(String(e).toUpperCase()));
   /* Bán theo CẤP: kỳ thi chung một học phí (GOAL.mPacks: VSTEP và APTIS) thì mua một lần, hỏi được cả hai, không bắt chọn kỳ thi (anh nhắc 30/12/2026). App hỏi A.packOf; web nhận T.packs lúc đồng bộ */
@@ -523,9 +528,12 @@
   A.k1Sao = (T, ai) => k1Hang(T, ai).map((x) => x[0]).filter((n) => n > 1 && n <= A.k1Max(T)); /* mốc giảm sâu */
   /* Các mục một người dạy nhận (g.mentor, g.gv bật); không ghi ai = mục có ít nhất một người nhận. Không chia theo mục tiêu B1, B2: các mục chỉ để khách chọn điều mình quan tâm, mua rồi hỏi mục nào cũng được (anh chốt 30/12/2026) */
   A.k1Goi = (T, ex, ai) => (A.k1On(T, ex) ? T.goi.filter((g) => g && g.on !== false && k1Ky(g.exams, A.k1Cap(T, ex)) && (ai ? [ai] : ['mentor', 'gv']).some((a) => g[a] && k1Hang(T, a).length)) : []);
+  /* Biểu tượng của một mục: tên trong bộ A.icon, sửa ở admin; bản lưu cũ chưa có thì lấy theo mã mục */
+  A.k1Icon = (g) => g.icon || { 'len-bac': 'chart', 'ky-nang': 'wrench', 'cham-chua': 'pen', 'thi-noi': 'mic', 'phat-am': 'volume', 'noi-tu-tin': 'smile', 'nuoc-rut': 'timer', 'lay-goc': 'layers' }[g.id] || 'bulb';
   A.k1Nen = (g) => k1Ds((g || {}).buoi).map(Number).filter((n) => n > 0); /* số buổi nên học của một mục */
   A.k1Chon = (T, S) => { const AI = ['mentor', 'gv'].filter((a) => A.k1Goi(T, S.ex, a).length), ai = AI.includes(S.ai) ? S.ai : AI[0]; if (!ai) return null;
-    const L = A.k1Goi(T, S.ex, ai), g0 = L.find((x) => x.id === S.goi), g = g0 || L[0] || null, /* chưa bấm mục nào: mở sẵn mục đầu cho khách xem mẫu, tin gửi tư vấn viên không ghi mục đó (tu) */ n = clamp(Math.round(+S.n || A.k1Sao(T, ai)[0] || 1), 1, A.k1Max(T)); return { ex: S.ex, goi: g ? g.id : '', tu: !g0, ai, n, g, AI, L, gia: A.k1Gia(T, ai, n) }; };
+    const L = A.k1Goi(T, S.ex, ai), /* chọn được nhiều mục (anh 30/12/2026). S.goi: mã các mục theo thứ tự bấm, cách nhau dấu phẩy; trống = chưa bấm gì, chọn sẵn mục đầu; '-' = bỏ chọn hết (đổi người dạy mà không mục nào hợp thì cũng không tự chọn thay). Ô nào đỏ thì tin gửi tư vấn viên ghi mục đó (gs, theo thứ tự trên lưới); g = mục bấm sau cùng, phần giải thích đang mở */
+      cu = k1Ids(S.goi).map((id) => L.find((x) => x.id === id)).filter(Boolean), chon = cu.length || S.goi ? cu : L.slice(0, 1), gs = L.filter((x) => chon.includes(x)), g = chon[chon.length - 1] || null, n = clamp(Math.round(+S.n || A.k1Sao(T, ai)[0] || 1), 1, A.k1Max(T)); return { ex: S.ex, goi: chon.map((x) => x.id).join(',') || '-', ai, n, g, gs, AI, L, gia: A.k1Gia(T, ai, n) }; };
   /* Mentor theo ngày, theo tháng ở khối này: giá Mentor thật, không gộp gói app (anh chốt 30/12/2026) */
   A.k1Unit = (S, o) => { const M = (o || {}).mu || A.MENTOR_UNITS || {}, U = M[S.cach]; if (!U || U.on === false) return null;
     const moc = Array.from({ length: A.unitMax(U) }, (_, i) => i + 1), n = moc.includes(+S.q) ? +S.q : moc[0]; return { U, moc, n, gia: A.unitPrice(U, n), sao: A.starList(U).filter((x) => moc.includes(x)) }; };
@@ -533,7 +541,7 @@
   A.k1Thu = (T, at, ex) => { return A.k1On(T, ex) ? (T.thu || []).map((x) => x && x.on !== false && x.at === at && k1Ky(x.exams, ex) && Object.assign({}, x, { gia: +x.gia || 0, need: k1Need(x.need, A.k1Cap(T, ex)) })).find((x) => x && x.gia > 0) : undefined; };
   /* Tin gửi tư vấn viên: [câu mở đầu, dòng lựa chọn]. S là kết quả của A.k1Chon; { ex, thu } cho gói thử; { ten, gia } cho Mentor theo ngày, tháng */
   A.k1Tin = (T, S) => { const x = S.thu, X = T.text || {}, V = { kythi: k1Ten(T, S.ex) }; if (S.ten) return [k1F(T.askU, { goi: S.ten, kythi: V.kythi }), k1F(T.askUS, { gia: k1M(S.gia) })];
-    return x ? [k1F(T.askThu, Object.assign(V, { goi: x.short || x.name })).trim(), k1F(T.askUS, { gia: k1M(x.gia) })] : [k1F(T.ask, Object.assign(V, { ai: X[S.ai] })).trim(), k1F(S.g && !S.tu ? T.askS : T.askS0, { goi: (S.g || {}).name, n: S.n, gia: k1M(S.gia) })]; };
+    return x ? [k1F(T.askThu, Object.assign(V, { goi: x.short || x.name })).trim(), k1F(T.askUS, { gia: k1M(x.gia) })] : [k1F(T.ask, Object.assign(V, { ai: X[S.ai] })).trim(), k1F((S.gs || []).length ? T.askS : T.askS0, { goi: (S.gs || []).map((x) => x.name).join(', '), n: S.n, gia: k1M(S.gia) })]; };
   /* Mã trên nút data-k1thu → lựa chọn để soạn tin: "gói thử|kỳ thi" hoặc "mục|kỳ thi|người dạy|số buổi" */
   A.k1Ma = (T, ma) => { const [id, ex, ai, n] = String(ma || '').split('|'); if (ai) return A.k1Chon(T, { ex, goi: id, ai, n: +n }); const x0 = ((T || {}).thu || []).find((x) => x && x.id === id), x = x0 && A.k1Thu(T, x0.at, ex); return x ? { ex, thu: x } : null; };
   /* Dòng một gói thử. o: { icon: mã svg trước chữ trên nút } */
@@ -559,7 +567,7 @@
   A.k1Du = (T, S0, o) => { const S = Object.assign({}, S0), C = A.k1Cach(T, S, o), gv = A.k1Goi(T, S.ex, 'gv').length; if (S.ai !== 'gv' || !gv) S.ai = C.length ? 'mentor' : 'gv'; S.cach = S.ai === 'gv' ? 'buoi' : C.includes(S.cach) ? S.cach : C[0]; return S; };
   /* Lựa chọn để soạn tin, tính tiền */
   A.k1Xong = (T, S0, o) => { const S = A.k1Du(T, S0, o); if (S.cach === 'buoi') return A.k1Chon(T, S); const u = A.k1Unit(S, o); return u && { ex: S.ex, ten: k1F(u.U.name, { n: u.n }), gia: u.gia }; };
-  /* Ruột khối. o: { chi: trang riêng của một người dạy, không hiện ô chọn Mentor hay Giáo viên, canApp: dòng cần có gói app, ghi sát giá theo ngày, tháng, exs: các kỳ thi đổi được, h: thẻ tiêu đề ('' = không ghi tiêu đề), gon: cửa sổ Mua thêm (nhóm, cách mua chọn ở ngoài), nut: lớp nút chính ('' = nút nằm ngoài), icon, dau: nhãn sau tiêu đề, kham: dòng gói thử dưới lời giới thiệu, cach, mu, phong, cs: khối Cách gặp Mentor, han: số tháng dùng ngày Mentor, thanh: hàm vẽ thanh trượt, sao: chú thích dấu ★ } */
+  /* Ruột khối. o: { chi: trang riêng của một người dạy, không hiện ô chọn Mentor hay Giáo viên, canApp: dòng cần có gói app, ghi sát giá theo ngày, tháng, exs: các kỳ thi đổi được, h: thẻ tiêu đề ('' = không ghi tiêu đề), gon: cửa sổ Mua thêm (nhóm, cách mua chọn ở ngoài), nut: lớp nút chính ('' = nút nằm ngoài), icon, dau: nhãn sau tiêu đề, kham: dòng gói thử dưới lời giới thiệu, cach, mu, phong, cs: khối Cách gặp Mentor, hinh: { tên biểu tượng: mã svg } cho các mục, han: số tháng dùng ngày Mentor, thanh: hàm vẽ thanh trượt, sao: chú thích dấu ★ } */
   A.k1Html = (T, S00, o) => { o = o || {}; const S0 = A.k1Du(T, S00, o), K = k1Keo(T, S0, o); if (!K) return ''; const S = K.S, X = T.text || {}, C = A.k1Cach(T, S0, o), gv = A.k1Goi(T, S0.ex, 'gv').length;
     const seg = (ten, k, L, on, an) => `<div class="k1-r">${an ? '' : `<b>${k1E(ten)}</b>`}<div class="sh-seg" role="radiogroup" aria-label="${k1E(ten)}">${L.map((x) => `<button type="button" role="radio" data-k1="${k}:${k1E(x[0])}" aria-checked="${String(x[0]) === String(on)}">${k1E(x[1])}</button>`).join('')}</div></div>`;
     const nhan = k1F(X.so, { dv: K.dv }), vach = A.vachMoc(K.moc, K.dv, K.sao, K.sao.length ? [] : null), thanh = (o.thanh || k1Thanh)(K.moc, K.n, K.chu, nhan, vach, K.sao.length ? o.sao : '');
@@ -568,14 +576,16 @@
     const ten = k1Ten(T, S0.ex), nh = A.k1Cap(T, S0.ex), KY = (o.exs || []).filter((e, i, L) => L.findIndex((x) => k1Ten(T, x) === k1Ten(T, e)) === i), ky = KY.length > 1 ? seg(X.ky, 'ex', KY.map((e) => [e, k1Ten(T, e)]), KY.find((e) => k1Ten(T, e) === ten)) : '';
     if (!S) return `${dauK}<div class="k1-t"><div class="k1-l">${A.k1CkU(T, K.U, o, S0.ex)}</div><div class="k1-k" aria-live="polite"><h3 tabindex="-1">${k1E(X.nhomMentor + ' ' + lower1(X['cach_' + S0.cach]))}</h3><p class="k1-n">${k1E(k1F(K.U.sub, { hanMentor: o.han }))}</p>${thanh}<div class="k1-mua">${tien}${nut}${o.canApp ? `<p class="k1-n k1-app">${o.canApp}</p>` : ''}</div></div></div>`;
     /* Theo buổi: thẻ giá có thanh số buổi; các mục dùng được, bấm một mục để xem buổi học làm gì và nên học mấy buổi */
-    const g = S.g, N = A.k1Nen(g), V = { phut: T.mins }, kd = A.k1Goi(T, S.ex, S.ai === 'mentor' ? 'gv' : 'mentor').filter((x) => !S.L.includes(x)).map((x) => x.name), d = (L) => k1Tips((L || {})[S.ai], nh).map((t) => k1F(t, V));
+    const g = S.g, V = { phut: T.mins }, hinh = (x) => { const v = (o.hinh || {})[A.k1Icon(x)]; return v ? `<span class="k1-ic" aria-hidden="true">${v}</span>` : ''; },
+      /* phần giải thích của mọi mục nằm chồng trong một ô (chỉ hiện mục bấm sau cùng) nên bấm mục nào khung cũng cao như nhau */
+      giai = (x) => { const N = A.k1Nen(x); return `<div class="k1-cti" ${x === g ? 'data-mo' : 'aria-hidden="true"'}><b>${k1E(x.name)}</b><ul>${k1Tips(x.tips, nh).map((t) => `<li>${k1E(t)}</li>`).join('')}</ul>${N.length ? `<p class="k1-n">${k1E(k1F(S.gs.length > 1 ? (N.length > 1 ? X.nenN2 : X.nenN) : N.length > 1 ? X.nen2 : X.nen, { n: N[0], m: N[N.length - 1] }))}</p>` : ''}</div>`; }, kd = A.k1Goi(T, S.ex, S.ai === 'mentor' ? 'gv' : 'mentor').filter((x) => !S.L.includes(x)).map((x) => x.name), d = (L) => k1Tips((L || {})[S.ai], nh).map((t) => k1F(t, V));
     return `${dauK}<div class="k1-t"><div class="k1-l"><div class="k1-can"><b>${k1E(X.can)}</b><p class="k1-n">${k1E(k1F(X.canS, { kythi: ten }))}</p></div>
-        <div class="k1-g" role="radiogroup" aria-label="${k1E(X.can)}">${S.L.map((x) => `<button type="button" role="radio" data-k1="goi:${k1E(x.id)}" aria-checked="${x.id === S.goi}"><b>${k1E(x.name)}</b><small>${k1E(k1Need(x.need, nh))}</small></button>`).join('')}</div>
-        <div class="k1-ct" aria-live="polite">${g ? `<b>${k1E(g.name)}</b><ul>${k1Tips(g.tips, nh).map((t) => `<li>${k1E(t)}</li>`).join('')}</ul>${N.length ? `<p class="k1-n">${k1E(k1F(N.length > 1 ? X.nen2 : X.nen, { n: N[0], m: N[N.length - 1] }))}</p>` : ''}` : ''}</div></div>
+        <div class="k1-g" role="group" aria-label="${k1E(X.can)}">${S.L.map((x) => `<button type="button" role="checkbox" data-k1="goi:${k1E(x.id)}" aria-checked="${S.gs.includes(x)}">${hinh(x)}<b>${k1E(x.name)}</b><small>${k1E(k1Need(x.need, nh))}</small></button>`).join('')}</div>
+        <div class="k1-ct" aria-live="polite">${S.L.map(giai).join('')}${g ? '' : `<p class="k1-n k1-ch">${k1E(X.canK)}</p>`}</div></div>
       <div class="k1-ph"><div class="k1-k"><h3 tabindex="-1">${k1E(X[S.ai] + ' ' + lower1(X.cach_buoi))}</h3>${o.gon ? `<p class="k1-n">${k1E(k1F(T.subB, { phut: T.mins }))}</p>` : ''}${ky}${thanh}<div class="k1-mua">${tien}${nut}</div></div>${A.k1Ck(T, d(T.co), (kd.length ? [k1F(X.khac, { ds: kd.join(', '), ai: X[S.ai === 'mentor' ? 'gv' : 'mentor'] })] : []).concat(d(T.khong)))}${X.hoanB ? `<p class="k1-n">${k1E(X.hoanB)}${o.csH ? ` <a href="${k1E(o.csH)}" target="_blank" rel="noopener">${k1E(X.hoanCs)}</a>` : ''}</p>` : ''}</div></div>`; };
   const lower1 = (x) => String(x || '').charAt(0).toLowerCase() + String(x || '').slice(1);
-  /* Bấm một ô: data-k1="goi:thi-noi" → lựa chọn mới. Luôn có một mục đang mở */
-  A.k1Bam = (S, v) => { const i = String(v).indexOf(':'), k = v.slice(0, i); return Object.assign({}, S, { [k]: v.slice(i + 1) }, k === 'cach' ? { q: 0 } : {}); };
+  /* Bấm một ô: data-k1="goi:thi-noi" → lựa chọn mới. Mục quan tâm: bấm thêm vào, bấm lại thì bỏ */
+  A.k1Bam = (S, v, T) => { const i = String(v).indexOf(':'), k = v.slice(0, i), x = v.slice(i + 1); if (k === 'goi') { const C = A.k1Chon(T, S), L = C ? k1Ids(C.goi).filter((y) => y !== '-') : []; return Object.assign({}, S, { goi: (L.includes(x) ? L.filter((y) => y !== x) : L.concat(x)).join(',') || '-' }); } return Object.assign({}, S, { [k]: v.slice(i + 1) }, k === 'cach' ? { q: 0 } : {}); };
   /* Thả thanh trượt: số buổi, hay số ngày, tháng */
   A.k1Tha = (T, S, o, v) => Object.assign({}, S, A.k1Du(T, S, o).cach === 'buoi' ? { n: +v } : { q: +v });
 })(window.App = window.App || {});

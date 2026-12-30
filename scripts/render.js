@@ -444,7 +444,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     /* Mentor 1-1 (theo ngày, tháng, buổi) và Giáo viên 1-1 (theo buổi), anh chốt 30/12/2026. Dữ liệu: A.TUTOR, A.MENTOR_UNITS của app (admin app › Bán hàng › Bảng giá). Cùng khung, cùng cách tính với app (App.k1Html, goal-calc.js: build.js đưa qua env.k1, khung xem trước lấy từ window.App).
        site.js đổi lựa chọn, kéo thanh tại chỗ; nút là nhắn tư vấn viên, chưa thanh toán trên web. Giá Mentor thật, không nhắc gói app */
     const K1 = env.k1 || (typeof window !== 'undefined' && window.App) || {}, tutorOf = (exs) => (BAN.tutor && K1.k1On ? BAN.tutor.exs.filter((e) => exs.includes(e)) : []);
-    const k1Opt = (L) => ({ exs: L, h: 'h3', nut: 'btn b-f', icon: ic('chat', 18), canApp: HP('k1App', 'Cần có gói app còn hạn.'), dau: TAM(BAN.tutor), sao: BTX.moStar || '', han: BAN.hanMentor || 6, mu: BAN.units || {}, phong: D.mentorRoom, cs: PRE + 'chinh-sach-cung-cap-dich-vu/', csH: PRE + 'chinh-sach-hoan-tien/' });
+    const k1Opt = (L) => ({ exs: L, h: 'h3', nut: 'btn b-f', icon: ic('chat', 18), hinh: ((BAN.tutor || {}).goi || []).reduce((H, g) => { const k = K1.k1Icon ? K1.k1Icon(g) : ''; if (k) H[k] = ic(k, 18); return H; }, {}), canApp: HP('k1App', 'Cần có gói app còn hạn.'), dau: TAM(BAN.tutor), sao: BTX.moStar || '', han: BAN.hanMentor || 6, mu: BAN.units || {}, phong: D.mentorRoom, cs: PRE + 'chinh-sach-cung-cap-dich-vu/', csH: PRE + 'chinh-sach-hoan-tien/' });
     const tutorBlock = (ex) => { const X = BAN.tutor, L = tutorOf(ex ? [ex] : EXS); if (!L.length) return ''; const o = k1Opt(L);
       return `<div class="card k1 rv" id="mentor-giao-vien" data-k1goc data-zalo="${zalo}"><span class="k1-neo" id="hoc-cung-mentor"></span><span class="k1-neo" id="giao-vien-1-1"></span><script type="application/json" data-k1-data>${JSON.stringify({ T: X, o }).replace(/</g, '\\u003c')}</script><div class="k1-o" data-k1-o>${K1.k1Html(X, { ex: L[0], lv: 'B1' }, o)}</div></div>`; };
     /* Khối Học phí gọn (anh chốt 22/12/2026): giá một tháng, nút sang phần Chọn lộ trình để biết cần mấy tháng. Không bảng so sánh, không giục mua dài.
@@ -823,7 +823,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         const h = href.startsWith('#') ? (navKey === 'home' || EXS.some((e) => e.toLowerCase() === navKey) ? href : pre + href) : (pre + href || './');
         return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
-      /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và giấy ấm (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
+      /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và xám nhạt (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
       /* Landing: câu hỏi đáp, nút dùng chung có thể trỏ tới khối trang này không có (#lap-lo-trinh, #hoc-phi) hoặc trang kỳ thi (toeic/): đưa sang đúng trang */
       if (lean) body = body.replace(/href="(vstep|aptis|toeic)\//g, (m, e) => `href="${pre}${e}/`).replace(/href="#(lap-lo-trinh|hoc-phi|khoa-hoc|lam-thu|hoc-cung-mentor|giao-vien-1-1)"/g, (m, k) => (body.includes(`id="${k}"`) ? m : `href="${pre}${exam ? exam.toLowerCase() + '/' : ''}#${k}"`));
       let tn = 0; body = body.replace(/<section class="sec(?=[ "])([^"]*)"/g, (m, c) => (/tone-dark/.test(c) ? (tn = 0, m) : /lan-last/.test(c) ? m : `<section class="sec t${tn++ % 2}${c}"`));
