@@ -438,11 +438,12 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     const goiLine = (ex, gon) => { const O = packOut(ex); return packOf(ex)[1] ? `<p class="muted mo-goi">${gon ? '' /* landing Học phí: ý này đã nằm ở phần gói học có gì ngay bên cạnh */ : T(String(BTX.packNote || 'Học được mọi đầu ra {goi}, đổi mục tiêu lúc nào cũng được.').replace(/\{goi\}/g, packTx(ex)))}${O.length ? ' ' + T(String(BTX.packOther || '{kythi} mua riêng.').replace(/\{kythi\}/g, andTx(O))) : ''}</p>` : ''; };
     /* Dòng chiến dịch ưu đãi: site.js bật khi tới ngày (App.campLive), hết ngày tự ẩn */
     const campBar = (ex) => `<p class="mo-campbar" data-camp-bar="${esc(ex || '')}" aria-live="polite" hidden></p>`;
-    /* Học 1 kèm 1 (app: A.TUTOR, admin app › Bán hàng › Học 1 kèm 1; anh duyệt 29/12/2026): cùng khung, cùng cách tính với app (App.k1Html, goal-calc.js: build.js đưa qua env.k1, khung xem trước lấy từ window.App).
-       site.js đổi gói, số buổi, người dạy tại chỗ; nút là nhắn tư vấn viên, chưa thanh toán trên web */
+    /* Mentor 1-1 (theo ngày, tháng, buổi) và Giáo viên 1-1 (theo buổi), anh chốt 30/12/2026. Dữ liệu: A.TUTOR, A.MENTOR_UNITS của app (admin app › Bán hàng › Bảng giá). Cùng khung, cùng cách tính với app (App.k1Html, goal-calc.js: build.js đưa qua env.k1, khung xem trước lấy từ window.App).
+       site.js đổi lựa chọn, kéo thanh tại chỗ; nút là nhắn tư vấn viên, chưa thanh toán trên web. Giá Mentor thật, không nhắc gói app */
     const K1 = env.k1 || (typeof window !== 'undefined' && window.App) || {}, tutorOf = (exs) => (BAN.tutor && K1.k1On ? BAN.tutor.exs.filter((e) => exs.includes(e)) : []);
-    const tutorBlock = (ex) => { const X = BAN.tutor, L = tutorOf(ex ? [ex] : EXS); if (!L.length) return ''; const o = { exs: L, h: 'h3', nut: 'btn b-f', icon: ic('zalo', 18), dau: TAM(X) };
-      return `<div class="card k1 rv" id="hoc-1-1" data-k1goc data-zalo="${zalo}"><script type="application/json" data-k1-data>${JSON.stringify({ T: X, o }).replace(/</g, '\\u003c')}</script><div class="k1-o" data-k1-o>${K1.k1Html(X, { ex: L[0], lv: 'B1' }, o)}</div></div>`; };
+    const k1Opt = (L) => ({ exs: L, h: 'h3', nut: 'btn b-f', icon: ic('zalo', 18), dau: TAM(BAN.tutor), sao: BTX.moStar || '', han: BAN.hanMentor || 6, mu: BAN.units || {}, phong: D.mentorRoom, cs: PRE + 'chinh-sach-cung-cap-dich-vu/' });
+    const tutorBlock = (ex) => { const X = BAN.tutor, L = tutorOf(ex ? [ex] : EXS); if (!L.length) return ''; const o = k1Opt(L);
+      return `<div class="card k1 rv" id="mentor-giao-vien" data-k1goc data-zalo="${zalo}"><script type="application/json" data-k1-data>${JSON.stringify({ T: X, o }).replace(/</g, '\\u003c')}</script><div class="k1-o" data-k1-o>${K1.k1Html(X, { ex: L[0], lv: 'B1' }, o)}</div></div>`; };
     /* Khối Học phí gọn (anh chốt 22/12/2026): giá một tháng, nút sang phần Chọn lộ trình để biết cần mấy tháng. Không bảng so sánh, không giục mua dài.
        Tự chọn số tháng thì mở popup (thanh trượt nằm trong đó). Landing Học phí (noBuy) có thẻ thanh trượt ở đầu trang nên chỉ in phần Gói học có gì. */
     const moPlans = (noBuy) => { const s = SEC['hoc-phi'] || {}, ex = VARS.ex || '', G = moGroups(ex ? [ex] : PG === 'home' ? EXS : BASE), pl = on('lap-lo-trinh') && GO, soon = G.every((g) => g.exs.every((e) => byOpen(e)));
@@ -1090,8 +1091,8 @@ ${on('dang-ky') ? endBlock(ex, '') : ''}`;
     const POLICIES = () => (U('policies.list', []) || []).map((x, i) => Object.assign({ i }, x)).filter((x) => /^[a-z0-9-]+$/.test(x.slug || ''));
     const NGAY = () => String(U('policies.date', '')).trim();
     function policyVars() {
-      const g = (n) => ((D.ban && D.ban.tutor && D.ban.tutor.gia) || []).find((r) => +r.buoi === n) || {}, pay = D.pay || {}, p1 = +g(1).b1 || 0, p15 = +g(15).b1 || 0;
-      Object.assign(VARS, { company: CT.company || '', email: CT.email || '', hotline: CT.hotline || '', hotlineSo: hotline, zalo: CT.zalo || '', ngay: NGAY(), nganHang: pay.bankName || '', soTaiKhoan: pay.accountNo || '', gia1: vnd(p1), gia1B2: vnd(+g(1).b2 || 0), gia1M: vnd(+g(1).mentor || 0), gia15: vnd(p15), giaDaHoc5: vnd(p1 * 5), giaHoan15: vnd(Math.max(0, p15 - p1 * 5)), giaBuoi15: vnd(p15 / 15), giaBuoi15M: vnd((+g(15).mentor || 0) / 15), giaDoi: vnd((p15 - (+g(15).mentor || 0)) / 15 * 10) });
+      const g = (n) => ((D.ban && D.ban.tutor && D.ban.tutor.gia) || []).find((r) => +r.buoi === n) || {}, pay = D.pay || {}, p1 = +g(1).gv || 0, p15 = +g(15).gv || 0;
+      Object.assign(VARS, { company: CT.company || '', email: CT.email || '', hotline: CT.hotline || '', hotlineSo: hotline, zalo: CT.zalo || '', ngay: NGAY(), nganHang: pay.bankName || '', soTaiKhoan: pay.accountNo || '', gia1: vnd(p1), gia1B2: vnd(p1), gia1M: vnd(+g(1).mentor || 0), gia15: vnd(p15), giaDaHoc5: vnd(p1 * 5), giaHoan15: vnd(Math.max(0, p15 - p1 * 5)), giaBuoi15: vnd(p15 / 15), giaBuoi15M: vnd((+g(15).mentor || 0) / 15), giaDoi: vnd((p15 - (+g(15).mentor || 0)) / 15 * 10) });
     }
     const policyBody = (t) => {
       const out = [], L = String(t || '').split('\n').map((x) => x.trim()), cell = (x) => x.split(' // ').map(T).join('<br>');

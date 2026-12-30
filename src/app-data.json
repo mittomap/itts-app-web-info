@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-29T20:40:27.028Z",
+ "syncedAt": "2026-12-30T07:16:57.741Z",
  "examsOff": [],
  "appVersion": "",
  "courses": [
@@ -6780,11 +6780,11 @@
     "knDk0": "không cần gia hạn",
     "knDone": "Đã đổi.",
     "knUndo": "Hoàn tác",
-    "knTut": "Vẫn học {co} mỗi ngày và học 1 kèm 1",
+    "knTut": "Vẫn học {co} mỗi ngày và học thêm với Giáo viên",
     "lopT": "Lớp trực tuyến có giáo viên",
     "lopS": "{buoi} buổi trong {tuan}, tự học thêm {phut} phút mỗi ngày.",
     "knTutS": "Giáo viên hướng dẫn và chọn lọc lại chương trình cho phù hợp với bạn.",
-    "knTutGia": "buổi khám trình độ {gia}",
+    "knTutGia": "{n} buổi, {gia}",
     "knHpdS": "Đủ để học hết trước ngày thi",
     "knCan": "Chỉ cần khoảng {gio} mỗi ngày",
     "cotCan": "Cần mỗi ngày",
@@ -6830,7 +6830,7 @@
     "addOn": "đang chọn",
     "tipBtn": "Xem mỗi gói làm được gì",
     "tipTitle": "Mentor giúp bạn được gì?",
-    "tipNote": "Với gói Mentor, mỗi lượt gọi tối đa 5 phút, hỏi tiếp thì xếp hàng lại. Phòng Mentor đang mở là bạn gọi được. Lúc khác bạn nhắn câu hỏi kèm bài làm, Mentor trả lời trong app.",
+    "tipNote": "Với gói Mentor, mỗi lượt gọi tối đa 10 phút, hỏi tiếp thì xếp hàng lại. Phòng Mentor đang mở là bạn gọi được. Lúc khác bạn nhắn câu hỏi kèm bài làm, Mentor trả lời trong app.",
     "tipOk": "Đã hiểu",
     "total": "Nếu thêm các phần này, khả năng đạt ước tính tăng từ {goc}% lên {pct}%",
     "optBtn": "Theo gợi ý tối ưu",
@@ -7211,7 +7211,17 @@
      "maxOff": 20,
      "max": 9,
      "name": "Mentor {n} ngày",
-     "sub": "Hôm nào vào phòng mới trừ một ngày, hôm đó gọi video mấy lượt cũng được. Dùng trong 6 tháng, khi gói app còn hạn.",
+     "sub": "Hôm nào vào phòng mới trừ một ngày, hôm đó gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
+     "co": [
+      "Gọi video hỏi bài với Mentor",
+      "Giải thích câu sai, ngữ pháp, từ vựng",
+      "Chữa đoạn viết, câu nói ngắn"
+     ],
+     "khong": [
+      "Chấm chữa trọn bài Viết, bài Nói",
+      "Thi thử Nói",
+      "Buổi học hẹn riêng {phut} phút"
+     ],
      "lab": "Theo ngày",
      "dv": "ngày"
     },
@@ -7239,6 +7249,16 @@
      "max": 12,
      "name": "Mentor {n} tháng",
      "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
+     "co": [
+      "Gọi video hỏi bài với Mentor",
+      "Giải thích câu sai, ngữ pháp, từ vựng",
+      "Chữa đoạn viết, câu nói ngắn"
+     ],
+     "khong": [
+      "Chấm chữa trọn bài Viết, bài Nói",
+      "Thi thử Nói",
+      "Buổi học hẹn riêng {phut} phút"
+     ],
      "lab": "Theo tháng",
      "dv": "tháng"
     }
@@ -7265,13 +7285,8 @@
   "on": true,
   "slots": [
    {
-    "name": "Ca sáng",
-    "from": "09:00",
-    "to": "12:00"
-   },
-   {
-    "name": "Ca chiều tối",
-    "from": "15:00",
+    "name": "Ca tối",
+    "from": "18:00",
     "to": "20:00"
    }
   ],
@@ -7285,7 +7300,7 @@
    0
   ],
   "extra": [],
-  "turnMins": 5,
+  "turnMins": 10,
   "freeAsks": 1
  },
  "mentor": {
@@ -7295,7 +7310,7 @@
     "unit": "day",
     "months": 0,
     "name": "Mentor 1 ngày",
-    "sub": "Hôm nào vào phòng mới trừ một ngày, hôm đó gọi video mấy lượt cũng được. Dùng trong 6 tháng, khi gói app còn hạn.",
+    "sub": "Hôm nào vào phòng mới trừ một ngày, hôm đó gọi video mấy lượt cũng được. Dùng trong 6 tháng.",
     "price": 120000,
     "tam": false
    },
@@ -7338,40 +7353,49 @@
    "gxMoEndT": "Học tới {ngay}, trước ngày thi {truoc}."
   },
   "tutor": {
+   "v": 2,
    "on": true,
    "tam": false,
    "mins": 60,
+   "max": 20,
    "exams": "VSTEP, APTIS, TOEIC",
    "mucExams": "VSTEP, APTIS",
-   "title": "Học 1 kèm 1",
-   "sub": "Mỗi buổi {phut} phút, một người dạy một học viên. Không cần có gói app.",
+   "title": "Mentor và Giáo viên 1-1",
+   "sub": "Thêm người hỏi bài, chữa bài hoặc dạy riêng cho bạn.",
+   "titleB": "Học 1-1 theo buổi",
+   "subB": "Mỗi buổi {phut} phút, một người dạy một học viên.",
    "btn": "Hỏi tư vấn viên",
-   "ask": "mình muốn hỏi gói {goi}, học 1 kèm 1 {kythi} {dau}",
-   "askS": "Mình chọn {n} buổi với {ai}, giá {gia}",
+   "ask": "mình muốn học theo buổi với {ai}, {kythi} {dau}",
+   "askS": "Mình cần {goi}, chọn {n} buổi, giá {gia}",
+   "askS0": "Mình chọn {n} buổi, giá {gia}",
+   "askU": "mình muốn mua {goi}",
+   "askUS": "Mình thấy giá {gia}",
+   "askThu": "mình muốn hỏi gói {goi}, {kythi} {dau}",
    "gia": [
     {
      "buoi": 1,
      "mentor": 199000,
-     "b1": 300000,
-     "b2": 330000
+     "gv": 300000
     },
     {
      "buoi": 5,
      "mentor": 900000,
-     "b1": 1450000,
-     "b2": 1600000
+     "gv": 1450000
     },
     {
      "buoi": 10,
      "mentor": 1700000,
-     "b1": 2750000,
-     "b2": 3050000
+     "gv": 2750000
     },
     {
      "buoi": 15,
      "mentor": 2430000,
-     "b1": 4050000,
-     "b2": 4500000
+     "gv": 4050000
+    },
+    {
+     "buoi": 20,
+     "mentor": 3100000,
+     "gv": 5200000
     }
    ],
    "goi": [
@@ -7382,13 +7406,12 @@
      "need": "Cần cao hơn một bậc so với hiện tại | [TOEIC] Cần tăng một mốc điểm",
      "mentor": "",
      "gv": "B1, B2",
-     "buoi": "15",
+     "buoi": "15, 20",
      "exams": "",
-     "giaB1": false,
      "tips": [
-      "Buổi 1: lập kế hoạch theo chỗ bạn mất điểm nhiều nhất",
-      "Trước buổi 8: làm đề thi thử ở nhà, vào buổi học chữa đề đó",
-      "Buổi 15: chữa đề cuối"
+      "Buổi đầu lập kế hoạch theo chỗ bạn mất điểm nhiều nhất",
+      "Giữa chừng làm đề thi thử ở nhà, vào buổi học chữa đề đó",
+      "Buổi cuối chữa thêm một đề"
      ]
     },
     {
@@ -7400,12 +7423,10 @@
      "gv": "B1, B2",
      "buoi": "5, 10",
      "exams": "",
-     "giaB1": false,
      "tips": [
-      "Buổi 1: tìm lỗi lặp lại",
-      "Buổi 2 đến 4: luyện từng phần",
-      "Trước buổi 5: làm trọn đề kỹ năng đó ở nhà, vào buổi học chữa",
-      "Yếu hai kỹ năng thì chọn 10 buổi"
+      "Buổi đầu tìm lỗi lặp lại",
+      "Các buổi sau luyện từng phần",
+      "Làm trọn đề kỹ năng đó ở nhà, vào buổi học chữa"
      ]
     },
     {
@@ -7417,7 +7438,6 @@
      "gv": "B1, B2",
      "buoi": "5, 10",
      "exams": "VSTEP, APTIS",
-     "giaB1": false,
      "tips": [
       "Bạn gửi bài trước buổi học 24 giờ",
       "[APTIS] Mỗi buổi chữa một đề Viết hoặc một đề Nói",
@@ -7434,7 +7454,6 @@
      "gv": "B1, B2",
      "buoi": "5, 10",
      "exams": "VSTEP, APTIS",
-     "giaB1": false,
      "tips": [
       "12 phút thi liền, không dừng, không nhắc",
       "Khoảng 30 phút nhận điểm ước tính, nghe lại bản ghi và chữa",
@@ -7450,11 +7469,10 @@
      "gv": "B1, B2",
      "buoi": "10",
      "exams": "",
-     "giaB1": true,
      "tips": [
       "Luyện âm cuối và các cặp âm hay nhầm",
       "Luyện trọng âm, nối âm, ngữ điệu",
-      "Ghi âm ở buổi 1 và buổi 10 để bạn so sánh"
+      "Ghi âm ở buổi đầu và buổi cuối để bạn so sánh"
      ]
     },
     {
@@ -7466,7 +7484,6 @@
      "gv": "B1, B2",
      "buoi": "10",
      "exams": "",
-     "giaB1": true,
      "tips": [
       "Mỗi buổi một chủ đề",
       "Nói từ 30 giây, tăng dần lên 2 phút",
@@ -7482,11 +7499,9 @@
      "gv": "B1, B2",
      "buoi": "5",
      "exams": "",
-     "giaB1": false,
      "tips": [
-      "Bạn làm đề ở nhà, 5 buổi học dành để chữa",
-      "Giáo viên chọn những phần dễ lấy điểm để ôn trước",
-      "Đã học buổi đầu thì gói này không hoàn học phí, buổi còn lại dời được trong 60 ngày"
+      "Bạn làm đề ở nhà, buổi học dành để chữa",
+      "Giáo viên chọn những phần dễ lấy điểm để ôn trước"
      ]
     },
     {
@@ -7495,21 +7510,48 @@
      "name": "Lấy lại gốc",
      "need": "Mất gốc, cần học lại từ đầu",
      "mentor": "B1",
-     "gv": "B1",
-     "buoi": "15",
+     "gv": "B1, B2",
+     "buoi": "15, 20",
      "exams": "",
-     "giaB1": false,
      "tips": [
-      "11 buổi ngữ pháp và từ vựng nền",
-      "3 buổi viết câu, nói câu",
-      "1 buổi kiểm tra lại"
+      "Phần lớn thời gian học ngữ pháp và từ vựng nền",
+      "Sau đó viết câu, nói câu",
+      "Buổi cuối kiểm tra lại"
      ]
     }
    ],
+   "co": {
+    "mentor": [
+     "Buổi học riêng {phut} phút, hẹn giờ trước",
+     "Mua một lần, dùng cho mục nào ở trên cũng được",
+     "Dùng trong 6 tháng, dời lịch báo trước 24 giờ"
+    ],
+    "gv": [
+     "Buổi học riêng {phut} phút, hẹn giờ trước",
+     "Giáo viên lập kế hoạch học cho bạn",
+     "[VSTEP, APTIS] Mục tiêu B1 hay B2 cùng một giá",
+     "Mua một lần, dùng cho mục nào ở trên cũng được",
+     "Dùng trong 6 tháng, dời lịch báo trước 24 giờ"
+    ]
+   },
+   "gap": [
+    "Giờ trực {gio}",
+    "Mỗi lượt gọi tối đa {luot} phút, hợp một câu hỏi hoặc một đoạn bài ngắn",
+    "Trong ngày hỏi bao nhiêu lượt cũng được, hỏi thêm thì xếp hàng lại",
+    "Vào phòng theo thứ tự, thời gian chờ tùy số người lúc đó"
+   ],
+   "khong": {
+    "mentor": [
+     "Hỏi bài ngoài buổi học"
+    ],
+    "gv": [
+     "Hỏi bài ngoài buổi học"
+    ]
+   },
    "thu": [
     {
      "id": "kham",
-     "on": true,
+     "on": false,
      "name": "Khám trình độ với Giáo viên",
      "short": "Khám trình độ",
      "need": "Tìm 3 chỗ bạn mất điểm nhiều nhất và lập kế hoạch học.",
@@ -7523,7 +7565,7 @@
     },
     {
      "id": "thi-that",
-     "on": true,
+     "on": false,
      "name": "Thi Nói như thật với Mentor",
      "short": "Thi Nói như thật",
      "need": "Thi trọn đề Nói rồi chữa ngay trong buổi.",
@@ -7537,7 +7579,7 @@
     },
     {
      "id": "va-loi",
-     "on": true,
+     "on": false,
      "name": "Vá 3 lỗi hay sai với Mentor",
      "short": "Vá 3 lỗi",
      "need": "Mỗi buổi sửa một lỗi bạn sai nhiều nhất.",
@@ -7548,37 +7590,34 @@
      "exams": "VSTEP, APTIS",
      "at": "cau-sai",
      "motLan": true
-    },
-    {
-     "id": "toi-thi",
-     "on": true,
-     "name": "Kèm tới ngày thi",
-     "short": "Kèm tới ngày thi",
-     "need": "Có 3 lần thi thử, làm đề ở nhà và chữa trong buổi học",
-     "ai": "gv",
-     "buoi": 25,
-     "b1": 6750000,
-     "b2": 7500000,
-     "exams": "",
-     "at": "len-bac",
-     "motLan": false
     }
    ],
    "text": {
+    "nhom": "Mentor hay Giáo viên",
+    "nhomMentor": "Mentor",
+    "mentor": "Mentor 1-1",
+    "gv": "Giáo viên 1-1",
+    "cach": "Cách mua Mentor",
+    "cach_day": "Theo ngày",
+    "cach_month": "Theo tháng",
+    "cach_buoi": "Theo buổi",
+    "ngay": "ngày",
+    "thang": "tháng",
+    "dv": "buổi",
     "ky": "Kỳ thi",
     "muc": "Mục tiêu của bạn",
-    "can": "Bạn cần gì?",
-    "voi": "Học với",
-    "so": "Số buổi",
-    "mentor": "Mentor",
-    "gv": "Giáo viên",
-    "mentorS": "Mentor: giá thấp hơn, hợp khi bạn cần luyện nhiều.",
-    "gvS": "Giáo viên: tìm đúng chỗ mất điểm và chọn cách ôn cho bạn.",
-    "mot": "Gói này do {ai} dạy.",
-    "buoi": "{n} buổi",
+    "can": "Buổi học dùng được cho",
+    "canS": "Bấm một mục để xem buổi học làm gì.",
+    "so": "Số {dv}",
+    "nen": "Mục này nên học khoảng {n} buổi.",
+    "nen2": "Mục này nên học từ {n} đến {m} buổi.",
     "moi": "{n} buổi, {gia} mỗi buổi",
-    "le": "Đã có gói thì mua thêm từng buổi: {ds}.",
-    "khac": "Cách học khác",
+    "tong": "Tổng cộng",
+    "co": "Bao gồm",
+    "khong": "Không bao gồm",
+    "gapT": "Cách gặp Mentor",
+    "gapCs": "Xem chính sách Mentor",
+    "khac": "{ds} ({ai})",
     "motLan": "Mỗi người mua một lần.",
     "thuS": "{n} buổi, mỗi buổi {phut} phút.",
     "thuS1": "Một buổi {phut} phút."
@@ -7588,7 +7627,87 @@
     "APTIS",
     "TOEIC"
    ]
-  }
+  },
+  "units": {
+   "day": {
+    "on": true,
+    "tam": false,
+    "table": [
+     120000,
+     230000,
+     320000,
+     425000,
+     530000,
+     570000,
+     665000,
+     760000,
+     790000
+    ],
+    "stars": "3, 6, 9",
+    "price": 120000,
+    "step": 2,
+    "maxOff": 20,
+    "max": 9,
+    "name": "Mentor {n} ngày",
+    "sub": "Hôm nào vào phòng mới trừ một ngày, hôm đó gọi video mấy lượt cũng được. Dùng trong {hanMentor} tháng.",
+    "co": [
+     "Gọi video hỏi bài với Mentor",
+     "Giải thích câu sai, ngữ pháp, từ vựng",
+     "Chữa đoạn viết, câu nói ngắn"
+    ],
+    "khong": [
+     "Chấm chữa trọn bài Viết, bài Nói",
+     "Thi thử Nói",
+     "Buổi học hẹn riêng {phut} phút"
+    ]
+   },
+   "week": {
+    "on": false,
+    "tam": false,
+    "price": 240000,
+    "step": 12,
+    "maxOff": 24,
+    "max": 3,
+    "name": "Mentor {n} tuần",
+    "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua."
+   },
+   "month": {
+    "on": true,
+    "tam": false,
+    "table": [
+     490000,
+     950000,
+     1260000,
+     1680000,
+     2100000,
+     2250000,
+     2625000,
+     3000000,
+     3150000,
+     3500000,
+     3850000,
+     3990000
+    ],
+    "stars": "3, 6, 9, 12",
+    "price": 490000,
+    "step": 3,
+    "maxOff": 33,
+    "max": 12,
+    "name": "Mentor {n} tháng",
+    "sub": "Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.",
+    "co": [
+     "Gọi video hỏi bài với Mentor",
+     "Giải thích câu sai, ngữ pháp, từ vựng",
+     "Chữa đoạn viết, câu nói ngắn"
+    ],
+    "khong": [
+     "Chấm chữa trọn bài Viết, bài Nói",
+     "Thi thử Nói",
+     "Buổi học hẹn riêng {phut} phút"
+    ]
+   }
+  },
+  "hanMentor": 6
  },
  "uiZoom": 90,
  "contact": {
@@ -8188,7 +8307,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "4c366a14d12f6f60574c91fffdbb97566a8b57d1",
+ "appCommit": "10a83ea06f073d9ff35e67020e2c5c7b8813ba8e",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
