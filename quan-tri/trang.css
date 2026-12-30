@@ -1,5 +1,5 @@
 /* o-chon:dau */
-/* ===== Ô chọn (<select>): mũi tên chung, danh sách xổ xuống do o-chon.js vẽ (docs/10 mục 67). web chép phần giữa hai dòng o-chon này vào site.css khi đồng bộ ===== */
+/* ===== Ô chọn (<select>): mũi tên chung, danh sách xổ xuống do o-chon.js vẽ (docs/10 mục 68). web chép phần giữa hai dòng o-chon này vào site.css khi đồng bộ ===== */
 select:not([multiple],[data-goc]){-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:18px!important}
 select:disabled{cursor:default}
 .oc-doc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -72,7 +72,6 @@ body.qt{background:var(--bg)}
 .qt-in.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
 .qt-in.num{max-width:none}
 .qt-ta{resize:vertical;min-height:64px}
-select.qt-in{appearance:auto}
 .qt-hint{font-size:12px;color:var(--faint)}
 .qt-color{display:flex;gap:8px;align-items:center}.qt-color input[type=color]{width:42px;height:40px;border:1.5px solid var(--line);border-radius:10px;padding:3px;background:var(--card);flex:none}
 .qt-sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);min-height:40px}
@@ -945,4 +944,13 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
   .afa-end{margin-left:0}.afa-dl>div{grid-template-columns:112px minmax(0,1fr)}.dlg .tt-newp{grid-template-columns:1fr}
 }
 .dlg .field,.dlg .tt-rad,.dlg .afa-ck{text-align:left}.dlg .btn.b-r{background:var(--red);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--redD)}
-@media (max-width:700px){.tt-ppl>li .qt-ra{justify-content:flex-start}.tt-tb td[data-l="Câu lạc bộ"] small,.tt-tb td[data-l="Câu lạc bộ"],.tt-tb td[data-l="Trưởng nhóm"]{font-size:14px;color:var(--mute)}}
+@media (max-width:700px){.tt-ppl>li .qt-ra{justify-content:flex-start}.tt-tb td[data-l="Câu lạc bộ"] small,.tt-tb td[data-l="Câu lạc bộ"],.tt-tb td[data-l="Người lấy mã"]{font-size:14px;color:var(--mute)}}
+/* Gói học: add-on và giá trị từng món (30/12/2026) */
+.afa-cs>.tt-col.tt-ad{gap:8px}.tt-dan{margin-bottom:16px!important}
+.tt-ad>div{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:12px;align-items:center;font-size:14.5px}
+.tt-adh{font-size:13px!important;color:var(--mute)}.tt-ad .qt-in{min-width:0;width:100%}.tt-ad .afa-num .qt-in{width:84px}
+.tt-tong{font-weight:600;font-size:15px}
+.tt-h3{font-size:14px;color:var(--mute);margin:4px 0 0;text-align:left;width:100%}.dlg.tt-md .afa-dl{width:100%;max-width:none}
+.tt-gia>div{grid-template-columns:minmax(0,1fr) auto}.tt-gia dt{color:var(--ink)}.tt-gia dd{white-space:nowrap}.tt-gia .t{font-weight:700;border-bottom:0}
+.tt-md{max-width:560px}
+@media (max-width:700px){.tt-ad>div{grid-template-columns:minmax(0,1fr) 116px 104px;gap:8px}.tt-ad .afa-num{gap:5px}.tt-ad .afa-num .qt-in{width:62px}.tt-gia>div{grid-template-columns:minmax(0,1fr) auto}.tt-tb td[data-l="Gói học"]{font-size:14px}}

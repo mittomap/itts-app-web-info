@@ -154,3 +154,4 @@ body.tt>#tt{flex:1 0 auto;width:100%;box-sizing:border-box}
   .ct-foot ul{gap:0;font-size:14px}.ct-foot li a{display:inline-block;padding-block:11.5px}
   .ct-cs ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
 }
+.afi-vk{font-size:15px;font-weight:500;margin-top:10px;overflow-wrap:anywhere}
