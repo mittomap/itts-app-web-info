@@ -47,7 +47,7 @@ Object.keys(first).filter((f) => /(^|\/)index\.html$/.test(f)).forEach((f) => {
   sitemapDates[u] = SM2[u].d;
 });
 if (JSON.stringify(SM2) !== JSON.stringify(SM)) fs.writeFileSync(SMF, JSON.stringify(SM2, null, 1) + '\n');
-const { pages, site, domain, policies } = render(C, D, { V, today, clips, phim, hashes, sitemapDates, k1 });
+const { pages, site, domain, policies, chan, lienHe } = render(C, D, { V, today, clips, phim, hashes, sitemapDates, k1 });
 const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); console.log('  ' + rel); };
 /* Landing quảng cáo: xóa thư mục landing/ cũ trước khi dựng, để landing đã xóa hoặc tắt trong Quản trị web không còn trên web */
 if (Array.isArray(C.landings)) fs.rmSync(path.join(ROOT, 'landing'), { recursive: true, force: true }); /* chưa có danh sách (bản cũ): giữ nguyên */
@@ -61,9 +61,11 @@ if (D.goalTest) out('assets/data/kiem-tra-trinh-do.json', JSON.stringify(D.goalT
 { const iso = policies.date.split('/').reverse().join('-'); if (!/^\d{4}-\d\d-\d\d$/.test(iso)) throw new Error('Ngày hiệu lực chính sách phải có dạng 01/01/2027: ' + policies.date);
   const dir = path.join(ROOT, 'assets/data'), cu = fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => (f.match(/^chinh-sach-(\d{4}-\d\d-\d\d)\.json$/) || [])[1]).filter(Boolean) : [];
   const J = JSON.stringify({ date: iso, versions: [...new Set(cu.concat(iso))].filter((x) => x <= iso).sort() /* file ngày sau ngày hiệu lực đang ghi là bản nháp chưa từng áp dụng (01/01/2027), hợp đồng không được mở nhầm */, pages: policies.pages }); out('assets/data/chinh-sach.json', J); out(`assets/data/chinh-sach-${iso}.json`, J); }
+/* Chữ chân trang: app học đọc file này để chân trang trang khách luôn giống web (repo app: next/man/nen/ChanTrang.tsx) */
+out('assets/data/chan-trang.json', JSON.stringify(chan));
 if (D.curricula) out('assets/data/chuong-trinh.json', JSON.stringify(D.curricula.c));
 /* Trang tài trợ thành viên (docs/luong/tai-tro.md) */
-require('./tai-tro-dung.js').dung(C, D, ROOT, out);
+require('./tai-tro-dung.js').dung(C, D, ROOT, out, { chan, lienHe });
 out('.nojekyll', '');
 /* CNAME cho tên miền riêng (GitHub Pages) */
 if (domain) out('CNAME', domain + '\n'); else if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.unlinkSync(path.join(ROOT, 'CNAME'));
