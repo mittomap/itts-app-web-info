@@ -9,7 +9,7 @@
 <meta name="darkreader-lock">
 <title>Quản trị web · The Tutors</title>
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-<link rel="stylesheet" href="trang.css?v=my9y4vxh">
+<link rel="stylesheet" href="trang.css?v=my9z0ye3">
 </head>
 <body class="qt">
 <div id="admin"><p style="padding:24px">Đang mở trang quản trị…</p></div>
@@ -42,10 +42,10 @@
     if (!box) {
       box = document.createElement('div');
       box.setAttribute('role', 'alert');
-      box.style.cssText = 'position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:9999;max-width:420px;width:calc(100% - 32px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:20px;font:15px/1.5 Lexend,system-ui,sans-serif;color:#111';
+      box.style.cssText = 'position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:9999;max-width:420px;width:calc(100% - 32px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:20px;font:15px/1.5 Plus Jakarta Sans,system-ui,sans-serif;color:#111';
       box.innerHTML = '<b style="font-size:17px">Trang quản trị chưa hiện được</b><p class="w" style="margin:8px 0;color:#555"></p><p class="e" style="margin:0 0 12px;color:#777;font-size:13px;word-break:break-word"></p>' +
-        '<button type="button" data-r="1" style="width:100%;height:44px;border:0;border-radius:10px;background:#E31B23;color:#fff;font:600 15px Lexend,system-ui,sans-serif;margin-bottom:8px;cursor:pointer">Xóa dữ liệu cũ trên máy rồi mở lại</button>' +
-        '<button type="button" data-r="0" style="width:100%;height:44px;border:1px solid #ddd;border-radius:10px;background:#fff;font:600 15px Lexend,system-ui,sans-serif;cursor:pointer">Tải lại trang</button>' +
+        '<button type="button" data-r="1" style="width:100%;height:44px;border:0;border-radius:10px;background:#E31B23;color:#fff;font:600 15px Plus Jakarta Sans,system-ui,sans-serif;margin-bottom:8px;cursor:pointer">Xóa dữ liệu cũ trên máy rồi mở lại</button>' +
+        '<button type="button" data-r="0" style="width:100%;height:44px;border:1px solid #ddd;border-radius:10px;background:#fff;font:600 15px Plus Jakarta Sans,system-ui,sans-serif;cursor:pointer">Tải lại trang</button>' +
         '<p style="margin:10px 0 0;color:#777;font-size:13px">Bản nháp chưa lưu vẫn được giữ. Vẫn lỗi thì chụp màn này gửi kỹ thuật.</p>';
       box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.getAttribute('data-r') === '1') clean(); try { sessionStorage.removeItem(FLAG); } catch (x) { /* */ } location.replace(location.pathname.replace(/[/]?$/, '/') + location.search + location.hash); });
       document.body.appendChild(box);
@@ -69,8 +69,8 @@
 })();
 </script>
 <noscript><p style="padding:24px">Trang quản trị cần bật JavaScript.</p></noscript>
-<script src="du-lieu.js?v=my9y4vxh"></script>
-<script src="render.js?v=my9y4vxh"></script>
-<script src="trang.js?v=my9y4vxh"></script>
+<script src="du-lieu.js?v=my9z0ye3"></script>
+<script src="render.js?v=my9z0ye3"></script>
+<script src="trang.js?v=my9z0ye3"></script>
 </body>
 </html>

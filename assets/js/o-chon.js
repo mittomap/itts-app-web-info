@@ -1,4 +1,4 @@
-/* Ô chọn (thẻ <select>) xổ ra danh sách theo kiểu app, thay danh sách xám của trình duyệt (30/12/2026, docs/10 mục 67).
+/* Ô chọn (thẻ <select>) xổ ra danh sách theo kiểu app, thay danh sách xám của trình duyệt (30/12/2026, docs/10 mục 68).
    Vẫn là thẻ <select> bình thường: màn nào cũng tự có, không phải khai báo gì; chọn xong phát 'input', 'change' như trình duyệt.
    Chỉ khi dùng chuột, bàn phím. Chạm tay (điện thoại, máy tính bảng) giữ bảng chọn của máy vì dễ bấm hơn.
    Muốn một ô giữ kiểu trình duyệt: thêm data-goc. Web giới thiệu chép nguyên file này (sync-from-app.js): không dùng hàm riêng của app. */

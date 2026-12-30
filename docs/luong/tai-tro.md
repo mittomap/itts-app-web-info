@@ -16,6 +16,23 @@ Từ 22/12/2026 toàn bộ quản lý, lấy mã, kích hoạt nằm ở web; ap
 
 Quan hệ người và câu lạc bộ là nhiều với nhiều, kể cả khác trường.
 
+## Gói của một mã (30/12/2026)
+Anh: "bỏ hoa hồng, quản lý được tài khoản áp dụng mã đó sẽ được dùng gói level bao nhiêu, kèm theo add-on gì, giá trị từng addon". Gói = cấp học (`cids`) + số tháng + phần kèm theo `add: [{ k, n, gia }]`.
+
+| `k` | Món | Vào tài khoản thế nào |
+|---|---|---|
+| `md` | ngày Mentor | dùng ngay trong app |
+| `mm` | tháng Mentor | dùng ngay trong app |
+| `m1`, `g1` | buổi Mentor 1-1, Giáo viên 1-1 | app chỉ ghi nhận, học viên nhắn trung tâm xếp lịch |
+
+- **Cấp**: `F.capOf` trong `chung.js` (cấp 1 VSTEP và APTIS, cấp 2 TOEIC, cấp 3 IELTS). Thêm kỳ thi thì sửa `CAP`.
+- **Giá trị** (`gia`, đồng): form tự điền theo bảng giá của app (`giaBang` trong `assets/admin/tai-tro.js`), sửa tay được, chép vào mã lúc lấy nên bảng giá đổi sau này không đổi mã cũ. Giá trị phần app (`F.giaApp`) tính theo bảng giá hôm nay.
+- **Đặt ở đợt**: mã lấy từ đó mang gói của đợt. Lưu đợt mà gói đổi thì hỏi có đổi cả mã chưa ai nhận không (`ma: true`).
+- **Sửa một mã**: Mã đã phát › Chi tiết › Sửa gói (`#/tai-tro-ma/<id>`, act `goi`). Mã đã có người nhận hay đang giữ số thì chỉ thêm. Mã giảm một phần đã nhận thì chỉ thêm add-on, vì thêm khóa hay tháng là đổi số tiền phải trả. Mỗi lần sửa tăng `v`, app thấy `v` mới thì cộng phần chênh (`nang` trong `src/js/afi.js`).
+- **Lưu ở đâu**: khóa `add` trong JSON của `web_tt_dot`, `snap.add` và `v` trong JSON của `web_tt_ma`. Không thêm bảng, cột.
+- **Mở tài khoản**: popup của mã có nút sang trang Học viên của admin app (`admin/hoc-vien#sdt=<số>`).
+- Hoa hồng đã bỏ hẳn khỏi máy chủ và màn hình.
+
 ## Trần suất
 Lấy N mã chỉ được khi N ≤ **mức nhỏ nhất** trong: trần của người đó ở đợt này trừ số mã họ đang giữ; giới hạn câu lạc bộ ở đợt này trừ số mã của câu lạc bộ (nếu có đặt); trần cả đợt trừ số mã cả đợt (nếu có đặt).
 Người chưa đặt trần ở đợt nào thì trần đợt đó là 0; tạo đợt mới bằng cách chép đợt trước thì trần chép theo. Mã đang tính vào trần: chưa dùng còn hạn, đã giữ chỗ, đã kích hoạt. Thu hồi hoặc hết hạn khi chưa dùng thì suất tự về người đang giữ mã. Mọi thay đổi chạy trong một khóa chung nên hai người bấm cùng lúc không vượt. Bàn giao thì trần đi theo mã và suất, tổng của câu lạc bộ không đổi. Giới hạn riêng của câu lạc bộ và của cả đợt nằm trong Tùy chọn thêm.
@@ -52,7 +69,7 @@ Mã đã giữ chỗ mà quá hạn mã thì hết hạn như mã thường, su�
 Một số điện thoại chỉ là của một trưởng nhóm. Hết phân công thì hết quyền xem và thu hồi mã của câu lạc bộ đó.
 
 ## Popup chi tiết một mã
-Trang trưởng nhóm: mỗi dòng có nút Chi tiết (`see` trong `trang.js`): khóa, ngày kích hoạt, học đến, máy đang học, đợt, người cấp, ghi chú; số điện thoại và mã người khác cấp che như danh sách. Chuyển câu lạc bộ, Thu hồi mã nằm trong popup, không ở dòng. Quản trị web có popup riêng (thêm đổi máy, nhật ký); các dòng khóa, ngày tháng dùng chung `F.mocs`. Web chỉ biết suất tài trợ, không biết tiến độ học hay khóa tự mua thêm trong app.
+Trang trưởng nhóm: mỗi dòng có nút Chi tiết (`see` trong `trang.js`): khóa, ngày kích hoạt, học đến, máy đang học, đợt, người cấp, ghi chú; số điện thoại và mã người khác cấp che như danh sách. Chuyển câu lạc bộ, Thu hồi mã nằm trong popup, không ở dòng. Quản trị web có popup riêng (thêm gói học và giá trị từng món, sửa gói, mở tài khoản, đổi máy, nhật ký); các dòng khóa, ngày tháng dùng chung `F.mocs`. Web chỉ biết suất tài trợ, không biết tiến độ học hay khóa tự mua thêm trong app.
 
 ## ITTs: trung tâm tặng học viên của mình
 Anh giao 23/12/2026. `ITTS`, `seedItts` trong `server/tai-tro.js`: đơn vị IELTS The Tutors (dấu `tt: 1`), Phòng Tư vấn, Trưởng Phòng Tư vấn, đợt "Tặng học viên" 100%, mở cả VSTEP và APTIS, 6 tháng, 100 suất. Tạo một lần (cài đặt `seed_itts`), không có dữ liệu đặt ra. **Đơn vị dùng thật, giữ lại khi mở bán**, sửa và xóa như mọi đơn vị khác.
@@ -61,7 +78,7 @@ Anh giao 23/12/2026. `ITTS`, `seedItts` trong `server/tai-tro.js`: đơn vị IE
 - Chữ chung của trang (đăng nhập, nhập mã, hết suất, ảnh chia sẻ link) không gọi tên "câu lạc bộ", vì người gửi có thể là trung tâm.
 
 ## Hai trường demo
-Dữ liệu (23/12/2026): `G` là phần gốc, `G2` là phần thêm để trang trưởng nhóm có đủ tình huống: kích hoạt VSTEP, APTIS, chưa gửi, đang tạo tài khoản, chưa chọn khóa, sắp hết hạn mã, hết hạn mã, thu hồi, hết hạn học. Tên, số đều đặt ra, không có tài khoản trên app. Máy chủ đã có demo cũ thì `seedThem` thêm `G2` một lần (cài đặt `demo_ban` = 2; lần sau thêm nữa thì tăng số này), chỉ thêm, không đổi trạng thái mã đang có. Mã demo chưa ai đụng (`mau` còn khớp `dauMau`) mỗi ngày tự dời mốc thời gian theo ngày thật (`doiMau`, cài đặt `demo_ngay`), nên mở lúc nào cũng đủ tình huống. Nhãn trạng thái dùng chung trang trưởng nhóm và Quản trị web: `F.tt` trong `chung.js`. Trang trưởng nhóm ghi khóa và ngày học hết (`F.hocDen`: ngày mở khóa cộng số tháng bằng `A.moAdd`, đúng cách app tính hạn), thanh suất tách đã / chưa kích hoạt.
+Dữ liệu (23/12/2026): `G` là phần gốc, `G2` là phần thêm để trang trưởng nhóm có đủ tình huống: kích hoạt VSTEP, APTIS, chưa gửi, đang tạo tài khoản, chưa chọn khóa, sắp hết hạn mã, hết hạn mã, thu hồi, hết hạn học. Tên, số đều đặt ra, không có tài khoản trên app. Máy chủ đã có demo cũ thì `seedThem` thêm `G2` một lần (cài đặt `demo_ban`, đang là 3: đợt Văn Hiến kèm 3 ngày Mentor, `seedAdd`; lần sau thêm nữa thì tăng số này), chỉ thêm, không đổi trạng thái mã đang có. Mã demo chưa ai đụng (`mau` còn khớp `dauMau`) mỗi ngày tự dời mốc thời gian theo ngày thật (`doiMau`, cài đặt `demo_ngay`), nên mở lúc nào cũng đủ tình huống. Nhãn trạng thái dùng chung trang trưởng nhóm và Quản trị web: `F.tt` trong `chung.js`. Trang trưởng nhóm ghi khóa và ngày học hết (`F.hocDen`: ngày mở khóa cộng số tháng bằng `A.moAdd`, đúng cách app tính hạn), thanh suất tách đã / chưa kích hoạt.
 
 Văn Hiến, Văn Lang (`DEMO` trong `server/tai-tro.js`): tên, số đặt ra, mỗi trường ba câu lạc bộ. Mã trưởng nhóm in ngay trên trang để bấm là điền, nên **ai mở trang cũng lấy được mã thật của hai trường này**. Trước khi bán thật: Quản trị web › Tài trợ thành viên › Cài đặt, xóa từng trường demo và tắt nút điền mã (Chữ và đường dẫn). Xóa demo chỉ xóa bản ghi có dấu `demo`; câu lạc bộ, người, mã thật tạo thêm trong trường đó vẫn còn. Tên trường chỉ hiện ở trang trưởng nhóm, voucher, Quản trị web; trang chặn Google (noindex, không vào sitemap).
 
@@ -69,7 +86,7 @@ Văn Hiến, Văn Lang (`DEMO` trong `server/tai-tro.js`): tên, số đặt ra,
 
 | File | Việc |
 |---|---|
-| `server/tai-tro.js` | Toàn bộ luật: trần, quyền, bàn giao, giữ chỗ, kích hoạt, hoa hồng (mặc định TẮT), demo, chuyển dữ liệu cũ |
+| `server/tai-tro.js` | Toàn bộ luật: trần, quyền, bàn giao, giữ chỗ, kích hoạt, gói và add-on, demo, chuyển dữ liệu cũ |
 | `server/migrations/006_tai-tro.sql` | Bảng `web_tt_*` |
 | `src/tai-tro-chu.js` | Chữ gốc. Chữ đang dùng ở `taiTro.text` trong `src/noi-dung.json`, sửa ở Quản trị web. **Đổi câu gốc thì đổi cả hai nơi** |
 | `assets/tai-tro/chung.js` | Dùng chung cho trang và Quản trị: định dạng mã, ngày, thay chữ, hộp thoại |
@@ -95,7 +112,7 @@ Link gửi qua Zalo, Messenger hiện ảnh `assets/img/og-voucher.jpg` (`script
 | `hold` | web | Giữ mã cho số điện thoại và khóa đã chọn, trả vé `ve` để chuyển sang app |
 | `act` | app | Mở khóa sau khi có tài khoản |
 | `paid` | app | Báo đã trả phần còn lại (mã giảm dưới 100%) |
-| `check` | app | Các mã trên máy này còn hiệu lực không |
+| `check` | app | Các mã trên máy này còn hiệu lực không, kèm `goi` (khóa, tháng, add-on hiện có) của mã đang dùng |
 | `me`, `give`, `drop`, `doi`, `goso`, `sent`, `vid`, `viddel` | trang trưởng nhóm, kèm mã TN | Danh sách, lấy mã, thu hồi, chuyển, gỡ số, đã gửi, video |
 | `nhap`, `quen`, `ping` | máy chủ app (`afi.gs`), kiểm tra | Chuyển dữ liệu cũ; tìm suất theo số khi tạo tài khoản lại; tình trạng |
 
