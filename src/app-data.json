@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-30T10:26:14.335Z",
+ "syncedAt": "2026-12-30T10:35:01.849Z",
  "examsOff": [
   "TOEIC"
  ],
@@ -982,7 +982,6 @@
    "months": 12,
    "mentorMonths": 0,
    "giftMentor": 1,
-   "giftModule": 0,
    "best": true
   },
   {
@@ -996,7 +995,6 @@
    "months": 12,
    "mentorMonths": 3,
    "giftMentor": 1,
-   "giftModule": 0,
    "best": false
   }
  ],
@@ -6550,49 +6548,31 @@
    "id": "vocab",
    "name": "Bộ sưu tập từ vựng",
    "desc": "Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.",
-   "price": 300000,
-   "trial": 3,
-   "unit": "topic",
+   "so": "483 topic",
    "color": "#0E7490",
    "tint": "#E0F2F7"
-  },
-  {
-   "id": "type",
-   "name": "Luyện gõ nhanh",
-   "desc": "Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.",
-   "price": 300000,
-   "trial": 3,
-   "unit": "bài",
-   "color": "#4D7C0F",
-   "tint": "#EFF6E0"
   },
   {
    "id": "dict",
    "name": "Nghe chép chính tả",
    "desc": "Bạn nghe từng câu rồi gõ lại, app chỉ ra từ nào nghe sai.",
-   "price": 300000,
-   "trial": 3,
-   "unit": "bài",
+   "so": "249 bài",
    "color": "#BE185D",
    "tint": "#FDECF4"
   },
   {
-   "id": "pic",
-   "name": "Nhìn tranh gõ từ vựng",
-   "desc": "Bạn nhìn hình và gõ đúng từ tiếng Anh.",
-   "price": 300000,
-   "trial": 2,
-   "unit": "bài",
-   "color": "#8A6A00",
-   "tint": "#FBF3D6"
+   "id": "type",
+   "name": "Luyện gõ nhanh",
+   "desc": "Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.",
+   "so": "3 mức độ dài",
+   "color": "#4D7C0F",
+   "tint": "#EFF6E0"
   },
   {
    "id": "shadow",
    "name": "Shadowing",
    "desc": "Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.",
-   "price": 300000,
-   "trial": 2,
-   "unit": "bài",
+   "so": "6 bài",
    "color": "#475569",
    "tint": "#EDF1F6"
   },
@@ -6600,14 +6580,19 @@
    "id": "phrase",
    "name": "Câu mẫu Writing",
    "desc": "Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.",
-   "price": 300000,
-   "trial": 2,
-   "unit": "nhóm",
+   "so": "8 nhóm",
    "color": "#4338CA",
    "tint": "#EEF0FF"
+  },
+  {
+   "id": "pic",
+   "name": "Nhìn tranh gõ từ vựng",
+   "desc": "Bạn nhìn hình và gõ đúng từ tiếng Anh.",
+   "so": "8 bài",
+   "color": "#8A6A00",
+   "tint": "#FBF3D6"
   }
  ],
- "moduleDiscount": "10%",
  "templates": [
   {
    "code": "MULTIPLE_CHOICE",

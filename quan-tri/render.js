@@ -160,12 +160,12 @@
       /* Giờ trực Mentor theo app: {mentorHours} = "9:00–12:00 và 15:00–20:00" (+ phòng có giờ riêng, vd. "Phòng đặc biệt mở thêm 12:00–15:00, 20:00–22:00"), {mentorTurn} = số phút mỗi lượt */
       { const MR = D.mentorRoom || {}, hh = (t) => String(t || '').replace(/^0(\d)/, '$1'), sl = (MR.slots || []).map((x) => hh(x.from) + '–' + hh(x.to)); VARS.mentorHours = (sl.length > 1 ? sl.slice(0, -1).join(', ') + ' và ' + sl[sl.length - 1] : sl[0] || '') + (MR.extra || []).map((r) => ' (' + r.name + ' mở thêm ' + r.slots.map((x) => hh(x.from) + '–' + hh(x.to)).join(', ') + ')').join(''); VARS.trialSes = D.trialSes == null ? 1 : D.trialSes; { const GT = D.guestTry || {}; VARS.luyenThu = GT.practice == null ? 1 : GT.practice; VARS.thiThuThu = GT.mocks == null ? 1 : GT.mocks; } VARS.freeAsks = MR.freeAsks == null ? 1 : +MR.freeAsks || 0; VARS.mentorTurn = MR.turnMins || 15; }
       /* Giá tự động cho chữ (hỏi đáp, lời dẫn): luôn theo giá đang đặt trong app */
-      { const P = PLANS(), Bd = [B0(), BM()].filter(Boolean), md = (D.modules || []).map((m) => +m.price).filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
+      { const P = PLANS(), Bd = [B0(), BM()].filter(Boolean), pr = (x) => (x && x.price != null ? vnd(x.price) : '');
         /* 17/12/2026 (anh: giá phải tự đồng bộ, sửa MỘT chỗ là bảng giá trong admin app): mọi số giá, số tháng, quà tặng trong chữ dùng biến, không viết tay.
-           {leFrom} giá Khóa lẻ thấp nhất (một khóa), {thangLe} / {thangLeDai} số tháng gói lẻ ngắn / dài, {thangFull} hạn Trọn bộ, {thangMentor} số tháng Mentor kèm Trọn bộ + Mentor, {quaMentor} số buổi Mentor tặng, {quaModule} số module tặng */
+           {leFrom} giá Khóa lẻ thấp nhất (một khóa), {thangLe} / {thangLeDai} số tháng gói lẻ ngắn / dài, {thangFull} hạn Trọn bộ, {thangMentor} số tháng Mentor kèm Trọn bộ + Mentor, {quaMentor} số buổi Mentor tặng */
         const B0x = Bd.find((b) => !b.mentorMonths) || Bd[0] || {}, BMx = Bd.find((b) => b.mentorMonths) || {};
-        Object.assign(VARS, { leFrom: P.length ? vnd(Math.min.apply(null, P.map((p) => p.price))) : '', thangLe: P.length ? P[0].months : '', thangLeDai: P.length ? P[P.length - 1].months : '', thangFull: B0x.months || '', thangMentor: BMx.mentorMonths || '', quaMentor: B0x.giftMentor || 0, quaModule: B0x.giftModule || 0 });
-        Object.assign(VARS, { le6: pr(P[0]), le12: pr(P[P.length - 1]), full: pr(Bd.find((b) => !b.mentorMonths) || Bd[0]), fullm: pr(Bd.find((b) => b.mentorMonths)), mentorNgay: pr(mRow('day')), mentorTuan: pr(mRow('week')), mentorMonth: pr(mRow('month')), module: md.length ? vnd(Math.min.apply(null, md)) : '' });
+        Object.assign(VARS, { leFrom: P.length ? vnd(Math.min.apply(null, P.map((p) => p.price))) : '', thangLe: P.length ? P[0].months : '', thangLeDai: P.length ? P[P.length - 1].months : '', thangFull: B0x.months || '', thangMentor: BMx.mentorMonths || '', quaMentor: B0x.giftMentor || 0 });
+        Object.assign(VARS, { le6: pr(P[0]), le12: pr(P[P.length - 1]), full: pr(Bd.find((b) => !b.mentorMonths) || Bd[0]), fullm: pr(Bd.find((b) => b.mentorMonths)), mentorNgay: pr(mRow('day')), mentorTuan: pr(mRow('week')), mentorMonth: pr(mRow('month')) });
         /* Bán theo tháng: {giaThang} giá 1 tháng (trang chung: kỳ thi rẻ nhất), {giaThangMin} giá quy ra mỗi tháng khi mua dài nhất, {gia3} {gia6} {gia12} giá theo mốc tháng của app, {giamThang} mỗi tháng thêm giảm bao nhiêu %, {giamMax} giảm nhiều nhất,
            {thangMax} số tháng nhiều nhất, {giaMentor} {thangMentor} gói Mentor thêm. {leFrom}, {perMonth} (bài cũ) theo giá tháng */
         if (MO) { const e0 = ex || EXS.slice().sort((a, b) => moBase(a) - moBase(b))[0], q = (n) => moQ(n, e0), mm = moMentor();
@@ -175,7 +175,7 @@
     /* Mentor mua thêm khi đang có gói app: một ngày, một tháng (app: A.MENTOR_UNITS). Cần có gói app; mua cùng gói app thì cộng thẳng hai giá (anh 30/12/2026: bỏ gói App kèm Mentor) */
     const mRow = (u) => ((D.mentor || {}).rows || []).find((m) => m.unit === u) || null, moMentor = () => mRow('month') || ((D.mentor || {}).rows || [])[0] || null;
     let PRE = '';
-    /* Quà tặng theo app có thể về 0: bỏ vế "và 0 module tự chọn" / "0 ngày Mentor định hướng và" cho câu còn tự nhiên (dòng chỉ còn "Tặng 0 ..." thì checks ẩn) */
+    /* Quà tặng theo app có thể về 0: dòng chỉ còn "Tặng 0 ..." thì checks ẩn */
     const gift0 = (t) => t.replace(/,?\s*(?:và|,)\s*0 (?:module tự chọn|(?:buổi|ngày) Mentor định hướng)/g, '').replace(/([Tt]ặng) 0 (?:(?:buổi|ngày) Mentor định hướng|module tự chọn) và /g, '$1 ');
     /* Khóa ghi cố định thời lượng buổi (admin app › Khóa học, vd VSTEP 2 giờ theo chính sách khóa): câu "khoảng {mins} phút" thành "2 giờ", khớp app */
     const fill = (s) => gift0(String(s == null ? '' : s).replace(/(?:khoảng |chừng |~)?\{mins\} phút/gi, (m) => (VARS.minsLen ? (m[0] === 'K' || m[0] === 'C' ? VARS.minsLen[0].toUpperCase() + VARS.minsLen.slice(1) : VARS.minsLen) : m)).replace(/\{(\w+)\}/g, (m, k) => (k in VARS ? VARS[k] : m)));
@@ -377,8 +377,8 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
 
     /* Module mua thêm (giá và số bài dùng thử lấy từ app) */
     const MOD_ICON = { vocab: 'image', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' };
-    const modBlock = () => `<div class="grid g3 mods">${(D.modules || []).map((m, k) => `<div class="mod card rv" style="--d:${(k % 3) * 60}ms;--mc:${esc(m.color)};--mt:${esc(m.tint)}"><span class="ico">${ic(MOD_ICON[m.id] || 'grid')}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><div class="mod-f"><span class="tag g">Dùng thử ${m.trial} ${esc(m.unit === 'topic' ? 'topic' : 'bài')} đầu</span><b>${vnd(m.price)}</b></div></div>`).join('')}</div>
-<p class="note rv">${ic('bulb')}<span${K('sections.module.note')}>${T(String((SEC.module || {}).note || '').replace('{discount}', D.moduleDiscount || '10%'))}</span></p>`;
+    const modBlock = () => `<div class="grid g3 mods">${(D.modules || []).map((m, k) => `<div class="mod card rv" style="--d:${(k % 3) * 60}ms;--mc:${esc(m.color)};--mt:${esc(m.tint)}"><span class="ico">${ic(MOD_ICON[m.id] || 'grid')}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>${m.so ? `<div class="mod-f"><b>${esc(m.so)}</b></div>` : ''}</div>`).join('')}</div>
+<p class="note rv">${ic('bulb')}<span${K('sections.module.note')}>${T(String((SEC.module || {}).note || ''))}</span></p>`;
 
     const buddyBlock = () => {
       const b = BUD[DEF], s = SEC['be-dong-hanh'] || {};
@@ -554,7 +554,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         ${mm ? `<div class="lp-q"><span class="lp-l"><i class="lp-n">4</i><span${K('leadPop.q3')}>${T(Q.q3 || 'Thêm Mentor?')}</span>${TAM(mm)}</span>${seg('data-lp-mt', [['0', T(Q.mNo || 'Không cần'), '', true]].concat(D.mentor.rows.map((m) => [m.id, esc(String(m.name).replace(/^Mentor /, '')), '+' + vnd(m.price), false])), 'Thêm Mentor', ' lp-mts')}</div>` : ''}
         <p class="sh-note" data-lp-monote${K('leadPop.moNote')}>${T(Q.moNote || 'Chưa biết học mấy tháng thì chọn Chưa chắc ở câu 2 để hỏi qua Zalo.')}</p>
       </div>`; };
-      const gift = b0 && (b0.giftMentor || b0.giftModule) ? (Q.fullGift || 'Tặng {quaMentor} ngày Mentor định hướng và {quaModule} module tự chọn.') : '';
+      const gift = b0 && b0.giftMentor ? (Q.fullGift || 'Tặng {quaMentor} ngày Mentor định hướng.') : '';
       return `<div class="dlg-back" data-lead-pop data-more-label="${P(Q.moreLabel || 'Xem thêm bên dưới')}" data-done-tv="${P(cs('doneTitle'))}" data-done-tv-text="${P(cs('doneText'))}" hidden><section class="dlg dlg-shop dlg-lead lp2" role="dialog" aria-modal="true" aria-labelledby="lp-t">
   <button type="button" class="dlg-x" data-pop-x aria-label="Đóng">${ic('x', 20)}</button>
   <div class="mup-head">${art(DEF, 'hi')}<div class="cb-badge"${K('leadPop.badge')}>${ic('chat', 14)}<span data-lp-swap data-tv="${P(T(Q.badgeTv || Q.badge))}">${T(Q.badge)}</span></div></div>
@@ -1221,7 +1221,6 @@ ${lanEnd(ex)}`; }
         ['Bài học, đề luyện, thi thử của khóa', y, y, y],
         ['Học thử miễn phí trước khi mua', `${VARS.trialSes} bài đầu`, `${VARS.trialSes} bài đầu`, `${VARS.trialSes} bài đầu`],
         ['Buổi Mentor định hướng', no, b0 && b0.giftMentor ? 'Tặng ' + b0.giftMentor + ' buổi' : no, bm && bm.giftMentor ? 'Tặng ' + bm.giftMentor + ' buổi' : no],
-        ['Module học thêm', no, b0 && b0.giftModule ? 'Tặng ' + b0.giftModule + ' module' : no, bm && bm.giftModule ? 'Tặng ' + bm.giftModule + ' module' : no],
         ['Mentor hỏi bài, chữa bài ngắn', 'Mua thêm trong app', 'Mua thêm trong app', bm ? `Có sẵn ${bm.mentorMonths} tháng` : ''],
         ['Tính ra mỗi tháng', `từ ${per(pH)}`, b0 ? per(b0) : '', bm ? per(bm) : '']
       ];
