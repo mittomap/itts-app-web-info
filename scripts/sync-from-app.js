@@ -128,7 +128,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       plans: (A.APP_PLANS || []).filter((p) => !p.bundle && !p.mentorMonths).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, priceBy: p.priceBy || undefined, /* giá riêng theo kỳ thi, vd { TOEIC: 790000 } */ months: p.months })),
       /* Mã giới thiệu (A.PROMOS): web chỉ giữ mã băm (FNV-1a của mã viết hoa), không để lộ mã gốc trong trang */
       promos: (A.PROMOS || []).filter((x) => x && x.code).map((x) => { let h = 2166136261; for (const ch of String(x.code).trim().toUpperCase()) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return { h: (h >>> 0).toString(36), pct: +x.pct || 0, amount: +x.amount || 0, until: x.until || '', active: x.active !== false }; }),
-      bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, priceBy: p.priceBy || undefined, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, giftModule: p.giftModule || 0, best: !!p.best })),
+      bundles: (A.APP_PLANS || []).filter((p) => p.bundle).map((p) => ({ id: p.id, name: p.name, sub: A.priceSub ? A.priceSub(p, false) : p.sub, price: p.price, priceBy: p.priceBy || undefined, months: p.months, mentorMonths: p.mentorMonths || 0, giftMentor: p.giftMentor || 0, best: !!p.best })),
       paths: A.PATHS ? Object.fromEntries(Object.entries(A.PATHS).map(([k, v]) => [k, v.filter((id) => (A.COURSES || []).some((c) => c.id === id))])) : {},
       /* Chọn lộ trình theo mục tiêu (app: A.GOAL, A.goalCalc): web dùng đúng công thức của app (assets/js/goal-calc.js chép nguyên file src/js/goal-calc.js).
          Bỏ mục đang tắt hoặc "Sắp có" vì web chỉ nói thứ có thật; câu hỏi bài kiểm tra trình độ để riêng ở goalTest, trang chỉ tải khi khách mở bài */
@@ -156,9 +156,8 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
       uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
       contact: A.CONTACT, buyOn: !A.muaOn || A.muaOn() /* đang tạm tắt mua trên app thì nút mua trên web đổi thành liên hệ tư vấn viên */, pay: { bankName: (A.PAYMENT || {}).bankName || '', accountNo: (A.PAYMENT || {}).accountNo || '' } /* trang Giá và thanh toán */, buddies,
-      /* Module mua thêm, bỏ module đang tạm khóa (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
-      modules: Object.values(A.MODULES || {}).filter((m) => !m.tam).map((m) => ({ id: m.id, name: m.name, desc: m.desc, price: m.price, trial: m.trial, unit: m.unit || 'bài', color: m.color, tint: m.tint })),
-      moduleDiscount: '10%', 
+      /* Module học thêm: mở hết cho mọi người, không bán riêng từ 30/12/2026; so: chữ số bài như trên thẻ của app (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
+      modules: (A.modDs ? A.modDs() : Object.values(A.MODULES || {})).map((m) => ({ id: m.id, name: m.name, desc: m.desc, so: A.modSo ? A.modSo(m) : '', color: m.color, tint: m.tint })),
       templates: ((A.qt && A.qt.LIST) || []).map((t) => ({ code: t.code, name: t.name, phase: t.phase, desc: t.desc })),
       titles: (A.COURSE_TITLES || []).filter((t) => t.on !== false).map((t) => ({ id: t.id, title: t.title, desc: t.desc, pic: t.pic, color: t.color, exam: t.exam })),
       /* Câu làm thử trên web: lấy nguyên bài đọc 'reading-4' của app (đổi mã ở đây nếu muốn bài khác) */
