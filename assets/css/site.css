@@ -459,10 +459,10 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .gm-why{display:none}
 .gm-card{position:relative;width:100%;min-height:190px;border:0;padding:0;background:none;perspective:900px;cursor:pointer;font:inherit;color:inherit}
 .gm-card>span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:18px 22px;border-radius:16px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s}
-.gm-front{background:#FFF4E5;border:2px solid #F7C98B;box-shadow:0 4px 0 #F7C98B}
-.gm-back{background:var(--grnT);border:2px solid var(--grn);box-shadow:0 4px 0 var(--grn);transform:rotateY(180deg)}
+.gm-front{background:var(--soft);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)} /* thẻ lật như app: xám rồi xanh lá (docs/10 mục 81 repo app) */
+.gm-back{--gmV:color-mix(in srgb,var(--grn) 34%,var(--grnT));background:var(--grnT);border:2px solid var(--gmV);box-shadow:0 4px 0 var(--gmV);transform:rotateY(180deg)}
 .gm-card.on .gm-front{transform:rotateY(180deg)}.gm-card.on .gm-back{transform:none}
-.gm-card b{font-size:24px;color:#B45309}.gm-back b{color:var(--grnI)}
+.gm-card b{font-size:24px;color:var(--ink)}.gm-back b{color:var(--grnI)}
 .gm-card i{font-style:italic;font-size:15.5px;color:var(--ink2);line-height:1.5}.gm-card i b{font-size:inherit;font-style:normal}
 .gm-card small{font-size:13px;color:var(--faint)}
 .gm-card:not(.on):hover .gm-front{transform:translateY(-2px)}
@@ -1755,7 +1755,7 @@ main .card{box-shadow:none}
   .lb-show.lb-show .lan-call{visibility:hidden}
   .hero .chk a,.exam .go,.ex-help a{display:inline-flex;align-items:center;min-height:44px}
   .hero .chk li:has(a){align-items:center}.hero .chk li:has(a)>svg{margin-top:0}
-  .gm .gm-box button{min-height:44px}
+  .gm .gm-box button:not(.gm-card){min-height:44px}
 }
 @media (min-width:901px){.lan-v1 .lan-trust-hero{display:none}.lan-v1 .lan-trust-low{display:grid}}
 .mo-buy{max-width:none;padding:clamp(20px,2.6vw,36px)}.mo-buy.gon{max-width:480px}
