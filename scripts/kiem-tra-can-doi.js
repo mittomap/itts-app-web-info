@@ -8,10 +8,7 @@ const CO = [[1184, 800], [1366, 768], [1920, 950], [820, 1100]];
 const BO_QUA = [
   { ten: 'gm-pick', loai: 'thẻ rỗng ruột', vi: 'cột chọn bộ câu cạnh hộp câu hỏi, kéo tới đáy cho hai cột bằng nhau' },
   { ten: 'gm-box', loai: 'thẻ rỗng ruột', vi: 'hộp câu hỏi giữ chiều cao để đổi câu không nhảy trang' },
-  { ten: 'div.phone', loai: 'lệch trục', vi: 'hình điện thoại minh họa trên máy tính bảng, đứng giữa dưới hàng thẻ trượt' },
-  { ten: 'mo-simple', cho: 1, vi: 'thẻ giá app ở Học phí, anh chê 30/12/2026, thread gói Mentor đang thay' },
-  { ten: 'k1-r', cho: 1, vi: 'Kỳ thi, Mục tiêu ở Học 1 kèm 1, như trên' },
-  { ten: 'k1-k', cho: 1, vi: 'thẻ gói ở Học 1 kèm 1, như trên' }
+  { ten: 'div.phone', loai: 'lệch trục', vi: 'hình điện thoại minh họa trên máy tính bảng, đứng giữa dưới hàng thẻ trượt' }
 ];
 async function run(b, B, log = console.log) {
   const TH = new Map(), gap = new Set(); let man = 0; const V = CO.flatMap((co) => TRANG.map((t) => [co, t]));

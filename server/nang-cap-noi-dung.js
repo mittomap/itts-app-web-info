@@ -31,8 +31,11 @@ function googleOn(data, ref) {
 }
 /* Trang chính sách (28/12/2026): bản nháp, bản xuất bản lưu trước đó chưa có policies thì lấy của repo, để xuất bản lại không làm mất 7 trang */
 function chinhSach(data, ref) {
-  if (!data || typeof data !== 'object' || !data.settings || data.policies) return data;
+  if (!data || typeof data !== 'object' || !data.settings) return data;
   const r = ref && ref.policies ? ref : repo(); if (!r.policies) return data;
+  /* Bản lưu còn chính sách của ngày hiệu lực cũ hơn repo (30/12/2026): lấy bản mới của repo, để xuất bản lại không đưa chính sách cũ lên */
+  const ngay = (x) => String((x || {}).date || '').split('/').reverse().map((v) => v.padStart(2, '0')).join('');
+  if (data.policies) return ngay(data.policies) && ngay(data.policies) < ngay(r.policies) ? Object.assign({}, data, { policies: r.policies }) : data;
   const out = Object.assign({}, data, { policies: r.policies, footer: Object.assign({ biz: (r.footer || {}).biz }, data.footer) }); delete out.privacy;
   if (out.leadForm && r.leadForm && !/\{dieukhoan\}/.test(out.leadForm.agree || '')) out.leadForm = Object.assign({}, out.leadForm, { agree: r.leadForm.agree });
   return out;
