@@ -19,7 +19,7 @@ button.qtr-ni{border:0;background:none;font-family:inherit;text-align:left;curso
 .qtr-ni svg{flex:none;color:currentColor}.qtr-ni span{flex:1}
 .qtr-ni:hover{background:var(--soft)}
 .qtr-ni.on{background:var(--acT, var(--redT));color:var(--acI, var(--redI));font-weight:600}.qtr-ni.on svg{color:currentColor}
-.qtr-gh>svg:first-child,.qtr-ni>svg:first-child,.qtr-ni.on>svg:first-child,.qtr-quick h3>svg:first-child{color:var(--mi,currentColor)} /* mỗi mục một màu, ở menu và khối Đi nhanh tới: DISPLAY.navMauQt, docs/10 mục 67 */
+.qtr-gh>svg:first-child,.qtr-ni>svg:first-child,.qtr-ni.on>svg:first-child{color:var(--mi,currentColor)} /* mỗi mục một màu, ở menu: DISPLAY.navMauQt, docs/10 mục 67 */
 .qtr-dot{width:8px;height:8px;border-radius:50%;background:var(--amb);flex:none}
 .qtr-main{min-width:0;display:flex;flex-direction:column}
 .qtr-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -111,7 +111,7 @@ button.qtr-ni{border:0;background:none;font-family:inherit;text-align:left;curso
 .qtr-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px}
 .qtr-stat:hover{border-color:var(--red)}.qtr-stat small{font-size:13px;color:var(--faint)}.qtr-stat b{font-size:24px}
 .qtr-ul{list-style:none;margin:0;padding:0}.qtr-ul li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.qtr-ul li:last-child{border-bottom:0}
-.qtr-ul a{color:var(--ink);font-weight:600}.qtr-quick a{display:block;padding:4px 0;color:var(--ink);text-decoration:none;font-size:14px}.qtr-quick a:hover{color:var(--red)}
+.qtr-ul a{color:var(--ink);font-weight:600}
 .qtr-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .qtr-ol{margin:8px 0 0;padding-left:20px;line-height:1.7}
 .qtr-card p{line-height:1.55}
