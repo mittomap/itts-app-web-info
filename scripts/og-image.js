@@ -13,14 +13,18 @@ const render = require('./render.js');
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8'));
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8'));
 const b64 = (f) => 'data:image/' + path.extname(f).slice(1) + ';base64,' + fs.readFileSync(path.join(ROOT, f)).toString('base64');
-/* Phông Lexend lấy từ assets/fonts (tự host), không gọi Google Fonts: dịch vụ ngoài đổi hay chặn thì ảnh vẫn dựng được */
+/* Phông Plus Jakarta Sans lấy từ assets/fonts (tự host), không gọi Google Fonts: dịch vụ ngoài đổi hay chặn thì ảnh vẫn dựng được */
 const FONTS = render.ogFonts((f) => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64'));
 const SHOTS = new Set(fs.readdirSync(path.join(ROOT, 'assets/img/app/dien-thoai')).filter((f) => /^[a-z-]+\.webp$/.test(f) && !/-\d+\.webp$/.test(f)).map((f) => f.replace(/\.webp$/, '')));
 const A = { D, fonts: FONTS, logo: b64('assets/img/logo.png'), logoWhite: b64('assets/img/logo-white.png'), shot: (n) => b64('assets/img/app/dien-thoai/' + (SHOTS.has(n) ? n : 'trang-chu') + '.webp') };
 
+/* Cùng hàm k1* như build.js: thiếu thì trang chính sách không dựng được, cả lượt đăng web dừng ở bước này (30/12/2026) */
+const K1W = { App: {} }; new Function('window', fs.readFileSync(path.join(ROOT, 'assets/js/goal-calc.js'), 'utf8'))(K1W);
+
 (async () => {
   const thu = process.argv.indexOf('--thu');
-  const all = render(C, D, { V: 'og', today: new Date().toISOString().slice(0, 10), clips: [], hashes: {} }).og || [];
+  const all = render(C, D, { V: 'og', today: new Date().toISOString().slice(0, 10), clips: [], hashes: {}, k1: K1W.App }).og || [];
+  if (process.argv.includes('--kiem')) { console.log(all.length + ' ảnh chia sẻ dựng được'); process.exit(all.length ? 0 : 1); } /* kiem-tra.js gọi: chỉ thử dựng, không chụp */
   { const x = all.find((o) => o.file === 'og-trang-chu') || {}, T = (C.taiTro || {}).text || {}, G = require('../src/tai-tro-chu.js'), t = (k) => T[k] || G[k]; all.push({ file: 'og-voucher', look: x.look, tag: '', h: t('ogH'), sub: t('ogP'), shot: 'trang-chu', shot2: 'buoi-hoc', title: t('ogTitle'), desc: t('ogDesc') }); } /* link voucher câu lạc bộ (docs/luong/tai-tro.md) */
   const jobs = thu > -1
     ? Object.keys(render.OG_LOOKS).map((k) => Object.assign({}, all.find((x) => x.file === 'og-trang-chu'), { look: k, out: path.resolve(process.argv[thu + 1] || '_og-thu', 'og-trang-chu-' + k + '.jpg') }))

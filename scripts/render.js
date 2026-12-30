@@ -77,6 +77,7 @@
     /* Đường dẫn app không còn dấu # (22/12/2026, src/js/duong-dan.js repo app). Ô trong Quản trị web ghi kiểu nào cũng nhận: '#/hoc-thu', '/hoc-thu/', 'hoc-thu' */
     const appLink = (hash = '') => { const p = String(hash).replace(/^[#/]+|\/+$/g, ''); return APP + (p ? p + '/' : '') + (VARS && EX_RE.test(VARS.ex) ? '?ky=' + VARS.ex.toLowerCase() : ''); };
     /* Giờ làm việc: chỉ hiện khi admin app đã nhập (CONTACT.hours), không tự bịa giờ */
+    const HOURS = String(((D.contact || {}).hours) || '').trim(), hoursLine = () => (HOURS ? String(U('footer.hours', 'Giờ làm việc: {gio}')).replace('{gio}', HOURS.replace(/, ([^,]+)$/, (m, x) => ', ' + x.replace(/ /g, '\u00a0'))) : ''); /* phần ngày đi liền một cụm, không rớt lẻ */
     const withHours = (t) => { const h = String(((D.contact || {}).hours) || '').trim(); return h ? String(t || '').replace(/trong giờ làm việc/g, 'trong giờ làm việc (' + h + ')') : t; };
     /* Chưa ra mắt: đăng ký là giữ chỗ, giữ giá; ẩn mọi lối "mở app học"; câu ra mắt sửa ở Quản trị web › Ưu đãi & ra mắt › Ra mắt app */
     const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
@@ -725,7 +726,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       /* Thanh trượt theo mốc như app (.gl-sl): thanh chạy theo thứ tự mốc nên các mốc cách đều; marks = mốc có nhãn dưới thanh */
       const slider = (k, L, cur, label, marks, mk) => { const n = L.length - 1, i = L.reduce((b, x, j) => (Math.abs(x - cur) < Math.abs(L[b] - cur) ? j : b), 0), at = (j) => (n ? j / n * 100 : 0);
         return `<div class="pl-sl" data-pl="sl-${k}"><output class="pl-slv" aria-live="off" for="pl-${k}" data-pl="o-${k}"></output><input type="range" class="pl-range" id="pl-${k}" min="0" max="${n}" step="1" value="${i}" data-k="${k}" data-stops="${L.join(',')}" aria-label="${label.replace(/<[^>]*>/g, '')}" style="--p:${at(i)}%"><div class="pl-ticks" aria-hidden="true">${L.map((v, j) => (marks.includes(v) ? `<span class="${j === 0 ? 'l' : j === n ? 'r' : ''}" style="left:${at(j)}%">${esc(mk(v))}</span>` : '')).join('')}</div></div>`; };
-      return `<div class="planner card rv" data-planner${ex ? ` data-ex="${ex}"` : ''}>
+      return `<div class="planner card rv cho" data-planner${ex ? ` data-ex="${ex}"` : ''}>
   <form class="pl-in" onsubmit="return false" aria-label="${P(U(S + 'formL', 'Câu hỏi để chọn lộ trình'))}">
     ${exs.length < 2 ? '' : seg('exam', UT(S + 'lbEx', 'Bạn thi gì?'), exs.map((e) => [e, e]), e0)}
     ${seg('goal', UT(S + 'lbGoal', 'Bạn cần đạt mức nào?'), [], '')}
@@ -734,6 +735,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     <div class="pl-when">${seg('when', UT(S + 'lbWhen', 'Khi nào bạn thi?'), WW.map((w) => [w, esc(mkW(w))]).concat([['date', esc(G.whenDate || 'Chọn ngày')], ['none', esc(G.whenNone || 'Chưa có lịch')]]), WW.includes(8) ? 8 : WW[0])}<input id="pl-date" type="date" data-k="date" aria-label="${P(U(S + 'lbDate', 'Ngày thi'))}" hidden><small class="muted" data-pl="dh" hidden></small><small class="muted" data-pl="wh">${esc((G.hint || {}).when || '')}</small></div>
     ${seg('hpd', UT(S + 'lbMin', 'Mỗi ngày bạn học được bao lâu?'), HP.map((n) => [n, esc(mkH(n).replace(/(\d) phút$/, (m, d) => (n > 1 ? d : m)))]), HP.includes(1.5) ? 1.5 : HP[0])}
     <p class="pl-hint" data-pl="hint" hidden></p>
+    <p class="pl-cho" data-pl="cho" role="status">${UT(S + 'askNow', PL_TX.askNow)}</p>
   </form>
   <div class="pl-out">
     <div class="pl-be" aria-hidden="true">${art(DEF, 'think')}</div>
@@ -864,8 +866,8 @@ ${A.googleVerify && !env.edit ? String(A.googleVerify).split(/[,\s]+(?=[^"]*(?:"
 <meta name="twitter:image" content="${ogUrl}">
 <link rel="icon" type="${FAV_T}" href="${favSrc(pre)}">
 <link rel="apple-touch-icon" href="${favSrc(pre)}">
-<link rel="preload" href="${pre}assets/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${pre}assets/fonts/lexend-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pre}assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${pre}assets/fonts/plus-jakarta-sans-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${pre}assets/css/site.css?v=${vq('assets/css/site.css')}">
 <style>${themeCss}</style>
 ${S.rememberBuddy === false ? '' : `<script>try{var b=localStorage.getItem('itts-web-bd2');if(/^(${D.buddies.map((b) => b.id).join('|')})$/.test(b))document.documentElement.dataset.bd=b}catch(e){}</script>`}
@@ -895,7 +897,7 @@ ${body}
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
       <div><h2${K('footer.colCourses')}>${T(U('footer.colCourses', 'Khóa học'))}</h2><ul>${EXS.map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()] || 'Luyện thi ' + x)} ${esc(MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${PRE_LAUNCH ? '' : `<li><a href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')}</a></li>`}</ul></div>
-      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).replace('/', '/<wbr>')}</a></li>`).join('')}</ul></div>
+      <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).replace('/', '/<wbr>')}</a></li>`).join('')}${hoursLine() ? `<li class="f-gio">${esc(hoursLine())}</li>` : ''}</ul></div>
       <div class="f-cs"><h2${K('policies.nav')}>${T(U('policies.nav', 'Chính sách'))}</h2><ul>${POLICIES().map((x) => `<li><a href="${pre}${x.slug}/">${T(x.name)}</a></li>`).join('')}</ul></div>
     </div>`}
     <div class="legal">
@@ -1310,7 +1312,7 @@ ${lanEnd(ex)}`;
     const tho = (x) => fill(x).replace(/\*+/g, ''), F0 = C.footer || {};
     const chan = { about: tho(F0.about), legal: tho(F0.legal), biz: tho(F0.biz), colCourses: tho(U('footer.colCourses', 'Khóa học')), colContact: tho(U('footer.colContact', 'Liên hệ')), colPolicy: tho(U('policies.nav', 'Chính sách')),
       exams: EXS.map((x) => ({ ex: x, slug: x.toLowerCase(), name: `${NV[x.toLowerCase()] || 'Luyện thi ' + x} ${MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', ')}` })), policies: POLICIES().map((x) => ({ slug: x.slug, name: tho(x.name) })) };
-    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')])];
+    const lienHe = [[zalo, zaloLabel], ['tel:' + hotline, telLabel], ['mailto:' + CT.email, CT.email], ...[CT.website].concat(fanpages()).filter(Boolean).map((u) => [u, String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')]), ...(HOURS ? [['', hoursLine()]] : [])];
     return { pages, policies, chan, lienHe, site, og: OG, landings: LANS().map(([X, i, slug]) => ({ i, slug, on: X.on !== false, name: X.name || (LAN_DEF[X.style] || {}).name || slug, style: X.style })), domain: S.domain ? S.domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '') : '' };
   }
 
@@ -1345,11 +1347,11 @@ ${lanEnd(ex)}`;
      và ô Xem trước ảnh chia sẻ trong Quản trị web. A = { fonts: css @font-face, logo, logoWhite, shot(tên ảnh điện thoại) → địa chỉ ảnh, D: dữ liệu app }.
      Thiết kế cho người lướt feed trên điện thoại (ảnh chỉ còn 360–500px ngang): một thông điệp chữ to, logo The Tutors, màu thương hiệu,
      một điện thoại phóng to (bỏ thanh đầu app để không lặp logo), bé Cam nhỏ ở góc. Xong thì body có data-ok (đã có phông, đã thu cỡ chữ). */
-  /* Phông Lexend tự host (assets/fonts), chia theo bảng chữ như site.css; url(f) → địa chỉ file (data: khi dựng ảnh, đường dẫn web khi xem trước) */
-  render.ogFonts = (url) => [['lexend-vietnamese-wght-normal.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
-    ['lexend-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
-    ['lexend-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']]
-    .map(([f, r]) => `@font-face{font-family:Lexend;font-weight:100 900;src:url(${url(f)}) format('woff2');unicode-range:${r}}`).join('');
+  /* Phông Plus Jakarta Sans tự host (assets/fonts), chia theo bảng chữ như site.css; url(f) → địa chỉ file (data: khi dựng ảnh, đường dẫn web khi xem trước) */
+  render.ogFonts = (url) => [['plus-jakarta-sans-vietnamese-wght-normal.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
+    ['plus-jakarta-sans-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['plus-jakarta-sans-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']]
+    .flatMap((x) => [500, 700, 800].map((w) => [...x, w])).map(([f, r, w]) => `@font-face{font-family:'Plus Jakarta Sans';font-weight:${w};src:url(${url(f)}) format('woff2');unicode-range:${r}}`).join('');
   render.OG_LOOKS = { a: 'Nền sáng, một điện thoại', b: 'Nền đỏ thương hiệu, chữ trắng', c: 'Nền xám như app, hai điện thoại' };
   render.ogHtml = function (s, A) {
     const D = A.D || {}, BR = Object.assign({ ac: '#E11D2A', acD: '#A91620', acT: '#FCE8EA', acI: '#C61A25' }, D.brandAccent || {});
@@ -1375,7 +1377,7 @@ ${lanEnd(ex)}`;
       : look === 'c' ? left(A.logo) + phone(s.shot2, 'p1') + phone(s.shot, 'p2') + `<div class="m">${mascot('hi', 116)}</div>`
         : left(A.logo) + phone(s.shot, 'p1') + `<div class="m">${mascot('win', 120)}</div>`;
     return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>${A.fonts || ''}
-*{box-sizing:border-box}html,body{margin:0}body{width:1200px;height:630px;font-family:Lexend,sans-serif;color:#12151C;position:relative;overflow:hidden}
+*{box-sizing:border-box;word-spacing:.07em}html,body{margin:0}body{width:1200px;height:630px;font-family:'Plus Jakarta Sans',sans-serif;color:#12151C;position:relative;overflow:hidden}
 h1{margin:0;font-weight:700;letter-spacing:-.5px;line-height:1.12;text-wrap:pretty}h1 em{font-style:normal;white-space:nowrap}
 .l{position:absolute;left:72px;top:56px;bottom:56px;width:640px;display:flex;flex-direction:column;align-items:flex-start;z-index:2}
 .logo{height:84px;display:block;margin-bottom:auto}
