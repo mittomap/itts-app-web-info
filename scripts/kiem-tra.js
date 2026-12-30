@@ -34,6 +34,7 @@ srv.listen(0, async () => {
   const b = await chromium.launch(); let fail = 0;
   const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fail++; };
   /* 0) Đo lường khớp với web: mọi nút data-track / track() có sự kiện GTM tương ứng (src/do-luong.json, docs/do-luong.md) */
+  { const og = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'og-image.js'), '--kiem'], { encoding: 'utf8' }); if (og.status) { fail++; console.log('FAIL dựng ảnh chia sẻ link (og-image.js): ' + String(og.stderr || og.stdout).slice(0, 400)); } else console.log('ok   dựng được ảnh chia sẻ link: ' + og.stdout.trim()); }
   const dl = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'kiem-tra-do-luong.js')], { encoding: 'utf8' });
   process.stdout.write(dl.stdout || ''); process.stdout.write(dl.stderr || '');
   { /* số đề ghi tay (Quản trị web › Số đề hiển thị) không được nhiều hơn số đề app đang có: web không hứa thừa */
