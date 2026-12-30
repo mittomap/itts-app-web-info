@@ -14,7 +14,7 @@ const run = async (log = console.log) => {
   try {
     /* 1. Gói chung: VSTEP và APTIS cùng giá, TOEIC riêng */
     const K = w.App.goalPack(G, 'APTIS'); ok(K.every((e) => [1, 3, 6, 12].every((n) => gia(n, e, 0) === gia(n, K[0], 0))), 'các kỳ thi chung gói (' + K.join(', ') + ') cùng học phí');
-    for (const [ex, pg] of [['VSTEP', 'vstep/'], ['APTIS', 'aptis/'], ['TOEIC', 'toeic/']]) { const h = fs.readFileSync(path.join(ROOT, pg, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, ''), L = w.App.goalPack(G, ex);
+    for (const [ex, pg] of [['VSTEP', 'vstep/'], ['APTIS', 'aptis/'], ['TOEIC', 'toeic/']].filter(([, pg]) => fs.existsSync(path.join(ROOT, pg, 'index.html')))) { const h = fs.readFileSync(path.join(ROOT, pg, 'index.html'), 'utf8').replace(/<script[\s\S]*?<\/script>/g, ''), L = w.App.goalPack(G, ex);
       ok(L.length > 1 ? h.includes('mọi đầu ra ' + L.join(' và ')) : !h.includes('mọi đầu ra VSTEP'), pg + ' nói đúng gói gồm kỳ thi nào'); ok(!/7 ngày, khi chưa học|đổi khóa trong 7 ngày/.test(h), pg + ' không còn hứa đổi trong 7 ngày'); }
     if (TRONG) { chen = false; const p = await open('landing/v3/', '2027-02-10T03:00:00Z'); ok(await p.evaluate(() => document.querySelector('[data-camp-bar]').hidden && !document.querySelector('td[data-mo-n="3"] s')), 'app không có chiến dịch: web 10/2/2027 vẫn giá thường, không dải báo'); await p.close(); chen = true; }
     /* 2. Chiến dịch: trước, trong, sau */

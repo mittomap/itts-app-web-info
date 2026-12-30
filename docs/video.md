@@ -118,4 +118,5 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 - Tranh bài học lấy từ kho ảnh OLMS (máy quay chỉ cho tải ảnh, lượt nào treo quá 6 giây thì gọi lại, nhiều nhất 5 lần). Ảnh trong màn không tải được thì cảnh báo hỏng, web giữ video cũ.
 - Phụ đề kết quả thi thử nói đúng app: Nghe, Đọc có điểm ngay; Viết, Nói tự chấm.
 - Video TOEIC quay từ bài mẫu trong app (bé làm giảng viên, từ 23/12/2026). Có bài TOEIC thật thì đổi `duong` trong `video/canh/toeic-video.json`.
+- TOEIC đang ẩn (30/12/2026): phim `toeic` có `kyThi` nên không quay lại, câu mở đầu trang chủ dùng `noiAn`. App mở lại TOEIC thì hai thứ này tự trở về.
 - `so-cau-sai` bản dọc có `kieu` cho khung nghe xuống dòng vì app đang ép hẹp nút lời thoại trên điện thoại (đã báo luồng bài học). App sửa xong thì bỏ `kieu` đó.

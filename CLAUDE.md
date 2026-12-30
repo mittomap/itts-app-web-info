@@ -34,6 +34,7 @@ node scripts/video/dung.js ../itts-appweb                      # quay lại cả
 node scripts/kiem-tra.js                                      # BẮT BUỘC trước khi đẩy (đối chiếu đo lường + SEO/og/sitemap/liên hệ qua kiem-tra-seo.js + mọi trang + khung xem trước Quản trị web, máy tính + điện thoại)
 node scripts/so-do-test.js --doi                           # MỌI LẦN ĐẨY: bản đồ tri thức, bảng "đổi cái này" có theo kịp code không, file vừa đổi phải đọc lại dòng nào (dưới 2 giây)
 node scripts/kiem-tra-dong-bo.js ../itts-appweb --chat         # TRƯỚC KHI BÁO XONG: giá, số buổi, liên hệ khác app; link chết giữa app và web; tên gọi cũ; ảnh, clip cũ hơn màn hình (~15 giây); kiem-tra.js tự gọi (không --chat)
+node scripts/kiem-tra-an.js                                   # khi ẩn, mở lại một kỳ thi, thêm chữ nhắc TOEIC: soi mọi trang, sitemap, chuyển hướng (vài giây); kiem-tra.js tự gọi
 node scripts/kiem-tra-ngat-dong.js                           # khi thêm khối, đổi cột, cỡ chữ: chữ rớt lẻ, gãy cụm, xuống dòng sớm, tràn (~30 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 node scripts/kiem-tra-ban.js                                  # khi đụng giá tháng, gói chung kỳ thi, chiến dịch ưu đãi, Mentor, học 1 kèm 1; kiem-tra.js tự gọi (~30 giây)
 node scripts/kiem-tra-chinh-sach.js ../itts-appweb            # khi đụng 7 trang chính sách, hoàn tiền, tài khoản nhận tiền, đường dẫn (docs/chinh-sach.md); kiem-tra.js tự gọi (vài giây)

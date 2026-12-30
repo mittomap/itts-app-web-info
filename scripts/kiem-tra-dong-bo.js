@@ -56,8 +56,9 @@ async function run(log = console.log) {
     cuaWeb(`tên gọi cũ: ${TRANG.length} trang và phụ đề video đều dùng tên mới`, cu); }
 
   /* 5. Ảnh, clip, video cũ hơn màn hình trong app. src/anh-chup.json: giờ commit của app lúc chụp, do sync-from-app.js và record-clips.js ghi */
-  { const CH = json('src/anh-chup.json', {}), cu = []; const duong = (f, ten) => { const i = doc(f).indexOf(`'${ten}'`), m = i < 0 ? null : doc(f).slice(i, i + 400).match(/#\/[\w\/-]*/); return m && m[0]; };
+  { const CH = json('src/anh-chup.json', {}), AN = json('src/app-data.json', {}).examsOff || [], cu = []; const duong = (f, ten) => { const i = doc(f).indexOf(`'${ten}'`), m = i < 0 ? null : doc(f).slice(i, i + 400).match(/#\/[\w\/-]*/); return m && m[0]; };
     for (const [loai, f, ten] of [['anh', 'scripts/sync-from-app.js', 'ảnh'], ['the', 'scripts/sync-from-app.js', 'ảnh thẻ'], ['clip', 'scripts/record-clips.js', 'clip']]) for (const [n, t] of Object.entries(CH[loai] || {})) {
+      if (AN.some((e) => n.includes(e.toLowerCase() + '-'))) continue; /* ảnh của kỳ thi app đang ẩn: không có trên web, giữ tới lúc mở lại rồi chụp */
       const h = loai === 'the' ? ((doc(f).split('const CARDS')[1] || '').match(new RegExp(`'${n}', '(#/[^']*)'`)) || [])[1] : duong(f, n), s = h ? C.suaLuc(APP, C.fileCua(h)) : null; if (s && s > t) cu.push(`${ten} ${n}: chụp từ app ${C.gio(t)}, màn sửa ${C.gio(s)}`); }
     xem('ảnh, clip trên web mới bằng màn hình trong app (cũ thì: node scripts/sync-from-app.js, node scripts/record-clips.js <app> <tên>; workflow dong-bo-app.yml cũng tự chụp lại)', cu);
     xem('video giới thiệu: mọi cảnh quay được từ app hiện nay', (json('src/video.json', {}).loi || []).map(String)); }

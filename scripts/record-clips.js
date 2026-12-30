@@ -157,7 +157,7 @@ const CLIPS = {
   /* TOEIC (22/12/2026): video chạy, dừng ở câu hỏi, trả lời sai, video rẽ sang đoạn giảng lại (khối Video tương tác trang TOEIC, ảnh dien-thoai/toeic-video).
      Đoạn video 14 giây chạy nhanh hơn sau 2 giây đầu cho clip gọn */
   'video-toeic-dien-thoai': {
-    mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-1',
+    ky: 'TOEIC', mob: true, route: '#/khoa-hoc/toeic-450/buoi-1/phan-1',
     async steps(p, r) {
       const hint = p.getByRole('button', { name: 'Đã hiểu' }).first(); if (await hint.isVisible().catch(() => false)) await hint.click();
       /* Học viên mẫu đã học xong phần này thì app hiện màn kết quả: bấm Làm lại cả phần để có lại video */
@@ -196,9 +196,12 @@ const CLIPS = {
   const base = `http://127.0.0.1:${server.address().port}/index.html`;
   const browser = await chromium.launch();
   fs.mkdirSync(OUT, { recursive: true });
+  let AN = []; try { AN = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')).examsOff || []; } catch (e) { /* chưa có dữ liệu app */ }
   for (const [name, C] of Object.entries(CLIPS)) {
     if (ONLY && ONLY !== name) continue;
+    if (AN.includes(C.ky)) { console.log('  bỏ qua', name + ':', C.ky, 'đang ẩn ở app, giữ clip cũ'); continue; }
     const ctx = await browser.newContext(C.mob ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+    await ctx.addInitScript(() => { try { sessionStorage.setItem('itts-nhu-hv', '1'); } catch (e) { /* bỏ qua */ } }); /* thấy app như học viên: không hiện kỳ thi đang ẩn */
     const p = await ctx.newPage();
     await p.goto(base + '#/'); await p.waitForTimeout(700);
     if (C.route === '#/lo-trinh') await vuaSuc(p, base);

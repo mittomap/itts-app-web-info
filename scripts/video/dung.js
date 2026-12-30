@@ -38,7 +38,7 @@ const khac = (a, b) => {
   const webTT = M.bam(['thanh-vien-dac-biet/index.html', 'server/tai-tro.js', ...fs.readdirSync(path.join(M.WEB, 'assets/tai-tro')).map((f) => 'assets/tai-tro/' + f)].map((f) => fs.readFileSync(path.join(M.WEB, f), 'utf8')).join('\0')).slice(0, 12);
   const banCua = (v) => (commit && [].concat(v.canh.mayChu || []).some((l) => l && l.web) ? commit + '+' + webTT : commit);
   const thang = M.ngayQuay().toISOString().slice(0, 7);
-  const phim = Object.entries(K.phim).filter(([id]) => !chi.length || chi.includes(id));
+  const phim = Object.entries(K.phim).filter(([id, p]) => !p.an && (!chi.length || chi.includes(id))), dangAn = new Set(Object.values(K.phim).filter((p) => p.an).flatMap((p) => p.canh)); /* phim của kỳ thi đang ẩn: giữ bản đã quay */
   const viec = {}, cuaPhim = {};
   for (const [id, p] of phim) for (const kho of ['ngang', 'doc']) {
     cuaPhim[id + '|' + kho] = p.canh.map((c, i) => { const k = `${c}|${kho}|${i ? 0 : 1}`; viec[k] = viec[k] || { k, ten: c, kho, dau: !i, canh: K.canh[c] }; return k; });
@@ -86,7 +86,7 @@ const khac = (a, b) => {
   ds.canh = Object.fromEntries(Object.entries(K.canh).map(([id, c]) => [id, { ten: c.ten, cau: c.buoc.filter((b) => b.noi != null).map((b) => b.goc) }]));
   ds.ket = Object.fromEntries(Object.entries(K.phim).filter(([, p]) => p.ket).map(([id, p]) => [id, { chu: p.ket.gocChu, phu: p.ket.gocPhu }]));
   ds.loi = loi; const song = new Set(); Object.values(ds.phim).forEach((p) => ['ngang', 'doc'].forEach((k) => p[k] && [p[k].tep, p[k].bia, p[k].biaNho].forEach((x) => song.add(x))));
-  if (!chi.length) for (const k of Object.keys(cu.canh)) if (!viec[k]) delete cu.canh[k];
+  if (!chi.length) for (const k of Object.keys(cu.canh)) if (!viec[k] && !dangAn.has(k.split('|')[0])) delete cu.canh[k];
   Object.values(cu.canh).forEach((c) => song.add(c.tep));
   fs.writeFileSync(DV, JSON.stringify(cu)); fs.writeFileSync(DS, JSON.stringify(ds, null, 1) + '\n');
   console.log(`Video: ${quay} cảnh quay lại, ${giu} cảnh giữ nguyên, ${ghep} video ghép lại, ${loi.length} lỗi, ${Math.round((Date.now() - T0) / 1000)} giây`);

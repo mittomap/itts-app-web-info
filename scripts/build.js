@@ -52,6 +52,11 @@ const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.d
 /* Landing quảng cáo: xóa thư mục landing/ cũ trước khi dựng, để landing đã xóa hoặc tắt trong Quản trị web không còn trên web */
 if (Array.isArray(C.landings)) fs.rmSync(path.join(ROOT, 'landing'), { recursive: true, force: true }); /* chưa có danh sách (bản cũ): giữ nguyên */
 ['vstep', 'aptis', 'toeic'].forEach((k) => { if (!pages[k + '/index.html']) fs.rmSync(path.join(ROOT, k), { recursive: true, force: true }); }); /* kỳ thi đang ẩn: bỏ trang cũ */
+/* Địa chỉ trang của kỳ thi đang ẩn đưa về trang chủ, chuyển TẠM (307) để lúc mở lại máy người xem không nhớ nhầm. Mở lại kỳ thi thì tự gỡ */
+{ const VF = path.join(ROOT, 'vercel.json'), raw = fs.readFileSync(VF, 'utf8'), v = JSON.parse(raw), laAn = (r) => r.permanent === false && /^\/(vstep|aptis|toeic)\/?$/.test(r.source) && r.destination === '/';
+  const an = ['vstep', 'aptis', 'toeic'].filter((k) => !pages[k + '/index.html']).flatMap((k) => ['/' + k, '/' + k + '/'].map((source) => ({ source, destination: '/', permanent: false })));
+  const L = v.redirects.filter((r) => !laAn(r)), i = L.findIndex((r) => /^\/:dir\(/.test(r.source)); L.splice(i < 0 ? L.length : i, 0, ...an); v.redirects = L;
+  const next = JSON.stringify(v, null, 2) + '\n'; if (next !== raw) { fs.writeFileSync(VF, next); console.log('  vercel.json: ' + (an.length ? 'địa chỉ kỳ thi đang ẩn về trang chủ: ' + an.map((r) => r.source).join(' ') : 'gỡ chuyển hướng kỳ thi đã mở lại')); } }
 console.log('Dựng trang:');
 Object.entries(pages).forEach(([rel, html]) => out(rel, html));
 /* Đề kiểm tra trình độ (popup ở Chọn lộ trình): file riêng, trang chỉ tải khi khách mở bài */

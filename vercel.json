@@ -27,6 +27,16 @@
       "permanent": true
     },
     {
+      "source": "/toeic",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/toeic/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/:dir(vstep|aptis|toeic|thong-tin-doanh-nghiep|dieu-khoan-su-dung|chinh-sach-bao-mat|chinh-sach-thanh-toan|chinh-sach-cung-cap-dich-vu|chinh-sach-hoan-tien|chinh-sach-giai-quyet-khieu-nai)",
       "destination": "/:dir/",
       "permanent": true
