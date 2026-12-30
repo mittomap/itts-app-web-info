@@ -68,7 +68,7 @@ const SHOTS = [
    Chụp theo phần tử nên app đổi giao diện thì ảnh tự theo. Không tìm thấy thẻ thì giữ ảnh cũ và báo. Chỉ chụp thẻ: node scripts/sync-from-app.js ../itts-appweb --chi-the */
 const { vuaSuc } = require('./lo-trinh-mau');
 const CARDS = [
-  ['trang-chu', '#/', '.hz'],
+  ['trang-chu', '#/', '.hz-c, .hz'],
   ['viec-hom-nay', '#/lo-trinh', 'section.card:has(> .pl-list), section.card:has(.pl-list)'],
   ['dem-ngay', '#/lo-trinh', '.pl-hero'],
   ['cau-sai', '#/khoa-hoc/vstep-b1ft/so-cau-sai', '.ws-card'],
@@ -175,10 +175,7 @@ const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = 
     const n = await k.evaluate(() => { const A = window.App; return A.auth && A.auth.guest && A.tryCount ? Math.min(...['VSTEP', 'APTIS'].map((ex) => A.tryCount(ex).p)) : null; });
     if (n == null) console.warn('  Không mở được app ở vai khách, số đề làm thử lấy theo tài khoản demo'); else data.guestTry.practice = n; await c.close(); }
   try { data.appCommit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { data.appCommit = ''; }
-  /* Họa tiết nền khung chào của từng bé: lấy nguyên từ CSS app */
-  data.patterns = {};
   const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
-  for (const m of appCss.matchAll(/html\[data-bd=(\w+)\]\{--bdm:(url\("[^"]+"\))\}/g)) data.patterns[m[1]] = m[2];
   if (SO) {
     const cu = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), moi = JSON.parse(JSON.stringify(data)), khac = [];
     const so = (a, b, k) => { if (/^(syncedAt|appCommit|appVersion)$/.test(k) || JSON.stringify(a) === JSON.stringify(b)) return;

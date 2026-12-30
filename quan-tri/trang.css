@@ -30,9 +30,11 @@ body.qt{background:var(--bg)}
 .qt-gi{padding:0 0 4px 12px;margin-left:24px;border-left:1px solid var(--line)}
 .qt-gi .qt-ni{min-height:30px;padding:0 12px;font-size:14.5px;border-radius:10px}.qt-gi .qt-ni>svg:first-child{display:none}
 .qt-ni{display:flex;align-items:center;gap:12px;min-height:38px;padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+button.qt-ni{border:0;background:none;font-family:inherit;text-align:left;cursor:pointer}
 .qt-ni svg{flex:none;color:currentColor}.qt-ni span{flex:1}
 .qt-ni:hover{background:var(--soft)}
 .qt-ni.on{background:var(--acT, var(--redT));color:var(--acI, var(--redI));font-weight:600}.qt-ni.on svg{color:currentColor}
+.qt-gh>svg:first-child,.qt-ni>svg:first-child,.qt-ni.on>svg:first-child{color:var(--mi,currentColor)} /* mỗi mục một màu: DISPLAY.navMauQt, docs/10 mục 67 */
 .qt-dot{width:8px;height:8px;border-radius:50%;background:var(--amb);flex:none}
 .qt-main{min-width:0;display:flex;flex-direction:column}
 .qt-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -820,6 +822,7 @@ body.wa-uping [data-a=img-up],body.wa-uping [data-a=lib-use]{opacity:.55;cursor:
 .dlg-vd-n{margin-left:auto;font-size:14px}
 .ph-aside>.btn.b-r,.card.empty .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
 .foot .btn{height:auto;min-height:48px;white-space:normal;text-align:center}
+.btn.b-r[data-tvhoi]{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
 @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}}
 @keyframes dlgIn{from{opacity:0}to{opacity:1}}
 @keyframes ntIn{from{transform:translateX(30px);opacity:.6}to{transform:none;opacity:1}}
