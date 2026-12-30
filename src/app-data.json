@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-30T10:42:35.958Z",
+ "syncedAt": "2026-12-30T11:46:34.943Z",
  "examsOff": [
   "TOEIC"
  ],
@@ -982,7 +982,6 @@
    "months": 12,
    "mentorMonths": 0,
    "giftMentor": 1,
-   "giftModule": 0,
    "best": true
   },
   {
@@ -996,7 +995,6 @@
    "months": 12,
    "mentorMonths": 3,
    "giftMentor": 1,
-   "giftModule": 0,
    "best": false
   }
  ],
@@ -5094,6 +5092,7 @@
     1,
     1.5,
     2,
+    2.5,
     3
    ],
    "whenDate": "Chọn ngày",
@@ -5169,6 +5168,11 @@
     "mid": "Học chắc từ gốc, đủ lý thuyết và luyện tập",
     "fast": "Vừa ôn kiến thức, vừa luyện đề",
     "rush": "Sắp thi, tập trung luyện đề và mẹo làm bài"
+   },
+   "paceMinH": {
+    "mid": 1,
+    "fast": 1.5,
+    "rush": 2
    },
    "paceNeed": {
     "vstep-b2ct": "điểm VSTEP hoặc thi thử từ 5.0, không kỹ năng nào dưới 4.0"
@@ -5452,8 +5456,10 @@
     "knTutS": "Giáo viên hướng dẫn và chọn lọc lại chương trình cho phù hợp với bạn.",
     "knTutGia": "{n} buổi, {gia}",
     "knHpdS": "Đủ để học hết trước ngày thi",
+    "knMin": "Tốc độ này nên học ít nhất {toithieu} mỗi ngày.",
+    "paceUp": "Tốc độ này cần học ít nhất {toithieu} mỗi ngày nên app đã đổi số giờ học của bạn.",
     "knCan": "Chỉ cần khoảng {gio} mỗi ngày",
-    "cotCan": "Cần mỗi ngày",
+    "cotCan": "Ít nhất mỗi ngày",
     "cotLau": "Xong sau",
     "knMtTight": "Thời gian sát, vướng bài nào thì hỏi Mentor cho đỡ kẹt lâu.",
     "knMtLong": "Lộ trình dài, vướng bài nào thì hỏi Mentor. Vài ngày là đủ.",
@@ -5482,7 +5488,6 @@
     "fitOpen": "Tùy lịch mở bài",
     "openNote": "Bài học {kythi} đang mở dần. Thời gian ở đây tính như khi đã mở đủ bài.",
     "fitFree": "Chưa có lịch thi",
-    "waitT": "Lộ trình của bạn hiện ở đây",
     "waitNow": "Bạn chọn trình độ hiện tại ở câu 3 nhé.",
     "waitGoal": "Bạn chọn mức cần đạt ở câu 2 nhé.",
     "waitBoth": "Bạn chọn mức cần đạt và trình độ hiện tại nhé.",
@@ -5513,6 +5518,7 @@
     "advOk": "Bạn đủ thời gian học hết chương trình {nhip} trước ngày thi.",
     "advTight": "Bạn vừa kịp học hết chương trình {nhip}, nên học đều và hạn chế nghỉ.",
     "advFaster": "Với {co} mỗi ngày, bạn không kịp học hết chương trình {thuong}.",
+    "advMin": "Tốc độ {nhip} cần học ít nhất {toithieu} mỗi ngày.",
     "advMore": "Bạn cần học ít nhất {toithieu} mỗi ngày để học hết trước ngày thi.",
     "advNeed": "Tốc độ {nhip} cần đủ điểm đầu vào.",
     "advNeedElse": "Chưa đủ điểm đầu vào thì bạn học {thuong}, ít nhất {toithieu} mỗi ngày.",
@@ -6550,49 +6556,31 @@
    "id": "vocab",
    "name": "Bộ sưu tập từ vựng",
    "desc": "Từ vựng theo topic có hình, phiên âm, nghĩa Anh, Việt và câu ví dụ.",
-   "price": 300000,
-   "trial": 3,
-   "unit": "topic",
+   "so": "483 topic",
    "color": "#0E7490",
    "tint": "#E0F2F7"
-  },
-  {
-   "id": "type",
-   "name": "Luyện gõ nhanh",
-   "desc": "Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.",
-   "price": 300000,
-   "trial": 3,
-   "unit": "bài",
-   "color": "#4D7C0F",
-   "tint": "#EFF6E0"
   },
   {
    "id": "dict",
    "name": "Nghe chép chính tả",
    "desc": "Bạn nghe từng câu rồi gõ lại, app chỉ ra từ nào nghe sai.",
-   "price": 300000,
-   "trial": 3,
-   "unit": "bài",
+   "so": "249 bài",
    "color": "#BE185D",
    "tint": "#FDECF4"
   },
   {
-   "id": "pic",
-   "name": "Nhìn tranh gõ từ vựng",
-   "desc": "Bạn nhìn hình và gõ đúng từ tiếng Anh.",
-   "price": 300000,
-   "trial": 2,
-   "unit": "bài",
-   "color": "#8A6A00",
-   "tint": "#FBF3D6"
+   "id": "type",
+   "name": "Luyện gõ nhanh",
+   "desc": "Bạn nhìn câu mẫu và chép lại, app tính số từ mỗi phút.",
+   "so": "3 mức độ dài",
+   "color": "#166534",
+   "tint": "#E3F4E8"
   },
   {
    "id": "shadow",
    "name": "Shadowing",
    "desc": "Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.",
-   "price": 300000,
-   "trial": 2,
-   "unit": "bài",
+   "so": "6 bài",
    "color": "#475569",
    "tint": "#EDF1F6"
   },
@@ -6600,14 +6588,19 @@
    "id": "phrase",
    "name": "Câu mẫu Writing",
    "desc": "Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.",
-   "price": 300000,
-   "trial": 2,
-   "unit": "nhóm",
-   "color": "#4338CA",
-   "tint": "#EEF0FF"
+   "so": "8 nhóm",
+   "color": "#581C87",
+   "tint": "#F3E8FF"
+  },
+  {
+   "id": "pic",
+   "name": "Nhìn tranh gõ từ vựng",
+   "desc": "Bạn nhìn hình và gõ đúng từ tiếng Anh.",
+   "so": "8 bài",
+   "color": "#8A6A00",
+   "tint": "#FBF3D6"
   }
  ],
- "moduleDiscount": "10%",
  "templates": [
   {
    "code": "MULTIPLE_CHOICE",
@@ -6965,7 +6958,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "280d519d881ed1099df668ff5e80e5cd5d859331",
+ "appCommit": "7168bd51203ca868db9d6b2e82343f12f7581e31",
  "patterns": {
   "cam": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C2410C' stroke-width='2' opacity='.5'%3E%3Ccircle cx='16' cy='16' r='8'/%3E%3Cpath d='M16 8v16M8 16h16M10.3 10.3l11.4 11.4M21.7 10.3 10.3 21.7'/%3E%3C/g%3E%3Ccircle cx='48' cy='46' r='3' fill='%2343A047' opacity='.45'/%3E%3C/svg%3E\")",
   "dao": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M16 24c-7-4.5-8.5-9-5.8-11.3 2-1.8 4.6-.9 5.8 1 1.2-1.9 3.8-2.8 5.8-1 2.7 2.3 1.2 6.8-5.8 11.3z' fill='%23BE2366' opacity='.35'/%3E%3Ccircle cx='46' cy='46' r='2.6' fill='%23BE2366' opacity='.3'/%3E%3C/svg%3E\")",
