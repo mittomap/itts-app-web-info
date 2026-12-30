@@ -46,10 +46,10 @@
   function render(C, D, env) {
     env = env || {};
     /* Kỳ thi app đang ẩn (admin app › Kỳ thi › Hiện trên app, trang bán; dữ liệu D.examsOff do sync-from-app.js ghi): không có trang, thẻ, giá, lựa chọn.
-       Chữ dùng chung còn nhắc kỳ thi đó thì đổi theo exams.<kỳ thi>.offText = [{ k: đường dẫn chữ, v: câu thay khi ẩn }], sửa ở Quản trị web */
+       Chữ dùng chung còn nhắc kỳ thi đó thì đổi theo exams.<kỳ thi>.offText = [{ k: đường dẫn chữ, v: câu thay khi ẩn, tim: chỉ thay đúng đoạn này (bài dài như chính sách), trống là thay cả câu }], sửa ở Quản trị web */
     const XOFF = D.examsOff || [];
     if (XOFF.length) { C = JSON.parse(JSON.stringify(C));
-      XOFF.forEach((e) => (((C.exams || {})[e] || {}).offText || []).forEach((x) => { const ks = String((x || {}).k || '').split('.'), last = ks.pop(), o = ks.reduce((a, k) => (a == null ? a : a[k]), C); if (o && typeof o === 'object' && last) o[last] = x.v || ''; })); }
+      XOFF.forEach((e) => (((C.exams || {})[e] || {}).offText || []).forEach((x) => { const ks = String((x || {}).k || '').split('.'), last = ks.pop(), o = ks.reduce((a, k) => (a == null ? a : a[k]), C); if (!o || typeof o !== 'object' || !last) return; const cu = o[last]; if (!x.tim) o[last] = x.v || ''; else if (typeof cu === 'string') o[last] = cu.split(x.tim).join(x.v || ''); })); }
     const S = C.settings || {};
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const vnd = (n) => Number(n).toLocaleString('de-DE') + 'đ';
@@ -914,7 +914,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
     /* Video giới thiệu (22/12/2026): quay tự động từ app thật, máy tự quay lại khi app đổi. Kịch bản video/, máy quay scripts/video/, hướng dẫn docs/video.md.
        PHIM = src/video.json (build.js chỉ đưa vào video có đủ file). Chọn video cho từng trang: videos.cho (home, VSTEP, APTIS, TOEIC, lan-<đường dẫn>), "-" là không hiện. Không có video thì khối tự ẩn */
     const VD = C.videos || {}, PHIM = env.phim || {};
-    const phimOf = (noi, def) => { const v = (VD.cho || {})[noi], F = VD.on === false || v === '-' ? null : PHIM[v && PHIM[v] ? v : def]; return F && F.ngang && F.doc ? F : null; };
+    const phimOf = (noi, def) => { const v = (VD.cho || {})[noi], F = VD.on === false || v === '-' ? null : PHIM[v && PHIM[v] ? v : def]; return F && F.ngang && F.doc && !XOFF.some((e) => (F.cau || []).join(' ').includes(e)) /* video còn nhắc kỳ thi đang ẩn thì chờ bản quay lại (video.yml) */ ? F : null; };
     const phimSec = (noi, def, coThu) => { const F = phimOf(noi, def); if (!F) return '';
       const u = (f) => `${PRE}assets/video/gt/${f}`, ph = P(U('ui.vdPlay', 'Phát video')), du = P(U('ui.vdPause', 'Dừng video'));
       return `<section class="sec" id="video"><div class="wrap"><div class="sec-h rv"><h2${K('videos.h2')}>${T(VD.h2 || F.ten)}</h2>${VD.p ? `<p${K('videos.p')}>${T(VD.p)}</p>` : ''}</div>
@@ -1151,7 +1151,7 @@ ${on('dang-ky') ? endBlock(ex, '') : ''}`;
     const lanBtn = (k, pop = '', ex = '', src = 'đầu trang', cls = 'b-f') => `<a class="btn ${cls}" href="${zalo}" target="_blank" rel="noopener" data-pop="${pop}"${ex ? ` data-exam="${ex}"` : ''} data-src="${src}">${ic(cls.includes('b-f') ? 'chat' : 'zalo', 18)}${lt(k)}</a>`;
     const lanJump = (href, k, icon = 'down', cls = 'b-o') => `<a class="btn ${cls}" href="${href}">${ic(icon, 18)}${lt(k)}</a>`;
     const lsec = (id, pre, inner, o = {}) => { const eb = lv(pre + 'Eyebrow'), p = lv(pre + 'P'); return `<section class="sec${o.cls ? ' ' + o.cls : ''}${o.fold ? ' m-fold' : ''}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="sec-h${o.center ? ' c' : ''} rv">${eb ? `<div class="eyebrow"${LK(pre + 'Eyebrow')}>${T(eb)}</div>` : ''}<h2${LK(pre + 'H2')}>${T(lv(pre + 'H2'))}</h2>${p ? `<p${LK(pre + 'P')}>${T(p)}</p>` : ''}${o.fold ? foldBtn() : ''}</div>${inner}</div></section>`; };
-    const lanFaqSec = (ex) => { const own = Array.isArray(LX.faq) && LX.faq.some((f) => f && f.q); const L = own ? LX.faq.map((f, i) => [f, `landings.${LI}.faq.${i}`]).filter(([f]) => f && f.q) : (lv('faqPick') || []).map((i) => [(C.faq || [])[i], 'faq.' + i]).filter(([f]) => f).concat(ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, `exams.${ex}.faq.${i}`]) : []);
+    const lanFaqSec = (ex) => { const own = Array.isArray(LX.faq) && LX.faq.some((f) => f && f.q); const L = own ? LX.faq.map((f, i) => [f, `landings.${LI}.faq.${i}`]).filter(([f]) => f && f.q) : (lv('faqPick') || []).map((i) => [(C.faq || [])[i], 'faq.' + i]).filter(([f]) => f && !XOFF.includes(f.only)).concat(ex ? (((C.exams || {})[ex] || {}).faq || []).map((f, i) => [f, `exams.${ex}.faq.${i}`]) : []);
       L.forEach((x) => { x[0] = noTry(x[0]); });
       return L.length ? `<section class="sec lan-narrow" id="hoi-dap"><div class="wrap"><div class="sec-h rv"><h2${LK('faqH2')}>${T(lv('faqH2'))}</h2></div><div class="faq">${L.map(([f, k]) => `<details class="card rv"><summary><span${K(k + '.q')}>${T(f.q)}</span>${ic('next')}</summary><p${K(k + '.a')}>${T(f.a)}</p></details>`).join('')}</div></div></section>` : ''; };
     const lanEnd = (ex, src = 'cuối trang') => `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv lan-end">

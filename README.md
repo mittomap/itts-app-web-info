@@ -7,7 +7,7 @@ Trang tĩnh giới thiệu **app tự học tiếng Anh ITTs của The Tutors** 
 - Trang chủ chung: `/`
 - Trang đích VSTEP: `/vstep/`
 - Trang đích APTIS: `/aptis/`
-- Trang đích TOEIC: `/toeic/` (22/12/2026: giá riêng, khối Video tương tác, khóa đang mở dần; cách dựng: `docs/luong/trang-ban-hang.md` › Nhiều kỳ thi)
+- Trang đích TOEIC: `/toeic/`, **đang ẩn từ 30/12/2026**, địa chỉ này chuyển tạm về trang chủ (22/12/2026: giá riêng, khối Video tương tác, khóa đang mở dần; cách dựng: `docs/luong/trang-ban-hang.md` › Nhiều kỳ thi)
 - 7 trang chính sách (thông tin doanh nghiệp, điều khoản, bảo mật, giá và thanh toán, cung cấp dịch vụ, đổi gói và hoàn tiền, khiếu nại): `docs/chinh-sach.md`
 - Landing chạy quảng cáo: `/landing/<đường dẫn>/` (đang có v1 … v5; noindex; thêm, sửa, ẩn ở Quản trị web › Landing quảng cáo; xem `docs/landing-quang-cao.md`)
 

@@ -3,7 +3,7 @@
    chữ rớt lẻ, cụm bị tách (30 / phút, VSTEP / B1), xuống dòng khi còn chỗ, chữ tràn khung. Chữ tự dính là việc của assets/js/ngat-dong.js.
    Chạy riêng:  node scripts/kiem-tra-ngat-dong.js [địa chỉ]   (kiem-tra.js tự gọi, ~25 giây) */
 const DO = require('./ngat-dong-do.js');
-const TRANG = ['/', '/vstep/', '/aptis/', '/toeic/', '/landing/v1/', '/landing/v2/', '/landing/v3/', '/landing/v4/', '/landing/v5/', ...require('./chinh-sach-ds.js').slugs().map((x) => '/' + x + '/'), '/thanh-vien-dac-biet/', '/404.html'];
+const TRANG = ['/', '/vstep/', '/aptis/', '/toeic/', '/landing/v1/', '/landing/v2/', '/landing/v3/', '/landing/v4/', '/landing/v5/', ...require('./chinh-sach-ds.js').slugs().map((x) => '/' + x + '/'), '/thanh-vien-dac-biet/', '/404.html'].filter((t) => !/^\/(vstep|aptis|toeic)\/$/.test(t) || require('fs').existsSync(require('path').join(__dirname, '..', t))) /* kỳ thi app đang ẩn thì không có trang */;
 const CO = [[1920, 950], [1366, 768], [820, 1100], [390, 844], [360, 740]];
 /* Chỗ đã xem tận mắt và để nguyên: ghi lý do */
 const BO_QUA = [];

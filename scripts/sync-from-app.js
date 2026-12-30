@@ -84,17 +84,22 @@ const HIDE_MENTOR = '.mq-demo,.toast,#toast{display:none!important}';
 /* App tải nội dung đề, mã trang theo gói (22/12/2026): chờ đủ gói rồi mới đọc số liệu, chụp ảnh */
 const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App.goiCo || ['hoc', 'sau', 'de'].every((k) => App.goiCo(k))), null, { timeout: 45000 }).catch(() => console.warn('  chờ gói nội dung quá lâu: ' + p.url()));
 
+/* Phiên mặc định của máy là tài khoản quản trị, thấy cả kỳ thi đang ẩn. Web chỉ được thấy như học viên (itts-nhu-hv, src/js/data/toeic.js repo app) */
+const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = async (o) => { const c = await cu(o); await c.addInitScript(() => { try { sessionStorage.setItem('itts-nhu-hv', '1'); } catch (e) { /* bỏ qua */ } }); return c; }; const pg = br.newPage.bind(br); br.newPage = async (o) => { const p = await pg(o); await p.addInitScript(() => { try { sessionStorage.setItem('itts-nhu-hv', '1'); } catch (e) { /* bỏ qua */ } }); return p; }; };
+
 (async () => {
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}/index.html`;
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }); /* mic, camera giả cho ảnh Hỏi Mentor */
+  const XEM_MO = process.argv.includes('--xem-mo'); /* chỉ để thử: dựng web như lúc mọi kỳ thi đã mở lại (kiem-tra-an.js), không commit kết quả */
+  if (!XEM_MO) nhuHocVien(browser);
 
   /* ---------- 1. Dữ liệu ---------- */
   const page = await browser.newPage();
   await page.goto(base + '#/'); await choGoi(page); await page.waitForTimeout(1200);
-  const data = await page.evaluate(() => {
+  const data = await page.evaluate((XEM_MO) => {
     /* Kỳ thi bị ẩn ở admin app (A.EXAMS[kỳ thi].on === false): bỏ khỏi mọi dữ liệu trước khi đọc; chưa có trường on thì coi là đang hiện */
-    const OFF = Object.keys(window.App.EXAMS || {}).filter((e) => window.App.EXAMS[e] && window.App.EXAMS[e].on === false);
+    const OFF = Object.keys(window.App.EXAMS || {}).filter((e) => window.App.EXAMS[e] && window.App.EXAMS[e].on === false && !XEM_MO);
     if (OFF.length) { const X = window.App; X.COURSES = X.COURSES.filter((c) => !OFF.includes(c.exam)); OFF.forEach((e) => { if (X.PATHS) delete X.PATHS[e]; }); }
     const A = window.App;
     const syl = (id) => (A.SYLLABUS && A.SYLLABUS[id] || []).length;
@@ -164,7 +169,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
         const paras = t.passage.text;
         return { id: t.id, title: t.passage.title, paras, qs: t.qs.slice(0, 3).map((q) => { let para = null; try { para = A.rl.paras(paras, { para: q.para, q: q.p, ex: q.ex }); } catch (e) { /* tự nhận không được */ } const ty = (A.QTYPES || {})[q.t] || {}; return { p: q.p, opts: q.opts, a: q.a, ex: q.ex, type: ty.name || '', tip: ty.tip || '', para }; }) }; })(), brandAccent: A.accentSet('#E11D2A'), icons
     };
-  });
+  }, XEM_MO);
   /* Số đề khách làm thử: đếm lúc CHƯA đăng nhập. Tài khoản demo của app có đủ khóa (23/12/2026) nên đếm bằng nó ra hết mọi đề, web sẽ hứa thừa */
   { const c = await browser.newContext(), k = await c.newPage(); await k.addInitScript(() => sessionStorage.setItem('itts-login', '')); await k.goto(base + '#/'); await k.waitForTimeout(1200);
     const n = await k.evaluate(() => { const A = window.App; return A.auth && A.auth.guest && A.tryCount ? Math.min(...['VSTEP', 'APTIS'].map((ex) => A.tryCount(ex).p)) : null; });
@@ -257,6 +262,7 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
       const p = await ctx.newPage();
       await p.goto(base + '#/'); await choGoi(p); await p.waitForTimeout(800); await vuaSuc(p, base);
       for (const [name, route, act] of SHOTS) {
+        if (data.examsOff.some((e) => name.startsWith(e.toLowerCase() + '-'))) { if (!mob) console.log('  Bỏ qua ảnh', name + ': kỳ thi đang ẩn ở app, giữ ảnh cũ'); continue; }
         if (act === 'mentor') { await mentorShot(mob, path.join(tmp, `${mode}__${name}.png`)); continue; }
         await p.goto('about:blank'); await p.goto(base + route); await choGoi(p); await p.waitForTimeout(1300);
         await p.addStyleTag({ content: HIDE });

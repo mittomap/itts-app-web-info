@@ -1003,7 +1003,8 @@
     },
     {
      "k": "footer.legal",
-     "v": "VSTEP là kỳ thi đánh giá năng lực tiếng Anh theo Khung 6 bậc dùng cho Việt Nam. APTIS là kỳ thi của Hội đồng Anh. {brand} là trung tâm luyện thi, không phải đơn vị tổ chức thi. Bài học và đề trong app do trung tâm soạn theo cấu trúc đề, không phải đề chính thức."
+     "tim": " TOEIC là bài thi của ETS.",
+     "v": ""
     },
     {
      "k": "home.seoTitle",
@@ -1011,35 +1012,19 @@
     },
     {
      "k": "home.seoDesc",
-     "v": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng nên học và học phí. VSTEP, APTIS từ A1 đến B2."
+     "v": "Bạn chọn mục tiêu và ngày thi, app ITTs của The Tutors gợi ý lộ trình, số tháng cần học và học phí. Có đủ các chặng VSTEP, APTIS từ A1 đến B2."
     },
     {
      "k": "home.shareTitle",
      "v": "Cần B1 hay B2? Chọn mục tiêu để xem lộ trình"
     },
     {
-     "k": "home.shareDesc",
-     "v": "Bạn trả lời vài câu để biết cần học mấy tháng, có kịp ngày thi không và học phí bao nhiêu."
-    },
-    {
      "k": "home.ogH",
      "v": "Cần *VSTEP* hay *APTIS*? Xem lộ trình của bạn"
     },
     {
-     "k": "home.eyebrow",
-     "v": "VSTEP, APTIS by {brand}"
-    },
-    {
      "k": "home.h1",
-     "v": "Luyện thi *VSTEP, APTIS* theo mục tiêu và ngày thi của bạn"
-    },
-    {
-     "k": "home.checks.0",
-     "v": "VSTEP, APTIS từ A1 đến B2"
-    },
-    {
-     "k": "sections.dang-ky.trustText",
-     "v": "Lộ trình VSTEP, APTIS do đội ngũ IELTS The Tutors biên soạn."
+     "v": "Luyện thi *VSTEP, APTIS*"
     },
     {
      "k": "faq.1.a",
@@ -1048,6 +1033,46 @@
     {
      "k": "faq.4.q",
      "v": "Tôi nên chọn VSTEP hay APTIS?"
+    },
+    {
+     "k": "policies.list.0.body",
+     "tim": "các gói VSTEP, APTIS, TOEIC và",
+     "v": "các gói VSTEP, APTIS và"
+    },
+    {
+     "k": "policies.list.1.body",
+     "tim": "(VSTEP, APTIS, TOEIC)",
+     "v": "(VSTEP, APTIS)"
+    },
+    {
+     "k": "policies.list.1.body",
+     "tim": "VSTEP, APTIS hoặc TOEIC",
+     "v": "VSTEP hoặc APTIS"
+    },
+    {
+     "k": "policies.list.4.body",
+     "tim": "(VSTEP, APTIS, TOEIC)",
+     "v": "(VSTEP, APTIS)"
+    },
+    {
+     "k": "policies.list.4.body",
+     "tim": " dùng chung một gói, TOEIC là gói khác.",
+     "v": " dùng chung một gói."
+    },
+    {
+     "k": "policies.list.4.body",
+     "tim": " Riêng TOEIC tính từ ngày toàn bộ bài của gói được mở; app báo ngày này.",
+     "v": ""
+    },
+    {
+     "k": "policies.list.5.body",
+     "tim": " // Với gói TOEIC, 3 ngày cũng tính từ ngày app báo gói được mở.",
+     "v": ""
+    },
+    {
+     "k": "policies.list.5.body",
+     "tim": "Gói Phát âm rõ, Nói tự tin và gói TOEIC tính",
+     "v": "Gói Phát âm rõ, Nói tự tin tính"
     }
    ]
   }
@@ -2035,7 +2060,7 @@
    "icon": "chat",
    "tone": "b",
    "h": "Không rõ chỗ nào thì hỏi bé",
-   "p": "Bấm bé ở góc màn hình, gõ câu hỏi. Bé trả lời và mở giúp đúng trang."
+   "p": "Gõ câu hỏi, bé trả lời và mở giúp đúng trang."
   }
  ],
  "mentorCard": {
