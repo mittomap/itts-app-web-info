@@ -45,24 +45,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "buoi-hoc-ngang-0515beb1.mp4",
-    "bia": "buoi-hoc-ngang-0515beb1.webp",
-    "biaNho": "buoi-hoc-ngang-0515beb1-nho.webp",
+    "tep": "buoi-hoc-ngang-a57ae3bd.mp4",
+    "bia": "buoi-hoc-ngang-a57ae3bd.webp",
+    "biaNho": "buoi-hoc-ngang-a57ae3bd-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 44.4,
-    "kb": 3385,
-    "ngay": "2026-12-29"
+    "kb": 3390,
+    "ngay": "2026-12-30"
    },
    "doc": {
-    "tep": "buoi-hoc-doc-a7328181.mp4",
-    "bia": "buoi-hoc-doc-a7328181.webp",
-    "biaNho": "buoi-hoc-doc-a7328181-nho.webp",
+    "tep": "buoi-hoc-doc-92c34ba5.mp4",
+    "bia": "buoi-hoc-doc-92c34ba5.webp",
+    "biaNho": "buoi-hoc-doc-92c34ba5-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 46.4,
-    "kb": 2943,
-    "ngay": "2026-12-29"
+    "kb": 2905,
+    "ngay": "2026-12-30"
    }
   },
   "toeic": {
@@ -77,24 +77,24 @@
     "Làm thử câu TOEIC ngay trên web"
    ],
    "ngang": {
-    "tep": "toeic-ngang-07d82fef.mp4",
-    "bia": "toeic-ngang-07d82fef.webp",
-    "biaNho": "toeic-ngang-07d82fef-nho.webp",
+    "tep": "toeic-ngang-fbcb74e8.mp4",
+    "bia": "toeic-ngang-fbcb74e8.webp",
+    "biaNho": "toeic-ngang-fbcb74e8-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 40.2,
-    "kb": 2323,
-    "ngay": "2026-12-29"
+    "kb": 2337,
+    "ngay": "2026-12-30"
    },
    "doc": {
-    "tep": "toeic-doc-6b766860.mp4",
-    "bia": "toeic-doc-6b766860.webp",
-    "biaNho": "toeic-doc-6b766860-nho.webp",
+    "tep": "toeic-doc-f7ce376d.mp4",
+    "bia": "toeic-doc-f7ce376d.webp",
+    "biaNho": "toeic-doc-f7ce376d-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 44.5,
-    "kb": 3288,
-    "ngay": "2026-12-29"
+    "kb": 3272,
+    "ngay": "2026-12-30"
    }
   },
   "trang-chu": {
@@ -113,24 +113,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-deb5bc00.mp4",
-    "bia": "trang-chu-ngang-deb5bc00.webp",
-    "biaNho": "trang-chu-ngang-deb5bc00-nho.webp",
+    "tep": "trang-chu-ngang-57e7b9fa.mp4",
+    "bia": "trang-chu-ngang-57e7b9fa.webp",
+    "biaNho": "trang-chu-ngang-57e7b9fa-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 64.9,
-    "kb": 5172,
-    "ngay": "2026-12-29"
+    "kb": 5183,
+    "ngay": "2026-12-30"
    },
    "doc": {
-    "tep": "trang-chu-doc-b8f045c8.mp4",
-    "bia": "trang-chu-doc-b8f045c8.webp",
-    "biaNho": "trang-chu-doc-b8f045c8-nho.webp",
+    "tep": "trang-chu-doc-46f58073.mp4",
+    "bia": "trang-chu-doc-46f58073.webp",
+    "biaNho": "trang-chu-doc-46f58073-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 68.3,
-    "kb": 4972,
-    "ngay": "2026-12-29"
+    "kb": 4966,
+    "ngay": "2026-12-30"
    }
   },
   "vstep": {
@@ -211,14 +211,14 @@
     "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "cap-ma-ngang-b03a73a5.mp4",
-    "bia": "cap-ma-ngang-b03a73a5.webp",
-    "biaNho": "cap-ma-ngang-b03a73a5-nho.webp",
+    "tep": "cap-ma-ngang-fbf5ce9a.mp4",
+    "bia": "cap-ma-ngang-fbf5ce9a.webp",
+    "biaNho": "cap-ma-ngang-fbf5ce9a-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 37.8,
-    "kb": 2109,
-    "ngay": "2026-12-29"
+    "kb": 2110,
+    "ngay": "2026-12-30"
    },
    "doc": {
     "tep": "cap-ma-doc-a56b218e.mp4",
@@ -243,28 +243,31 @@
     "Nhập mã, tạo tài khoản, vào học"
    ],
    "ngang": {
-    "tep": "nhan-voucher-ngang-bb8eff03.mp4",
-    "bia": "nhan-voucher-ngang-bb8eff03.webp",
-    "biaNho": "nhan-voucher-ngang-bb8eff03-nho.webp",
+    "tep": "nhan-voucher-ngang-e9dbefe6.mp4",
+    "bia": "nhan-voucher-ngang-e9dbefe6.webp",
+    "biaNho": "nhan-voucher-ngang-e9dbefe6-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 47.5,
-    "kb": 2669,
-    "ngay": "2026-12-29"
+    "kb": 2695,
+    "ngay": "2026-12-30"
    },
    "doc": {
-    "tep": "nhan-voucher-doc-64bee59f.mp4",
-    "bia": "nhan-voucher-doc-64bee59f.webp",
-    "biaNho": "nhan-voucher-doc-64bee59f-nho.webp",
+    "tep": "nhan-voucher-doc-a1b14681.mp4",
+    "bia": "nhan-voucher-doc-a1b14681.webp",
+    "biaNho": "nhan-voucher-doc-a1b14681-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 50.6,
-    "kb": 3349,
-    "ngay": "2026-12-29"
+    "kb": 3357,
+    "ngay": "2026-12-30"
    }
   }
  },
- "loi": [],
+ "loi": [
+  "cảnh lo-trinh (ngang): không tìm được ngày thi để lộ trình mẫu báo Kịp",
+  "cảnh lo-trinh (doc): không tìm được ngày thi để lộ trình mẫu báo Kịp"
+ ],
  "canh": {
   "doc-hieu": {
    "ten": "Đọc hiểu, bấm là thấy đoạn chứa đáp án",
