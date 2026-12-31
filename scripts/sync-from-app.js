@@ -128,7 +128,7 @@ const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = 
       syncedAt: new Date().toISOString(),
       examsOff: OFF,
       /* Meta Pixel dùng chung cho app và web, sửa ở admin app › Cài đặt › Đo lường quảng cáo (RULES.doLuong). Tắt ở app thì web cũng tắt */
-      doLuong: A.RULES && A.RULES.doLuong ? { pixel: A.RULES.doLuong.pixelOn === false ? '' : String(A.RULES.doLuong.pixel || '') } : undefined,
+      doLuong: A.RULES && A.RULES.doLuong ? { pixel: A.RULES.doLuong.pixelOn === false ? '' : String(A.RULES.doLuong.pixel || ''), sdt: A.RULES.doLuong.sdtOn === true } : undefined,
       appVersion: A.VERSION || '',
       courses, practice: count(A.PRACTICE.filter((t) => !tam.has(A.examOf(t)))), mocks,
       formats: Object.fromEntries([...new Set(A.COURSES.map((c) => c.exam))].map((e) => [e, fmt(A[e + '_FORMAT'])])),
