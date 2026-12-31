@@ -1308,7 +1308,7 @@ ${lanEnd(ex)}`;
     setVars(''); policyVars(); PRE = site;
     const BIEN = ['nganHang', 'soTaiKhoan', 'gioMentor', 'phutLuot', 'soLanGoi', 'giayGoi', 'gia1', 'gia1M', 'gia15', 'giaBuoi15', 'giaBuoi15M', 'giaDaHoc5', 'giaHoan15', 'giaDoi', 'thangMax', 'hanMentor'].concat(Object.keys(D.han || {}));
     const policies = { date: NGAY(), bien: Object.fromEntries(BIEN.map((k) => [k, String(VARS[k] == null ? '' : VARS[k])])), pages: POLICIES().map((x) => ({ slug: x.slug, name: x.name, h1: x.h1, html: policyBody(x.body).replace(/href="\.\.\//g, 'href="' + site) })) };
-    /* Chữ chân trang cho app (build.js ghi assets/data/chan-trang.json; app: next/man/nen/ChanTrang.tsx) và trang nhận voucher (tai-tro-dung.js). Đổi mục ở chân trang trên thì đổi cả đây */
+    /* Chữ chân trang cho app (build.js ghi assets/data/chan-trang.json; app: next/man/nen/ChanTrang.tsx). Đổi mục ở chân trang trên thì đổi cả đây */
     const tho = (x) => fill(x).replace(/\*+/g, ''), F0 = C.footer || {};
     const chan = { about: tho(F0.about), legal: tho(F0.legal), biz: tho(F0.biz), colCourses: tho(U('footer.colCourses', 'Khóa học')), colContact: tho(U('footer.colContact', 'Liên hệ')), colPolicy: tho(U('policies.nav', 'Chính sách')),
       exams: EXS.map((x) => ({ ex: x, slug: x.toLowerCase(), name: `${NV[x.toLowerCase()] || 'Luyện thi ' + x} ${MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', ')}` })), policies: POLICIES().map((x) => ({ slug: x.slug, name: tho(x.name) })) };

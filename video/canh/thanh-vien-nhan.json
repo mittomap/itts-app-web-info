@@ -3,7 +3,7 @@
   "vai": "khach",
   "mayChu": [
     {
-      "web": "prog",
+      "action": "mentor_afi_prog",
       "v": {
         "name": "Tài trợ câu lạc bộ",
         "pct": 100,
@@ -22,7 +22,7 @@
       }
     },
     {
-      "web": "nhanh",
+      "action": "mentor_afi_nhanh",
       "v": {
         "tname": "Trường Đại học",
         "cname": "Câu lạc bộ tiếng Anh",
@@ -37,7 +37,7 @@
       }
     },
     {
-      "web": "give",
+      "action": "mentor_afi_give",
       "tok": "@T",
       "prog": "@P",
       "clb": "@K",
@@ -53,14 +53,14 @@
       "noi": "Nhập mã, hoặc *mở link* câu lạc bộ gửi."
     },
     {
-      "go": "#tt-code",
+      "go": "#afi-code",
       "chu": "TV-@C"
     },
     {
       "cho": 0.9
     },
     {
-      "cham": "[data-ttform=code] button[type=submit]",
+      "cham": "[data-afiform=code] button[type=submit]",
       "sau": 0.2
     },
     {
@@ -79,25 +79,11 @@
       "cho": 0.1
     },
     {
-      "noi": "Nhập *số điện thoại* để giữ voucher."
+      "noi": "Bấm *Tạo tài khoản để nhận*."
     },
     {
-      "nhin": "#tt-ph",
-      "ngay": true
-    },
-    {
-      "cho": 0.5
-    },
-    {
-      "go": "#tt-ph",
-      "chu": "0900000123"
-    },
-    {
-      "cham": "[data-ttform=hold] button[type=submit]",
+      "cham": ".afi-vc .btn.b-r",
       "sau": 0.3
-    },
-    {
-      "noi": "App mở ra, bạn *tạo tài khoản*."
     },
     {
       "doi": "#lg-n",
@@ -112,6 +98,9 @@
     {
       "go": "#lg-n",
       "chu": "Nguyễn Minh Anh"
+    },
+    {
+      "js": "(()=>{const i=document.querySelector('#lg-ph');if(i){i.value='0900000123';i.dispatchEvent(new Event('input',{bubbles:true}))}})()"
     },
     {
       "js": "document.querySelectorAll('#lg-pw,#lg-pw2').forEach((i)=>{i.value='12345'})"

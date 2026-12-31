@@ -198,70 +198,6 @@
     "kb": 3538,
     "ngay": "2026-12-30"
    }
-  },
-  "cap-ma": {
-   "ten": "Cấp mã cho thành viên",
-   "o": "Web: trang trưởng nhóm",
-   "cau": [
-    "Nhập mã trưởng nhóm trung tâm gửi bạn.",
-    "Chọn số mã rồi bấm Lấy mã.",
-    "Mã hiện ra, mỗi người một mã.",
-    "Mở voucher, bạn tải ảnh hoặc chép lời nhắn.",
-    "Gửi xong, bạn thấy ai đã kích hoạt.",
-    "Lấy mã, gửi voucher cho thành viên"
-   ],
-   "ngang": {
-    "tep": "cap-ma-ngang-acfc6af6.mp4",
-    "bia": "cap-ma-ngang-acfc6af6.webp",
-    "biaNho": "cap-ma-ngang-acfc6af6-nho.webp",
-    "w": 1600,
-    "h": 900,
-    "dai": 37.8,
-    "kb": 2197,
-    "ngay": "2026-12-30"
-   },
-   "doc": {
-    "tep": "cap-ma-doc-76b83f4b.mp4",
-    "bia": "cap-ma-doc-76b83f4b.webp",
-    "biaNho": "cap-ma-doc-76b83f4b-nho.webp",
-    "w": 1080,
-    "h": 1440,
-    "dai": 37.3,
-    "kb": 2572,
-    "ngay": "2026-12-30"
-   }
-  },
-  "nhan-voucher": {
-   "ten": "Nhận voucher",
-   "o": "Web: trang nhận voucher",
-   "cau": [
-    "Nhập mã, hoặc mở link câu lạc bộ gửi.",
-    "Đây là voucher câu lạc bộ gửi bạn.",
-    "Nhập số điện thoại để giữ voucher.",
-    "App mở ra, bạn tạo tài khoản.",
-    "Khóa đã mở, bạn chọn chặng rồi vào học.",
-    "Nhập mã, tạo tài khoản, vào học"
-   ],
-   "ngang": {
-    "tep": "nhan-voucher-ngang-6eb8d51a.mp4",
-    "bia": "nhan-voucher-ngang-6eb8d51a.webp",
-    "biaNho": "nhan-voucher-ngang-6eb8d51a-nho.webp",
-    "w": 1600,
-    "h": 900,
-    "dai": 47.1,
-    "kb": 2845,
-    "ngay": "2026-12-30"
-   },
-   "doc": {
-    "tep": "nhan-voucher-doc-eac6858e.mp4",
-    "bia": "nhan-voucher-doc-eac6858e.webp",
-    "biaNho": "nhan-voucher-doc-eac6858e-nho.webp",
-    "w": 1080,
-    "h": 1440,
-    "dai": 50.7,
-    "kb": 3461,
-    "ngay": "2026-12-30"
-   }
   }
  },
  "loi": [],
@@ -333,31 +269,11 @@
     "App tính ngay *số tuần* và từng chặng."
    ]
   },
-  "nhom-lay-ma": {
-   "ten": "Tài trợ: trưởng nhóm lấy mã",
-   "cau": [
-    "Nhập *mã trưởng nhóm* trung tâm gửi bạn.",
-    "Chọn số mã rồi bấm *Lấy mã*.",
-    "Mã hiện ra, *mỗi người một mã*.",
-    "Mở voucher, bạn *tải ảnh* hoặc *chép lời nhắn*.",
-    "Gửi xong, bạn thấy *ai đã kích hoạt*."
-   ]
-  },
   "so-cau-sai": {
    "ten": "Sổ câu sai, làm lại câu đã sai",
    "cau": [
     "Câu nào sai, app *ghi vào sổ* kèm giải thích.",
     "Bạn mở sổ ra và *làm lại câu đó*."
-   ]
-  },
-  "thanh-vien-nhan": {
-   "ten": "Tài trợ: thành viên nhận voucher",
-   "cau": [
-    "Nhập mã, hoặc *mở link* câu lạc bộ gửi.",
-    "Đây là *voucher* câu lạc bộ gửi bạn.",
-    "Nhập *số điện thoại* để giữ voucher.",
-    "App mở ra, bạn *tạo tài khoản*.",
-    "Khóa đã mở, bạn *chọn chặng* rồi vào học."
    ]
   },
   "thi-thu-aptis": {
@@ -400,16 +316,8 @@
    "chu": "Làm thử *miễn phí* ngay trên web",
    "phu": ""
   },
-  "cap-ma": {
-   "chu": "Lấy mã, *gửi voucher* cho thành viên",
-   "phu": ""
-  },
   "hoi-mentor": {
    "chu": "Câu nào khó, bạn *hỏi Mentor*",
-   "phu": ""
-  },
-  "nhan-voucher": {
-   "chu": "Nhập mã, tạo tài khoản, *vào học*",
    "phu": ""
   },
   "toeic": {

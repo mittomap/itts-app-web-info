@@ -30,13 +30,13 @@ Trang nào chiếu video nào: Quản trị web › Video giới thiệu. Mặc 
 
 | Khóa | Ý nghĩa |
 |---|---|
-| `ten`, `duong` | Tên cảnh; trang mở đầu của app (`#/lo-trinh`), hoặc trang tài trợ của web: `duong` bắt đầu bằng `/` (`/thanh-vien-dac-biet/truong-nhom`). Bấm từ web sang app thì máy quay tự đi theo (lúc đó app chạy ở `/ITTs-Appweb/`, giống GitHub Pages) |
+| `ten`, `duong` | Tên cảnh; trang mở đầu của app (`#/lo-trinh`) |
 | `vai` | `khach` (chưa đăng nhập) hoặc `hoc-vien` (học viên mẫu) |
 | `trang` | Trang khác của app, vd `admin.html`, `mentor.html`. Bỏ trống là app học viên |
 | `chuanBi` | Việc làm trước khi quay: đoạn JS, đường dẫn `#/...`, hoặc `lo-trinh-vua-suc` |
 | `mo`, `moPhong`, `moVi` | Mở cảnh bằng cận cảnh một chỗ; độ phóng (chỉ khổ ngang); chỗ đó nằm ở mấy phần chiều cao màn (0.3 khi đầu trang có thanh dính che mất) |
 | `gio` | Giờ trong cảnh (mặc định 9 giờ sáng); vd `21` để quay lúc ngoài giờ trực |
-| `mayChu` | Cảnh cần máy chủ (Hỏi Mentor): danh sách lệnh dựng dữ liệu trước khi quay, hoặc `true`. Chạy `mentor.gs` thật trong bộ nhớ (`may-chu.js`), không bao giờ gọi máy chủ thật. `giu: {"T": "tok"}` nhớ một giá trị, chỗ khác viết `@T`; `lap: true` cho lệnh phải nhắc đều (Mentor đang trực). Lệnh có `web` (`{"web": "prog", ...}`) chạy `server/tai-tro.js` thật với Postgres trong bộ nhớ (`may-chu-web.js`), không bao giờ nối database thật; máy mình cần `npm install --no-save @electric-sql/pglite@0.6.4` |
+| `mayChu` | Cảnh cần máy chủ (Hỏi Mentor): danh sách lệnh dựng dữ liệu trước khi quay, hoặc `true`. Chạy `mentor.gs` thật trong bộ nhớ (`may-chu.js`), không bao giờ gọi máy chủ thật. `giu: {"T": "tok"}` nhớ một giá trị, chỗ khác viết `@T`; `lap: true` cho lệnh phải nhắc đều (Mentor đang trực). |
 | `an` | Ẩn thứ che màn (bộ chọn CSS). Thông báo nổi của app đã ẩn sẵn |
 
 Các bước trong `buoc` (bộ chọn viết kiểu Playwright, vd `button:has-text('Bắt đầu thi')`). Thêm `"chi": "ngang"` hoặc `"chi": "doc"` thì bước đó chỉ có ở một khổ:
@@ -86,7 +86,7 @@ App đổi nút, đổi trang làm kịch bản không bấm được: web **gi�
 | `may.js` | Chạy một cảnh. Đồng hồ của trang bị giữ lại, mỗi khung hình nhích đúng 1/30 giây, nên video mượt như nhau trên máy nhanh hay chậm và lần nào cũng ra giống nhau |
 | `san-khau.html` | Khung hình: nền, cửa sổ app (iframe chạy app thật), phụ đề, con trỏ, thẻ kết |
 | `trong-app.js` | Chạy trong app lúc quay: cố định số ngẫu nhiên, đẩy hoạt cảnh và video theo từng khung, ẩn nút quản trị và bé nổi |
-| `may-chu.js`, `may-chu-web.js` | Máy chủ giả cho cảnh Hỏi Mentor; cho cảnh Tài trợ thành viên trên web |
+| `may-chu.js` | Máy chủ giả cho cảnh Hỏi Mentor và tài trợ thành viên (chạy `mentor.gs`, `afi-luat.gs`, `afi.gs` thật của app) |
 | `dung.js` | Dò, quay cảnh đổi, ghép, đưa lên kho |
 | `kich-ban.js`, `luat.js`, `tai.js` | Đọc và kiểm kịch bản; luật phụ đề; tải file từ kho |
 
@@ -101,9 +101,9 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 | Mức | Chỗ | Video | Tình trạng |
 |---|---|---|---|
 | 1 | Web: trang chủ, VSTEP, APTIS, TOEIC, 5 landing | 5 video ở `video/phim/` | Đã có |
-| 2 | Web, trang Tài trợ thành viên | `cap-ma` (trưởng nhóm lấy mã, nút ở form vào trang trưởng nhóm) và `nhan-voucher` (mở link, tạo tài khoản, vào học, nút ở form nhập mã). Nút: `A.xemVideo` trong `assets/tai-tro/xem-video.js` | Đã có |
 | 2 | App: màn mở đầu của khách, Dùng thử như học viên | Cảnh `mo-dau`, `dung-thu`, nằm trong video `trang-chu`. Trong app các màn khách đã có clip cận cảnh riêng (`scripts/clip-khach.js` repo app) nên không gắn thêm nút video | Đã có |
 | Không | App, thanh toán | | Trang đã có khối các bước; app ngân hàng mỗi người một khác, số tiền đổi theo gói nên video dễ nói sai |
+| 2 | App, Tài trợ thành viên | `lay-ma-app` (nút Xem cách cấp mã ở trang trưởng nhóm), `nhan-voucher-app` (nút Xem cách nhận voucher ở trang nhập mã) | Đã có |
 | 2 | App, Hỏi Mentor | `hoi-mentor`: xếp hàng tới lượt được gọi, nhắn câu hỏi và nhận trả lời | Đã có |
 | 3 | App: nộp bài thầy giao, đăng ký thi, lập lộ trình | Mỗi việc một đoạn dưới 25 giây, đặt ngay trang của việc đó | Chưa làm |
 | 3 | Cổng Mentor | Vào ca, nhận câu hỏi, chấm bài | Chưa làm |

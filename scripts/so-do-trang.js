@@ -15,8 +15,6 @@ const TRANG = {
   vstep: ['Giới thiệu', MOI, 'Khóa, cấu trúc đề, học phí VSTEP', 'Trang VSTEP'],
   aptis: ['Giới thiệu', MOI, 'Khóa, cấu trúc đề, học phí APTIS', 'Trang APTIS'],
   toeic: ['Giới thiệu', MOI, 'Khóa, cấu trúc đề, học phí TOEIC', 'Trang TOEIC'],
-  'thanh-vien-dac-biet': ['Tài trợ thành viên (afi)', MOI, 'Người được tài trợ nhập mã, nhận voucher', 'Trang nhận voucher'],
-  'thanh-vien-dac-biet/truong-nhom': ['Tài trợ thành viên (afi)', 'Trưởng nhóm có mã đăng nhập', 'Lấy mã, gửi cho thành viên', 'Trang trưởng nhóm'],
   'thong-tin-doanh-nghiep': ['Chính sách', MOI, 'Tên công ty, mã số thuế, địa chỉ'],
   'dieu-khoan-su-dung': ['Chính sách', MOI, 'Quy định khi dùng app và web'],
   'chinh-sach-bao-mat': ['Chính sách', MOI, 'Thu thập, giữ, xóa thông tin cá nhân'],
@@ -28,7 +26,7 @@ const TRANG = {
   'ban-gia': ['Nội bộ', LINK, 'Bảng giá cho nhóm bán hàng', 'Bảng giá cho sale']
 };
 const KHONG = /^(quan-tri|landing|assets)(\/|$)/; /* quan-tri: ở mục riêng, landing: lấy từ noi-dung.json */
-const AO = ['thanh-vien-dac-biet/truong-nhom']; /* địa chỉ do vercel.json chuyển, không có thư mục riêng */
+const AO = []; /* địa chỉ do vercel.json chuyển, không có thư mục riêng */
 
 /* Đọc danh sách PAGES mà không chạy cả trang quản trị: tên lạ trong đó trả về mảng rỗng, chỉ lấy nhóm, mã, tên */
 function menu(C) {

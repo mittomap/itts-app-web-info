@@ -60,7 +60,7 @@ const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.d
 if (Array.isArray(C.landings)) fs.rmSync(path.join(ROOT, 'landing'), { recursive: true, force: true }); /* chưa có danh sách (bản cũ): giữ nguyên */
 ['vstep', 'aptis', 'toeic'].forEach((k) => { if (!pages[k + '/index.html']) fs.rmSync(path.join(ROOT, k), { recursive: true, force: true }); }); /* kỳ thi đang ẩn: bỏ trang cũ */
 /* Địa chỉ trang của kỳ thi đang ẩn đưa về trang chủ, chuyển TẠM (307) để lúc mở lại máy người xem không nhớ nhầm. Mở lại kỳ thi thì tự gỡ */
-{ const VF = path.join(ROOT, 'vercel.json'), raw = fs.readFileSync(VF, 'utf8'), v = JSON.parse(raw), laAn = (r) => r.permanent === false && /^\/(vstep|aptis|toeic)\/?$/.test(r.source) && r.destination === '/';
+{ const VF = path.join(ROOT, 'vercel.json'), raw = fs.readFileSync(VF, 'utf8'), v = JSON.parse(raw); require('./tai-tro-link.js')(v, C.settings.appUrl); /* link voucher cũ sang app */ const laAn = (r) => r.permanent === false && /^\/(vstep|aptis|toeic)\/?$/.test(r.source) && r.destination === '/';
   const an = ['vstep', 'aptis', 'toeic'].filter((k) => !pages[k + '/index.html']).flatMap((k) => ['/' + k, '/' + k + '/'].map((source) => ({ source, destination: '/', permanent: false })));
   const L = v.redirects.filter((r) => !laAn(r)), i = L.findIndex((r) => /^\/:dir\(/.test(r.source)); L.splice(i < 0 ? L.length : i, 0, ...an); v.redirects = L;
   const next = JSON.stringify(v, null, 2) + '\n'; if (next !== raw) { fs.writeFileSync(VF, next); console.log('  vercel.json: ' + (an.length ? 'địa chỉ kỳ thi đang ẩn về trang chủ: ' + an.map((r) => r.source).join(' ') : 'gỡ chuyển hướng kỳ thi đã mở lại')); } }
@@ -79,8 +79,6 @@ out('assets/data/chan-trang.json', JSON.stringify(chan));
 /* Giá niêm yết đang bán (theo admin app) cho trang bảng giá của sale (ban-gia/xem.js): trang đó chỉ hiện giá này, không chép tay. c1 = cấp 1, c2 = TOEIC */
 out('assets/data/gia-niem-yet.json', JSON.stringify(NOI.giaNiemYet(D, k1, policies.bien)));
 if (D.curricula) out('assets/data/chuong-trinh.json', JSON.stringify(D.curricula.c));
-/* Trang tài trợ thành viên (docs/luong/tai-tro.md) */
-require('./tai-tro-dung.js').dung(C, D, ROOT, out, { chan, lienHe });
 out('.nojekyll', '');
 /* CNAME cho tên miền riêng (GitHub Pages) */
 if (domain) out('CNAME', domain + '\n'); else if (fs.existsSync(path.join(ROOT, 'CNAME'))) fs.unlinkSync(path.join(ROOT, 'CNAME'));
@@ -96,7 +94,7 @@ if (fs.existsSync(vdir)) fs.readdirSync(vdir).filter((f) => /-\d+\.webp$/.test(f
    Dùng giờ commit chứ không dùng giờ dựng để dựng lại không làm đổi file. */
 let builtAt = 0;
 try { builtAt = 1000 * +require('child_process').execSync('git log -1 --format=%ct -- src/noi-dung.json', { cwd: ROOT, encoding: 'utf8' }).trim() || 0; } catch (e) { /* không có git */ }
-out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, phim, phimTin: { canh: phimTin.canh, ket: phimTin.ket }, V, today, small, hashes, builtAt }).replace(/</g, '\\u003c')};\nwindow.TT_DATA=${JSON.stringify(require('./tai-tro-dung.js').data(C, D)).replace(/</g, '\\u003c')};\n`);
+out('quan-tri/du-lieu.js', `window.ITTS_WEB=${JSON.stringify({ C, D, clips, phim, phimTin: { canh: phimTin.canh, ket: phimTin.ket }, V, today, small, hashes, builtAt }).replace(/</g, '\\u003c')};\n`);
 out('quan-tri/render.js', fs.readFileSync(path.join(__dirname, 'render.js'), 'utf8'));
 out('quan-tri/index.html', `<!DOCTYPE html>
 <html lang="vi">
@@ -128,10 +126,9 @@ out('quan-tri/index.html', `<!DOCTYPE html>
 const AD_CSS = (t) => t.replace(/([.#])(?:ad|qtr)(?=[-{\s.,:\[>)~+])/g, '$1qt');
 const AD_JS = (t) => t.replace(/(?<![-\w])ad-(?=[a-z0-9])/g, 'qt-');
 const rd = (f) => fs.readFileSync(path.join(ROOT, 'assets/admin', f), 'utf8');
-/* Tài trợ thành viên dùng chung mã với trang /thanh-vien-dac-biet/ (assets/tai-tro/): hộp thoại, voucher, QR, luật mã (docs/luong/tai-tro.md) */
 const TT = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-out('quan-tri/trang.css', AD_CSS((TT('assets/css/site.css').match(/\/\* o-chon:dau[\s\S]*?o-chon:cuoi \*\//) || [''])[0] /* ô chọn, cùng kiểu với app */ + '\n' + rd('admin.css') + '\n' + rd('web-admin.css') + '\n' + require('./tai-tro-css.js').quanTri() + '\n' + rd('tai-tro.css')));
-out('quan-tri/trang.js', AD_JS(['assets/js/ngat-dong.js', 'assets/js/o-chon.js', 'assets/js/goal-calc.js', 'assets/tai-tro/chung.js', 'assets/tai-tro/qr.js', 'assets/tai-tro/voucher.js'].map(TT).concat(rd('tai-tro.js'), rd('admin.js')).join('\n')));
+out('quan-tri/trang.css', AD_CSS((TT('assets/css/site.css').match(/\/\* o-chon:dau[\s\S]*?o-chon:cuoi \*\//) || [''])[0] /* ô chọn, cùng kiểu với app */ + '\n' + rd('admin.css') + '\n' + rd('web-admin.css')));
+out('quan-tri/trang.js', AD_JS(['assets/js/ngat-dong.js', 'assets/js/o-chon.js', 'assets/js/goal-calc.js'].map(TT).concat(rd('admin.js')).join('\n')));
 ['tai-tro.js', 'tai-tro.css', 'admin.js', 'admin.css', 'web-admin.css'].forEach((f) => { const o = path.join(ROOT, 'quan-tri', f); if (fs.existsSync(o)) fs.unlinkSync(o); });
 console.log('Địa chỉ web:', site, '· Quản trị: đường dẫn bí mật đặt trong Quản trị web (máy dev: /quan-tri/)');
 /* Địa chỉ app (settings.appUrl) là ô DUY NHẤT: trang web tải content-data.js của app (Early bird theo giá đang chạy), nên gốc của địa chỉ app

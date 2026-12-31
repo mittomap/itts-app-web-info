@@ -16,7 +16,7 @@ const CleanCSS = require('clean-css');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(ROOT, process.argv[2] || 'public');
 const PAGES = process.argv.includes('--pages');
-const PUBLIC = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'vstep', 'aptis', 'toeic', ...require('./chinh-sach-ds.js').slugs(), 'landing', require('./tai-tro-dung.js').slugOf(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/noi-dung.json'), 'utf8')))].filter((p) => !/^(vstep|aptis|toeic)$/.test(p) || fs.existsSync(path.join(ROOT, p))); /* kỳ thi app đang ẩn thì không có trang */
+const PUBLIC = ['index.html', '404.html', 'robots.txt', 'sitemap.xml', 'assets', 'vstep', 'aptis', 'toeic', ...require('./chinh-sach-ds.js').slugs(), 'landing'].filter((p) => !/^(vstep|aptis|toeic)$/.test(p) || fs.existsSync(path.join(ROOT, p))); /* kỳ thi app đang ẩn thì không có trang */
 const ADMIN_OUT = path.join(ROOT, 'server', '_admin');
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
