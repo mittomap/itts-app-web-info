@@ -147,3 +147,5 @@ console.log('Địa chỉ web:', site, '· Quản trị: đường dẫn bí m�
     if (next !== raw) { fs.writeFileSync(VF, next); console.log('  vercel.json: CSP script-src cho app ' + origin); }
   }
 }
+/* Sơ đồ trang cho người tra (docs/so-do-trang.md). Lỗi ở đây không được chặn dựng web: so-do-test.js mới là chỗ báo */
+try { fs.writeFileSync(path.join(ROOT, 'docs/so-do-trang.md'), require('./so-do-trang.js').viet()); } catch (e) { console.warn('Sơ đồ trang chưa dựng được: ' + e.message); }
