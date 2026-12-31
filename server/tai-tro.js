@@ -465,7 +465,9 @@ async function chuyen(act, p) {
     if (act === 'xong') { if (!st) return err('action'); await datChuyen(c, 'xong'); return { ok: true }; }
     if (st === 'xong') return err('done'); await datChuyen(c, 'khoa'); const D = await open(c, 'chuyen', ''), S = {}; Object.keys(D.S).filter((x) => !/^(sao_luu|khoa_sheet|cho_nhap|nhap|chuyen)$/.test(x)).forEach((x) => { S[x] = D.S[x]; });
     const L = (await c.query('select (extract(epoch from luc) * 1000)::bigint::text as luc, ai, viec, dot, clb, nhom, ma, ct from web_tt_nhat_ky order by id')).rows.map((x) => ({ luc: +x.luc, ai: x.ai, viec: x.viec, dot: x.dot || '', clb: x.clb || '', nhom: x.nhom || '', ma: x.ma || '', ct: x.ct || null }));
-    return { ok: true, T: D.T, C: D.C, L: D.L, A: D.A, P: D.P, G: D.G, S, logs: L };
+    /* đếm thẳng từ bảng, để app biết nhận đủ */
+    const so = (await c.query(`select (select count(*) from web_tt_truong)::int "T", (select count(*) from web_tt_cau_lac_bo)::int "C", (select count(*) from web_tt_truong_nhom)::int "L", (select count(*) from web_tt_phan_cong)::int "A", (select count(*) from web_tt_dot)::int "P", (select count(*) from web_tt_ma)::int "G", (select count(*) from web_tt_nhat_ky)::int logs`)).rows[0];
+    return { ok: true, T: D.T, C: D.C, L: D.L, A: D.A, P: D.P, G: D.G, S, logs: L, so };
   }, true);
 }
 async function sangApp(act, p) {
@@ -479,9 +481,9 @@ const PUB = /^(ping|look|hold|act|paid|check|me|give|drop|sent|doi|goso|vid|vidd
 async function congKhai(p, ip) {
   const act = String(p.action || p.act || '').replace(/^mentor_afi_/, ''), now = Date.now();
   if (/^(xuat|thoi|xong)$/.test(act)) return chuyen(act, p);
-  if (await chuyenOf({ query: db.q }) === 'xong') return PUB.test(act) ? sangApp(act, p) : err('moved');
+  if (await chuyenOf({ query: db.q }) === 'xong') return !PUB.test(act) ? err('moved') : p.qua === '1' ? err('net') /* app cũng chưa giữ mã: dừng, không gọi vòng */ : sangApp(act, p);
   if (act === 'nhap') return nhap(p);
-  if (act === 'quen') { const k = (await cfg(['khoa_sheet'])).khoa_sheet, ph = phoneOf(p.phone); if (!k || k !== sha(String(p.k || '')) || !ph) return err('action'); await locked((c) => c.query(`update web_tt_ma set data = data || '{"pk":"","pf":0}' where sdt = $1`, [ph])); return { ok: true }; }
+  if (act === 'quen') { const k = (await cfg(['khoa_sheet'])).khoa_sheet, ph = phoneOf(p.phone); if (!k || k !== sha(String(p.k || '')) || !ph) return err('action'); return locked(async (c) => { await c.query(`update web_tt_ma set data = data || '{"pk":"","pf":0}' where sdt = $1`, [ph]); return { ok: true }; }); }
   if (!PUB.test(act)) return err(ADM.test(act) ? 'moved' : 'action');
   if (!(await prepare(now))) return err('old');
   if (act === 'ping') { const s = await cfg(['nhap', ...SEEDS]);
