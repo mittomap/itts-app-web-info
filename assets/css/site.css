@@ -567,6 +567,7 @@ video.clip{display:block;width:100%;height:auto;background:#fff}
 .ldf>.muted{font-size:14.5px;margin-top:-8px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink2);cursor:pointer}
 .agree input{accent-color:var(--ac);width:18px;height:18px;flex:none;margin-top:2px}
+.agree-qc{margin-top:-4px;font-size:12.5px;color:var(--mute)}
 .ldf button[type=submit]{width:100%}
 .ldf button[type=submit][disabled]{opacity:.6}
 .ld-done{position:absolute;inset:0;border-radius:inherit;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px}

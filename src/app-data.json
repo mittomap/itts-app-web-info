@@ -1,8 +1,11 @@
 {
- "syncedAt": "2026-12-31T06:01:31.683Z",
+ "syncedAt": "2026-12-31T08:11:44.804Z",
  "examsOff": [
   "TOEIC"
  ],
+ "doLuong": {
+  "pixel": "1229117753094846"
+ },
  "appVersion": "",
  "courses": [
   {
@@ -6043,6 +6046,7 @@
      "id": "len-bac",
      "on": true,
      "icon": "chart",
+     "mau": "#1D4ED8",
      "name": "Lên một bậc",
      "need": "Cần cao hơn một bậc so với hiện tại | [TOEIC] Cần tăng một mốc điểm",
      "mentor": false,
@@ -6059,6 +6063,7 @@
      "id": "ky-nang",
      "on": true,
      "icon": "wrench",
+     "mau": "#C2410C",
      "name": "Chữa kỹ năng yếu",
      "need": "Yếu một trong bốn kỹ năng | [TOEIC] Yếu Nghe hoặc Đọc",
      "mentor": true,
@@ -6075,6 +6080,7 @@
      "id": "cham-chua",
      "on": true,
      "icon": "pen",
+     "mau": "#7C3AED",
      "name": "Chấm chữa bài",
      "need": "Đã làm bài, cần người chữa",
      "mentor": true,
@@ -6092,6 +6098,7 @@
      "id": "thi-noi",
      "on": true,
      "icon": "mic",
+     "mau": "#BE185D",
      "name": "Thi thử Nói",
      "need": "Sắp thi, muốn quen phòng thi",
      "mentor": true,
@@ -6108,6 +6115,7 @@
      "id": "phat-am",
      "on": true,
      "icon": "volume",
+     "mau": "#0F766E",
      "name": "Phát âm rõ",
      "need": "Người nghe hay hỏi lại",
      "mentor": true,
@@ -6124,6 +6132,7 @@
      "id": "noi-tu-tin",
      "on": true,
      "icon": "smile",
+     "mau": "#A16207",
      "name": "Nói tự tin",
      "need": "Biết từ mà không dám nói",
      "mentor": true,
@@ -6140,6 +6149,7 @@
      "id": "nuoc-rut",
      "on": true,
      "icon": "timer",
+     "mau": "#0369A1",
      "name": "Ôn nước rút",
      "need": "Còn 2 đến 4 tuần là thi",
      "mentor": false,
@@ -6155,6 +6165,7 @@
      "id": "lay-goc",
      "on": true,
      "icon": "layers",
+     "mau": "#4D7C0F",
      "name": "Lấy lại gốc",
      "need": "Mất gốc, cần học lại từ đầu",
      "mentor": true,
@@ -7069,7 +7080,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "d388ac0f2c14ffce12a734b6e41cad68d79446a6",
+ "appCommit": "5a60f994c082dbb5685110652b34ab99552a0ca0",
  "xuatGoc": "https://app.thetutors.edu.vn/",
  "xuatBan": 6
 }

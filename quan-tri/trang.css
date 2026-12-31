@@ -15,21 +15,22 @@ select:disabled{cursor:default}
 /* o-chon:cuoi */
 /* Trang quản trị: dùng chung màu và font với app (app.css), bố cục riêng tiền tố qtr- (không dùng ad-: tiện ích chặn quảng cáo ẩn, docs/10 mục 15) */
 body.qt{background:var(--bg)}
-#admin{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
+#admin{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
 #admin>.mp-login{grid-column:1/-1}
 /* Sidebar cùng kiểu app học viên (.side, .nav-a trong app.css): cùng bề rộng, logo, cỡ dòng, bo góc, màu mục đang chọn và khi rê chuột.
-   Riêng admin có nhóm thu gọn (nhiều trang hơn app), dòng con thấp hơn một chút để menu không phải cuộn trên laptop. */
+   Riêng admin có nhóm thu gọn (nhiều trang hơn app), chiều cao dòng theo thang chung bên dưới. */
 .qt-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;display:flex;flex-direction:column}
 .qt-brand{display:flex;align-items:center;justify-content:center;padding:4px 6px;margin:0 0 10px;text-decoration:none;color:var(--ink);border-radius:14px}
 .qt-brand img{display:block;width:100%;max-width:156px;height:auto}.qt-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
-.qt-g{margin-top:2px}.qt-g0{margin-bottom:6px}
-.qt-gh{display:flex;align-items:center;gap:12px;width:100%;min-height:38px;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);padding:0 14px;border-radius:12px;text-align:left}
+/* Giãn cách: thang chung --nav-* ở app.css (docs/10 mục 88); số sau dấu phẩy dùng cho Quản trị web, nơi không nạp app.css */
+.qt-side>nav{display:flex;flex-direction:column;gap:var(--nav-g,4px)}.qt-g0{display:flex;flex-direction:column;gap:var(--nav-g,4px)}.qt-g.open:not(:last-child){margin-bottom:calc(var(--nav-gn,8px) - var(--nav-g,4px))}
+.qt-gh{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--nav-cha,40px);border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);padding:0 14px;border-radius:12px;text-align:left}
 .qt-gh:hover{background:var(--soft)}.qt-gh svg{flex:none;color:currentColor}.qt-g.open>.qt-gh{font-weight:600;color:var(--ink)}.qt-gh span{flex:1}
 .qt-gh>svg:last-child{transition:transform .15s}.qt-g.open>.qt-gh>svg:last-child{transform:rotate(90deg)}
 .qt-g:not(.open)>.qt-gi{display:none}
-.qt-gi{padding:0 0 4px 4px;margin-left:22px;border-left:1px solid var(--line)}
-.qt-gi .qt-ni{min-height:30px;padding:0 6px 0 8px;gap:8px;font-size:14px;border-radius:10px}.qt-gi .qt-ni>svg:first-child{width:16px;height:16px}
-.qt-ni{display:flex;align-items:center;gap:12px;min-height:38px;padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
+.qt-gi{display:flex;flex-direction:column;gap:var(--nav-gc,2px);margin-top:var(--nav-gc,2px);padding-left:9px;margin-left:19px;border-left:1px solid var(--line)}
+.qt-gi .qt-ni{min-height:var(--nav-con,34px);gap:8px;font-size:14px;border-radius:10px}.qt-gi .qt-ni>svg:first-child{width:16px;height:16px}
+.qt-ni{display:flex;align-items:center;gap:12px;min-height:var(--nav-cha,40px);padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
 button.qt-ni{border:0;background:none;font-family:inherit;text-align:left;cursor:pointer}
 .qt-ni svg{flex:none;color:currentColor}.qt-ni span{flex:1}
 .qt-ni:hover{background:var(--soft)}
@@ -39,6 +40,8 @@ button.qt-ni{border:0;background:none;font-family:inherit;text-align:left;cursor
 .qt-main{min-width:0;display:flex;flex-direction:column}
 .qt-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .qt-top .qt-menu{display:none}
+/* Nút trên thanh đầu trang quản trị, Cổng Mentor: cùng bộ số với app (app.css, --nh; docs/10 mục 87) */
+.qt-top .qt-btn{padding:0 12px;gap:6px;font-weight:700;border-width:1px;flex:none}.qt-top .qt-btn svg{width:18px;height:18px;flex:none}.qt-top .qt-btn+.qt-btn,.qt-top .qt-btn+.cc-menu,.qt-top .cc-menu+.qt-btn{margin-left:-4px}
 .qt-search{flex:1;max-width:560px;display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;color:var(--faint)}
 .qt-search:focus-within{border-color:var(--red)}
 .qt-search input{flex:1;border:0;background:none;height:40px;outline:none;color:var(--ink);font-size:14.5px}
@@ -149,7 +152,7 @@ code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:13px}
   .qt-save{padding:10px 16px}
 }
 @media (max-width:640px){
-  .qt-top{flex-wrap:wrap;gap:8px}.qt-top .qt-search{order:9;flex:1 0 100%;max-width:none}.qt-top .qt-menu{margin-right:auto}.qt-s-w{display:none}.qt-top [data-tour-open]{position:relative}.qt-top [data-tour-open] .qt-dot{position:absolute;top:6px;right:6px}.qt-ch{flex-wrap:wrap}.qt-ch h2{flex:1 1 auto}.qt-top .qt-out{display:none}.qt-top .qt-btn.pri{padding:0 12px;font-size:13px}
+  .qt-top{flex-wrap:wrap;gap:8px}.qt-top .qt-btn.qt-btn,.qt-top .cc-menu.cc-menu{margin-left:0}.qt-top .qt-search{order:9;flex:1 0 100%;max-width:none}.qt-top .qt-menu{margin-right:auto}.qt-s-w{display:none}.qt-top [data-tour-open]{position:relative}.qt-top [data-tour-open] .qt-dot{position:absolute;top:6px;right:6px}.qt-ch{flex-wrap:wrap}.qt-ch h2{flex:1 1 auto}.qt-top .qt-out{display:none}.qt-top .qt-btn.pri{padding:0 12px;font-size:13px}
   .qt-top .qt-btn.ghost{padding:0 10px;font-size:0;gap:0}.qt-top .qt-btn.ghost svg{width:18px;height:18px}
   .qt-ph h1{font-size:20px}
   .qt-save{flex-direction:column;align-items:stretch;gap:8px}.qt-save span{white-space:normal;font-size:13px}.qt-save>div>.qt-btn{flex:1}
@@ -327,7 +330,7 @@ body.qt-embed .qt-content{padding:12px 14px 80px;max-width:none}
 .pw-eye:focus-visible{outline:2px solid var(--red);outline-offset:1px}
 .qt-gh>svg:first-child,.qt-g0 .qt-ni>svg:first-child{width:20px;height:20px}
 .qt-gh,.qt-ni{padding-left:10px;padding-right:10px;gap:10px}.qt-gh>span,.qt-ni>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.qt-gi .qt-ni{padding:0 10px}
+.qt-gi .qt-ni{padding:0 6px 0 10px}
 /* Điều hành buổi kiểu bảng điều khiển: màn Vào trực (chưa trực) và thanh trên khi đang trực */.mqc-sub b{color:var(--ink)}
 /* Dòng báo ca trực tự kết thúc (dùng lại .exp-note warn của app): chỉ nền nhạt, không viền màu (docs/10) */
 .mqc-autoend .exp-ic{display:flex}

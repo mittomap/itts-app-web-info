@@ -23,6 +23,7 @@ Mục mới trong Quản trị web: một dòng trong danh sách `{ g: ..., id: 
 |---|---|
 | Tài trợ thành viên (đã về app, chỉ đưa tiếp yêu cầu cũ) | `server/tai-tro.js`, `docs/luong/tai-tro.md` |
 | Lưu form, đăng nhập, tài khoản, xuất bản, Yêu cầu tư vấn (bảng `web_leads`) | `server/app.js`; bảng mới: thêm `server/migrations/00N_*.sql` (tên bảng bắt buộc tiền tố `web_`), thêm tên vào `LEAK` trong `scripts/dong-goi.js`, cập nhật bảng trong README mục "Máy chủ API" |
+| Gửi sự kiện cho Facebook từ máy chủ (Conversions API) | `server/meta.js`, `fbLead`, `fbBao` trong `server/app.js`; docs/do-luong.md |
 | Menu và trang của Quản trị web | `assets/admin/admin.js` (`web-admin.css` cho kiểu riêng; hình và màu từng nhóm menu: `GIC`, `GMAU`, mỗi nhóm một màu, mục con lấy màu nhóm, hình ở `icon` không trùng trong cùng nhóm; docs/10 mục 67 repo app) |
 
 ## Docs
