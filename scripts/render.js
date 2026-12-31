@@ -47,6 +47,10 @@
     env = env || {};
     /* Kỳ thi app đang ẩn (admin app › Kỳ thi › Hiện trên app, trang bán; dữ liệu D.examsOff do sync-from-app.js ghi): không có trang, thẻ, giá, lựa chọn.
        Chữ dùng chung còn nhắc kỳ thi đó thì đổi theo exams.<kỳ thi>.offText = [{ k: đường dẫn chữ, v: câu thay khi ẩn, tim: chỉ thay đúng đoạn này (bài dài như chính sách), trống là thay cả câu }], sửa ở Quản trị web */
+    /* Mã Meta Pixel: một nguồn ở admin app (Cài đặt › Đo lường quảng cáo), sync-from-app.js chép sang. Chưa có dữ liệu thì theo ô cũ của web */
+    const pxId = () => { const v = String((D.doLuong ? D.doLuong.pixel : (C.analytics || {}).metaPixel) || '').trim(); return /^\d{5,20}$/.test(v) ? v : ''; };
+    /* Ô riêng, không bắt buộc, để trống sẵn: cho gửi số điện thoại đã băm sang Facebook (server/meta.js). Không có Pixel thì không hỏi */
+    const qcO = (L) => (pxId() ? `<label class="agree agree-qc"><input type="checkbox" name="qc"> <span${K('leadForm.qc')}>${T(L.qc || 'Đồng ý gửi số điện thoại đã mã hóa cho Facebook để đo quảng cáo. Không bắt buộc, từ 16 tuổi.')}</span></label>` : '');
     const XOFF = D.examsOff || [];
     if (XOFF.length) { C = JSON.parse(JSON.stringify(C));
       XOFF.forEach((e) => (((C.exams || {})[e] || {}).offText || []).forEach((x) => { const ks = String((x || {}).k || '').split('.'), last = ks.pop(), o = ks.reduce((a, k) => (a == null ? a : a[k]), C); if (!o || typeof o !== 'object' || !last) return; const cu = o[last]; if (!x.tim) o[last] = x.v || ''; else if (typeof cu === 'string') o[last] = cu.split(x.tim).join(x.v || ''); })); }
@@ -514,7 +518,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   ${o.lean || slim ? '' : `<div class="field"><label for="ld-note">${UT('leadForm.noteLabel', 'Ghi chú')} <small class="muted"${K('leadForm.optional')}>${T(U('leadForm.optional', '(không bắt buộc)'))}</small></label><textarea id="ld-note" name="note" rows="3" maxlength="600" placeholder="${P(L.notePlaceholder)}"></textarea></div>`}
   <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
   ${L.studentLabel !== '' && !o.lean && !slim ? `<label class="agree"><input type="checkbox" name="student"> <span${K('leadForm.studentLabel')}>${T(L.studentLabel || 'Tôi đang là học viên The Tutors')}</span></label>` : ''}
-  <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>
+  <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>${qcO(L)}
   <p class="er-msg" data-ld="err" hidden></p>
   <button type="submit" class="btn b-f">${ic('check', 18)}<span${K('leadForm.btn')}>${T(L.btn)}</span></button>
   <a class="btn b-o zl ld-ask" href="${zalo}" target="_blank" rel="noopener" data-pop=""${ex ? ` data-exam="${ex}"` : ''}>${ic('zalo', 18)}${UT('leadForm.askZalo', 'Hoặc nhắn Zalo ngay')}</a>
@@ -603,7 +607,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     <div class="field lp-note-f"><label for="lp-note"><span${K('leadPop.noteLabel')}>${T(Q.noteLabel || 'Ghi chú hoặc câu hỏi')}</span> <small class="muted"${K('leadForm.optional')}>${T(U('leadForm.optional', '(không bắt buộc)'))}</small></label><input id="lp-note" name="note" maxlength="600" placeholder="${esc(cs('notePh') || 'Ví dụ: tháng 3 thi, cần B1')}"></div>
     <input type="text" name="website" class="vh" tabindex="-1" autocomplete="off" aria-hidden="true">
     ${L.studentLabel !== '' ? `<label class="agree agree-st"><input type="checkbox" name="student"> <span${K('leadForm.studentLabel')}>${T(L.studentLabel || 'Tôi đang là học viên The Tutors')}</span></label>` : ''}
-    <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>
+    <label class="agree"><input type="checkbox" name="agree" required> <span${K('leadForm.agree')}>${T(L.agree)}</span></label>${qcO(L)}
     <p class="lp-hold" data-lp-hold hidden>${ic('clock', 14)}<span data-eb-f="hold"></span></p>
     ${launchNote()}
     <div class="lp-foot">
@@ -785,7 +789,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       ...[['#hoc-cung-mentor', 'mentor', 'mentor'], ['#giao-vien-1-1', 'teacher', 'gv']].filter((x) => tutorOf(EXS).some((e) => (x[2] === 'gv' ? K1.k1Goi(BAN.tutor, e, 'gv').length : K1.k1Cach(BAN.tutor, { ex: e, ai: 'mentor' }, k1Opt([e])).length))).map((x) => [x[0], NV[x[1]], null, 'nav.' + x[1], 'hoc-phi']), ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
     /* Mã đo lường chỉ nhận đúng dạng của từng hãng: dán nhầm, dán cả đoạn mã thì bỏ qua, không để chữ lạ lọt vào thẻ script của mọi trang */
     const okId = (v, re) => { v = String(v || '').trim(); return re.test(v) ? v : ''; }, A0 = C.analytics || {};
-    const A = Object.assign({}, A0, { ga4: okId(A0.ga4, /^G-[A-Z0-9]+$/i), googleAds: okId(A0.googleAds, /^AW-\d+$/i), googleAdsLead: okId(A0.googleAdsLead, /^AW-\d+\/[\w-]+$/i), metaPixel: okId(A0.metaPixel, /^\d{5,20}$/), tiktokPixel: okId(A0.tiktokPixel, /^[A-Z0-9]{8,40}$/i) });
+    const A = Object.assign({}, A0, { ga4: okId(A0.ga4, /^G-[A-Z0-9]+$/i), googleAds: okId(A0.googleAds, /^AW-\d+$/i), googleAdsLead: okId(A0.googleAdsLead, /^AW-\d+\/[\w-]+$/i), metaPixel: pxId(), tiktokPixel: okId(A0.tiktokPixel, /^[A-Z0-9]{8,40}$/i) });
     /* Google Tag Manager (Quản trị web › Đo lường quảng cáo): đoạn mã chuẩn của GTM ở đầu <head>, khung noscript ngay sau <body> */
     const gtmId = () => { const m = String(A.gtm || '').match(/GTM-[A-Z0-9]+/i); return m ? m[0].toUpperCase() : ''; };
     const gtmBody = () => gtmId() && !env.edit ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId()}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>\n` : '';
@@ -795,11 +799,13 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
     const analytics = () => {
       let s = '';
       /* Đồng ý cookie (Luật BVDLCN 2025: phải có đồng ý trước khi đo lường bằng cookie). Google Consent Mode: mặc định từ chối, chỉ bật khi người xem bấm Đồng ý ở thanh cookie (site.js, khóa localStorage 'itts-ck' = y/n) */
-      if (gtmId() || A.ga4 || A.googleAds || A.metaPixel || A.tiktokPixel) s += `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c='';try{c=localStorage.getItem('itts-ck')||''}catch(e){}window.ITTS_CK=c;var g=c==='y'?'granted':'denied';gtag('consent','default',{analytics_storage:g,ad_storage:g,ad_user_data:g,ad_personalization:g,wait_for_update:500})})();</script>`;
+      if (gtmId() || A.ga4 || A.googleAds || A.metaPixel || A.tiktokPixel) s += `<script>window.dataLayer=window.dataLayer||[];dataLayer.push({site:'web'});function gtag(){dataLayer.push(arguments)}(function(){var c='';try{c=localStorage.getItem('itts-ck')||''}catch(e){}c=c||(document.cookie.match(/(?:^|; )itts-ck=([yn])/)||[])[1]||'';window.ITTS_CK=c;var g=c==='y'?'granted':'denied';gtag('consent','default',{analytics_storage:g,ad_storage:g,ad_user_data:g,ad_personalization:g,wait_for_update:500})})();</script>`;
       if (gtmId()) s += `<script>window.ITTS_GTM=1;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId()}');</script>`;
       const gtagIds = [A.ga4, A.googleAds].filter(Boolean);
       if (gtagIds.length) s += `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(gtagIds[0])}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${gtagIds.map((id) => `gtag('config','${esc(id)}');`).join('')}window.ITTS_ADS_LEAD=${JSON.stringify(A.googleAdsLead || '')};</script>`;
-      if (A.metaPixel) s += `<script>if(window.ITTS_CK==='y')!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${esc(A.metaPixel)}');fbq('track','PageView');</script>`;
+      /* Meta Pixel chỉ tải khi đã đồng ý cookie: lúc mở trang (đã đồng ý từ trước) hoặc ngay khi bấm Đồng ý (site.js gọi ITTS_FB). autoConfig tắt: không tự gửi chữ trên nút, nội dung trang.
+         disablePushState: popup của web đẩy mục lịch sử, không tính là một lượt xem trang */
+      if (A.metaPixel) s += `<script>window.ITTS_PX='${esc(A.metaPixel)}';window.ITTS_FB=function(){if(window.fbq)return;!function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq.disablePushState=true;fbq('set','autoConfig',false,'${esc(A.metaPixel)}');fbq('init','${esc(A.metaPixel)}');fbq('track','PageView')};if(window.ITTS_CK==='y')ITTS_FB();</script>`;
       if (A.tiktokPixel) s += `<script>if(window.ITTS_CK==='y')!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=n,ttq._t=ttq._t||{},ttq._t[e]=+new Date;var o=d.createElement("script");o.type="text/javascript",o.async=!0,o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('${esc(A.tiktokPixel)}');ttq.page()}(window,document,'ttq');</script>`;
       return env.edit ? '' : s; /* xem trước trong quản trị không gắn mã đo lường */
     };

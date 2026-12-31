@@ -55,7 +55,11 @@
   /* Tên sự kiện đo lường (bảng đầy đủ: docs/do-luong.md): gửi form thành công = generate_lead (sự kiện chính, chuyển đổi quảng cáo);
      Zalo, gọi, Messenger, fanpage, gửi lộ trình = contact (Zalo chỉ tính khi bấm nút mở Zalo thật); mở khung tóm tắt tư vấn = consult_open; mở app = select_content; học thử = try_demo (không tính là liên hệ); mở Chi tiết khóa = view_item */
   var EVN = function (kind) { return kind === 'lead' ? 'generate_lead' : kind === 'app' ? 'select_content' : kind === 'try' ? 'try_demo' : kind === 'course' ? 'view_item' : kind === 'tuvan' ? 'consult_open' : 'contact'; };
-  var track = function (kind, label) {
+  /* Meta: trình duyệt (Pixel) và máy chủ (Conversions API, server/meta.js) gửi cùng một mã sự kiện để Facebook gộp làm một, không đếm đôi. Chỉ khi đã đồng ý cookie */
+  var fbId = function () { return window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); };
+  var fbKem = function (id) { var ck = window.ITTS_CK === 'y', c = function (k) { return ck ? (document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)')) || [])[1] || '' : ''; }; return { id: id, px: window.ITTS_PX || '', url: location.href.split('#')[0], ck: ck ? 1 : 0, fbp: c('_fbp'), fbc: c('_fbc') }; };
+  var fbMay = function (id, label) { try { if (window.ITTS_PX && window.ITTS_CK === 'y' && /(^|\.)thetutors\.edu\.vn$/.test(location.hostname)) fetch('/api/do-luong-fb', { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json', 'x-itts': '1' }, body: JSON.stringify(Object.assign({ ev: 'Contact', ten: label }, fbKem(id))) }).catch(function () {}); } catch (e) { /* không chặn thao tác */ } };
+  var track = function (kind, label, id) {
     try {
       var ev = EVN(kind), base = { method: label, channel: kind, page_path: location.pathname };
       if (document.body.dataset.landing) base.landing_variant = document.body.dataset.landing.replace(/^landing-/, ''); /* so hiệu quả từng landing */
@@ -65,7 +69,8 @@
       if (window.gtag && kind === 'lead' && window.ITTS_ADS_LEAD) gtag('event', 'conversion', { send_to: window.ITTS_ADS_LEAD }); /* chỉ có khi điền Nhãn chuyển đổi Google Ads; gửi riêng cho Ads nên không đếm đôi GA4 */
       /* Có Google Tag Manager thì đẩy sự kiện vào dataLayer để GTM bắt (trigger Custom Event cùng tên) */
       if (window.ITTS_GTM) (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev }, base, UTM));
-      if (window.fbq) fbq('track', ev === 'generate_lead' ? 'Lead' : ev === 'contact' ? 'Contact' : 'ViewContent', { content_name: label });
+      if (window.fbq) fbq('track', ev === 'generate_lead' ? 'Lead' : ev === 'contact' ? 'Contact' : 'ViewContent', { content_name: label }, { eventID: id = id || fbId() });
+      if (ev === 'contact') fbMay(id || fbId(), label);
       if (window.ttq) ttq.track(ev === 'generate_lead' ? 'SubmitForm' : ev === 'contact' ? 'Contact' : 'ViewContent', { content_name: label });
     } catch (err) { /* không chặn thao tác */ }
   };
@@ -78,7 +83,9 @@
   /* Hàng menu máy tính không đủ chỗ (chữ dài, phóng to chữ) thì chuyển sang nút menu, không để chữ xuống dòng hay tràn */
   (function () {
     var w = $('.top .wrap'), n = $('.top .nav'), raf = 0; if (!w || !n) return;
-    var fit = function () { raf = 0; html.classList.remove('nav-min'); if (n.offsetWidth && w.scrollWidth > w.clientWidth + 1) html.classList.add('nav-min'); };
+    var fit = function () { raf = 0; html.classList.remove('nav-min'); if (!n.offsetWidth) return; /* scrollWidth không thấy phần lấn vào lề phải, nên đo mép nút cuối với mép nội dung */
+      var r = 0; [].forEach.call(w.children, function (e) { var b = e.getBoundingClientRect(); if (b.width) r = Math.max(r, b.right); });
+      if (r > w.getBoundingClientRect().right - parseFloat(getComputedStyle(w).paddingRight) * (+html.style.zoom || 1) + 3) html.classList.add('nav-min'); };
     fit(); window.addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(fit); });
   })();
@@ -1317,14 +1324,15 @@
       var owned = lp && lp.leadOwn && lp.leadOwn() ? ' Đã có khóa lẻ, muốn nâng lên Trọn bộ.' : '';
       var sig = [phone, plan, lpTv ? 'tv' : '', g('note'), g('student') ? 'hv' : ''].join('|');
       try { if (sessionStorage.getItem('itts-sent') === sig) return fail(lp ? lp.leadTx.sent : fx('sentAgain', 'Bạn gửi rồi, trung tâm sẽ sớm liên hệ.')); } catch (x) {}
-      var data = Object.assign({ plan: plan, promo: lc && lc.code ? lc.code : '', kind: lp ? (lpTv ? ($('.lp-slim', lp) ? 'Tư vấn (form gọn)' : 'Tư vấn trước') : 'Đăng ký gói') : (f.dataset.src ? 'Form ' + f.dataset.src : 'Form cuối trang'), course: g('course'), name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), when: g('when'), note: (g('student') ? 'Đang là học viên The Tutors. ' : '') + (!lp && zlLast && zlLast().length ? zlSay(zlLast()).map(zlCap).join(' ') + ' ' : '') + (plan ? 'Muốn đăng ký: ' + plan + '.' + owned + held + ' ' : '') + (lp && lp.leadNote && lp.leadNote() ? 'Lộ trình đã chọn: ' + lp.leadNote() + ' ' : '') + g('note'), months: lc && lc.months ? lc.months + ' tháng' : '', price: lc ? (lc.own && !lc.eb ? 'Trả phần chênh lệch' : Math.round(lc.price)) : '', discount: lc ? [lc.eb && EB ? EB.label + ' (giảm ' + vndJ0(lc.base - lc.price - (lc.off || 0)) + ')' : '', lc.off ? 'Mã ' + lc.code + ' (giảm ' + vndJ0(lc.off) + ')' : ''].filter(Boolean).join(', ') : '', promoBad: lp && lp.leadCodeBad ? lp.leadCodeBad() : '', owned: lp && lp.leadOwn && lp.leadOwn() && lc ? 'Có' : '', student: g('student') ? 'Có' : '', timeVN: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }), page: location.pathname, button: trig, source: UTM.utm_source || UTM.ref || '', time: new Date().toISOString() }, UTM);
-      var done = function (sel, real) {
+      var data = Object.assign({ plan: plan, promo: lc && lc.code ? lc.code : '', kind: lp ? (lpTv ? ($('.lp-slim', lp) ? 'Tư vấn (form gọn)' : 'Tư vấn trước') : 'Đăng ký gói') : (f.dataset.src ? 'Form ' + f.dataset.src : 'Form cuối trang'), course: g('course'), name: g('name'), phone: phone, exam: g('exam'), goal: g('goal'), when: g('when'), note: (g('student') ? 'Đang là học viên The Tutors. ' : '') + (!lp && zlLast && zlLast().length ? zlSay(zlLast()).map(zlCap).join(' ') + ' ' : '') + (plan ? 'Muốn đăng ký: ' + plan + '.' + owned + held + ' ' : '') + (lp && lp.leadNote && lp.leadNote() ? 'Lộ trình đã chọn: ' + lp.leadNote() + ' ' : '') + g('note'), months: lc && lc.months ? lc.months + ' tháng' : '', price: lc ? (lc.own && !lc.eb ? 'Trả phần chênh lệch' : Math.round(lc.price)) : '', discount: lc ? [lc.eb && EB ? EB.label + ' (giảm ' + vndJ0(lc.base - lc.price - (lc.off || 0)) + ')' : '', lc.off ? 'Mã ' + lc.code + ' (giảm ' + vndJ0(lc.off) + ')' : ''].filter(Boolean).join(', ') : '', promoBad: lp && lp.leadCodeBad ? lp.leadCodeBad() : '', owned: lp && lp.leadOwn && lp.leadOwn() && lc ? 'Có' : '', student: g('student') ? 'Có' : '', qc: g('qc') ? 'Có' : '', timeVN: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false }), page: location.pathname, button: trig, source: UTM.utm_source || UTM.ref || '', time: new Date().toISOString() }, UTM);
+      var fb0 = fbId(), done = function (sel, real) {
         if (real) try { sessionStorage.setItem('itts-sent', sig); } catch (x) {} /* chỉ nhớ khi máy chủ đã nhận: gửi hỏng thì bấm gửi lại được */
         $$('.ld-done', f).forEach(function (d) { d.hidden = !d.matches(sel); });
         if (lpTv && lp.dataset.doneTv) { var dt = $('[data-ld=done-t]', f), dd = $('[data-ld=done]', f); if (dt) dt.textContent = lp.dataset.doneTv; if (dd && lp.dataset.doneTvText) dd.textContent = lp.dataset.doneTvText; }
-        track(real ? 'lead' : 'tuvan', real ? (lp ? 'Popup đăng ký' : 'Form đăng ký') : 'Chép form sang Zalo');
+        track(real ? 'lead' : 'tuvan', real ? (lp ? 'Popup đăng ký' : 'Form đăng ký') : 'Chép form sang Zalo', fb0);
       };
       var btnTx = function (t) { var sp = $('[data-lp-btn]', btn); if (sp) sp.textContent = t; else btn.lastChild.nodeValue = t; };
+      data._fb = fbKem(fb0);
       data._ms = Date.now() - t0; /* chống máy tự điền: người thật cần vài giây để điền form */
       /* Chưa nối máy chủ hoặc máy chủ không trả lời: chép nội dung, hiện khung kèm nút mở Zalo (không tự nhảy sang Zalo) */
       var toZalo = function () {
@@ -1512,7 +1520,7 @@
 /* ---------- Thanh đồng ý cookie (render.js ckBar; Consent Mode mặc định từ chối ở <head>) ---------- */
 (function () {
   var bar = document.querySelector('[data-ck-bar]'); if (!bar) return;
-  var get = function () { try { return localStorage.getItem('itts-ck') || ''; } catch (e) { return ''; } };
+  var get = function () { try { return localStorage.getItem('itts-ck') || ''; } catch (e) { return ''; } }, get0 = get; get = function () { return get0() || (document.cookie.match(/(?:^|; )itts-ck=([yn])/) || [])[1] || ''; };
   var show = function (on) { bar.hidden = !on; };
   /* Điện thoại: thanh này che màn đầu (nút, form của landing), nên chỉ hỏi cookie sau khi đã cuộn (chưa hỏi thì vẫn đang từ chối) */
   if (!get()) {
@@ -1525,8 +1533,12 @@
     var b = e.target.closest && e.target.closest('[data-ck]'); if (!b) return;
     var y = b.getAttribute('data-ck') === 'y', g = y ? 'granted' : 'denied';
     try { localStorage.setItem('itts-ck', y ? 'y' : 'n'); } catch (er) { /* chế độ ẩn danh: chỉ áp cho lần xem này */ }
+    /* cookie chung tên miền: app.thetutors.edu.vn đọc được nên khách chỉ phải trả lời một lần */
+    document.cookie = 'itts-ck=' + (y ? 'y' : 'n') + ';path=/;max-age=15552000;SameSite=Lax' + (/(^|\.)thetutors\.edu\.vn$/.test(location.hostname) ? ';domain=.thetutors.edu.vn;Secure' : '');
     window.ITTS_CK = y ? 'y' : 'n';
     if (window.gtag) window.gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
+    /* Meta Pixel: vừa đồng ý thì tải ngay (render.js, ITTS_FB); đổi ý thì ngừng gửi, đồng ý lại thì gửi tiếp */
+    if (window.fbq) window.fbq('consent', y ? 'grant' : 'revoke'); else if (y && window.ITTS_FB) window.ITTS_FB();
     show(false);
   });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ck-open]')) show(true); });

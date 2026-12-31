@@ -16,7 +16,8 @@ const SESSION_IDLE_DAYS = 7, SESSION_MAX_DAYS = 30; /* phiên tự gia hạn khi
 const TEMP_PW_DAYS = 3;                              /* mật khẩu tạm phải đổi trong 3 ngày */
 const COOKIE = '__Host-itts_ss';                     /* __Host-: chỉ gửi qua https, đúng tên miền này, Path=/ */
 const CSRF_HEADER = 'x-itts';                        /* trang quản trị gửi kèm; trang lạ không gửi được tiêu đề này mà không qua CORS */
-const LEAD_FIELDS = ['name', 'phone', 'kind', 'plan', 'months', 'price', 'discount', 'promo', 'promoBad', 'owned', 'student', 'exam', 'course', 'goal', 'when', 'note',
+const meta = require('./meta');
+const LEAD_FIELDS = ['name', 'phone', 'kind', 'plan', 'months', 'price', 'discount', 'promo', 'promoBad', 'owned', 'student', 'qc', 'exam', 'course', 'goal', 'when', 'note',
   'page', 'button', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ttclid', 'landing', 'ref', 'timeVN', 'time'];
 /* +84 912…, 0084…, 84912…, (0)912… đều về 0912…; số lặp một chữ số (0000000000) không nhận */
 const phoneOf = (v) => String(v || '').replace(/[^\d+]/g, '').replace(/^(?:\+|00)?84(?=0?\d{9}$)0?/, '0');
@@ -208,6 +209,17 @@ async function copyToSheet(data, extra) {
   } catch (e) { return false; }
 }
 
+/* Conversions API (server/meta.js). Chỉ gửi khi mã Pixel của trang trùng META_DATASET_ID (khóa đi theo mã). Không bao giờ làm hỏng việc nhận đăng ký */
+const fbChung = (req, f) => ({ id: f.id, url: f.url, host: String(req.headers['x-forwarded-host'] || req.headers.host || '').replace(/^www\./, ''), ip: ipOf(req), ua: req.headers['user-agent'], ck: f.ck === 1, fbp: f.fbp, fbc: f.fbc });
+const fbOk = (f) => !!f && typeof f === 'object' && !!process.env.META_DATASET_ID && String(f.px) === process.env.META_DATASET_ID;
+async function fbLead(req, b, phone) {
+  try { if (fbOk(b._fb)) await meta.gui(meta.suKien(Object.assign(fbChung(req, b._fb), { ev: 'Lead', phone, qc: b.qc === 'Có' }))); } catch (e) { /* bỏ qua */ }
+}
+async function fbBao(req, b) {
+  if (b.ev === 'Contact' && fbOk(b) && !meta.quaNhieu(ipOf(req))) await meta.gui(meta.suKien(Object.assign(fbChung(req, b), { ev: 'Contact', ten: String(b.ten || '').replace(/\d{6,}/g, '') })));
+  return { ok: true };
+}
+
 async function addLead(req, b) {
   if (b.website) return { ok: true }; /* ô ẩn chống máy tự điền */
   if (b._ms !== undefined && +b._ms < 1500) return { ok: true }; /* gửi chưa tới 1,5 giây sau khi mở trang: máy tự điền, bỏ qua lặng lẽ */
@@ -228,7 +240,7 @@ async function addLead(req, b) {
   data.phone = phone; data.name = name;
   const key = crypto.randomBytes(16).toString('hex');
   const r = await db.q('insert into web_leads (name, phone, data, ip, sheet_key) values ($1, $2, $3, $4, $5) returning id', [name, phone, JSON.stringify(data), ip, key]);
-  await copyToSheet(data, { _lead: r.rows[0].id, _k: key });
+  await Promise.all([copyToSheet(data, { _lead: r.rows[0].id, _k: key }), fbLead(req, b, phone)]);
   return { ok: true, id: +r.rows[0].id };
 }
 
@@ -586,6 +598,7 @@ async function route(req, res) {
     return { ok: true, db: dbOk, v: 1 };
   }
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
+  if (p === '/api/do-luong-fb' && m === 'POST') return fbBao(req, body);
   if (p === '/api/leads/notify' && m === 'GET') return notifyTo(query);
   if (p === '/api/app-moi' && m === 'POST') return theoApp();
   if (p === '/api/tai-tro' && m === 'POST') return taiTro.congKhai(body); /* đã về app, đưa tiếp yêu cầu cũ */

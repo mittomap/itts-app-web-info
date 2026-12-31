@@ -3,32 +3,16 @@
   "vai": "khach",
   "duong": "#/",
   "an": ".gx-dev,.as-goi,.toasts,.pl-odds,.po-wait,.acc-card",
-  "mo": ".gx-demo:has([data-trystart])",
-  "moVi": 0.62,
+  "mo": ".g-top",
   "buoc": [
     {
       "noi": "Chưa có tài khoản, bạn vẫn *xem thử* được."
     },
     {
-      "js": "history.scrollRestoration='manual'"
+      "js": "history.scrollRestoration='manual';history.replaceState(history.state,'',location.pathname+'?thu=1'+location.hash)"
     },
     {
-      "cham": "[data-trystart]",
-      "sau": 0.1
-    },
-    {
-      "doi": ".dlg-do"
-    },
-    {
-      "noi": "Chọn *học viên mẫu* và phần mua thêm."
-    },
-    {
-      "cham": ".dlg-do [data-chai='vstep']",
-      "ngay": true,
-      "sau": 0.4
-    },
-    {
-      "cham": ".dlg-do [data-dlg='1']",
+      "cham": ".g-top a[href*='hoc-thu'], .g-tabs a[href*='hoc-thu'], nav a[href*='hoc-thu']",
       "sau": 0.1
     },
     {

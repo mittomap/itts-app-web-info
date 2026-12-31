@@ -1,6 +1,6 @@
 # 7 trang chính sách: nối từng ý với app, web, máy chủ
 
-Đăng 28/12/2026; bản đang áp dụng có hiệu lực 30/12/2026 (Mentor theo ngày, tháng, buổi; Giáo viên 1-1; giờ trực và số phút mỗi lượt). Một nguồn chữ: `policies` trong `src/noi-dung.json`, sửa ở **Quản trị web › Chính sách**. Từ đó sinh ra 7 trang, cột Chính sách ở chân trang, và `assets/data/chinh-sach.json` cho hợp đồng trong app (`src/js/hop-dong.js` của repo app). Không chép chữ chính sách sang chỗ khác.
+Đăng 28/12/2026; bản đang áp dụng có hiệu lực 31/12/2026 (Chính sách bảo mật thêm Meta Pixel, Conversions API, ô đồng ý gửi số điện thoại đã mã hóa; trước đó 30/12/2026: Mentor theo ngày, tháng, buổi; Giáo viên 1-1; giờ trực và số phút mỗi lượt). Một nguồn chữ: `policies` trong `src/noi-dung.json`, sửa ở **Quản trị web › Chính sách**. Từ đó sinh ra 7 trang, cột Chính sách ở chân trang, và `assets/data/chinh-sach.json` cho hợp đồng trong app (`src/js/hop-dong.js` của repo app). Không chép chữ chính sách sang chỗ khác.
 
 ## Đổi chính sách thì làm gì
 
