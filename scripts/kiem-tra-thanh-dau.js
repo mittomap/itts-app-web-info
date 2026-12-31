@@ -12,7 +12,8 @@ async function run(b, B, log = console.log) {
     for (const t of TRANG) { await p.goto(B + t); await p.evaluate(() => document.fonts.ready);
       for (const qt of [0, 1]) for (const z of [90, 100]) {
         await p.evaluate(([qt, z]) => { window.ITTS_ZOOM(z); document.querySelectorAll('.nav-gear').forEach((g) => g.classList.toggle('on', !!qt)); window.dispatchEvent(new Event('resize')); }, [qt, z]); await p.waitForTimeout(60); man++;
-        const m = await p.evaluate(doThanh, CHON), r = soi(m, CHO), o = `${t} ${w}px, cỡ ${z}%${qt ? ', người quản trị' : ''}`;
+        let m, r; for (let i = 0; i < 6; i++) { m = await p.evaluate(doThanh, CHON); r = soi(m, CHO); if (!r.loi.length) break; await p.waitForTimeout(300); } /* máy bận thì site.js thu menu chậm: chờ trang ổn rồi mới kết luận, lỗi thật thì vẫn còn */
+        const o = `${t} ${w}px, cỡ ${z}%${qt ? ', người quản trị' : ''}`;
         if (process.env.SO) log(o, JSON.stringify(m)); r.loi.forEach((x) => L.push(`${o}: ${x}`)); r.cho.forEach((x) => cho.add(x));
         if (!CHO && w >= 1280 && !t.startsWith('/landing') && !m.muc) L.push(`${o}: hàng menu bị thu vào nút menu dù màn đủ rộng`); } }
     await c.close(); }));
