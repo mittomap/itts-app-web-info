@@ -1527,6 +1527,8 @@
     try { localStorage.setItem('itts-ck', y ? 'y' : 'n'); } catch (er) { /* chế độ ẩn danh: chỉ áp cho lần xem này */ }
     window.ITTS_CK = y ? 'y' : 'n';
     if (window.gtag) window.gtag('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
+    /* Meta Pixel: vừa đồng ý thì tải ngay (render.js, ITTS_FB); đổi ý thì ngừng gửi, đồng ý lại thì gửi tiếp */
+    if (window.fbq) window.fbq('consent', y ? 'grant' : 'revoke'); else if (y && window.ITTS_FB) window.ITTS_FB();
     show(false);
   });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-ck-open]')) show(true); });
