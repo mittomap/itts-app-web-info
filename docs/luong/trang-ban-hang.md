@@ -138,7 +138,7 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 
 Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-VSTEP, "một khóa": `kiem-tra.js` chặn hai cụm đầu.
 
-**Menu đầu trang (22/12/2026, anh báo menu rớt hai dòng):** mỗi mục luôn một dòng; dưới 1024px hoặc khi `site.js` đo thấy không đủ chỗ (`.nav-min`) thì chuyển sang nút menu. `kiem-tra.js` đo 16 bề rộng trên mọi trang, và kiểm mọi link trong trang tới đúng chỗ.
+**Menu đầu trang (22/12/2026, anh báo menu rớt hai dòng):** mỗi mục luôn một dòng; dưới 1024px hoặc khi `site.js` đo thấy không đủ chỗ (`.nav-min`) thì chuyển sang nút menu. `kiem-tra.js` đo 16 bề rộng trên mọi trang, và kiểm mọi link trong trang tới đúng chỗ. **31/12/2026:** máy làm tròn bề rộng từng chữ có hàng menu rộng hơn khoảng 12px, từng lấn 13px vào lề phải; nút Zalo trên thanh thu lề còn 12px để đủ chỗ, `site.js` đo mép nút cuối với mép nội dung (scrollWidth không thấy phần lấn vào lề), `kiem-tra-thanh-dau.js` đo cả kiểu máy này.
 
 **Ý ban đầu của menu (anh nhắc lại 31/12/2026):** bấm tên khóa là vào trang riêng của khóa; các mục còn lại là phần trang khóa nào cũng có, nhảy tới phần đó của trang đang xem. Thiết kế lại menu phải giữ ý này. Số mục, khoảng thở: docs/10 mục 87 repo app, kiểm bằng `kiem-tra-thanh-dau.js`.
 
