@@ -5,9 +5,9 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = r
 const KEY = 'quay-video';
 /* bayGio: giờ của trang đang quay (đồng hồ bị giữ), để máy chủ và app cùng một giờ */
 function mayChuGia(app, bayGio) {
-  const props = { MENTOR_KEY: KEY, AFI_SEED: '0', ZOOM_SDK_KEY: 'gia', ZOOM_SDK_SECRET: 'gia', ROOM_p1: '81234567890|gia', ROOM_p2: '81234567891|gia' } /* phòng Zoom giả: app chỉ cho Mentor trực phòng đã nối Zoom */, cache = {}, sheets = {}; let so = 0;
+  const props = { MENTOR_KEY: KEY, AFI_O_DAY: '1' /* máy chủ này giữ mã tài trợ */, AFI_SEED: '0', ZOOM_SDK_KEY: 'gia', ZOOM_SDK_SECRET: 'gia', ROOM_p1: '81234567890|gia', ROOM_p2: '81234567891|gia' } /* phòng Zoom giả: app chỉ cho Mentor trực phòng đã nối Zoom */, cache = {}, sheets = {}; let so = 0;
   const dai = (v) => [...v].map((b) => (b > 127 ? b - 256 : b)), hai = (n) => String(n).padStart(2, '0');
-  const tamGiay = (name) => { const rows = []; return { rows, name, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, hideSheet() {}, getLastRow: () => rows.length, getMaxRows: () => 1e6, insertRowsAfter() {}, deleteRow: (i) => rows.splice(i - 1, 1), deleteRows: (i, n) => rows.splice(i - 1, n),
+  const tamGiay = (name) => { const rows = []; return { rows, name, appendRow: (r) => rows.push(r.slice()), setFrozenRows() {}, hideColumns() {}, hideSheet() {}, getLastRow: () => rows.length, getLastColumn: () => Math.max(1, ...rows.map((r) => r.length)), getMaxRows: () => 1e6, insertRowsAfter() {}, deleteRow: (i) => rows.splice(i - 1, 1), deleteRows: (i, n) => rows.splice(i - 1, n),
     getRange(a, c, nr, nc) { if (typeof a === 'string') return { createTextFinder: (t) => ({ matchEntireCell: () => ({ findNext: () => { const i = rows.findIndex((r) => String(r[0]) === t); return i < 0 ? null : { getRow: () => i + 1 }; } }) }) };
       return { getValues: () => rows.slice(a - 1, a - 1 + (nr || 1)).map((r) => r.slice(c - 1, c - 1 + (nc || 1))), setValues: (v) => v.forEach((r, i) => { rows[a - 1 + i] = r.slice(); }) }; } }; };
   class Gio extends Date { constructor(...a) { if (a.length) super(...a); else super(bayGio()); } static now() { return bayGio(); } }
@@ -24,7 +24,7 @@ function mayChuGia(app, bayGio) {
       base64Encode: (s) => Buffer.from(s).toString('base64'), base64EncodeWebSafe: (s) => Buffer.from(s).toString('base64url'),
       computeHmacSha256Signature: (v, k) => dai(crypto.createHmac('sha256', k).update(v).digest()), computeDigest: (a, v) => dai(crypto.createHash('sha256').update(v).digest()) },
     UrlFetchApp: { fetch() { throw new Error('không gọi mạng khi quay'); } } };
-  vm.createContext(sb); for (const f of ['mentor.gs', 'afi.gs']) vm.runInContext(fs.readFileSync(path.join(app, 'scripts/apps-script', f), 'utf8'), sb);
+  vm.createContext(sb); for (const f of ['mentor.gs', 'afi-luat.gs', 'afi.gs'].filter((x) => fs.existsSync(path.join(app, 'scripts/apps-script', x)))) vm.runInContext(fs.readFileSync(path.join(app, 'scripts/apps-script', f), 'utf8'), sb);
   const goi = (p) => { try { return sb.mentorRoute({ parameter: p }).s; } catch (e) { return JSON.stringify({ ok: false, error: String(e.message) }); } };
   /* Lệnh trong kịch bản: { action, ... }, tự thêm mật khẩu; hỏng thì dừng cảnh.
      giu: { T: 'tok' } nhớ một giá trị trong câu trả lời, chỗ khác viết @T để dùng lại. lap: true là lệnh phải nhắc lại đều (Mentor đang trực) */

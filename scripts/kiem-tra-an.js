@@ -12,7 +12,7 @@ function run(log = console.log) {
   let fail = 0; const ok = (v, t, x) => { if (!v) fail++; log((v ? 'ok   ' : 'LỖI  ') + t + (!v && x ? ': ' + x : '')); };
   const OFF = JSON.parse(doc('src/app-data.json')).examsOff || [], V = JSON.parse(doc('vercel.json')).redirects, SM = doc('sitemap.xml');
   const trang = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? trang(path.join(d, e.name)) : /\.html$/.test(e.name) ? [path.join(d, e.name)] : []));
-  const TR = ['index.html', '404.html', ...['vstep', 'aptis', 'toeic', 'landing', 'thanh-vien-dac-biet', ...require('./chinh-sach-ds.js').slugs()].filter(co).flatMap(trang)];
+  const TR = ['index.html', '404.html', ...['vstep', 'aptis', 'toeic', 'landing', ...require('./chinh-sach-ds.js').slugs()].filter(co).flatMap(trang)];
   for (const e of ['VSTEP', 'APTIS', 'TOEIC']) {
     const s = e.toLowerCase(), chuyen = V.filter((r) => r.permanent === false && r.destination === '/' && [`/${s}`, `/${s}/`].includes(r.source)).length;
     if (!OFF.includes(e)) {

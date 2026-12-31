@@ -13,13 +13,6 @@
 | Trang VSTEP | `/vstep/` | Mọi người | Khóa, cấu trúc đề, học phí VSTEP |
 | Trang APTIS | `/aptis/` | Mọi người | Khóa, cấu trúc đề, học phí APTIS |
 
-### Tài trợ thành viên (afi)
-
-| Trang | Địa chỉ | Ai xem | Để làm gì |
-|---|---|---|---|
-| Trang nhận voucher | `/thanh-vien-dac-biet/` | Mọi người | Người được tài trợ nhập mã, nhận voucher |
-| Trang trưởng nhóm | `/thanh-vien-dac-biet/truong-nhom` | Trưởng nhóm có mã đăng nhập | Lấy mã, gửi cho thành viên |
-
 ### Chính sách
 
 | Trang | Địa chỉ | Ai xem | Để làm gì |
@@ -57,7 +50,6 @@ Kỳ thi đang ẩn, địa chỉ tạm chuyển về trang chủ: TOEIC.
 |---|---|
 | Hôm nay | Tổng quan `#/tong-quan` |
 | Việc cần xử lý | Yêu cầu tư vấn `#/dang-ky-nhan` |
-| Tài trợ thành viên | Câu lạc bộ, phòng `#/tai-tro`<br>Trưởng nhóm `#/tai-tro-nguoi`<br>Đợt tài trợ `#/tai-tro-dot`<br>Mã đã phát `#/tai-tro-ma`<br>Cài đặt `#/tai-tro-cai-dat`<br>Chữ và đường dẫn `#/tai-tro-chu` |
 | Trang | Trang chủ `#/trang-chu`<br>Trang VSTEP `#/trang-vstep`<br>Trang APTIS `#/trang-aptis`<br>Trang TOEIC `#/trang-toeic`<br>Chính sách `#/chinh-sach`<br>Trang không tìm thấy `#/trang-404` |
 | Khối giới thiệu app | Học thử `#/lam-thu`<br>Học từng bước, Mentor `#/dan-buoc`<br>Chọn kỳ thi `#/chon-ky-thi`<br>Vì sao hay bỏ dở `#/van-de`<br>Video giới thiệu `#/video`<br>Bên trong app `#/xem-app`<br>Một bài học `#/tinh-nang`<br>Tính năng chi tiết `#/chi-tiet`<br>Tiện ích `#/tien-ich`<br>Khối Bạn đồng hành `#/be-dong-hanh`<br>Các khóa, cấu trúc đề `#/khoa-hoc` |
 | Khối giá & đăng ký | Học phí `#/hoc-phi`<br>Tư vấn lộ trình `#/lap-lo-trinh`<br>Module học thêm `#/module`<br>Popup & form đăng ký `#/popup-dang-ky`<br>Nút đăng ký giữa trang `#/nut-giua-trang` |

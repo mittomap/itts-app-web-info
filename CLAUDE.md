@@ -16,7 +16,7 @@
 | Trang chủ, trang kỳ thi , học phí, cách bán, popup, landing | `docs/luong/trang-ban-hang.md` |
 | Lấy dữ liệu, ảnh, clip từ app; build, đăng, workflow | `docs/luong/dong-bo-app.md` |
 | Quản trị web, máy chủ, database, bảo mật | `docs/luong/quan-tri-may-chu.md` |
-| **[afi]** Tài trợ thành viên (trang nhận voucher, trang trưởng nhóm, mục Quản trị) | `docs/luong/tai-tro.md` |
+| **[afi]** Tài trợ thành viên: đã về app; web chỉ chuyển link, QR cũ | `docs/luong/tai-tro.md` |
 | SEO, chia sẻ link, đo lường, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
 
 **Bản đồ tri thức đi cùng mọi lần đẩy (anh, 28/12/2026):** không chỉ khi đổi cấu trúc. Trước khi đẩy chạy `node scripts/so-do-test.js --doi`: đọc lại dòng nó chỉ ra trong `docs/00`, `docs/luong/` và bảng "Đổi cái này", dòng nào còn tả kiểu cũ thì sửa trong lần đẩy đó. Báo cáo nào cũng có dòng **"Bản đồ tri thức"**: đã sửa gì, hoặc vì sao không cần. File, trang mới chưa ai nhắc thì commit mang dấu ✗.
@@ -44,10 +44,9 @@ node scripts/kiem-tra-chinh-sach.js ../itts-appweb            # khi đụng 7 tr
 node scripts/kiem-tra-toc-do.js                              # khi đụng tốc độ học, hộp chương trình từng tốc độ (data-cur trong site.js); kiem-tra.js tự gọi (~10 giây)
 node scripts/kiem-tra-lo-trinh.js                            # khi đụng form Chọn lộ trình, goal-calc.js: quét mọi tổ hợp số liệu (~20 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/api-test.js   # khi sửa server/ (cần Postgres TRỐNG, script xóa bảng)
-TEST_DATABASE_URL=postgres://... URL_DATABASE= node scripts/tai-tro-test.js   # khi sửa server/tai-tro.js (Postgres TRỐNG)
 ```
 
-File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, `thanh-vien-dac-biet/`, 6 trang chính sách còn lại (`dieu-khoan-su-dung/`..., docs/chinh-sach.md), `assets/tai-tro/app.css`, `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/data/` (đề kiểm tra trình độ, chương trình từng tốc độ, chữ chính sách theo ngày), `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`, ảnh tải lên `assets/img/up/` (`lay-noi-dung.js` chép từ database khi xuất bản, `docs/anh-tai-len.md`). Gốc app trong CSP `script-src` của `vercel.json` do `build.js` ghi theo `settings.appUrl` (Địa chỉ app học: ô DUY NHẤT giữ địa chỉ app, không viết cứng địa chỉ app ở chỗ khác).
+File SINH RA (không sửa tay, nhưng có commit): `index.html`, `vstep/`, `aptis/`, `toeic/`, `chinh-sach-bao-mat/`, 6 trang chính sách còn lại (`dieu-khoan-su-dung/`..., docs/chinh-sach.md), `landing/`, `404.html`, `quan-tri/`, `sitemap.xml`, `robots.txt`, `src/app-data.json`, `src/sitemap-ngay.json`, `assets/data/` (đề kiểm tra trình độ, chương trình từng tốc độ, chữ chính sách theo ngày), `assets/admin/admin.css` (chép từ app), ảnh `assets/img/app/`, `assets/img/og-*.jpg`, clip `assets/video/`, ảnh tải lên `assets/img/up/` (`lay-noi-dung.js` chép từ database khi xuất bản, `docs/anh-tai-len.md`). Gốc app trong CSP `script-src` của `vercel.json` do `build.js` ghi theo `settings.appUrl` (Địa chỉ app học: ô DUY NHẤT giữ địa chỉ app, không viết cứng địa chỉ app ở chỗ khác).
 
 ## Đẩy code
 

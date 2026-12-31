@@ -3,7 +3,7 @@
   "vai": "khach",
   "mayChu": [
     {
-      "web": "prog",
+      "action": "mentor_afi_prog",
       "v": {
         "name": "Tài trợ câu lạc bộ",
         "pct": 100,
@@ -22,7 +22,7 @@
       }
     },
     {
-      "web": "nhanh",
+      "action": "mentor_afi_nhanh",
       "v": {
         "tname": "Trường Đại học",
         "cname": "Câu lạc bộ tiếng Anh",
@@ -127,14 +127,14 @@
       "taiLai": true,
       "lam2": [
         {
-          "web": "me",
+          "action": "mentor_afi_me",
           "tok": "@T",
           "giu": {
             "C": "grants.0.c"
           }
         },
         {
-          "web": "act",
+          "action": "mentor_afi_act",
           "code": "@C",
           "phone": "0900000123",
           "name": "Nguyễn Minh Anh",
