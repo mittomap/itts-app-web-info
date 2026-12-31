@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-31T04:44:36.168Z",
+ "syncedAt": "2026-12-31T05:09:28.553Z",
  "examsOff": [
   "TOEIC"
  ],
@@ -7069,6 +7069,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "d82bceb771a69fdb52d6e66591bbb8d8ce7c3161",
+ "appCommit": "54f5103b7089daf1065480f250190e805a68e196",
+ "xuatGoc": "https://app.thetutors.edu.vn/",
  "xuatBan": 6
 }

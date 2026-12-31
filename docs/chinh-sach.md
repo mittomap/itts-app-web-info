@@ -4,7 +4,7 @@
 
 ## Đổi chính sách thì làm gì
 
-0. **Đổi giá, giờ trực, thời hạn, tài khoản nhận tiền: chỉ sửa ở admin app rồi Xuất bản** (anh 31/12/2026). Chính sách tự lấy số mới, ngày hiệu lực tự thành ngày đó (`src/chinh-sach-bien.json` giữ số của bản trước để so), hợp đồng cũ vẫn mở bản cũ. Tức là bấm Xuất bản ở admin app cũng là đổi chính sách đang công khai. Không cần sửa gì ở đây.
+0. **Đổi giá, giờ trực, thời hạn, tài khoản nhận tiền: chỉ sửa ở admin app rồi Xuất bản** (anh 31/12/2026). Chính sách tự lấy số mới, ngày hiệu lực tự thành ngày đó (`src/chinh-sach-bien.json` giữ số của bản trước để so), hợp đồng cũ vẫn mở bản cũ. Mỗi lần đổi là một file kèm giờ phút (`chinh-sach-2026-12-31-1432.json`), nên đổi mấy lần trong ngày cũng không lẫn. Ô nào admin app để trống hay nhóm bán đang tắt thì chính sách giữ số cũ, lượt dựng ghi cảnh báo (`scripts/noi-gia.js`). Tức là bấm Xuất bản ở admin app cũng là đổi chính sách đang công khai. Không cần sửa gì ở đây.
 1. Sửa chữ trong Quản trị web. **Đổi quyền lợi hay nghĩa vụ thì đổi luôn Ngày hiệu lực** (`policies.date`): mỗi ngày là một file `chinh-sach-<ngày>.json`, hợp đồng cũ vẫn mở đúng bản lúc mua. Sửa lỗi chính tả thì giữ ngày. Không xóa file ngày cũ.
 2. Tra bảng dưới, sửa chỗ tương ứng ở app. App đổi trước thì cũng tra ngược từ bảng này.
 3. `node scripts/kiem-tra-chinh-sach.js ../itts-appweb` và, ở repo app, `node scripts/chinh-sach-test.js`.
