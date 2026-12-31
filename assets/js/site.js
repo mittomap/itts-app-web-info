@@ -77,16 +77,19 @@
 
   /* Thanh trên cùng có viền khi cuộn */
   var top = document.getElementById('top');
-  /* Thanh hai tầng: cuộn xuống giấu tầng trên, cuộn ngược một quãng 48px mới hiện lại (site.css, .an).
+  /* Thanh hai tầng: cuộn xuống giấu tầng trên, cuộn ngược một quãng 120px mới hiện lại (nhích nhẹ lúc đang đọc thì đứng yên) (site.css, .an).
      Bấm một phần thì khóa ở trạng thái giấu tới khi cuộn xong (150ms không cuộn nữa), không bung tầng trên che mất tiêu đề; người dùng tự lăn, chạm thì mở khóa ngay */
   var yCu = window.scrollY, nguoc = 0, khoa = 0, hai = top && top.classList.contains('hai'), giu = function (ms) { clearTimeout(khoa); khoa = setTimeout(function () { khoa = 0; }, ms); }, moKhoa = function () { clearTimeout(khoa); khoa = 0; };
   var onScroll = function () { if (!top) return; var y = Math.max(0, window.scrollY), d = y - yCu; yCu = y; top.classList.toggle('sc', y > 8); if (!hai) return;
     nguoc = d < 0 ? nguoc - d : d > 0 ? 0 : nguoc; if (khoa) giu(150);
-    if (y < 68) top.classList.remove('an'); else if (khoa || d > 0) top.classList.add('an'); else if (nguoc > 48) top.classList.remove('an'); };
+    if (y < 68) top.classList.remove('an'); else if (khoa || d > 0) top.classList.add('an'); else if (nguoc > 120) top.classList.remove('an'); };
   if (hai) { document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) giu(500); }, true);
     ['wheel', 'touchstart'].forEach(function (k) { window.addEventListener(k, moKhoa, { passive: true }); });
     top.addEventListener('focusin', function (e) { if (e.target.closest('.wrap') && e.target.matches(':focus-visible')) top.classList.remove('an'); }); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Bấm logo, tên khóa của đúng trang đang xem: cuộn lên đầu, không tải lại trang */
+  $$('.t2-di a').forEach(function (a) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || a.pathname !== location.pathname) return; e.preventDefault(); window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }); });
 
   /* Đủ chỗ cho hai tầng (tầng trên thiếu chỗ: tên khóa vào nút menu, tầng dưới: nút Zalo chỉ còn hình); phần đang xem sáng lên, điện thoại tự trượt mục đó vào giữa */
   (function () {
@@ -95,17 +98,20 @@
     var fit = function () { top.classList.remove('t2-hep', 't1-hep');
       if (N1.offsetWidth) { var r = 0; [].forEach.call(w.children, function (e) { var b = e.getBoundingClientRect(); if (b.width) r = Math.max(r, b.right); });
         if (r > w.getBoundingClientRect().right - parseFloat(getComputedStyle(w).paddingRight) * (+html.style.zoom || 1) + 3) top.classList.add('t1-hep'); }
-      if (n && n.scrollWidth > n.clientWidth + 1) top.classList.add('t2-hep'); };
-    var mo = function () { if (n) n.classList.toggle('con', n.scrollWidth - n.clientWidth - n.scrollLeft > 4); }; /* còn mục khuất bên phải thì mờ dần, người xem biết là kéo được */
+      if (!n) return; /* tầng dưới lúc cuộn có thêm logo, tên khóa, hai nút: cộng bề rộng thật từng phần (không phụ thuộc đang cuộn hay không). Thiếu chỗ thì tên khóa rút gọn trước, vẫn thiếu thì nút Zalo mới bỏ chữ */
+      var D = $('.t2-di'), W2 = $('.w2'), N2 = $('.t2-n'), cs = getComputedStyle(W2), con = W2.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), muc = A.filter(function (a) { return a.offsetWidth; }).reduce(function (t, a) { var c = getComputedStyle(a); return t + a.offsetWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + 24 + 4; }, 0);
+      var thieu = function () { return D.offsetWidth + muc + (N2.offsetWidth ? N2.offsetWidth + 16 : 0) + 16 > con; };
+      top.classList.remove('t2-gon'); if (thieu()) top.classList.add('t2-gon'); if (thieu()) top.classList.add('t2-hep'); W2.style.setProperty('--d', D.offsetWidth + 'px'); };
+    var mo = function () { if (n) { n.classList.toggle('con', n.scrollWidth - n.clientWidth - n.scrollLeft > 4); n.classList.toggle('cot', n.scrollLeft > 4); } }; /* còn mục khuất bên phải thì mờ dần, người xem biết là kéo được */
     var xem = function () { raf = 0; if (!n) return; var moi = null, m = ((top.classList.contains('an') ? 50 : 118) + 90) * (+html.style.zoom || 1), trong = function (k) { var r = k.getBoundingClientRect(); return r.top <= m && r.bottom > m; };
       A.forEach(function (a) { var k = document.getElementById(a.getAttribute('href').slice(1)); if (k && k.matches('section') && trong(k)) moi = a; });
       /* Mentor, Giáo viên là hai tab của một thẻ nằm trong Học phí: tới thẻ đó thì sáng theo tab đang mở */
       if (M && trong(M)) moi = A.filter(function (a) { return a.hash === (M.dataset.ai === 'gv' ? '#giao-vien-1-1' : '#hoc-cung-mentor'); })[0] || moi;
       if (moi !== cu) { if (cu) cu.removeAttribute('aria-current'); cu = moi; if (cu) { cu.setAttribute('aria-current', 'true');
-        if (n.scrollWidth > n.clientWidth + 1) n.scrollTo({ left: cu.offsetLeft - n.offsetLeft - (n.clientWidth - cu.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); } }
+        if (n.scrollWidth > n.clientWidth + 1) n.scrollTo({ left: cu.offsetLeft - n.offsetLeft - 16, /* mục đang xem nằm đầu hàng, không rơi vào chỗ mờ */ behavior: calm ? 'auto' : 'smooth' }); } }
       mo(); };
     var hen = function () { if (!raf) raf = requestAnimationFrame(xem); }, lai = function () { fit(); hen(); };
-    if (n) n.addEventListener('scroll', mo, { passive: true });
+    if (n) { n.addEventListener('scroll', mo, { passive: true }); $('.t2-d').addEventListener('transitionend', function (e) { if (e.propertyName === 'max-width' && n.scrollWidth > n.clientWidth + 1) { if (cu) cu.removeAttribute('aria-current'); cu = null; } hen(); }); } /* logo mở ra xong, chỗ còn lại đổi: canh giữa lại mục đang xem */
     if (M) M.addEventListener('k1ve', hen);
     lai(); window.addEventListener('load', lai); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lai);
     window.addEventListener('scroll', hen, { passive: true }); window.addEventListener('resize', lai);
