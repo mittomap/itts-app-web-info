@@ -2,7 +2,7 @@
   "ten": "Dùng thử app của một học viên mẫu",
   "vai": "khach",
   "duong": "#/",
-  "an": ".gx-dev,.try-pill,.as-goi,.toasts,.pl-odds,.po-wait,.hb-todo,.acc-card",
+  "an": ".gx-dev,.as-goi,.toasts,.pl-odds,.po-wait,.acc-card",
   "mo": ".gx-demo:has([data-trystart])",
   "moVi": 0.62,
   "buoc": [
@@ -14,6 +14,21 @@
     },
     {
       "cham": "[data-trystart]",
+      "sau": 0.1
+    },
+    {
+      "doi": ".dlg-do"
+    },
+    {
+      "noi": "Chọn *học viên mẫu* và phần mua thêm."
+    },
+    {
+      "cham": ".dlg-do [data-chai='vstep']",
+      "ngay": true,
+      "sau": 0.4
+    },
+    {
+      "cham": ".dlg-do [data-dlg='1']",
       "sau": 0.1
     },
     {
@@ -36,7 +51,7 @@
       "cho": 0.8
     },
     {
-      "cham": ".try-c[href*='so-cau-sai']",
+      "cham": ".hb-todo a[href*='so-cau-sai'], a.hb-todo[href*='so-cau-sai']",
       "sau": 0.2,
       "veDau": true
     },

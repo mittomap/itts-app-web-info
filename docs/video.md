@@ -101,7 +101,7 @@ Chỗ nào một ảnh hay một câu là đủ thì giữ nguyên. Clip ngắn 
 | Mức | Chỗ | Video | Tình trạng |
 |---|---|---|---|
 | 1 | Web: trang chủ, VSTEP, APTIS, TOEIC, 5 landing | 5 video ở `video/phim/` | Đã có |
-| 2 | App: màn mở đầu của khách, Dùng thử như học viên | Cảnh `mo-dau`, `dung-thu`, nằm trong video `trang-chu`. Trong app các màn khách đã có clip cận cảnh riêng (`scripts/clip-khach.js` repo app) nên không gắn thêm nút video | Đã có |
+| 2 | App: màn mở đầu của khách, Học thử (xem app của học viên mẫu) | Cảnh `mo-dau`, `dung-thu`, nằm trong video `trang-chu`. Trong app các màn khách đã có clip cận cảnh riêng (`scripts/clip-khach.js` repo app) nên không gắn thêm nút video | Đã có |
 | Không | App, thanh toán | | Trang đã có khối các bước; app ngân hàng mỗi người một khác, số tiền đổi theo gói nên video dễ nói sai |
 | 2 | App, Tài trợ thành viên | `lay-ma-app` (nút Xem cách cấp mã ở trang trưởng nhóm), `nhan-voucher-app` (nút Xem cách nhận voucher ở trang nhập mã) | Đã có |
 | 2 | App, Hỏi Mentor | `hoi-mentor`: xếp hàng tới lượt được gọi, nhắn câu hỏi và nhận trả lời | Đã có |
