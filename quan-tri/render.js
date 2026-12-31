@@ -827,11 +827,15 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       const crumb = ld.find((x) => x['@type'] === 'BreadcrumbList');
       const pageLd = slug === '404.html' ? [] : [{ '@type': 'WebPage', '@id': url + '#page', url, name: fill(title).replace(/\*\*?|\[|\]\([^)]*\)/g, ''), description: fill(desc).replace(/\*\*?|\[|\]\([^)]*\)/g, '') /* điền {sessions}, {practice}... như thẻ meta description, không để lộ ngoặc nhọn trong dữ liệu có cấu trúc */, inLanguage: 'vi', isPartOf: { '@id': site + '#web' }, about: { '@id': site + '#org' }, primaryImageOfPage: { '@type': 'ImageObject', url: ogUrl, width: 1200, height: 630 }, ...(crumb ? { breadcrumb: crumb } : {}) }];
       const graph = { '@context': 'https://schema.org', '@graph': [orgLd, { '@type': 'WebSite', '@id': site + '#web', url: site, name: S.siteName, inLanguage: 'vi', publisher: { '@id': site + '#org' } }, ...pageLd, ...ld.filter((x) => x !== crumb)] };
-      const navHtml = () => NAV.filter((x) => !x[4] || on(x[4])).map(([href, label, key, ck], i, NL) => {
-        const sep = href.startsWith('#') && !(NL[i - 1] || ['#'])[0].startsWith('#') ? `<span class="nsep" aria-hidden="true"><span${K('nav.jumpLabel')}>${T(NV.jumpLabel || '')}</span></span>` : '';
+      /* Thanh hai tầng (anh chọn 31/12/2026): tầng trên là các trang khóa, Học thử, Zalo; tầng dưới là các phần của trang đang xem. Trang không có các phần đó (chính sách, 404) chỉ có tầng trên, menu điện thoại ở đó giữ đủ mục */
+      const coPhan = !lean && (navKey === 'home' || EXS.some((e) => e.toLowerCase() === navKey)), laPhan = (x) => x[0].startsWith('#');
+      const navHtml = (loc = () => true) => NAV.filter((x) => (!x[4] || on(x[4])) && loc(x)).map(([href, label, key, ck], i, NL) => {
+        const sep = !coPhan && href.startsWith('#') && !(NL[i - 1] || ['#'])[0].startsWith('#') ? `<span class="nsep" aria-hidden="true"><span${K('nav.jumpLabel')}>${T(NV.jumpLabel || '')}</span></span>` : '';
         const h = href.startsWith('#') ? (navKey === 'home' || EXS.some((e) => e.toLowerCase() === navKey) ? href : pre + href) : (pre + href || './');
         return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
+      const nutThu = (cls, src) => (NV.trial ? `<a class="btn b-o hth${cls}" href="${appLink('hoc-thu')}" target="_blank" rel="noopener" data-track="app" data-m="Học thử, ${src}" aria-label="${P(NV.trial)}">${ic('play', 16)}<span class="t"${K('nav.trial')}>${T(NV.trial)}</span></a>` : '');
+      const nutZalo = (cls, src) => `<a class="${nutCls(laZalo(NV.cta) ? 'b-o' : 'b-f', NV.cta)}${cls}" href="${zalo}" target="_blank" rel="noopener" data-pop${src ? ` data-src="${src}"` : ''} aria-label="${P(NV.cta)}">${nutIc(NV.cta)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>`;
       /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và xám nhạt (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
       /* Làm xong câu thử (31/12/2026): nút chính sang Tư vấn lộ trình ngay trên trang; trang không có khối đó (landing v2, v4) thì giữ nút Đăng ký mở popup */
       body = body.replace(/<!--gm-tv-->([\s\S]*?)<!--gm-dk-->([\s\S]*?)<!--gm-het-->/g, (m, tv, dk) => (body.includes('id="lap-lo-trinh"') ? tv : dk)).replace(/<!--gm-app-->([\s\S]*?)<!--gm-happ-->/g, lean ? '' : '$1'); /* landing quảng cáo: không có nút rời trang sang app */
@@ -881,14 +885,15 @@ ${analytics()}
 </head>
 <body${EX_RE.test(navKey.toUpperCase()) || exam ? ` data-exam="${exam || navKey.toUpperCase()}"` : ''}${lean ? ` class="lan" data-landing="${esc(navKey)}"` : ''}>
 ${gtmBody()}<a class="skip" href="#noi-dung">Bỏ qua menu</a>
-<header class="top" id="top">
+<header class="top${coPhan ? ' hai' : ''}" id="top">
   <div class="wrap">
     <a class="logo" href="${pre || './'}" aria-label="The Tutors, về trang chủ"><img src="${logoSrc(pre)}" width="320" height="164" alt="The Tutors"></a>
-    ${lean ? `<a class="btn b-o lan-call" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${zaloLabel}" title="${zaloLabel}">${ic('zalo', 18)}<span class="t">Zalo<span class="n"> ${zaloText}</span></span></a>` : `<nav class="nav" aria-label="Menu chính">${navHtml()}</nav>
-    <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml()}${env.edit ? '' : `<a class="${nutCls(laZalo(NV.cta) ? 'b-o' : 'b-f', NV.cta)}" href="${zalo}" target="_blank" rel="noopener" data-pop="" data-src="menu điện thoại">${nutIc(NV.cta)}<span>${T(NV.cta)}</span></a><a class="m-app" href="tel:${hotline}" data-track="call">${ic('phone', 16)} ${telLabel}</a>${PRE_LAUNCH ? '' : `<a class="m-app" href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')} ${ic('ext', 14)}</a>`}`}</nav></details>`}
-    <a class="${lean ? 'btn b-f' : nutCls(laZalo(NV.cta) ? 'b-o' : 'b-f', NV.cta)} cta" href="${zalo}" target="_blank" rel="noopener" ${lean ? `data-pop="${MO ? 'mo' : ''}" aria-label="${P(NV.ctaLan || 'Đăng ký học')}"><span class="t"${K('nav.ctaLan')}>${T(NV.ctaLan || 'Đăng ký học')}</span>` : `data-pop aria-label="${P(NV.cta)}">${nutIc(NV.cta)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span>`}</a>
+    ${lean ? `<a class="btn b-o lan-call" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" aria-label="${zaloLabel}" title="${zaloLabel}">${ic('zalo', 18)}<span class="t">Zalo<span class="n"> ${zaloText}</span></span></a>` : `<nav class="nav" aria-label="Khóa luyện thi">${navHtml((x) => !laPhan(x))}</nav>
+    <details class="mnav"><summary aria-label="Mở menu">${ic('menu', 22)}</summary><nav class="menu card" aria-label="Menu">${navHtml((x) => !coPhan || !laPhan(x))}${env.edit ? '' : `<a class="${nutCls(laZalo(NV.cta) ? 'b-o' : 'b-f', NV.cta)}" href="${zalo}" target="_blank" rel="noopener" data-pop="" data-src="menu điện thoại">${nutIc(NV.cta)}<span>${T(NV.cta)}</span></a><a class="m-app" href="tel:${hotline}" data-track="call">${ic('phone', 16)} ${telLabel}</a>${PRE_LAUNCH ? '' : `<a class="m-app" href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')} ${ic('ext', 14)}</a>`}`}</nav></details>`}
+    ${lean ? `<a class="btn b-f cta" href="${zalo}" target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}" aria-label="${P(NV.ctaLan || 'Đăng ký học')}"><span class="t"${K('nav.ctaLan')}>${T(NV.ctaLan || 'Đăng ký học')}</span></a>` : nutThu('', 'thanh đầu trang') + nutZalo(' cta', '')}
     ${S.adminLink !== false && !env.edit && !lean ? `<details class="nav-gear"><!-- liên kết quản trị không có href cho tới khi người đăng nhập mở; role=menuitem để công cụ kiểm SEO không tính là link hỏng --><summary aria-label="Quản trị web" title="Quản trị web">${ic('gear', 20)}</summary><div class="menu card"><a data-adm="" rel="nofollow" role="menuitem">${ic('gear', 18)}<span>Vào trang quản trị</span></a><a data-adm="?song=1&amp;page=${encodeURIComponent(/\.html$/.test(slug) ? slug : slug + 'index.html')}" rel="nofollow" role="menuitem">${ic('edit', 18)}<span>Sửa trực tiếp trên giao diện</span></a></div></details>` : ''}
-  </div>
+  </div>${coPhan ? `
+  <div class="t2"><div class="w2"><nav class="nav2" aria-label="${P(NV.jumpLabel || 'Các phần trong trang')}">${navHtml(laPhan)}</nav><div class="t2-n">${nutThu('', 'thanh khi cuộn')}${nutZalo('', 'thanh khi cuộn')}</div></div></div>` : ''}
 </header>
 ${ebStrip()}
 <main id="noi-dung">

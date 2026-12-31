@@ -89,7 +89,7 @@ html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:
 .logo{display:flex;align-items:center;flex:none}
 .logo img{height:62px;width:auto;aspect-ratio:320/164}
 .foot .flogo{height:56px;width:auto;aspect-ratio:320/164}
-.nav{display:flex;gap:4px;margin-left:auto}
+.nav{display:flex;gap:4px;margin:0 auto 0 12px}
 .nav a{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
 .nav a:hover{background:var(--soft)}
 .nav-gear{position:relative;flex:none;margin-left:-8px;display:none}.nav-gear.on{display:block}
@@ -101,7 +101,6 @@ html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:
 .nav-gear .menu a svg{color:var(--mute);flex:none}
 .nav-gear .menu a:hover{background:var(--acT);color:var(--acI)}
 .nav-gear .menu a:hover svg{color:inherit}
-@media (max-width:1023px){.top .mnav{order:1;margin-left:auto}.top .cta{order:2}.top .nav-gear{order:3;margin-left:-8px}}
 .nav .nsep{align-self:center;width:1px;height:20px;background:var(--line);margin:0 8px}
 .nav .nsep span{display:none}
 .mnav .nsep{display:block;margin:6px 6px 2px;padding:10px 8px 4px;border-top:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
@@ -114,7 +113,8 @@ html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:
 .mnav .menu{position:absolute;right:0;top:52px;width:min(280px,86vw);padding:8px;display:flex;flex-direction:column}
 .mnav .menu a{padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
 .mnav .menu a:hover,.mnav .menu a[aria-current=page]{background:var(--acT);color:var(--acI)}
-@media (max-width:1023px){.nav{display:none}.mnav{display:block}.top .cta .t{display:none}.top .cta{width:44px;padding:0;height:44px}}
+@media (max-width:760px){.nav{display:none}.mnav{display:block;margin-left:0;order:2}.top .wrap>.hth{margin-left:auto;order:1}.nav-gear{order:3}}
+@media (max-width:1023px){.top .cta .t{display:none}.top .cta{width:44px;padding:0;height:44px}}
 @media (min-width:761px) and (max-width:1023px){.lan .top .cta{width:auto;padding:0 18px}.lan .top .cta .t{display:inline}} /* landing không có icon trong nút: ẩn chữ là thành ô đỏ trống (30/12/2026) */
 @media (max-width:760px){.top .cta{display:none}}
 
@@ -1768,11 +1768,29 @@ main .card{box-shadow:none}
 main .sec-h.c{text-align:left;margin-left:0}
 .dlg-zl .ld-msg{max-height:min(320px,42vh);max-width:none}
 
-/* Menu đầu trang (22/12/2026): mỗi mục luôn một dòng. Không đủ chỗ thì chuyển sang nút menu, không bao giờ xuống dòng; kiem-tra.js đo ở nhiều bề rộng */
-.nav,.nav a,.top .cta,.top .lan-call{white-space:nowrap;flex:none}
-@media (min-width:1024px){.top .wrap{gap:12px}.nav{gap:2px}.nav a{padding:0 9px}body:not(.lan) .top .cta{padding:0 12px;margin-left:-4px}} /* nút gọn: máy vẽ chữ rộng hơn (làm tròn từng chữ) vẫn đủ chỗ */
-/* .nav-min: site.js gắn khi đo thấy hàng menu không đủ chỗ (chữ menu dài hơn, máy phóng to chữ) */
-.nav-min .nav{display:none}.nav-min .mnav{display:block;order:1;margin-left:auto}.nav-min .top .cta{order:2}.nav-min .nav-gear{order:3}
+/* Thanh đầu trang hai tầng (anh chọn 31/12/2026, docs/luong/trang-ban-hang.md). Tầng trên 68px: logo, trang khóa, Học thử, Zalo. Tầng dưới 48px (.t2): các phần của trang.
+   Cuộn xuống thì tầng trên trượt lên (top âm, trang không xê dịch), cuộn lên thì hiện lại: site.js gắn .an. Mỗi mục luôn một dòng */
+.nav,.nav a,.nav2 a,.top .btn{white-space:nowrap;flex:none}
+.top .btn{border-radius:10px}body:not(.lan) .top .btn{height:40px;min-height:0;padding:0 14px;font-size:14px;gap:8px}
+body:not(.lan) .top .wrap{gap:8px}
+.nav a{height:40px;padding:0 16px;font-size:16px;font-weight:600;color:var(--ink)}
+.top.hai{transition:top .22s ease;background:var(--card)}.top.hai.an{top:-68px}.top.hai,.top.hai.sc{border-bottom-color:var(--line)}
+.t2{border-top:1px solid var(--line)}
+.w2{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:16px;height:48px}
+.nav2{display:flex;gap:4px;margin-left:-14px;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.nav2::-webkit-scrollbar{display:none}
+.nav2 a{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
+.nav2 a:hover{color:var(--ink)}.nav2 a[aria-current]{color:var(--acI);-webkit-text-stroke:.35px} /* phần đang xem: chữ đỏ, không ô nền (nền hồng dành cho tên khóa ở tầng trên); nét đậm bằng stroke để chữ bên cạnh không xê dịch */
+.nav2.con{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.t2-n{display:flex;gap:8px;flex:none;margin-left:auto;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.an .t2-n{opacity:1;visibility:visible}
+body:not(.lan) .top .t2-n .btn{height:36px;padding:0 12px}
+.t2-hep .t2-n .zl .t{display:none}
+@media (max-width:1023px){.t2-n .zl{display:none}}
+html:has(.top.hai){scroll-padding-top:50px} /* bấm một phần: tầng dưới nằm sát trên phần đó */
+@media (max-width:760px){.w2{padding:0;gap:0}.t2-n{display:none}.an .t2-n{display:flex;padding:0 16px 0 4px}.nav2{margin:0;padding:0 4px;flex:1}.nav2 a{height:44px;padding:0 12px}body:not(.lan) .top .wrap>.hth{height:44px}}
+@media (max-width:374px){.top.hai .logo img,body:not(.lan) .top .logo img{height:52px}.top .hth svg{display:none}body:not(.lan) .top .btn{padding:0 12px}}
+@media (min-width:761px) and (max-width:1023px){body:not(.lan) .top .cta{width:44px;padding:0;justify-content:center}}
+.t1-hep .nav{display:none}.t1-hep .mnav{display:block} /* tên khóa dài, chữ phóng to: tầng trên không đủ chỗ thì chuyển vào nút menu (site.js) */
+@media (prefers-reduced-motion:reduce){.top.hai,.t2-n{transition:none}}
 /* Giáo viên và cơ sở: bốn người đứng chung một nền như ảnh nhóm (ảnh tách nền, đầu cao bằng nhau); cơ sở là lưới một ảnh to, bốn ảnh nhỏ, địa chỉ nằm trên ảnh */
 .tm-l,.tm-p{list-style:none;margin:0;padding:0}
 .tm-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px -26px rgba(18,21,28,.28)}

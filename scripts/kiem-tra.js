@@ -150,11 +150,11 @@ srv.listen(0, async () => {
       for (const pg of PAGES.concat(LANDINGS)) { await p.goto(B + pg); await p.waitForTimeout(200);
         for (const w of [320, 390, 768, 981, 1000, 1023, 1024, 1050, 1100, 1152, 1200, 1280, 1366, 1440, 1600, 1920]) for (const dai of [0, 1]) {
           await p.setViewportSize({ width: w, height: 800 });
-          await p.evaluate((d) => { document.querySelectorAll('.top .nav a').forEach((a) => { a.dataset.t = a.dataset.t || a.textContent; a.textContent = a.dataset.t + (d ? ' thêm chữ' : ''); }); window.dispatchEvent(new Event('resize')); }, dai);
+          await p.evaluate((d) => { document.querySelectorAll('.top .nav a, .top .nav2 a').forEach((a) => { a.dataset.t = a.dataset.t || a.textContent; a.textContent = a.dataset.t + (d ? ' thêm chữ' : ''); }); window.dispatchEvent(new Event('resize')); }, dai);
           await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
           const e = await p.evaluate(() => { const top = document.querySelector('.top'), wr = top.querySelector('.wrap');
-            const hai = [...top.querySelectorAll('.nav a, .cta .t, .lan-call .t')].filter((a) => a.getClientRects().length).filter((a) => { const r = document.createRange(); r.selectNodeContents(a); return new Set([...r.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top / 12))).size > 1; }).map((a) => a.textContent.trim());
-            return (hai.length ? 'xuống dòng: ' + hai.join(' / ') : '') + (top.offsetHeight > 76 ? ' cao ' + top.offsetHeight : '') + (wr.scrollWidth > wr.clientWidth + 1 ? ' tràn' : ''); });
+            const hai = [...top.querySelectorAll('.nav a, .nav2 a, .btn .t')].filter((a) => a.getClientRects().length).filter((a) => { const r = document.createRange(); r.selectNodeContents(a); return new Set([...r.getClientRects()].filter((x) => x.width > 1).map((x) => Math.round(x.top / 12))).size > 1; }).map((a) => a.textContent.trim());
+            return (hai.length ? 'xuống dòng: ' + hai.join(' / ') : '') + (top.offsetHeight > (top.classList.contains('hai') ? 122 : 76) ? ' cao ' + top.offsetHeight : '') + (wr.scrollWidth > wr.clientWidth + 1 ? ' tràn' : ''); });
           if (e) bad.push(`${pg} ${w}px${dai ? ' (chữ dài)' : ''} ${e}`); } }
       check(!bad.length, 'menu đầu trang một dòng ở 16 bề rộng, mọi trang và landing' + (bad.length ? ': ' + bad.slice(0, 6).join('; ') : ''));
       await p.setViewportSize(vp); }

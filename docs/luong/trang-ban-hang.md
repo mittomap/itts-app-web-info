@@ -138,7 +138,13 @@ Bật khi `src/app-data.json` có `goal.G.mOn` (admin app). `render.js` đặt c
 
 Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-VSTEP, "một khóa": `kiem-tra.js` chặn hai cụm đầu.
 
-**Menu đầu trang (22/12/2026, anh báo menu rớt hai dòng):** mỗi mục luôn một dòng; dưới 1024px hoặc khi `site.js` đo thấy không đủ chỗ (`.nav-min`) thì chuyển sang nút menu. `kiem-tra.js` đo 16 bề rộng trên mọi trang, và kiểm mọi link trong trang tới đúng chỗ. **31/12/2026:** máy làm tròn bề rộng từng chữ có hàng menu rộng hơn khoảng 12px, từng lấn 13px vào lề phải; nút Zalo trên thanh thu lề còn 12px để đủ chỗ, `site.js` đo mép nút cuối với mép nội dung (scrollWidth không thấy phần lấn vào lề), `kiem-tra-thanh-dau.js` đo cả kiểu máy này. Phông chờ là Arial, rộng gần bằng Plus Jakarta Sans, như app: mạng chậm thì hàng menu không thu vào nút rồi bung ra.
+**Thanh đầu trang hai tầng (31/12/2026, anh: "thử menu 2 tầng nha, lần này có nút học thử").** Dựng ở `render.js` (`navHtml`, `nutThu`, `nutZalo`), kiểu ở `site.css` khối "Thanh đầu trang hai tầng", cuộn và sáng mục ở `site.js`.
+- **Tầng trên (68px):** logo, tên khóa (vào trang khóa), Học thử (mở `/hoc-thu/` của app ở thẻ mới, để không mất phần tư vấn đang làm; chữ ở Quản trị web › Menu và chân trang, để trống thì ẩn), Zalo, bánh răng quản trị. **Tầng dưới (48px):** các phần của trang đang xem. Trang chính sách, 404 chỉ có tầng trên; landing giữ thanh riêng.
+- **Cuộn xuống** tầng trên trượt lên, Học thử và Zalo hiện ở cuối tầng dưới (điện thoại chỉ Học thử, vì Zalo đã có nút nổi). Cuộn ngược 48px thì hiện lại. Bấm một phần thì giấu tới khi cuộn xong.
+- **Mục đang xem** chữ đỏ, không ô nền; Mentor, Giáo viên 1-1 sáng theo tab đang mở của thẻ `#mentor-giao-vien` (`data-ai`, sự kiện `k1ve`).
+- **Điện thoại:** tên khóa ở nút menu, tầng dưới kéo ngang, mép phải mờ dần khi còn mục khuất. Máy tính thiếu chỗ: tầng trên chuyển tên khóa vào nút menu (`.t1-hep`), tầng dưới bỏ chữ của nút Zalo (`.t2-hep`).
+- **Kiểm:** `kiem-tra-thanh-dau.js` (từng tầng, lúc cuộn, lúc bấm, cả máy làm tròn bề rộng chữ), `kiem-tra.js` (16 bề rộng, chữ dài). Phông chờ là Arial, rộng gần bằng Plus Jakarta Sans.
+- **Muốn về thanh một hàng cũ:** `git revert` lần đẩy "Thanh đầu trang hai tầng, nút Học thử" rồi `npm run build`.
 
 **Ý ban đầu của menu (anh nhắc lại 31/12/2026):** bấm tên khóa là vào trang riêng của khóa; các mục còn lại là phần trang khóa nào cũng có, nhảy tới phần đó của trang đang xem. Thiết kế lại menu phải giữ ý này. Số mục, khoảng thở: docs/10 mục 87 repo app, kiểm bằng `kiem-tra-thanh-dau.js`.
 
