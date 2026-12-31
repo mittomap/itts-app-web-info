@@ -1768,7 +1768,7 @@ main .sec-h.c{text-align:left;margin-left:0}
 
 /* Menu đầu trang (22/12/2026): mỗi mục luôn một dòng. Không đủ chỗ thì chuyển sang nút menu, không bao giờ xuống dòng; kiem-tra.js đo ở nhiều bề rộng */
 .nav,.nav a,.top .cta,.top .lan-call{white-space:nowrap;flex:none}
-@media (min-width:1024px){.top .wrap{gap:12px}.nav{gap:2px}.nav a{padding:0 9px}}
+@media (min-width:1024px){.top .wrap{gap:12px}.nav{gap:2px}.nav a{padding:0 9px}body:not(.lan) .top .cta{padding:0 12px;margin-left:-4px}} /* nút gọn: máy vẽ chữ rộng hơn (làm tròn từng chữ) vẫn đủ chỗ */
 /* .nav-min: site.js gắn khi đo thấy hàng menu không đủ chỗ (chữ menu dài hơn, máy phóng to chữ) */
 .nav-min .nav{display:none}.nav-min .mnav{display:block;order:1;margin-left:auto}.nav-min .top .cta{order:2}.nav-min .nav-gear{order:3}
 /* Giáo viên và cơ sở: bốn người đứng chung một nền như ảnh nhóm (ảnh tách nền, đầu cao bằng nhau); cơ sở là lưới một ảnh to, bốn ảnh nhỏ, địa chỉ nằm trên ảnh */

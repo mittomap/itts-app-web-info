@@ -78,7 +78,9 @@
   /* Hàng menu máy tính không đủ chỗ (chữ dài, phóng to chữ) thì chuyển sang nút menu, không để chữ xuống dòng hay tràn */
   (function () {
     var w = $('.top .wrap'), n = $('.top .nav'), raf = 0; if (!w || !n) return;
-    var fit = function () { raf = 0; html.classList.remove('nav-min'); if (n.offsetWidth && w.scrollWidth > w.clientWidth + 1) html.classList.add('nav-min'); };
+    var fit = function () { raf = 0; html.classList.remove('nav-min'); if (!n.offsetWidth) return; /* scrollWidth không thấy phần lấn vào lề phải, nên đo mép nút cuối với mép nội dung */
+      var r = 0; [].forEach.call(w.children, function (e) { var b = e.getBoundingClientRect(); if (b.width) r = Math.max(r, b.right); });
+      if (r > w.getBoundingClientRect().right - parseFloat(getComputedStyle(w).paddingRight) * (+html.style.zoom || 1) + 3) html.classList.add('nav-min'); };
     fit(); window.addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(fit); });
   })();
