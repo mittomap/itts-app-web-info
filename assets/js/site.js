@@ -1520,7 +1520,7 @@
 /* ---------- Thanh đồng ý cookie (render.js ckBar; Consent Mode mặc định từ chối ở <head>) ---------- */
 (function () {
   var bar = document.querySelector('[data-ck-bar]'); if (!bar) return;
-  var get = function () { try { return localStorage.getItem('itts-ck') || ''; } catch (e) { return ''; } }, get0 = get; get = function () { return get0() || (document.cookie.match(/(?:^|; )itts-ck=([yn])/) || [])[1] || ''; };
+  var get = function () { try { return localStorage.getItem('itts-ck') || ''; } catch (e) { return ''; } }, get0 = get; get = function () { return (document.cookie.match(/(?:^|; )itts-ck=([yn])/) || [])[1] || get0(); }; /* cookie chung trước: đổi ý ở app thì web theo */
   var show = function (on) { bar.hidden = !on; };
   /* Điện thoại: thanh này che màn đầu (nút, form của landing), nên chỉ hỏi cookie sau khi đã cuộn (chưa hỏi thì vẫn đang từ chối) */
   if (!get()) {

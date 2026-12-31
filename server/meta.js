@@ -7,7 +7,7 @@ const crypto = require('crypto');
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const GIU = /^(utm_(source|medium|campaign|content|term)|fbclid)$/;
 /* Link gửi đi: chỉ tên miền của mình, chỉ giữ tham số quảng cáo */
-const linkSach = (u, host) => { try { const x = new URL(String(u || '')); if (x.protocol !== 'https:' || x.host !== host) return 'https://' + host + '/'; const q = new URLSearchParams(); x.searchParams.forEach((v, k) => { if (GIU.test(k)) q.set(k, v.slice(0, 200)); }); const s = q.toString(); return x.origin + x.pathname.slice(0, 200) + (s ? '?' + s : ''); } catch (e) { return 'https://' + host + '/'; } };
+const linkSach = (u, host) => { try { const x = new URL(String(u || '')); if (x.protocol !== 'https:' || x.host !== host || /^\/(thanh-vien-dac-biet|truong-nhom)(\/|$)/.test(x.pathname)) return 'https://' + host + '/'; /* link tài trợ cũ có mã thành viên */ const q = new URLSearchParams(); x.searchParams.forEach((v, k) => { if (GIU.test(k)) q.set(k, v.slice(0, 200)); }); const s = q.toString(); return x.origin + x.pathname.slice(0, 200) + (s ? '?' + s : ''); } catch (e) { return 'https://' + host + '/'; } };
 const idOk = (v) => (/^[\w-]{8,64}$/.test(String(v || '')) ? String(v) : '');
 const fbOk = (v) => (/^fb\.\d\.\d{6,16}\.[\w.-]{4,500}$/.test(String(v || '')) ? String(v) : '');
 const phoneHash = (p) => (/^0\d{9}$/.test(String(p || '')) ? sha('84' + String(p).slice(1)) : '');
@@ -18,7 +18,8 @@ function suKien({ ev, id, url, host, fbp, fbc, ip, ua, ck, qc, phone, ten }) {
   if (ck) { if (ip) u.client_ip_address = ip; if (ua) u.client_user_agent = String(ua).slice(0, 500); if (fbOk(fbp)) u.fbp = fbp; if (fbOk(fbc)) u.fbc = fbc; }
   if (qc && phoneHash(phone)) u.ph = [phoneHash(phone)];
   if (!Object.keys(u).length) return null;
-  const e = { event_name: ev, event_time: Math.floor(Date.now() / 1000), event_id: id, action_source: 'website', event_source_url: linkSach(url, host), user_data: u };
+  const e = { event_name: ev, event_time: Math.floor(Date.now() / 1000), event_id: id, action_source: ck ? 'website' : 'system_generated', user_data: u };
+  if (ck) e.event_source_url = linkSach(url, host); /* chỉ tích ô số điện thoại, không đồng ý cookie: Facebook đòi sự kiện 'website' phải kèm thông tin trình duyệt nên gửi 'system_generated', không kèm link */
   if (ten) e.custom_data = { content_name: String(ten).slice(0, 80) };
   return e;
 }
