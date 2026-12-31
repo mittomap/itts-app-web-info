@@ -1,0 +1,32 @@
+{
+ "ngay": "",
+ "ban": "",
+ "bien": {
+  "nganHang": "Techcombank",
+  "soTaiKhoan": "200088888",
+  "gioMentor": "18:00 đến 20:00, thứ Hai đến Chủ nhật",
+  "phutLuot": "10",
+  "soLanGoi": "2",
+  "giayGoi": "30",
+  "gia1": "300.000đ",
+  "gia1M": "199.000đ",
+  "gia15": "4.050.000đ",
+  "giaBuoi15": "270.000đ",
+  "giaBuoi15M": "162.000đ",
+  "giaDaHoc5": "1.500.000đ",
+  "giaHoan15": "2.550.000đ",
+  "giaDoi": "1.080.000đ",
+  "thangMax": "12",
+  "hanMentor": "6",
+  "phutBuoi": "60",
+  "buoiMax": "20",
+  "hanBuoi": "6",
+  "doiGio": "24",
+  "hoanThang": "3",
+  "hoanNgay": "3",
+  "doiNgay": "7",
+  "doiBai": "3",
+  "luuNgay": "30",
+  "duoiHoan": "1 tháng, 2 tháng"
+ }
+}

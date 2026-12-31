@@ -49,6 +49,7 @@ srv.listen(0, async () => {
   fail += require('./kiem-tra-seo.js').run(console.log).fail;
   /* 7 trang chính sách khớp app (docs/chinh-sach.md) */
   fail += require('./kiem-tra-chinh-sach.js').run(console.log, require('path').join(__dirname, '../../itts-appweb')).fail;
+  fail += require('./kiem-tra-noi-gia.js').run(console.log).fail; /* đổi thử mọi giá, thời hạn: trang nào còn số chép tay thì kêu */
   /* Câu chữ nghe tự nhiên: chặn các câu cũ đã loại (docs/giong-van.md) */
   fail += require('./kiem-tra-cau-chu.js').run(console.log).fail;
   /* Đổi một nơi thì mọi nơi đổi theo: link web sang app, tên gọi cũ, giá và số buổi, ảnh cũ (cần repo app đặt cạnh hoặc _app) */

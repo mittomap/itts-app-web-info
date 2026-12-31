@@ -31,6 +31,12 @@ async function adminPath() {
     const u = await fetch(B + '/api/users'); check(u.status === 401 && !u.headers.get('access-control-allow-origin'), 'API quản trị không cookie: 401, không mở CORS (' + u.status + ')');
     const c = await fetch(B + '/api/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); check(c.status === 403, 'thiếu tiêu đề chống CSRF: 403 (' + c.status + ')');
     const pre = await fetch(B + '/api/users', { method: 'OPTIONS', headers: { Origin: 'https://ke-xau.example', 'Access-Control-Request-Method': 'PUT' } }); check(!pre.headers.get('access-control-allow-origin'), 'trang lạ không được phép gọi API quản trị (CORS)'); }
+  /* Giá, chính sách đang chạy có theo kịp bản admin app vừa xuất bản không (31/12/2026). Lệch so với bản vừa dựng là lỗi; admin app vừa xuất bản thêm thì chỉ nhắc, lượt sau tự lấy */
+  { const fsx = (f) => JSON.parse(fs.readFileSync(require('path').join(__dirname, '..', f), 'utf8')), N = await (await fetch(B + '/assets/data/gia-niem-yet.json?t=' + Date.now())).json().catch(() => null), G = N ? N.thang[0][1] : 0;
+    check(N && JSON.stringify(N) === JSON.stringify(fsx('assets/data/gia-niem-yet.json')), 'bảng giá của sale đọc đúng giá đang bán');
+    const tc = await (await fetch(B + '/')).text(); check(G && tc.includes(G.toLocaleString('de-DE')), 'trang chủ đang chạy hiện giá 1 tháng mới nhất');
+    const XB = require('./app-xuat-ban.js'); try { const x = await XB.lay(), cu = XB.daLay(); console.log(x.id === cu ? 'ok   web đang theo bản số ' + cu + ' của admin app' : `CHÚ Ý admin app vừa xuất bản số ${x.id}, web đang ở số ${cu}: lượt 10 phút tới tự lấy`);
+      const au = (fsx('src/noi-dung.json').settings || {}).appUrl || ''; if (au && au !== XB.goc() && x && ['GOAL', 'MENTOR_UNITS', 'TUTOR', 'PAYMENT'].some((k) => x.data[k])) console.log('CHÚ Ý web theo giá admin app ở ' + XB.goc() + ', nhưng nút trên web mở app ở ' + au + ': app ở đó chưa có giá này'); } catch (e) { console.log('CHÚ Ý chưa đọc được admin app: ' + e.message); } }
   const b = await chromium.launch();
   /* Nhiều khổ; "chan-qc" giả lập tiện ích chặn quảng cáo (AdBlock, uBlock ẩn mọi class/id bắt đầu bằng "ad-"): nút vẫn phải hiện */
   const ADBLOCK = '[class^="ad-"],[class*=" ad-"],[id^="ad-"],[class^="ad_"],.ad,.ads,.advert{display:none!important}';

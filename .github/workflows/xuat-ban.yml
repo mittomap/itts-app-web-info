@@ -46,7 +46,7 @@ jobs:
           node -e "
             const db = require('./server/db');
             db.q('select id from web_content_versions where deployed_at is null order by id desc limit 1')
-              .then((r) => { console.log('id=' + (r.rows[0] ? r.rows[0].id : '')); return db.close(); })
+              .then(async (r) => { const X = require('./scripts/app-xuat-ban.js'), n = r.rows[0] ? 0 : await X.soBan(15000); console.log('id=' + (r.rows[0] ? r.rows[0].id : n && n !== X.daLay() ? 'app-' + n : '')); return db.close(); })
               .catch((e) => { console.log('id='); console.error('::warning::' + e.message); process.exitCode = 1; });
           " | tee -a $GITHUB_OUTPUT
 
@@ -56,6 +56,12 @@ jobs:
           BUSY=$(gh api "repos/${{ github.repository }}/actions/workflows/dong-bo-app.yml/runs?per_page=5" \
             --jq '[.workflow_runs[] | select(.status != "completed")] | length')
           if [ "$BUSY" != "0" ]; then echo "Đang có lượt dựng web chạy, lượt đó (hoặc lượt sau) sẽ lấy bản ${{ steps.xem.outputs.id }}"; exit 0; fi
+          # Bản admin app nào dựng hỏng thì 2 giờ mới thử lại (scripts/app-xuat-ban.js xinGoi)
+          ID="${{ steps.xem.outputs.id }}"
+          if [ "${ID#app-}" != "$ID" ]; then
+            OK=$(node -e "const db = require('./server/db'); require('./scripts/app-xuat-ban.js').xinGoi(db, process.argv[1]).then((x) => { console.log(x ? 1 : 0); return db.close(); })" "${ID#app-}")
+            [ "$OK" = 1 ] || { echo "Bản $ID đã gọi trong 2 giờ qua, chưa gọi lại"; exit 0; }
+          fi
           gh workflow run dong-bo-app.yml --ref main
           echo "Đã gọi dựng web cho bản xuất bản ${{ steps.xem.outputs.id }}"
 

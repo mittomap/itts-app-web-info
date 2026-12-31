@@ -47,4 +47,14 @@ function boSoTay(data, ref) {
   const r = [(ref || {}).guideSteps, repo().guideSteps].find((x) => Array.isArray(x) && x.length && !x.some(so)) || [];
   return Object.assign({}, data, { guideSteps: L.map((x, i) => (so(x) ? r[i] || r[r.length - 1] : x)).filter(Boolean) });
 }
-module.exports = { upgrade: (data, ref) => boSoTay(chinhSach(googleOn(faqTopics(data, ref), ref), ref), ref) };
+/* Thời hạn, số tháng, số buổi chuyển thành biến lấy từ app (31/12/2026): câu nào trong bản lưu trùng nguyên văn câu của repo khi điền số cũ thì lấy câu có biến; câu đã sửa tay thì giữ */
+const SO_CU = { thangMax: 12, hanMentor: 6, phutBuoi: 60, buoiMax: 20, hanBuoi: 6, doiGio: 24, hoanThang: 3, hoanNgay: 3, doiNgay: 7, doiBai: 3, luuNgay: 30, duoiHoan: '1 tháng, 2 tháng' };
+let BAN_DO = null;
+function theoBien(data) {
+  if (!data || typeof data !== 'object') return data;
+  if (!BAN_DO) { BAN_DO = new Map(); const di = (x) => { if (typeof x === 'string') x.split('\n').forEach((l) => { const c = l.replace(/\{(\w+)\}/g, (m, k) => (k in SO_CU ? SO_CU[k] : m)); if (c !== l) BAN_DO.set(c, l); }); else if (x && typeof x === 'object') Object.values(x).forEach(di); }; di(repo()); }
+  const thay = (x) => (typeof x === 'string' ? x.split('\n').map((l) => BAN_DO.get(l) || l).join('\n') : Array.isArray(x) ? x.map(thay) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, thay(v)])) : x);
+  const o = thay(data); if (o.settings && String(o.settings.zaloPhone || '').replace(/\D/g, '') === '0359253864') o.settings.zaloPhone = ''; /* số chép tay cũ: để trống, web lấy theo admin app */
+  return o;
+}
+module.exports = { upgrade: (data, ref) => theoBien(boSoTay(chinhSach(googleOn(faqTopics(data, ref), ref), ref), ref)) };

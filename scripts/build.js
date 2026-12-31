@@ -47,6 +47,13 @@ Object.keys(first).filter((f) => /(^|\/)index\.html$/.test(f)).forEach((f) => {
   sitemapDates[u] = SM2[u].d;
 });
 if (JSON.stringify(SM2) !== JSON.stringify(SM)) fs.writeFileSync(SMF, JSON.stringify(SM2, null, 1) + '\n');
+/* Giá, giờ trực, thời hạn trong 7 trang chính sách tự theo app: số đổi thì ngày hiệu lực tự thành hôm nay, số trống thì giữ số cũ (scripts/noi-gia.js) */
+const NOI = require('./noi-gia.js'); let BAN_CS = '';
+{ const F = path.join(ROOT, 'src/chinh-sach-bien.json'); let cu = {}; try { cu = JSON.parse(fs.readFileSync(F, 'utf8')); } catch (e) { /* lần đầu */ }
+  const r = NOI.tinhBien(cu, render(C, D, { V, today, clips, phim, hashes, k1 }).policies.bien); D.ngayCS = r.ngay; D.bienGiu = r.giu; BAN_CS = r.ban;
+  if (r.doi.length) console.log('  Chính sách đổi theo app, hiệu lực ' + r.ngay + ': ' + r.doi.map((k) => `${k} ${cu.bien[k]} → ${r.bien[k]}`).join(', '));
+  if (Object.keys(r.giu).length) console.log('::warning::Admin app đang để trống, chính sách giữ số cũ: ' + Object.entries(r.giu).map(([k, x]) => `${k} ${x}`).join(', '));
+  const moi = JSON.stringify({ ngay: r.ngay, ban: r.ban, bien: r.bien }, null, 1) + '\n'; if (moi !== JSON.stringify(cu, null, 1) + '\n') fs.writeFileSync(F, moi); }
 const { pages, site, domain, policies, chan, lienHe } = render(C, D, { V, today, clips, phim, hashes, sitemapDates, k1 });
 const out = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); console.log('  ' + rel); };
 /* Landing quảng cáo: xóa thư mục landing/ cũ trước khi dựng, để landing đã xóa hoặc tắt trong Quản trị web không còn trên web */
@@ -64,10 +71,13 @@ if (D.goalTest) out('assets/data/kiem-tra-trinh-do.json', JSON.stringify(D.goalT
 /* Chương trình từng tốc độ (hộp Xem buổi học ở Chọn lộ trình): file riêng, chỉ tải khi khách mở */
 /* Nguyên văn các trang chính sách cho hợp đồng tải về trong app (repo app: src/js/hop-dong.js). Mỗi ngày hiệu lực một file, file cũ giữ lại: hợp đồng cũ luôn mở đúng bản lúc mua */
 { const iso = policies.date.split('/').reverse().join('-'); if (!/^\d{4}-\d\d-\d\d$/.test(iso)) throw new Error('Ngày hiệu lực chính sách phải có dạng 01/01/2027: ' + policies.date);
-  const dir = path.join(ROOT, 'assets/data'), cu = fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => (f.match(/^chinh-sach-(\d{4}-\d\d-\d\d)\.json$/) || [])[1]).filter(Boolean) : [];
-  const J = JSON.stringify({ date: iso, versions: [...new Set(cu.concat(iso))].filter((x) => x <= iso).sort() /* file ngày sau ngày hiệu lực đang ghi là bản nháp chưa từng áp dụng (01/01/2027), hợp đồng không được mở nhầm */, pages: policies.pages }); out('assets/data/chinh-sach.json', J); out(`assets/data/chinh-sach-${iso}.json`, J); }
+  const dir = path.join(ROOT, 'assets/data'), cu = fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => (f.match(/^chinh-sach-(\d{4}-\d\d-\d\d(?:-\d{4,})?)\.json$/) || [])[1]).filter(Boolean) : [];
+  const ban = NOI.maBan(iso, BAN_CS); /* id = mã bản đang áp dụng; hop-dong.js của app chọn bản theo giờ phút khách đồng ý */
+  const J = JSON.stringify({ date: iso, id: ban, versions: [...new Set(cu.concat(ban))].filter((x) => x <= ban).sort() /* file ngày sau ngày hiệu lực đang ghi là bản nháp chưa từng áp dụng (01/01/2027), hợp đồng không được mở nhầm */, pages: policies.pages }); out('assets/data/chinh-sach.json', J); out(`assets/data/chinh-sach-${ban}.json`, J); }
 /* Chữ chân trang: app học đọc file này để chân trang trang khách luôn giống web (repo app: next/man/nen/ChanTrang.tsx) */
 out('assets/data/chan-trang.json', JSON.stringify(chan));
+/* Giá niêm yết đang bán (theo admin app) cho trang bảng giá của sale (ban-gia/xem.js): trang đó chỉ hiện giá này, không chép tay. c1 = cấp 1, c2 = TOEIC */
+out('assets/data/gia-niem-yet.json', JSON.stringify(NOI.giaNiemYet(D, k1, policies.bien)));
 if (D.curricula) out('assets/data/chuong-trinh.json', JSON.stringify(D.curricula.c));
 /* Trang tài trợ thành viên (docs/luong/tai-tro.md) */
 require('./tai-tro-dung.js').dung(C, D, ROOT, out, { chan, lienHe });

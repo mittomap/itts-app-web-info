@@ -216,6 +216,10 @@ async function call(method, path, body, token, headers = {}) {
   r = await call('POST', '/api/auth/logout', {}, ed); assert.ok(/Max-Age=0/.test(r.setCookie)); r = await call('GET', '/api/me', undefined, ed); assert.strictEqual(r.status, 401); ok('đăng xuất (xóa cookie)');
   r = await call('GET', '/api/khong-co', undefined, ad.token); assert.strictEqual(r.status, 404); ok('404');
 
+  /* Admin app vừa xuất bản: ai gọi cũng được, không đọc gì gửi vào; mỗi số bản chỉ xin dựng lại một lần trong 2 giờ */
+  { const XB = require('./app-xuat-ban.js'), that = global.fetch; global.fetch = (u, o) => (String(u).startsWith(XB.goc()) ? Promise.resolve(new Response('window.ITTS_CONTENT_ID = 999999;\nwindow.ITTS_CONTENT = {};')) : that(u, o));
+    r = await call('POST', '/api/app-moi', { id: 'x; rm' }); global.fetch = that; assert.strictEqual(r.status, 200); assert.deepStrictEqual([r.body.ok, r.body.moi, r.body.goi], [true, true, false]);
+    assert.deepStrictEqual([await XB.xinGoi(db, 8), await XB.xinGoi(db, 8), await XB.xinGoi(db, 9)], [true, false, true]); await db.q(`update web_settings set updated_at = now() - interval '3 hours' where key = 'app_moi'`); assert.strictEqual(await XB.xinGoi(db, 9), true); ok('báo có bản admin app mới, không gọi dồn'); }
   srv.close(); await db.close();
   console.log(`API: ${n} kiểm tra đều đạt`);
 })().catch(async (e) => { console.error('LỖI:', e); await db.close().catch(() => {}); process.exit(1); });

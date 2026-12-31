@@ -231,6 +231,8 @@ function versions() {
 }
 
 (async () => {
+  { /* Web có theo kịp bản admin app vừa xuất bản không: lệch quá lâu là lượt dựng đang hỏng */
+    const XB = require('./app-xuat-ban.js'), n = await XB.soBan(15000), cu = XB.daLay(); if (n === null) warn('Giá theo admin app', 'không đọc được ' + XB.goc() + ', web giữ giá của bản số ' + cu); else if (n !== cu) warn('Giá theo admin app', `admin app ở bản số ${n}, web còn ở bản số ${cu}. Lượt dựng vừa rồi có thể hỏng, xem dấu ✗ ở commit`); else ok('Giá theo admin app', 'web đang theo bản số ' + cu); }
   await dns(); await pages(); video(); await api(); await cert(); await database(); await actions(); await minutes(); await dispatchToken(); await vercel(); versions();
   const now = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const nBad = rows.filter((r) => r[0] === 'loi').length, nWarn = rows.filter((r) => r[0] === 'chu-y').length;
