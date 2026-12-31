@@ -13,7 +13,7 @@ const crypto = require('crypto');
 const db = require('./db');
 
 const LOCK = 724601, BATCH = 50, ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', DAY = 864e5, HOLD = 3 * DAY;
-const SHEET = 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec'; /* máy chủ cũ, địa chỉ công khai (có trong app) */
+const SHEET = process.env.SHEET_API || 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec'; /* máy chủ cũ, địa chỉ công khai (có trong app) */
 const err = (error, more) => Object.assign({ ok: false, error }, more);
 const str = (v, n) => String(v == null ? '' : v).replace(/[<>\u0000]/g, '').trim().slice(0, n);
 const int = (v, a, b, d) => { v = Math.round(+v); return isNaN(v) ? d : Math.max(a, Math.min(b, v)); };
@@ -453,13 +453,37 @@ async function nhap(p) {
   });
 }
 
+/* ---------- Chuyển về app (31/12/2026) ----------
+   Máy chủ app gọi xuat (đúng khóa riêng): từ lúc đó web thôi ghi, rồi gửi hết. App ghi, đối chiếu xong gọi xong: mọi yêu cầu tới đây được chuyển tiếp sang app. Hỏng thì gọi thoi, web ghi lại như cũ.
+   Khóa ghi kiểm lại trong locked(), nên lệnh nào đang chờ khóa lúc xuất cũng không ghi được nữa. */
+const chuyenOf = async (c) => (((await c.query(`select gia_tri from web_tt_cai_dat where khoa = 'chuyen'`)).rows[0] || {}).gia_tri || {}).st || '';
+const datChuyen = (c, st) => c.query(`insert into web_tt_cai_dat (khoa, gia_tri) values ('chuyen', $1) on conflict (khoa) do update set gia_tri = excluded.gia_tri, luc = now()`, [JSON.stringify({ st, luc: Date.now() })]);
+async function chuyen(act, p) {
+  const k = (await cfg(['khoa_sheet'])).khoa_sheet; if (!k || k !== sha(String(p.k || ''))) return err('action');
+  return locked(async (c) => {
+    const st = await chuyenOf(c); if (act === 'thoi') { if (st !== 'xong') await datChuyen(c, ''); return { ok: st !== 'xong' }; }
+    if (act === 'xong') { if (!st) return err('action'); await datChuyen(c, 'xong'); return { ok: true }; }
+    if (st === 'xong') return err('done'); await datChuyen(c, 'khoa'); const D = await open(c, 'chuyen', ''), S = {}; Object.keys(D.S).filter((x) => !/^(sao_luu|khoa_sheet|cho_nhap|nhap|chuyen)$/.test(x)).forEach((x) => { S[x] = D.S[x]; });
+    const L = (await c.query('select (extract(epoch from luc) * 1000)::bigint::text as luc, ai, viec, dot, clb, nhom, ma, ct from web_tt_nhat_ky order by id')).rows.map((x) => ({ luc: +x.luc, ai: x.ai, viec: x.viec, dot: x.dot || '', clb: x.clb || '', nhom: x.nhom || '', ma: x.ma || '', ct: x.ct || null }));
+    /* đếm thẳng từ bảng, để app biết nhận đủ */
+    const so = (await c.query(`select (select count(*) from web_tt_truong)::int "T", (select count(*) from web_tt_cau_lac_bo)::int "C", (select count(*) from web_tt_truong_nhom)::int "L", (select count(*) from web_tt_phan_cong)::int "A", (select count(*) from web_tt_dot)::int "P", (select count(*) from web_tt_ma)::int "G", (select count(*) from web_tt_nhat_ky)::int logs`)).rows[0];
+    return { ok: true, T: D.T, C: D.C, L: D.L, A: D.A, P: D.P, G: D.G, S, logs: L, so };
+  }, true);
+}
+async function sangApp(act, p) {
+  const q = {}; Object.keys(p).forEach((k) => { if (!/^(key|k|act|action)$/.test(k)) q[k] = p[k] && typeof p[k] === 'object' ? JSON.stringify(p[k]) : String(p[k]); });
+  try { return await (await fetch(SHEET, { method: 'POST', body: new URLSearchParams({ ...q, action: 'mentor_afi_' + act, qua: '1' }), signal: AbortSignal.timeout(13000) })).json(); } catch (e) { return err('net'); }
+}
+
 /* ---------- Cửa vào ---------- */
 const PUB = /^(ping|look|hold|act|paid|check|me|give|drop|sent|doi|goso|vid|viddel)$/, LEAD = /^(me|give|drop|sent|doi|goso|vid|viddel)$/;
 /* Công khai (web, app, máy chủ cũ gọi): không cần đăng nhập, quyền nằm ở mã trưởng nhóm / mã thành viên. ip để chặn dò mã */
 async function congKhai(p, ip) {
   const act = String(p.action || p.act || '').replace(/^mentor_afi_/, ''), now = Date.now();
+  if (/^(xuat|thoi|xong)$/.test(act)) return chuyen(act, p);
+  if (await chuyenOf({ query: db.q }) === 'xong') return !PUB.test(act) ? err('moved') : p.qua === '1' ? err('net') /* app cũng chưa giữ mã: dừng, không gọi vòng */ : sangApp(act, p);
   if (act === 'nhap') return nhap(p);
-  if (act === 'quen') { const k = (await cfg(['khoa_sheet'])).khoa_sheet, ph = phoneOf(p.phone); if (!k || k !== sha(String(p.k || '')) || !ph) return err('action'); await locked((c) => c.query(`update web_tt_ma set data = data || '{"pk":"","pf":0}' where sdt = $1`, [ph])); return { ok: true }; }
+  if (act === 'quen') { const k = (await cfg(['khoa_sheet'])).khoa_sheet, ph = phoneOf(p.phone); if (!k || k !== sha(String(p.k || '')) || !ph) return err('action'); return locked(async (c) => { await c.query(`update web_tt_ma set data = data || '{"pk":"","pf":0}' where sdt = $1`, [ph]); return { ok: true }; }); }
   if (!PUB.test(act)) return err(ADM.test(act) ? 'moved' : 'action');
   if (!(await prepare(now))) return err('old');
   if (act === 'ping') { const s = await cfg(['nhap', ...SEEDS]);
@@ -485,12 +509,12 @@ async function congKhai(p, ip) {
   if (r.error === 'phone') await db.q('insert into web_tt_sai (ip) values ($1)', ['ma:' + code]);
   return r;
 }
-async function locked(run) {
-  for (let i = 0; ; i++) { try { return await db.tx(async (c) => { await c.query(`set local lock_timeout = '6s'; set local statement_timeout = '9s'; set local idle_in_transaction_session_timeout = '12s'`); await c.query('select pg_advisory_xact_lock($1)', [LOCK]); return run(c); }); } catch (e) { if (/^(55P03|57014)$/.test(e.code)) return err('cham'); /* quá đông, chờ lâu: báo thử lại thay vì treo */ if (e.code !== '23505' || i >= 3) throw e; } } /* trùng mã ngẫu nhiên: làm lại */
+async function locked(run, qua) {
+  for (let i = 0; ; i++) { try { return await db.tx(async (c) => { await c.query(`set local lock_timeout = '6s'; set local statement_timeout = '9s'; set local idle_in_transaction_session_timeout = '12s'`); await c.query('select pg_advisory_xact_lock($1)', [LOCK]); if (!qua && (await chuyenOf(c))) return err('cham'); /* đang chuyển về app */ return run(c); }); } catch (e) { if (/^(55P03|57014)$/.test(e.code)) return err('cham'); /* quá đông, chờ lâu: báo thử lại thay vì treo */ if (e.code !== '23505' || i >= 3) throw e; } } /* trùng mã ngẫu nhiên: làm lại */
 }
 /* Quản trị web: app.js đã kiểm phiên và vai trò. ai: tên người đang đăng nhập, ghi vào nhật ký */
 async function quanTri(p, ai) {
-  const act = String(p.act || ''), now = Date.now(); if (!ADM.test(act)) return err('action'); if (!(await prepare(now))) return err('old');
+  const act = String(p.act || ''), now = Date.now(); if (!ADM.test(act)) return err('action'); if (await chuyenOf({ query: db.q })) return err('Phần tài trợ đã chuyển về app. Bạn mở trang quản trị app, mục Tài trợ thành viên.'); if (!(await prepare(now))) return err('old');
   if (act === 'nhatky') { const w = codeOf(p.code), r = await db.q(`select id, (extract(epoch from luc) * 1000)::bigint::text as luc, ai, viec, dot, clb, nhom, ma, ct from web_tt_nhat_ky where ($1 = '' or ma = $1) and id < $2 order by id desc limit 100`, [w, int(p.truoc, 1, 1e15, 1e15)]); return { ok: true, rows: r.rows.map((x) => Object.assign(x, { luc: +x.luc, id: +x.id })) }; }
   const run = async (c) => { const D = await open(c, 'admin:' + ai, ''), r = admin(act, p, D, now); if (r.ok && act !== 'admin' && !(act === 'exams' && p.dry === '1')) await D.flush(); return r; };
   return act === 'admin' ? run({ query: db.q }) : locked(run);

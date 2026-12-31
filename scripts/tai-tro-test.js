@@ -162,5 +162,16 @@ const no = (r, re) => { eq(r.ok, false, JSON.stringify(r).slice(0, 200)); if (re
     const moi = L.find((g) => g.mau && !g.actAt && !g.offAt && !g.ph && g.snap.until > Date.now()), used = L.find((g) => g.mau && g !== moi && !g.actAt && !g.offAt && !g.ph && g.snap.until > Date.now()); eq((await pub('act', { code: used.c, phone: '0917171717', cid: 'lt-VSTEP', pk: 'ffff1', dev: dev(77) })).ok, true); const u = await row(used.c);
     await db.q(`update web_tt_cai_dat set gia_tri = to_jsonb((gia_tri #>> '{}')::int - 3) where khoa = 'demo_ngay'`); TT._moi(); await must('admin'); eq((await row(moi.c)).snap.until, moi.snap.until + 3 * DAY); eq(await row(used.c), u); L = await doc(); eq(L.find((g) => g.id === k), goc.find((g) => g.id === k));
   });
+  await t('Chuyển về app: đúng khóa mới xuất; xuất rồi thì không mã nào kích hoạt được ở web, kể cả lệnh gửi cùng lúc; hỏng thì mở lại; xong thì chuyển tiếp', async () => {
+    const n = 'z'.repeat(48); await db.q(`insert into web_tt_cai_dat (khoa, gia_tri) values ('khoa_sheet', to_jsonb($1::text)) on conflict (khoa) do update set gia_tri = excluded.gia_tri`, [require('crypto').createHash('sha256').update(n).digest('hex')]);
+    const c1 = await fresh(), c2 = await fresh(), c3 = await fresh(); no(await pub('xuat', { k: 'sai' }), /^action$/); no(await pub('xong', { k: n }), /^action$/);
+    const [x, a] = await Promise.all([pub('xuat', { k: n }), pub('act', { code: c1, phone: '0919000001', cid: 'lt-VSTEP', pk: 'abcd1', dev: dev(60) })]), xg = x.G.find((g) => g.c === c1); eq(x.ok, true); eq(!!xg.actAt, a.ok); /* cùng lúc: hoặc kịp ghi và có trong bản xuất, hoặc bị từ chối */
+    eq(x.G, (await db.q('select data from web_tt_ma order by stt')).rows.map((r) => r.data)); assert.ok(x.logs.length && !x.S.khoa_sheet && !x.S.chuyen && x.S.seed_itts === 1);
+    no(await pub('act', { code: c2, phone: '0919000002', cid: 'lt-VSTEP', pk: 'abcd2', dev: dev(61) }), /^cham$/); no(await ad('truong', { v: { name: 'X' } }), /chuyển về app/); eq((await pub('look', { code: c2 })).ok, true);
+    eq(await pub('thoi', { k: n }), { ok: true }); eq((await pub('act', { code: c2, phone: '0919000002', cid: 'lt-VSTEP', pk: 'abcd2', dev: dev(61) })).ok, true);
+    eq((await pub('xuat', { k: n })).G.length, x.G.length); eq(await pub('xong', { k: n }), { ok: true }); no(await pub('xuat', { k: n }), /^done$/); eq((await pub('thoi', { k: n })).ok, false);
+    const that = globalThis.fetch, L = []; globalThis.fetch = async (u, o) => (/script\.google/.test(String(u)) ? (L.push(Object.fromEntries(o.body)), new Response('{"ok":true,"app":1}')) : that(u, o));
+    try { eq(await pub('look', { code: c3, k: 'x', key: 'y' }), { ok: true, app: 1 }); eq(L[0], { code: c3, action: 'mentor_afi_look', qua: '1' }); no(await pub('admin'), /^moved$/); } finally { globalThis.fetch = that; }
+  });
   srv.close(); await db.close(); console.log(bad ? `LỖI: ${bad} nhóm sai` : `Tài trợ thành viên: ${n} nhóm đều đạt`); process.exit(bad ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
