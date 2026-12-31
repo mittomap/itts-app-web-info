@@ -10,7 +10,6 @@
 | `src/sitemap-ngay.json` | SINH RA bởi `build.js`: ngày sửa từng trang cho sitemap |
 | `scripts/kiem-tra-seo.js` | Kiểm tĩnh trang đã dựng: title, description, og, twitter, canonical, ảnh chia sẻ (1200×630, `?v=` khớp file, landing ảnh riêng), h1, JSON-LD, sitemap, robots, liên hệ khớp app, nút liên hệ / mở app có `data-track`/`data-pop` |
 | `scripts/kiem-tra-fanpage.js` | Fanpage, CHỈ ĐỌC Graph API: số điện thoại, email, website, địa chỉ trang; bài hẹn giờ (số lạ, link, UTM, giá, cụm thúc ép). Máy không có quyền thì in BỎ QUA |
-| `index.html.txt`, `vstep/index.html.txt` | Bản chữ của trang, lưu tay khi audit 17/12; không script nào đọc hay sinh, không phải nguồn của trang |
 | `scripts/google-bot.js`, `scripts/kiem-tra-do-luong.js` | GTM, GA4, Search Console; kiểm đo lường khớp với web |
 
 ## Việc gì sửa ở đâu

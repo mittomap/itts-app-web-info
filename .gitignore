@@ -8,3 +8,8 @@ server/_admin/
 video/_kho/
 assets/video/gt/
 assets/vd/
+
+# ảnh chụp thử lúc kiểm, để ở /tmp, đừng đẩy vào gốc repo
+/sau-*.png
+/truoc-*.png
+/*.html.txt
