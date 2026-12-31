@@ -200,6 +200,8 @@ srv.listen(0, async () => {
       if (r) bad.push(pg + ': ' + r); if (process.env.SHOT) await p.screenshot({ path: path.join(process.env.SHOT, 'web' + pg.replace(/\W+/g, '_') + '.png') }); }
     const css = ['assets/css/site.css', 'assets/admin/web-admin.css', 'assets/admin/admin.css'].filter((f) => /prefers-color-scheme/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
     check(!bad.length && !css.length, 'máy ở chế độ tối: mọi trang vẫn nền sáng' + (bad.concat(css).length ? ': ' + bad.concat(css).join(' | ') : '')); await p.close(); }
+  /* Đóng gói như lúc đăng: gói còn chú thích, lộ ghi chú thì GitHub, Vercel không đăng (31/12/2026: một chú thích sau biến CSS làm dừng cả lượt đăng) */
+  { const g = require('child_process').spawnSync('node', ['scripts/dong-goi.js', path.join(require('os').tmpdir(), 'itts-goi-thu'), '--pages'], { cwd: ROOT, encoding: 'utf8' }); check(g.status === 0, 'đóng gói bản đăng được, không lộ ghi chú' + (g.status ? ': ' + (g.stdout + g.stderr).trim().slice(-300) : '')); }
   /* Khối nhiều cột không để một bên trống (scripts/kiem-tra-cot.js) */
   fail += (await require('./kiem-tra-cot.js').run(b, B.replace(/\/$/, ''))).fail;
   /* Khối thẳng trục, nhãn sát nút, thẻ không rỗng, một kiểu canh lề (scripts/kiem-tra-can-doi.js) */

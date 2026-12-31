@@ -1786,7 +1786,8 @@ body:not(.lan) .top .wrap{gap:8px}
 .nav2{display:flex;gap:4px;margin-left:-14px;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.nav2::-webkit-scrollbar{display:none}
 .nav2 a{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
 .nav2 a:hover{color:var(--ink)}.nav2 a[aria-current]{color:var(--acI);-webkit-text-stroke:.35px} /* phần đang xem: chữ đỏ, không ô nền (nền hồng dành cho tên khóa ở tầng trên); nét đậm bằng stroke để chữ bên cạnh không xê dịch */
-.nav2.con,.nav2.cot{--mk:linear-gradient(90deg,transparent,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent);-webkit-mask-image:var(--mk);mask-image:var(--mk)}.nav2.con{--mr:44px}.nav2.cot{--ml:28px} /* còn mục khuất bên nào thì mờ dần bên đó */
+/* Còn mục khuất bên nào thì mờ dần bên đó */
+.nav2.con,.nav2.cot{--mk:linear-gradient(90deg,transparent,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent);-webkit-mask-image:var(--mk);mask-image:var(--mk)}.nav2.con{--mr:44px}.nav2.cot{--ml:28px}
 .t2-n{display:flex;gap:8px;flex:none;margin-left:auto;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.an .t2-n{opacity:1;visibility:visible}
 body:not(.lan) .top .t2-n .btn{height:36px;padding:0 12px}
 .t2-hep .t2-n .zl .t{display:none}
