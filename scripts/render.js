@@ -14,7 +14,7 @@
   const LAN_STYLE_D = { nhanh: 'form đăng ký ngay màn đầu, rồi vài điểm mạnh của app', 'buoi-hoc': 'kể từng bước một bài học trong một khung bấm chuyển, mỗi bước một ảnh chụp app', 'hoc-phi': 'thanh trượt chọn số tháng, gói học có gì, giá đủ từng số tháng, tính số tháng cần học', 'ky-thi': 'các khóa, làm thử, học phí, rồi quy đổi điểm (VSTEP) và cấu trúc đề của một kỳ thi', 'thi-gap': 'ô ngày thi ngay màn đầu, rồi tính lộ trình, khóa, học phí' };
   const LAN_DEF = {
     _: { eyebrow: '', faqH2: 'Hỏi nhanh', endEyebrow: '', endH2: 'Chưa biết nên học từ đâu? Bạn cứ hỏi tư vấn viên.', endP: 'Bạn để lại số Zalo, tư vấn viên sẽ gợi ý lộ trình hợp với trình độ và ngày thi.', btn: 'Nhận tư vấn miễn phí', barBtn: 'Đăng ký học', faqPick: [1, 10, 5] },
-    nhanh: { name: 'Đăng ký nhanh', shareTitle: 'Cần chứng chỉ B1, B2? Hỏi xem nên học gì trước', shareDesc: 'Tư vấn viên gợi ý lộ trình VSTEP, APTIS theo trình độ và ngày thi của bạn. Tư vấn miễn phí.', ogTag: 'Tư vấn lộ trình', ogH: 'Cần *B1, B2*? Hỏi xem nên học gì trước', ogSub: 'Hợp trình độ · Theo ngày thi · Tư vấn miễn phí', seoTitle: 'Cần B1, B2? Chọn đúng lộ trình VSTEP, APTIS | The Tutors', seoDesc: 'Tư vấn viên The Tutors gợi ý lộ trình VSTEP, APTIS hợp với trình độ và ngày thi của bạn. Học thử bài đầu, học phí {giaThang} cho 1 tháng.',
+    nhanh: { name: 'Đăng ký nhanh', shareTitle: 'Cần chứng chỉ B1, B2? Hỏi xem nên học gì trước', shareDesc: 'Tư vấn viên gợi ý lộ trình VSTEP, APTIS theo trình độ và ngày thi của bạn. Tư vấn miễn phí.', ogTag: 'Tư vấn lộ trình', ogH: 'Cần *B1, B2*? Hỏi xem nên học gì trước', ogSub: 'Hợp trình độ · Theo ngày thi · Tư vấn miễn phí', seoTitle: 'Cần B1, B2? Chọn đúng lộ trình VSTEP, APTIS | The Tutors', seoDesc: 'Tư vấn viên The Tutors gợi ý lộ trình VSTEP, APTIS hợp với trình độ và ngày thi của bạn. Học phí {giaThang} cho 1 tháng.',
       eyebrow: '', h1: 'Cần *B1, B2*? Chọn đúng lộ trình', lead: 'Để lại số Zalo, tư vấn viên gợi ý lộ trình',
       checks: [],
       formTitle: 'Nhận tư vấn lộ trình', formSub: 'Tư vấn viên nhắn Zalo trong giờ làm việc.',
@@ -25,8 +25,8 @@
       eyebrow: '', checks: [], h1: 'Bận cả ngày, tối vẫn luyện *VSTEP, APTIS*', lead: 'Mỗi bài chia thành phần ngắn, học trên điện thoại', btn2: 'Xem một bài học',
       img: 'dien-thoai/trang-chu', stepsEyebrow: '', stepsH2: 'Một bài học trong app', stepsP: 'Clip quay từ app thật.',
       steps: [{ t: 'Bước 1', h: 'Mở app là biết hôm nay học gì', p: 'App chia bài theo ngày thi và đếm ngược số ngày còn lại.', img: 'dien-thoai/lo-trinh' }, { t: 'Bước 2', h: 'Học từng phần ngắn', p: 'Từ vựng, ngữ pháp, kỹ năng xen kẽ, đúng liên tiếp thì lên combo.', img: 'dien-thoai/buoi-hoc' }, { t: 'Bước 3', h: 'Làm đề đúng dạng thi', p: 'Nghe, Đọc chấm ngay, có giải thích. Viết, Nói có bài mẫu để tự chấm.', img: 'dien-thoai/doc-hieu' }, { t: 'Bước 4', h: 'Làm lại câu đã sai', p: 'Câu sai tự vào Sổ câu sai, làm lại tới khi đúng.', img: 'dien-thoai/so-cau-sai' }, { t: 'Bước 5', h: 'Thi thử có bấm giờ', p: 'Làm đủ các kỹ năng để biết mình đang ở mức nào.', img: 'dien-thoai/thi-thu-vstep' }],
-      midAsk: 'Muốn học như vậy mỗi tối?', midBtn: 'Đăng ký học', gameH2: 'Làm thử 5 câu, sai có giải thích', faqPick: [1, 4, 3, 10, 5], endH2: 'Học thử bài đầu rồi hãy đăng ký', endP: 'Để lại số Zalo, tư vấn viên chỉ bạn cách học thử.' },
-    'hoc-phi': { name: 'Học phí', shareTitle: 'Học phí luyện thi VSTEP, APTIS: {giaThang} một tháng', shareDesc: 'Học được cả lộ trình tới B1, B2. Nhập mục tiêu và ngày thi để biết cần học mấy tháng.', ogTag: 'Học phí VSTEP, APTIS', ogH: 'Luyện thi *VSTEP, APTIS*: {giaThang} một tháng', ogSub: 'Cả lộ trình tới B1, B2 · Học thử bài đầu', seoTitle: 'Học phí luyện thi VSTEP, APTIS: {giaThang} cho 1 tháng | The Tutors', seoDesc: 'Xem giá gói app từng số tháng, Mentor theo ngày, theo tháng, theo buổi và Giáo viên 1-1. Học phí trả một lần, tư vấn viên nhắn Zalo xác nhận gói rồi mới thanh toán.',
+      midAsk: 'Muốn học như vậy mỗi tối?', midBtn: 'Đăng ký học', gameH2: 'Làm thử 5 câu, sai có giải thích', faqPick: [1, 4, 3, 10, 5], endH2: 'Hỏi tư vấn viên', endP: 'Để lại số Zalo, tư vấn viên gợi ý chặng và số tháng hợp với bạn.' },
+    'hoc-phi': { name: 'Học phí', shareTitle: 'Học phí luyện thi VSTEP, APTIS: {giaThang} một tháng', shareDesc: 'Học được cả lộ trình tới B1, B2. Nhập mục tiêu và ngày thi để biết cần học mấy tháng.', ogTag: 'Học phí VSTEP, APTIS', ogH: 'Luyện thi *VSTEP, APTIS*: {giaThang} một tháng', ogSub: 'Cả lộ trình tới B1, B2 · Tư vấn miễn phí', seoTitle: 'Học phí luyện thi VSTEP, APTIS: {giaThang} cho 1 tháng | The Tutors', seoDesc: 'Xem giá gói app từng số tháng, Mentor theo ngày, theo tháng, theo buổi và Giáo viên 1-1. Học phí trả một lần, tư vấn viên nhắn Zalo xác nhận gói rồi mới thanh toán.',
       eyebrow: '', h1: 'Học phí *VSTEP, APTIS* theo tháng', lead: '{giaThang} cho 1 tháng, bạn chọn số tháng cần học', btn: 'Đăng ký học', btn2: 'Xem giá từng số tháng',
       checks: [],
       plansEyebrow: '', plansH2: 'Gói học có gì?', plansP: '', cmpEyebrow: '', cmpH2: 'Bảng học phí', plannerEyebrow: '', plannerH2: 'Bạn cần học mấy tháng?', plannerP: 'Trả lời vài câu, app tính số tháng và học phí.',
@@ -350,7 +350,7 @@ ${SETS.length > 1 ? `<div class="gm-pick"><span class="lp-l"${K('game.pickLabel'
     <span class="gm-combo" hidden aria-live="polite">${ic('flame', 16)}Combo <b data-combo>3</b></span>
     <div class="gm-body">${SETS.map((S, n) => `<div class="gm-set" data-set="${n}"${n ? ' hidden' : ''}>${S.map(item).join('')}</div>`).join('')}</div>
     <div class="gm-fb" hidden><div class="say">${art(DEF, 'ok')}<p class="bd-bub"><b data-bdname>${esc(BUD[DEF].name)}:</b> <span data-say></span></p></div><button type="button" class="btn b-f" data-next>${UT('game.nextBtn', 'Tiếp tục')} ${ic('next', 16)}</button></div>
-    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="combo">0</b>${UT('game.statCombo', 'combo dài nhất')}</div><div><b data-end="right">0</b>${UT('game.statRight', 'câu đúng')}</div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}">${ic('reg', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a>${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('zalo', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<a class="btn b-o" href="${appLink()}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a>`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Làm bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Làm bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
+    <div class="gm-end" hidden>${art(DEF, 'win')}<h3${K('game.endTitle')}>${T(G.endTitle)}</h3><div class="gm-stats"><div><b data-end="combo">0</b>${UT('game.statCombo', 'combo dài nhất')}</div><div><b data-end="right">0</b>${UT('game.statRight', 'câu đúng')}</div></div><p class="muted"${K('game.endText')}>${T(G.endText)}</p>${(D.titles || []).length ? `<div class="titles">${(D.titles || []).slice(0, 3).map((t) => `<span class="ttl" style="--c:${esc(t.color)}"><i aria-hidden="true">${t.pic}</i>${esc(t.title)}</span>`).join('')}</div>` : ''}<p class="gm-last" hidden>${ic('bulb', 16)}<span>${fill(G.outTitle)}</span></p><div class="acts"><!--gm-tv--><a class="btn b-f" href="#lap-lo-trinh">${ic('calendar', 18)}<span${K('home.btnPlan')}>${T(U('home.btnPlan', 'Tư vấn lộ trình'))}</span></a><!--gm-dk--><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}">${ic('reg', 18)}<span${K('game.btnLead')}>${T(G.btnLead)}</span></a><!--gm-het-->${PRE_LAUNCH ? `<a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-pop="full">${ic('zalo', 18)}<span${K('launch.gameBtn')}>${T(LN.gameBtn || 'Đăng ký giữ giá')}</span></a>` : `<!--gm-app--><a class="btn b-o" href="${appLink()}" data-track="app" rel="noopener">${ic('play', 18)}<span${K('game.btnApp')}>${T(G.btnApp)}</span></a><!--gm-happ-->`}</div><button type="button" class="gm-again" data-again data-tpl="${esc(G.againLeft || 'Làm bộ khác')}">${ic('redo', 16)}<span${K('game.againLeft')}>${T(String(G.againLeft || 'Làm bộ khác').replace(/\{left\}/g, maxP - 1))}</span></button></div>
     <div class="gm-out" hidden>${art(DEF, 'think')}<h3${K('game.outTitle')}>${fill(G.outTitle)}</h3><p class="muted"${K('game.outText')}>${fill(G.outText)}</p><div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-pop="${MO ? 'mo' : ''}">${ic('reg', 18)}<span>${T(G.btnLead)}</span></a><a class="btn b-o" href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${ic('zalo', 18)}${UT('game.btnZalo', 'Nhắn Zalo')}</a></div></div>
   </div>
 </div>`;
@@ -624,7 +624,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   <div class="acts"><a class="btn b-f" href="${zalo}" target="_blank" rel="noopener" data-track="zalo" data-zl-go>${ic('zalo', 18)}${UT('leadPop.zlGo', 'Mở Zalo và dán tin')}</a><button type="button" class="btn b-o" data-zl-copy>${UT('leadPop.zlCopy', 'Chép lại')}</button></div>
 </section></div>`; };
 
-    const endBlock = (ex, appHash) => { const s = SEC['dang-ky'] || {}; return `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
+    const endBlock = (ex) => { const s = SEC['dang-ky'] || {}; return `<section class="sec" id="dang-ky"><div class="wrap"><div class="end card rv">
   <div>
     <div class="eyebrow"${K('sections.dang-ky.eyebrow')}>${T(s.eyebrow)}</div>
     <h2${K(ex && s.h2Exam ? 'sections.dang-ky.h2Exam' : 'sections.dang-ky.h2')}>${T(ex && s.h2Exam ? s.h2Exam : s.h2)}</h2>
@@ -636,7 +636,6 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
       <li><span class="ico">${ic('mail')}</span><div><b${K('sections.dang-ky.mailLabel')}>${T(U('sections.dang-ky.mailLabel', 'Email'))}</b><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></div></li>
       ${s.trustTitle ? `<li class="trust"><span class="ico">${ic('award')}</span><div><b${K('sections.dang-ky.trustLabel')}>${T(s.trustLabel || '')}</b><strong${K('sections.dang-ky.trustTitle')}>${T(s.trustTitle)}</strong>${s.trustText ? `<p${K('sections.dang-ky.trustText')}>${T(s.trustText)}</p>` : ''}${s.trustLink && CT.website ? `<a class="lk" href="${esc(CT.website)}" target="_blank" rel="noopener"><span${K('sections.dang-ky.trustLink')}>${T(s.trustLink)}</span> ${ic('ext', 14)}</a>` : ''}</div></li>` : ''}
     </ul>
-    ${s.appLink && !PRE_LAUNCH ? `<p style="margin-top:14px;font-size:14.5px"><a href="${appLink(appHash)}" data-track="app" rel="noopener"><span${K('sections.dang-ky.appLink')}>${T(s.appLink)}</span> ${ic('ext', 14)}</a></p>` : ''}
   </div>
   ${leadBlock(ex)}
 </div></div></section>`; };
@@ -685,7 +684,7 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
   ${(I.checks || []).length ? sec('ciChecks', 'Kiểm tra và thi thử trong khóa', `<ol class="ci-steps">${I.checks.map((x) => `<li><b>${esc(x[0])}</b><span>${esc(stageTx(x[1], c))}</span></li>`).join('')}</ol>${KH('ciMock', '') && I.checks.some((x) => /mock/i.test(x[1])) ? `<p class="ci-note">${KHT('ciMock', '')}</p>` : ''}`) : ''}
   ${I.next ? sec('ciNext', 'Học xong thì đi tiếp', `<p>${esc(stageTx(I.next, c))}</p>`) : ''}
   </div>
-  <div class="ci-acts"><a class="${nutCls('b-f', MO && byOpen(c.exam) ? KH('linkSoon', 'Hỏi lịch mở qua Zalo') : '')}" href="${zalo}" target="_blank" rel="noopener" ${MO ? `data-pop="${byOpen(c.exam) ? 'tv' : 'mo'}" data-exam="${esc(c.exam)}" ${goalAttr(c)}` : `data-pop="le" data-exam="${esc(c.exam)}" data-course="${esc(c.id)}" data-src="chi tiết khóa"`}>${MO && byOpen(c.exam) ? nutIc(KH('linkSoon', 'Hỏi lịch mở qua Zalo')) + KHT('linkSoon', 'Hỏi lịch mở qua Zalo') : KHT('ciBtn', 'Đăng ký khóa này')}</a>${PRE_LAUNCH || !c.open ? '' : `<a class="btn b-o" href="${appLink('khoa-hoc/' + c.id + '/buoi-1')}" data-track="app" rel="noopener">${KHT('ciTry', 'Học thử Bài 1')}</a>`}<a class="ci-more" href="#${MO ? 'lap-lo-trinh' : 'hoc-phi'}" data-ci-x>${KHT('ciPlans', 'So sánh các gói học phí')}</a></div>
+  <div class="ci-acts"><a class="${nutCls('b-f', MO && byOpen(c.exam) ? KH('linkSoon', 'Hỏi lịch mở qua Zalo') : '')}" href="${zalo}" target="_blank" rel="noopener" ${MO ? `data-pop="${byOpen(c.exam) ? 'tv' : 'mo'}" data-exam="${esc(c.exam)}" ${goalAttr(c)}` : `data-pop="le" data-exam="${esc(c.exam)}" data-course="${esc(c.id)}" data-src="chi tiết khóa"`}>${MO && byOpen(c.exam) ? nutIc(KH('linkSoon', 'Hỏi lịch mở qua Zalo')) + KHT('linkSoon', 'Hỏi lịch mở qua Zalo') : KHT('ciBtn', 'Đăng ký khóa này')}</a><a class="ci-more" href="#${MO ? 'lap-lo-trinh' : 'hoc-phi'}" data-ci-x>${KHT('ciPlans', 'So sánh các gói học phí')}</a></div>
 </section>`; }).join('')}</div>`; };
 
     const fmtTable = (ex) => `<div class="card fmt-wrap rv"><table class="fmt"><caption class="vh">Cấu trúc đề ${ex}</caption><thead><tr><th scope="col">${UT('sections.cau-truc-de.colSkill', 'Kỹ năng')}</th><th scope="col">${UT('sections.cau-truc-de.colTime', 'Thời gian')}</th><th scope="col">${UT('sections.cau-truc-de.colParts', 'Số phần / câu')}</th><th scope="col">${UT('sections.cau-truc-de.colWhat', 'Nội dung')}</th></tr></thead><tbody>${((D.formats || {})[ex] || []).map((r, i) => `<tr><td><span><span class="ico ${['b', 'p', 'a', 'g', ''][i % 5]}">${ic((C.skillIcons || {})[r.skill] || 'book')}</span>${esc((C.skillNames || {})[r.skill] || r.skill)}</span></td><td data-l="${P(U('sections.cau-truc-de.colTime', 'Thời gian'))}">${esc(r.time)}</td><td data-l="${P(U('sections.cau-truc-de.colParts', 'Số phần / câu'))}">${esc(r.parts)}</td><td>${esc(r.what)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -828,6 +827,8 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
       /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và xám nhạt (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
+      /* Làm xong câu thử (31/12/2026): nút chính sang Tư vấn lộ trình ngay trên trang; trang không có khối đó (landing v2, v4) thì giữ nút Đăng ký mở popup */
+      body = body.replace(/<!--gm-tv-->([\s\S]*?)<!--gm-dk-->([\s\S]*?)<!--gm-het-->/g, (m, tv, dk) => (body.includes('id="lap-lo-trinh"') ? tv : dk)).replace(/<!--gm-app-->([\s\S]*?)<!--gm-happ-->/g, lean ? '' : '$1'); /* landing quảng cáo: không có nút rời trang sang app */
       /* Landing: câu hỏi đáp, nút dùng chung có thể trỏ tới khối trang này không có (#lap-lo-trinh, #hoc-phi) hoặc trang kỳ thi (toeic/): đưa sang đúng trang */
       if (lean) body = body.replace(/href="(vstep|aptis|toeic)\//g, (m, e) => `href="${pre}${e}/`).replace(/href="#(lap-lo-trinh|hoc-phi|khoa-hoc|lam-thu|hoc-cung-mentor|giao-vien-1-1)"/g, (m, k) => (body.includes(`id="${k}"`) ? m : `href="${pre}${exam ? exam.toLowerCase() + '/' : ''}#${k}"`));
       let tn = 0; body = body.replace(/<section class="sec(?=[ "])([^"]*)"/g, (m, c) => (/tone-dark/.test(c) ? (tn = 0, m) : /lan-last/.test(c) ? m : `<section class="sec t${tn++ % 2}${c}"`));
@@ -921,13 +922,13 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
        PHIM = src/video.json (build.js chỉ đưa vào video có đủ file). Chọn video cho từng trang: videos.cho (home, VSTEP, APTIS, TOEIC, lan-<đường dẫn>), "-" là không hiện. Không có video thì khối tự ẩn */
     const VD = C.videos || {}, PHIM = env.phim || {};
     const phimOf = (noi, def) => { const v = (VD.cho || {})[noi], F = VD.on === false || v === '-' ? null : PHIM[v && PHIM[v] ? v : def]; return F && F.ngang && F.doc && !XOFF.some((e) => (F.cau || []).join(' ').includes(e)) /* video còn nhắc kỳ thi đang ẩn thì chờ bản quay lại (video.yml) */ ? F : null; };
-    const phimSec = (noi, def, coThu) => { const F = phimOf(noi, def); if (!F) return '';
+    const phimSec = (noi, def) => { const F = phimOf(noi, def); if (!F) return '';
       const u = (f) => `${PRE}assets/video/gt/${f}`, ph = P(U('ui.vdPlay', 'Phát video')), du = P(U('ui.vdPause', 'Dừng video'));
       return `<section class="sec" id="video"><div class="wrap"><div class="sec-h rv"><h2${K('videos.h2')}>${T(VD.h2 || F.ten)}</h2>${VD.p ? `<p${K('videos.p')}>${T(VD.p)}</p>` : ''}</div>
 <div class="vd" data-vd><video muted loop playsinline preload="none" width="${F.ngang.w}" height="${F.ngang.h}" aria-label="${P(`${F.ten}. ${(F.cau || []).join(' ')}`)}" data-ngang="${u(F.ngang.tep)}" data-doc="${u(F.doc.tep)}" data-bia-ngang="${u(F.ngang.bia)}" data-bia-doc="${u(F.doc.biaNho)}"></video>
 <button type="button" class="vd-b" data-vd-b aria-label="${ph}" data-play="${ph}" data-pause="${du}"><svg class="i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg></button><i class="vd-p" data-vd-p></i>
 <noscript><video controls playsinline preload="none" poster="${u(F.ngang.biaNho)}" src="${u(F.ngang.tep)}"></video></noscript></div>
-<div class="vd-duoi">${coThu ? `<a class="btn b-f" href="#lam-thu"><span${K('ui.vdTry')}>${T(U('ui.vdTry', 'Làm thử miễn phí'))}</span></a>` : PRE_LAUNCH ? '' : `<a class="btn b-f" href="${esc(appLink('hoc-thu'))}" data-track="app" rel="noopener"><span${K('ui.vdTry')}>${T(U('ui.vdTry', 'Làm thử miễn phí'))}</span></a>`}<small class="muted" data-vd-len="${P(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng'))}">${esc(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng').replace('{giay}', Math.round(F.ngang.dai)))}</small></div></div></section>`; };
+<div class="vd-duoi"><small class="muted" data-vd-len="${P(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng'))}">${esc(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng').replace('{giay}', Math.round(F.ngang.dai)))}</small></div></div></section>`; };
     const phimLd = (noi, def) => { const F = phimOf(noi, def); return F ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: F.ten, description: (F.cau || []).join(' '), thumbnailUrl: [`${site}assets/video/gt/${F.ngang.bia}`], uploadDate: F.ngang.ngay + 'T00:00:00+07:00', duration: `PT${Math.round(F.ngang.dai)}S`, contentUrl: `${site}assets/video/gt/${F.ngang.tep}` }] : []; };
     const middle = (ex) => [
       on('van-de') ? sec('van-de', 'van-de', painBlock()) + `<a class="btn btn-sm b-o back-pill" href="#van-de" data-back-pill hidden>${ic('up', 16)}<span${K('sections.van-de.back')}>${T((SEC['van-de'] || {}).back || 'Quay lại')}</span></a>` : '',
@@ -1037,7 +1038,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
   ${heroThu(heroPic(H.imgPhone || 'dien-thoai/buoi-hoc', 'Học một bài trên điện thoại', cutOf(H.imgCut, '')))}
 </section></div></div>
 ${on('chon-ky-thi') ? sec('chon-ky-thi', 'chon-ky-thi', `<div class="grid g${EXS.length > 2 ? 3 : 2} exams">${EXS.map(exCard).join('')}</div>${(SEC['chon-ky-thi'] || {}).help ? `<p class="ex-help rv"><span${K('sections.chon-ky-thi.help')}>${T(SEC['chon-ky-thi'].help)}</span> <a href="${zalo}" target="_blank" rel="noopener" data-pop><span${K('sections.chon-ky-thi.helpBtn')}>${T(SEC['chon-ky-thi'].helpBtn)}</span></a>.</p>` : ''}`) : ''}
-${phimSec('home', 'trang-chu', HASTRY)}
+${phimSec('home', 'trang-chu')}
 ${on('lap-lo-trinh') ? sec('lap-lo-trinh', 'lap-lo-trinh', plannerBlock()) : ''}
 ${guideSec()}
 ${middle('')}
@@ -1048,7 +1049,7 @@ ${mentorSec()}
 ${modSec()}
 ${extras()}
 ${faqHtml}
-${on('dang-ky') ? endBlock('', '') : ''}`;
+${on('dang-ky') ? endBlock('') : ''}`;
       return layout({ slug: '', navKey: 'home', ogOwn: H.ogImage, og: ogSpec('og-trang-chu', H, { ogH: H.h1, ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), title: H.seoTitle, desc: H.seoDesc, body, ld: (faqList.length ? [faqLd(faqList)] : []).concat(phimLd('home', 'trang-chu')) });
     }
 
@@ -1078,7 +1079,7 @@ ${on('dang-ky') ? endBlock('', '') : ''}`;
   ${heroThu(heroPic(X.imgPhone || 'dien-thoai/buoi-hoc', ex + ' trên điện thoại', cutOf(X.imgCut, '')))}
 </section></div></div>
 <div class="wrap">${statsBar(ST[ex], ex)}</div>
-${phimSec(ex, ex.toLowerCase(), HASTRY)}
+${phimSec(ex, ex.toLowerCase())}
 ${videoSec(ex)}
 ${on('khoa-hoc') ? sec('khoa-hoc', 'khoa-hoc', courseCards(ex) + priceStrip() + exAlt(ex), { h2: X.coursesH2, p: X.coursesP, hkey: k + '.coursesH2', pkey: k + '.coursesP' }) : ''}
 ${middle(ex)}
@@ -1092,7 +1093,7 @@ ${extras()}
 ${on('cau-truc-de') ? sec('cau-truc-de', 'cau-truc-de', fmtTable(ex), Object.assign({ h2: X.formatH2, hkey: k + '.formatH2' }, X.formatP ? { p: X.formatP, pkey: k + '.formatP' } : {})) : ''}
 ${ex === 'VSTEP' && on('quy-doi') ? sec('quy-doi', 'quy-doi', scoreBlock() + ctaRow('quyDoi', 'Bạn biết bậc mình cần rồi?', 'Chọn mục tiêu của bạn', 'le', ex)) : ''}
 ${faqHtml}
-${on('dang-ky') ? endBlock(ex, '') : ''}`;
+${on('dang-ky') ? endBlock(ex) : ''}`;
       return layout({ slug, navKey: ex.toLowerCase(), ogImg: 'og-' + ex.toLowerCase(), ogOwn: X.ogImage, og: ogSpec('og-' + ex.toLowerCase(), X, { ogH: X.h1, ogShot: 'luyen-tap-' + ex.toLowerCase(), ogShot2: 'thi-thu-' + ex.toLowerCase() }), title: X.seoTitle, desc: X.seoDesc,
         body, ld: [courseLd(ex)].concat(phimLd(ex, ex.toLowerCase()), faqList.length ? [faqLd(faqList)] : [], [crumbLd([['Trang chủ', site], [fill(X.name), site + slug]])]) });
     }
@@ -1277,7 +1278,7 @@ ${lanEnd(ex)}`;
       'ky-thi': (e) => (e ? { ogShot: 'luyen-tap-' + e, ogShot2: 'thi-thu-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }), 'thi-gap': (e) => (e ? { ogShot: 'thi-thu-' + e, ogShot2: 'luyen-tap-' + e } : { ogShot: 'trang-chu', ogShot2: 'buoi-hoc' }) };
     const OG_KEYS = ['shareTitle', 'shareDesc', 'ogTag', 'ogH', 'ogSub', 'ogShot', 'ogShot2'];
     /* Video giới thiệu trên landing: ngay dưới màn đầu; landing mà khối đầu tiên là lời hứa chính (thi gấp: tính lộ trình, học phí: bảng giá) thì đứng sau khối đó */
-    const lanVideo = (body, slug, ex) => { const h = phimSec('lan-' + slug, LS === 'buoi-hoc' ? 'buoi-hoc' : ex ? ex.toLowerCase() : 'trang-chu', body.includes('id="lam-thu"')); if (!h) return body;
+    const lanVideo = (body, slug, ex) => { const h = phimSec('lan-' + slug, LS === 'buoi-hoc' ? 'buoi-hoc' : ex ? ex.toLowerCase() : 'trang-chu'); if (!h) return body;
       let n = LS === 'thi-gap' || LS === 'hoc-phi' ? 1 : 0, at = -1; for (const m of body.matchAll(/<section class="sec[ "]/g)) if (n-- === 0) { at = m.index; break; } return at < 0 ? body + h : body.slice(0, at) + h + '\n' + body.slice(at); };
     const landing = (X, i, slug) => {
       LX = X; LI = i; LS = X.style;

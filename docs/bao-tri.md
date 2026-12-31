@@ -99,7 +99,7 @@ Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản 
 
 | Chỗ dùng địa chỉ app | Tự theo thế nào |
 |---|---|
-| Nút, link "Mở app", "xem thử" (trang chủ, VSTEP, APTIS, landing, chân trang, Học thử) | `render.js`: `appLink()` = `APP` + đường dẫn không dấu # (`hoc-thu/`) |
+| Nút, link "Mở app", "Vào app học tiếp" (menu điện thoại, chân trang, làm xong câu thử) | `render.js`: `appLink()` = `APP` + đường dẫn không dấu # (`hoc-thu/`) |
 | Early bird đọc `content-data.js` đang chạy của app (chỉ khi admin app chưa xuất bản lần nào) | `site.js` lấy từ dữ liệu trong trang (`eb-data`), cũng là `APP` |
 | Tư vấn lộ trình (nút mở app, bài kiểm tra đầu vào) | `planData().app` = `APP` |
 | Sự kiện đo lường bấm mở app (GA4 `select_content`, Pixel `ViewContent`, TikTok) | gắn theo `data-track="app"` trên nút, không theo địa chỉ, nên không phải sửa |

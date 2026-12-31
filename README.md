@@ -208,7 +208,7 @@ Rút ra từ bản đánh giá landing cũ:
 - Viết, Nói trong app là **tự đánh giá**; câu hỏi gửi giáo viên chưa đi tới đâu nên không quảng cáo tính năng Hỏi giáo viên.
 - Nhà tiên tri (tỷ lệ đậu) luôn ghi là ước tính để tham khảo.
 - Không dùng logo của đơn vị tổ chức thi. Chân trang ghi rõ trung tâm không phải đơn vị tổ chức thi, đề trong app không phải đề chính thức.
-- App chưa có thanh toán thật nên mọi nút đăng ký dẫn tới **Zalo / hotline** của trung tâm; nút “xem thử” mở đúng trang khóa trong app.
+- App chưa có thanh toán thật nên mọi nút đăng ký dẫn tới **Zalo / hotline** của trung tâm; web không có nút học thử nào dẫn sang app (31/12/2026).
 - **Mọi khối trên trang phải giúp người xem quyết định**, không dư mà không thiếu. Đã bỏ khối “12 dạng câu hỏi” (tên dạng câu là chữ của người soạn đề) và 2 thẻ tiện ích trùng ý; module học thêm đặt sau Học phí để không chen trước giá chính. Thêm khối mới thì tự hỏi: người lần đầu xem có cần nó để quyết định không.
 - Nhãn, tiêu đề nói với người học ("Khi bạn cần", "Học viên nói gì"), không tự khen kiểu "Điểm khác biệt", "Uy tín", "tốt nhất".
 - Gọi thống nhất là **Luyện thi VSTEP**, **Luyện thi APTIS** (không dùng lẫn “ôn thi”).
