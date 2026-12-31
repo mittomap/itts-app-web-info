@@ -48,9 +48,17 @@ async function run(log = console.log) {
 
   /* 3. Link giữa các trang web, trang gom link */
   { const co = (u) => { const x = decodeURIComponent(u.split(/[?#]/)[0]).replace(/^\/|\/$/g, ''); if (!x) return true; return ['', '/index.html', '.html'].some((e) => { const f = path.join(ROOT, x + e); return fs.existsSync(f) && fs.statSync(f).isFile(); }) || (json('vercel.json', {}).rewrites || []).some((r) => r.source.replace(/^\/|\/$/g, '') === x); }, mat = [];
-    TRANG.forEach((f) => { for (const m of fs.readFileSync(f, 'utf8').matchAll(/<a [^>]*href="(?:https:\/\/thetutors\.edu\.vn)?(\/(?!\/)[^"]*)"/g)) if (!/^\/api/.test(m[1]) && !co(m[1])) mat.push(`${path.relative(ROOT, f)}: ${m[1]}`); });
+/* Link tương đối (../vstep/#khoa-hoc) cũng soi: trang có thật, chỗ neo sau dấu # có thật, chữ ghi VSTEP, APTIS thì không mở kỳ thi khác (anh 31/12/2026: rà link toàn bộ) */
+    const DOC = {}, neo = (f) => (DOC[f] = DOC[f] || new Set([...fs.readFileSync(f, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))), KY = ['vstep', 'aptis', 'toeic'], ky = (t) => KY.filter((k) => t.toLowerCase().includes(k));
+    TRANG.forEach((f) => { for (const m of fs.readFileSync(f, 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a>/g)) {
+      const h = (m[1].match(/href="([^"]*)"/) || [])[1]; if (!h || h === '#' || /^(tel|mailto):/.test(h)) continue;
+      const goc = '/' + path.relative(ROOT, f).replace(/index\.html$/, ''), u = new URL(h, 'https://thetutors.edu.vn' + goc), chu = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60), a = ky(chu), b = ky(u.pathname + u.search), noi = `${path.relative(ROOT, f)}: "${chu}" → ${h}`;
+      if (a.length === 1 && b.length === 1 && a[0] !== b[0]) mat.push(noi + ' (khác kỳ thi)');
+      if (u.hostname !== 'thetutors.edu.vn' || /^\/api/.test(u.pathname)) continue;
+      if (!co(u.pathname)) { mat.push(noi); continue; }
+      const dich = path.join(ROOT, u.pathname, /\/$/.test(u.pathname) ? 'index.html' : ''); if (u.hash && fs.existsSync(dich) && fs.statSync(dich).isFile() && !neo(dich).has(decodeURIComponent(u.hash.slice(1)))) mat.push(noi + ' (không có chỗ này trên trang)'); } });
     for (const m of gom.matchAll(/W\+'([^']+)'/g)) if (!/^quan-tri/.test(m[1]) && !co('/' + m[1])) mat.push('trang gom link: ' + m[1]);
-    cuaWeb('link giữa các trang web, trang gom link: đều có thật', [...new Set(mat)]); }
+    cuaWeb('link giữa các trang web, trang gom link: trang và chỗ neo đều có thật, đúng kỳ thi', [...new Set(mat)]); }
 
   /* 4. Tên gọi cũ trên trang khách đọc */
   { const cu = []; TRANG.forEach((f) => { const t = fs.readFileSync(f, 'utf8').replace(/<(script|style|template)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); C.tenCu(t).forEach((x) => cu.push(`${path.relative(ROOT, f)}: ${x}`)); });
