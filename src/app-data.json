@@ -1,10 +1,11 @@
 {
- "syncedAt": "2026-12-31T08:11:44.804Z",
+ "syncedAt": "2026-12-31T09:41:41.908Z",
  "examsOff": [
   "TOEIC"
  ],
  "doLuong": {
-  "pixel": "1229117753094846"
+  "pixel": "1229117753094846",
+  "sdt": true
  },
  "appVersion": "",
  "courses": [
@@ -7080,7 +7081,7 @@
   "flame": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z\"/></svg>",
   "bolt": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>"
  },
- "appCommit": "5a60f994c082dbb5685110652b34ab99552a0ca0",
+ "appCommit": "2fa1f235e1574c47156a4549d7904463d0a52f7b",
  "xuatGoc": "https://app.thetutors.edu.vn/",
  "xuatBan": 6
 }
