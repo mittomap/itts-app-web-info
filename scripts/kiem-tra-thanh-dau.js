@@ -1,10 +1,10 @@
-/* Thanh đầu trang không ngợp (docs/10 mục 86 của repo app; anh 31/12/2026: "navbar của web ngợp quá"). Thước, con số: thanh-dau-do.js (chép từ app qua sync-from-app.js, sửa ở repo app).
+/* Thanh đầu trang không ngợp (docs/10 mục 87 của repo app; anh 31/12/2026: "navbar của web ngợp quá"). Thước, con số: thanh-dau-do.js (chép từ app qua sync-from-app.js, sửa ở repo app).
    Đo mọi kiểu trang, 6 bề rộng, khách lẫn người quản trị (thêm nút bánh răng), cỡ hiển thị 90 và 100%.
    Chạy riêng:  node scripts/kiem-tra-thanh-dau.js [địa chỉ]   (kiem-tra.js tự gọi, ~15 giây) */
 const { doThanh, soi, thuThuoc } = require('./thanh-dau-do.js');
 const TRANG = ['/', '/vstep/', '/chinh-sach-bao-mat/', '/landing/v1/'], CHON = { thanh: '.top .wrap', menu: '.nav', logo: '.logo' };
-/* CHỜ QUYẾT: anh đang chọn một trong ba cách gọn (31/12/2026). Số dưới là mức thanh cũ, chỉ được tốt hơn; anh chọn xong thì xóa */
-const CHO = { muc: 7, tong: 9, ke: 20, logo: 21 };
+/* CHỜ QUYẾT: anh tạm ngưng để cân nhắc cách gọn (31/12/2026). Số dưới là mức thanh cũ, chỉ được tốt hơn; anh chọn xong thì xóa */
+const CHO = { muc: 7, tong: 9, ke: 20, logo: 21, tran: 2 };
 async function run(b, B, log = console.log) {
   const L = []; let man = 0, cho = new Set();
   { const p = await b.newPage(), e = await thuThuoc(p); if (e) L.push(e); await p.close(); }

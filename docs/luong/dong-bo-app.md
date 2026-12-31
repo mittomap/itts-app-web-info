@@ -51,7 +51,7 @@ App đổi khóa, giá, giao diện thì web lấy theo bằng luồng này. C�
 | `scripts/kiem-tra-ngat-dong.js` | Đo chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn ở 12 trang, 4 cỡ màn (`kiem-tra.js` tự gọi, ~30 giây). Không dùng `text-wrap` cho chữ canh trái |
 | `scripts/kiem-tra-cot.js` | Đo khối nhiều cột trống lệch một bên, phần dính bị che hay cắt đáy (`kiem-tra.js` tự gọi; luật ở `trang-ban-hang.md`) |
 | `scripts/kiem-tra-nut.js` | Nút nói Zalo phải có logo, màu Zalo; nút tư vấn, nút mở nhiều kênh thì không (docs/10 mục 52b repo app); mọi trang, máy tính và điện thoại. `kiem-tra.js` tự gọi |
-| `scripts/kiem-tra-thanh-dau.js` | Thanh đầu trang không ngợp: số mục, khoảng cách, không tràn, khách và người quản trị, 6 bề rộng (docs/10 mục 86 repo app). Con số ở `scripts/thanh-dau-do.js`, CHÉP từ app bởi `sync-from-app.js`. `kiem-tra.js` tự gọi |
+| `scripts/kiem-tra-thanh-dau.js` | Thanh đầu trang không ngợp: số mục, khoảng cách, không tràn, khách và người quản trị, 6 bề rộng (docs/10 mục 87 repo app). Con số ở `scripts/thanh-dau-do.js`, CHÉP từ app bởi `sync-from-app.js`. `kiem-tra.js` tự gọi |
 | `scripts/kiem-tra-can-doi.js` | Đo khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề ở mọi trang, 3 cỡ máy tính (`kiem-tra.js` tự gọi, ~15 giây; docs/10 mục 66 repo app). Chỗ chờ thay ghi `cho: 1` trong `BO_QUA`, thay xong thì xóa dòng |
 | `scripts/viec-kem-theo.js` | In việc kèm theo (theo `docs/checklist-dong-bo.md`) từ các file vừa đổi so với `origin/main` |
 | `scripts/lay-noi-dung.js`, `scripts/dong-goi.js`, `scripts/suc-khoe.js` | Lấy bản xuất bản về; gói bản đăng (soát lộ thông tin bằng `LEAK`, có liệt kê tên bảng `web_*`, gồm `web_tt_`); kiểm sức khỏe hằng ngày (chỉ đọc) |

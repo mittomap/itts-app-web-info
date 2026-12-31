@@ -139,7 +139,7 @@ Chữ mới không nhắc Khóa lẻ, Trọn bộ, Cấp tốc, Fast Track, Pre-
 
 **Menu đầu trang (22/12/2026, anh báo menu rớt hai dòng):** mỗi mục luôn một dòng; dưới 1024px hoặc khi `site.js` đo thấy không đủ chỗ (`.nav-min`) thì chuyển sang nút menu. `kiem-tra.js` đo 16 bề rộng trên mọi trang, và kiểm mọi link trong trang tới đúng chỗ.
 
-**Ý ban đầu của menu (anh nhắc lại 31/12/2026):** bấm tên khóa là vào trang riêng của khóa; các mục còn lại là phần trang khóa nào cũng có, nhảy tới phần đó của trang đang xem. Thiết kế lại menu phải giữ ý này. Số mục, khoảng thở: docs/10 mục 86 repo app, kiểm bằng `kiem-tra-thanh-dau.js`.
+**Ý ban đầu của menu (anh nhắc lại 31/12/2026):** bấm tên khóa là vào trang riêng của khóa; các mục còn lại là phần trang khóa nào cũng có, nhảy tới phần đó của trang đang xem. Thiết kế lại menu phải giữ ý này. Số mục, khoảng thở: docs/10 mục 87 repo app, kiểm bằng `kiem-tra-thanh-dau.js`.
 
 **Học cùng Mentor, Giáo viên 1-1 trên menu (anh, 30/12/2026):** hai mục nhảy tới khối `#mentor-giao-vien` ở Học phí, mở sẵn đúng người (`#hoc-cung-mentor`, `#giao-vien-1-1`: neo trong `tutorBlock`, `render.js`; chọn người ở `site.js`, đoạn `data-k1goc`). Chữ: Quản trị web › Menu và chân trang (`nav.mentor`, `nav.teacher`). Tự ẩn khi tắt Học phí hoặc app tắt bán người dạy đó. App có hai trang riêng cùng tên; web chỉ nhảy tới khối, vì cả ba nhóm giá đang đứng chung một phần. Mục quan tâm chọn được nhiều, bấm lại thì bỏ (cùng `App.k1Bam`, `App.k1Chon` với app); biểu tượng từng mục truyền qua `hinh` ở `k1Opt`. Ô đang chọn nền đỏ chữ trắng, thanh kéo `.pl-range` màu hồng (docs/10 mục 72 repo app).
 
