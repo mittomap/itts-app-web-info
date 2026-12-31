@@ -38,6 +38,7 @@ node scripts/kiem-tra-noi-gia.js                              # khi thêm chỗ 
 node scripts/kiem-tra-an.js                                   # khi ẩn, mở lại một kỳ thi, thêm chữ nhắc TOEIC: soi mọi trang, sitemap, chuyển hướng (vài giây); kiem-tra.js tự gọi
 node scripts/kiem-tra-ngat-dong.js                           # khi thêm khối, đổi cột, cỡ chữ: chữ rớt lẻ, gãy cụm, xuống dòng sớm, tràn (~30 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 node scripts/kiem-tra-nut.js                                 # khi thêm nút tư vấn, Zalo, gọi: logo, màu đúng kênh (docs/10 mục 52b repo app; ~15 giây, cần máy chủ 8799); kiem-tra.js tự gọi
+node scripts/kiem-tra-thanh-dau.js                           # khi thêm, đổi mục hay nút trên thanh đầu trang: số mục, khoảng thở, không tràn, kể cả khi có nút quản trị (docs/10 mục 86 repo app; ~15 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 node scripts/kiem-tra-can-doi.js                             # khi thêm khối, thẻ, cột, form: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề (docs/10 mục 66 repo app; ~15 giây, cần máy chủ 8799); kiem-tra.js tự gọi
 node scripts/kiem-tra-ban.js                                  # khi đụng giá tháng, gói chung kỳ thi, chiến dịch ưu đãi, Mentor, Giáo viên 1-1; kiem-tra.js tự gọi (~30 giây)
 node scripts/kiem-tra-chinh-sach.js ../itts-appweb            # khi đụng 7 trang chính sách, hoàn tiền, tài khoản nhận tiền, đường dẫn (docs/chinh-sach.md); kiem-tra.js tự gọi (vài giây)

@@ -1,0 +1,23 @@
+/* Thanh đầu trang không ngợp (docs/10 mục 86 của repo app; anh 31/12/2026: "navbar của web ngợp quá"). Thước, con số: thanh-dau-do.js (chép từ app qua sync-from-app.js, sửa ở repo app).
+   Đo mọi kiểu trang, 6 bề rộng, khách lẫn người quản trị (thêm nút bánh răng), cỡ hiển thị 90 và 100%.
+   Chạy riêng:  node scripts/kiem-tra-thanh-dau.js [địa chỉ]   (kiem-tra.js tự gọi, ~15 giây) */
+const { doThanh, soi, thuThuoc } = require('./thanh-dau-do.js');
+const TRANG = ['/', '/vstep/', '/chinh-sach-bao-mat/', '/landing/v1/'], CHON = { thanh: '.top .wrap', menu: '.nav', logo: '.logo' };
+/* CHỜ QUYẾT: anh đang chọn một trong ba cách gọn (31/12/2026). Số dưới là mức thanh cũ, chỉ được tốt hơn; anh chọn xong thì xóa */
+const CHO = { muc: 7, tong: 9, ke: 20, logo: 21 };
+async function run(b, B, log = console.log) {
+  const L = []; let man = 0, cho = new Set();
+  { const p = await b.newPage(), e = await thuThuoc(p); if (e) L.push(e); await p.close(); }
+  await Promise.all([1024, 1100, 1280, 1366, 1440, 1920].map(async (w) => { const c = await b.newContext({ viewport: { width: w, height: 800 }, reducedMotion: 'reduce', locale: 'vi-VN' }), p = await c.newPage(); await p.route((u) => !u.href.startsWith(B), (r) => r.abort());
+    for (const t of TRANG) { await p.goto(B + t); await p.evaluate(() => document.fonts.ready);
+      for (const qt of [0, 1]) for (const z of [90, 100]) {
+        await p.evaluate(([qt, z]) => { window.ITTS_ZOOM(z); document.querySelectorAll('.nav-gear').forEach((g) => g.classList.toggle('on', !!qt)); window.dispatchEvent(new Event('resize')); }, [qt, z]); await p.waitForTimeout(60); man++;
+        const m = await p.evaluate(doThanh, CHON), r = soi(m, CHO), o = `${t} ${w}px, cỡ ${z}%${qt ? ', người quản trị' : ''}`;
+        if (process.env.SO) log(o, JSON.stringify(m)); r.loi.forEach((x) => L.push(`${o}: ${x}`)); r.cho.forEach((x) => cho.add(x));
+        if (!CHO && w >= 1280 && !t.startsWith('/landing') && !m.muc) L.push(`${o}: hàng menu bị thu vào nút menu dù màn đủ rộng`); } }
+    await c.close(); }));
+  L.slice(0, 12).forEach((x) => log('FAIL thanh đầu trang: ' + x)); if (cho.size) log('     chờ quyết: ' + [...cho].join('; '));
+  log(L.length ? `FAIL thanh đầu trang: ${L.length} chỗ, đã đo ${man} lượt` : `ok   thanh đầu trang không ngợp thêm, đã đo ${man} lượt (kiem-tra-thanh-dau.js)`); return { fail: L.length ? 1 : 0 };
+}
+module.exports = { run };
+if (require.main === module) (async () => { const b = await require('playwright').chromium.launch(), r = await run(b, (process.argv[2] || 'http://localhost:8799').replace(/\/$/, '')); await b.close(); process.exit(r.fail); })();
