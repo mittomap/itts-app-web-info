@@ -33,10 +33,8 @@ const khac = (a, b) => {
   await T.tai(['dau-van.json'], { im: true, moi: true });
   const cu = doc(DV, { canh: {} }), ds = doc(DS, { phim: {} }), chi = gt('--chi').split(',').filter(Boolean);
   let commit = ''; try { commit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { /* không phải repo git */ }
-  const may = M.bam(['may.js', 'san-khau.html', 'trong-app.js', 'luat.js', 'may-chu.js', 'may-chu-web.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\0'));
-  /* Cảnh quay trang tài trợ của web còn phải dò lại khi trang đó đổi, không chỉ khi app đổi */
-  const webTT = M.bam(['thanh-vien-dac-biet/index.html', 'server/tai-tro.js', ...fs.readdirSync(path.join(M.WEB, 'assets/tai-tro')).map((f) => 'assets/tai-tro/' + f)].map((f) => fs.readFileSync(path.join(M.WEB, f), 'utf8')).join('\0')).slice(0, 12);
-  const banCua = (v) => (commit && [].concat(v.canh.mayChu || []).some((l) => l && l.web) ? commit + '+' + webTT : commit);
+  const may = M.bam(['may.js', 'san-khau.html', 'trong-app.js', 'luat.js', 'may-chu.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\0'));
+  const banCua = () => commit;
   const thang = M.ngayQuay().toISOString().slice(0, 7);
   const phim = Object.entries(K.phim).filter(([id, p]) => !p.an && (!chi.length || chi.includes(id))), dangAn = new Set(Object.values(K.phim).filter((p) => p.an).flatMap((p) => p.canh)); /* phim của kỳ thi đang ẩn: giữ bản đã quay */
   const viec = {}, cuaPhim = {};

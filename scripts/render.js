@@ -1308,7 +1308,7 @@ ${lanEnd(ex)}`;
     setVars(''); policyVars(); PRE = site;
     const BIEN = ['nganHang', 'soTaiKhoan', 'gioMentor', 'phutLuot', 'soLanGoi', 'giayGoi', 'gia1', 'gia1M', 'gia15', 'giaBuoi15', 'giaBuoi15M', 'giaDaHoc5', 'giaHoan15', 'giaDoi', 'thangMax', 'hanMentor'].concat(Object.keys(D.han || {}));
     const policies = { date: NGAY(), bien: Object.fromEntries(BIEN.map((k) => [k, String(VARS[k] == null ? '' : VARS[k])])), pages: POLICIES().map((x) => ({ slug: x.slug, name: x.name, h1: x.h1, html: policyBody(x.body).replace(/href="\.\.\//g, 'href="' + site) })) };
-    /* Chữ chân trang cho app (build.js ghi assets/data/chan-trang.json; app: next/man/nen/ChanTrang.tsx) và trang nhận voucher (tai-tro-dung.js). Đổi mục ở chân trang trên thì đổi cả đây */
+    /* Chữ chân trang cho app (build.js ghi assets/data/chan-trang.json; app: next/man/nen/ChanTrang.tsx). Đổi mục ở chân trang trên thì đổi cả đây */
     const tho = (x) => fill(x).replace(/\*+/g, ''), F0 = C.footer || {};
     const chan = { about: tho(F0.about), legal: tho(F0.legal), biz: tho(F0.biz), colCourses: tho(U('footer.colCourses', 'Khóa học')), colContact: tho(U('footer.colContact', 'Liên hệ')), colPolicy: tho(U('policies.nav', 'Chính sách')),
       exams: EXS.map((x) => ({ ex: x, slug: x.toLowerCase(), name: `${NV[x.toLowerCase()] || 'Luyện thi ' + x} ${MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', ')}` })), policies: POLICIES().map((x) => ({ slug: x.slug, name: tho(x.name) })) };
@@ -1351,7 +1351,7 @@ ${lanEnd(ex)}`;
   render.ogFonts = (url) => [['plus-jakarta-sans-vietnamese-wght-normal.woff2', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB'],
     ['plus-jakarta-sans-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
     ['plus-jakarta-sans-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']]
-    .flatMap((x) => [500, 700, 800].map((w) => [...x, w])).map(([f, r, w]) => `@font-face{font-family:'Plus Jakarta Sans';font-weight:${w};src:url(${url(f)}) format('woff2');unicode-range:${r}}`).join('');
+    .flatMap((x) => [560, 700, 800].map((w) => [...x, w])).map(([f, r, w]) => `@font-face{font-family:'Plus Jakarta Sans';font-weight:${w};src:url(${url(f)}) format('woff2');unicode-range:${r}}`).join('');
   render.OG_LOOKS = { a: 'Nền sáng, một điện thoại', b: 'Nền đỏ thương hiệu, chữ trắng', c: 'Nền xám như app, hai điện thoại' };
   render.ogHtml = function (s, A) {
     const D = A.D || {}, BR = Object.assign({ ac: '#E11D2A', acD: '#A91620', acT: '#FCE8EA', acI: '#C61A25' }, D.brandAccent || {});

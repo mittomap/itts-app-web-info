@@ -8,10 +8,10 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const db = require('./db');
-const taiTro = require('./tai-tro');
+const taiTro = require('./tai-tro'); /* chỉ đưa tiếp sang app */
 
 const ROLES = ['admin', 'editor', 'sales'];
-const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'], 'tai-tro': ['admin'] };
+const CAN = { content: ['admin', 'editor'], leads: ['admin', 'sales'], users: ['admin'] };
 const SESSION_IDLE_DAYS = 7, SESSION_MAX_DAYS = 30; /* phiên tự gia hạn khi còn dùng, tối đa 30 ngày từ lúc đăng nhập */
 const TEMP_PW_DAYS = 3;                              /* mật khẩu tạm phải đổi trong 3 ngày */
 const COOKIE = '__Host-itts_ss';                     /* __Host-: chỉ gửi qua https, đúng tên miền này, Path=/ */
@@ -588,7 +588,7 @@ async function route(req, res) {
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
   if (p === '/api/leads/notify' && m === 'GET') return notifyTo(query);
   if (p === '/api/app-moi' && m === 'POST') return theoApp();
-  if (p === '/api/tai-tro' && m === 'POST') return taiTro.congKhai(body, ipOf(req)); /* tài trợ thành viên: web, app cùng gọi; quyền nằm ở mã trưởng nhóm, mã thành viên */
+  if (p === '/api/tai-tro' && m === 'POST') return taiTro.congKhai(body); /* đã về app, đưa tiếp yêu cầu cũ */
   if (p === '/api/ban-duyet' && m === 'POST') return require('./ban-duyet')(body, fail); /* ý kiến duyệt, chỉ người có link (docs/luong/trang-ban-hang.md) */
   if (p === '/api/auth/login' && m === 'POST') return login(req, res, body);
   if (p === '/api/auth/logout' && m === 'POST') {
@@ -617,7 +617,6 @@ async function route(req, res) {
   mm = p.match(/^\/api\/images\/([^/]+)$/);
   if (mm && m === 'DELETE') { need(u, 'content'); return deleteImage(u, mm[1]); }
 
-  if (p === '/api/tai-tro/quan-tri' && m === 'POST') { need(u, 'tai-tro'); return taiTro.quanTri(body, u.name || u.username); }
 
   if (p === '/api/users' && m === 'GET') { need(u, 'users'); return listUsers(); }
   if (p === '/api/users' && m === 'POST') { need(u, 'users'); return addUser(u, body); }

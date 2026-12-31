@@ -6,7 +6,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const s = document.createElement('style');
     /* Ẩn phần không phải của học viên (nút quản trị), bé nổi che chữ, tour, thanh cuộn */
-    const F = (f, u) => [500, 700, 800].map((w) => `@font-face{font-family:'Plus Jakarta Sans';font-weight:${w};src:url(/__web/assets/fonts/plus-jakarta-sans-${f}-wght-normal.woff2) format('woff2');unicode-range:${u}}`).join(''); /* phông của app tải từ Google; lúc quay không ra mạng nên lấy bản lưu sẵn của web. Ba nét như app tải, không có 400, 600 (app docs/10 mục 69) */
+    const F = (f, u) => [560, 700, 800].map((w) => `@font-face{font-family:'Plus Jakarta Sans';font-weight:${w};src:url(/__web/assets/fonts/plus-jakarta-sans-${f}-wght-normal.woff2) format('woff2');unicode-range:${u}}`).join(''); /* phông của app tải từ Google; lúc quay không ra mạng nên lấy bản lưu sẵn của web. Ba nét như app tải, không có 400, 600 (app docs/10 mục 69) */
     s.textContent = F('vietnamese', 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB') + F('latin-ext', 'U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF') + F('latin', 'U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2192') + '.toasts,.tpop,.tutor-fab,.adm-tog,.adm-fab,.adm-menu,.chip-adm,.tour,[data-hint-box],a[href*="admin"],.demo-fill{display:none!important}*{scroll-behavior:auto!important;caret-color:transparent!important}::-webkit-scrollbar{display:none}';
     document.head.appendChild(s);
     new MutationObserver(() => { window.__ban = true; }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });

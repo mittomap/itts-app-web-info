@@ -21,7 +21,7 @@
 | Lấy khóa, giá, ảnh, clip từ app; build, đăng Vercel, workflow, tên miền | `docs/luong/dong-bo-app.md` |
 | **Video giới thiệu** (tự quay lại khi app đổi): thêm video, sửa cảnh, câu phụ đề, đặt ở trang nào | `docs/video.md` |
 | Quản trị web, đăng nhập, xuất bản, `/api`, database, Yêu cầu tư vấn, ảnh tải lên, bảo mật | `docs/luong/quan-tri-may-chu.md` |
-| **[afi]** Tài trợ thành viên: trường, câu lạc bộ, trưởng nhóm, đợt, mã, voucher, trang `/thanh-vien-dac-biet/` | `docs/luong/tai-tro.md` |
+| **[afi]** Tài trợ thành viên: đã về app (repo app `docs/luong/afi.md`); web chỉ chuyển link, QR cũ sang app | `docs/luong/tai-tro.md` |
 | **7 trang chính sách** (điều khoản, bảo mật, hoàn tiền...), hợp đồng trong app; ý nào nằm ở đâu | `docs/chinh-sach.md` |
 | SEO, ảnh chia sẻ link, GTM, GA4, Search Console, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
 | **Web, Quản trị web có những trang nào, ai xem** | `docs/so-do-trang.md` (máy dựng, `scripts/so-do-trang.js`); app: file cùng tên ở repo app |
@@ -54,7 +54,7 @@ Kéo `main` ngay trước khi sửa và trước khi đẩy; commit nhỏ; khôn
 ## 5. Liên kết web ↔ app, và trùng tên
 
 - Dữ liệu chảy **app → web** qua bản **đã build** của app. Giá, khóa, Early bird, liên hệ, bé sửa ở **admin app**, không sửa `src/app-data.json`. Chi tiết: `docs/luong/dong-bo-app.md`.
-- **Tài trợ thành viên** thì ngược lại: web giữ danh sách mã, app hỏi `/api/tai-tro` để mở khóa (`docs/luong/tai-tro.md`).
+- **Tài trợ thành viên** nằm trọn ở app từ 31/12/2026; link `/thanh-vien-dac-biet/` trên web tự chuyển sang app (`docs/luong/tai-tro.md`).
 - Trùng tên, đừng nhầm: "Yêu cầu tư vấn" (Quản trị web: bảng `web_leads`; admin app: `A.consults()` lưu trên máy), "Tổng quan", "Sửa trực tiếp", "Early bird" có ở cả hai admin; file `admin.js`, `admin.css` có ở cả hai repo.
 
 ## 6. Ngoài repo

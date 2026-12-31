@@ -2,7 +2,7 @@
    Mở mọi trang ở ba cỡ máy tính và máy tính bảng, đo bằng can-doi-do.js (chép từ app qua sync-from-app.js, sửa ở repo app): khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề; thẻ giá phải nằm trọn một màn (luật 9).
    Chạy riêng:  node scripts/kiem-tra-can-doi.js [địa chỉ]   (kiem-tra.js tự gọi, ~15 giây) */
 const DO = require('./can-doi-do.js');
-const TRANG = ['/', '/vstep/', '/aptis/', '/toeic/', '/landing/v1/', '/landing/v2/', '/landing/v3/', '/landing/v4/', '/landing/v5/', ...require('./chinh-sach-ds.js').slugs().map((x) => '/' + x + '/'), '/thanh-vien-dac-biet/', '/404.html'];
+const TRANG = ['/', '/vstep/', '/aptis/', '/toeic/', '/landing/v1/', '/landing/v2/', '/landing/v3/', '/landing/v4/', '/landing/v5/', ...require('./chinh-sach-ds.js').slugs().map((x) => '/' + x + '/'), '/404.html'];
 const CO = [[1184, 800], [1366, 768], [1920, 950], [820, 1100]];
 /* Đã xem tận mắt và để nguyên. cho: 1 là chỗ BIẾT LÀ SAI, đang chờ màn mới thay; thay xong thì xóa dòng (bài này in nhắc) */
 const BO_QUA = [
