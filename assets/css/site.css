@@ -29,7 +29,8 @@
 /* Phông theo app: chỉ khai nét 500, 700, 800, dấu cách nới .07em (docs/10 mục 69 repo app nói lý do) */
 *{box-sizing:border-box;min-width:0;word-spacing:.07em}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+/* Phông chờ là Arial như app (31/12/2026): rộng gần bằng Plus Jakarta Sans, mạng chậm thì hàng menu không thu vào nút rồi bung ra */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',Arial,'Liberation Sans',Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--acI)}
 h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:600;letter-spacing:-.01em}
