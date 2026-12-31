@@ -4,6 +4,7 @@
 
 ## Đổi chính sách thì làm gì
 
+0. **Đổi giá, giờ trực, thời hạn, tài khoản nhận tiền: chỉ sửa ở admin app rồi Xuất bản** (anh 31/12/2026). Chính sách tự lấy số mới, ngày hiệu lực tự thành ngày đó (`src/chinh-sach-bien.json` giữ số của bản trước để so), hợp đồng cũ vẫn mở bản cũ. Mỗi lần đổi là một file kèm giờ phút (`chinh-sach-2026-12-31-1432.json`), nên đổi mấy lần trong ngày cũng không lẫn. Ô nào admin app để trống hay nhóm bán đang tắt thì chính sách giữ số cũ, lượt dựng ghi cảnh báo (`scripts/noi-gia.js`). Tức là bấm Xuất bản ở admin app cũng là đổi chính sách đang công khai. Không cần sửa gì ở đây.
 1. Sửa chữ trong Quản trị web. **Đổi quyền lợi hay nghĩa vụ thì đổi luôn Ngày hiệu lực** (`policies.date`): mỗi ngày là một file `chinh-sach-<ngày>.json`, hợp đồng cũ vẫn mở đúng bản lúc mua. Sửa lỗi chính tả thì giữ ngày. Không xóa file ngày cũ.
 2. Tra bảng dưới, sửa chỗ tương ứng ở app. App đổi trước thì cũng tra ngược từ bảng này.
 3. `node scripts/kiem-tra-chinh-sach.js ../itts-appweb` và, ở repo app, `node scripts/chinh-sach-test.js`.
@@ -19,7 +20,7 @@ Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu d�
 |---|---|---|---|
 | Giá gói app, Mentor | Giá và thanh toán 1 | Không ghi số, dẫn tới Học phí; giá sửa ở admin app › Bán hàng | giá: `kiem-tra-ban.js` |
 | Giá Mentor 1-1, Giáo viên 1-1, ví dụ hoàn, ví dụ đổi người dạy | Đổi gói, hoàn tiền 1 | Biến lấy từ `A.TUTOR.gia` của app (mốc 1 buổi, 15 buổi) | `kiem-tra-chinh-sach.js` |
-| Buổi Mentor 1-1, Giáo viên 1-1 dài 60 phút, dùng trong 6 tháng, dời lịch báo trước 24 giờ | Cung cấp dịch vụ 2 | `app: A.TUTOR.mins`; lịch, số buổi đã học: tư vấn viên ghi ở Google Sheet của trung tâm | làm tay |
+| Buổi Mentor 1-1, Giáo viên 1-1 dài 60 phút, mua 1 đến 20 buổi, dùng trong 6 tháng, dời lịch báo trước 24 giờ | Cung cấp dịch vụ 2 | Biến `{phutBuoi}`, `{buoiMax}`, `{hanBuoi}`, `{doiGio}` từ `app: A.TUTOR` (`mins`, `max`, `han`, `doi`), admin app › Bảng giá; lịch, số buổi đã học: tư vấn viên ghi ở Google Sheet của trung tâm | `kiem-tra-noi-gia.js` |
 | Giờ trực Mentor, mỗi lượt mấy phút, gọi mấy lần | Cung cấp dịch vụ 2 | Biến lấy từ `app: A.MENTOR_ROOM` (`slots`, `turnMins`, `maxCalls`, `callSecs`), đổi ở admin app › Mentor › Khung giờ & phòng | `kiem-tra-chinh-sach.js` |
 | Mentor theo ngày, theo tháng cần có gói app còn hạn; Mentor 1-1, Giáo viên 1-1 thì không | Cung cấp dịch vụ 2 | `app: A.mentorCap` | `app: kem1-test.js` |
 | Tài khoản nhận tiền | Giá và thanh toán 2 | `app: A.PAYMENT` (admin app › Bán hàng › Thanh toán) | `kiem-tra-chinh-sach.js` |
@@ -33,9 +34,9 @@ Cách viết nội dung: `## ` và `### ` là đề mục, `- ` gạch đầu d�
 | Tối đa 3 thiết bị | Điều khoản 4, Cung cấp dịch vụ 5 | `app: tk.gs` `tkOpen`, `tai-khoan.ts` `mo`, `UI_TEXT.tkDev` | `app: chinh-sach-test.js` |
 | Không học cùng lúc hai máy; nhắc, khóa tài khoản vi phạm | Điều khoản 4, 5 | Quy định. Nhân viên khóa ở admin app › Học viên › Tạm khóa; hai máy cùng lúc chưa chặn (`app: docs/04` dòng 8d2) | `app: hoc-vien-test.js` |
 | Nút "Đổi, bảo lưu, dừng gói" | Đổi gói, hoàn tiền 3 | `app: UI_TEXT.dsT`, `hop-dong.js`, Hồ sơ | cả hai bài |
-| Hoàn 100% trong 3 ngày, chưa dùng, từ 3 tháng | Đổi gói, hoàn tiền 1 | Câu ngắn: `app: UI_TEXT.noRefund`, `dsDungS`; web: `sections.hoc-phi.trust`, Hỏi đáp | đọc lại |
-| Đổi gói trong 7 ngày, chưa quá 3 bài | Đổi gói, hoàn tiền 1 | `app: UI_TEXT.swapNote`, `dsDoiS`, trợ lý bé `doi-khoa` | đọc lại |
-| Bảo lưu một lần, 30 ngày, từ 3 tháng | Cung cấp dịch vụ 3 | `app: UI_TEXT.dsLuuS`, trợ lý bé `bao-luu`; nhân viên bù ở admin app › Học viên › Cấp gói | đọc lại |
+| Hoàn 100% trong 3 ngày, chưa dùng, từ 3 tháng | Đổi gói, hoàn tiền 1 | Biến `{hoanNgay}`, `{hoanThang}` từ `app: A.PAYMENT` (admin app › Thanh toán); câu ngắn `app: UI_TEXT.noRefund`, `dsDungS`, web `sections.hoc-phi.trust`, Hỏi đáp dùng cùng biến | `kiem-tra-noi-gia.js`, `app: noi-gia-test.js` |
+| Đổi gói trong 7 ngày, chưa quá 3 bài | Đổi gói, hoàn tiền 1 | Biến `{doiNgay}`, `{doiBai}` từ `app: A.PAYMENT`; `app: UI_TEXT.swapNote`, `dsDoiS`, trợ lý bé `doi-khoa` dùng cùng biến | như trên |
+| Bảo lưu một lần, 30 ngày, từ 3 tháng | Cung cấp dịch vụ 3 | Biến `{luuNgay}`, `{hoanThang}` từ `app: A.PAYMENT`; `app: UI_TEXT.dsLuuS`, trợ lý bé `bao-luu`; nhân viên bù ở admin app › Học viên › Cấp gói | như trên |
 | Chưa đạt thì học tiếp miễn phí | Cung cấp dịch vụ 4 | Nhân viên xét, cấp ở admin app › Học viên › Cấp gói | làm tay |
 | Mentor chỉ mua khi có gói app, không dài hơn gói app | Cung cấp dịch vụ 1 | `app: account.js` `mentorCap`, `mentorKem` | `app: ban-test.js` |
 | Báo trước khi hết hạn | Điều khoản 2 | App hiện Sắp hết hạn; nhân viên nhắn (`app: docs/04` dòng 8d2) | làm tay |

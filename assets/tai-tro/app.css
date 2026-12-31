@@ -2,7 +2,7 @@
 :root{color-scheme:only light;--bg:#F2F3F6;--card:#FFFFFF;--ink:#12151C;--ink2:#262B35;--mute:#454C5A;--faint:#646B79;--line:#DADDE3;--line2:#C3C8D1;--soft:#ECEEF2;--soft2:#F6F7F9;--red:#E11D2A;--redD:#A3141F;--redT:#FDECEC;--redI:#B4141F;--bad:#D61F2C;--badT:#FDE8E8;--grn:#1E9E57;--grnD:#137A42;--grnT:#E3F7EA;--grnI:#11703F;--blu:#1D4ED8;--bluT:#E8F0FE;--knI:#1E3A66;--pur:#5B2DB3;--purT:#F1EAFD;--amb:#8F5500;--ambT:#FFF4E0;--orgI:#C2410C;--org:#E8590C;--radius:16px;--shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);}
 *{box-sizing:border-box;min-width:0;word-spacing:.07em}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--phong,'Plus Jakarta Sans'),'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:default}
@@ -198,6 +198,20 @@ html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:paddi
 .one-card{padding:18px 20px;gap:8px}
 .one-card h1{font-size:20px}}
 .one-card .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}
+.tt-bar i{border-radius:0;flex:none}
+.tt-bar .w,.tt-leg .w{background:#F0B04F}
+.tt-bar .h,.tt-leg .h{background:var(--line2)}
+.tt-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.tt-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--grn,#1E9E5A)}
+.tt-see .afa-dl{margin:0;width:100%;text-align:left}
+.tt-see .afa-dl>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tt-see .afa-dl>div:last-child{border-bottom:0}
+.tt-see .afa-dl dt{color:var(--mute)}
+.tt-see .afa-dl dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+.tt-see .tt-ct{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tt-see h2{padding-right:32px}
+.tt-see .dlg-acts{position:sticky;bottom:-24px;background:var(--card);padding:10px 0 24px;margin-bottom:-24px}
+#tt .ph-t{font-size:22px;line-height:1.25}
 @media (max-width:640px){.one-card{padding:28px 20px}}
 .btn[data-act="hint"]>svg,.btn[data-hint]>svg{color:var(--amb)}
 .sent{white-space:pre-line}
@@ -236,6 +250,7 @@ html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:paddi
 select:not([multiple],[data-goc]){-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:18px!important}
 select:disabled{cursor:default}
 :root{--tvM:#1D4ED8;--tvD:#7C3AED;--tvG:#15803D;--tvL:#DB2777}
+html[data-phong] *{word-spacing:0}
 @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}}
 @keyframes dlgIn{from{opacity:0}to{opacity:1}}
 @keyframes ntIn{from{transform:translateX(30px);opacity:.6}to{transform:none;opacity:1}}

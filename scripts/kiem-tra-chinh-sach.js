@@ -22,7 +22,7 @@ function run(log, app) {
   { const R = D.mentorRoom || {}, c = chu['chinh-sach-cung-cap-dich-vu'] || '', gio = (R.slots || []).map((x) => x.from.replace(/^0/, '') + ' đến ' + x.to.replace(/^0/, '')); ok(gio.length && gio.every((x) => c.includes(x)) && c.includes(`tối đa ${R.turnMins} phút`) && c.includes(`gọi ${R.maxCalls} lần, mỗi lần ${R.callSecs} giây`), 'giờ trực, số phút mỗi lượt, số lần gọi khác cài đặt Mentor của app', [gio, R.turnMins, R.maxCalls, R.callSecs]); }
   /* Hợp đồng trong app đọc hai file này */
   const J = JSON.parse(doc('assets/data/chinh-sach.json')); ok(J.pages.length === P.list.length && J.pages.every((p) => p.html.length > 500), 'chinh-sach.json thiếu nội dung');
-  ok(J.versions.every((n) => n <= J.date), 'hợp đồng có thể mở nhầm bản chưa hiệu lực', J.versions); ok(J.versions.includes(J.date) && J.versions.every((n) => fs.existsSync(path.join(ROOT, `assets/data/chinh-sach-${n}.json`))), 'thiếu file của một bản đã ban hành', J.versions);
+  const ID = J.id || J.date; ok(ID.startsWith(J.date) && J.versions.every((n) => n <= ID), 'hợp đồng có thể mở nhầm bản chưa hiệu lực', J.versions); ok(J.versions.includes(ID) && J.versions.every((n) => fs.existsSync(path.join(ROOT, `assets/data/chinh-sach-${n}.json`))), 'thiếu file của một bản đã ban hành', J.versions);
   ok(/includeFiles[^\n]*chinh-sach-ds\.js/.test(doc('vercel.json')), 'máy chủ /api thiếu scripts/chinh-sach-ds.js');
   /* Điều chính sách hứa thì app phải có (repo app đặt cạnh) */
   const A = app && fs.existsSync(path.join(app, 'src/js/hop-dong.js')) ? (f) => fs.readFileSync(path.join(app, f), 'utf8') : null;
@@ -34,7 +34,7 @@ function run(log, app) {
     P.list.filter((x) => x.slug !== 'chinh-sach-bao-mat').forEach((x) => ok(A('src/js/hop-dong.js').includes(x.slug), 'app: hợp đồng thiếu phần ' + x.slug));
     ok(!/không hoàn lại/i.test(S), 'app còn câu "Học phí không hoàn lại"');
   }
-  if (!fail) log(`✓ Chính sách: ${P.list.length} trang, hiệu lực ${P.date}, khớp giá và tài khoản trên app${A ? ', app có đủ chỗ chính sách nói tới' : ''}`);
+  if (!fail) log(`✓ Chính sách: ${P.list.length} trang, hiệu lực ${JSON.parse(doc('assets/data/chinh-sach.json')).date.split('-').reverse().join('/')}, khớp giá và tài khoản trên app${A ? ', app có đủ chỗ chính sách nói tới' : ''}`);
   return { fail };
 }
 module.exports = { run };

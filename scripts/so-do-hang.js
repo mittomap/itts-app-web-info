@@ -3,7 +3,7 @@
      - file nguồn của web phải thuộc ít nhất một hàng hoặc nằm trong NEN; thêm file mới thì thêm vào đây,
      - node scripts/so-do-test.js --doi  in ra hàng phải xem cho những file vừa đổi. */
 const HANG = {
-  'Giá, cách bán, số tháng, gói, số bài': /^scripts\/(render|sync-from-app)\.js$|^assets\/js\/(site|goal-calc)\.js$|^src\/noi-dung\.json$|^ban-gia\//,
+  'Giá, cách bán, số tháng, gói, số bài': /^scripts\/(render|sync-from-app|app-xuat-ban|noi-gia|kiem-tra-noi-gia)\.js$|^assets\/js\/(site|goal-calc)\.js$|^src\/noi-dung\.json$|^ban-gia\//,
   'Nhịp học, số bài, tổng giờ, lời khuyên chọn gói': /^assets\/js\/(site|goal-calc)\.js$|^scripts\/(render|sync-from-app)\.js$/,
   'Mentor': /^scripts\/render\.js$|^src\/noi-dung\.json$|^video\/canh\/mentor/,
   'Tên gọi, cách bán': /^src\/noi-dung\.json$|^scripts\/render\.js$|^video\//,
@@ -15,10 +15,10 @@ const HANG = {
   'Máy chủ': /^server\/|^api\//,
   'Database': /^server\/(migrations\/|db\.js|migrate\.js)/,
   'Ẩn, mở lại một kỳ thi': /^scripts\/(kiem-tra-an|sync-from-app|render|build)\.js$|^src\/noi-dung\.json$/,
-  'Chính sách, điều khoản, thanh toán': /^scripts\/(chinh-sach-ds|kiem-tra-chinh-sach)\.js$|^server\/nang-cap-noi-dung\.js$/,
+  'Chính sách, điều khoản, thanh toán': /^scripts\/(chinh-sach-ds|kiem-tra-chinh-sach|noi-gia)\.js$|^server\/nang-cap-noi-dung\.js$/,
   'Liên hệ': /^src\/noi-dung\.json$|^scripts\/sync-from-app\.js$/,
   'Tính năng thêm, bỏ': /^assets\/admin\/|^ban-duyet\//
 };
-const NEN = /^src\/(anh-chup|app-data|sitemap-ngay|video)\.json$/;
+const NEN = /^src\/(anh-chup|app-data|app-xuat-ban|chinh-sach-bien|sitemap-ngay|video)\.json$/;
 const XET = /^(assets\/(js|css|admin|tai-tro)|server|api|video|src|ban-gia|ban-duyet)\//;
 module.exports = { HANG, NEN, XET };

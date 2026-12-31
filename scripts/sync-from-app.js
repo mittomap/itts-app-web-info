@@ -34,6 +34,9 @@ if (!fs.existsSync(path.join(APP, 'index.html'))) { console.error('Không thấy
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { console.error('Cần cài playwright: npm i playwright && npx playwright install chromium'); process.exit(1); }
 
+/* Giá, giờ trực, thời hạn admin app vừa xuất bản: đè lên bản gốc trong repo app (scripts/app-xuat-ban.js) */
+const XB = require('./app-xuat-ban.js'); let XBN = null;
+
 /* Máy chủ tĩnh tối giản cho thư mục app */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 const server = http.createServer((req, res) => {
@@ -43,6 +46,7 @@ const server = http.createServer((req, res) => {
   if (f.startsWith(APP) && !/\.\w+$/.test(u)) { const x = path.join(f, 'index.html'); f = fs.existsSync(x) ? x : path.join(APP, '404.html'); }
   if (!f.startsWith(APP) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  if (u === '/content-data.js') return res.end(fs.readFileSync(f, 'utf8') + XB.noi(XBN));
   fs.createReadStream(f).pipe(res);
 });
 
@@ -88,6 +92,9 @@ const choGoi = (p) => p.waitForFunction(() => window.App && App.curView && (!App
 const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = async (o) => { const c = await cu(o); await c.addInitScript(() => { try { sessionStorage.setItem('itts-nhu-hv', '1'); } catch (e) { /* bỏ qua */ } }); return c; }; const pg = br.newPage.bind(br); br.newPage = async (o) => { const p = await pg(o); await p.addInitScript(() => { try { sessionStorage.setItem('itts-nhu-hv', '1'); } catch (e) { /* bỏ qua */ } }); return p; }; };
 
 (async () => {
+  /* Không đọc được bản đang bán thì dừng (mã 3), giữ dữ liệu cũ của web: ghi giá gốc trong repo đè lên giá đang bán là web báo sai giá */
+  XBN = await XB.lay();
+  if (!XBN) { if (SO) console.log('@@SO ' + JSON.stringify([{ o: 'bản admin app vừa xuất bản', web: XB.daLay(), app: 'không đọc được ' + XB.goc() }])); process.exit(SO ? 0 : 3); }
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}/index.html`;
   const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }); /* mic, camera giả cho ảnh Hỏi Mentor */
@@ -152,14 +159,14 @@ const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = 
       trialSes: A.RULES && A.RULES.trialSes != null ? Math.max(0, +A.RULES.trialSes || 0) : 1,
       /* Khách chưa đăng nhập làm thử bao nhiêu đề (admin app › Cài đặt › Quy tắc học; app 18/12/2026): {luyenThu} đề luyện, {thiThuThu} đề thi thử mỗi kỳ thi (app 18/12/2026 chiều: đề luyện tính theo kỳ thi, mỗi đề một kỹ năng) */
       guestTry: { practice: A.tryCount ? Math.min(...['VSTEP', 'APTIS'].map((ex) => A.tryCount(ex).p)) : A.rule ? Math.max(0, +A.rule('guestPractice') || 0) : 1, /* A.tryCount (app 22/12/2026): gồm cả đề Tổng hợp mở cho khách */ mocks: A.rule ? Math.max(0, +A.rule('guestMocks') || 0) : 1 },
-      mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], extra: (A.MENTOR_ROOM.rooms || []).filter((r) => r && r.on !== false && Array.isArray(r.slots) && r.slots.some((x) => x && x.on !== false)).map((r) => ({ name: r.name, slots: r.slots.filter((x) => x && x.on !== false).map((x) => ({ from: x.from, to: x.to })) })), turnMins: A.MENTOR_ROOM.turnMins || 0, callSecs: A.MENTOR_ROOM.callSecs || 0, maxCalls: A.MENTOR_ROOM.maxCalls || 0, freeAsks: A.MENTOR_ROOM.freeAsks == null ? 1 : +A.MENTOR_ROOM.freeAsks || 0 } : null,
+      mentorRoom: A.MENTOR_ROOM ? { on: A.MENTOR_ROOM.on !== false, slots: (A.MENTOR_ROOM.slots || []).filter((x) => x.on !== false).map((x) => ({ name: x.name, from: x.from, to: x.to })), days: A.MENTOR_ROOM.days || [], extra: (A.MENTOR_ROOM.rooms || []).filter((r) => r && r.on !== false && Array.isArray(r.slots) && r.slots.some((x) => x && x.on !== false)).map((r) => ({ name: r.name, slots: r.slots.filter((x) => x && x.on !== false).map((x) => ({ from: x.from, to: x.to })) })), validMonths: Math.max(1, +A.MENTOR_ROOM.validMonths || 6), turnMins: A.MENTOR_ROOM.turnMins || 0, callSecs: A.MENTOR_ROOM.callSecs || 0, maxCalls: A.MENTOR_ROOM.maxCalls || 0, freeAsks: A.MENTOR_ROOM.freeAsks == null ? 1 : +A.MENTOR_ROOM.freeAsks || 0 } : null,
       mentor: { rows: A.mentorModes().map((m) => A.mentorPk(A.mentorIdOf(m[0], 1))).filter(Boolean).map((m) => ({ id: m.id, unit: m.unit, months: m.months, name: m.name, sub: m.sub, price: m.price, tam: m.tam })) },
       /* Cách bán (app: src/js/data/ban.js): chiến dịch ưu đãi (site.js tự bật tắt theo ngày, giờ Việt Nam), học 1-1, chữ dùng chung với app */
       ban: { camps: (A.CAMPS || []).filter((c) => c && c.on !== false), tx: Object.fromEntries(Object.entries(A.UI_TEXT || {}).filter(([k]) => /^(camp[A-Z]|giaTam$|packNote|packOther|whyPromoCamp|moBetter$|moSame$|moStar$|moNeedLow$|mtKem|mtQty$|gxMoEndT?$|gxMoRec$)/.test(k))),
         tutor: A.k1On && A.TUTOR && A.TUTOR.on !== false ? Object.assign({}, A.TUTOR, { packs: String((A.GOAL || {}).mPacks || '').split(';').map((x) => x.split(',').map((y) => y.trim()).filter((y) => y && !OFF.includes(y)).join(', ')).join('; '), exs: (A.EXAMS_ORDER || ['VSTEP', 'APTIS', 'TOEIC']).filter((e) => !OFF.includes(e) && A.k1On(A.TUTOR, e)) }) : null /* Mentor, Giáo viên theo buổi: chép nguyên A.TUTOR, web tính giá, vẽ khung bằng A.k1* của goal-calc.js */, units: JSON.parse(JSON.stringify(A.MENTOR_UNITS || {})), hanMentor: A.MENTOR_VALID || 6 },
       /* Cỡ hiển thị trên máy tính (admin app › Cài đặt › Cỡ hiển thị): web dùng cùng mức zoom với app cho thoáng */
       uiZoom: Math.max(70, Math.min(110, +((A.DISPLAY || {}).uiZoom) || 100)),
-      contact: A.CONTACT, buyOn: !A.muaOn || A.muaOn() /* đang tạm tắt mua trên app thì nút mua trên web đổi thành liên hệ tư vấn viên */, pay: { bankName: (A.PAYMENT || {}).bankName || '', accountNo: (A.PAYMENT || {}).accountNo || '' } /* trang Giá và thanh toán */, buddies,
+      contact: A.CONTACT, buyOn: !A.muaOn || A.muaOn() /* đang tạm tắt mua trên app thì nút mua trên web đổi thành liên hệ tư vấn viên */, pay: { bankName: (A.PAYMENT || {}).bankName || '', accountNo: (A.PAYMENT || {}).accountNo || '' }, han: A.hanV ? A.hanV(A.TUTOR, A.PAYMENT) : null /* thời hạn chung: hoàn tiền, đổi gói, bảo lưu, dời buổi; web và 7 trang chính sách điền theo tên biến */ /* trang Giá và thanh toán */, buddies,
       /* Module học thêm: mở hết cho mọi người, không bán riêng từ 30/12/2026; so: chữ số bài như trên thẻ của app (admin app › Nội dung học › Module), dạng câu hỏi (qt.js), danh hiệu sưu tầm (admin app › Trải nghiệm học viên › Danh hiệu) */
       modules: (A.modDs ? A.modDs() : Object.values(A.MODULES || {})).map((m) => ({ id: m.id, name: m.name, desc: m.desc, so: A.modSo ? A.modSo(m) : '', color: m.color, tint: m.tint })),
       templates: ((A.qt && A.qt.LIST) || []).map((t) => ({ code: t.code, name: t.name, phase: t.phase, desc: t.desc })),
@@ -175,6 +182,7 @@ const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = 
     const n = await k.evaluate(() => { const A = window.App; return A.auth && A.auth.guest && A.tryCount ? Math.min(...['VSTEP', 'APTIS'].map((ex) => A.tryCount(ex).p)) : null; });
     if (n == null) console.warn('  Không mở được app ở vai khách, số đề làm thử lấy theo tài khoản demo'); else data.guestTry.practice = n; await c.close(); }
   try { data.appCommit = execFileSync('git', ['-C', APP, 'rev-parse', 'HEAD']).toString().trim(); } catch (e) { data.appCommit = ''; }
+  data.xuatGoc = XB.goc(); data.xuatBan = XBN.id; /* số bản xuất bản của admin app mà dữ liệu này lấy theo */
   const appCss = fs.readFileSync(path.join(APP, 'src/css/app.css'), 'utf8');
   if (SO) {
     const cu = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/app-data.json'), 'utf8')), moi = JSON.parse(JSON.stringify(data)), khac = [];
@@ -189,7 +197,7 @@ const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = 
   if (!ONLY_CARDS) [['src/js/ngat-dong.js', 'assets/js/ngat-dong.js'], ['src/js/o-chon.js', 'assets/js/o-chon.js'], ['scripts/ngat-dong-do.js', 'scripts/ngat-dong-do.js'], ['scripts/can-doi-do.js', 'scripts/can-doi-do.js'], ['scripts/nut-kenh-do.js', 'scripts/nut-kenh-do.js'], ['scripts/chu-thuong.js', 'scripts/chu-thuong.js']].forEach(([a, b]) => { if (fs.existsSync(path.join(APP, a))) fs.copyFileSync(path.join(APP, a), path.join(ROOT, b)); });
   /* Kiểu của ô chọn (o-chon.js): phần giữa hai dòng o-chon:dau, o-chon:cuoi ở app.css của app thay vào cùng chỗ trong site.css; Quản trị web lấy từ site.css (build.js) */
   if (!ONLY_CARDS) { const RX = /\/\* o-chon:dau \*\/[\s\S]*?\/\* o-chon:cuoi \*\//, S = path.join(ROOT, 'assets/css/site.css'), m = appCss.match(RX); if (m) fs.writeFileSync(S, fs.readFileSync(S, 'utf8').replace(RX, () => m[0])); }
-  if (!ONLY_CARDS) fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1));
+  if (!ONLY_CARDS) { fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1)); fs.writeFileSync(XB.TEP, JSON.stringify({ id: XBN.id }) + '\n'); }
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
   if (!ONLY_CARDS) require('./tai-tro-css.js')(APP); /* kiểu dáng trang tài trợ thành viên lấy từ app */
   const adCss = path.join(APP, 'src/admin/admin.css'); if (!ONLY_CARDS && fs.existsSync(adCss)) fs.copyFileSync(adCss, path.join(ROOT, 'assets/admin/admin.css'));

@@ -100,7 +100,7 @@ Từ 17/12/2026 web chỉ còn **một chỗ** giữ địa chỉ app: **Quản 
 | Chỗ dùng địa chỉ app | Tự theo thế nào |
 |---|---|
 | Nút, link "Mở app", "xem thử" (trang chủ, VSTEP, APTIS, landing, chân trang, Học thử) | `render.js`: `appLink()` = `APP` + đường dẫn không dấu # (`hoc-thu/`) |
-| Early bird đọc `content-data.js` đang chạy của app | `site.js` lấy từ dữ liệu trong trang (`eb-data`), cũng là `APP` |
+| Early bird đọc `content-data.js` đang chạy của app (chỉ khi admin app chưa xuất bản lần nào) | `site.js` lấy từ dữ liệu trong trang (`eb-data`), cũng là `APP` |
 | Tư vấn lộ trình (nút mở app, bài kiểm tra đầu vào) | `planData().app` = `APP` |
 | Sự kiện đo lường bấm mở app (GA4 `select_content`, Pixel `ViewContent`, TikTok) | gắn theo `data-track="app"` trên nút, không theo địa chỉ, nên không phải sửa |
 | CSP trang công khai (`script-src` trong `vercel.json`) | `build.js` ghi gốc của ô vào `vercel.json` mỗi lần dựng (gốc cũ dạng `*.github.io` hoặc `app.*` tự bỏ); `kiem-tra.js` báo lỗi nếu lệch |
@@ -155,6 +155,8 @@ Bấm **Xuất bản** trong Quản trị web: máy chủ của web gọi GitHub
 Khóa chỉ cho phép bấm chạy việc tự động của đúng repo web; lộ ra thì người khác cũng chỉ bấm dựng lại web được. **Báo cáo sức khỏe mỗi sáng** có mục "Xuất bản lên web ngay": báo vàng khi khóa còn dưới 45 ngày, đỏ khi dưới 14 ngày hoặc đã hết hạn. Hết hạn thì làm lại bước 1–4; trong lúc đó Xuất bản vẫn chạy, chỉ chậm (lịch dự phòng, có khi vài giờ).
 
 **Kỹ thuật:** `server/app.js` (`triggerBuild` gọi `POST /repos/.../actions/workflows/dong-bo-app.yml/dispatches` với ô `chi_dung` = không chụp lại ảnh app; `buildState` hỏi GitHub trạng thái lượt chạy, nhớ 15 giây; `POST /api/content/build` cho nút Thử lại). Cột `build_at`, `build_err` của `web_content_versions` (migration `005_xuat-ban-ngay.sql`). Chỉ bản Vercel production mới gọi GitHub (máy dev, kiểm thử, preview không đăng web thật). Nhiều lần bấm liền nhau: GitHub chỉ giữ một lượt chờ (`concurrency: dong-bo`), lượt sau lấy bản mới nhất.
+
+Từ 31/12/2026 nút Xuất bản của **admin app** cũng vậy: giá, thời hạn, giờ trực mới tự sang web (docs/luong/dong-bo-app.md, mục đầu).
 
 ## 10. Web theo app sau khi app "coi như đã ra mắt" (18/12/2026)
 

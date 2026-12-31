@@ -318,6 +318,18 @@ async function triggerBuild(id) {
   const r = await db.q('update web_content_versions set build_at = case when $2::text is null then now() else build_at end, build_err = $2 where id = $1 returning build_at, build_err', [id, err]);
   return r.rows[0] || {};
 }
+/* Admin app vừa xuất bản (giá, giờ trực, thời hạn...) thì gọi vào đây: tự hỏi app đang ở bản mấy, khác bản web đang chạy mới nhờ GitHub dựng lại. Ai gọi cũng được
+   nhưng không gửi được gì vào, và mỗi bản chỉ gọi GitHub một lần trong 2 giờ (xinGoi). Hỏng thì lịch xuat-ban.yml (10 phút) tự thấy. docs/luong/dong-bo-app.md */
+const XB = require('../scripts/app-xuat-ban.js'); let appXem = 0;
+async function theoApp() {
+  if (Date.now() - appXem < 5000) return { ok: true, cho: true }; appXem = Date.now();
+  const id = await XB.soBan(5000); if (!id || id === XB.daLay()) return { ok: true, moi: false };
+  if (process.env.VERCEL_ENV !== 'production' || !process.env.GH_DISPATCH_TOKEN) return { ok: true, moi: true, goi: false };
+  if (!await XB.xinGoi(db, id)) return { ok: true, moi: true, cho: true };
+  const r = await gh('/actions/workflows/dong-bo-app.yml/dispatches', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main', inputs: { chi_dung: 'true' } }) }).catch(() => ({}));
+  if (r.status !== 204) await db.q(`delete from web_settings where key = 'app_moi'`); /* chưa gọi được thì để lịch 10 phút gọi */
+  return { ok: true, moi: true, goi: r.status === 204 };
+}
 /* Trạng thái lượt dựng cho bản mới nhất chưa lên web: hỏi GitHub (repo công khai), nhớ 15 giây để nhiều người mở admin không hỏi dồn */
 let ghRunCache = { at: 0, key: '', val: null };
 async function buildState(v) {
@@ -356,10 +368,10 @@ async function getContent() {
 async function giuMa(me, data, cur, c) {
   if (me.role === 'admin') return false;
   const goc = cur || ((await c.query('select data from web_content_versions order by id desc limit 1')).rows[0] || {}).data || require('../src/noi-dung.json');
-  const an = JSON.stringify(data.analytics || {}), au = (data.settings || {}).appUrl;
+  const an = JSON.stringify(data.analytics || {}), diaChi = () => JSON.stringify([(data.settings || {}).appUrl, (data.settings || {}).appAdmin]), au = diaChi();
   if (goc.analytics) data.analytics = goc.analytics; else delete data.analytics;
-  data.settings = data.settings || {}; if ((goc.settings || {}).appUrl != null) data.settings.appUrl = goc.settings.appUrl; else delete data.settings.appUrl;
-  return an !== JSON.stringify(data.analytics || {}) || au !== data.settings.appUrl;
+  data.settings = data.settings || {}; for (const k of ['appUrl', 'appAdmin']) { if ((goc.settings || {})[k] != null) data.settings[k] = goc.settings[k]; else delete data.settings[k]; }
+  return an !== JSON.stringify(data.analytics || {}) || au !== diaChi();
 }
 async function saveDraft(me, b) {
   okContent(b.data);
@@ -557,7 +569,7 @@ function send(res, status, obj) {
 
 /* Đường dẫn công khai (form trên web, Apps Script, CI): cho mọi trang gọi (CORS *), không cần cookie.
    Mọi đường dẫn khác chỉ gọi được từ chính tên miền này, kèm cookie phiên và tiêu đề x-itts. */
-const PUBLIC = (p, m) => (p === '/api/health' && m === 'GET') || (p === '/api/leads' && (m === 'POST' || m === 'OPTIONS')) || (p === '/api/leads/notify' && m === 'GET') || (p === '/api/tai-tro' && (m === 'POST' || m === 'OPTIONS'));
+const PUBLIC = (p, m) => (p === '/api/health' && m === 'GET') || (p === '/api/leads' && (m === 'POST' || m === 'OPTIONS')) || (p === '/api/leads/notify' && m === 'GET') || (p === '/api/app-moi' && (m === 'POST' || m === 'OPTIONS')) || (p === '/api/tai-tro' && (m === 'POST' || m === 'OPTIONS'));
 const pathOf = (url) => (url.searchParams.get('__p') !== null ? '/api/' + url.searchParams.get('__p') : url.pathname).replace(/\/+$/, '') || '/';
 
 async function route(req, res) {
@@ -575,6 +587,7 @@ async function route(req, res) {
   }
   if (p === '/api/leads' && m === 'POST') return addLead(req, body);
   if (p === '/api/leads/notify' && m === 'GET') return notifyTo(query);
+  if (p === '/api/app-moi' && m === 'POST') return theoApp();
   if (p === '/api/tai-tro' && m === 'POST') return taiTro.congKhai(body, ipOf(req)); /* tài trợ thành viên: web, app cùng gọi; quyền nằm ở mã trưởng nhóm, mã thành viên */
   if (p === '/api/ban-duyet' && m === 'POST') return require('./ban-duyet')(body, fail); /* ý kiến duyệt, chỉ người có link (docs/luong/trang-ban-hang.md) */
   if (p === '/api/auth/login' && m === 'POST') return login(req, res, body);

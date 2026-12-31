@@ -140,9 +140,11 @@ jobs:
           echo "App main: $NEW (lần trước: $OLD)"
           # Ảnh cũ hơn app: có lần đẩy chỉ lấy dữ liệu (--chi-du-lieu) nên appCommit đã mới mà ảnh vẫn cũ
           CU=$(node -e "const t=Object.values(require('./src/anh-chup.json').anh||{});console.log(t.length&&Math.min(...t)<+process.argv[1]?1:0)" "$(git -C _app log -1 --format=%ct)" 2>/dev/null || echo 1)
+          # Admin app vừa xuất bản giá, giờ trực, thời hạn mới (scripts/app-xuat-ban.js): lượt nào cũng lấy lại dữ liệu
+          XB=$(node scripts/app-xuat-ban.js --moi || true); echo "xb=$XB" >> $GITHUB_OUTPUT
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.chi_dung }}" = "true" ]; then echo "mode=build" >> $GITHUB_OUTPUT
           elif [ "$NEW" != "$OLD" ] || [ "$CU" = "1" ] || [ "${{ inputs.chup_lai }}" = "true" ]; then echo "mode=sync" >> $GITHUB_OUTPUT
-          elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.noidung.outputs.changed }}" != "true" ]; then
+          elif [ -z "$XB" ] && [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.noidung.outputs.changed }}" != "true" ]; then
             # Lượt hằng ngày mà app và nội dung đều không đổi: KHÔNG dựng và đăng lại (ít lần đăng = ít dịp hỏng, docs/bao-tri.md)
             echo "mode=skip" >> $GITHUB_OUTPUT; echo "::notice::App và nội dung không đổi, giữ nguyên bản đang chạy trên web."
           else echo "mode=build" >> $GITHUB_OUTPUT; fi
@@ -156,7 +158,12 @@ jobs:
       - name: Lấy dữ liệu, chụp ảnh từ app
         if: steps.check.outputs.mode == 'sync'
         run: |
-          node scripts/sync-from-app.js _app
+          node scripts/sync-from-app.js _app || { [ $? = 3 ] && echo "::warning::Không đọc được bản admin app vừa xuất bản, giữ dữ liệu cũ"; }
+
+      - name: Lấy giá, thời hạn admin app vừa xuất bản
+        if: steps.check.outputs.mode == 'build' && steps.check.outputs.xb != ''
+        # Chụp lại cả ảnh, vì ảnh app có hiện giá
+        run: node scripts/sync-from-app.js _app || { [ $? = 3 ] && echo "::warning::Không đọc được bản admin app vừa xuất bản, giữ dữ liệu cũ"; }
 
       - name: Quay lại clip thao tác trong app
         if: steps.check.outputs.mode == 'sync'
@@ -187,14 +194,14 @@ jobs:
         run: node scripts/kiem-tra.js
 
       - name: Lưu bản đồng bộ vào main
-        if: steps.check.outputs.mode == 'sync' || steps.noidung.outputs.changed == 'true'
+        if: steps.check.outputs.mode == 'sync' || steps.check.outputs.xb != '' || steps.noidung.outputs.changed == 'true'
         run: |
           rm -rf _app
           git config user.name "itts-dong-bo"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Không có gì thay đổi"; exit 0; fi
-          if [ "${{ steps.noidung.outputs.changed }}" = "true" ]; then MSG="Nội dung web: bản xuất bản ${{ steps.noidung.outputs.id }} từ Quản trị web"; else MSG="Đồng bộ với app ($(date -u +%F))"; fi
+          if [ "${{ steps.noidung.outputs.changed }}" = "true" ]; then MSG="Nội dung web: bản xuất bản ${{ steps.noidung.outputs.id }} từ Quản trị web"; elif [ -n "${{ steps.check.outputs.xb }}" ]; then MSG="Theo bản admin app xuất bản số ${{ steps.check.outputs.xb }}"; else MSG="Đồng bộ với app ($(date -u +%F))"; fi
           git commit -m "$MSG"
           # Thread khác đẩy web trong lúc lượt này đang chụp ảnh thì trang sinh ra bị trùng chỗ: giữ bản vừa đồng bộ, rồi dựng lại từ nguồn đã gộp
           TRUOC=$(git rev-parse origin/main); scripts/gop-main.sh

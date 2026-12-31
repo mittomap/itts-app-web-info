@@ -81,7 +81,7 @@
   "functions": {
     "api/index.js": {
       "maxDuration": 15,
-      "includeFiles": "{server/**,scripts/chinh-sach-ds.js,src/noi-dung.json,quan-tri/**,404.html}"
+      "includeFiles": "{server/**,scripts/chinh-sach-ds.js,scripts/app-xuat-ban.js,src/app-xuat-ban.json,src/noi-dung.json,quan-tri/**,404.html}"
     }
   },
   "headers": [
