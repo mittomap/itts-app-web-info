@@ -194,7 +194,7 @@ const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = 
   }
   if (data.goal && !ONLY_CARDS) fs.copyFileSync(path.join(APP, 'src/js/goal-calc.js'), path.join(ROOT, 'assets/js/goal-calc.js'));
   /* Xuống dòng cho đúng chỗ: cùng một file với app, cùng máy đo (docs/luong/dong-bo-app.md) */
-  if (!ONLY_CARDS) [['src/js/ngat-dong.js', 'assets/js/ngat-dong.js'], ['src/js/o-chon.js', 'assets/js/o-chon.js'], ['scripts/ngat-dong-do.js', 'scripts/ngat-dong-do.js'], ['scripts/can-doi-do.js', 'scripts/can-doi-do.js'], ['scripts/chu-thuong.js', 'scripts/chu-thuong.js']].forEach(([a, b]) => { if (fs.existsSync(path.join(APP, a))) fs.copyFileSync(path.join(APP, a), path.join(ROOT, b)); });
+  if (!ONLY_CARDS) [['src/js/ngat-dong.js', 'assets/js/ngat-dong.js'], ['src/js/o-chon.js', 'assets/js/o-chon.js'], ['scripts/ngat-dong-do.js', 'scripts/ngat-dong-do.js'], ['scripts/can-doi-do.js', 'scripts/can-doi-do.js'], ['scripts/nut-kenh-do.js', 'scripts/nut-kenh-do.js'], ['scripts/chu-thuong.js', 'scripts/chu-thuong.js']].forEach(([a, b]) => { if (fs.existsSync(path.join(APP, a))) fs.copyFileSync(path.join(APP, a), path.join(ROOT, b)); });
   /* Kiểu của ô chọn (o-chon.js): phần giữa hai dòng o-chon:dau, o-chon:cuoi ở app.css của app thay vào cùng chỗ trong site.css; Quản trị web lấy từ site.css (build.js) */
   if (!ONLY_CARDS) { const RX = /\/\* o-chon:dau \*\/[\s\S]*?\/\* o-chon:cuoi \*\//, S = path.join(ROOT, 'assets/css/site.css'), m = appCss.match(RX); if (m) fs.writeFileSync(S, fs.readFileSync(S, 'utf8').replace(RX, () => m[0])); }
   if (!ONLY_CARDS) { fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1)); fs.writeFileSync(XB.TEP, JSON.stringify({ id: XBN.id }) + '\n'); }

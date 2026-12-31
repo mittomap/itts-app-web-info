@@ -202,6 +202,7 @@ srv.listen(0, async () => {
   /* Khối nhiều cột không để một bên trống (scripts/kiem-tra-cot.js) */
   fail += (await require('./kiem-tra-cot.js').run(b, B.replace(/\/$/, ''))).fail;
   /* Khối thẳng trục, nhãn sát nút, thẻ không rỗng, một kiểu canh lề (scripts/kiem-tra-can-doi.js) */
+  fail += (await require('./kiem-tra-nut.js').run(b, B.replace(/\/$/, ''))).fail; /* logo, màu nút theo kênh (docs/10 mục 52b repo app) */
   fail += (await require('./kiem-tra-can-doi.js').run(b, B.replace(/\/$/, ''))).fail;
   /* Chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn (scripts/kiem-tra-ngat-dong.js) */
   fail += (await require('./kiem-tra-ngat-dong.js').run(b, B.replace(/\/$/, ''))).fail;
