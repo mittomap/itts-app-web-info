@@ -11,7 +11,6 @@ const HANG = {
   'Trang quản trị, Cổng Mentor': /^assets\/admin\//,
   'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/do-luong\.json$|^assets\/js\/site\.js$|^scripts\/(render|build|og-image|google-bot)\.js$|^src\/noi-dung\.json$/,
   'Đường link': /^vercel\.json$|^scripts\/(render|build|dong-goi)\.js$/,
-  'Tài trợ thành viên': /tai-tro/,
   'Máy chủ': /^server\/|^api\//,
   'Database': /^server\/(migrations\/|db\.js|migrate\.js)/,
   'Ẩn, mở lại một kỳ thi': /^scripts\/(kiem-tra-an|sync-from-app|render|build)\.js$|^src\/noi-dung\.json$/,
@@ -20,5 +19,5 @@ const HANG = {
   'Tính năng thêm, bỏ': /^assets\/admin\/|^ban-duyet\//
 };
 const NEN = /^src\/(anh-chup|app-data|app-xuat-ban|chinh-sach-bien|sitemap-ngay|video)\.json$/;
-const XET = /^(assets\/(js|css|admin|tai-tro)|server|api|video|src|ban-gia|ban-duyet)\//;
+const XET = /^(assets\/(js|css|admin)|server|api|video|src|ban-gia|ban-duyet)\//;
 module.exports = { HANG, NEN, XET };

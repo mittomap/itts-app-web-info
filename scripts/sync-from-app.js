@@ -199,7 +199,6 @@ const nhuHocVien = (br) => { const cu = br.newContext.bind(br); br.newContext = 
   if (!ONLY_CARDS) { const RX = /\/\* o-chon:dau \*\/[\s\S]*?\/\* o-chon:cuoi \*\//, S = path.join(ROOT, 'assets/css/site.css'), m = appCss.match(RX); if (m) fs.writeFileSync(S, fs.readFileSync(S, 'utf8').replace(RX, () => m[0])); }
   if (!ONLY_CARDS) { fs.writeFileSync(path.join(ROOT, 'src/app-data.json'), JSON.stringify(data, null, 1)); fs.writeFileSync(XB.TEP, JSON.stringify({ id: XBN.id }) + '\n'); }
   /* Trang quản trị web dùng lại đúng thành phần giao diện của admin app */
-  if (!ONLY_CARDS) require('./tai-tro-css.js')(APP); /* kiểu dáng trang tài trợ thành viên lấy từ app */
   const adCss = path.join(APP, 'src/admin/admin.css'); if (!ONLY_CARDS && fs.existsSync(adCss)) fs.copyFileSync(adCss, path.join(ROOT, 'assets/admin/admin.css'));
   console.log('Đã ghi src/app-data.json:', data.courses.length, 'khóa,', Object.entries(data.practice).map((x) => x.join(' ')).join(', '), 'đề luyện');
   await page.close();

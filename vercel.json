@@ -48,15 +48,26 @@
     },
     {
       "source": "/thanh-vien-dac-biet",
-      "destination": "/thanh-vien-dac-biet/",
+      "destination": "https://mittomap.github.io/ITTs-Appweb/thanh-vien-dac-biet/",
+      "permanent": false
+    },
+    {
+      "source": "/thanh-vien-dac-biet/",
+      "destination": "https://mittomap.github.io/ITTs-Appweb/thanh-vien-dac-biet/",
+      "permanent": false
+    },
+    {
+      "source": "/thanh-vien-dac-biet/:ma((?:[Tt][Vv]|[Tt][Nn]|truong-nhom)[A-Za-z0-9-]*)",
+      "destination": "https://mittomap.github.io/ITTs-Appweb/thanh-vien-dac-biet/:ma",
+      "permanent": false
+    },
+    {
+      "source": "/thanh-vien-dac-biet/:ma((?:[Tt][Vv]|[Tt][Nn]|truong-nhom)[A-Za-z0-9-]*)/",
+      "destination": "https://mittomap.github.io/ITTs-Appweb/thanh-vien-dac-biet/:ma",
       "permanent": false
     }
   ],
   "rewrites": [
-    {
-      "source": "/thanh-vien-dac-biet/:ma((?:[Tt][Vv]|[Tt][Nn]|truong-nhom)[A-Za-z0-9-]*)",
-      "destination": "/thanh-vien-dac-biet/index.html"
-    },
     {
       "source": "/api/:path*",
       "destination": "/api/index?__p=:path*"
@@ -137,7 +148,7 @@
       ]
     },
     {
-      "source": "/assets/(css|js|video|fonts|tai-tro)/(.*)",
+      "source": "/assets/(css|js|video|fonts)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -209,23 +220,6 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "no-referrer"
-        }
-      ]
-    },
-    {
-      "source": "/thanh-vien-dac-biet/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         },
         {
           "key": "Cache-Control",

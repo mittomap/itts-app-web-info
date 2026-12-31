@@ -24,10 +24,10 @@ const CH = APP ? {
   docs: ['docs/03-mo-ta-van-hanh.md'],
   bo: [/__pycache__/, /^src\/js\/man-(react|sau)\.js$|^src\/js\/react-nen\.js$/, /^next\/(public|node_modules)\//]
 } : {
-  tung: [/^scripts\/[^/]+\.(js|gs)$/, /^server\/[^/]+\.js$/, /^src\/[^/]+\.json$/, /^assets\/(js|css|admin|tai-tro)\/[^/]+$/, /^\.github\/workflows\/[^/]+$/, /^api\//],
+  tung: [/^scripts\/[^/]+\.(js|gs)$/, /^server\/[^/]+\.js$/, /^src\/[^/]+\.json$/, /^assets\/(js|css|admin)\/[^/]+$/, /^\.github\/workflows\/[^/]+$/, /^api\//],
   thuMuc: [/^server\//, /^scripts\//, /^video\//],
   docs: ['README.md', 'docs/video.md'],
-  bo: [/^assets\/tai-tro\/app\.css$/]
+  bo: []
 };
 
 /* Repo kia đặt cạnh thì soi thêm được chỗ nhắc sang bên đó */
