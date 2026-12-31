@@ -18,10 +18,11 @@ function len(song) {
   const TRAN = 700; let dangChay = ''; try { dangChay = execFileSync('git', ['show', 'HEAD:src/video.json'], { cwd: WEB, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch (e) { /* chưa có */ }
   const tuoi = (a) => Date.now() - new Date(a.createdAt), cu = co.filter((a) => a.name !== 'dau-van.json' && !song.includes(a.name) && !dangChay.includes('"' + a.name + '"') && tuoi(a) > 3 * 36e5).sort((a, b) => tuoi(b) - tuoi(a));
   const du = co.length + moi.length - TRAN, bo = cu.filter((a, i) => i < du || tuoi(a) > 7 * 864e5);
-  bo.forEach((a) => gh(['release', 'delete-asset', TAG, a.name, '-R', REPO, '-y']));
+  /* GitHub lỗi lúc xóa một file cũ thì bỏ qua, lượt sau xóa tiếp (31/12/2026 một lỗi 500 làm mất cả lượt quay 13 phút) */
+  let xoa = 0; bo.forEach((a) => { try { gh(['release', 'delete-asset', TAG, a.name, '-R', REPO, '-y']); xoa++; } catch (e) { console.log('Chưa xóa được file cũ ' + a.name + ', để lượt sau'); } });
   if (moi.length) gh(['release', 'upload', TAG, '-R', REPO, ...moi.map((t) => path.join(KHO, t))]);
   gh(['release', 'upload', TAG, '-R', REPO, '--clobber', path.join(KHO, 'dau-van.json')]);
-  console.log(`Kho video: thêm ${moi.length} file, xóa ${bo.length} file cũ, còn ${co.length + moi.length - bo.length} file`);
+  console.log(`Kho video: thêm ${moi.length} file, xóa ${xoa} file cũ, còn ${co.length + moi.length - xoa} file`);
 }
 module.exports = { tai, len, KHO };
 if (require.main === module) (async () => {
