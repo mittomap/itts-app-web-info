@@ -1787,7 +1787,7 @@ body:not(.lan) .top .t2-n .btn{height:36px;padding:0 12px}
 @media (max-width:1023px){.t2-n .zl{display:none}}
 html:has(.top.hai){scroll-padding-top:50px} /* bấm một phần: tầng dưới nằm sát trên phần đó */
 @media (max-width:760px){.w2{padding:0;gap:0}.t2-n{display:none}.an .t2-n{display:flex;padding:0 16px 0 4px}.nav2{margin:0;padding:0 4px;flex:1}.nav2 a{height:44px;padding:0 12px}body:not(.lan) .top .wrap>.hth{height:44px}}
-@media (max-width:374px){.top.hai .logo img,body:not(.lan) .top .logo img{height:52px}.top .hth svg{display:none}body:not(.lan) .top .btn{padding:0 12px}}
+@media (max-width:374px){.top.hai .logo img,body:not(.lan) .top .logo img{height:52px}.top .wrap>.hth svg{display:none}body:not(.lan) .top .btn{padding:0 12px}}
 @media (min-width:761px) and (max-width:1023px){body:not(.lan) .top .cta{width:44px;padding:0;justify-content:center}}
 .t1-hep .nav{display:none}.t1-hep .mnav{display:block} /* tên khóa dài, chữ phóng to: tầng trên không đủ chỗ thì chuyển vào nút menu (site.js) */
 @media (prefers-reduced-motion:reduce){.top.hai,.t2-n{transition:none}}

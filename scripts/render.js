@@ -783,8 +783,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
 <script type="application/json" id="eb-data">${JSON.stringify(ebData()).replace(/</g, '\\u003c')}</script>`;
 
     /* ---------- Khung trang ---------- */
-    const NV = C.nav || {};
-    const NAV = [...EXS.map((e) => { const k = e.toLowerCase(); return [k + '/', NV[k] || 'Luyện thi ' + e, k, 'nav.' + k]; }), ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'], ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'],
+    const NV = C.nav || {}, HT = PRE_LAUNCH ? '' : String(NV.trial == null ? 'Học thử' : NV.trial).trim();
+    const NAV = [...EXS.map((e) => { const k = e.toLowerCase(); return [k + '/', NV[k] || 'Luyện thi ' + e, k, 'nav.' + k]; }), ['#lap-lo-trinh', NV.planner, null, 'nav.planner', 'lap-lo-trinh'],
+      ['#hoc-phi', NV.price, null, 'nav.price', 'hoc-phi'],
       /* Hai mục nhảy tới khối Mentor, Giáo viên 1-1 ở Học phí, chọn sẵn đúng người (site.js); cùng tên với thanh trên của app (anh 30/12/2026) */
       ...[['#hoc-cung-mentor', 'mentor', 'mentor'], ['#giao-vien-1-1', 'teacher', 'gv']].filter((x) => tutorOf(EXS).some((e) => (x[2] === 'gv' ? K1.k1Goi(BAN.tutor, e, 'gv').length : K1.k1Cach(BAN.tutor, { ex: e, ai: 'mentor' }, k1Opt([e])).length))).map((x) => [x[0], NV[x[1]], null, 'nav.' + x[1], 'hoc-phi']), ['#hoi-dap', NV.faq, null, 'nav.faq', 'hoi-dap']].filter((x) => x[1]);
     /* Mã đo lường chỉ nhận đúng dạng của từng hãng: dán nhầm, dán cả đoạn mã thì bỏ qua, không để chữ lạ lọt vào thẻ script của mọi trang */
@@ -834,7 +835,9 @@ ${PRE_LAUNCH ? `<p class="note rv" style="max-width:900px;margin:16px auto 0">${
         const h = href.startsWith('#') ? (navKey === 'home' || EXS.some((e) => e.toLowerCase() === navKey) ? href : pre + href) : (pre + href || './');
         return `${sep}<a href="${h || './'}"${key === navKey ? ' aria-current="page"' : ''}${K(ck)}>${T(label)}</a>`;
       }).join('');
-      const nutThu = (cls, src) => (NV.trial ? `<a class="btn b-o hth${cls}" href="${appLink('hoc-thu')}" target="_blank" rel="noopener" data-track="app" data-m="Học thử, ${src}" aria-label="${P(NV.trial)}">${ic('play', 16)}<span class="t"${K('nav.trial')}>${T(NV.trial)}</span></a>` : '');
+      /* Học thử (anh 31/12/2026): sang chế độ dùng thử của app, mở thẻ mới (hình mũi tên ra ngoài) để trang đang tư vấn còn nguyên. Địa chỉ lấy từ ô Địa chỉ app học; trang kỳ thi thêm ?ky=. Chưa ra mắt hoặc để trống chữ thì ẩn */
+      const htLink = appLink('hoc-thu').split('?')[0] + (EXS.some((e) => e.toLowerCase() === navKey) ? '?ky=' + navKey : '');
+      const nutThu = (cls, src) => (HT ? `<a class="btn b-o hth${cls}" href="${htLink}" target="_blank" rel="noopener" data-track="app" data-m="Học thử, ${src}" aria-label="${P(HT)}, mở app ở thẻ mới"><span class="t"${K('nav.trial')}>${T(HT)}</span>${ic('ext', 15)}</a>` : '');
       const nutZalo = (cls, src) => `<a class="${nutCls(laZalo(NV.cta) ? 'b-o' : 'b-f', NV.cta)}${cls}" href="${zalo}" target="_blank" rel="noopener" data-pop${src ? ` data-src="${src}"` : ''} aria-label="${P(NV.cta)}">${nutIc(NV.cta)}<span class="t"${K('nav.cta')}>${T(NV.cta)}</span></a>`;
       /* Nhịp nền (22/12/2026): các khối .sec xen kẽ trắng (t0) và xám nhạt (t1); khối có class tone-dark (Mentor) là vùng tối duy nhất của trang, đếm lại từ đầu sau nó */
       /* Làm xong câu thử (31/12/2026): nút chính sang Tư vấn lộ trình ngay trên trang; trang không có khối đó (landing v2, v4) thì giữ nút Đăng ký mở popup */
@@ -906,7 +909,7 @@ ${body}
         <img src="${logoFoot(pre)}" width="320" height="164" alt="The Tutors" class="flogo" loading="lazy">
         <p class="muted"${K('footer.about')}>${T(F.about)}</p>
       </div>
-      <div><h2${K('footer.colCourses')}>${T(U('footer.colCourses', 'Khóa học'))}</h2><ul>${EXS.map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()] || 'Luyện thi ' + x)} ${esc(MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${PRE_LAUNCH ? '' : `<li><a href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')}</a></li>`}</ul></div>
+      <div><h2${K('footer.colCourses')}>${T(U('footer.colCourses', 'Khóa học'))}</h2><ul>${EXS.map((x) => `<li><a href="${pre}${x.toLowerCase()}/">${T(NV[x.toLowerCase()] || 'Luyện thi ' + x)} ${esc(MO ? goalsOf(x).join(', ') : byExam(x).map((c) => String(c.name).replace(new RegExp('^' + x + '\\s*'), '')).join(', '))}</a></li>`).join('')}${on('hoc-phi') ? `<li><a href="${navKey === 'home' || EXS.some((e) => e.toLowerCase() === navKey) ? '' : pre}#hoc-phi">${T(NV.price)}</a></li>` : ''}${on('hoi-dap') && NV.faq ? `<li><a href="${navKey === 'home' || EXS.some((e) => e.toLowerCase() === navKey) ? '' : pre}#hoi-dap">${T(NV.faq)}</a></li>` : ''}${PRE_LAUNCH ? '' : `${HT ? `<li><a href="${htLink}" target="_blank" rel="noopener" data-track="app" data-m="Học thử">${T(HT)}</a></li>` : ''}<li><a href="${appLink()}" data-track="app" rel="noopener">${UT('footer.appLink', 'Mở app học')}</a></li>`}</ul></div>
       <div><h2${K('footer.colContact')}>${T(U('footer.colContact', 'Liên hệ'))}</h2><ul><li><a href="${zalo}" target="_blank" rel="noopener" data-track="zalo">${zaloLabel}</a></li><li><a href="tel:${hotline}" data-track="call">${telLabel}</a></li><li><a href="mailto:${esc(CT.email)}">${esc(CT.email)}</a></li><li><a href="${esc(CT.website)}" rel="noopener">${esc(String(CT.website || '').replace(/^https?:\/\//, ''))}</a></li>${fanpages().map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener" data-track="fanpage">${esc(u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).replace('/', '/<wbr>')}</a></li>`).join('')}${hoursLine() ? `<li class="f-gio">${esc(hoursLine())}</li>` : ''}</ul></div>
       <div class="f-cs"><h2${K('policies.nav')}>${T(U('policies.nav', 'Chính sách'))}</h2><ul>${POLICIES().map((x) => `<li><a href="${pre}${x.slug}/">${T(x.name)}</a></li>`).join('')}</ul></div>
     </div>`}

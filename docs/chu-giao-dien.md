@@ -26,7 +26,7 @@ Web đã chạy thật nên mọi chữ người xem thấy phải sửa đượ
 | Khối giới thiệu app › Học thử, Tính năng chi tiết | Dòng mời bấm thử trên khung Học thử; chữ dưới thẻ vuốt ngang trên điện thoại | `game.hint`, `ui.swipeHint` |
 | Khối giới thiệu app › Video giới thiệu (22/12/2026) | Tiêu đề khối, dòng thời lượng, tên nút phát / dừng, phụ đề từng cảnh, câu kết từng video | `videos.*`, `ui.vdLen, vdPlay, vdPause` |
 | Cài đặt › Số liệu hiển thị | Thẻ **Chữ cạnh số liệu** (dải 4 con số đầu trang) | `counts.labels.*` |
-| Cài đặt › Menu và chân trang | Tiêu đề cột Khóa học, Liên hệ, liên kết Mở app học; thẻ **Logo và biểu tượng tab** (tải ảnh lên, xem `docs/anh-tai-len.md`) | `footer.*`, `settings.logo`, `settings.favicon` |
+| Cài đặt › Menu và chân trang | Tiêu đề cột Khóa học, Liên hệ, liên kết Mở app học; thẻ **Logo và biểu tượng tab** (tải ảnh lên, xem `docs/anh-tai-len.md`), nút **Học thử** trên thanh đầu trang (để trống là ẩn) | `nav.trial`, `footer.*`, `settings.logo`, `settings.favicon` |
 
 Kiểm tra: dựng lại toàn bộ trang và so chữ người xem thấy với bản trước: không đổi một chữ. `scripts/kiem-tra.js` qua hết.
 
