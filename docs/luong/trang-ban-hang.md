@@ -3,7 +3,7 @@
 > Luồng của repo [web]. Bảng chọn luồng, file dùng chung: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy. Repo CÔNG KHAI: không ghi bí mật.
 
 > **App đang tạm tắt mua (30/12/2026):** `sync-from-app.js` ghi `buyOn` vào `app-data.json`. Tắt thì `render.js` (biến `TV`) đổi nút Mua N tháng, Đăng ký N tháng thành Liên hệ tư vấn viên và bỏ nút Zalo trùng cạnh nó. Chữ: `sections.lap-lo-trinh.btnTv`, `sections.hoc-phi.moBtnTv`. Bật, tắt ở admin app › Thanh toán rồi đồng bộ lại.
-> **Nút Zalo, nút tư vấn:** nút mở thẳng Zalo có logo `ic('zalo')` thì tự thành xanh (`site.css`, `.ic-zl`). Nút mở khung tư vấn ngay trên trang (`data-pop`) giữ màu nút chính, nền đậm thì dùng `ic('chat')`; nút mang tên Nhắn Zalo mà mở khung chép tin thì thêm lớp `zl`. Nút mở form đăng ký dùng `ic('reg')`.
+> **Nút Zalo, nút tư vấn (31/12/2026):** icon, màu tự theo chữ trên nút, qua `nutCls`, `nutIc` (`render.js`): chữ có "Zalo" thì logo Zalo, lớp `zl`, màu xanh (kể cả nút `data-pop` mở khung chép tin và nút trên thanh đầu trang); chữ chỉ nói tư vấn thì icon chat, màu nút chính. Thêm nút tư vấn thì dùng hai hàm này, đừng viết tay `ic('zalo')`. Nút mở form đăng ký dùng `ic('reg')`. Kiểm: `kiem-tra-nut.js`.
 
 Trang chủ, trang từng kỳ thi (`/vstep/`, `/aptis/`, `/toeic/`), học phí, lập lộ trình, popup đăng ký, landing. Nội dung và cách bán **theo app**: app có gì web nói nấy.
 
@@ -109,7 +109,7 @@ CSS: cụm "Nâng cấp hình ảnh chung" trong `site.css`. Khối mới phải
 - **Trình độ bằng hoặc cao hơn đầu ra** thì ẩn nút (`lvPaint`), ô chọn gốc vẫn đủ.
 - **Thẻ chặng**: ô trái là số thứ tự chặng (`goalTag`), không lặp đầu ra.
 - **Trang kỳ thi**: đội ngũ chỉ ảnh, tên, điểm (`teamSec(true)`), các cơ sở xem ở trang chủ (`doi-ngu.moreEx`).
-- **Nút nổi**: biểu tượng Zalo (bé là trợ lý trong app); trên điện thoại tự ẩn khi đè lên chữ.
+- **Nút nổi**: icon chat, màu nút chính vì mở nhiều cách liên hệ, logo từng kênh nằm trong bảng (anh 31/12/2026); không dùng hình bé (bé là trợ lý trong app); trên điện thoại tự ẩn khi đè lên chữ.
 - **TOEIC**: 45 phút là video, form tính 2 giờ mỗi bài học gồm bài luyện (`hoursPerSession` của app).
 - **Cần người thật**: giờ làm việc cụ thể của tư vấn viên (chưa có trong cấu hình), giáo viên có chứng chỉ hay kinh nghiệm dạy VSTEP, APTIS, TOEIC.
 

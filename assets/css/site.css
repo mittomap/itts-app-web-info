@@ -1920,10 +1920,10 @@ main .sec-h.c{text-align:left;margin-left:0}
 .course .badge small{font-size:10.5px;letter-spacing:.02em}
 .chain .ch-i{display:inline-flex;align-items:center;gap:inherit;white-space:nowrap}
 
-/* Nút nổi: Zalo, không dùng hình bé (trong app bé là trợ lý hỏi bài) */
-.fab-btn{width:56px;height:56px;border:0;background:var(--blu);color:#fff;box-shadow:0 10px 24px -10px rgba(29,78,216,.7)}
-.fab-btn:hover{box-shadow:0 14px 28px -10px rgba(29,78,216,.75)}
-.fab-ic svg{width:30px;height:30px}.fab-l{background:var(--blu);bottom:-9px}
+/* Nút nổi: mở nhiều cách liên hệ nên icon chat, màu nút chính, không mang logo hay màu Zalo (anh 31/12/2026); không dùng hình bé (trong app bé là trợ lý hỏi bài) */
+.fab-btn{width:56px;height:56px;border:0;background:var(--ac);color:#fff;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--ac) 70%,transparent)}
+.fab-btn:hover{box-shadow:0 14px 28px -10px color-mix(in srgb,var(--ac) 75%,transparent)}
+.fab-ic svg{width:30px;height:30px}.fab-l{background:var(--ac);bottom:-9px}
 @media (max-width:760px){.fab-btn{width:48px;height:48px}.fab-ic svg{width:26px;height:26px}.fab-l{display:none}}
 
 /* Đội ngũ ở trang kỳ thi: một hàng ảnh, tên, điểm */

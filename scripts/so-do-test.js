@@ -5,6 +5,7 @@
      node scripts/so-do-test.js              bản đồ trỏ tới file không còn, hoặc có file, trang mới mà bản đồ và file luồng đều không nhắc: FAIL
                                              bảng "đổi cái này thì xem những nơi này" có file nguồn chưa thuộc hàng nào, có bài kiểm không ai gọi: FAIL
                                              link trong docs tới file không còn, "docs/NN mục X" trỏ tới mục không còn: FAIL
+                                             trang mới chưa có trong sơ đồ trang docs/so-do-trang.md: FAIL
      node scripts/so-do-test.js --doi [mốc]  thêm: file mình vừa đổi (so với origin/main) thuộc file luồng nào, hàng nào của bảng, file luồng nào chưa sửa
 
    Ai gọi: dong-bo-test.js (app), kiem-tra-dong-bo.js (web), và việc "Bản đồ tri thức" trong workflow: hỏng thì commit mang dấu ✗, không chặn đưa bản mới lên mạng.
@@ -126,15 +127,18 @@ function doi(moc) {
 }
 /* Trang của app là next/app, main không giữ trang html (anh, 29/12/2026) */
 const trangHtml = () => git('ls-files', '*.html').filter((f) => !/^(docs|scripts)\//.test(f) && fs.existsSync(path.join(ROOT, f)));
-module.exports = { kiem, bang, doi, lienKet };
+/* Sơ đồ trang (docs/so-do-trang.md, scripts/so-do-trang.js, mỗi repo một bản riêng): trang mới chưa có dòng, địa chỉ khai mà không ai nhắc, file dựng ra cũ hơn mã */
+const soDoTrang = () => { if (!fs.existsSync(path.join(ROOT, 'scripts/so-do-trang.js'))) return []; try { return require('./so-do-trang.js').thieu(); } catch (e) { return ['scripts/so-do-trang.js không đọc được mã: ' + e.message]; } };
+module.exports = { kiem, bang, doi, lienKet, soDoTrang };
 
 if (require.main === module) {
-  const k = kiem(), bg = bang(), lk = lienKet(), ht = fs.existsSync(path.join(ROOT, 'scripts/khung.js')) ? trangHtml() : [], in_ = (l) => l.map((x) => '\n       ' + x).join('');
+  const k = kiem(), bg = bang(), lk = lienKet(), st = soDoTrang(), ht = fs.existsSync(path.join(ROOT, 'scripts/khung.js')) ? trangHtml() : [], in_ = (l) => l.map((x) => '\n       ' + x).join('');
   console.log((k.mat.length ? 'FAIL ' : 'ok   ') + 'bản đồ tri thức: mọi file được nhắc tới còn thật' + in_(k.mat));
   console.log((k.thieu.length ? 'FAIL ' : 'ok   ') + 'bản đồ tri thức: mọi file nguồn, trang đều có người nhắc (thiếu thì viết một dòng vào file luồng hợp nhất trong docs/luong/)' + in_(k.thieu));
   console.log((bg.length ? 'FAIL ' : 'ok   ') + 'bảng "đổi cái này thì xem những nơi này": file nguồn nào cũng thuộc một hàng, bài kiểm nào cũng có nơi tự gọi' + in_(bg));
   console.log((lk.length ? 'FAIL ' : 'ok   ') + 'liên kết trong docs: link nào cũng tới file có thật, "docs/NN mục X" nào cũng có mục đó' + in_(lk));
   console.log((ht.length ? 'FAIL ' : 'ok   ') + 'main không giữ trang html (trang là next/app, bản tĩnh do scripts/khung.js dựng); còn thì chạy build.sh hoặc git rm --cached' + in_(ht));
+  console.log((st.length ? 'FAIL ' : 'ok   ') + 'sơ đồ trang (docs/so-do-trang.md): trang nào cũng có tên, ai xem, để làm gì' + in_(st));
   if (process.argv.includes('--doi')) doi(process.argv[process.argv.indexOf('--doi') + 1]);
-  process.exit(k.thieu.length || k.mat.length || bg.length || ht.length || lk.length ? 1 : 0);
+  process.exit(k.thieu.length || k.mat.length || bg.length || ht.length || lk.length || st.length ? 1 : 0);
 }

@@ -24,6 +24,7 @@
 | **[afi]** Tài trợ thành viên: trường, câu lạc bộ, trưởng nhóm, đợt, mã, voucher, trang `/thanh-vien-dac-biet/` | `docs/luong/tai-tro.md` |
 | **7 trang chính sách** (điều khoản, bảo mật, hoàn tiền...), hợp đồng trong app; ý nào nằm ở đâu | `docs/chinh-sach.md` |
 | SEO, ảnh chia sẻ link, GTM, GA4, Search Console, fanpage | `docs/luong/seo-do-luong-fanpage.md` |
+| **Web, Quản trị web có những trang nào, ai xem** | `docs/so-do-trang.md` (máy dựng, `scripts/so-do-trang.js`); app: file cùng tên ở repo app |
 | **Trước khi báo xong mọi việc** | `docs/checklist-dong-bo.md` |
 
 Đồng bộ web theo cách bán mới của app thường cần hai file: `trang-ban-hang.md` và `dong-bo-app.md`.
