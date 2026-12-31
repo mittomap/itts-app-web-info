@@ -207,9 +207,9 @@ html::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:paddi
 .xemvd{align-self:flex-start;justify-self:start;margin-top:8px}
 .xemvd[hidden]{display:none}
 .one-card .xemvd{margin-top:0}
-.dlg.dlg-vd{width:min(860px,calc(100vw - 32px));max-width:none}
-.dlg.dlg-vd.doc{width:min(420px,calc(100vw - 24px))}
-.dlg-vd video{display:block;width:100%;height:auto;max-height:max(240px,calc(100vh - 210px));max-height:max(240px,calc(100dvh - 210px));cursor:pointer;object-fit:contain;border-radius:12px;background:#F5EFE6}
+.dlg.dlg-vd{width:min(860px,calc(100vw*var(--vf,1) - 32px));max-width:none}
+.dlg.dlg-vd.doc{width:min(420px,calc(100vw*var(--vf,1) - 24px))}
+.dlg-vd video{display:block;width:100%;height:auto;max-height:max(240px,calc(100vh*var(--vf,1) - 210px));max-height:max(240px,calc(100dvh*var(--vf,1) - 210px));cursor:pointer;object-fit:contain;border-radius:12px;background:#F5EFE6}
 .dlg-vd .dlg-acts:empty{display:none}
 .dlg-vd-b{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
 .dlg-vd-b i{display:block;height:100%;width:0;background:var(--red)}
