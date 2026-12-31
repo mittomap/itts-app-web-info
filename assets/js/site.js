@@ -103,12 +103,12 @@
       var thieu = function () { return D.offsetWidth + muc + (N2.offsetWidth ? N2.offsetWidth + 16 : 0) + 16 > con; };
       top.classList.remove('t2-gon'); if (thieu()) top.classList.add('t2-gon'); if (thieu()) top.classList.add('t2-hep'); W2.style.setProperty('--d', D.offsetWidth + 'px'); };
     var mo = function () { if (n) { n.classList.toggle('con', n.scrollWidth - n.clientWidth - n.scrollLeft > 4); n.classList.toggle('cot', n.scrollLeft > 4); } }; /* còn mục khuất bên phải thì mờ dần, người xem biết là kéo được */
-    var xem = function () { raf = 0; if (!n) return; var moi = null, m = ((top.classList.contains('an') ? 50 : 118) + 90) * (+html.style.zoom || 1), trong = function (k) { var r = k.getBoundingClientRect(); return r.top <= m && r.bottom > m; };
+    var xem = function () { raf = 0; if (!n) return; var moi = null, m = (n.parentNode.offsetHeight + (top.classList.contains('an') ? 2 : 70) + 90) * (+html.style.zoom || 1), trong = function (k) { var r = k.getBoundingClientRect(); return r.top <= m && r.bottom > m; };
       A.forEach(function (a) { var k = document.getElementById(a.getAttribute('href').slice(1)); if (k && k.matches('section') && trong(k)) moi = a; });
       /* Mentor, Giáo viên là hai tab của một thẻ nằm trong Học phí: tới thẻ đó thì sáng theo tab đang mở */
       if (M && trong(M)) moi = A.filter(function (a) { return a.hash === (M.dataset.ai === 'gv' ? '#giao-vien-1-1' : '#hoc-cung-mentor'); })[0] || moi;
       if (moi !== cu) { if (cu) cu.removeAttribute('aria-current'); cu = moi; if (cu) { cu.setAttribute('aria-current', 'true');
-        if (n.scrollWidth > n.clientWidth + 1) n.scrollTo({ left: cu.offsetLeft - n.offsetLeft - 16, /* mục đang xem nằm đầu hàng, không rơi vào chỗ mờ */ behavior: calm ? 'auto' : 'smooth' }); } }
+        if (n.scrollWidth > n.clientWidth + 1) n.scrollTo({ left: cu.offsetLeft - n.offsetLeft, /* mục đang xem nằm đầu hàng, mục trước khuất hẳn */ behavior: calm ? 'auto' : 'smooth' }); } }
       mo(); };
     var hen = function () { if (!raf) raf = requestAnimationFrame(xem); }, lai = function () { fit(); hen(); };
     if (n) { n.addEventListener('scroll', mo, { passive: true }); $('.t2-d').addEventListener('transitionend', function (e) { if (e.propertyName === 'max-width' && n.scrollWidth > n.clientWidth + 1) { if (cu) cu.removeAttribute('aria-current'); cu = null; } hen(); }); } /* logo mở ra xong, chỗ còn lại đổi: canh giữa lại mục đang xem */

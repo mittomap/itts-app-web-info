@@ -1768,36 +1768,38 @@ main .card{box-shadow:none}
 main .sec-h.c{text-align:left;margin-left:0}
 .dlg-zl .ld-msg{max-height:min(320px,42vh);max-width:none}
 
-/* Thanh đầu trang hai tầng (anh chọn 31/12/2026, docs/luong/trang-ban-hang.md). Tầng trên 68px: logo, trang khóa, Học thử, Zalo. Tầng dưới 48px (.t2): các phần của trang.
+/* Thanh đầu trang hai tầng (anh chọn 31/12/2026, docs/luong/trang-ban-hang.md). Tầng trên 68px: logo, trang khóa, Học thử, Zalo. Tầng dưới 56px, điện thoại 48px (.t2): các phần của trang.
+   Tỷ lệ (anh 31/12/2026: "cân lại khoảng cách và tỷ lệ"): logo cách mép trên, mép dưới 8px ở cả hai tầng; tên khóa và nút cùng cao 40px; chữ 15px, trong nút 14px; các mục cách nhau 28px, logo tới tên khóa 16px, hai nút 12px
    Cuộn xuống thì tầng trên trượt lên (top âm, trang không xê dịch), cuộn lên thì hiện lại: site.js gắn .an. Mỗi mục luôn một dòng */
 .nav,.nav a,.nav2 a,.top .btn{white-space:nowrap;flex:none}
-.top .btn{border-radius:10px}body:not(.lan) .top .btn{height:40px;min-height:0;padding:0 14px;font-size:14px;gap:8px}
-body:not(.lan) .top .wrap{gap:8px}
-.nav a{height:40px;padding:0 16px;font-size:16px;font-weight:600;color:var(--ink)}
+.top .btn{border-radius:10px}body:not(.lan) .top .btn{height:40px;min-height:0;padding:0 14px;font-size:14px;gap:8px}.top .logo img{height:52px}
+body:not(.lan) .top .wrap{gap:12px}
+.nav{margin-left:4px}.nav a{height:40px;padding:0 14px;font-size:15px;font-weight:600;color:var(--ink)}
 .top.hai{transition:top .22s ease;background:var(--card)}.top.hai.an{top:-68px}.top.hai,.top.hai.sc{border-bottom-color:var(--line)}
 .top.hai .wrap{position:relative;z-index:2} /* menu mở ra phải nằm trên chữ tầng dưới (mask-image tạo lớp riêng) */
 .t2{border-top:1px solid var(--line)}
-.w2{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:16px;height:48px}
+.w2{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;gap:16px;height:56px}
 /* Logo, tên khóa đang xem: chỉ mở ra khi tầng trên đã trượt lên; --d là bề rộng thật do site.js đo */
 .t2-d{flex:none;max-width:0;margin-right:-16px;overflow:hidden;visibility:hidden;opacity:0;transition:max-width .22s ease,margin .22s ease,opacity .22s,visibility .22s}.an .t2-d{max-width:var(--d,320px);margin-right:0;visibility:visible;opacity:1}
-.t2-di{display:flex;align-items:center;gap:12px;width:max-content}body:not(.lan) .top .t2-di .logo img{height:42px}
-.t2-k{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;background:var(--acT);color:var(--acI);font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none}.t2-k .gon,.t2-gon .t2-k .dai{display:none}.t2-gon .t2-k .gon{display:inline}
-.nav2 .hth-m{display:none}.nav2{transition:margin .22s ease}.an .nav2{margin-left:0}.an .nav2 a{padding:0 12px} /* có logo đứng trước thì lùi ra cho đủ khoảng thở */
-.nav2{display:flex;gap:4px;margin-left:-14px;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.nav2::-webkit-scrollbar{display:none}
-.nav2 a{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
+.t2-di{display:flex;align-items:center;gap:16px;width:max-content}body:not(.lan) .top .t2-di .logo img{height:40px}
+.t2-k{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;background:var(--acT);color:var(--acI);font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none}.t2-k .gon,.t2-gon .t2-k .dai{display:none}.t2-gon .t2-k .gon{display:inline}
+.nav2 .hth-m{display:none}.nav2{transition:margin .22s ease}.an .nav2{margin-left:0} /* có logo đứng trước thì thôi canh mép trái */
+.nav2{display:flex;gap:4px;margin-left:-12px;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.nav2::-webkit-scrollbar{display:none}
+.nav2 a{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
 .nav2 a:hover{color:var(--ink)}.nav2 a[aria-current]{color:var(--acI);-webkit-text-stroke:.35px} /* phần đang xem: chữ đỏ, không ô nền (nền hồng dành cho tên khóa ở tầng trên); nét đậm bằng stroke để chữ bên cạnh không xê dịch */
 /* Còn mục khuất bên nào thì mờ dần bên đó */
-.nav2.con,.nav2.cot{--mk:linear-gradient(90deg,transparent,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent);-webkit-mask-image:var(--mk);mask-image:var(--mk)}.nav2.con{--mr:44px}.nav2.cot{--ml:28px}
-.t2-n{display:flex;gap:8px;flex:none;margin-left:auto;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.an .t2-n{opacity:1;visibility:visible}
-body:not(.lan) .top .t2-n .btn{height:36px;padding:0 12px}
+.nav2.con,.nav2.cot{--mk:linear-gradient(90deg,transparent,#000 var(--ml,0px),#000 calc(100% - var(--mr,0px)),transparent);-webkit-mask-image:var(--mk);mask-image:var(--mk)}.nav2.con{--mr:44px}.nav2.cot{--ml:12px}
+.t2-n{display:flex;gap:12px;flex:none;margin-left:auto;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.an .t2-n{opacity:1;visibility:visible}
 .t2-hep .t2-n .zl .t{display:none}
 @media (max-width:1023px){.t2-n .zl{display:none}}
-html:has(.top.hai){scroll-padding-top:50px} /* bấm một phần: tầng dưới nằm sát trên phần đó */
-@media (max-width:760px){.w2{padding:0;gap:0}.t2-n{display:none}.t2-d{margin-right:0}.t2-di{gap:8px;padding-left:16px}.t2-k{padding:0 10px}.t2-k .dai{display:none}.t2-k .gon{display:inline}.an .nav2 .hth-m{display:flex;gap:6px}.an .nav2{margin-left:12px;padding-left:0}body:not(.lan) .top .t2-di .logo img{height:32px}.nav2{margin:0;padding:0 4px;flex:1}.nav2 a{height:44px;padding:0 12px}body:not(.lan) .top .wrap>.hth{height:44px}}
-@media (max-width:374px){.mnav .menu{width:min(280px,calc(100vw - 92px))}.top.hai .logo img,body:not(.lan) .top .logo img{height:52px}.top .wrap>.hth svg{display:none}body:not(.lan) .top .btn{padding:0 12px}}
-@media (min-width:761px) and (max-width:959px){.an .nav2 a{padding:0 10px}body:not(.lan) .top .t2-di .logo img{height:36px}}
+html:has(.top.hai){scroll-padding-top:58px} /* bấm một phần: tầng dưới nằm sát trên phần đó */
+@media (max-width:760px){html:has(.top.hai){scroll-padding-top:50px}body:not(.lan) .top .wrap{gap:8px}.w2{padding:0;gap:0;height:48px}.t2-n{display:none}.t2-d{margin-right:0}.t2-di{gap:12px;padding-left:16px}.t2-k{height:32px;padding:0 10px}.t2-k .dai{display:none}.t2-k .gon{display:inline}.an .nav2 .hth-m{display:flex;gap:6px}.an .nav2{margin-left:8px;padding-left:0}body:not(.lan) .top .t2-di .logo img{height:32px}.nav2{margin:0;padding:0 4px;flex:1}.nav2 a{height:44px;padding:0 12px}body:not(.lan) .top .wrap>.hth{height:44px}}
+@media (max-width:374px){.mnav .menu{width:min(280px,calc(100vw - 92px))}body:not(.lan) .top .wrap .logo img{height:48px}.top .wrap>.hth svg{display:none}body:not(.lan) .top .btn{padding:0 12px}}
+@media (min-width:761px) and (max-width:959px){.an .w2{gap:8px}.an .nav2 a{padding:0 clamp(6px,calc((100vw - 760px)/14),12px)}.t2-di{gap:12px}}
+@media (min-width:761px) and (max-width:879px){.t2-n .hth svg{display:none}}
 @media (min-width:761px) and (max-width:1023px){body:not(.lan) .top .cta{width:44px;padding:0;justify-content:center}}
 .t1-hep .nav{display:none}.t1-hep .mnav{display:block} /* tên khóa dài, chữ phóng to: tầng trên không đủ chỗ thì chuyển vào nút menu (site.js) */
+@media (min-width:761px) and (pointer:coarse){body:not(.lan) .top .btn,.t2-k,.nav2 a{height:44px}} /* máy tính bảng: nút, tên khóa, các mục cùng cao 44px cho dễ chạm */
 @media (prefers-reduced-motion:reduce){.top.hai,.t2-n,.t2-d,.nav2{transition:none}}
 /* Giáo viên và cơ sở: bốn người đứng chung một nền như ảnh nhóm (ảnh tách nền, đầu cao bằng nhau); cơ sở là lưới một ảnh to, bốn ảnh nhỏ, địa chỉ nằm trên ảnh */
 .tm-l,.tm-p{list-style:none;margin:0;padding:0}
