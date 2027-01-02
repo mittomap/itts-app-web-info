@@ -113,24 +113,24 @@
     "Làm thử miễn phí ngay trên web"
    ],
    "ngang": {
-    "tep": "trang-chu-ngang-b1ca079b.mp4",
-    "bia": "trang-chu-ngang-b1ca079b.webp",
-    "biaNho": "trang-chu-ngang-b1ca079b-nho.webp",
+    "tep": "trang-chu-ngang-c5507981.mp4",
+    "bia": "trang-chu-ngang-c5507981.webp",
+    "biaNho": "trang-chu-ngang-c5507981-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 63,
-    "kb": 5266,
-    "ngay": "2027-01-01"
+    "kb": 5274,
+    "ngay": "2027-01-02"
    },
    "doc": {
-    "tep": "trang-chu-doc-8ff39747.mp4",
-    "bia": "trang-chu-doc-8ff39747.webp",
-    "biaNho": "trang-chu-doc-8ff39747-nho.webp",
+    "tep": "trang-chu-doc-b69f8ecd.mp4",
+    "bia": "trang-chu-doc-b69f8ecd.webp",
+    "biaNho": "trang-chu-doc-b69f8ecd-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 67.4,
     "kb": 4872,
-    "ngay": "2027-01-01"
+    "ngay": "2027-01-02"
    }
   },
   "vstep": {
@@ -211,14 +211,14 @@
     "Lấy mã, gửi voucher cho thành viên"
    ],
    "ngang": {
-    "tep": "lay-ma-app-ngang-cf7112e0.mp4",
-    "bia": "lay-ma-app-ngang-cf7112e0.webp",
-    "biaNho": "lay-ma-app-ngang-cf7112e0-nho.webp",
+    "tep": "lay-ma-app-ngang-e2f4dc85.mp4",
+    "bia": "lay-ma-app-ngang-e2f4dc85.webp",
+    "biaNho": "lay-ma-app-ngang-e2f4dc85-nho.webp",
     "w": 1600,
     "h": 900,
     "dai": 37.8,
     "kb": 2173,
-    "ngay": "2027-01-01"
+    "ngay": "2027-01-02"
    },
    "doc": {
     "tep": "lay-ma-app-doc-33bf8a5c.mp4",
@@ -252,14 +252,14 @@
     "ngay": "2027-01-01"
    },
    "doc": {
-    "tep": "nhan-voucher-app-doc-7a03ed90.mp4",
-    "bia": "nhan-voucher-app-doc-7a03ed90.webp",
-    "biaNho": "nhan-voucher-app-doc-7a03ed90-nho.webp",
+    "tep": "nhan-voucher-app-doc-d0ff7f61.mp4",
+    "bia": "nhan-voucher-app-doc-d0ff7f61.webp",
+    "biaNho": "nhan-voucher-app-doc-d0ff7f61-nho.webp",
     "w": 1080,
     "h": 1440,
     "dai": 43.9,
-    "kb": 3051,
-    "ngay": "2027-01-01"
+    "kb": 3052,
+    "ngay": "2027-01-02"
    }
   }
  },
