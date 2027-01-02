@@ -27,7 +27,7 @@ Website lấy dữ liệu và ảnh từ **nhánh `main` của repo [ITTs-Appweb
 | Hotline, email, website, 5 cơ sở | admin app › Cài đặt › Thông tin trung tâm (`CONTACT`) |
 | Ba bé: tên, tính cách, câu thoại, màu nhấn, hình | admin app › Trải nghiệm học viên › Bạn đồng hành (`BUDDIES`, `A.buddyArt`, `A.accentSet`) |
 | Họa tiết nền theo bé | CSS app (`html[data-bd=…]{--bdm:…}`). Chỉ trải quanh vùng hình (ảnh app `.devices`, `.stage`, hình bé `.buddy .big`, ảnh landing v2/v5), không sau chữ, nút (app docs/10 mục 35, 18/12/2026) |
-| Bộ line icon | `A.icon` |
+| Bộ icon nét (Tabler qua react-icons; thêm hình ở `src/icon-bang.json` repo app, docs/10 mục 94) | `A.icon` |
 | 13 ảnh máy tính + 13 ảnh điện thoại (gồm Hỏi Mentor, video tương tác TOEIC) | chụp thật từ app (tài khoản mẫu; ảnh APTIS chụp khi học viên mẫu có thêm khóa APTIS), ẩn nút sửa trực tiếp, bánh răng Quản trị và link quản trị. Mỗi ảnh có thêm bản nhỏ (`-800` máy tính, `-480` điện thoại) để điện thoại tải nhẹ hơn (`srcset`) |
 | 12 clip thao tác (video tương tác TOEIC, học một bài, đọc hiểu, sổ câu sai, lộ trình, thi thử VSTEP + APTIS; điện thoại và máy tính) | quay thật trong app bằng `scripts/record-clips.js` (cần ffmpeg) |
 | Bài Làm thử trên web | bài đọc mẫu của app (`A.PRACTICE`, câu hỏi, đáp án, giải thích, mẹo, đoạn chứa đáp án) |

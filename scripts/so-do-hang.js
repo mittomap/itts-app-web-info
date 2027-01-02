@@ -8,6 +8,7 @@ const HANG = {
   'Mentor': /^scripts\/render\.js$|^src\/noi-dung\.json$|^video\/canh\/mentor/,
   'Tên gọi, cách bán': /^src\/noi-dung\.json$|^scripts\/render\.js$|^video\//,
   'Màn hình, nút, bố cục': /^assets\/(css|js)\/|^scripts\/(render|og-image|record-clips|sync-from-app)\.js$|^video\/|^scripts\/video\//,
+  'Thêm, đổi icon nét': /^scripts\/render\.js$|^src\/app-data\.json$/,
   'Trang quản trị, Cổng Mentor': /^assets\/admin\//,
   'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/do-luong\.json$|^assets\/js\/site\.js$|^scripts\/(render|build|og-image|google-bot)\.js$|^src\/noi-dung\.json$/,
   'Đường link': /^vercel\.json$|^scripts\/(render|build|dong-goi)\.js$/,

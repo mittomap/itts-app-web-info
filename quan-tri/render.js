@@ -91,12 +91,11 @@
     const LN = C.launch || {}, PRE_LAUNCH = LN.on !== false && !!LN.note;
     const launchNote = (cls = '') => PRE_LAUNCH ? `<p class="lp-hold lp-launch${cls ? ' ' + cls : ''}">${ic('calendar', 14)}<span${K('launch.note')}>${T(LN.note)}</span></p>` : '';
 
-    /* ---------- Line icon: bộ icon của app (nét 2, màu theo chữ) + vài icon riêng cùng kiểu ---------- */
+    /* ---------- Line icon: bộ icon của app (Tabler qua react-icons, nét 2, màu theo chữ), sync-from-app.js chép vào D.icons. Thiếu hình thì thêm ở src/icon-bang.json của repo app, không vẽ tay ở đây ---------- */
     const extra = render.EXTRA_ICONS;
     const ic = (k, s = 20) => {
       if (k === 'zalo') { const n = Math.round(s * 1.34); return `<svg class="ic-zl" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true">${extra.zalo}</svg>`; }
-      let svg = (D.icons || {})[k];
-      if (!svg) svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${extra[k] || ''}</svg>`;
+      const svg = (D.icons || {})[render.TEN_IC[k] || k] || '<svg viewBox="0 0 24 24" aria-hidden="true"></svg>';
       return svg.replace('<svg ', `<svg width="${s}" height="${s}" `);
     };
 
@@ -942,7 +941,7 @@ ${body.includes('data-planner') || MO ? `<script src="${pre}assets/js/goal-calc.
       const u = (f) => `${PRE}assets/video/gt/${f}`, ph = P(U('ui.vdPlay', 'Phát video')), du = P(U('ui.vdPause', 'Dừng video'));
       return `<section class="sec" id="video"><div class="wrap"><div class="sec-h rv"><h2${K('videos.h2')}>${T(VD.h2 || F.ten)}</h2>${VD.p ? `<p${K('videos.p')}>${T(VD.p)}</p>` : ''}</div>
 <div class="vd" data-vd><video muted loop playsinline preload="none" width="${F.ngang.w}" height="${F.ngang.h}" aria-label="${P(`${F.ten}. ${(F.cau || []).join(' ')}`)}" data-ngang="${u(F.ngang.tep)}" data-doc="${u(F.doc.tep)}" data-bia-ngang="${u(F.ngang.bia)}" data-bia-doc="${u(F.doc.biaNho)}"></video>
-<button type="button" class="vd-b" data-vd-b aria-label="${ph}" data-play="${ph}" data-pause="${du}"><svg class="i-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg></button><i class="vd-p" data-vd-p></i>
+<button type="button" class="vd-b" data-vd-b aria-label="${ph}" data-play="${ph}" data-pause="${du}">${ic('play', 22).replace('<svg ', '<svg class="i-play" ')}${ic('pause', 22).replace('<svg ', '<svg class="i-pause" ')}</button><i class="vd-p" data-vd-p></i>
 <noscript><video controls playsinline preload="none" poster="${u(F.ngang.biaNho)}" src="${u(F.ngang.tep)}"></video></noscript></div>
 <div class="vd-duoi"><small class="muted" data-vd-len="${P(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng'))}">${esc(U('ui.vdLen', 'Video dài {giay} giây, không có tiếng').replace('{giay}', Math.round(F.ngang.dai)))}</small></div></div></section>`; };
     const phimLd = (noi, def) => { const F = phimOf(noi, def); return F ? [{ '@context': 'https://schema.org', '@type': 'VideoObject', name: F.ten, description: (F.cau || []).join(' '), thumbnailUrl: [`${site}assets/video/gt/${F.ngang.bia}`], uploadDate: F.ngang.ngay + 'T00:00:00+07:00', duration: `PT${Math.round(F.ngang.dai)}S`, contentUrl: `${site}assets/video/gt/${F.ngang.tep}` }] : []; };
@@ -1336,29 +1335,10 @@ ${lanEnd(ex)}`;
   render.LAN_STYLE = LAN_STYLE; render.LAN_STYLE_D = LAN_STYLE_D; render.LAN_DEF = LAN_DEF;
   render.EXTRA_ICONS = {
     /* Logo Zalo thật, cùng hình với A.icon.zalo của app (util.js). Nút mở thẳng Zalo có logo này tự sang màu xanh (site.css .ic-zl); nút data-pop có chữ Zalo thêm lớp zl (nutCls); nút chỉ nói tư vấn dùng ic('chat') */
-    zalo: '<circle cx="24" cy="24" r="24" fill="#fff"/><g fill="#0068FF"><path d="M13 5C4 12 3 32 10 38c7 6 21 5 30 0-8 8-26 9-33 2C-1 32 2 11 13 5z"/><path stroke="#0068FF" stroke-width=".55" transform="translate(9.6 6.2) scale(1.36)" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></g>',
-    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
-    up: '<path d="M12 19V5M5 12l7-7 7 7"/>',
-    tap: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-4.9-2.6L4.3 15a1.5 1.5 0 0 1 2.5-1.7L9 15.5"/>',
-    down: '<path d="m6 9 6 6 6-6"/>',
-    star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
-    tag: '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
-    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
-    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-    device: '<rect x="2" y="4" width="14" height="11" rx="2"/><rect x="15" y="8" width="7" height="13" rx="2"/><path d="M6 19h6"/>',
-    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
-    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
-    speed: '<path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/>',
-    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    messenger: '<path d="M12 3C7 3 3 6.6 3 11c0 2.4 1.2 4.6 3.1 6.1V21l3.3-1.8c.8.2 1.7.3 2.6.3 5 0 9-3.6 9-8.5S17 3 12 3z"/><path d="m7.5 13 3-3 2.5 2 3.5-3.5"/>'
+    zalo: '<circle cx="24" cy="24" r="24" fill="#fff"/><g fill="#0068FF"><path d="M13 5C4 12 3 32 10 38c7 6 21 5 30 0-8 8-26 9-33 2C-1 32 2 11 13 5z"/><path stroke="#0068FF" stroke-width=".55" transform="translate(9.6 6.2) scale(1.36)" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></g>'
   };
+  /* Tên icon riêng của web → tên trong bộ chung của app */
+  render.TEN_IC = { arrow: 'toi', chl: 'prev', chr: 'next', download: 'dl' };
 
   /* Ảnh chia sẻ link 1200 × 630: HTML dựng từ một mục của render(...).og. Dùng chung cho scripts/og-image.js (chụp thành og-*.jpg)
      và ô Xem trước ảnh chia sẻ trong Quản trị web. A = { fonts: css @font-face, logo, logoWhite, shot(tên ảnh điện thoại) → địa chỉ ảnh, D: dữ liệu app }.
