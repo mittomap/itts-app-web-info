@@ -17,7 +17,7 @@ body.qtr{background:var(--bg)}
 .qtr-gi .qtr-ni{min-height:var(--nav-con,34px);gap:8px;font-size:14px;border-radius:10px}.qtr-gi .qtr-ni>svg:first-child{width:16px;height:16px}
 .qtr-ni{display:flex;align-items:center;gap:12px;min-height:var(--nav-cha,40px);padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:15px;font-weight:500}
 button.qtr-ni{border:0;background:none;font-family:inherit;text-align:left;cursor:pointer}
-.qtr-ni svg{flex:none;color:currentColor}.qtr-ni span{flex:1}
+.qtr-ni svg{flex:none;color:currentColor}.qtr-ni span{flex:1}.qtr-side>.qtr-ni>svg{width:20px;height:20px}
 .qtr-ni:hover{background:var(--soft)}
 .qtr-ni.on{background:var(--acT, var(--redT));color:var(--acI, var(--redI));font-weight:600}.qtr-ni.on svg{color:currentColor}
 .qtr-gh>svg:first-child,.qtr-ni>svg:first-child,.qtr-ni.on>svg:first-child{color:var(--mi,currentColor)} /* mỗi mục một màu, ở menu: DISPLAY.navMauQt, docs/10 mục 67 */
